@@ -1,0 +1,5 @@
+node_modules/
+.remotion/
+__pycache__/
+*.pyc
+.env
