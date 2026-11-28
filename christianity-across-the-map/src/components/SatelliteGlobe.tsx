@@ -111,6 +111,9 @@ export const SatelliteGlobe: React.FC<{ view: View; cx: number; cy: number; widt
   height,
 }) => {
   const canvas = useRef<HTMLCanvasElement>(null);
+  // Render at the device pixel ratio (2 for a 4K still rendered with --scale=2) so the
+  // satellite layer is as sharp as the vector layers on top. 1 for the video.
+  const dpr = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
   const state = useRef<GLState | null>(null);
   const [ready, setReady] = useState(false);
   const [handle] = useState(() => delayRender("Loading satellite textures"));
@@ -156,23 +159,30 @@ export const SatelliteGlobe: React.FC<{ view: View; cx: number; cy: number; widt
     const s = state.current;
     if (!ready || !s) return;
     const { gl, u, sizes } = s;
-    gl.viewport(0, 0, width, height);
+    gl.viewport(0, 0, width * dpr, height * dpr);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(u.center, cx, cy);
-    gl.uniform1f(u.radius, view.radius);
+    gl.uniform2f(u.center, cx * dpr, cy * dpr);
+    gl.uniform1f(u.radius, view.radius * dpr);
     gl.uniform2f(u.rot, rad(view.lon), rad(view.lat));
     gl.uniform4f(u.region, rad(REGION.lon0), rad(REGION.lon1), rad(REGION.lat0), rad(REGION.lat1));
     gl.uniform2f(u.globalSize, ...sizes.global);
     gl.uniform2f(u.regionSize, ...sizes.region);
-    gl.uniform1f(u.canvasH, height);
+    gl.uniform1f(u.canvasH, height * dpr);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.finish();
     if (!released.current) {
       released.current = true;
       continueRender(handle);
     }
-  }, [ready, view.lon, view.lat, view.radius, cx, cy, width, height, handle]);
+  }, [ready, view.lon, view.lat, view.radius, cx, cy, width, height, handle, dpr]);
 
-  return <canvas ref={canvas} width={width} height={height} style={{ position: "absolute", inset: 0 }} />;
+  return (
+    <canvas
+      ref={canvas}
+      width={width * dpr}
+      height={height * dpr}
+      style={{ position: "absolute", inset: 0, width, height }}
+    />
+  );
 };
