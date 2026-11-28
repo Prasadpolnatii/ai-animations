@@ -1,11 +1,11 @@
 import React from "react";
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill, Img, Sequence, staticFile } from "remotion";
 import { Globe } from "./components/Globe";
-import { body, display } from "./fonts";
-import { GOLD, SCHEDULE } from "./timeline";
+import { display } from "./fonts";
+import { SCHEDULE } from "./timeline";
 
-// Thumbnails: the real globe frozen at the centre-of-gravity beat (all flags lit, the
-// twelve routes fanned out from Jerusalem), with the hook on top. Render at 4K with --scale=2:
+// Thumbnails: the real globe frozen in the finale (all flags lit, the twelve routes fanned out
+// from Jerusalem), under the video's opening question, with three of the apostle stickers. Render at 4K with --scale=2:
 //   npx remotion still Thumbnail     out/thumbnail-4k-vertical.png --scale=2
 //   npx remotion still ThumbnailWide out/thumbnail-4k-wide.png     --scale=2
 // Map-scene frame: the finale, all twelve routes drawn from Jerusalem (follows the timing).
@@ -17,22 +17,48 @@ const FrozenGlobe: React.FC = () => (
   </Sequence>
 );
 
-const HOOK = { small: "12 ordinary men", big: "3 continents" };
+const HOOK_GOLD = "#F5C736";
 
-const Hook: React.FC<{ size: number }> = ({ size }) => (
-  <div style={{ fontFamily: display, fontWeight: 700, textTransform: "uppercase", lineHeight: 0.95 }}>
-    <div style={{ fontSize: size * 0.5, color: "#ffffff", textShadow: "0 6px 30px rgba(0,0,0,0.9)" }}>{HOOK.small}</div>
-    <div
-      style={{
-        fontSize: size,
-        color: GOLD,
-        textShadow: "0 0 50px rgba(255,201,60,0.55), 0 8px 30px rgba(0,0,0,0.9)",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {HOOK.big}
+// The video's opening question, as the same dark gold-bordered card.
+const Hook: React.FC<{ size: number; align?: "center" | "left" }> = ({ size, align = "center" }) => (
+  <div
+    style={{
+      display: "inline-block",
+      padding: `${size * 0.2}px ${size * 0.42}px ${size * 0.24}px`,
+      borderRadius: size * 0.24,
+      background: "rgba(10, 13, 30, 0.9)",
+      border: `${Math.round(size * 0.04)}px solid ${HOOK_GOLD}`,
+      boxShadow: "0 24px 70px rgba(0,0,0,0.6), 0 0 50px rgba(245,199,54,0.3)",
+      fontFamily: display,
+      fontWeight: 700,
+      fontSize: size,
+      lineHeight: 1.0,
+      textTransform: "uppercase",
+      textAlign: align,
+      color: "#ffffff",
+      whiteSpace: "nowrap",
+    }}
+  >
+    <div>Where did they</div>
+    <div>
+      <span style={{ color: HOOK_GOLD, textShadow: "0 0 36px rgba(245,199,54,0.5)" }}>actually</span> go?
     </div>
   </div>
+);
+
+// Apostle stickers, shown at (or under) their native 340 px at 4K, so never upscaled.
+const Sticker: React.FC<{ name: string; x: number; y: number; h: number; tilt: number }> = ({ name, x, y, h, tilt }) => (
+  <Img
+    src={staticFile(`stickers/${name}.png`)}
+    style={{
+      position: "absolute",
+      left: x,
+      top: y,
+      height: h,
+      rotate: `${tilt}deg`,
+      filter: "drop-shadow(0 12px 18px rgba(0,0,0,0.6))",
+    }}
+  />
 );
 
 const Pointer: React.FC<{ text: string; size: number }> = ({ text, size }) => (
@@ -57,32 +83,20 @@ const Pointer: React.FC<{ text: string; size: number }> = ({ text, size }) => (
 // 9:16 for YouTube Shorts / Reels / TikTok (1080x1920; 2160x3840 at --scale=2)
 export const Thumbnail: React.FC = () => (
   <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 60%, #1b1f3a 0%, #0b0d17 70%)" }}>
-    {/* Globe shifted up and enlarged a touch to fill the frame under the hook */}
-    <AbsoluteFill style={{ translate: "70px -90px", scale: "1.3" }}>
+    {/* Globe enlarged about Jerusalem (463, 1178 in the frozen frame), so the twelve routes fill
+        the frame under the hook */}
+    <AbsoluteFill style={{ transformOrigin: "463px 1178px", translate: "-33px -178px", scale: "1.7" }}>
       <FrozenGlobe />
     </AbsoluteFill>
-    <AbsoluteFill style={{ padding: "120px 70px 0", alignItems: "center", textAlign: "center" }}>
-      <Hook size={158} />
+    <AbsoluteFill style={{ paddingTop: 150, alignItems: "center" }}>
+      <Hook size={128} />
     </AbsoluteFill>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1580, display: "flex", justifyContent: "center" }}>
-      <Pointer text="Where did they go?" size={58} />
-    </div>
-    <div
-      style={{
-        position: "absolute",
-        left: 0,
-        right: 0,
-        bottom: 120,
-        textAlign: "center",
-        fontFamily: body,
-        fontWeight: 600,
-        fontSize: 40,
-        letterSpacing: 2,
-        color: "rgba(255,255,255,0.85)",
-        textShadow: "0 4px 20px rgba(0,0,0,0.9)",
-      }}
-    >
-      Where the 12 apostles went
+    {/* Each beside its destination: Peter by Rome, Thomas by India, Matthew by Ethiopia */}
+    <Sticker name="peter" x={36} y={820} h={170} tilt={-6} />
+    <Sticker name="thomas" x={820} y={1250} h={170} tilt={5} />
+    <Sticker name="matthew" x={540} y={1330} h={170} tilt={-3} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1690, display: "flex", justifyContent: "center" }}>
+      <Pointer text="12 apostles · 3 continents" size={56} />
     </div>
   </AbsoluteFill>
 );
@@ -114,21 +128,11 @@ export const ThumbnailWide: React.FC = () => {
           background: "linear-gradient(90deg, rgba(11,13,23,0.95) 0%, rgba(11,13,23,0.75) 38%, rgba(11,13,23,0) 58%)",
         }}
       >
-        <Hook size={160} />
-        <div
-          style={{
-            marginTop: 34,
-            fontFamily: body,
-            fontWeight: 600,
-            fontSize: 44,
-            color: "rgba(255,255,255,0.9)",
-            textShadow: "0 4px 20px rgba(0,0,0,0.9)",
-          }}
-        >
-          Where the 12 apostles went
+        <div>
+          <Hook size={120} align="left" />
         </div>
-        <div style={{ marginTop: 40, display: "flex" }}>
-          <Pointer text="Where did they go?" size={52} />
+        <div style={{ marginTop: 44, display: "flex" }}>
+          <Pointer text="12 apostles · 3 continents" size={50} />
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
