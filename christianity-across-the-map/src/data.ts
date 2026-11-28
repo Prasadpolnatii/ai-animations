@@ -20,7 +20,8 @@ export type Beat = {
   arcs?: [LonLat, LonLat][];
   places?: Place[];
   continents?: number; // continents reached so far (shown in the header)
-  major?: boolean;
+  major?: boolean; // holds longer on screen
+  accent?: boolean; // turning point: gets the chime + sub-boom (others only get a soft whoosh)
   stat?: { from: number; to: number; label: string }; // counter shown during the hold
   path?: boolean; // draw places as a connected dotted path (centre-of-gravity beat)
 };
@@ -102,6 +103,7 @@ export const BEATS: Beat[] = [
     places: [{ name: "Jerusalem", at: P.jerusalem }],
     continents: 1,
     major: true,
+    accent: true,
   },
   {
     year: 40,
@@ -147,7 +149,7 @@ export const BEATS: Beat[] = [
     kicker: "AD 100s",
     title: "North Africa",
     fact: "Alexandria and Carthage become hubs of Christian thought.",
-    view: { lon: 20, lat: 33, radius: 1250 },
+    view: { lon: 17, lat: 33, radius: 1250 },
     lit: ["Egypt", "Libya", "Tunisia", "Algeria"],
     arcs: [
       [P.jerusalem, P.alexandria],
@@ -199,6 +201,7 @@ export const BEATS: Beat[] = [
     ],
     places: [{ name: "Constantinople", at: P.constantinople }],
     major: true,
+    accent: true,
   },
   {
     year: 432,
@@ -222,6 +225,7 @@ export const BEATS: Beat[] = [
     title: "China",
     fact: "The monk Alopen reaches the Tang capital, Chang'an.",
     view: { lon: 80, lat: 30, radius: 620 },
+    lit: ["China", "India"],
     arcs: [[P.ctesiphon, P.xian]],
     places: [
       { name: "Chang'an", at: P.xian },
@@ -235,6 +239,7 @@ export const BEATS: Beat[] = [
     title: "The Arab conquests",
     fact: "Over centuries, its birthplace becomes Muslim-majority.",
     view: { lon: 22, lat: 30, radius: 800 },
+    accent: true,
     faded: [
       "Israel", "Palestine", "Jordan", "Syria", "Lebanon", "Egypt", "Libya", "Tunisia",
       "Algeria", "Morocco", "Turkey", "N. Cyprus",
@@ -293,6 +298,7 @@ export const BEATS: Beat[] = [
     ],
     continents: 5,
     major: true,
+    accent: true,
   },
   {
     year: 1565,
@@ -323,7 +329,7 @@ export const BEATS: Beat[] = [
     title: "Asia & the Pacific",
     fact: "Korea's church starts with lay believers; the Pacific follows.",
     view: { lon: 150, lat: -5, radius: 470 },
-    lit: [...OCEANIA, "Greenland"],
+    lit: ["South Korea", ...OCEANIA, "Greenland"],
     places: [
       { name: "Korea", at: P.seoul },
       { name: "Sydney", at: P.sydney },
@@ -340,6 +346,7 @@ export const BEATS: Beat[] = [
     lit: [...SUB_SAHARAN_CHRISTIAN_MAJORITY, "Timor-Leste"],
     stat: { from: 10, to: 697, label: "Christians in sub-Saharan Africa" },
     major: true,
+    accent: true,
   },
   {
     year: 2020,

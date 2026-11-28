@@ -362,31 +362,42 @@ def score() -> np.ndarray:
 
 
 # ---------------------------------------------------------------- sound effects
-def sfx_whoosh() -> np.ndarray:
-    dur = 0.9
+def sfx_whoosh(variant: int) -> np.ndarray:
+    """Camera-flight whoosh. Variants differ in sweep range, peak position, length and pan
+    direction so 17 flights in a row never sound identical."""
+    r = np.random.default_rng(100 + variant)
+    lo = 380 + 90 * variant  # Hz at the edges of the sweep
+    hi = 2600 + 450 * ((variant * 3) % 4)  # Hz at the peak
+    peak = 0.42 + 0.06 * variant  # where in the sweep it peaks (0..1)
+    dur = 0.8 + 0.07 * variant
     n = int(dur * SR)
     t = np.arange(n) / SR
-    x = rng.standard_normal(n)
+    x = r.standard_normal(n)
     out = np.zeros(n)
     steps = 30
     for k in range(steps):
         a, b = k * n // steps, (k + 1) * n // steps
         p = k / steps
-        fc = 500 + 3500 * np.sin(np.pi * p)  # rises then falls, like something flying past
-        out[a:b] = bandpass(x, fc * 0.6, fc * 1.4)[a:b]
+        shape = np.sin(np.pi * min(1.0, p / (2 * peak))) if p < peak else np.sin(np.pi * (0.5 + 0.5 * (p - peak) / (1 - peak)))
+        fc = lo + (hi - lo) * max(0.0, shape)
+        out[a:b] = bandpass(x, fc * 0.65, fc * 1.35)[a:b]
+    out = lowpass(out, 5500)  # take the hiss off the top
     e = np.sin(np.pi * t / dur) ** 2
-    pan = np.linspace(-0.7, 0.7, n)
+    sweep = 0.6 if variant % 2 == 0 else -0.6
+    pan = np.linspace(-sweep, sweep, n)
     return np.stack([out * e * np.cos((pan + 1) * np.pi / 4), out * e * np.sin((pan + 1) * np.pi / 4)], axis=1)
 
 
-def sfx_chime(midi: int) -> np.ndarray:
-    dur = 1.8
+def sfx_chime() -> np.ndarray:
+    """Soft, warm bell for turning points (no sharp high 'ding')."""
+    dur = 2.4
     n = int(dur * SR)
     t = np.arange(n) / SR
-    f = hz(midi)
-    x = sum(g * np.sin(2 * np.pi * f * m * t) * np.exp(-t * d) for m, g, d in [(1, 1, 2.5), (2, 0.35, 4), (3.01, 0.15, 6), (4.2, 0.08, 9)])
-    x *= np.minimum(1, t / 0.003)
-    return reverb(np.stack([x, x], axis=1), 1.5, 0.35)
+    f = hz(69)  # A4: lower and rounder than the old D5-B5 chimes
+    x = sum(g * np.sin(2 * np.pi * f * m * t) * np.exp(-t * d) for m, g, d in [(1, 1, 1.6), (2, 0.22, 2.6), (3.01, 0.06, 4.0)])
+    x *= np.minimum(1, t / 0.012)  # gentle attack, no click
+    x = lowpass(x, 1800)
+    return reverb(np.stack([x, x], axis=1), 2.0, 0.4)
 
 
 def sfx_boom() -> np.ndarray:
@@ -427,9 +438,9 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     if "--sfx-only" not in sys.argv:
         write("score", score(), peak=0.8, mp3=True)
-    write("whoosh", sfx_whoosh(), 0.8)
-    for k, m in enumerate([74, 76, 78, 81, 83]):  # D5 E5 F#5 A5 B5 (D major pentatonic)
-        write(f"chime-{k}", sfx_chime(m), 0.7)
+    for v in range(4):
+        write(f"whoosh-{v}", sfx_whoosh(v), 0.8)
+    write("chime", sfx_chime(), 0.6)
     write("boom", sfx_boom(), 0.95)
     write("pop", sfx_pop(), 0.7)
     write("riser", sfx_riser(), 0.7)

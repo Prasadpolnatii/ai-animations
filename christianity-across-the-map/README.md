@@ -1,7 +1,7 @@
 # How Christianity Moved Across the Map
 
 A 60-second vertical (1080×1920, 30 fps) Remotion Short, the second in the series after
-[Every Christian Church in 2,000 Years](../every-christian-church/). A 3D globe flies through
+[Every Christian Church in 2,000 Years](../every-christian-church/). A 3D satellite globe (NASA Blue Marble) flies through
 21 moments from Jerusalem (AD 33) to today. Each country fills with its own flag as Christianity
 arrives (and greys out where it later became Muslim-majority), route arcs trace how it travelled,
 and a continents counter climbs to 6. An original synthesised score and sound effects follow the
@@ -22,7 +22,9 @@ npx remotion render ChristianityAcrossTheMap out/christianity-across-the-map.mp4
 | --- | --- |
 | Story beats: year, card text, camera, countries lit or dimmed, arcs, labelled places | `src/data.ts` → `BEATS` |
 | Pacing, camera easing, fill colours | `src/timeline.ts` |
-| Globe rendering (d3-geo orthographic, Natural Earth 1:50m via world-atlas) | `src/components/Globe.tsx` |
+| Satellite globe (WebGL shader: projection, LOD, colour grade) | `src/components/SatelliteGlobe.tsx` |
+| Flags, borders, routes, labels on top (d3-geo orthographic, Natural Earth 1:50m) | `src/components/Globe.tsx` |
+| Satellite textures (NASA Blue Marble NG) | `scripts/build-textures.py` → `public/textures/` |
 | Header, fact cards, Africa counter | `src/components/Hud.tsx` |
 | Intro / outro copy | `src/scenes/Intro.tsx`, `src/scenes/Outro.tsx` |
 | Flag per country (Natural Earth name → flag-icons code) | `src/flagCodes.json`, SVGs in `public/flags/` |
@@ -40,9 +42,14 @@ music, so there are no licensing questions. The score follows the story:
 - a D-major lift with a West African 12/8 bell and djembe groove for Africa;
 - a full choral resolution in the outro.
 
-Sound effects: a whoosh on every camera flight, a chime on each arrival (walking up the D major
-pentatonic), a low boom on turning points, and a riser into the outro. The final mix measures
-about −15.5 LUFS with a −0.4 dBFS true peak.
+Sound effects:
+- **Camera flights:** a quiet whoosh, in four variants with different sweep, length and pan, so
+  consecutive flights never sound the same.
+- **Turning points:** a soft chime and a sub-boom, only at AD 33, 380, 637, 1492 and 1900, and on
+  the 2.3 billion finale. Mark a beat `accent: true` in `src/data.ts` to give it this treatment.
+- **Outro:** a riser into it.
+
+The final mix measures −15.4 LUFS with a −1.2 dBFS true peak.
 
 To regenerate after changing the timing in `src/timeline.ts`, update `TIMING` at the top of
 `compose.py` to match, then:
@@ -51,6 +58,24 @@ To regenerate after changing the timing in `src/timeline.ts`, update `TIMING` at
 python3 -m venv .venv && .venv/bin/pip install numpy scipy
 .venv/bin/python audio/compose.py
 ```
+
+## Map imagery
+
+The globe uses NASA's Blue Marble Next Generation (July 2004, topography + bathymetry), which is
+public domain and safe for monetised video. A global 8192×4096 texture is used for wide shots,
+and a full-resolution crop (about 500 m per pixel) of Europe, the Mediterranean and the Middle East
+for close-ups. The shader darkens and slightly desaturates it so flags and routes stand out.
+Flags sit on top at 84% opacity, so coastlines and terrain show through.
+
+EOX's Sentinel-2 cloudless mosaics from 2018 onward (including 2025) are licensed CC BY-NC-SA
+(non-commercial), so they aren't used here.
+
+Labels sit on navy pills. A layout pass keeps each one inside the frame and clear of the others,
+and logs `LABEL_OVERLAP` / `LABEL_CLIP` to the browser console if it ever can't. To check a
+render, run it with `--log=verbose` and grep for `LABEL_`.
+
+Rendering needs WebGL2. In a headless container Chrome falls back to software (SwiftShader).
+That works, but it is slower (about 9 minutes for the full video on 4 CPUs).
 
 Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT, licence in `public/flags/LICENSE`).
 
@@ -70,6 +95,8 @@ are deterministic and work offline.
 - A whole modern country lights up when Christianity became established there (often through a
   ruler's conversion or colonisation), not when every inhabitant converted. Large countries such as
   Algeria and Russia therefore look more uniformly Christian than they were at the time.
+- At AD 635 China and India light up with the Church of the East's arrival, and South Korea at
+  1784. Christians were, and in China and India still are, a minority there; the flags mark arrival.
 - The "Arab conquests" beat dims the Middle East and North Africa (including Turkey, which became
   Muslim-majority later, under the Turks). Ethiopia, Armenia and Georgia stay Christian.
 - The final countries lit are today's Christian-majority countries in sub-Saharan Africa. Nigeria is

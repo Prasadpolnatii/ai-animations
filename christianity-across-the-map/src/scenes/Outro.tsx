@@ -89,10 +89,11 @@ export const Outro: React.FC = () => {
           fontSize: 70,
           fontWeight: 700,
           lineHeight: 1.05,
-          color: "#ffffff",
+          color: "#0b0d17",
           padding: "26px 44px",
           borderRadius: 24,
-          background: "#ff2e7e",
+          background: "#F5C736",
+          boxShadow: "0 0 40px rgba(245,199,54,0.35)",
           opacity: interpolate(frame, [116, 128], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

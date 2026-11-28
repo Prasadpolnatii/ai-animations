@@ -6,7 +6,7 @@ import { OUTRO_START, SCHEDULE } from "../timeline";
 // All audio is original and synthesised by audio/compose.py.
 
 // The score runs on the full video's clock (frame 0 = start of the intro).
-export const Score: React.FC = () => <Audio src={staticFile("audio/score.mp3")} volume={0.7} />;
+export const Score: React.FC = () => <Audio src={staticFile("audio/score.mp3")} volume={0.82} />;
 
 const Sfx: React.FC<{ name: string; from: number; frames: number; volume: number }> = ({ name, from, frames, volume }) => (
   <Sequence name={`sfx ${name}`} from={from} durationInFrames={frames} layout="none">
@@ -14,23 +14,31 @@ const Sfx: React.FC<{ name: string; from: number; frames: number; volume: number
   </Sequence>
 );
 
+const WHOOSH_VOLUME = 0.18; // about -5 dB from the first cut
+const WHOOSH_VARIANTS = 4;
+
 // Sound effects on the map scene's clock, derived from the same schedule as the visuals.
+// Routine hops get only a quiet whoosh; turning points (accent beats) add a soft chime
+// and a sub-boom.
 export const MapSfx: React.FC = () => (
   <>
     {SCHEDULE.map((b, i) => (
       <React.Fragment key={b.index}>
-        {/* camera flight */}
-        {i > 0 ? <Sfx name="whoosh" from={b.travelStart} frames={27} volume={0.32} /> : null}
-        {/* arrival: a chime walking up the D major pentatonic */}
-        <Sfx name={`chime-${i % 5}`} from={b.birth} frames={54} volume={0.4} />
-        {/* turning points land with weight */}
-        {b.major ? <Sfx name="boom" from={b.birth} frames={66} volume={0.34} /> : null}
+        {i > 0 ? (
+          <Sfx name={`whoosh-${i % WHOOSH_VARIANTS}`} from={b.travelStart} frames={32} volume={WHOOSH_VOLUME} />
+        ) : null}
+        {b.accent ? (
+          <>
+            <Sfx name="chime" from={b.birth} frames={72} volume={0.3} />
+            <Sfx name="boom" from={b.birth} frames={66} volume={0.3} />
+          </>
+        ) : null}
       </React.Fragment>
     ))}
-    {/* into the outro */}
+    {/* The 2.3 billion finale */}
     <Sfx name="riser" from={OUTRO_START - 54} frames={54} volume={0.35} />
-    <Sfx name="boom" from={OUTRO_START} frames={66} volume={0.45} />
-    <Sfx name="pop" from={OUTRO_START + 60} frames={8} volume={0.5} />
-    <Sfx name="pop" from={OUTRO_START + 116} frames={8} volume={0.6} />
+    <Sfx name="boom" from={OUTRO_START} frames={66} volume={0.38} />
+    <Sfx name="chime" from={OUTRO_START + 60} frames={72} volume={0.3} />
+    <Sfx name="pop" from={OUTRO_START + 116} frames={8} volume={0.45} />
   </>
 );

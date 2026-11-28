@@ -1,0 +1,178 @@
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { continueRender, delayRender, staticFile } from "remotion";
+import type { View } from "../data";
+
+// NASA Blue Marble Next Generation, July 2004, topography + bathymetry (public domain).
+// Global 8192x4096 texture, plus a full-resolution (60 px/degree) crop for the close-up
+// beats around the Mediterranean, Europe and the Middle East. Built by scripts in the README.
+const GLOBAL_TEX = staticFile("textures/earth-8k.jpg");
+const REGION_TEX = staticFile("textures/earth-europe-mena.jpg");
+const REGION = { lon0: -30, lon1: 60, lat0: -2, lat1: 72 }; // degrees, must match the crop
+
+const VS = `#version 300 es
+in vec2 p;
+void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
+
+// Inverse orthographic projection (same maths as d3.geoOrthographic().rotate([-lon0, -lat0])).
+const FS = `#version 300 es
+precision highp float;
+uniform sampler2D globalTex;
+uniform sampler2D regionTex;
+uniform vec2 center;      // globe centre in canvas px, y down
+uniform float radius;     // globe radius in px
+uniform vec2 rot;         // (lon0, lat0) in radians
+uniform vec4 region;      // lon0, lon1, lat0, lat1 in radians
+uniform vec2 globalSize;
+uniform vec2 regionSize;
+uniform float canvasH;
+out vec4 outColor;
+const float PI = 3.141592653589793;
+
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, canvasH - gl_FragCoord.y);
+  vec2 q = (px - center) / radius;
+  q.y = -q.y;
+  float rho = length(q);
+  float edge = clamp((1.0 - rho) * radius + 0.5, 0.0, 1.0); // anti-aliased rim
+  if (edge <= 0.0) { outColor = vec4(0.0); return; }
+  float z = sqrt(max(0.0, 1.0 - rho * rho));
+  float lat = asin(clamp(z * sin(rot.y) + q.y * cos(rot.y), -1.0, 1.0));
+  float lon = rot.x + atan(q.x, z * cos(rot.y) - q.y * sin(rot.y));
+  lon = mod(lon + PI, 2.0 * PI) - PI;
+
+  // Explicit level of detail: texels per screen pixel, grown by foreshortening near the rim.
+  // (Implicit derivatives would show a seam where longitude wraps.)
+  float fore = max(z, 0.08);
+  float texPerPx = globalSize.x / (2.0 * PI * radius) / fore;
+  vec3 col;
+  bool inRegion = lon > region.x && lon < region.y && lat > region.z && lat < region.w;
+  if (inRegion && texPerPx < 1.5) {
+    vec2 uv = vec2((lon - region.x) / (region.y - region.x), (region.w - lat) / (region.w - region.z));
+    float t = regionSize.x / ((region.y - region.x) * radius) / fore;
+    col = textureLod(regionTex, uv, max(0.0, log2(t))).rgb;
+  } else {
+    vec2 uv = vec2((lon + PI) / (2.0 * PI), (0.5 * PI - lat) / PI);
+    col = textureLod(globalTex, uv, max(0.0, log2(texPerPx))).rgb;
+  }
+
+  // Grade: darker with a touch more contrast and a little less saturation,
+  // so flags, gold routes and labels sit on top cleanly.
+  col = pow(col, vec3(1.18)) * 0.8;
+  float l = dot(col, vec3(0.299, 0.587, 0.114));
+  col = mix(vec3(l), col, 0.88);
+  // Limb darkening for depth.
+  col *= mix(0.38, 1.0, pow(z, 0.55));
+  outColor = vec4(col * edge, edge);
+}`;
+
+type GLState = {
+  gl: WebGL2RenderingContext;
+  prog: WebGLProgram;
+  u: Record<string, WebGLUniformLocation | null>;
+  sizes: { global: [number, number]; region: [number, number] };
+};
+
+const loadImage = (src: string) =>
+  new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => img.decode().then(() => resolve(img), () => resolve(img));
+    img.onerror = () => reject(new Error(`Could not load ${src}`));
+    img.src = src;
+  });
+
+const compile = (gl: WebGL2RenderingContext, type: number, src: string) => {
+  const s = gl.createShader(type)!;
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) ?? "shader error");
+  return s;
+};
+
+const upload = (gl: WebGL2RenderingContext, unit: number, img: HTMLImageElement, wrapS: number) => {
+  const tex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0 + unit);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, img);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrapS);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+};
+
+const rad = (d: number) => (d * Math.PI) / 180;
+
+export const SatelliteGlobe: React.FC<{ view: View; cx: number; cy: number; width: number; height: number }> = ({
+  view,
+  cx,
+  cy,
+  width,
+  height,
+}) => {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const state = useRef<GLState | null>(null);
+  const [ready, setReady] = useState(false);
+  const [handle] = useState(() => delayRender("Loading satellite textures"));
+  const released = useRef(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([loadImage(GLOBAL_TEX), loadImage(REGION_TEX)])
+      .then(([g, r]) => {
+        if (cancelled || !canvas.current) return;
+        const gl = canvas.current.getContext("webgl2", { preserveDrawingBuffer: true, premultipliedAlpha: true });
+        if (!gl) throw new Error("WebGL2 is not available");
+        const prog = gl.createProgram()!;
+        gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VS));
+        gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FS));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "p");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        upload(gl, 0, g, gl.REPEAT);
+        upload(gl, 1, r, gl.CLAMP_TO_EDGE);
+        const names = ["globalTex", "regionTex", "center", "radius", "rot", "region", "globalSize", "regionSize", "canvasH"];
+        const u = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(prog, n)]));
+        gl.uniform1i(u.globalTex, 0);
+        gl.uniform1i(u.regionTex, 1);
+        state.current = { gl, prog, u, sizes: { global: [g.width, g.height], region: [r.width, r.height] } };
+        setReady(true);
+      })
+      .catch((err) => {
+        console.error(err);
+        throw err;
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const s = state.current;
+    if (!ready || !s) return;
+    const { gl, u, sizes } = s;
+    gl.viewport(0, 0, width, height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(u.center, cx, cy);
+    gl.uniform1f(u.radius, view.radius);
+    gl.uniform2f(u.rot, rad(view.lon), rad(view.lat));
+    gl.uniform4f(u.region, rad(REGION.lon0), rad(REGION.lon1), rad(REGION.lat0), rad(REGION.lat1));
+    gl.uniform2f(u.globalSize, ...sizes.global);
+    gl.uniform2f(u.regionSize, ...sizes.region);
+    gl.uniform1f(u.canvasH, height);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.finish();
+    if (!released.current) {
+      released.current = true;
+      continueRender(handle);
+    }
+  }, [ready, view.lon, view.lat, view.radius, cx, cy, width, height, handle]);
+
+  return <canvas ref={canvas} width={width} height={height} style={{ position: "absolute", inset: 0 }} />;
+};
