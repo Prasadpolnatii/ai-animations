@@ -6,6 +6,7 @@
 #   yt-dlp               `yt-dlp <url>`
 #   faster-whisper, mediapipe, opencv, torch   Python deps of the `shorts` skill
 #   shorts Remotion app  npm deps for .claude/skills/shorts/remotion
+#   earshot              ~/earshot/.venv (CPU torch, listen + mcp extras, models); `earshot` on PATH
 #   Remotion projects    `npm ci` in every top-level folder with a remotion.config.ts
 #
 # Python packages go into one virtualenv at ~/.shorts-skill (the path the `shorts` skill
@@ -56,6 +57,18 @@ case ":$PATH:" in *":$BIN:"*) ;; *) echo "Note: add $BIN to your PATH" ;; esac
 
 echo "== shorts skill: Remotion dependencies"
 (cd "$ROOT/.claude/skills/shorts/remotion" && npm install --no-fund --no-audit --loglevel=error)
+
+echo "== earshot (sound effects + listening; MCP server in .mcp.json) in ~/earshot/.venv"
+# Its own venv, so earshot's torch/transformers stay isolated. Pinned to the reviewed commit.
+EV="$HOME/earshot/.venv"
+EARSHOT_REF="7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"
+[ -x "$EV/bin/python" ] || "$PY" -m venv "$EV"
+"$EV/bin/pip" install --quiet --upgrade pip
+"$EV/bin/pip" install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+"$EV/bin/pip" install --quiet "earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot@$EARSHOT_REF"
+# The two listening models (~1.1 GB download, pinned revisions) into ~/.cache/earshot
+EARSHOT_THREADS=3 "$EV/bin/earshot" doctor --fetch > /dev/null
+ln -sf "$EV/bin/earshot" "$BIN/earshot"
 
 echo "== Remotion projects in this repo"
 for cfg in "$ROOT"/*/remotion.config.ts; do

@@ -10,6 +10,7 @@ for Claude video editing" list.
 | `ffmpeg-skill` | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) v4.20.3 (its own `--project` installer) | `a2ecaa7` | MIT |
 | `shorts` | [AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts) (same files as its `install.sh`) | `a369fad` | MIT |
 | `threejs-*` (13 skills) | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | `0e18186` | MIT |
+| `earshot`, `real-sound` | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) `skills/` (the tool itself is installed by `scripts/setup-video-tools.sh`; MCP server in `/.mcp.json`) | `7a7f7c5` | MIT |
 | `remotion-*` (14 skills, v4.0.547; `remotion-to-hyperframes` is HyperFrames') | [remotion-dev/skills](https://github.com/remotion-dev/skills) (same files as `npx remotion skills add`) | `a3f4098` | [Remotion License](https://www.remotion.dev/docs/license) (no separate LICENSE in that repo) |
 
 ## Local patches

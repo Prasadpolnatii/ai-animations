@@ -20,6 +20,7 @@ Claude Code skills in [`.claude/skills/`](.claude/skills/) load automatically in
 | **Whisper** | Speech → timestamped text | `whisper clip.mp4 --model small --word_timestamps True` |
 | **yt-dlp** | Download video/audio from YouTube and other sites | `yt-dlp <url>` |
 | **FFmpeg** | Everything above uses it | `ffmpeg` |
+| **Earshot** (+ `earshot`, `real-sound` skills) | Make sound effects and *listen* to audio: describe, rank, check realness, check a soundtrack's sync to the picture | `earshot make "…" -o x.wav`, `earshot timeline film.mp4 --cues …`; MCP server `earshot` (20 tools) via [`.mcp.json`](.mcp.json) |
 
 ### One-time setup (per machine)
 
@@ -30,7 +31,13 @@ bash scripts/setup-video-tools.sh
 This installs FFmpeg and jq if they are missing. It puts Whisper, yt-dlp, faster-whisper, MediaPipe,
 OpenCV and CPU-only PyTorch in a virtualenv at `~/.shorts-skill`, links `whisper` and `yt-dlp` into
 `~/.local/bin`, and installs npm dependencies for the `shorts` skill and every Remotion project
-in the repo. It prefers Python 3.12
+in the repo. Earshot gets its own venv at `~/earshot/.venv` (CPU PyTorch, with the `listen` and
+`mcp` extras, pinned to a reviewed commit), and its two listening models are fetched into
+`~/.cache/earshot` (about 1.1 GB).
+
+The Earshot MCP server is registered for Claude Code at project scope in `.mcp.json`. Claude Code
+asks you to approve it once per machine. Its skills are vendored in `.claude/skills/` and not
+installed any other way, so there are no duplicates. It prefers Python 3.12
 because the `shorts` skill needs a MediaPipe that has no Python 3.13 build.
 
 To render with an installed Chrome/Chromium instead of letting Remotion download one, set
@@ -40,7 +47,8 @@ To render with an installed Chrome/Chromium instead of letting Remotion download
 
 Use the **ai-animations** environment. It allows the extra hosts these tools need:
 `download.pytorch.org` and `download-r2.pytorch.org` (PyTorch), `openaipublic.azureedge.net`
-(Whisper models), and `huggingface.co` plus its CDN hosts (faster-whisper models). YouTube
+(Whisper models), `huggingface.co` plus its CDN hosts (faster-whisper and Earshot models), and
+NASA's `science.nasa.gov` / `assets.science.nasa.gov` (satellite imagery). YouTube
 downloads with yt-dlp generally won't work from the cloud: video comes from rotating
 `*.googlevideo.com` hosts, and YouTube blocks many datacenter IPs. Use yt-dlp locally, or upload
 the file.

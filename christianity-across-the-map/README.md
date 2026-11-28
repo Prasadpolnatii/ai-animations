@@ -28,36 +28,40 @@ npx remotion render ChristianityAcrossTheMap out/christianity-across-the-map.mp4
 | Header, fact cards, Africa counter | `src/components/Hud.tsx` |
 | Intro / outro copy | `src/scenes/Intro.tsx`, `src/scenes/Outro.tsx` |
 | Flag per country (Natural Earth name → flag-icons code) | `src/flagCodes.json`, SVGs in `public/flags/` |
-| Where sound effects play, and their volumes | `src/components/Soundtrack.tsx` |
-| The score and sound effects themselves | `audio/compose.py` → `public/audio/` |
+| Where sound effects play, their volumes, the finale duck | `src/components/Soundtrack.tsx` |
+| The score | `audio/compose.py` → `public/audio/score.mp3` |
+| The sound-effect kit (earshot) | `audio/make_sfx.sh` → `public/audio/sfx/` |
 
 ## Audio
 
-Everything you hear is original and synthesised by `audio/compose.py`, with no samples or stock
-music, so there are no licensing questions. The score follows the story:
+**Score:** original, synthesised by `audio/compose.py` with no samples, so there are no
+licensing questions. It follows the story:
 - a drone and choir intro;
 - Hijaz-mode plucks and frame drum for the Holy Land and Rome;
 - choir, strings and taiko for medieval Europe, with a darker swell at the Arab conquests;
-- brass and driving drums as it goes global;
-- a D-major lift with a West African 12/8 bell and djembe groove for Africa;
-- a full choral resolution in the outro.
+- brass and drums as it goes global;
+- a D-major lift with a West African 12/8 groove for Africa;
+- a choral resolution in the outro.
 
-Sound effects:
-- **Camera flights:** a quiet whoosh, in four variants with different sweep, length and pan, so
-  consecutive flights never sound the same.
-- **Turning points:** a soft chime and a sub-boom, only at AD 33, 380, 637, 1492 and 1900, and on
-  the 2.3 billion finale. Mark a beat `accent: true` in `src/data.ts` to give it this treatment.
-- **Outro:** a riser into it.
+To regenerate it after changing the timing, update `TIMING` in `compose.py` to match
+`src/timeline.ts`, then run `python audio/compose.py`.
 
-The final mix measures −15.4 LUFS with a −1.2 dBFS true peak.
+**Sound effects:** a documentary kit made with [earshot](https://github.com/Leonxlnx/earshot)
+(`audio/make_sfx.sh`, reproducible: same words + same seed = same file). Earshot renders sounds
+from designs learned from public-domain recordings, and the output is free to use. Each sound
+was picked by listening with earshot, ranking candidates against the role and checking that it
+reads as a real recording, not code-synthesised:
 
-To regenerate after changing the timing in `src/timeline.ts`, update `TIMING` at the top of
-`compose.py` to match, then:
+| cue | sound | earshot realness |
+| --- | --- | --- |
+| camera flights (20) | 4 takes of `whoosh/deep`, a soft swell of air, rotated; each peaks as the camera lands, about 14 dB under the score | 0.72–0.85 |
+| turning points: AD 33, 380, 637, 1492, 1900 | `kick/deep` (a real bass drum) as the sub-boom, plus a warm felt-piano `logo/bloom` chord in the score's key (D major, or D minor at 637 and 1492) | 0.79–0.97 |
+| 2.3 billion finale | `rise/breath` into a dark `boom/wide` hit, then the bloom, with the score ducked 4 dB under it | 0.70–0.97 |
 
-```bash
-python3 -m venv .venv && .venv/bin/pip install numpy scipy
-.venv/bin/python audio/compose.py
-```
+The old synthesised whoosh and chime scored 0.01 and 0.17 ("likely code-synthesized").
+`earshot timeline` with the cue list confirms every turning point and the finale hit lands
+within 27 ms of its frame. Soft whooshes under music don't always register as onsets, which is
+expected for a swell. The final mix is −15.6 LUFS with a −0.8 dBFS true peak.
 
 ## Map imagery
 
@@ -65,7 +69,13 @@ The globe uses NASA's Blue Marble Next Generation (July 2004, topography + bathy
 public domain and safe for monetised video. A global 8192×4096 texture is used for wide shots,
 and a full-resolution crop (about 500 m per pixel) of Europe, the Mediterranean and the Middle East
 for close-ups. The shader darkens and slightly desaturates it so flags and routes stand out.
-Flags sit on top at 84% opacity, so coastlines and terrain show through.
+Flags sit on top at 84% opacity, so coastlines and terrain show through. Each flag fills its
+country edge to edge:
+- Small landmasses next to the mainland share the mainland's flag (Sicily, Sardinia, Corsica,
+  Crete, Northern Ireland).
+- Separate or large ones get a complete flag of their own (Alaska, Mindanao, French Guiana).
+- Flags stretch up to 1.8× to fit a country's shape, so the whole design shows; beyond that they
+  are cropped.
 
 EOX's Sentinel-2 cloudless mosaics from 2018 onward (including 2025) are licensed CC BY-NC-SA
 (non-commercial), so they aren't used here.

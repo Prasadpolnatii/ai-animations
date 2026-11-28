@@ -21,7 +21,9 @@ export type Beat = {
   places?: Place[];
   continents?: number; // continents reached so far (shown in the header)
   major?: boolean; // holds longer on screen
-  accent?: boolean; // turning point: gets the chime + sub-boom (others only get a soft whoosh)
+  // Turning point: gets the warm bloom (in the score's key at that moment) + sub-boom.
+  // Other beats only get a soft camera-flight whoosh.
+  accent?: "major" | "minor";
   stat?: { from: number; to: number; label: string }; // counter shown during the hold
   path?: boolean; // draw places as a connected dotted path (centre-of-gravity beat)
 };
@@ -103,7 +105,7 @@ export const BEATS: Beat[] = [
     places: [{ name: "Jerusalem", at: P.jerusalem }],
     continents: 1,
     major: true,
-    accent: true,
+    accent: "major",
   },
   {
     year: 40,
@@ -201,7 +203,7 @@ export const BEATS: Beat[] = [
     ],
     places: [{ name: "Constantinople", at: P.constantinople }],
     major: true,
-    accent: true,
+    accent: "major",
   },
   {
     year: 432,
@@ -239,7 +241,7 @@ export const BEATS: Beat[] = [
     title: "The Arab conquests",
     fact: "Over centuries, its birthplace becomes Muslim-majority.",
     view: { lon: 22, lat: 30, radius: 800 },
-    accent: true,
+    accent: "minor",
     faded: [
       "Israel", "Palestine", "Jordan", "Syria", "Lebanon", "Egypt", "Libya", "Tunisia",
       "Algeria", "Morocco", "Turkey", "N. Cyprus",
@@ -298,7 +300,7 @@ export const BEATS: Beat[] = [
     ],
     continents: 5,
     major: true,
-    accent: true,
+    accent: "minor",
   },
   {
     year: 1565,
@@ -346,7 +348,7 @@ export const BEATS: Beat[] = [
     lit: [...SUB_SAHARAN_CHRISTIAN_MAJORITY, "Timor-Leste"],
     stat: { from: 10, to: 697, label: "Christians in sub-Saharan Africa" },
     major: true,
-    accent: true,
+    accent: "major",
   },
   {
     year: 2020,

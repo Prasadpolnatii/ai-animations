@@ -1,9 +1,9 @@
-"""Original soundtrack + sound effects for "How Christianity Moved Across the Map".
+"""Original score for "How Christianity Moved Across the Map" (sound effects: audio/make_sfx.sh, earshot).
 
 Everything is synthesised here (no samples), so the audio is fully owned and reproducible.
 
     python3 -m venv .venv && .venv/bin/pip install numpy scipy
-    .venv/bin/python audio/compose.py          # writes public/audio/*.mp3 / *.wav
+    .venv/bin/python audio/compose.py          # writes public/audio/score.mp3
 
 The score's sections follow the video timeline. TIMING below mirrors src/timeline.ts
 (slot lengths and which beats are major); update both together.
@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import os
 import subprocess
-import sys
 
 import numpy as np
 from scipy.io import wavfile
@@ -361,68 +360,6 @@ def score() -> np.ndarray:
     return np.tanh(mix * 1.4) / np.tanh(1.4) * 0.8
 
 
-# ---------------------------------------------------------------- sound effects
-def sfx_whoosh(variant: int) -> np.ndarray:
-    """Camera-flight whoosh. Variants differ in sweep range, peak position, length and pan
-    direction so 17 flights in a row never sound identical."""
-    r = np.random.default_rng(100 + variant)
-    lo = 380 + 90 * variant  # Hz at the edges of the sweep
-    hi = 2600 + 450 * ((variant * 3) % 4)  # Hz at the peak
-    peak = 0.42 + 0.06 * variant  # where in the sweep it peaks (0..1)
-    dur = 0.8 + 0.07 * variant
-    n = int(dur * SR)
-    t = np.arange(n) / SR
-    x = r.standard_normal(n)
-    out = np.zeros(n)
-    steps = 30
-    for k in range(steps):
-        a, b = k * n // steps, (k + 1) * n // steps
-        p = k / steps
-        shape = np.sin(np.pi * min(1.0, p / (2 * peak))) if p < peak else np.sin(np.pi * (0.5 + 0.5 * (p - peak) / (1 - peak)))
-        fc = lo + (hi - lo) * max(0.0, shape)
-        out[a:b] = bandpass(x, fc * 0.65, fc * 1.35)[a:b]
-    out = lowpass(out, 5500)  # take the hiss off the top
-    e = np.sin(np.pi * t / dur) ** 2
-    sweep = 0.6 if variant % 2 == 0 else -0.6
-    pan = np.linspace(-sweep, sweep, n)
-    return np.stack([out * e * np.cos((pan + 1) * np.pi / 4), out * e * np.sin((pan + 1) * np.pi / 4)], axis=1)
-
-
-def sfx_chime() -> np.ndarray:
-    """Soft, warm bell for turning points (no sharp high 'ding')."""
-    dur = 2.4
-    n = int(dur * SR)
-    t = np.arange(n) / SR
-    f = hz(69)  # A4: lower and rounder than the old D5-B5 chimes
-    x = sum(g * np.sin(2 * np.pi * f * m * t) * np.exp(-t * d) for m, g, d in [(1, 1, 1.6), (2, 0.22, 2.6), (3.01, 0.06, 4.0)])
-    x *= np.minimum(1, t / 0.012)  # gentle attack, no click
-    x = lowpass(x, 1800)
-    return reverb(np.stack([x, x], axis=1), 2.0, 0.4)
-
-
-def sfx_boom() -> np.ndarray:
-    n = int(2.2 * SR)
-    t = np.arange(n) / SR
-    f = 38 + 70 * np.exp(-t * 9)
-    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 1.8)
-    hit = lowpass(rng.standard_normal(n), 1200) * np.exp(-t * 14) * 0.5
-    x = sub + hit
-    return reverb(np.stack([x, x], axis=1), 2.5, 0.25)
-
-
-def sfx_pop() -> np.ndarray:
-    n = int(0.25 * SR)
-    t = np.arange(n) / SR
-    f = 500 + 900 * (1 - np.exp(-t * 40))
-    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 22)
-    return np.stack([x, x], axis=1)
-
-
-def sfx_riser() -> np.ndarray:
-    x = noise_riser(1.8)
-    return reverb(np.stack([x, x], axis=1), 1.2, 0.3)
-
-
 # ---------------------------------------------------------------- write
 def write(name: str, x: np.ndarray, peak: float = 0.89, mp3: bool = False) -> None:
     x = x / (np.max(np.abs(x)) + 1e-9) * peak
@@ -436,12 +373,5 @@ def write(name: str, x: np.ndarray, peak: float = 0.89, mp3: bool = False) -> No
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    if "--sfx-only" not in sys.argv:
-        write("score", score(), peak=0.8, mp3=True)
-    for v in range(4):
-        write(f"whoosh-{v}", sfx_whoosh(v), 0.8)
-    write("chime", sfx_chime(), 0.6)
-    write("boom", sfx_boom(), 0.95)
-    write("pop", sfx_pop(), 0.7)
-    write("riser", sfx_riser(), 0.7)
+    write("score", score(), peak=0.8, mp3=True)
     print("sections:", dict(intro=S_INTRO, holy=S_HOLY, europe=S_EUROPE, glob=S_GLOBAL, africa=S_AFRICA, outro=S_OUTRO))

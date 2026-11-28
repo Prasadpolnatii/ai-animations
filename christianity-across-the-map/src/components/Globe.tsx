@@ -23,17 +23,81 @@ const FLAGGED = COUNTRIES.filter((c) => FLAGS[c.properties.name]);
 const patternId = (name: string) => `flag-${FLAGS[name]}-${name.replace(/[^a-z]/gi, "")}`;
 const FLAG_OPACITY = 0.84; // lets coastlines and terrain read through the flag
 
-// Each flag is fitted to the country's largest landmass, so France's flag sits on France
-// rather than being stretched across French Guiana.
-const MAINLAND = new Map<string, Feature<Polygon>>(
+// ---------- Fitting each flag to its country ----------
+// Every landmass of a country, largest first.
+type Part = { feature: Feature<Polygon>; area: number };
+const PARTS = new Map<string, Part[]>(
   FLAGGED.map((c) => {
     const g = c.geometry;
     const polys: Polygon[] =
       g.type === "MultiPolygon" ? g.coordinates.map((coordinates) => ({ type: "Polygon", coordinates })) : [g as Polygon];
-    const biggest = polys.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a));
-    return [c.properties.name, { type: "Feature", properties: {}, geometry: biggest }];
+    const parts = polys
+      .map((geometry) => ({ feature: { type: "Feature" as const, properties: {}, geometry }, area: geoArea(geometry) }))
+      .sort((a, b) => b.area - a.area);
+    return [c.properties.name, parts];
   }),
 );
+
+type Box = { x0: number; y0: number; x1: number; y1: number };
+type FlagGroup = { id: string; d: string; fit: { x: number; y: number; w: number; h: number } };
+const FLAG_ASPECT = 4 / 3; // flag-icons 4x3 artwork
+const MAX_STRETCH = 1.8; // a flag may stretch this much to fit a country's shape; beyond that it is cropped
+
+const toBox = ([[x0, y0], [x1, y1]]: [[number, number], [number, number]]): Box | null =>
+  Number.isFinite(x0) && x1 - x0 > 0.5 && y1 - y0 > 0.5 ? { x0, y0, x1, y1 } : null;
+
+// The flag's box: covers the shape, stretched by at most MAX_STRETCH, so the whole design shows.
+const fitFlag = (b: Box) => {
+  const w = b.x1 - b.x0;
+  const h = b.y1 - b.y0;
+  const aspect = Math.min(Math.max(w / h, FLAG_ASPECT / MAX_STRETCH), FLAG_ASPECT * MAX_STRETCH);
+  const fw = w / h > aspect ? w : h * aspect;
+  const fh = w / h > aspect ? w / aspect : h;
+  return { x: b.x0 + (w - fw) / 2, y: b.y0 + (h - fh) / 2, w: fw, h: fh };
+};
+
+// Split a country into flag groups for this frame. Small landmasses next to the mainland
+// (Sicily, Corsica, Crete, Kaliningrad) share the mainland's flag; separate or large ones
+// (Alaska, Mindanao, Hawaii, French Guiana) get a complete flag of their own, so no island
+// ever shows a stray stripe from a neighbouring tile.
+const flagGroups = (name: string, path: ReturnType<typeof geoPath>): FlagGroup[] => {
+  const parts = PARTS.get(name)!;
+  const visible = parts
+    .map((p, i) => ({ i, p, box: toBox(path.bounds(p.feature)) }))
+    .filter((v): v is { i: number; p: Part; box: Box } => v.box !== null);
+  if (visible.length === 0) return [];
+  const main = visible[0];
+  const reach = 0.25 * Math.max(main.box.x1 - main.box.x0, main.box.y1 - main.box.y0) + 12;
+  const cluster = [main];
+  const own: typeof visible = [];
+  const union = { ...main.box };
+  for (const v of visible.slice(1)) {
+    const near =
+      v.box.x1 >= main.box.x0 - reach &&
+      v.box.x0 <= main.box.x1 + reach &&
+      v.box.y1 >= main.box.y0 - reach &&
+      v.box.y0 <= main.box.y1 + reach;
+    const big = v.p.area >= 0.15 * main.p.area;
+    const seen = Math.max(v.box.x1 - v.box.x0, v.box.y1 - v.box.y0) >= 6;
+    if (near && !big) {
+      cluster.push(v);
+      union.x0 = Math.min(union.x0, v.box.x0);
+      union.y0 = Math.min(union.y0, v.box.y0);
+      union.x1 = Math.max(union.x1, v.box.x1);
+      union.y1 = Math.max(union.y1, v.box.y1);
+    } else if (seen) {
+      own.push(v);
+    } else {
+      cluster.push(v); // too small to read a flag on: shares the mainland's
+    }
+  }
+  const multi = { type: "MultiPolygon" as const, coordinates: cluster.map((v) => v.p.feature.geometry.coordinates) };
+  const base = patternId(name);
+  return [
+    { id: `${base}-main`, d: path(multi) ?? "", fit: fitFlag(union) },
+    ...own.map((v) => ({ id: `${base}-p${v.i}`, d: path(v.p.feature) ?? "", fit: fitFlag(v.box) })),
+  ];
+};
 
 export const GLOBE_CX = WIDTH / 2;
 export const GLOBE_CY = 1210;
@@ -148,6 +212,13 @@ export const Globe: React.FC = () => {
   const visible = (p: LonLat) => geoDistance(p, center) < Math.PI / 2 - 0.02;
   const currentIndex = SCHEDULE.findIndex((s) => s.next > frame);
 
+  // Flag groups for every country currently showing its flag
+  const groups = new Map<string, FlagGroup[]>();
+  for (const c of FLAGGED) {
+    const { lit, faded } = countryState(c.properties.name, frame);
+    if (lit > 0 || faded > 0) groups.set(c.properties.name, flagGroups(c.properties.name, path));
+  }
+
   // Dots + label candidates
   const dots: { key: string; x: number; y: number; pop: number; ring: number; opacity: number }[] = [];
   const labelCandidates: Omit<Label, "x" | "y">[] = [];
@@ -198,29 +269,13 @@ export const Globe: React.FC = () => {
           <filter id="desaturate">
             <feColorMatrix type="saturate" values="0.1" />
           </filter>
-          {FLAGGED.map((c) => {
-            // Patterns stay mounted every frame (so images never re-decode); only the box moves.
-            const [[x0, y0], [x1, y1]] = path.bounds(MAINLAND.get(c.properties.name)!);
-            const ok = Number.isFinite(x0) && x1 - x0 > 0.5 && y1 - y0 > 0.5;
-            return (
-              <pattern
-                key={c.properties.name}
-                id={patternId(c.properties.name)}
-                patternUnits="userSpaceOnUse"
-                x={ok ? x0 : 0}
-                y={ok ? y0 : 0}
-                width={ok ? x1 - x0 : 1}
-                height={ok ? y1 - y0 : 1}
-              >
-                <image
-                  href={flagUrl(FLAGS[c.properties.name])}
-                  width={ok ? x1 - x0 : 1}
-                  height={ok ? y1 - y0 : 1}
-                  preserveAspectRatio="xMidYMid slice"
-                />
+          {[...groups.entries()].flatMap(([name, gs]) =>
+            gs.map((g) => (
+              <pattern key={g.id} id={g.id} patternUnits="userSpaceOnUse" x={g.fit.x} y={g.fit.y} width={g.fit.w} height={g.fit.h}>
+                <image href={flagUrl(FLAGS[name])} width={g.fit.w} height={g.fit.h} preserveAspectRatio="none" />
               </pattern>
-            );
-          })}
+            )),
+          )}
         </defs>
 
         <path d={path(GRATICULE) ?? ""} fill="none" stroke="#ffffff" strokeOpacity={0.05} strokeWidth={1} />
@@ -230,16 +285,18 @@ export const Globe: React.FC = () => {
           if (!d) return null;
           const name = c.properties.name;
           const { lit, faded, flash } = countryState(name, frame);
-          const flag = FLAGS[name] ? `url(#${patternId(name)})` : null;
+          const gs = groups.get(name) ?? [];
           return (
             <g key={name + (c.id ?? "")}>
-              {flag && lit > 0 && faded < 1 ? (
-                <path d={d} fill={flag} opacity={FLAG_OPACITY * lit * (1 - faded)} />
-              ) : null}
-              {flag && faded > 0 ? (
+              {lit > 0 && faded < 1
+                ? gs.map((g) => <path key={g.id} d={g.d} fill={`url(#${g.id})`} opacity={FLAG_OPACITY * lit * (1 - faded)} />)
+                : null}
+              {faded > 0 ? (
                 <>
                   {/* Dark, desaturated flag: once Christian, later Muslim-majority */}
-                  <path d={d} fill={flag} filter="url(#desaturate)" opacity={0.8 * faded} />
+                  {gs.map((g) => (
+                    <path key={g.id} d={g.d} fill={`url(#${g.id})`} filter="url(#desaturate)" opacity={0.8 * faded} />
+                  ))}
                   <path d={d} fill="#0b0d17" opacity={0.55 * faded} />
                 </>
               ) : null}
