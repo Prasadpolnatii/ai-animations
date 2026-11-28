@@ -1,7 +1,7 @@
 # Where the 12 Apostles Went
 
 Part 2 of the series, after [How Christianity Moved Across the Map](../christianity-across-the-map/).
-A 69-second vertical (1080×1920, 30 fps) Remotion Short, narrated.
+A 70-second vertical (1080×1920, 30 fps) Remotion Short, narrated.
 
 From Jerusalem, twelve gold routes fan out across the NASA Blue Marble globe. The camera then
 **glides from one apostle's destination to the next** in one continuous, wide move: a smooth
