@@ -8,7 +8,7 @@ import { GOLD } from "./timeline";
 // twelve routes fanned out from Jerusalem), with the hook on top. Render at 4K with --scale=2:
 //   npx remotion still Thumbnail     out/thumbnail-4k-vertical.png --scale=2
 //   npx remotion still ThumbnailWide out/thumbnail-4k-wide.png     --scale=2
-const FREEZE = 1440; // map-scene frame: the finale, all twelve routes drawn from Jerusalem
+const FREEZE = 1530; // map-scene frame: the finale, all twelve routes drawn from Jerusalem
 
 const FrozenGlobe: React.FC = () => (
   <Sequence from={-FREEZE} layout="absolute-fill">

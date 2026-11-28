@@ -1,0 +1,98 @@
+{
+ "intro": {
+  "beat": null,
+  "seconds": 3.051,
+  "speed": 1.15,
+  "text": "Twelve ordinary men. One room. Three continents."
+ },
+ "b00": {
+  "beat": 0,
+  "seconds": 3.904,
+  "speed": 1.0,
+  "text": "Jesus told them: go into all the world. So where did they go?"
+ },
+ "b01": {
+  "beat": 1,
+  "seconds": 3.435,
+  "speed": 1.05,
+  "text": "James died first: Jerusalem, AD 44."
+ },
+ "b02": {
+  "beat": 2,
+  "seconds": 1.984,
+  "speed": 1.0,
+  "text": "Peter reached Rome, says tradition."
+ },
+ "b03": {
+  "beat": 3,
+  "seconds": 2.027,
+  "speed": 1.0,
+  "text": "Andrew: the Black Sea, then Greece."
+ },
+ "b04": {
+  "beat": 4,
+  "seconds": 2.603,
+  "speed": 1.0,
+  "text": "John: exiled to Patmos, died old."
+ },
+ "b05": {
+  "beat": 5,
+  "seconds": 2.859,
+  "speed": 1.0,
+  "text": "Philip: Hierapolis, where his tomb may lie."
+ },
+ "b06": {
+  "beat": 6,
+  "seconds": 3.264,
+  "speed": 1.0,
+  "text": "Bartholomew founded Armenia's church, they say."
+ },
+ "b07": {
+  "beat": 7,
+  "seconds": 2.667,
+  "speed": 1.0,
+  "text": "Thaddeus went to Edessa, then Armenia."
+ },
+ "b08": {
+  "beat": 8,
+  "seconds": 2.667,
+  "speed": 1.0,
+  "text": "Simon, a late tradition says: Persia."
+ },
+ "b09": {
+  "beat": 9,
+  "seconds": 2.837,
+  "speed": 1.0,
+  "text": "Matthias, who replaced Judas: Georgia."
+ },
+ "b10": {
+  "beat": 10,
+  "seconds": 3.797,
+  "speed": 1.1,
+  "text": "Thomas, tradition says, reached India in AD 52."
+ },
+ "b11": {
+  "beat": 11,
+  "seconds": 2.432,
+  "speed": 1.0,
+  "text": "Matthew, some say, reached Ethiopia."
+ },
+ "b12": {
+  "beat": 12,
+  "seconds": 2.859,
+  "speed": 1.0,
+  "text": "James, son of Alphaeus? We barely know."
+ },
+ "b13": {
+  "beat": 13,
+  "seconds": 3.221,
+  "speed": 1.0,
+  "text": "Twelve roads. Three continents. One lifetime."
+ },
+ "outro": {
+  "beat": null,
+  "seconds": 6.549,
+  "speed": 1.0,
+  "text": "From twelve ordinary men, to two point three billion Christians today. Which journey surprised you?"
+ }
+}

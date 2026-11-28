@@ -8,7 +8,7 @@ import world from "world-atlas/countries-50m.json";
 import type { LonLat } from "../data";
 import flagCodes from "../flagCodes.json";
 import { display } from "../fonts";
-import { GOLD, HEIGHT, SCHEDULE, WIDTH, countryState, viewAt } from "../timeline";
+import { GOLD, HEIGHT, SCHEDULE, WIDTH, countryState, segmentEndFrame, segmentProgress, viewAt } from "../timeline";
 import { SatelliteGlobe } from "./SatelliteGlobe";
 
 const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
@@ -231,7 +231,7 @@ export const Globe: React.FC = () => {
   const labelCandidates: Omit<Label, "x" | "y">[] = [];
   SCHEDULE.forEach((b, j) =>
     (b.places ?? []).forEach((p, k) => {
-      const start = b.birth + (b.path ? k * 18 : 2 + k * 6);
+      const start = b.journey ? segmentEndFrame(b, k) : b.birth + (b.path ? k * 18 : 2 + k * 6);
       if (frame < start || !visible(p.at)) return;
       const xy = projection(p.at);
       if (!xy) return;
@@ -322,9 +322,10 @@ export const Globe: React.FC = () => {
         {/* Route arcs, shown during their own beat */}
         {SCHEDULE.map((b) =>
           (b.arcs ?? []).map(([a, z], k) => {
+            // A journey draws its route in step with the riding camera; others draw on their own.
             const start = b.birth - 8 + k * (b.arcStagger ?? 10);
-            if (frame < start) return null;
-            const t = interpolate(frame, [start, start + 22], [0, 1], clamp);
+            const t = b.journey ? segmentProgress(b, frame)[k] : frame < start ? 0 : interpolate(frame, [start, start + 22], [0, 1], clamp);
+            if (t <= 0) return null;
             const opacity = interpolate(frame, [b.next - 10, b.next + 4], [1, 0], clamp);
             if (opacity <= 0) return null;
             const d = path(arcLine(a, z, t)) ?? "";

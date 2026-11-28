@@ -25,10 +25,10 @@ rng = np.random.default_rng(7)
 # ---------------------------------------------------------------- timing (mirrors src/timeline.ts)
 FPS = 30
 OFFSET = 84  # TIMELINE_OFFSET
-TRAVEL, SLOT, MAJOR_SLOT = 20, 98, 120
+TRAVEL, SLOT, MAJOR_SLOT = 20, 108, 120
 MAJORS = {0, 10, 13}  # the commission, Thomas, the finale
 N_BEATS = 14
-TOTAL = 60.0
+TOTAL = 63.1  # TOTAL_FRAMES / FPS (1892 / 30)
 
 
 def beat_births() -> list[float]:

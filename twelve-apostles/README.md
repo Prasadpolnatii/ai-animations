@@ -1,10 +1,12 @@
 # Where the 12 Apostles Went
 
 Part 2 of the series, after [How Christianity Moved Across the Map](../christianity-across-the-map/).
-A 60-second vertical (1080×1920, 30 fps) Remotion Short.
+A 63-second vertical (1080×1920, 30 fps) Remotion Short, narrated.
 
 From Jerusalem, twelve gold routes fan out across the NASA Blue Marble globe. The camera then
-follows each apostle in turn: a name card that says whether the claim is scripture or tradition, a
+**rides each apostle's journey**. It glides to Jerusalem, then follows the head of the gold route as
+it draws, across the sea or the desert, until it reaches the destination, and settles. Each
+apostle gets a name card that says whether the claim is scripture or tradition, a
 route, a labelled destination, and that country's flag lighting up. A header counts "N of 12
 apostles" and the continents reached (3). The finale fans all twelve routes out at once, and the
 outro returns to Part 1's payoff: 2.3 billion Christians today.
@@ -17,7 +19,9 @@ synthesised score and the Earshot sound kit. See that project's README for how e
 ```bash
 npm i
 npm run dev                                          # Remotion Studio
-npx remotion render TwelveApostles out/twelve-apostles.mp4
+# preview (half resolution) and final, each mastered to -15 LUFS / -1.5 dBTP
+npx remotion render TwelveApostles out/preview-raw.mp4 --scale=0.5 && bash scripts/master.sh out/preview-raw.mp4 out/twelve-apostles-PREVIEW.mp4
+npx remotion render TwelveApostles out/raw.mp4 && bash scripts/master.sh out/raw.mp4 out/twelve-apostles.mp4
 npx remotion still Thumbnail     out/thumbnail-4k-vertical.png --scale=2
 npx remotion still ThumbnailWide out/thumbnail-4k-wide.png     --scale=2
 ```
@@ -27,10 +31,24 @@ npx remotion still ThumbnailWide out/thumbnail-4k-wide.png     --scale=2
 | What | Where |
 | --- | --- |
 | Beats: card text, camera, routes, places, flags, which beats are accents | `src/data.ts` |
-| Pacing (98-frame beats, 120 for the commission, Thomas and the finale) | `src/timeline.ts` |
+| Pacing (108-frame beats, 120 for the commission, Thomas and the finale) | `src/timeline.ts` |
 | Score sections (Holy Land → West → East → Africa → finale → outro) | `audio/compose.py` (mirrors the timing) |
 | Sound-effect placement and levels | `src/components/Soundtrack.tsx` (kit: `public/audio/sfx/`, made by Part 1's `audio/make_sfx.sh`) |
 | Thumbnail hook text | `src/Thumbnail.tsx` → `HOOK` |
+| The riding camera (travel → journey → settle → hold), route-length zoom | `src/timeline.ts` (`viewAt`, `rideRadius`); per-beat length: `journey` in `src/data.ts` |
+| Narration script and voice | `audio/make_vo.py` (Kokoro-82M via `hyperframes tts`, voice `am_michael`), then `audio/level_vo.py` |
+| Narration placement, score ducking under the voice | `src/components/Soundtrack.tsx` |
+| Mastering (limiter + EBU R128 loudness) | `scripts/master.sh` |
+
+## Narration
+
+Kokoro-82M (Apache-2.0, free for commercial use), voice `am_michael`, chosen by listening with
+earshot: it ranked first for "calm, deep male documentary narrator" and read as natural speech.
+`make_vo.py` fits every line to its beat's window, speeding up by at most 1.15× and otherwise
+asking for a shorter line. `level_vo.py` compresses the voice gently (4:1) and levels every line
+to the same loudness with a peak limiter. The score ducks 12 dB under the voice, so narration sits
+about 9 dB over the music. Lines that state traditions say so aloud ("tradition says", "some say",
+"a late tradition says").
 
 ## Sources
 

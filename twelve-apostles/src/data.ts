@@ -25,6 +25,7 @@ export type Beat = {
   places?: Place[];
   continents?: number; // continents reached so far (shown in the header)
   apostle?: boolean; // counts towards "N of 12 apostles"
+  journey?: number; // frames: the camera rides along the route from its origin to the destination
   major?: boolean; // holds longer on screen
   // Turning point: gets the warm bloom (in the score's key at that moment) + sub-boom.
   accent?: "major" | "minor";
@@ -109,6 +110,7 @@ export const BEATS: Beat[] = [
     ],
     continents: 2,
     apostle: true,
+    journey: 40,
     accent: "minor",
   },
   {
@@ -127,6 +129,7 @@ export const BEATS: Beat[] = [
       { name: "Patras", at: P.patras, side: "left" },
     ],
     apostle: true,
+    journey: 40,
   },
   {
     year: 95,
@@ -144,6 +147,7 @@ export const BEATS: Beat[] = [
       { name: "Ephesus", at: P.ephesus },
     ],
     apostle: true,
+    journey: 40,
   },
   {
     year: 80,
@@ -154,6 +158,7 @@ export const BEATS: Beat[] = [
     arcs: [[J, P.hierapolis]],
     places: [{ name: "Hierapolis", at: P.hierapolis }],
     apostle: true,
+    journey: 40,
   },
   {
     year: 60,
@@ -165,6 +170,7 @@ export const BEATS: Beat[] = [
     arcs: [[J, P.armenia]],
     places: [{ name: "Armenia", at: P.armenia, side: "left" }],
     apostle: true,
+    journey: 40,
   },
   {
     year: 60,
@@ -178,6 +184,7 @@ export const BEATS: Beat[] = [
     ],
     places: [{ name: "Edessa", at: P.edessa }],
     apostle: true,
+    journey: 40,
   },
   {
     year: 65,
@@ -189,6 +196,7 @@ export const BEATS: Beat[] = [
     arcs: [[J, P.persia]],
     places: [{ name: "Persia", at: P.persia }],
     apostle: true,
+    journey: 40,
   },
   {
     year: 80,
@@ -200,6 +208,7 @@ export const BEATS: Beat[] = [
     arcs: [[J, P.gonio]],
     places: [{ name: "Gonio", at: P.gonio, side: "left" }],
     apostle: true,
+    journey: 40,
   },
   {
     year: 52,
@@ -218,6 +227,7 @@ export const BEATS: Beat[] = [
       { name: "Chennai", at: P.mylapore },
     ],
     apostle: true,
+    journey: 55,
     major: true,
     accent: "major",
   },
@@ -232,6 +242,7 @@ export const BEATS: Beat[] = [
     places: [{ name: "Ethiopia", at: P.ethiopia }],
     continents: 3,
     apostle: true,
+    journey: 40,
     accent: "major",
   },
   {
@@ -244,6 +255,7 @@ export const BEATS: Beat[] = [
     arcs: [[J, P.ostrakine]],
     places: [{ name: "Egypt", at: P.ostrakine, side: "left" }],
     apostle: true,
+    journey: 40,
   },
   {
     year: 100,

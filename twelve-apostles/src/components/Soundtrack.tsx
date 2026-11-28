@@ -1,25 +1,52 @@
 import { Audio } from "@remotion/media";
 import React from "react";
 import { Sequence, interpolate, staticFile } from "remotion";
+import narration from "../narration.json";
 import { FPS, OUTRO_START, SCHEDULE, TIMELINE_OFFSET } from "../timeline";
 
 // Score: original, synthesised by audio/compose.py.
-// Sound effects: a documentary kit made with earshot (audio/make_sfx.sh), chosen by listening.
+// Sound effects: a documentary kit made with earshot (Part 1's audio/make_sfx.sh).
+// Narration: Kokoro-82M, voice am_michael (audio/make_vo.py).
 
-// The score runs on the full video's clock (frame 0 = start of the intro).
-// It ducks about 4 dB while the finale bloom rings, so the bloom is heard over the outro choir.
+type Line = { beat: number | null; seconds: number };
+const LINES = narration as Record<string, Line>;
+
+// When each narration line plays, on the full video's clock (frame 0 = start of the intro)
+const VO_LEAD = 3; // frames after its beat begins
+export const VO_CUES = Object.entries(LINES).map(([id, l]) => {
+  const from =
+    id === "intro"
+      ? 1
+      : id === "outro"
+        ? TIMELINE_OFFSET + OUTRO_START + 6
+        : TIMELINE_OFFSET + SCHEDULE[l.beat as number].birth + VO_LEAD;
+  return { id, from, frames: Math.ceil(l.seconds * FPS) };
+});
+
 const FINALE_BLOOM = OUTRO_START + 60; // map-scene frame: the 2.3 billion count lands
-const DUCK = TIMELINE_OFFSET + FINALE_BLOOM; // the same moment on the score's clock
+
+// The score dips under the voice (and under the finale bloom) with short ramps.
+const RAMP = 6;
+const duck = (f: number) => {
+  const under = [...VO_CUES.map((c) => [c.from, c.from + c.frames]), [TIMELINE_OFFSET + FINALE_BLOOM, TIMELINE_OFFSET + FINALE_BLOOM + 75]];
+  let d = 0;
+  for (const [a, b] of under) {
+    d = Math.max(d, interpolate(f, [a - RAMP, a, b, b + RAMP * 2], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  }
+  return d;
+};
 export const Score: React.FC = () => (
-  <Audio
-    src={staticFile("audio/score.mp3")}
-    volume={(f) =>
-      interpolate(f, [DUCK - 6, DUCK + 2, DUCK + 75, DUCK + 105], [0.82, 0.5, 0.5, 0.82], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      })
-    }
-  />
+  <Audio src={staticFile("audio/score.mp3")} volume={(f) => 0.82 - 0.62 * duck(f)} />
+);
+
+export const Narration: React.FC = () => (
+  <>
+    {VO_CUES.map((c) => (
+      <Sequence key={c.id} name={`vo ${c.id}`} from={c.from} durationInFrames={c.frames + 4} layout="none">
+        <Audio src={staticFile(`audio/vo/${c.id}.wav`)} volume={1} />
+      </Sequence>
+    ))}
+  </>
 );
 
 const Sfx: React.FC<{ file: string; from: number; seconds: number; volume: number }> = ({ file, from, seconds, volume }) => (
@@ -28,16 +55,15 @@ const Sfx: React.FC<{ file: string; from: number; seconds: number; volume: numbe
   </Sequence>
 );
 
-// Four takes of a deep, soft swell of air. `peak` is where each is loudest, so it can be
-// started early and peak as the camera lands. On average about 5 dB under the previous
-// whoosh; per take, balanced so each landing sits equally far (about 14 dB) under the score.
+// Four takes of a deep, soft swell of air; `peak` is where each is loudest, so it lands on the
+// arrival. Balanced so each landing sits about equally far under the score.
 const FLIGHTS = [
   { file: "flight-1", seconds: 1.49, peak: 0.91, volume: 0.143 },
   { file: "flight-2", seconds: 2.11, peak: 0.54, volume: 0.219 },
   { file: "flight-3", seconds: 1.48, peak: 1.02, volume: 0.202 },
   { file: "flight-4", seconds: 1.54, peak: 0.6, volume: 0.234 },
 ];
-const LAND_BEFORE = 0.08; // the swell peaks just before the arrival frame
+const LAND_BEFORE = 0.08;
 const BOOMS = ["boom-1", "boom-2", "boom-3"];
 
 // Sound effects on the map scene's clock, derived from the same schedule as the visuals.
@@ -48,31 +74,27 @@ export const MapSfx: React.FC = () => {
       {SCHEDULE.map((b, i) => {
         const flight = FLIGHTS[(i - 1) % FLIGHTS.length];
         const boom = b.accent ? BOOMS[accentCount++ % BOOMS.length] : null;
-        // Kept under the score's own taiko hits, which often land on the same beat.
-        const boomVolume = 0.4;
         return (
           <React.Fragment key={b.index}>
             {i > 0 ? (
               <Sfx
                 file={flight.file}
-                from={Math.round(b.birth - (flight.peak + LAND_BEFORE) * FPS)}
+                from={Math.round(b.arrive - (flight.peak + LAND_BEFORE) * FPS)}
                 seconds={flight.seconds}
                 volume={flight.volume}
               />
             ) : null}
             {b.accent && boom ? (
               <>
-                <Sfx file={boom} from={b.birth} seconds={3.6} volume={boomVolume} />
-                <Sfx file={`bloom-${b.accent}`} from={b.birth} seconds={4.2} volume={0.39} />
+                <Sfx file={boom} from={b.arrive} seconds={3.6} volume={0.4} />
+                <Sfx file={`bloom-${b.accent}`} from={b.arrive} seconds={4.2} volume={0.39} />
               </>
             ) : null}
           </React.Fragment>
         );
       })}
-      {/* The 2.3 billion finale: a breath of air into a wide, dark hit, then the bloom as the count lands */}
       <Sfx file="rise" from={OUTRO_START - Math.round(1.45 * FPS)} seconds={1.5} volume={0.55} />
       <Sfx file="finale-hit" from={OUTRO_START} seconds={4.5} volume={0.5} />
-      {/* full level, with the score ducked under it (see Score) */}
       <Sfx file="bloom-major" from={FINALE_BLOOM} seconds={4.2} volume={1} />
     </>
   );
