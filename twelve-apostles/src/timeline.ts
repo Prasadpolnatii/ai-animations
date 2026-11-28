@@ -18,7 +18,8 @@ const vo = narration as Record<string, { beat: number | null; seconds: number }>
 const voFrames = (id: string) => Math.ceil((vo[id]?.seconds ?? 0) * FPS);
 
 // The intro runs until its line has been said (and the next can start cleanly).
-export const TIMELINE_OFFSET = Math.max(84, 1 + voFrames("intro") + 8 - 10 - VO_LEAD);
+// The intro text leaves once its line has been said; then the map is revealed (no text on text).
+export const TIMELINE_OFFSET = Math.max(84, 1 + voFrames("intro") + 18 - 10 - VO_LEAD);
 export const INTRO_FRAMES = TIMELINE_OFFSET + 12; // the map fades in under the end of the intro
 
 // birth: the beat starts (card in, route starts drawing from Jerusalem). arrive: the route reaches

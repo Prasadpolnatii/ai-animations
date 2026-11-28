@@ -5,6 +5,11 @@ import { display } from "../fonts";
 export const Intro: React.FC = () => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
+  // The text is gone before the map (header, first card) starts showing through.
+  const textOut = interpolate(frame, [durationInFrames - 24, durationInFrames - 13], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <AbsoluteFill
@@ -31,7 +36,7 @@ export const Intro: React.FC = () => {
           fontSize: 118,
           lineHeight: 1,
           color: "#fff1c9",
-          opacity: interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          opacity: textOut * interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           scale: interpolate(frame, [0, 14], [1.3, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -48,7 +53,7 @@ export const Intro: React.FC = () => {
           fontSize: 110,
           lineHeight: 1.05,
           color: "#ffffff",
-          opacity: interpolate(frame, [22, 32], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          opacity: textOut * interpolate(frame, [22, 32], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           scale: interpolate(frame, [22, 36], [1.3, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -65,7 +70,7 @@ export const Intro: React.FC = () => {
           fontSize: 110,
           lineHeight: 1.05,
           color: "#ffc93c",
-          opacity: interpolate(frame, [44, 54], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          opacity: textOut * interpolate(frame, [44, 54], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           scale: interpolate(frame, [44, 58], [1.3, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

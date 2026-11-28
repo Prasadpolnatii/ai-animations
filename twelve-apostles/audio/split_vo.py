@@ -40,6 +40,9 @@ LINES = [
     ("outro", None, "from", "From twelve ordinary men, to two point three billion Christians today. Which journey surprised you?"),
 ]
 
+# Per-line tail trims (seconds cut, fade-out seconds): b05 ended on a clipped breath.
+TAIL_TRIM = {"b05": (0.12, 0.03)}
+
 
 def main(wav: str, transcript: str) -> None:
     d = json.load(open(transcript))
@@ -71,6 +74,11 @@ def main(wav: str, transcript: str) -> None:
         f = int(0.008 * sr)
         seg[:f] *= np.linspace(0, 1, f)
         seg[-f:] *= np.linspace(1, 0, f)
+        if lid in TAIL_TRIM:
+            cut, fade = TAIL_TRIM[lid]
+            seg = seg[: len(seg) - int(cut * sr)]
+            n = int(fade * sr)
+            seg[-n:] *= np.linspace(1, 0, n)
         sf.write(os.path.join(out, f"{lid}.wav"), seg, sr, subtype="PCM_16")
         meta[lid] = {"beat": beat, "seconds": round(len(seg) / sr, 3), "speed": 1.0, "text": text, "voice": "ElevenLabs v4"}
         print(f"{lid:6s} {len(seg) / sr:5.2f}s  {' '.join(w[0] for w in words[wi:wj + 1])}")

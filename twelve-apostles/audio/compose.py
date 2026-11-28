@@ -39,7 +39,7 @@ def _vo_frames(lid: str) -> int:
     return math.ceil(_VO.get(lid, {}).get("seconds", 0) * FPS)
 
 
-OFFSET = max(84, 1 + _vo_frames("intro") + 8 - 10 - VO_LEAD)  # TIMELINE_OFFSET
+OFFSET = max(84, 1 + _vo_frames("intro") + 18 - 10 - VO_LEAD)  # TIMELINE_OFFSET
 
 
 def _slot(i: int) -> int:

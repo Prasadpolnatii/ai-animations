@@ -455,7 +455,8 @@ export const Globe: React.FC = () => {
 
       {liftD && liftCountry ? <LiftedCountry name={liftCountry.properties.name} d={liftD} path={path} lift={lift} /> : null}
 
-      <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
+      {/* Routes, dots and city pills always sit above the lifted country (z 2 over z 1). */}
+      <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0, zIndex: 2 }}>
         {/* Route arcs, shown during their own beat */}
         {SCHEDULE.map((b) =>
           (b.arcs ?? []).map(([a, z], k) => {
@@ -512,7 +513,7 @@ export const Globe: React.FC = () => {
               height={PILL_H}
               rx={PILL_H / 2}
               fill="#0b1026"
-              fillOpacity={0.78}
+              fillOpacity={0.95}
               stroke={GOLD}
               strokeOpacity={0.55}
               strokeWidth={1.5}
@@ -558,7 +559,7 @@ const LiftedCountry: React.FC<{ name: string; d: string; path: ReturnType<typeof
   const steps = Array.from({ length: LIFT_DEPTH }, (_, i) => LIFT_DEPTH - i);
   return (
     <>
-      <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
+      <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0, zIndex: 1 }}>
         <defs>
           <filter id="lift-shadow" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation={8 + 6 * shown} />
@@ -576,6 +577,7 @@ const LiftedCountry: React.FC<{ name: string; d: string; path: ReturnType<typeof
         style={{
           position: "absolute",
           inset: 0,
+          zIndex: 1,
           transformOrigin: `${ox}px ${oy}px`,
           transform: `perspective(1600px) translateY(${-LIFT_RISE * lift}px) rotateX(${LIFT_TILT * lift}deg) scale(${1 + LIFT_SCALE * lift})`,
         }}

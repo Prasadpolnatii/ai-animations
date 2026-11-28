@@ -93,9 +93,10 @@ export const BeatCards: React.FC = () => {
   return (
     <>
       {SCHEDULE.map((b) => {
-        if (frame < b.birth - 6 || frame > b.next) return null;
-        const enter = interpolate(frame, [b.birth - 6, b.birth + 10], [0, 1], { ...clamp, easing: easeOut });
-        const exit = interpolate(frame, [b.next - 10, b.next - 2], [0, 1], clamp);
+        // Cards never overlap: the outgoing card is gone by next - 5, the incoming one starts at birth - 4.
+        if (frame < b.birth - 4 || frame > b.next) return null;
+        const enter = interpolate(frame, [b.birth - 4, b.birth + 10], [0, 1], { ...clamp, easing: easeOut });
+        const exit = interpolate(frame, [b.next - 14, b.next - 5], [0, 1], clamp);
         return (
           <div
             key={b.index}
