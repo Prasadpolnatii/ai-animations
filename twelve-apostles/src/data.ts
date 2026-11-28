@@ -25,7 +25,9 @@ export type Beat = {
   places?: Place[];
   continents?: number; // continents reached so far (shown in the header)
   apostle?: boolean; // counts towards "N of 12 apostles"
-  journey?: number; // frames: the camera rides along the route from its origin to the destination
+  journey?: number; // frames for the gold route to draw from Jerusalem to the destination
+  pop?: string; // country that lifts off the globe on arrival (Natural Earth name)
+  sticker?: string; // apostle sticker (public/stickers/<name>.png), shown beside the destination
   major?: boolean; // holds longer on screen
   // Turning point: gets the warm bloom (in the score's key at that moment) + sub-boom.
   accent?: "major" | "minor";
@@ -92,6 +94,7 @@ export const BEATS: Beat[] = [
     view: { lon: 35.2, lat: 31.8, radius: 2600 },
     places: [{ name: "Jerusalem", at: J }],
     apostle: true,
+    sticker: "james-zebedee",
   },
   {
     year: 64,
@@ -110,6 +113,8 @@ export const BEATS: Beat[] = [
     ],
     continents: 2,
     apostle: true,
+    pop: "Italy",
+    sticker: "peter",
     journey: 40,
     accent: "minor",
   },
@@ -129,6 +134,8 @@ export const BEATS: Beat[] = [
       { name: "Patras", at: P.patras, side: "left" },
     ],
     apostle: true,
+    pop: "Greece",
+    sticker: "andrew",
     journey: 40,
   },
   {
@@ -147,6 +154,8 @@ export const BEATS: Beat[] = [
       { name: "Ephesus", at: P.ephesus },
     ],
     apostle: true,
+    pop: "Turkey",
+    sticker: "john",
     journey: 40,
   },
   {
@@ -158,6 +167,8 @@ export const BEATS: Beat[] = [
     arcs: [[J, P.hierapolis]],
     places: [{ name: "Hierapolis", at: P.hierapolis }],
     apostle: true,
+    pop: "Turkey",
+    sticker: "philip",
     journey: 40,
   },
   {
@@ -170,6 +181,8 @@ export const BEATS: Beat[] = [
     arcs: [[J, P.armenia]],
     places: [{ name: "Armenia", at: P.armenia, side: "left" }],
     apostle: true,
+    pop: "Armenia",
+    sticker: "bartholomew",
     journey: 40,
   },
   {
@@ -184,6 +197,8 @@ export const BEATS: Beat[] = [
     ],
     places: [{ name: "Edessa", at: P.edessa }],
     apostle: true,
+    pop: "Turkey",
+    sticker: "thaddeus",
     journey: 40,
   },
   {
@@ -196,6 +211,8 @@ export const BEATS: Beat[] = [
     arcs: [[J, P.persia]],
     places: [{ name: "Persia", at: P.persia }],
     apostle: true,
+    pop: "Iran",
+    sticker: "simon",
     journey: 40,
   },
   {
@@ -208,6 +225,8 @@ export const BEATS: Beat[] = [
     arcs: [[J, P.gonio]],
     places: [{ name: "Gonio", at: P.gonio, side: "left" }],
     apostle: true,
+    pop: "Georgia",
+    sticker: "matthias",
     journey: 40,
   },
   {
@@ -227,6 +246,8 @@ export const BEATS: Beat[] = [
       { name: "Chennai", at: P.mylapore },
     ],
     apostle: true,
+    pop: "India",
+    sticker: "thomas",
     journey: 55,
     major: true,
     accent: "major",
@@ -242,6 +263,8 @@ export const BEATS: Beat[] = [
     places: [{ name: "Ethiopia", at: P.ethiopia }],
     continents: 3,
     apostle: true,
+    pop: "Ethiopia",
+    sticker: "matthew",
     journey: 40,
     accent: "major",
   },
@@ -255,6 +278,8 @@ export const BEATS: Beat[] = [
     arcs: [[J, P.ostrakine]],
     places: [{ name: "Egypt", at: P.ostrakine, side: "left" }],
     apostle: true,
+    pop: "Egypt",
+    sticker: "james-alphaeus",
     journey: 40,
   },
   {

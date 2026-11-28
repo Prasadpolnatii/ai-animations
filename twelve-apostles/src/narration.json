@@ -1,98 +1,114 @@
 {
  "intro": {
   "beat": null,
-  "seconds": 3.051,
-  "speed": 1.15,
-  "text": "Twelve ordinary men. One room. Three continents."
+  "seconds": 4.35,
+  "speed": 1.0,
+  "text": "Twelve ordinary men. One room. Three continents.",
+  "voice": "ElevenLabs v4"
  },
  "b00": {
   "beat": 0,
-  "seconds": 3.904,
+  "seconds": 5.085,
   "speed": 1.0,
-  "text": "Jesus told them: go into all the world. So where did they go?"
+  "text": "Jesus told them: go into all the world. So where did they go?",
+  "voice": "ElevenLabs v4"
  },
  "b01": {
   "beat": 1,
-  "seconds": 3.435,
-  "speed": 1.05,
-  "text": "James died first: Jerusalem, AD 44."
+  "seconds": 3.567,
+  "speed": 1.0,
+  "text": "James died first: Jerusalem, A.D. 44.",
+  "voice": "ElevenLabs v4"
  },
  "b02": {
   "beat": 2,
-  "seconds": 1.984,
+  "seconds": 2.215,
   "speed": 1.0,
-  "text": "Peter reached Rome, says tradition."
+  "text": "Peter reached Rome, says tradition.",
+  "voice": "ElevenLabs v4"
  },
  "b03": {
   "beat": 3,
-  "seconds": 2.027,
+  "seconds": 2.553,
   "speed": 1.0,
-  "text": "Andrew: the Black Sea, then Greece."
+  "text": "Andrew: the Black Sea, then Greece.",
+  "voice": "ElevenLabs v4"
  },
  "b04": {
   "beat": 4,
-  "seconds": 2.603,
+  "seconds": 3.292,
   "speed": 1.0,
-  "text": "John: exiled to Patmos, died old."
+  "text": "John: exiled to Patmos, died old.",
+  "voice": "ElevenLabs v4"
  },
  "b05": {
   "beat": 5,
-  "seconds": 2.859,
+  "seconds": 2.865,
   "speed": 1.0,
-  "text": "Philip: Hierapolis, where his tomb may lie."
+  "text": "Philip: Hierapolis, where his tomb may lie.",
+  "voice": "ElevenLabs v4"
  },
  "b06": {
   "beat": 6,
-  "seconds": 3.264,
+  "seconds": 3.171,
   "speed": 1.0,
-  "text": "Bartholomew founded Armenia's church, they say."
+  "text": "Bartholomew founded Armenia's church, they say.",
+  "voice": "ElevenLabs v4"
  },
  "b07": {
   "beat": 7,
-  "seconds": 2.667,
+  "seconds": 2.653,
   "speed": 1.0,
-  "text": "Thaddeus went to Edessa, then Armenia."
+  "text": "Thaddeus went to Edessa, then Armenia.",
+  "voice": "ElevenLabs v4"
  },
  "b08": {
   "beat": 8,
-  "seconds": 2.667,
+  "seconds": 2.77,
   "speed": 1.0,
-  "text": "Simon, a late tradition says: Persia."
+  "text": "Simon, a late tradition says: Persia.",
+  "voice": "ElevenLabs v4"
  },
  "b09": {
   "beat": 9,
-  "seconds": 2.837,
+  "seconds": 2.681,
   "speed": 1.0,
-  "text": "Matthias, who replaced Judas: Georgia."
+  "text": "Matthias, who replaced Judas: Georgia.",
+  "voice": "ElevenLabs v4"
  },
  "b10": {
   "beat": 10,
-  "seconds": 3.797,
-  "speed": 1.1,
-  "text": "Thomas, tradition says, reached India in AD 52."
+  "seconds": 3.968,
+  "speed": 1.0,
+  "text": "Thomas, tradition says, reached India in A.D. 52.",
+  "voice": "ElevenLabs v4"
  },
  "b11": {
   "beat": 11,
-  "seconds": 2.432,
+  "seconds": 2.306,
   "speed": 1.0,
-  "text": "Matthew, some say, reached Ethiopia."
+  "text": "Matthew, some say, reached Ethiopia.",
+  "voice": "ElevenLabs v4"
  },
  "b12": {
   "beat": 12,
-  "seconds": 2.859,
+  "seconds": 2.998,
   "speed": 1.0,
-  "text": "James, son of Alphaeus? We barely know."
+  "text": "James, son of Alphaeus? We barely know.",
+  "voice": "ElevenLabs v4"
  },
  "b13": {
   "beat": 13,
-  "seconds": 3.221,
+  "seconds": 4.247,
   "speed": 1.0,
-  "text": "Twelve roads. Three continents. One lifetime."
+  "text": "Twelve roads. Three continents. One lifetime.",
+  "voice": "ElevenLabs v4"
  },
  "outro": {
   "beat": null,
-  "seconds": 6.549,
+  "seconds": 6.2,
   "speed": 1.0,
-  "text": "From twelve ordinary men, to two point three billion Christians today. Which journey surprised you?"
+  "text": "From twelve ordinary men, to two point three billion Christians today. Which journey surprised you?",
+  "voice": "ElevenLabs v4"
  }
 }

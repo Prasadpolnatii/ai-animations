@@ -1,13 +1,16 @@
 # Where the 12 Apostles Went
 
 Part 2 of the series, after [How Christianity Moved Across the Map](../christianity-across-the-map/).
-A 63-second vertical (1080×1920, 30 fps) Remotion Short, narrated.
+A 69-second vertical (1080×1920, 30 fps) Remotion Short, narrated.
 
 From Jerusalem, twelve gold routes fan out across the NASA Blue Marble globe. The camera then
-**rides each apostle's journey**. It glides to Jerusalem, then follows the head of the gold route as
-it draws, across the sea or the desert, until it reaches the destination, and settles. Each
-apostle gets a name card that says whether the claim is scripture or tradition, a
-route, a labelled destination, and that country's flag lighting up. A header counts "N of 12
+**glides from one apostle's destination to the next** in one continuous, wide move: a smooth
+curve through every beat's framing, with no holds, snaps or returns to Jerusalem. Meanwhile each gold route
+draws out from Jerusalem. On arrival the destination country **lifts off the globe**: it rises
+and tilts in perspective, grows about 5%, and shows its flag, a thin extruded edge, a glowing gold border and a soft
+shadow left on the surface. It settles back down as the camera moves on. The apostle's **sticker** pops out
+beside the destination. Each apostle also gets a name card that says whether the claim is
+scripture or tradition, and a labelled destination. A header counts "N of 12
 apostles" and the continents reached (3). The finale fans all twelve routes out at once, and the
 outro returns to Part 1's payoff: 2.3 billion Christians today.
 
@@ -31,24 +34,26 @@ npx remotion still ThumbnailWide out/thumbnail-4k-wide.png     --scale=2
 | What | Where |
 | --- | --- |
 | Beats: card text, camera, routes, places, flags, which beats are accents | `src/data.ts` |
-| Pacing (108-frame beats, 120 for the commission, Thomas and the finale) | `src/timeline.ts` |
+| Pacing: each beat lasts as long as its narration line plus 0.67 s (at least 108 frames, 120 for the commission, Thomas and the finale) | `src/timeline.ts` |
 | Score sections (Holy Land → West → East → Africa → finale → outro) | `audio/compose.py` (mirrors the timing) |
 | Sound-effect placement and levels | `src/components/Soundtrack.tsx` (kit: `public/audio/sfx/`, made by Part 1's `audio/make_sfx.sh`) |
 | Thumbnail hook text | `src/Thumbnail.tsx` → `HOOK` |
-| The riding camera (travel → journey → settle → hold), route-length zoom | `src/timeline.ts` (`viewAt`, `rideRadius`); per-beat length: `journey` in `src/data.ts` |
-| Narration script and voice | `audio/make_vo.py` (Kokoro-82M via `hyperframes tts`, voice `am_michael`), then `audio/level_vo.py` |
+| The gliding camera (`WIDEN`: 25% wider than each beat's view) | `src/timeline.ts` (`viewAt`) |
+| Country pop-up (lift, tilt, scale, glow) and sticker size and placement | `src/components/Globe.tsx` (`LIFT_*`, `STICKER_*`); timing: `liftAt` in `src/timeline.ts`; which country and sticker: `pop` / `sticker` in `src/data.ts` |
+| Stickers | `scripts/cut_stickers.py sheet.png` cuts the 4×3 sheet into `public/stickers/*.png` |
+| Narration | `audio/split_vo.py` splits the ElevenLabs take into 16 lines by Whisper word timings, then `audio/level_vo.py` |
 | Narration placement, score ducking under the voice | `src/components/Soundtrack.tsx` |
 | Mastering (limiter + EBU R128 loudness) | `scripts/master.sh` |
 
 ## Narration
 
-Kokoro-82M (Apache-2.0, free for commercial use), voice `am_michael`, chosen by listening with
-earshot: it ranked first for "calm, deep male documentary narrator" and read as natural speech.
-`make_vo.py` fits every line to its beat's window, speeding up by at most 1.15× and otherwise
-asking for a shorter line. `level_vo.py` compresses the voice gently (4:1) and levels every line
-to the same loudness with a peak limiter. The score ducks 12 dB under the voice, so narration sits
-about 9 dB over the music. Lines that state traditions say so aloud ("tradition says", "some say",
-"a late tradition says").
+ElevenLabs v4, one take, split at the word boundaries into 16 lines (`audio/split_vo.py`, which
+uses Whisper word timestamps). The voice runs at its natural speed (1.0×): the beats stretch to fit the lines instead.
+`level_vo.py` compresses the voice gently (4:1) and levels every line to the same loudness
+with a peak limiter. The score ducks 12 dB under the voice. `scripts/master.sh` masters to
+-15 LUFS with the true peak under -1.3 dBTP. Lines that state traditions say so aloud ("tradition says",
+"some say", "a late tradition says"). The earlier Kokoro-82M generator (`audio/make_vo.py`) is kept
+as a free fallback.
 
 ## Sources
 
@@ -79,5 +84,6 @@ Georgia for Colchis, Turkey for Asia Minor. Jerusalem is marked with a gold dot 
 ## Credits
 
 Satellite imagery: NASA Earth Observatory, Blue Marble Next Generation (public domain). Borders:
-Natural Earth. Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT). Music: original
+Natural Earth. Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT). Narration: ElevenLabs. Apostle stickers: the
+creator's own artwork. Music: original
 (`audio/compose.py`). Sound effects: made with [earshot](https://github.com/Leonxlnx/earshot).

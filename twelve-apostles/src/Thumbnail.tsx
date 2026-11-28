@@ -2,13 +2,14 @@ import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
 import { Globe } from "./components/Globe";
 import { body, display } from "./fonts";
-import { GOLD } from "./timeline";
+import { GOLD, SCHEDULE } from "./timeline";
 
 // Thumbnails: the real globe frozen at the centre-of-gravity beat (all flags lit, the
 // twelve routes fanned out from Jerusalem), with the hook on top. Render at 4K with --scale=2:
 //   npx remotion still Thumbnail     out/thumbnail-4k-vertical.png --scale=2
 //   npx remotion still ThumbnailWide out/thumbnail-4k-wide.png     --scale=2
-const FREEZE = 1530; // map-scene frame: the finale, all twelve routes drawn from Jerusalem
+// Map-scene frame: the finale, all twelve routes drawn from Jerusalem (follows the timing).
+const FREEZE = SCHEDULE[SCHEDULE.length - 1].birth + 60;
 
 const FrozenGlobe: React.FC = () => (
   <Sequence from={-FREEZE} layout="absolute-fill">

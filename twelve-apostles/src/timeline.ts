@@ -1,21 +1,33 @@
-import { geoDistance, geoInterpolate } from "d3-geo";
+import { geoDistance } from "d3-geo";
 import { Easing, interpolate } from "remotion";
-import { BEATS, Beat, LonLat, View } from "./data";
+import { BEATS, Beat, View } from "./data";
+import narration from "./narration.json";
 
 export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
 
-export const INTRO_FRAMES = 96;
-export const TIMELINE_OFFSET = 84; // timeline fades in under the end of the intro
 
-const TRAVEL = 20; // frames spent flying to the next beat
-const SLOT = 108; // regular beat length (room for the narration)
-const MAJOR_SLOT = 120; // major beat length
+const TRAVEL = 20; // frames between a beat's start and its card/route
+const SLOT = 108; // regular beat length
+const MAJOR_SLOT = 120; // the commission, Thomas and the finale
+const VO_LEAD = 3; // a line starts this many frames after its beat begins
+const VO_GAP = 17; // after a line ends, the next beat's line starts 20 frames (0.67 s) later: the take's own pace
 
-// birth: the beat starts (card in, journey starts). arrive: the journey reaches its destination
-// (places, flags, accents). For beats without a journey, arrive === birth.
+const vo = narration as Record<string, { beat: number | null; seconds: number }>;
+const voFrames = (id: string) => Math.ceil((vo[id]?.seconds ?? 0) * FPS);
+
+// The intro runs until its line has been said (and the next can start cleanly).
+export const TIMELINE_OFFSET = Math.max(84, 1 + voFrames("intro") + 8 - 10 - VO_LEAD);
+export const INTRO_FRAMES = TIMELINE_OFFSET + 12; // the map fades in under the end of the intro
+
+// birth: the beat starts (card in, route starts drawing from Jerusalem). arrive: the route reaches
+// its destination (places, flag, pop-up, sticker, accent sound). For beats without a journey,
+// arrive === birth. Each beat is long enough for its narration line.
 export type ScheduledBeat = Beat & { index: number; travelStart: number; birth: number; arrive: number; next: number };
+
+const slotFor = (b: Beat, index: number) =>
+  Math.max(b.major ? MAJOR_SLOT : SLOT, VO_LEAD + voFrames(`b${String(index).padStart(2, "0")}`) + VO_GAP);
 
 const scheduled: ScheduledBeat[] = [];
 {
@@ -24,10 +36,10 @@ const scheduled: ScheduledBeat[] = [];
     const travel = index === 0 ? 10 : TRAVEL;
     const birth = t + travel;
     scheduled.push({ ...b, index, travelStart: t, birth, arrive: birth + (b.journey ?? 0), next: 0 });
-    t += b.major ? MAJOR_SLOT : SLOT;
+    t += slotFor(b, index);
   });
   scheduled.forEach((b, i) => {
-    b.next = i < scheduled.length - 1 ? scheduled[i + 1].birth : b.travelStart + (b.major ? MAJOR_SLOT : SLOT) + 20;
+    b.next = i < scheduled.length - 1 ? scheduled[i + 1].birth : b.travelStart + slotFor(b, i) + 20;
   });
 }
 export const SCHEDULE = scheduled;
@@ -103,14 +115,6 @@ export const segmentProgress = (b: ScheduledBeat, frame: number): number[] => {
   });
 };
 
-const headAt = (b: ScheduledBeat, frame: number): LonLat => {
-  const arcs = b.arcs ?? [];
-  const segs = segmentProgress(b, frame);
-  let k = segs.findIndex((t) => t < 1);
-  if (k === -1) k = arcs.length - 1;
-  return geoInterpolate(arcs[k][0], arcs[k][1])(segs[k]) as LonLat;
-};
-
 // The frame at which the journey reaches the end of segment k (a place pops there)
 export const segmentEndFrame = (b: ScheduledBeat, k: number) => {
   if (!b.journey) return b.birth;
@@ -118,65 +122,58 @@ export const segmentEndFrame = (b: ScheduledBeat, k: number) => {
   return b.arrive;
 };
 
-// Zoom while riding: short trips close in, long ones pull back to show the way.
-const rideRadius = (b: Beat) => {
-  const total = segLengths(b).reduce((a, c) => a + c, 0);
-  return Math.min(1900, Math.max(700, 600 / Math.max(total, 0.01)));
-};
-
 // ---------- Camera ----------
+// One continuous, silky move: a smooth curve (cubic Hermite with Catmull-Rom tangents, so speed
+// changes smoothly everywhere) through each beat's framing, ~25% wider than the beat's own view.
+// The camera never snaps back to Jerusalem; it glides from one destination to the next while
+// the gold route draws from Jerusalem.
+const WIDEN = 0.75;
+const wide = (v: View): View => ({ ...v, radius: Math.min(1400, Math.max(480, v.radius * WIDEN)) });
 const shortestLon = (from: number, to: number) => from + ((((to - from) % 360) + 540) % 360) - 180;
-const SETTLE = 16; // frames from the arrival point into the beat's framing
-const DRIFT = 0.012; // degrees per frame while holding
 
-const lerpView = (from: View, to: View, t: number, pullBack = 0): View => {
-  const toLon = shortestLon(from.lon, to.lon);
-  const logR = Math.log(from.radius) + (Math.log(to.radius) - Math.log(from.radius)) * t;
-  return {
-    lon: from.lon + (toLon - from.lon) * t,
-    lat: from.lat + (to.lat - from.lat) * t,
-    radius: Math.exp(logR) * (1 - pullBack * Math.sin(Math.PI * t)),
-  };
+type Key = { f: number; lon: number; lat: number; logR: number };
+const KEYS: Key[] = (() => {
+  const raw: { f: number; v: View }[] = [{ f: 0, v: wide(scheduled[0].view) }];
+  scheduled.forEach((b, i) => {
+    if (i === 0) return;
+    raw.push({ f: (b.journey ? b.arrive : b.birth) + 10, v: wide(b.view) });
+  });
+  raw.push({ f: OUTRO_START + OUTRO_FRAMES, v: wide(last.view) });
+  let lon = raw[0].v.lon;
+  return raw.map(({ f, v }, k) => {
+    if (k > 0) lon = shortestLon(lon, v.lon);
+    return { f, lon, lat: v.lat, logR: Math.log(v.radius) };
+  });
+})();
+
+const hermite = (p0: number, p1: number, m0: number, m1: number, t: number, h: number) => {
+  const t2 = t * t;
+  const t3 = t2 * t;
+  return (2 * t3 - 3 * t2 + 1) * p0 + (t3 - 2 * t2 + t) * h * m0 + (-2 * t3 + 3 * t2) * p1 + (t3 - t2) * h * m1;
 };
-
-const settledAt = (b: ScheduledBeat) => (b.journey ? b.arrive + SETTLE : b.birth);
-
-// Where the beat's camera is once it is holding (with drift)
-const holdView = (b: ScheduledBeat, frame: number): View => ({
-  ...b.view,
-  lon: b.view.lon + Math.max(0, frame - settledAt(b)) * DRIFT,
-});
-
-// Where the camera starts the beat: the route's origin when it rides a journey
-const startView = (b: ScheduledBeat): View =>
-  b.journey && b.arcs?.length ? { lon: b.arcs[0][0][0], lat: b.arcs[0][0][1], radius: rideRadius(b) } : b.view;
+const tangent = (k: number, field: "lon" | "lat" | "logR") => {
+  if (k === 0 || k === KEYS.length - 1) return 0; // ease out of the start, into the end
+  return (KEYS[k + 1][field] - KEYS[k - 1][field]) / (KEYS[k + 1].f - KEYS[k - 1].f);
+};
 
 export const viewAt = (frame: number): View => {
-  const i = segmentAt(frame);
-  const b = scheduled[i];
-  // 1. Travel: from the previous beat's hold to this beat's start
-  if (i > 0 && frame < b.birth) {
-    const from = holdView(scheduled[i - 1], b.travelStart);
-    const to = startView(b);
-    const t = interpolate(frame, [b.travelStart, b.birth], [0, 1], { ...clamp, easing: ease });
-    const pullBack = Math.min(0.55, geoDistance([from.lon, from.lat], [to.lon, to.lat]) / Math.PI);
-    return lerpView(from, to, t, pullBack);
-  }
-  if (b.journey && b.arcs?.length) {
-    // 2. Journey: ride with the head of the route
-    if (frame < b.arrive) {
-      const [lon, lat] = headAt(b, frame);
-      return { lon, lat, radius: rideRadius(b) };
-    }
-    // 3. Settle into the beat's framing
-    if (frame < b.arrive + SETTLE) {
-      const [lon, lat] = headAt(b, b.arrive);
-      const t = interpolate(frame, [b.arrive, b.arrive + SETTLE], [0, 1], { ...clamp, easing: ease });
-      return lerpView({ lon, lat, radius: rideRadius(b) }, b.view, t);
-    }
-  }
-  // 4. Hold, with a gentle drift so the globe never feels frozen
-  return holdView(b, frame);
+  if (frame <= KEYS[0].f) return { lon: KEYS[0].lon, lat: KEYS[0].lat, radius: Math.exp(KEYS[0].logR) };
+  let k = 0;
+  while (k < KEYS.length - 2 && frame > KEYS[k + 1].f) k++;
+  const a = KEYS[k];
+  const b = KEYS[k + 1];
+  const h = b.f - a.f;
+  const t = Math.min(1, Math.max(0, (frame - a.f) / h));
+  const at = (field: "lon" | "lat" | "logR") => hermite(a[field], b[field], tangent(k, field), tangent(k + 1, field), t, h);
+  return { lon: at("lon"), lat: at("lat"), radius: Math.exp(at("logR")) };
+};
+
+// ---------- Arrival highlight: the country lifts off the globe, the apostle's sticker pops ----------
+const popEase = Easing.bezier(0.34, 1.4, 0.64, 1); // a little overshoot, then settles
+export const liftAt = (b: ScheduledBeat, frame: number) => {
+  const up = interpolate(frame, [b.arrive, b.arrive + 14], [0, 1], { ...clamp, easing: popEase });
+  const down = interpolate(frame, [b.next - 24, b.next - 6], [0, 1], { ...clamp, easing: ease });
+  return Math.max(0, up * (1 - down));
 };
 
 // ---------- Country states ----------

@@ -11,6 +11,8 @@ The score's sections follow the video timeline. TIMING below mirrors src/timelin
 
 from __future__ import annotations
 
+import json
+import math
 import os
 import subprocess
 
@@ -23,24 +25,43 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "
 rng = np.random.default_rng(7)
 
 # ---------------------------------------------------------------- timing (mirrors src/timeline.ts)
+# Beat lengths follow the narration (src/narration.json), exactly as timeline.ts computes them.
 FPS = 30
-OFFSET = 84  # TIMELINE_OFFSET
 TRAVEL, SLOT, MAJOR_SLOT = 20, 108, 120
+VO_LEAD, VO_GAP = 3, 17
 MAJORS = {0, 10, 13}  # the commission, Thomas, the finale
 N_BEATS = 14
-TOTAL = 63.1  # TOTAL_FRAMES / FPS (1892 / 30)
+OUTRO_FRAMES = 240
+_VO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "narration.json")))
+
+
+def _vo_frames(lid: str) -> int:
+    return math.ceil(_VO.get(lid, {}).get("seconds", 0) * FPS)
+
+
+OFFSET = max(84, 1 + _vo_frames("intro") + 8 - 10 - VO_LEAD)  # TIMELINE_OFFSET
+
+
+def _slot(i: int) -> int:
+    return max(MAJOR_SLOT if i in MAJORS else SLOT, VO_LEAD + _vo_frames(f"b{i:02d}") + VO_GAP)
 
 
 def beat_births() -> list[float]:
     t, out = 0, []
     for i in range(N_BEATS):
         out.append((t + (10 if i == 0 else TRAVEL) + OFFSET) / FPS)
-        t += MAJOR_SLOT if i in MAJORS else SLOT
+        t += _slot(i)
     return out
 
 
+_LAST_START = sum(_slot(i) for i in range(N_BEATS - 1))
+OUTRO_F = _LAST_START + _slot(N_BEATS - 1) + 20  # last beat's `next` = outro start (timeline frames)
+TOTAL_FRAMES = OFFSET + OUTRO_F + OUTRO_FRAMES
+TOTAL = TOTAL_FRAMES / FPS
+
+
 BIRTH = beat_births()
-OUTRO = BIRTH[-1] + MAJOR_SLOT / FPS  # last beat's `next` = outro start
+OUTRO = (OFFSET + OUTRO_F) / FPS
 # Sections follow the story's geography (beat indices from src/data.ts)
 S_INTRO = (0.0, BIRTH[0])
 S_HOLY = (BIRTH[0], BIRTH[2])  # the commission burst, James in Jerusalem
@@ -392,4 +413,5 @@ def write(name: str, x: np.ndarray, peak: float = 0.89, mp3: bool = False) -> No
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     write("score", score(), peak=0.8, mp3=True)
+    print("total frames:", TOTAL_FRAMES)
     print("sections:", dict(intro=S_INTRO, holy=S_HOLY, west=S_WEST, east=S_EAST, africa=S_AFRICA, finale=S_FINALE, outro=S_OUTRO))

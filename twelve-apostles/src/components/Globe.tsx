@@ -1,14 +1,25 @@
-import { geoArea, geoCentroid, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
+import { geoArea, geoCentroid, geoContains, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry, Polygon } from "geojson";
 import React, { useEffect, useState } from "react";
-import { continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { Img, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-50m.json";
 import type { LonLat } from "../data";
 import flagCodes from "../flagCodes.json";
 import { display } from "../fonts";
-import { GOLD, HEIGHT, SCHEDULE, WIDTH, countryState, segmentEndFrame, segmentProgress, viewAt } from "../timeline";
+import {
+  GOLD,
+  HEIGHT,
+  SCHEDULE,
+  ScheduledBeat,
+  WIDTH,
+  countryState,
+  liftAt,
+  segmentEndFrame,
+  segmentProgress,
+  viewAt,
+} from "../timeline";
 import { SatelliteGlobe } from "./SatelliteGlobe";
 
 const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
@@ -146,6 +157,124 @@ const useFlagsLoaded = () => {
   }, [handle]);
 };
 
+const projectionFor = (frame: number) => {
+  const view = viewAt(frame);
+  return geoOrthographic()
+    .translate([GLOBE_CX, GLOBE_CY])
+    .scale(view.radius)
+    .rotate([-view.lon, -view.lat])
+    .clipAngle(90)
+    .precision(0.5);
+};
+
+// ---------- Arrival: the country lifts off the globe ----------
+const COUNTRY_BY_NAME = new Map(COUNTRIES.map((c) => [c.properties.name, c]));
+const LIFT_SCALE = 0.05; // 1.05x at full lift
+const LIFT_RISE = 12; // px up off the globe
+const LIFT_TILT = 12; // degrees of perspective tilt
+const LIFT_DEPTH = 7; // px of extruded edge under the lifted country
+
+const liftBeatAt = (frame: number) => SCHEDULE.find((b) => b.pop && frame >= b.arrive && frame < b.next);
+
+// ---------- Arrival: the apostle's sticker pops beside his destination ----------
+const STICKER_H = 172; // px at 1080 wide: the 340 px cut-outs are always shown downscaled, never upscaled
+const STICKER_ASPECT: Record<string, number> = {
+  andrew: 0.985, bartholomew: 1.088, "james-alphaeus": 1.062, "james-zebedee": 1.088, john: 1.062, matthew: 1.051,
+  matthias: 1.017, peter: 1.065, philip: 1.067, simon: 1.141, thaddeus: 1.097, thomas: 1.062,
+};
+const STICKER_TOP = 700; // below the beat card
+const STICKER_BOTTOM = 1750;
+
+// Where a beat's sticker sits relative to its destination dot. Chosen once per beat (not per frame,
+// so it never jumps): the first spot that stays inside the frame, below the card and clear of the
+// destination's label for the whole time the sticker is on screen while the camera glides.
+const STICKER_OFFSETS = new Map<number, { dx: number; dy: number }>();
+SCHEDULE.forEach((b) => {
+  if (!b.sticker || !b.places?.length) return;
+  const dest = b.places[b.places.length - 1];
+  const w = STICKER_H * (STICKER_ASPECT[b.sticker] ?? 1.06);
+  const h = STICKER_H;
+  // Per sample frame: the destination dot, and the label pill of every place in this beat.
+  const samples: { x: number; y: number; pills: { x: number; y: number; w: number }[] }[] = [];
+  for (let f = b.arrive; f <= b.next - 6; f += 3) {
+    const proj = projectionFor(f);
+    const xy = proj(dest.at);
+    if (!xy) continue;
+    const pills = b.places.flatMap((p) => {
+      const pxy = proj(p.at);
+      if (!pxy) return [];
+      const lw = labelWidth(p.name.toUpperCase());
+      const right = p.side ? p.side === "right" : pxy[0] + 20 + lw <= WIDTH - SAFE_X;
+      return [{ x: right ? pxy[0] + 20 : pxy[0] - 20 - lw, y: pxy[1] - PILL_H / 2, w: lw }];
+    });
+    samples.push({ x: xy[0], y: xy[1], pills });
+  }
+  if (!samples.length) return;
+  // Candidate spots around the dot (above, beside and below, on either side).
+  const candidates = [-w - 30, -w + 34, -w / 2, -34, 30].flatMap((dx) =>
+    [-h - 26, -h / 2 - 10, 36].map((dy) => ({ dx, dy })),
+  );
+  const fits = (c: { dx: number; dy: number }) =>
+    samples.filter(({ x, y, pills }) => {
+      const sx = x + c.dx;
+      const sy = y + c.dy;
+      const inFrame = sx >= SAFE_X && sx + w <= WIDTH - SAFE_X && sy >= STICKER_TOP && sy + h <= STICKER_BOTTOM;
+      const clear = pills.every((l) => sx + w < l.x - 6 || l.x + l.w < sx - 6 || sy + h < l.y - 6 || l.y + PILL_H < sy - 6);
+      return inFrame && clear;
+    }).length;
+  // How much of the lifted country a spot would hide, when the lift peaks.
+  const peak = projectionFor(Math.min(b.arrive + 14, b.next - 6));
+  const country = b.pop ? COUNTRY_BY_NAME.get(b.pop) : undefined;
+  const dot = peak(dest.at);
+  const covers = (c: { dx: number; dy: number }) => {
+    if (!country || !dot) return 0;
+    let n = 0;
+    for (let i = 0; i < 7; i++)
+      for (let j = 0; j < 7; j++) {
+        const ll = peak.invert?.([dot[0] + c.dx + (w * (i + 0.5)) / 7, dot[1] + c.dy + (h * (j + 0.5)) / 7]);
+        if (ll && geoContains(country, ll)) n++;
+      }
+    return n / 49;
+  };
+  // Best: stays clear and in frame the whole time, hides the least of the country, sits closest.
+  const ranked = candidates
+    .map((c) => ({ c, fit: fits(c), cover: covers(c), dist: Math.hypot(c.dx + w / 2, c.dy + h / 2) }))
+    .sort((p, q) => q.fit - p.fit || p.cover - q.cover || p.dist - q.dist);
+  const best = ranked[0].c;
+  const bestScore = ranked[0].fit;
+  if (bestScore < samples.length) {
+    console.warn(`STICKER_FIT beat=${b.index} ${b.sticker} fits ${bestScore}/${samples.length} samples`);
+  }
+  STICKER_OFFSETS.set(b.index, best);
+});
+
+const Sticker: React.FC<{ b: ScheduledBeat; frame: number }> = ({ b, frame }) => {
+  const dest = b.places![b.places!.length - 1];
+  const xy = projectionFor(frame)(dest.at);
+  const off = STICKER_OFFSETS.get(b.index);
+  if (!xy || !off) return null;
+  const s = liftAt(b, frame); // overshoots a little on the way in, then settles
+  if (s <= 0.002) return null;
+  const w = STICKER_H * (STICKER_ASPECT[b.sticker!] ?? 1.06);
+  const settle = Math.min(1, s);
+  return (
+    <Img
+      src={staticFile(`stickers/${b.sticker}.png`)}
+      style={{
+        position: "absolute",
+        left: xy[0] + off.dx,
+        top: xy[1] + off.dy,
+        width: w,
+        height: STICKER_H,
+        opacity: Math.min(1, s * 1.6),
+        transformOrigin: `${-off.dx}px ${-off.dy}px`, // grows out of the destination dot
+        transform: `scale(${0.35 + 0.65 * s}) rotate(${(off.dx < -w / 2 ? 3 : -3) * settle}deg)`,
+        filter: "drop-shadow(0 10px 14px rgba(0,0,0,0.55)) drop-shadow(0 0 2px rgba(0,0,0,0.35))",
+      }}
+    />
+  );
+};
+
 type Label = {
   key: string;
   x: number;
@@ -208,12 +337,7 @@ export const Globe: React.FC = () => {
   useFlagsLoaded();
   const frame = useCurrentFrame();
   const view = viewAt(frame);
-  const projection = geoOrthographic()
-    .translate([GLOBE_CX, GLOBE_CY])
-    .scale(view.radius)
-    .rotate([-view.lon, -view.lat])
-    .clipAngle(90)
-    .precision(0.5);
+  const projection = projectionFor(frame);
   const path = geoPath(projection);
   const center: LonLat = [view.lon, view.lat];
   const visible = (p: LonLat) => geoDistance(p, center) < Math.PI / 2 - 0.02;
@@ -250,7 +374,15 @@ export const Globe: React.FC = () => {
   );
   const labels = layoutLabels(labelCandidates, frame);
 
+  // The arrival country, lifted off the globe
+  const liftBeat = liftBeatAt(frame);
+  const lift = liftBeat ? liftAt(liftBeat, frame) : 0;
+  const liftCountry = liftBeat ? COUNTRY_BY_NAME.get(liftBeat.pop!) : undefined;
+  const liftD = liftCountry && lift > 0.002 ? path(liftCountry) : null;
+  const stickerBeat = SCHEDULE.find((b) => b.sticker && frame >= b.arrive && frame < b.next);
+
   return (
+    <>
     <div
       style={{
         position: "absolute",
@@ -319,6 +451,11 @@ export const Globe: React.FC = () => {
           );
         })}
 
+      </svg>
+
+      {liftD && liftCountry ? <LiftedCountry name={liftCountry.properties.name} d={liftD} path={path} lift={lift} /> : null}
+
+      <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
         {/* Route arcs, shown during their own beat */}
         {SCHEDULE.map((b) =>
           (b.arcs ?? []).map(([a, z], k) => {
@@ -396,5 +533,81 @@ export const Globe: React.FC = () => {
         ))}
       </svg>
     </div>
+    {stickerBeat ? <Sticker b={stickerBeat} frame={frame} /> : null}
+    </>
+  );
+};
+
+// The arrival country rises off the globe: a soft shadow stays on the surface, the country (its
+// flag, a sheen, a thin extruded edge, a glowing gold border) lifts, tilts and grows ~5%.
+const LiftedCountry: React.FC<{ name: string; d: string; path: ReturnType<typeof geoPath>; lift: number }> = ({
+  name,
+  d,
+  path,
+  lift,
+}) => {
+  const feat = COUNTRY_BY_NAME.get(name)!;
+  // Pivot on the country's largest landmass, so islands don't pull the centre out to sea.
+  const main = PARTS.get(name)?.[0]?.feature ?? feat;
+  const [ox, oy] = path.centroid(main);
+  const gs = FLAGS[name] ? flagGroups(name, path) : [];
+  const shown = Math.min(1, lift);
+  // The glow scales with the country's size on screen, so a small one (Greece, Armenia) keeps its flag readable.
+  const size = Math.sqrt(Math.max(0, path.area(main)));
+  const glow = Math.min(10, Math.max(4, size / 14));
+  const steps = Array.from({ length: LIFT_DEPTH }, (_, i) => LIFT_DEPTH - i);
+  return (
+    <>
+      <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id="lift-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation={8 + 6 * shown} />
+          </filter>
+        </defs>
+        <path
+          d={d}
+          fill="#000000"
+          opacity={0.62 * shown}
+          filter="url(#lift-shadow)"
+          transform={`translate(${5 * lift} ${18 * lift})`}
+        />
+      </svg>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          transformOrigin: `${ox}px ${oy}px`,
+          transform: `perspective(1600px) translateY(${-LIFT_RISE * lift}px) rotateX(${LIFT_TILT * lift}deg) scale(${1 + LIFT_SCALE * lift})`,
+        }}
+      >
+        <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          <defs>
+            {gs.map((g) => (
+              <pattern key={g.id} id={`lift-${g.id}`} patternUnits="userSpaceOnUse" x={g.fit.x} y={g.fit.y} width={g.fit.w} height={g.fit.h}>
+                <image href={flagUrl(FLAGS[name])} width={g.fit.w} height={g.fit.h} preserveAspectRatio="none" />
+              </pattern>
+            ))}
+            <linearGradient id="lift-sheen" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity={0.26} />
+              <stop offset="55%" stopColor="#ffffff" stopOpacity={0} />
+              <stop offset="100%" stopColor="#000000" stopOpacity={0.18} />
+            </linearGradient>
+            <filter id="lift-glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation={glow / 2} />
+            </filter>
+          </defs>
+          <g opacity={shown}>
+            {/* Extruded edge: the country's thickness, shading darker towards the globe */}
+            {steps.map((k) => (
+              <path key={k} d={d} transform={`translate(0 ${k * lift})`} fill={k === 1 ? "#b8892a" : "#4a370f"} />
+            ))}
+            {gs.length ? gs.map((g) => <path key={g.id} d={g.d} fill={`url(#lift-${g.id})`} />) : <path d={d} fill={GOLD} fillOpacity={0.5} />}
+            <path d={d} fill="url(#lift-sheen)" />
+            <path d={d} fill="none" stroke={GOLD} strokeWidth={glow} strokeOpacity={0.75} strokeLinejoin="round" filter="url(#lift-glow)" />
+            <path d={d} fill="none" stroke="#ffe7a0" strokeWidth={Math.min(3.2, glow / 2.5)} strokeLinejoin="round" />
+          </g>
+        </svg>
+      </div>
+    </>
   );
 };
