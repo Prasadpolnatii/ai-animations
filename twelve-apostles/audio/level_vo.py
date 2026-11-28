@@ -1,13 +1,15 @@
 """Level the narration lines (run after make_vo.py): a gentle speech compressor, then every line
 to the same loudness, with a peak limiter. Rewrites public/audio/vo/*.wav in place.
 
-    python3 audio/level_vo.py
+    python3 audio/level_vo.py                              # every line
+    python3 audio/level_vo.py public/audio/vo/intro.wav    # just the lines named
 
 Target: about -16.5 dBFS RMS per line, peaks at or under 0.78 (headroom for music and effects underneath). With the score ducked under the
 voice (src/components/Soundtrack.tsx) the narration sits about 10 dB over the music.
 """
 
 import glob
+import sys
 import os
 
 import numpy as np
@@ -54,8 +56,8 @@ def limit(x: np.ndarray, sr: int, ceiling: float) -> np.ndarray:
     return x * lfilter([0.5, 0.5], [1.0], gain)
 
 
-def main() -> None:
-    for path in sorted(glob.glob(os.path.join(VO, "*.wav"))):
+def main(paths: list[str]) -> None:
+    for path in paths or sorted(glob.glob(os.path.join(VO, "*.wav"))):
         sr, x = wavfile.read(path)
         x = x.astype(np.float64)
         if x.dtype.kind == "i" or np.abs(x).max() > 1.5:
@@ -72,4 +74,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

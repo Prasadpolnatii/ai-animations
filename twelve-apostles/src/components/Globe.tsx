@@ -333,9 +333,12 @@ const layoutLabels = (labels: Omit<Label, "x" | "y">[], frame: number): Label[] 
   return placed;
 };
 
-export const Globe: React.FC = () => {
+// `frame` (map-scene frame) lets the opening dive render this same globe before the map scene
+// starts (negative frames), so the hand-over is seamless.
+export const Globe: React.FC<{ frame?: number }> = ({ frame: at }) => {
   useFlagsLoaded();
-  const frame = useCurrentFrame();
+  const current = useCurrentFrame();
+  const frame = at ?? current;
   const view = viewAt(frame);
   const projection = projectionFor(frame);
   const path = geoPath(projection);

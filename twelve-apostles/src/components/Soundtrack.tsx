@@ -5,8 +5,9 @@ import narration from "../narration.json";
 import { FPS, OUTRO_START, SCHEDULE, TIMELINE_OFFSET } from "../timeline";
 
 // Score: original, synthesised by audio/compose.py.
-// Sound effects: a documentary kit made with earshot (Part 1's audio/make_sfx.sh).
-// Narration: Kokoro-82M, voice am_michael (audio/make_vo.py).
+// Sound effects: a documentary kit made with earshot (Part 1's audio/make_sfx.sh); the opening
+// dive's rush and long whoosh (dive-*.wav) made with `earshot make`.
+// Narration: ElevenLabs v4 (audio/split_vo.py, audio/level_vo.py).
 
 type Line = { beat: number | null; seconds: number };
 const LINES = narration as Record<string, Line>;
@@ -67,6 +68,18 @@ const LAND_BEFORE = 0.08;
 const BOOMS = ["boom-1", "boom-2", "boom-3"];
 
 // Sound effects on the map scene's clock, derived from the same schedule as the visuals.
+// The opening dive: an immediate rush of air, then a long whoosh as the densest clouds fly past.
+export const IntroSfx: React.FC = () => (
+  <>
+    <Sequence name="dive rush" layout="none">
+      <Audio src={staticFile("audio/sfx/dive-rush.wav")} volume={0.16} />
+    </Sequence>
+    <Sequence name="dive whoosh" from={24} layout="none">
+      <Audio src={staticFile("audio/sfx/dive-whoosh.wav")} volume={0.2} />
+    </Sequence>
+  </>
+);
+
 export const MapSfx: React.FC = () => {
   let accentCount = 0;
   return (

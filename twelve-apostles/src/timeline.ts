@@ -18,9 +18,11 @@ const vo = narration as Record<string, { beat: number | null; seconds: number }>
 const voFrames = (id: string) => Math.ceil((vo[id]?.seconds ?? 0) * FPS);
 
 // The intro runs until its line has been said (and the next can start cleanly).
-// The intro text leaves once its line has been said; then the map is revealed (no text on text).
-export const TIMELINE_OFFSET = Math.max(84, 1 + voFrames("intro") + 18 - 10 - VO_LEAD);
-export const INTRO_FRAMES = TIMELINE_OFFSET + 12; // the map fades in under the end of the intro
+// The opening dive runs for the intro line (at its natural pace) plus a breath; then the story
+// starts on the same globe, from exactly where the dive ends.
+export const INTRO_TAIL = 4; // frames after the intro line before the map's text comes in
+export const TIMELINE_OFFSET = Math.max(84, 1 + voFrames("intro") + INTRO_TAIL);
+export const INTRO_FRAMES = TIMELINE_OFFSET; // the dive hands over to the map scene with no overlap
 
 // birth: the beat starts (card in, route starts drawing from Jerusalem). arrive: the route reaches
 // its destination (places, flag, pop-up, sticker, accent sound). For beats without a journey,
@@ -157,7 +159,26 @@ const tangent = (k: number, field: "lon" | "lat" | "logR") => {
   return (KEYS[k + 1][field] - KEYS[k - 1][field]) / (KEYS[k + 1].f - KEYS[k - 1].f);
 };
 
+// ---------- Opening dive (map frames -TIMELINE_OFFSET..0) ----------
+// From high above, the Earth turns in and grows while the camera dives towards Jerusalem, easing
+// to a stop exactly on the commission's framing (zero speed there, like the curve below starts).
+const DIVE_FROM = { dLon: 24, dLat: -14, radius: 205 };
+const diveEase = Easing.bezier(0.25, 0.35, 0.2, 1); // moving from the first frame, settling at the end
+const diveView = (frame: number): View => {
+  const t = diveEase(Math.min(1, Math.max(0, (frame + TIMELINE_OFFSET) / TIMELINE_OFFSET)));
+  const end = KEYS[0];
+  const r0 = Math.log(DIVE_FROM.radius);
+  return {
+    lon: end.lon + DIVE_FROM.dLon * (1 - t),
+    lat: end.lat + DIVE_FROM.dLat * (1 - t),
+    radius: Math.exp(r0 + (end.logR - r0) * t),
+  };
+};
+// 0 at the start of the dive, 1 when it lands
+export const diveProgress = (frame: number) => Math.min(1, Math.max(0, (frame + TIMELINE_OFFSET) / TIMELINE_OFFSET));
+
 export const viewAt = (frame: number): View => {
+  if (frame < 0) return diveView(frame);
   if (frame <= KEYS[0].f) return { lon: KEYS[0].lon, lat: KEYS[0].lat, radius: Math.exp(KEYS[0].logR) };
   let k = 0;
   while (k < KEYS.length - 2 && frame > KEYS[k + 1].f) k++;

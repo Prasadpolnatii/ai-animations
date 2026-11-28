@@ -24,7 +24,10 @@ export const MapScene: React.FC = () => {
       <AbsoluteFill style={{ opacity: 1 - recede }}>
         <BeatCards />
         <StatCounter />
-        <Header />
+        {/* Fades in only after the opening hook card has gone (no text on text) */}
+        <AbsoluteFill style={{ opacity: interpolate(frame, [0, 10], [0, 1], clamp) }}>
+          <Header />
+        </AbsoluteFill>
       </AbsoluteFill>
       <MapSfx />
       <Sequence name="Outro" from={OUTRO_START} durationInFrames={OUTRO_FRAMES} layout="absolute-fill">

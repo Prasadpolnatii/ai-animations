@@ -3,7 +3,9 @@
 Part 2 of the series, after [How Christianity Moved Across the Map](../christianity-across-the-map/).
 A 70-second vertical (1080×1920, 30 fps) Remotion Short, narrated.
 
-From Jerusalem, twelve gold routes fan out across the NASA Blue Marble globe. The camera then
+It opens on a hook: from the first frame the satellite Earth turns in as the camera dives
+towards Jerusalem through soft clouds that part around it, under the question "Where did they
+*actually* go?". The dive lands on the opening framing of the story. From Jerusalem, twelve gold routes then fan out across the NASA Blue Marble globe. The camera then
 **glides from one apostle's destination to the next** in one continuous, wide move: a smooth
 curve through every beat's framing, with no holds, snaps or returns to Jerusalem. Meanwhile each gold route
 draws out from Jerusalem. On arrival the destination country **lifts off the globe**: it rises
@@ -41,6 +43,8 @@ npx remotion still ThumbnailWide out/thumbnail-4k-wide.png     --scale=2
 | The gliding camera (`WIDEN`: 25% wider than each beat's view) | `src/timeline.ts` (`viewAt`) |
 | Country pop-up (lift, tilt, scale, glow) and sticker size and placement | `src/components/Globe.tsx` (`LIFT_*`, `STICKER_*`); timing: `liftAt` in `src/timeline.ts`; which country and sticker: `pop` / `sticker` in `src/data.ts` |
 | Stickers | `scripts/cut_stickers.py sheet.png` cuts the 4×3 sheet into `public/stickers/*.png` |
+| Opening dive: clouds, hook card, camera | `src/scenes/Intro.tsx` (`LAYERS`, `HookCard`); the dive's start view is `DIVE_FROM` in `src/timeline.ts`; cloud layers come from `scripts/make_clouds.py` |
+| Channel watermark (text, position inside the Shorts safe zone) | `src/components/Watermark.tsx` |
 | Narration | `audio/split_vo.py` splits the ElevenLabs take into 16 lines by Whisper word timings, then `audio/level_vo.py` |
 | Narration placement, score ducking under the voice | `src/components/Soundtrack.tsx` |
 | Mastering (limiter + EBU R128 loudness) | `scripts/master.sh` |
