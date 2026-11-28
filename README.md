@@ -33,12 +33,12 @@ OpenCV and CPU-only PyTorch in a virtualenv at `~/.shorts-skill`, links `whisper
 `~/.local/bin`, and installs npm dependencies for the `shorts` skill and every Remotion project
 in the repo. Earshot gets its own venv at `~/earshot/.venv` (CPU PyTorch, with the `listen` and
 `mcp` extras, pinned to a reviewed commit), and its two listening models are fetched into
-`~/.cache/earshot` (about 1.1 GB).
+`~/.cache/earshot` (about 1.1 GB). The shared venv prefers Python 3.12, because the `shorts`
+skill needs a MediaPipe that has no Python 3.13 build.
 
 The Earshot MCP server is registered for Claude Code at project scope in `.mcp.json`. Claude Code
 asks you to approve it once per machine. Its skills are vendored in `.claude/skills/` and not
-installed any other way, so there are no duplicates. It prefers Python 3.12
-because the `shorts` skill needs a MediaPipe that has no Python 3.13 build.
+installed any other way, so there are no duplicates.
 
 To render with an installed Chrome/Chromium instead of letting Remotion download one, set
 `REMOTION_BROWSER_EXECUTABLE=/path/to/chrome`.
