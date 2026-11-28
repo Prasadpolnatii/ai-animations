@@ -1,12 +1,11 @@
 import React from "react";
 import { display } from "../fonts";
 
-// Channel watermark, bottom right, for the whole video. Kept inside the Shorts/Reels safe zone:
-// left of the action-button column on the right edge (~150 px) and above the title and caption
-// area at the bottom (~420 px), so the UI never covers it.
+// Channel watermark, bottom right, for the whole video: in the clear dark band below the globe
+// (the globe fades out by y = 1780), so it never sits on the map.
 export const WATERMARK = "@CalledtoServe";
-const RIGHT = 170;
-const BOTTOM = 432;
+const RIGHT = 56;
+const BOTTOM = 62;
 
 export const Watermark: React.FC = () => (
   <div
