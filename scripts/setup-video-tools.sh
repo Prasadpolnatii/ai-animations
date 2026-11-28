@@ -6,6 +6,7 @@
 #   yt-dlp               `yt-dlp <url>`
 #   faster-whisper, mediapipe, opencv, torch   Python deps of the `shorts` skill
 #   shorts Remotion app  npm deps for .claude/skills/shorts/remotion
+#   Remotion projects    `npm ci` in every top-level folder with a remotion.config.ts
 #
 # Python packages go into one virtualenv at ~/.shorts-skill (the path the `shorts` skill
 # expects). `whisper` and `yt-dlp` are linked into ~/.local/bin. Safe to re-run.
@@ -55,6 +56,14 @@ case ":$PATH:" in *":$BIN:"*) ;; *) echo "Note: add $BIN to your PATH" ;; esac
 
 echo "== shorts skill: Remotion dependencies"
 (cd "$ROOT/.claude/skills/shorts/remotion" && npm install --no-fund --no-audit --loglevel=error)
+
+echo "== Remotion projects in this repo"
+for cfg in "$ROOT"/*/remotion.config.ts; do
+  [ -e "$cfg" ] || continue
+  dir="$(dirname "$cfg")"
+  echo "-- $(basename "$dir")"
+  (cd "$dir" && npm ci --no-fund --no-audit --loglevel=error)
+done
 
 echo "== Check"
 "$VENV/bin/python" -c "import whisper, faster_whisper, mediapipe, cv2, torch; print('python deps OK')"

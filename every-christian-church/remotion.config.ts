@@ -11,3 +11,6 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+// Use an installed Chrome/Chromium when one is configured (e.g. in cloud sessions,
+// where Remotion can't download its own). Unset: Remotion manages the browser itself.
+Config.setBrowserExecutable(process.env.REMOTION_BROWSER_EXECUTABLE || null);

@@ -11,6 +11,7 @@ Claude Code skills in [`.claude/skills/`](.claude/skills/) load automatically in
 
 | Tool | What it's for | How to use |
 | --- | --- | --- |
+| **Remotion** (14 official skills) | React-based video: create, animate, caption, render; the stack used by the videos in this repo | `/remotion-best-practices`, `/remotion-create`; new project: `npx create-video@latest` |
 | **HyperFrames** (9 skills) | Build or edit videos as HTML, render to MP4; port Remotion projects; rebuild a reference video | `/hyperframes`, or `npx hyperframes init / preview / render` |
 | **ffmpeg-skill** | Cut, trim, join, reframe, captions, loudness, platform exports | `/ffmpeg-skill`, or just ask about a video file |
 | **shorts** (claude-shorts) | Long video → vertical Shorts/Reels with animated captions | `/shorts` |
@@ -27,7 +28,8 @@ bash scripts/setup-video-tools.sh
 
 This installs FFmpeg and jq if they are missing. It puts Whisper, yt-dlp, faster-whisper, MediaPipe,
 OpenCV and CPU-only PyTorch in a virtualenv at `~/.shorts-skill`, links `whisper` and `yt-dlp` into
-`~/.local/bin`, and installs the `shorts` skill's Remotion dependencies. It prefers Python 3.12
+`~/.local/bin`, and installs npm dependencies for the `shorts` skill and every Remotion project
+in the repo. It prefers Python 3.12
 because the `shorts` skill needs a MediaPipe that has no Python 3.13 build.
 
 To render with an installed Chrome/Chromium instead of letting Remotion download one, set
