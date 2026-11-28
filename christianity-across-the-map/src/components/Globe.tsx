@@ -1,4 +1,4 @@
-import { geoArea, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
+import { geoArea, geoCentroid, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry, Polygon } from "geojson";
 import React, { useEffect, useState } from "react";
 import { continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
@@ -24,7 +24,13 @@ const patternId = (name: string) => `flag-${FLAGS[name]}-${name.replace(/[^a-z]/
 const FLAG_OPACITY = 0.84; // lets coastlines and terrain read through the flag
 
 // ---------- Fitting each flag to its country ----------
-// Every landmass of a country, largest first.
+// Landmasses that keep their satellite terrain instead of the flag (the border is still drawn):
+// Svalbard, Norway's Arctic archipelago, would otherwise show a cropped sliver of flag.
+const NO_FLAG: Record<string, (centroid: [number, number]) => boolean> = {
+  Norway: ([, lat]) => lat > 74,
+};
+
+// Every landmass of a country that carries its flag, largest first.
 type Part = { feature: Feature<Polygon>; area: number };
 const PARTS = new Map<string, Part[]>(
   FLAGGED.map((c) => {
@@ -32,6 +38,7 @@ const PARTS = new Map<string, Part[]>(
     const polys: Polygon[] =
       g.type === "MultiPolygon" ? g.coordinates.map((coordinates) => ({ type: "Polygon", coordinates })) : [g as Polygon];
     const parts = polys
+      .filter((geometry) => !NO_FLAG[c.properties.name]?.(geoCentroid(geometry) as [number, number]))
       .map((geometry) => ({ feature: { type: "Feature" as const, properties: {}, geometry }, area: geoArea(geometry) }))
       .sort((a, b) => b.area - a.area);
     return [c.properties.name, parts];

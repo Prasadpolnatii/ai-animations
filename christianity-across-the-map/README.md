@@ -109,7 +109,10 @@ are deterministic and work offline.
   1784. Christians were, and in China and India still are, a minority there; the flags mark arrival.
 - The "Arab conquests" beat dims the Middle East and North Africa (including Turkey, which became
   Muslim-majority later, under the Turks). Ethiopia, Armenia and Georgia stay Christian.
-- The final countries lit are today's Christian-majority countries in sub-Saharan Africa. Nigeria is
-  roughly half Christian and is left unlit.
+- The Africa beat lights today's Christian-majority countries in sub-Saharan Africa, plus
+  Nigeria, Côte d'Ivoire and Togo. Those three are roughly half Christian, but Nigeria alone has
+  one of the world's largest Christian populations.
+- Svalbard keeps its satellite terrain rather than a sliver of Norway's flag (its border is still
+  drawn).
 - The centre-of-gravity trail joins the three published points directly; it isn't the computed
   year-by-year path.

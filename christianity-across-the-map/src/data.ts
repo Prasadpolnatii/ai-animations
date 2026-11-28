@@ -86,6 +86,9 @@ const SUB_SAHARAN_CHRISTIAN_MAJORITY = [
   "Eq. Guinea", "São Tomé and Principe", "Uganda", "Kenya", "Tanzania", "Rwanda", "Burundi",
   "S. Sudan", "Madagascar", "Lesotho", "eSwatini", "Ghana", "Liberia", "Seychelles",
   "Cabo Verde",
+  // Roughly half Christian, half Muslim, but home to vast Christian communities
+  // (Nigeria alone has one of the world's largest Christian populations).
+  "Nigeria", "Côte d'Ivoire", "Togo",
 ];
 
 const OCEANIA = [
