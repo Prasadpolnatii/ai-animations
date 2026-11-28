@@ -67,7 +67,7 @@ expected for a swell. The final mix is −15.6 LUFS with a −0.8 dBFS true peak
 
 The globe uses NASA's Blue Marble Next Generation (July 2004, topography + bathymetry), which is
 public domain and safe for monetised video. A global 8192×4096 texture is used for wide shots,
-and a full-resolution crop (about 500 m per pixel) of Europe, the Mediterranean and the Middle East
+and a full-resolution crop (60 px per degree, about 1.8 km per pixel; NASA also publishes a 500 m version as larger tiles) of Europe, the Mediterranean and the Middle East
 for close-ups. The shader darkens and slightly desaturates it so flags and routes stand out.
 Flags sit on top at 84% opacity, so coastlines and terrain show through. Each flag fills its
 country edge to edge:

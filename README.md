@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Every Christian Church in 2,000 Years | 9:16 Short, 60 s | [`every-christian-church/`](every-christian-church/) |
 | How Christianity Moved Across the Map | 9:16 Short, 60 s | [`christianity-across-the-map/`](christianity-across-the-map/) |
+| Where the 12 Apostles Went (Part 2) | 9:16 Short, 60 s | [`twelve-apostles/`](twelve-apostles/) |
 
 ## Video toolkit
 
