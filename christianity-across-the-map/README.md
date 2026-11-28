@@ -2,8 +2,10 @@
 
 A 60-second vertical (1080×1920, 30 fps) Remotion Short, the second in the series after
 [Every Christian Church in 2,000 Years](../every-christian-church/). A 3D globe flies through
-21 moments from Jerusalem (AD 33) to today. Countries turn gold as Christianity arrives, route
-arcs trace how it travelled, and a continents counter climbs to 6. It ends on Christianity's
+21 moments from Jerusalem (AD 33) to today. Each country fills with its own flag as Christianity
+arrives (and greys out where it later became Muslim-majority), route arcs trace how it travelled,
+and a continents counter climbs to 6. An original synthesised score and sound effects follow the
+story beat by beat. It ends on Christianity's
 "centre of gravity" moving to Africa and 2.3 billion Christians today.
 
 ## Run
@@ -23,6 +25,34 @@ npx remotion render ChristianityAcrossTheMap out/christianity-across-the-map.mp4
 | Globe rendering (d3-geo orthographic, Natural Earth 1:50m via world-atlas) | `src/components/Globe.tsx` |
 | Header, fact cards, Africa counter | `src/components/Hud.tsx` |
 | Intro / outro copy | `src/scenes/Intro.tsx`, `src/scenes/Outro.tsx` |
+| Flag per country (Natural Earth name → flag-icons code) | `src/flagCodes.json`, SVGs in `public/flags/` |
+| Where sound effects play, and their volumes | `src/components/Soundtrack.tsx` |
+| The score and sound effects themselves | `audio/compose.py` → `public/audio/` |
+
+## Audio
+
+Everything you hear is original and synthesised by `audio/compose.py`, with no samples or stock
+music, so there are no licensing questions. The score follows the story:
+- a drone and choir intro;
+- Hijaz-mode plucks and frame drum for the Holy Land and Rome;
+- choir, strings and taiko for medieval Europe, with a darker swell at the Arab conquests;
+- brass and driving drums as it goes global;
+- a D-major lift with a West African 12/8 bell and djembe groove for Africa;
+- a full choral resolution in the outro.
+
+Sound effects: a whoosh on every camera flight, a chime on each arrival (walking up the D major
+pentatonic), a low boom on turning points, and a riser into the outro. The final mix measures
+about −15.5 LUFS with a −0.4 dBFS true peak.
+
+To regenerate after changing the timing in `src/timeline.ts`, update `TIMING` at the top of
+`compose.py` to match, then:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install numpy scipy
+.venv/bin/python audio/compose.py
+```
+
+Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT, licence in `public/flags/LICENSE`).
 
 Country names must match world-atlas's `properties.name` (e.g. `"Dem. Rep. Congo"`,
 `"Bosnia and Herz."`). The map is drawn locally with no tile server or API key, so renders

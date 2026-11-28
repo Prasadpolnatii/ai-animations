@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { Globe } from "../components/Globe";
 import { BeatCards, Header, StatCounter } from "../components/Hud";
+import { MapSfx } from "../components/Soundtrack";
 import { OUTRO_FRAMES, OUTRO_START } from "../timeline";
 import { Outro } from "./Outro";
 
@@ -25,6 +26,7 @@ export const MapScene: React.FC = () => {
         <StatCounter />
         <Header />
       </AbsoluteFill>
+      <MapSfx />
       <Sequence name="Outro" from={OUTRO_START} durationInFrames={OUTRO_FRAMES} layout="absolute-fill">
         <Outro />
       </Sequence>

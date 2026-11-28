@@ -107,44 +107,42 @@ export const viewAt = (frame: number): View => {
   };
 };
 
-// ---------- Country colours ----------
+// ---------- Country states ----------
+// A country "lights" (its flag fades in) when Christianity arrives, and "fades"
+// (its flag greys out) when it later became Muslim-majority.
 export const LAND = "#2b3150";
-export const GOLD = "#ffc93c";
-export const FADED = "#6e5b35";
-const FILL_FRAMES = 9; // quick, so a half-filled country never reads as the "faded" colour
+export const GOLD = "#ffc93c"; // UI accent: arcs, markers, header
+const FILL_FRAMES = 12;
+const FADE_FRAMES = 24;
 
-type Transition = { frame: number; color: string };
+type Transition = { frame: number; kind: "lit" | "faded" };
 const transitions = new Map<string, Transition[]>();
-scheduled.forEach((b, j) => {
-  const add = (names: string[] | undefined, color: string) =>
+scheduled.forEach((b) => {
+  const add = (names: string[] | undefined, kind: Transition["kind"]) =>
     names?.forEach((name, k) => {
       const list = transitions.get(name) ?? [];
       // Large groups ripple in rather than switching all at once.
-      list.push({ frame: b.birth + 4 + (b.lit && b.lit.length > 10 ? Math.round(Math.min(k, 24) * 0.6) : 0), color });
+      const ripple = names.length > 10 ? Math.round(Math.min(k, 24) * 0.6) : 0;
+      list.push({ frame: b.birth + 4 + ripple, kind });
       transitions.set(name, list);
     });
-  add(b.lit, GOLD);
-  add(b.faded, FADED);
-  void j;
+  add(b.lit, "lit");
+  add(b.faded, "faded");
 });
 
-const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
-const mix = (a: string, b: string, t: number) => {
-  const A = hex(a);
-  const B = hex(b);
-  return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",")})`;
-};
-
-export const countryColor = (name: string, frame: number) => {
-  const list = transitions.get(name);
-  let color = LAND;
+export const countryState = (name: string, frame: number) => {
+  let lit = 0;
+  let faded = 0;
   let flash = 0;
-  if (!list) return { color, flash };
-  for (const tr of list) {
+  for (const tr of transitions.get(name) ?? []) {
     if (frame < tr.frame) break;
-    const t = Math.min(1, (frame - tr.frame) / FILL_FRAMES);
-    color = t >= 1 ? tr.color : mix(color.startsWith("#") ? color : LAND, tr.color, t);
-    flash = tr.color === GOLD ? interpolate(frame - tr.frame, [0, 6, 30], [0, 1, 0], clamp) : 0;
+    if (tr.kind === "lit") {
+      lit = Math.min(1, (frame - tr.frame) / FILL_FRAMES);
+      flash = interpolate(frame - tr.frame, [0, 6, 30], [0, 1, 0], clamp);
+    } else {
+      faded = Math.min(1, (frame - tr.frame) / FADE_FRAMES);
+      flash = 0;
+    }
   }
-  return { color, flash };
+  return { lit, faded, flash };
 };

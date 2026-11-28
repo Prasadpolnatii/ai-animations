@@ -1,18 +1,37 @@
-import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
-import type { Feature, FeatureCollection, Geometry } from "geojson";
-import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { geoArea, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
+import type { Feature, FeatureCollection, Geometry, Polygon } from "geojson";
+import React, { useEffect, useState } from "react";
+import { continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-50m.json";
 import type { LonLat } from "../data";
 import { display } from "../fonts";
-import { GOLD, HEIGHT, SCHEDULE, WIDTH, countryColor, viewAt } from "../timeline";
+import flagCodes from "../flagCodes.json";
+import { GOLD, HEIGHT, LAND, SCHEDULE, WIDTH, countryState, viewAt } from "../timeline";
 
 const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
 const COUNTRIES = (feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>)
   .features as Feature<Geometry, { name: string }>[];
 const GRATICULE = geoGraticule10();
+
+// Flags (flag-icons, MIT) for every country the story lights up, keyed by Natural Earth name.
+const FLAGS = flagCodes as Record<string, string>;
+const flagUrl = (code: string) => staticFile(`flags/${code}.svg`);
+const FLAGGED = COUNTRIES.filter((c) => FLAGS[c.properties.name]);
+const patternId = (name: string) => `flag-${FLAGS[name]}-${name.replace(/[^a-z]/gi, "")}`;
+
+// Each flag is fitted to the country's largest landmass, so France's flag sits on France
+// rather than being stretched across French Guiana.
+const MAINLAND = new Map<string, Feature<Polygon>>(
+  FLAGGED.map((c) => {
+    const g = c.geometry;
+    const polys: Polygon[] =
+      g.type === "MultiPolygon" ? g.coordinates.map((coordinates) => ({ type: "Polygon", coordinates })) : [g as Polygon];
+    const biggest = polys.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a));
+    return [c.properties.name, { type: "Feature", properties: {}, geometry: biggest }];
+  }),
+);
 
 export const GLOBE_CX = WIDTH / 2;
 export const GLOBE_CY = 1210;
@@ -28,7 +47,27 @@ const arcLine = (a: LonLat, b: LonLat, t: number) => {
   return { type: "LineString" as const, coordinates: coords };
 };
 
+// Decode every flag before the first frame, so none pops in late.
+const useFlagsLoaded = () => {
+  const [handle] = useState(() => delayRender("Loading flags"));
+  useEffect(() => {
+    const codes = [...new Set(Object.values(FLAGS))];
+    Promise.all(
+      codes.map(
+        (code) =>
+          new Promise<void>((resolve) => {
+            const img = new Image();
+            img.onload = () => img.decode().then(() => resolve(), () => resolve());
+            img.onerror = () => resolve();
+            img.src = flagUrl(code);
+          }),
+      ),
+    ).then(() => continueRender(handle));
+  }, [handle]);
+};
+
 export const Globe: React.FC = () => {
+  useFlagsLoaded();
   const frame = useCurrentFrame();
   const view = viewAt(frame);
   const projection = geoOrthographic()
@@ -58,6 +97,32 @@ export const Globe: React.FC = () => {
           <stop offset={1 - 120 / (VIEW_BOTTOM - VIEW_TOP)} stopColor="white" stopOpacity={1} />
           <stop offset="1" stopColor="white" stopOpacity={0} />
         </linearGradient>
+        <filter id="desaturate">
+          <feColorMatrix type="saturate" values="0.12" />
+        </filter>
+        {FLAGGED.map((c) => {
+          // Patterns stay mounted every frame (so images never re-decode); only the box moves.
+          const [[x0, y0], [x1, y1]] = path.bounds(MAINLAND.get(c.properties.name)!);
+          const ok = Number.isFinite(x0) && x1 - x0 > 0.5 && y1 - y0 > 0.5;
+          return (
+            <pattern
+              key={c.properties.name}
+              id={patternId(c.properties.name)}
+              patternUnits="userSpaceOnUse"
+              x={ok ? x0 : 0}
+              y={ok ? y0 : 0}
+              width={ok ? x1 - x0 : 1}
+              height={ok ? y1 - y0 : 1}
+            >
+              <image
+                href={flagUrl(FLAGS[c.properties.name])}
+                width={ok ? x1 - x0 : 1}
+                height={ok ? y1 - y0 : 1}
+                preserveAspectRatio="xMidYMid slice"
+              />
+            </pattern>
+          );
+        })}
         <mask id="viewport">
           <rect x={0} y={VIEW_TOP} width={WIDTH} height={VIEW_BOTTOM - VIEW_TOP} fill="url(#fade)" />
         </mask>
@@ -71,17 +136,29 @@ export const Globe: React.FC = () => {
         {COUNTRIES.map((c) => {
           const d = path(c);
           if (!d) return null;
-          const { color, flash } = countryColor(c.properties.name, frame);
+          const name = c.properties.name;
+          const { lit, faded, flash } = countryState(name, frame);
+          const flag = FLAGS[name] ? `url(#${patternId(name)})` : null;
           return (
-            <path
-              key={c.properties.name + (c.id ?? "")}
-              d={d}
-              fill={color}
-              stroke={flash > 0 ? "#fff6d8" : "#0c1230"}
-              strokeOpacity={flash > 0 ? flash : 0.9}
-              strokeWidth={flash > 0 ? 2.5 : 0.8}
-              strokeLinejoin="round"
-            />
+            <g key={name + (c.id ?? "")}>
+              <path d={d} fill={LAND} />
+              {flag && lit > 0 && faded < 1 ? <path d={d} fill={flag} opacity={lit * (1 - faded)} /> : null}
+              {flag && faded > 0 ? (
+                <>
+                  {/* Greyed-out flag: once Christian, later Muslim-majority */}
+                  <path d={d} fill={flag} filter="url(#desaturate)" opacity={faded} />
+                  <path d={d} fill="#0b0d17" opacity={0.5 * faded} />
+                </>
+              ) : null}
+              <path
+                d={d}
+                fill="none"
+                stroke={flash > 0 ? "#ffffff" : "#0c1230"}
+                strokeOpacity={flash > 0 ? flash : 0.9}
+                strokeWidth={flash > 0 ? 3 : lit > 0 ? 1.2 : 0.8}
+                strokeLinejoin="round"
+              />
+            </g>
           );
         })}
 
