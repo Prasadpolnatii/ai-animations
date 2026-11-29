@@ -1,0 +1,220 @@
+{
+ "intro": {
+  "beat": null,
+  "at": 0.022,
+  "seconds": 6.099,
+  "speed": 1.0,
+  "text": "Five times whipped. Three times shipwrecked. Once stoned, and left for dead.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "five": -0.022,
+   "three": 1.758,
+   "stoned": 4.078
+  }
+ },
+ "b00": {
+  "beat": 0,
+  "at": 7.47,
+  "seconds": 8.204,
+  "speed": 1.0,
+  "text": "He started by hunting Christians. Then he travelled over fourteen thousand kilometres for Jesus. This is Paul.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "then": 2.53,
+   "this": 6.87
+  }
+ },
+ "b01": {
+  "beat": 1,
+  "at": 16.095,
+  "seconds": 5.922,
+  "speed": 1.0,
+  "text": "Back then, he was Saul, dragging believers to prison. Next target: Damascus.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "next": 3.965
+  }
+ },
+ "b02": {
+  "beat": 2,
+  "at": 22.32,
+  "seconds": 9.928,
+  "speed": 1.0,
+  "text": "Near the city, a blinding light. Saul, Saul, why do you persecute me? He got up blind. Three days. No food. No water.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "blinding": 1.16,
+   "saul": 2.6,
+   "he": 5.44,
+   "three": 7.26
+  },
+  "boost": [
+   2.54,
+   5.56
+  ]
+ },
+ "b03": {
+  "beat": 3,
+  "at": 32.555,
+  "seconds": 9.302,
+  "speed": 1.0,
+  "text": "Now the hunter was hunted. Friends lowered him over the city wall in a basket. Later, in Antioch, the believers got a new name. Christians.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "friends": 2.265,
+   "later": 5.125,
+   "christians": 8.485
+  }
+ },
+ "b04": {
+  "beat": 4,
+  "at": 42.125,
+  "seconds": 8.575,
+  "speed": 1.0,
+  "text": "Journey one. In Lystra, the crowd called him a god. Then they stoned him, and left him for dead. He got up, and walked back in.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "lystra": 1.355,
+   "then": 3.795,
+   "stoned": 4.155,
+   "he": 6.675
+  },
+  "boost": [
+   6.615,
+   8.575
+  ]
+ },
+ "b05": {
+  "beat": 5,
+  "at": 51.085,
+  "seconds": 7.431,
+  "speed": 1.0,
+  "text": "Journey two. A vision in the night: Come over to Macedonia and help us. So he crossed the sea, into Europe.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "come": 2.575,
+   "so": 4.455
+  }
+ },
+ "b06": {
+  "beat": 6,
+  "at": 58.705,
+  "seconds": 11.368,
+  "speed": 1.0,
+  "text": "In Philippi, they beat him with rods and locked his feet in the stocks. At midnight, he was singing. Then an earthquake. Every door flew open. The jailer drew his sword to kill himself.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "midnight": 4.255,
+   "then": 6.215,
+   "every": 7.395,
+   "jailer": 9.235
+  }
+ },
+ "b07": {
+  "beat": 7,
+  "at": 70.17,
+  "seconds": 9.435,
+  "speed": 1.0,
+  "text": "Paul shouted, Don't harm yourself. We are all here. In Athens, he found an altar to an unknown god, and told them who he was. Then Ephesus turned on him.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "athens": 3.25,
+   "then": 7.91
+  }
+ },
+ "b08": {
+  "beat": 8,
+  "at": 79.76,
+  "seconds": 8.552,
+  "speed": 1.0,
+  "text": "A riot, in a theatre built for twenty-five thousand. Two hours of Great is Artemis! Paul wanted to walk in. His friends would not let him.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "two": 3.32,
+   "paul": 5.26
+  }
+ },
+ "b09": {
+  "beat": 9,
+  "at": 88.515,
+  "seconds": 11.049,
+  "speed": 1.0,
+  "text": "In Jerusalem, a mob seized him. More than forty men swore not to eat until he was dead. So Rome moved him by night, with four hundred and seventy soldiers. Next stop: Rome.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "more": 2.325,
+   "so": 5.785,
+   "next": 9.645
+  }
+ },
+ "b10": {
+  "beat": 10,
+  "at": 99.805,
+  "seconds": 11.773,
+  "speed": 1.0,
+  "text": "An Alexandrian grain ship. Two hundred and seventy-six aboard. Then the storm. No sun, no stars, for days. They threw the wheat into the sea. Every hope of being saved was gone.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "then": 3.855,
+   "they": 7.815,
+   "every": 9.735
+  },
+  "boost": [
+   9.675,
+   11.773
+  ]
+ },
+ "b11": {
+  "beat": 11,
+  "at": 111.91,
+  "seconds": 10.469,
+  "speed": 1.0,
+  "text": "Paul had already written, three times shipwrecked. This made at least four. The ship ran aground off Malta, and the surf tore it apart. All two hundred and seventy-six survived.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "this": 2.77,
+   "ship": 4.83,
+   "all": 8.29
+  }
+ },
+ "b12": {
+  "beat": 12,
+  "at": 122.61,
+  "seconds": 7.181,
+  "speed": 1.0,
+  "text": "Then a viper bit his hand. They waited for him to drop dead. He shook it into the fire. And now they called him a god.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "they": 1.77,
+   "he": 3.85,
+   "and": 5.49
+  }
+ },
+ "b13": {
+  "beat": 13,
+  "at": 130.035,
+  "seconds": 10.896,
+  "speed": 1.0,
+  "text": "Rome, at last. Two years under guard, preaching, Acts says, without hindrance. Then Acts simply stops. Tradition says Rome took his life.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "two": 1.745,
+   "then": 5.925,
+   "tradition": 8.405
+  }
+ },
+ "outro": {
+  "beat": null,
+  "at": 141.26,
+  "seconds": 11.642,
+  "speed": 1.0,
+  "text": "One man. Over fourteen thousand kilometres. Thirteen letters bear his name, almost half the books of the New Testament. Which of Paul's letters means the most to you?",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "over": 1.14,
+   "thirteen": 3.84,
+   "almost": 5.7,
+   "which": 9.16
+  }
+ }
+}
