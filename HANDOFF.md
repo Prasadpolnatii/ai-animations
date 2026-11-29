@@ -113,4 +113,5 @@ HUD ideas: live KM TRAVELLED counter; a SCARS tally (whipped / beaten / stoned /
 3. SCARS tally in the HUD — in or out?
 **Script written: `paul/SCRIPT.md`** (~375 words, 3 chunks, beat sheet with sources and HUD cues). The answers
 arrived blank, so it uses the plan's defaults (yes / "Five times whipped" / SCARS in) with a drop-in
-alternative opening. Next: user confirms or swaps, records the takes, then copy `jonah/` to `paul/` and build.
+alternative opening. Answers confirmed in the next session and the script rewritten to them (cold open line, SCARS row
+beside KM, theatre "built for 25,000", Malta "at least four", grain-ship 3D, letters CTA). Next: user records the takes, then copy `jonah/` to `paul/` and build.
