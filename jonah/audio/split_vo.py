@@ -40,7 +40,7 @@ LINES = [
 
 # Words inside a line whose timing the picture needs (seconds from the start of the clip):
 # the splash lands on "...and the sea went calm"; the day/night cycles start on "three days".
-MARKS = {"b04": ["and"], "b05": ["three"], "outro": ["it", "what"]}
+MARKS = {"b04": ["and"], "b05": ["three", "swallowed"], "outro": ["it", "what"]}
 
 # Per-line tail trims (seconds cut, fade-out seconds)
 TAIL_TRIM: dict[str, tuple[float, float]] = {}

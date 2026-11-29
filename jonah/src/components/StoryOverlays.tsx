@@ -387,7 +387,6 @@ export const StoryOverlays: React.FC = () => {
       {/* splashes sit above the clearing clouds, so "...and the sea went calm" is seen */}
       <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
         <Splash frame={frame} at={STORM_AT} start={SPLASH} size={1.2} seed={4} />
-        <Splash frame={frame} at={STORM_AT} start={SWALLOW_FRAME} size={0.8} seed={8} />
         <Splash frame={frame} at={P.shore as LonLat} start={RELEASE_FRAME} size={0.7} seed={12} />
       </svg>
       <DayNight frame={frame} />

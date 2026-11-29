@@ -43,7 +43,13 @@ OUTRO_FRAMES = max(240, 6 + _vo_frames("outro") + 45)  # TIMELINE_OFFSET
 
 
 def _slot(i: int) -> int:
-    return max(MAJOR_SLOT if i in MAJORS else SLOT, VO_LEAD + _vo_frames(f"b{i:02d}") + VO_GAP)
+    base = max(MAJOR_SLOT if i in MAJORS else SLOT, VO_LEAD + _vo_frames(f"b{i:02d}") + VO_GAP)
+    if i != 4:
+        return base
+    # the overboard beat runs until "swallowed" meets the swallow in the underwater shot (timeline.ts)
+    deep_cut = VO_LEAD + _vo_frames("b04") + 5
+    swallowed = VO_LEAD + round(_VO["b05"]["marks"]["swallowed"] * FPS)
+    return max(base, deep_cut + round(4.85 * FPS) - swallowed)
 
 
 def beat_births() -> list[float]:

@@ -1,7 +1,7 @@
 import { geoDistance, geoInterpolate } from "d3-geo";
 import { Easing, interpolate } from "remotion";
 import { LonLat, P } from "./data";
-import { OVERBOARD_SPLASH_DELAY, STORM_IN, STORM_OUT, beatById, journeyProgress, markFrames } from "./timeline";
+import { DEEP_OUT, OVERBOARD_SPLASH_DELAY, STORM_IN, STORM_OUT, beatById, journeyProgress, markFrames } from "./timeline";
 
 // Where everyone is, frame by frame (map-scene frames): the ship, the storm, Jonah, the fish.
 // Everything on the globe (and the "km from Nineveh" counter) reads from here.
@@ -63,7 +63,7 @@ export const globeFlashAt = (f: number) => {
 
 // ---------- The great fish ----------
 const FISH_FROM = [27.4, 33.55] as LonLat; // in from the open sea to the west
-const SWALLOW = B.fish.birth + 12;
+const SWALLOW = DEEP_OUT - 20; // seen underwater; back on the globe the fish is already circling
 const RELEASE = B.dryland.birth + 64;
 // It stops just off the coast (which runs ~34.95 E here) to let him go
 const OFFSHORE: LonLat = [34.72, 32.86];
