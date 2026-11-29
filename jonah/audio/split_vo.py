@@ -23,18 +23,18 @@ ROOT = os.path.dirname(HERE)
 # (id, beat index or None, the line's opening words as transcribed, script text). Openings are
 # matched as whole word sequences, so a line can start with a word ("the", "to") used earlier.
 LINES = [
-    ("intro", None, "god told", "God told him to go east. He ran... the other way."),
-    ("b00", 0, "the call", "The call was clear: go to Nineveh. About nine hundred kilometers east."),
-    ("b01", 1, "jonah went", "Jonah went down to Joppa instead... and paid for a ship sailing west."),
-    ("b02", 2, "to tarshish", "To Tarshish. Probably Spain. Almost four thousand kilometers from his calling."),
+    ("intro", None, "everyone knows", "Everyone knows Jonah and the great fish. But do you know where it actually happened?"),
+    ("b00", 0, "god told", "God told him to go to Nineveh. About nine hundred kilometers east."),
+    ("b01", 1, "jonah went", "Jonah went down to Joppa instead, and paid for a ship sailing west."),
+    ("b02", 2, "to tarshish", "To Tarshish. Probably Spain. Nearly four thousand kilometers from his calling."),
     ("b03", 3, "out at", "Out at sea, God sent a great storm."),
-    ("b04", 4, "the sailors", "The sailors threw him overboard... and the sea went calm."),
+    ("b04", 4, "the sailors", "The sailors threw him overboard, and the sea went calm."),
     ("b05", 5, "a great", "A great fish swallowed him. Three days. Three nights."),
-    ("b06", 6, "then it", "Then it spat him out... on dry land."),
-    ("b07", 7, "and the word", "And the word of the Lord came to Jonah... a second time."),
+    ("b06", 6, "then it", "Then it spat him out on dry land."),
+    ("b07", 7, "and the word", "And the word of the Lord came to Jonah a second time."),
     ("b08", 8, "this time", "This time, he went. Nine hundred kilometers east."),
     ("b09", 9, "nineveh", "Nineveh: a great city. Three days' walk across."),
-    ("b10", 10, "one warning", "One warning... and the whole city repented."),
+    ("b10", 10, "one warning", "One warning, and the whole city repented."),
     ("outro", None, "you can", "You can run four thousand kilometers from your calling. It will still find you. What is God calling you to?"),
 ]
 

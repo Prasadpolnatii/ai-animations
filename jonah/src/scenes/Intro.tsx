@@ -7,7 +7,7 @@ import { display } from "../fonts";
 import { INTRO_FRAMES, TIMELINE_OFFSET, viewAt } from "../timeline";
 
 // The opening hook: from frame 0 the satellite Earth turns in and the camera dives towards
-// Jonah's homeland through soft clouds that part around it, under the hook "God said east. He ran
+// Jonah's homeland through soft clouds that part around it, under the hook "Where did it actually happen?" (the line: "Everyone knows Jonah and the great fish..."). Was: "God said east. He ran
 // go?". The dive lands exactly on the commission's framing, where the map scene takes over.
 
 const HOOK_GOLD = "#F5C736";
@@ -119,9 +119,9 @@ const HookCard: React.FC<{ frame: number }> = ({ frame }) => {
           translate: `0px ${(1 - enter) * 26}px`,
         }}
       >
-        <div style={{ fontSize: 100, letterSpacing: 1 }}>God said east.</div>
+        <div style={{ fontSize: 100, letterSpacing: 1 }}>Where did it</div>
         <div style={{ fontSize: 100, letterSpacing: 1 }}>
-          He ran <span style={{ color: HOOK_GOLD, textShadow: "0 0 28px rgba(245,199,54,0.45)" }}>west.</span>
+          <span style={{ color: HOOK_GOLD, textShadow: "0 0 28px rgba(245,199,54,0.45)" }}>actually</span> happen?
         </div>
       </Interactive.Div>
     </div>
