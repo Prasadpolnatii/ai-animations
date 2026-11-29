@@ -29,7 +29,7 @@ satellite globe. Repo `prasadpolnatii/ai-animations`, branch **`claude/christian
 | `christianity-across-the-map/` | Part 1: How Christianity Moved Across the Map | uploaded |
 | `twelve-apostles/` | Part 2: Where the 12 Apostles Went | done (final, covers, PUBLISH.md) |
 | `jonah/` | Jonah: Sent East, Ran West | **v3 approved; final 1080×1920 NOT rendered yet** (waits for the user's "render"); covers + PUBLISH.md done |
-| — | **Part 3: Paul** | **planning (below)** |
+| `paul/` | **Part 3: Paul: One Man. 14,000 km.** | **half-res preview sent (2:43); final 1080×1920 NOT rendered yet** (waits for the user's "render"); see `paul/README.md` |
 
 ### Jonah state
 - Approved cut = commit `85a2825` (v3, 63.0 s). The underwater 3D insert was tried and reverted
@@ -115,3 +115,15 @@ HUD ideas: live KM TRAVELLED counter; a SCARS tally (whipped / beaten / stoned /
 arrived blank, so it uses the plan's defaults (yes / "Five times whipped" / SCARS in) with a drop-in
 alternative opening. Answers confirmed in the next session and the script rewritten to them (cold open line, SCARS row
 beside KM, theatre "built for 25,000", Malta "at least four", grain-ship 3D, letters CTA). Next: user records the takes, then copy `jonah/` to `paul/` and build.
+
+## Paul state (build)
+
+- Built from the user's one-take ElevenLabs WAV (2:32) and two Google Flow Music tracks. Lines keep
+  their place in the take (`src/timeline.ts` `PAD` adds breaths); whispers lifted in `audio/level_vo.py`.
+- Music: Reverent (0:00, -13 dB under voice) → 2.5 s crossfade on "Next stop: Rome" → Storm and
+  Resolution at +4.46 s offset (swell on "Rome, at last", resolution on "One man"; verified by
+  cross-correlation). Measured route total: 14,090 km.
+- Preview: `paul/out/paul-preview-540x960.mp4` (-15.0 LUFS, -1.4 dBTP). Final:
+  `cd paul && npx remotion render Paul out/raw.mp4 --codec=h264 --crf=17 && bash scripts/master.sh out/raw.mp4 out/paul.mp4`
+  (the half-res render took ~21 min on 4 cores; the final will take longer).
+- Not done yet: covers (ThumbnailGlobe from jonah, "ONE MAN." / "14,000 KM." · pill "ACTS 9–28"), PUBLISH.md.
