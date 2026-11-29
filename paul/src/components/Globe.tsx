@@ -281,7 +281,8 @@ export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; sho
       dots.push({ key, x: xy[0], y: xy[1], pop, ring, opacity: j === currentIndex ? 1 : interpolate(frame, [b.next - 4, b.next + 10], [1, 0], clamp) });
       // Labels leave as the camera starts its next flight, so they never slide off-frame.
       const leave = b.next - 20;
-      const opacity = interpolate(frame, [start + 4, start + 12, leave - 8, leave], [0, 1, 1, 0], clamp);
+      // a place reached too late in its beat to be read gets its dot, not a label
+      const opacity = leave < start + 24 ? 0 : interpolate(frame, [start + 4, start + 12, leave - 8, leave], [0, 1, 1, 0], clamp);
       if (opacity > 0.01) {
         const text = p.name.toUpperCase();
         labelCandidates.push({ key, dotX: xy[0], dotY: xy[1], w: labelWidth(text), text, opacity, side: p.side });

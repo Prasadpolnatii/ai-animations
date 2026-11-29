@@ -229,7 +229,7 @@ export const BEATS: Beat[] = [
     journeyColor: 2,
     route: [{ j: 2, stops: ["philippi", "thessalonica", "berea", "athens"] }],
     journey: 86,
-    places: [place("Thessalonica", "thessalonica"), place("Athens", "athens")],
+    places: [place("Thessalonica", "thessalonica")],
   },
   {
     id: "athens",
