@@ -9,7 +9,7 @@ import type { LonLat, View } from "../data";
 import flagCodes from "../flagCodes.json";
 import { display } from "../fonts";
 import { P } from "../data";
-import { paulAt, paulVisible } from "../story";
+import { paulAt, paulMode, paulVisible } from "../story";
 import {
   GOLD,
   HEIGHT,
@@ -35,7 +35,7 @@ const FLAGS = flagCodes as Record<string, string>;
 const flagUrl = (code: string) => staticFile(`flags/${code}.svg`);
 const FLAGGED = COUNTRIES.filter((c) => FLAGS[c.properties.name]);
 const patternId = (name: string) => `flag-${FLAGS[name]}-${name.replace(/[^a-z]/gi, "")}`;
-const FLAG_OPACITY = 0.42; // light: the coloured routes must read on top of the flags
+const FLAG_OPACITY = 0.26; // light: the coloured routes must read on top of the flags
 
 // ---------- Fitting each flag to its country ----------
 // Landmasses that keep their satellite terrain instead of the flag (the border is still drawn):
@@ -124,6 +124,7 @@ export const GLOBE_CX = WIDTH / 2;
 export const GLOBE_CY = 1210;
 const VIEW_TOP = 660;
 const SAFE_X = 36; // labels stay this far from the frame edges
+const STEP_PX = 15; // one walked dash + gap, on screen
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -294,8 +295,19 @@ export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; sho
   const first = SCHEDULE[0];
   const ghost = interpolate(frame, [first.birth + 70, first.birth + 100, first.next - 16, first.next + 6], [0, 1, 1, 0], clamp);
   const finale = interpolate(frame, [OUTRO_START, OUTRO_START + 30], [0, 1], clamp);
+  // the head of the route: where Paul is, how he is travelling, which way he is heading
   const pAt = paulAt(frame);
-  const paul = { show: paulVisible(frame) * (1 - finale) * (visible(pAt) ? 1 : 0), xy: projection(pAt) as [number, number] | null };
+  const hXY = projection(pAt) as [number, number] | null;
+  const prev = projection(paulAt(frame - 3)) as [number, number] | null;
+  const moving = hXY && prev ? Math.hypot(hXY[0] - prev[0], hXY[1] - prev[1]) : 0;
+  const mode = paulMode(frame);
+  const head = {
+    show: paulVisible(frame) * (1 - finale) * (visible(pAt) ? 1 : 0),
+    xy: hXY,
+    dir: hXY && prev && moving > 0.4 ? ([(hXY[0] - prev[0]) / moving, (hXY[1] - prev[1]) / moving] as [number, number]) : null,
+    sea: mode === "sea" ? interpolate(moving, [0.4, 2], [0, 1], clamp) : 0,
+    walking: mode === "land" && moving > 0.3,
+  };
 
   // The arrival country, lifted off the globe
   const liftBeat = liftBeatAt(frame);
@@ -414,34 +426,73 @@ export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; sho
           );
         })}
 
-        {/* The route so far: every journey stays on the map in its own colour; the leg being
-            travelled now is brightest */}
+        {/* The route so far: every journey stays on the map in its own colour. Walked legs are
+            stitched dashes that advance a step at a time; sailed legs are one smooth line. */}
         {SCHEDULE.map((b) => {
           if (frame < b.birth - 8 || !b.arcs.length) return null;
           const current = frame < b.next;
           const seg = segmentProgress(b, frame);
           const dim = current ? 1 : interpolate(frame, [b.next, b.next + 16], [1, 0.62], clamp) + 0.38 * finale;
           return b.arcs.map((arc, k) => {
-            const t = seg[k];
+            let t = seg[k];
             if (t <= 0) return null;
+            const walk = arc.mode === "land";
+            if (walk && t < 1) {
+              // a step at a time: whole dashes only
+              const px = geoDistance(arc.a, arc.b) * view.radius;
+              const steps = Math.max(1, Math.round(px / STEP_PX));
+              t = Math.floor(t * steps) / steps;
+              if (t <= 0) return null;
+            }
             const d = path(arcLine(arc.a, arc.b, t)) ?? "";
             const c = journeyColor(arc.j);
+            const dash = arc.drift ? "2 16" : walk ? "7 8" : undefined;
             return (
-              <g key={`${b.index}-${k}`} opacity={Math.min(1, dim)} strokeDasharray={arc.drift ? "2 16" : undefined}>
-                <path d={d} fill="none" stroke="#0b0d17" strokeOpacity={0.5} strokeWidth={current ? 10 : 8} strokeLinecap="round" />
-                <path d={d} fill="none" stroke={c} strokeOpacity={current ? 0.45 : 0.3} strokeWidth={current ? 14 : 9} strokeLinecap="round" />
-                <path d={d} fill="none" stroke={current ? "#fffaf0" : c} strokeWidth={arc.drift ? 6 : current ? 4.2 : 3.2} strokeLinecap="round" />
-                {current ? <path d={d} fill="none" stroke={c} strokeWidth={arc.drift ? 3 : 2} strokeLinecap="round" opacity={0.8} /> : null}
+              <g key={`${b.index}-${k}`} opacity={Math.min(1, dim)}>
+                <path d={d} fill="none" stroke="#0b0d17" strokeOpacity={walk ? 0.6 : 0.5} strokeWidth={current ? 10 : 8} strokeLinecap="round" />
+                {walk ? null : (
+                  <path d={d} fill="none" stroke={c} strokeOpacity={current ? 0.4 : 0.25} strokeWidth={current ? 13 : 8} strokeLinecap="round" strokeDasharray={dash} />
+                )}
+                <path d={d} fill="none" stroke={c} strokeWidth={arc.drift ? 5 : walk ? (current ? 5 : 4) : current ? 4 : 3.2} strokeLinecap="round" strokeDasharray={dash} />
+                {current && !walk ? <path d={d} fill="none" stroke="#fffaf0" strokeWidth={1.6} strokeLinecap="round" opacity={0.85} strokeDasharray={dash} /> : null}
               </g>
             );
           });
         })}
 
-        {/* Paul: a glowing dot at the head of the route */}
-        {paul.show > 0.01 && paul.xy ? (
-          <g opacity={paul.show}>
-            <circle cx={paul.xy[0]} cy={paul.xy[1]} r={22} fill={GOLD} opacity={0.25} />
-            <circle cx={paul.xy[0]} cy={paul.xy[1]} r={9} fill="#ffffff" stroke={GOLD} strokeWidth={4} />
+        {/* At sea: a faint foam V spreading behind the head of the route */}
+        {head.sea > 0.01 && head.xy && head.dir ? (
+          <g opacity={head.sea * head.show}>
+            {[-1, 1].map((side) => {
+              const a = Math.atan2(-head.dir![1], -head.dir![0]) + side * 0.38;
+              return (
+                <line
+                  key={side}
+                  x1={head.xy![0] - head.dir![0] * 6}
+                  y1={head.xy![1] - head.dir![1] * 6}
+                  x2={head.xy![0] + Math.cos(a) * 46}
+                  y2={head.xy![1] + Math.sin(a) * 46}
+                  stroke="#ffffff"
+                  strokeOpacity={0.5}
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                />
+              );
+            })}
+            {Array.from({ length: 10 }, (_, i) => {
+              const back = 8 + i * 4.5;
+              const spread = (i % 2 ? 1 : -1) * (2 + i * 1.6);
+              return (
+                <circle
+                  key={i}
+                  cx={head.xy![0] - head.dir![0] * back - head.dir![1] * spread}
+                  cy={head.xy![1] - head.dir![1] * back + head.dir![0] * spread}
+                  r={1.2 + (i % 3) * 0.5}
+                  fill="#ffffff"
+                  opacity={0.55 * (1 - i / 10)}
+                />
+              );
+            })}
           </g>
         ) : null}
 
@@ -485,8 +536,48 @@ export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; sho
           </g>
         ))}
       </svg>
+      {head.show > 0.01 && head.xy ? <Lantern x={head.xy[0]} y={head.xy[1]} frame={frame} walking={head.walking} show={head.show} /> : null}
     </div>
     </>
+  );
+};
+
+// The head of the route: a small warm lantern, its light pooling on the terrain around it. It
+// sways gently at a walking pace on land and burns steadily at sea.
+const Lantern: React.FC<{ x: number; y: number; frame: number; walking: boolean; show: number }> = ({ x, y, frame, walking, show }) => {
+  const t = frame / 30;
+  const flick = 0.9 + 0.06 * Math.sin(t * 19) + 0.04 * Math.sin(t * 31 + 1);
+  const step = walking ? 0.12 * Math.sin(t * Math.PI * 2 * 1.7) : 0;
+  const k = (flick + step) * show;
+  return (
+    <div style={{ position: "absolute", inset: 0, zIndex: 3, pointerEvents: "none" }}>
+      <div
+        style={{
+          position: "absolute",
+          left: x - 110,
+          top: y - 110,
+          width: 220,
+          height: 220,
+          borderRadius: "50%",
+          mixBlendMode: "screen",
+          opacity: 0.95 * k,
+          background: "radial-gradient(circle, rgba(255,196,120,0.75) 0%, rgba(255,160,70,0.38) 22%, rgba(255,140,50,0.12) 48%, rgba(255,120,40,0) 70%)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: x - 6,
+          top: y - 6 - (walking ? 1.5 * Math.abs(Math.sin(t * Math.PI * 1.7)) : 0),
+          width: 12,
+          height: 12,
+          borderRadius: "50%",
+          opacity: show,
+          background: "radial-gradient(circle, #fffbe8 0%, #ffe0a0 45%, rgba(255,190,100,0) 100%)",
+          boxShadow: `0 0 ${14 * k}px ${5 * k}px rgba(255,190,100,0.75)`,
+        }}
+      />
+    </div>
   );
 };
 

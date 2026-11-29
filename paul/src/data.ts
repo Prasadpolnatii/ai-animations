@@ -1,7 +1,8 @@
 // Story beats for "Paul: One Man. 14,000 km." Country names match world-atlas (Natural Earth).
 //
-// Sources: Acts 7–28 and 2 Corinthians 11:24–25. Routes are straight legs between the towns Acts
-// names, measured on this map (real roads and sea lanes were longer). Where Acts names only a
+// Sources: Acts 7–28 and 2 Corinthians 11:24–25. Routes run between the towns Acts names, along
+// the Roman roads and mountain passes on land and the sea lanes at sea (traced approximately),
+// and the KM counter measures along them. Where Acts names only a
 // region (Galatia and Phrygia, Acts 18:23; Macedonia, Acts 20:1–3), the route visits its known
 // churches. The 14-day drift from Crete to Malta is shown as a dashed line: Acts gives no track.
 
@@ -60,6 +61,94 @@ export const JOURNEY_NAMES = ["Conversion", "1st journey", "2nd journey", "3rd j
 
 // A leg of the route: travelled stops, in order, on one journey. `drift` = dashed (no known track).
 export type Leg = { j: number; stops: Stop[]; drift?: boolean };
+
+// ---------- How each leg was travelled: Roman roads and passes on land, sea lanes at sea ----------
+// A leg between two stops is a list of steps [point, mode] ending at the second stop. Land legs
+// follow the known roads and passes (approximately); sea legs bend around coasts and islands where
+// Acts names the course (under the lee of Cyprus, off Salmone, by Samothrace). Unlisted pairs are a
+// straight land leg; SEA lists the straight sea legs. A leg listed one way is used both ways.
+export type Mode = "land" | "sea";
+type Step = [LonLat, Mode];
+const land = (...pts: LonLat[]): Step[] => pts.map((p) => [p, "land"]);
+const sea = (...pts: LonLat[]): Step[] => pts.map((p) => [p, "sea"]);
+const ROADS: Record<string, Step[]> = {
+  // Jerusalem - Samaria - Scythopolis - over the Jordan - Damascus
+  "jerusalem>damascus": [...land([35.28, 32.21], [35.5, 32.5], [35.63, 33.0], [35.9, 33.3]), [P.damascus, "land"]],
+  // up through Beth-horon and Antipatris (the night march, Acts 23:31)
+  "jerusalem>caesarea": [...land([35.1, 31.88], [34.93, 32.1]), [P.caesarea, "land"]],
+  "caesarea>tarsus": sea(P.tarsus),
+  // Tarsus - Issus - the Syrian Gates over the Amanus - Antioch
+  "tarsus>antioch": [...land([35.32, 37.0], [36.17, 36.84], [36.17, 36.59], [36.22, 36.49]), [P.antioch, "land"]],
+  "seleucia>salamis": sea(P.salamis),
+  // across Cyprus by Kition, Amathus and Kourion
+  "salamis>paphos": [...land([33.63, 34.92], [33.14, 34.71], [32.89, 34.66]), [P.paphos, "land"]],
+  "paphos>perga": sea(P.perga),
+  // up over the Taurus into Pisidia
+  "perga>pisidia": [...land([30.95, 37.3], [31.0, 37.75]), [P.pisidia, "land"]],
+  "pisidia>iconium": [...land([31.9, 38.05]), [P.iconium, "land"]],
+  // home from Attalia by sea to Seleucia, then up to Antioch (Acts 14:26)
+  "attalia>antioch": [...sea(P.seleucia), [P.antioch, "land"]],
+  // Tarsus - the Cilician Gates through the Taurus - Kybistra - Derbe
+  "tarsus>derbe": [...land([34.89, 37.1], [34.78, 37.29], [34.55, 37.45], [34.05, 37.51]), [P.derbe, "land"]],
+  // through Phrygia and Galatia, past Mysia, down to Troas (Acts 16:6-8)
+  "pisidia>troas": [...land([30.6, 38.9], [30.2, 39.6], [28.9, 39.9], [27.5, 39.85]), [P.troas, "land"]],
+  // by Samothrace to Neapolis (Acts 16:11)
+  "troas>neapolis": sea([25.55, 40.45], P.neapolis),
+  "troas>philippi": [...sea([25.55, 40.45], P.neapolis), [P.philippi, "land"]],
+  // the Via Egnatia: Amphipolis, Apollonia, Thessalonica (Acts 17:1)
+  "philippi>thessalonica": [...land([23.84, 40.82], [23.47, 40.64]), [P.thessalonica, "land"]],
+  "thessalonica>berea": [...land([22.5, 40.6]), [P.berea, "land"]],
+  // down to the sea, then by ship to Athens (Acts 17:14-15)
+  "berea>athens": [...land([22.6, 40.37]), ...sea([23.1, 39.9], [23.6, 39.3], [24.5, 38.5], [24.2, 37.75], [23.63, 37.94]), [P.athens, "land"]],
+  "athens>corinth": [...land([23.35, 38.0], [22.99, 37.92]), [P.corinth, "land"]],
+  "cenchreae>ephesus": sea([23.6, 37.6], [25.0, 37.5], [26.5, 37.75], P.ephesus),
+  "ephesus>caesarea": sea([27.2, 37.6], [27.5, 36.7], [28.2, 35.9], [31.0, 34.4], [33.5, 33.5], P.caesarea),
+  // down the coast road: Shechem, Ptolemais, Tyre, Sidon, Berytus, Tripolis, Laodicea
+  "jerusalem>antioch": [
+    ...land([35.28, 32.21], [35.07, 32.92], [35.2, 33.27], [35.37, 33.56], [35.5, 33.9], [35.84, 34.44], [35.78, 35.52]),
+    [P.antioch, "land"],
+  ],
+  "pisidia>galatia": [...land([31.7, 39.1]), [P.galatia, "land"]],
+  // west across Phrygia and Lydia by Gordion and Sardis to Ephesus (Acts 19:1)
+  "galatia>ephesus": [...land([31.99, 39.65], [30.5, 39.4], [29.3, 38.9], [28.04, 38.49], [27.6, 38.1]), [P.ephesus, "land"]],
+  // up the coast by Smyrna and Pergamon
+  "ephesus>troas": [...land([27.14, 38.42], [27.18, 39.12], [26.95, 39.5]), [P.troas, "land"]],
+  // through Thessaly and Boeotia: Larissa, Lamia, Thebes, Megara, the Isthmus
+  "berea>corinth": [...land([22.43, 39.64], [22.43, 38.9], [23.32, 38.32], [23.35, 38.0], [22.99, 37.92]), [P.corinth, "land"]],
+  // Paul walked from Troas to Assos while the others sailed (Acts 20:13)
+  "troas>assos": land(P.assos),
+  "assos>mitylene": sea(P.mitylene),
+  "mitylene>miletus": sea([26.22, 38.45], [27.05, 37.68], P.miletus),
+  "ptolemais>caesarea": land(P.caesarea),
+  // under the lee of Cyprus (Acts 27:4)
+  "sidon>myra": sea([35.0, 35.6], [33.2, 35.8], P.myra),
+  // under Crete, off Salmone, along the south coast (Acts 27:7-8)
+  "cnidus>fairHavens": sea([26.32, 35.28], [25.5, 34.85], P.fairHavens),
+  "rhegium>puteoli": sea([15.5, 38.6], [15.2, 39.5], [14.4, 40.4], P.puteoli),
+  // the Via Appia: Capua, Sinuessa, Formiae, Fundi, Tarracina, the Forum of Appius, the Three
+  // Taverns (Acts 28:15), Aricia, Rome
+  "puteoli>rome": [
+    ...land([14.25, 41.08], [13.84, 41.16], [13.6, 41.26], [13.45, 41.36], [13.25, 41.29], [13.0, 41.47], [12.88, 41.6], [12.67, 41.72]),
+    [P.rome, "land"],
+  ],
+};
+const SEA = new Set([
+  "miletus>cos", "cos>rhodes", "rhodes>patara", "patara>tyre", "tyre>ptolemais", "caesarea>sidon", "myra>cnidus",
+  "fairHavens>malta", "malta>syracuse", "syracuse>rhegium",
+]);
+// The steps from stop a to stop b
+export const legSteps = (a: Stop, b: Stop): Step[] => {
+  const fwd = ROADS[`${a}>${b}`];
+  if (fwd) return fwd;
+  const back = ROADS[`${b}>${a}`];
+  if (back) {
+    // reverse: the points run back towards a, each segment keeping its mode
+    const pts: LonLat[] = [P[b] as LonLat, ...back.slice(0, -1).map((s) => s[0]).reverse(), P[a] as LonLat].slice(1);
+    const modes = back.map((s) => s[1]).reverse();
+    return pts.map((p, i) => [p, modes[i]]);
+  }
+  return [[P[b] as LonLat, SEA.has(`${a}>${b}`) || SEA.has(`${b}>${a}`) ? "sea" : "land"]];
+};
 
 export type Scar = "whipped" | "rods" | "stoned" | "wrecked";
 

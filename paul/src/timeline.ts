@@ -1,6 +1,6 @@
 import { geoDistance } from "d3-geo";
 import { Easing, interpolate } from "remotion";
-import { BEATS, Beat, JOURNEY_COLORS, LonLat, P, View } from "./data";
+import { BEATS, Beat, JOURNEY_COLORS, LonLat, Mode, P, View, legSteps } from "./data";
 import narration from "./narration.json";
 
 export const FPS = 30;
@@ -33,7 +33,9 @@ export const VO_CUES = LINE_ORDER.map((id) => ({ id, from: LINE_START[id], frame
 // ---------- Beats ----------
 // birth: the card comes in and the route starts drawing. arrive: the route reaches its last stop.
 // The map scene's frame 0 is the first beat's birth (the opening dive runs before it).
-export type Arc = { a: LonLat; b: LonLat; j: number; drift: boolean; km: number };
+// An arc is one straight piece of a leg (between a stop and a road waypoint, say); `stop` marks
+// the arcs that end at a named town (the walker pauses there).
+export type Arc = { a: LonLat; b: LonLat; j: number; drift: boolean; km: number; mode: Mode; stop: boolean };
 export type ScheduledBeat = Beat & {
   index: number;
   travelStart: number;
@@ -52,10 +54,14 @@ export const INTRO_FRAMES = TIMELINE_OFFSET; // the dive hands over to the map s
 
 const arcsOf = (b: Beat): Arc[] =>
   (b.route ?? []).flatMap((leg) =>
-    leg.stops.slice(1).map((s, k) => {
-      const a = P[leg.stops[k]] as LonLat;
-      const z = P[s] as LonLat;
-      return { a, b: z, j: leg.j, drift: !!leg.drift, km: geoDistance(a, z) * R_EARTH };
+    leg.stops.slice(1).flatMap((s, k) => {
+      const steps = legSteps(leg.stops[k], s);
+      let from = P[leg.stops[k]] as LonLat;
+      return steps.map(([to, mode], i) => {
+        const arc = { a: from, b: to, j: leg.j, drift: !!leg.drift, km: geoDistance(from, to) * R_EARTH, mode, stop: i === steps.length - 1 };
+        from = to;
+        return arc;
+      });
     }),
   );
 
@@ -103,13 +109,20 @@ const journeyEase = Easing.bezier(0.45, 0, 0.25, 1);
 export const journeyProgress = (b: ScheduledBeat, frame: number) =>
   b.journey ? journeyEase(Math.min(1, Math.max(0, (frame - b.birth) / b.journey))) : frame >= b.birth ? 1 : 0;
 
-// How far along each arc the journey is (0..1 per arc): constant speed in km along the route
+// How far along each arc the journey is (0..1 per arc): even speed in km, with a short pause at
+// each town on the way (not at road waypoints)
+const DWELL = (b: ScheduledBeat) => {
+  const towns = b.arcs.filter((a, i) => a.stop && i < b.arcs.length - 1).length;
+  return towns ? Math.min(0.04, 0.3 / towns) * b.km : 0;
+};
 export const segmentProgress = (b: ScheduledBeat, frame: number): number[] => {
-  const d = journeyProgress(b, frame) * (b.km || 1);
-  let acc = 0;
-  return b.arcs.map((a) => {
-    const t = a.km > 0 ? Math.min(1, Math.max(0, (d - acc) / a.km)) : 1;
-    acc += a.km;
+  const dwell = DWELL(b);
+  const towns = b.arcs.filter((a, i) => a.stop && i < b.arcs.length - 1).length;
+  let d = journeyProgress(b, frame) * ((b.km || 1) + dwell * towns);
+  return b.arcs.map((a, i) => {
+    const t = a.km > 0 ? Math.min(1, Math.max(0, d / a.km)) : 1;
+    d -= a.km;
+    if (a.stop && i < b.arcs.length - 1 && d > 0) d = Math.max(0, d - dwell);
     return t;
   });
 };
@@ -128,7 +141,7 @@ export const placeFrame = (b: ScheduledBeat, at: LonLat) => {
   return k0 === 0 ? b.birth : b.birth + 2;
 };
 
-// Kilometres travelled so far (the header's counter)
+// Kilometres travelled so far (the header's counter), along the roads and sea lanes
 export const kmTravelledAt = (frame: number) => {
   let km = 0;
   for (const b of scheduled) {

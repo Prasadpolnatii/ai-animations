@@ -3,6 +3,7 @@ import { Composition, Folder } from "remotion";
 import { Paul } from "./Paul";
 import { StormTest } from "./StormTest";
 import { WreckTest } from "./WreckTest";
+import { LookTest } from "./LookTest";
 import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./timeline";
 
 export const RemotionRoot: React.FC = () => (
@@ -10,6 +11,15 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Paul" component={Paul} durationInFrames={TOTAL_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Folder name="Tests">
       <Composition id="StormTest" component={StormTest} durationInFrames={250} fps={30} width={1080} height={1920} />
+      <Composition
+        id="LookTest"
+        component={LookTest}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ frame: 1336, view: { lon: 34.8, lat: 37.0, radius: 5600 } }}
+      />
       <Composition id="WreckTest" component={WreckTest} durationInFrames={120} fps={30} width={1080} height={1920} />
     </Folder>
   </>

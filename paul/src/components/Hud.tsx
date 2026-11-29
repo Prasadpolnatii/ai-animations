@@ -118,7 +118,7 @@ export const Header: React.FC = () => {
           textTransform: "uppercase",
         }}
       >
-        Paul · one man. 14,000 km.
+        Paul · one man. Over 14,000 km.
       </Interactive.Div>
       <div
         style={{

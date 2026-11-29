@@ -25,6 +25,19 @@ export const paulAt = (f: number): LonLat => {
   }
   return at;
 };
+// How he is travelling right now (the leg at the head of the route)
+export const paulMode = (f: number): "land" | "sea" => {
+  let mode: "land" | "sea" = "land";
+  for (const b of SCHEDULE) {
+    if (f < b.birth) break;
+    if (!b.arcs.length) continue;
+    const seg = segmentProgress(b, f);
+    let k = seg.findIndex((t) => t < 1);
+    if (k < 0) k = seg.length - 1;
+    mode = b.arcs[k].mode;
+  }
+  return mode;
+};
 // The traveller's dot shows from the hunter beat on (not during the overview)
 export const paulVisible = (f: number) => interpolate(f, [beatById("hunter").birth, beatById("hunter").birth + 12], [0, 1], clamp);
 
@@ -57,7 +70,9 @@ export const shipAt = (f: number): { at: LonLat; visible: number } => {
     const t = interpolate(f, [B.four.birth, WRECK_IN], [0.9, 1], clamp);
     return { at: geoInterpolate(STORM_AT, MALTA_OFF)(t) as LonLat, visible: first };
   }
-  return { at: paulAt(f), visible: second };
+  // the second ship only while he is at sea (he walks the Via Appia from Puteoli)
+  const atSea = [0, 4, 8].reduce((m, d) => Math.min(m, paulMode(f - d) === "sea" ? 1 : 0), 1);
+  return { at: paulAt(f), visible: second * atSea };
 };
 
 // ---------- The storm on the globe ----------

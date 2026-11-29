@@ -53,7 +53,7 @@ export const Outro: React.FC = () => {
         {Math.round(km).toLocaleString("en-US")} km
       </div>
       <Interactive.Div name="Measured" style={{ fontFamily: body, textTransform: "none", fontSize: 30, color: "rgba(255,255,255,0.72)", opacity: fade(frame, OVER + 10) }}>
-        Measured on our map, town to town. Real roads were longer.
+        Along the Roman roads and sea lanes, traced on our map.
       </Interactive.Div>
       <div style={{ marginTop: 44, fontSize: 92, fontWeight: 700, lineHeight: 1, color: "#ffffff", opacity: fade(frame, THIRTEEN - 3) }}>13 letters</div>
       <Interactive.Div
