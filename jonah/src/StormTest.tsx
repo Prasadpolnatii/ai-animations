@@ -7,7 +7,8 @@ import * as THREE from "three";
 import { Lightning } from "./storm/Lightning";
 import { Ocean, Sky } from "./storm/Ocean";
 import { Rain } from "./storm/Rain";
-import { Ship } from "./storm/Ship";
+import { LANTERNS, Ship, flicker, shipPose } from "./storm/Ship";
+import { Spray } from "./storm/Spray";
 import { STRIKES, activeStrike, flashAt } from "./storm/lightning";
 import { waveHeight } from "./storm/waves";
 
@@ -48,13 +49,24 @@ const Scene: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
   const flash = flashAt(frame);
   const strike = activeStrike(frame);
   const cam = cameraAt(time).pos;
+  const pose = shipPose(time, SHIP, HEADING);
+  // the lanterns, in the world (for their glints on the water)
+  const lamps = LANTERNS.map((l) => ({ pos: new THREE.Vector3(...l.at).applyMatrix4(pose.matrix), intensity: (l.power / 110) * flicker(time, l.seed) }));
   const flashDir = new THREE.Vector3(strike.at[0] - cam.x, strike.top * 0.6, strike.at[2] - cam.z).normalize();
   return (
     <>
       <CameraRig time={time} />
       <Sky time={time} flash={flash} flashDir={flashDir} center={[cam.x, 0, cam.z]} />
-      <Ocean time={time} flash={flash} flashDir={flashDir} center={[Math.round(cam.x / 4) * 4, Math.round(cam.z / 4) * 4]} />
-      <Ship time={time} position={SHIP} heading={HEADING} />
+      <Ocean
+        time={time}
+        flash={flash}
+        flashDir={flashDir}
+        center={[Math.round(cam.x / 4) * 4, Math.round(cam.z / 4) * 4]}
+        ship={{ x: SHIP[0], z: SHIP[1], heading: HEADING, lamps }}
+      />
+      <Ship time={time} position={SHIP} heading={HEADING} pose={pose}>
+        <Spray time={time} flash={flash} plunge={pose.plunge} />
+      </Ship>
       <Lightning frame={frame} camera={cam} />
       <Rain time={time} flash={flash} camera={cam} wind={0.35} />
       {/* storm light: dim cold sky fill, faint low key, lightning as a hard white key */}

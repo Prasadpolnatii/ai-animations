@@ -6,9 +6,9 @@ import { waveHeight } from "./waves";
 // cross-sections, a curled stern post, a single mast and yard with a striped square sail that
 // billows and flaps in the gale, a steering oar and rigging. Built entirely in code.
 
-const L = 22; // length (m)
-const W = 3.1; // half-beam
-const halfWidth = (u: number) => W * Math.pow(Math.sin(Math.PI * u), 0.55);
+export const L = 22; // length (m)
+export const W = 3.1; // half-beam
+export const halfWidth = (u: number) => W * Math.pow(Math.sin(Math.PI * u), 0.55);
 const draft = (u: number) => 1.7 * (0.3 + 0.7 * Math.pow(Math.sin(Math.PI * u), 0.5));
 // Gunwale height: rises towards both ends, more at the stern (u = 0)
 const sheer = (u: number) => 1.6 + 0.9 * Math.pow(Math.abs(2 * u - 1), 4) + 0.7 * Math.pow(1 - u, 9);
@@ -149,11 +149,80 @@ const sailPositions = (t: number, gust: number) => {
   return out;
 };
 
-export const Ship: React.FC<{ time: number; position: [number, number]; heading: number }> = ({ time, position, heading }) => {
+// ---------- Where the ship sits ----------
+// Heavily laden: the hull sits deep, and follows the bow and stern closely so it never hovers on a crest.
+export type ShipPose = { y: number; pitch: number; roll: number; matrix: THREE.Matrix4; plunge: number };
+export const shipPose = (time: number, position: [number, number], heading: number): ShipPose => {
+  const [px, pz] = position;
+  const cx = Math.cos(heading);
+  const sz = Math.sin(heading);
+  // local (along, across) -> world, for a group turned by `heading` about y
+  const at = (along: number, across: number, t = time) => waveHeight(px + cx * along + sz * across, pz - sz * along + cx * across, t);
+  const bow = at(L * 0.42, 0);
+  const stern = at(-L * 0.42, 0);
+  const port = at(0, W);
+  const star = at(0, -W);
+  const mid = at(0, 0);
+  const y = 0.7 * mid + 0.075 * (bow + stern + port + star) - 1.2;
+  const pitch = Math.atan2(bow - stern, L * 0.84);
+  const roll = -Math.atan2(port - star, 2 * W) * 0.85 + 0.07 + 0.03 * Math.sin(time * 1.1); // + heels to starboard (wind)
+  // water rising against the bow (m/s): drives the spray
+  const plunge = Math.max(0, (bow - at(L * 0.42, 0, time - 0.15)) / 0.15);
+  const matrix = new THREE.Matrix4().compose(
+    new THREE.Vector3(px, y, pz),
+    new THREE.Quaternion().setFromEuler(new THREE.Euler(0, heading, 0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(roll, 0, pitch, "YXZ"))),
+    new THREE.Vector3(1, 1, 1),
+  );
+  return { y, pitch, roll, matrix, plunge };
+};
+
+// ---------- Lanterns ----------
+// Two oil lanterns (stern and mast foot), their flames flickering (deterministic in time).
+export const LANTERNS: { at: [number, number, number]; power: number; seed: number }[] = [
+  { at: [-L / 2 + 3.1, sheer(0.14) + 0.75, 0.4], power: 160, seed: 1.3 },
+  { at: [1.4 - 0.45, 2.55, -0.35], power: 110, seed: 4.1 },
+];
+export const flicker = (time: number, seed: number) =>
+  0.82 + 0.09 * Math.sin(time * 23 + seed) + 0.06 * Math.sin(time * 37.3 + seed * 2.1) + 0.04 * Math.sin(time * 71.7 + seed * 3.7);
+
+const haloTexture = () => {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d")!;
+  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, "rgba(255, 214, 150, 1)");
+  grd.addColorStop(0.2, "rgba(255, 170, 80, 0.55)");
+  grd.addColorStop(0.55, "rgba(255, 140, 50, 0.12)");
+  grd.addColorStop(1, "rgba(255, 120, 40, 0)");
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+};
+
+// `children` ride in the ship's own frame (the bow spray).
+export const Ship: React.FC<{ time: number; position: [number, number]; heading: number; pose: ShipPose; children?: React.ReactNode }> = ({
+  time,
+  position,
+  heading,
+  pose,
+  children,
+}) => {
   const parts = useMemo(() => {
     const wood = new THREE.MeshStandardMaterial({ map: plankTexture(), roughness: 0.55, metalness: 0, side: THREE.DoubleSide, color: "#c8b8a8" });
+    // The inside of the hull (its back faces) is in shadow: dark, so it never flashes in the lightning.
+    wood.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <map_fragment>",
+        "#include <map_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb *= 0.22;",
+      );
+    };
     const darkWood = new THREE.MeshStandardMaterial({ color: "#3a2717", roughness: 0.6 });
-    const deck = new THREE.MeshStandardMaterial({ color: "#4a3522", roughness: 0.5 });
+    // Wet, shadowed deck: dark and matte (no white glare when the lightning flashes)
+    const deck = new THREE.MeshStandardMaterial({ color: "#1c130b", roughness: 0.95 });
+    const lampMat = new THREE.MeshBasicMaterial({ color: "#ffd08a", toneMapped: false });
+    const halo = new THREE.SpriteMaterial({ map: haloTexture(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false });
     const sailMat = new THREE.MeshStandardMaterial({ map: sailTexture(), roughness: 0.85, side: THREE.DoubleSide });
     const sail = new THREE.PlaneGeometry(1, 1, SAIL_NX, SAIL_NY);
     sail.setAttribute("position", new THREE.BufferAttribute(sailPositions(0, 0), 3));
@@ -179,6 +248,8 @@ export const Ship: React.FC<{ time: number; position: [number, number]; heading:
       wood,
       darkWood,
       deck,
+      lampMat,
+      halo,
       sailMat,
       sail,
       rig,
@@ -194,21 +265,8 @@ export const Ship: React.FC<{ time: number; position: [number, number]; heading:
   parts.sail.setAttribute("position", new THREE.BufferAttribute(sailPositions(time, gust), 3));
   parts.sail.computeVertexNormals();
 
-  // Buoyancy: sample the sea under the bow, stern and both sides
+  const { y, pitch, roll } = pose;
   const [px, pz] = position;
-  const cx = Math.cos(heading);
-  const sz = Math.sin(heading);
-  // local (along, across) -> world, for a group turned by `heading` about y
-  const at = (along: number, across: number) =>
-    waveHeight(px + cx * along + sz * across, pz - sz * along + cx * across, time);
-  const bow = at(L * 0.4, 0);
-  const stern = at(-L * 0.4, 0);
-  const port = at(0, W);
-  const star = at(0, -W);
-  const mid = at(0, 0);
-  const y = 0.25 * (bow + stern + port + star) * 0.6 + mid * 0.4 - 0.15;
-  const pitch = Math.atan2(bow - stern, L * 0.8) * 0.85;
-  const roll = -Math.atan2(port - star, 2 * W) * 0.7 + 0.07 + 0.03 * Math.sin(time * 1.1); // + heels to starboard (wind)
 
   return (
     <group position={[px, y, pz]} rotation={[0, heading, 0]}>
@@ -230,6 +288,23 @@ export const Ship: React.FC<{ time: number; position: [number, number]; heading:
           <boxGeometry args={[0.14, 5.2, 0.5]} />
         </mesh>
         <lineSegments geometry={parts.rig} material={parts.rope} />
+        {children}
+        {/* warm oil lanterns: a hot flame, a soft halo, and the light they throw on planks and sail */}
+        {LANTERNS.map((l) => {
+          const f = flicker(time, l.seed);
+          return (
+            <group key={l.seed} position={l.at}>
+              <mesh material={parts.lampMat} scale={[1, 1.4, 1]}>
+                <sphereGeometry args={[0.09, 12, 8]} />
+              </mesh>
+              <mesh material={parts.darkWood} position={[0, 0.2, 0]}>
+                <boxGeometry args={[0.26, 0.06, 0.26]} />
+              </mesh>
+              <sprite material={parts.halo} scale={[2.4 * f, 2.4 * f, 1]} />
+              <pointLight color="#ffa64d" intensity={l.power * f} distance={0} decay={2} />
+            </group>
+          );
+        })}
       </group>
     </group>
   );
