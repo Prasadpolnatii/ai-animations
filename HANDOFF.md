@@ -111,4 +111,6 @@ HUD ideas: live KM TRAVELLED counter; a SCARS tally (whipped / beaten / stoned /
 1. Length ~2:45 with this beat list — confirm?
 2. Cold open "Five times whipped…" or start on "He hunted Christians"?
 3. SCARS tally in the HUD — in or out?
-Next step after answers: write the full ElevenLabs v4 script with tags (~380 words, can be recorded in 2–3 chunks).
+**Script written: `paul/SCRIPT.md`** (~375 words, 3 chunks, beat sheet with sources and HUD cues). The answers
+arrived blank, so it uses the plan's defaults (yes / "Five times whipped" / SCARS in) with a drop-in
+alternative opening. Next: user confirms or swaps, records the takes, then copy `jonah/` to `paul/` and build.
