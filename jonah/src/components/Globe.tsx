@@ -5,7 +5,7 @@ import { Img, continueRender, delayRender, interpolate, staticFile, useCurrentFr
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-50m.json";
-import type { LonLat } from "../data";
+import type { LonLat, View } from "../data";
 import flagCodes from "../flagCodes.json";
 import { display } from "../fonts";
 import {
@@ -157,8 +157,8 @@ const useFlagsLoaded = () => {
   }, [handle]);
 };
 
-export const projectionFor = (frame: number) => {
-  const view = viewAt(frame);
+export const projectionFor = (frame: number) => projectionForView(viewAt(frame));
+export const projectionForView = (view: View) => {
   return geoOrthographic()
     .translate([GLOBE_CX, GLOBE_CY])
     .scale(view.radius)
@@ -337,16 +337,18 @@ const layoutLabels = (labels: Omit<Label, "x" | "y">[], frame: number): Label[] 
 // starts (negative frames), so the hand-over is seamless.
 // `camera` (map frame) holds the camera on another frame's framing (thumbnails: routes drawn,
 // whole Earth in view); `showLabels` hides the place pills.
-export const Globe: React.FC<{ frame?: number; camera?: number; showLabels?: boolean }> = ({
+export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; showLabels?: boolean }> = ({
   frame: at,
   camera,
+  view: fixedView,
   showLabels = true,
 }) => {
   useFlagsLoaded();
   const current = useCurrentFrame();
   const frame = at ?? current;
-  const view = viewAt(camera ?? frame);
-  const projection = projectionFor(camera ?? frame);
+  // a fixed view (covers), another frame's camera, or this frame's
+  const view = fixedView ?? viewAt(camera ?? frame);
+  const projection = projectionForView(view);
   const path = geoPath(projection);
   const center: LonLat = [view.lon, view.lat];
   const visible = (p: LonLat) => geoDistance(p, center) < Math.PI / 2 - 0.02;
