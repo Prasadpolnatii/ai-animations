@@ -1,6 +1,6 @@
 # Part 3: Paul — narration script (ElevenLabs v4)
 
-"Paul: One Man. 14,000 km." · target ~2:45 · a hook or cliffhanger every 10–15 s · ~410 spoken words.
+"Paul: One Man. 14,000 km." · target ~2:45 · a hook or cliffhanger every 10–15 s · ~396 spoken words.
 
 **Confirmed:** ~2:45 with the full cliffhanger beat list · cold open "Five times whipped…" straight into
 "He started by hunting Christians…" · SCARS tally in, as one compact row beside KM TRAVELLED.
@@ -11,7 +11,7 @@
   tag, because a new generation doesn't keep the last one's mood.
 - No ellipses anywhere: pauses are `[short pause]` / `[long pause]` tags, or commas.
 - Every number is spelled out ("two hundred and seventy-six"), so the voice never reads digits.
-- Natural pace, never sped up past 1.05×. Estimate: 410 words at Jonah's 2.74 words/s is ~150 s of
+- Natural pace, never sped up past 1.05×. Estimate: 396 words at Jonah's 2.74 words/s is ~145 s of
   speech, plus gaps between lines, so ~2:45. If the take runs over 2:50, cut these first:
   "Then Acts simply stops." and "Two hours of "Great is Artemis!"" (the cards carry both).
 - Pronunciation, if a take stumbles: Lystra *LISS-truh* · Philippi *FILL-ih-pie* ·
