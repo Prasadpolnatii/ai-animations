@@ -76,8 +76,15 @@ where did the 12 apostles go, 12 apostles, 12 disciples, where did the apostles 
 
 ## Thumbnails
 
-`out/thumbnail-4k-vertical-youtube.jpg` (2160×3840) for the Short, and
-`out/thumbnail-4k-wide-youtube.jpg` (3840×2160). Both are under YouTube's 2 MB limit; the PNG
-masters sit next to them. They carry the video's opening question ("Where did they *actually*
-go?"), the globe with all twelve routes, and Peter, Thomas and Matthew beside Rome, India and
-Ethiopia.
+**Use these** (the channel's best-performing cover style: black background, one clean globe with
+a blue rim, a short two-line hook in white and gold, the vertical "calledtoserve" mark). Hook and
+globe sit inside the middle 3:4 band, so the Instagram grid tile shows them whole.
+
+- `out/thumbnail-4k-globe-youtube.jpg` (2160×3840): "12 ordinary men. / 3 continents." (recommended:
+  a fact pair, like "9 months pregnant. 150 km. on foot.")
+- `out/thumbnail-4k-globe-question-youtube.jpg` (2160×3840): "Where did they / actually go?"
+
+Both are under YouTube's 2 MB limit; the PNG masters sit next to them (`npx remotion still
+ThumbnailGlobe` / `ThumbnailGlobeQ`, `--scale=2`).
+
+Earlier designs, kept: `out/thumbnail-4k-vertical-youtube.jpg` and `out/thumbnail-4k-wide-youtube.jpg`.

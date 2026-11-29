@@ -335,12 +335,18 @@ const layoutLabels = (labels: Omit<Label, "x" | "y">[], frame: number): Label[] 
 
 // `frame` (map-scene frame) lets the opening dive render this same globe before the map scene
 // starts (negative frames), so the hand-over is seamless.
-export const Globe: React.FC<{ frame?: number }> = ({ frame: at }) => {
+// `camera` (map frame) holds the camera on another frame's framing (thumbnails: routes drawn,
+// whole Earth in view); `showLabels` hides the place pills.
+export const Globe: React.FC<{ frame?: number; camera?: number; showLabels?: boolean }> = ({
+  frame: at,
+  camera,
+  showLabels = true,
+}) => {
   useFlagsLoaded();
   const current = useCurrentFrame();
   const frame = at ?? current;
-  const view = viewAt(frame);
-  const projection = projectionFor(frame);
+  const view = viewAt(camera ?? frame);
+  const projection = projectionFor(camera ?? frame);
   const path = geoPath(projection);
   const center: LonLat = [view.lon, view.lat];
   const visible = (p: LonLat) => geoDistance(p, center) < Math.PI / 2 - 0.02;
@@ -507,7 +513,7 @@ export const Globe: React.FC<{ frame?: number }> = ({ frame: at }) => {
         ))}
 
         {/* Labels on navy pills, so they never blend into a bright flag */}
-        {labels.map((l) => (
+        {(showLabels ? labels : []).map((l) => (
           <g key={l.key} opacity={l.opacity}>
             <rect
               x={l.x}
