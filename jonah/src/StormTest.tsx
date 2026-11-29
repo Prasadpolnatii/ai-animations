@@ -94,8 +94,8 @@ const Grain: React.FC<{ frame: number }> = ({ frame }) => (
 // Storm sound (made with earshot): rain on the sea, a gale, heavy water, a distant roll, and each
 // strike's thunder arriving just after its flash (light outruns sound).
 const THUNDER_DELAY = [14, 9]; // frames after each strike
-const StormSound: React.FC<{ frames: number }> = ({ frames }) => {
-  const out = (f: number) => interpolate(f, [frames - 12, frames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+const StormSound: React.FC<{ frames: number; gain: number }> = ({ frames, gain }) => {
+  const out = (f: number) => gain * interpolate(f, [frames - 12, frames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
       <Audio src={staticFile("audio/rain.wav")} volume={(f) => 0.9 * out(f)} />
@@ -111,13 +111,15 @@ const StormSound: React.FC<{ frames: number }> = ({ frames }) => {
   );
 };
 
-export const StormTest: React.FC = () => {
+// The storm at sea, as a shot: also used inside the video for the storm climax, with its sound
+// scaled under the narration (`gain`).
+export const StormShot: React.FC<{ gain?: number }> = ({ gain = 1 }) => {
   const frame = useCurrentFrame();
   const { width, height, fps, durationInFrames } = useVideoConfig();
   const flash = flashAt(frame);
   return (
     <AbsoluteFill style={{ background: "#05070a" }}>
-      <StormSound frames={durationInFrames} />
+      <StormSound frames={durationInFrames} gain={gain} />
       <ThreeCanvas
         width={width}
         height={height}
@@ -134,3 +136,5 @@ export const StormTest: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const StormTest: React.FC = () => <StormShot />;

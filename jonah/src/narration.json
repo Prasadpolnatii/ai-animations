@@ -1,0 +1,100 @@
+{
+ "intro": {
+  "beat": null,
+  "seconds": 5.2,
+  "speed": 1.0,
+  "text": "God told him to go east. He ran... the other way.",
+  "voice": "placeholder (estimated length)"
+ },
+ "b00": {
+  "beat": 0,
+  "seconds": 5.4,
+  "speed": 1.0,
+  "text": "The call was clear: go to Nineveh. About nine hundred kilometers east.",
+  "voice": "placeholder (estimated length)"
+ },
+ "b01": {
+  "beat": 1,
+  "seconds": 6.0,
+  "speed": 1.0,
+  "text": "Jonah went down to Joppa instead... and paid for a ship sailing west.",
+  "voice": "placeholder (estimated length)"
+ },
+ "b02": {
+  "beat": 2,
+  "seconds": 5.6,
+  "speed": 1.0,
+  "text": "To Tarshish. Probably Spain. Almost four thousand kilometers from his calling.",
+  "voice": "placeholder (estimated length)"
+ },
+ "b03": {
+  "beat": 3,
+  "seconds": 3.3,
+  "speed": 1.0,
+  "text": "Out at sea, God sent a great storm.",
+  "voice": "placeholder (estimated length)"
+ },
+ "b04": {
+  "beat": 4,
+  "seconds": 4.6,
+  "speed": 1.0,
+  "text": "The sailors threw him overboard... and the sea went calm.",
+  "voice": "placeholder (estimated length)",
+  "marks": {
+   "and": 2.0
+  }
+ },
+ "b05": {
+  "beat": 5,
+  "seconds": 4.6,
+  "speed": 1.0,
+  "text": "A great fish swallowed him. Three days. Three nights.",
+  "voice": "placeholder (estimated length)"
+ },
+ "b06": {
+  "beat": 6,
+  "seconds": 3.6,
+  "speed": 1.0,
+  "text": "Then it spat him out... on dry land.",
+  "voice": "placeholder (estimated length)"
+ },
+ "b07": {
+  "beat": 7,
+  "seconds": 5.0,
+  "speed": 1.0,
+  "text": "And the word of the Lord came to Jonah... a second time.",
+  "voice": "placeholder (estimated length)"
+ },
+ "b08": {
+  "beat": 8,
+  "seconds": 3.8,
+  "speed": 1.0,
+  "text": "This time, he went. Nine hundred kilometers east.",
+  "voice": "placeholder (estimated length)"
+ },
+ "b09": {
+  "beat": 9,
+  "seconds": 3.8,
+  "speed": 1.0,
+  "text": "Nineveh: a great city. Three days' walk across.",
+  "voice": "placeholder (estimated length)"
+ },
+ "b10": {
+  "beat": 10,
+  "seconds": 3.6,
+  "speed": 1.0,
+  "text": "One warning... and the whole city repented.",
+  "voice": "placeholder (estimated length)"
+ },
+ "outro": {
+  "beat": null,
+  "seconds": 9.0,
+  "speed": 1.0,
+  "text": "You can run four thousand kilometers from your calling. It will still find you. What is God calling you to?",
+  "voice": "placeholder (estimated length)",
+  "marks": {
+   "it": 3.9,
+   "what": 5.6
+  }
+ }
+}
