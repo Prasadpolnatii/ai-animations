@@ -65,6 +65,8 @@ export const globeFlashAt = (f: number) => {
 const FISH_FROM = [27.4, 33.55] as LonLat; // in from the open sea to the west
 const SWALLOW = B.fish.birth + 12;
 const RELEASE = B.dryland.birth + 64;
+// It stops just off the coast (which runs ~34.95 E here) to let him go
+const OFFSHORE: LonLat = [34.72, 32.86];
 
 const along = (a: LonLat, b: LonLat, t: number) => geoInterpolate(a, b)(t) as LonLat;
 
@@ -85,20 +87,23 @@ export const fishAt = (f: number): { at: LonLat; visible: number; surface: numbe
     return { at, visible: 1, surface: interpolate(f, [SWALLOW, SWALLOW + 14], [1, 0], clamp), heading: ahead };
   }
   if (f < RELEASE + 8) {
+    // to the coast; it stops just offshore (it never crosses onto land) and lets him go
     const t = interpolate(f, [B.dryland.birth + 6, RELEASE], [0, 1], { ...clamp, easing: ease });
-    return { at: along(STORM_AT, P.shore, t), visible: 1, surface: interpolate(f, [RELEASE - 6, RELEASE], [0, 1], clamp), heading: P.shore };
+    return { at: along(STORM_AT, OFFSHORE, t), visible: 1, surface: interpolate(f, [RELEASE - 6, RELEASE], [0, 1], clamp), heading: P.shore };
   }
-  // he is out; the fish turns back to the deep
-  const t = interpolate(f, [RELEASE + 8, RELEASE + 80], [0, 0.5], { ...clamp, easing: Easing.in(Easing.quad) });
+  // he is out; the fish stays nose to the shore, its body out in the sea behind it, and dives:
+  // it sinks out of sight back into the Mediterranean (it never crosses onto the land)
   return {
-    at: along(P.shore, STORM_AT, t),
-    visible: interpolate(f, [RELEASE + 30, RELEASE + 80], [1, 0], clamp),
+    at: OFFSHORE,
+    visible: interpolate(f, [RELEASE + 8, RELEASE + 38], [1, 0], { ...clamp, easing: Easing.in(Easing.quad) }),
     surface: interpolate(f, [RELEASE + 8, RELEASE + 20], [1, 0], clamp),
-    heading: STORM_AT,
+    heading: P.shore as LonLat,
   };
 };
 export const SWALLOW_FRAME = SWALLOW;
 export const RELEASE_FRAME = RELEASE;
+// He is "in the deep" from the swallow until the fish sets off for the coast
+export const DEEP_END = B.dryland.birth + 6;
 export const DAYS_START = B.fish.birth + markFrames("b05", "three", 2.1);
 export const DAYS_END = B.fish.next - 8;
 

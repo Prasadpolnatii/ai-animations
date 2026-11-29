@@ -271,7 +271,12 @@ const FishShadow: React.FC<{ frame: number }> = ({ frame }) => {
   if (fs.visible <= 0.01) return null;
   const p = project(frame, fs.at);
   if (!p) return null;
-  const h = headingOf(frame, fs.at, fs.heading);
+  // heading: the direction it is actually moving (averaged over a few frames, so turns are smooth);
+  // when it is nearly still, towards where it is going
+  const back = project(frame, fishAt(frame - 6).at);
+  const ahead = project(frame, fishAt(frame + 6).at);
+  const moving = back && ahead && Math.hypot(ahead[0] - back[0], ahead[1] - back[1]) > 4;
+  const h = moving ? Math.atan2(ahead![1] - back![1], ahead![0] - back![0]) : headingOf(frame, fs.at, fs.heading);
   const t = frame / FPS;
   const L = 230 * seaScale(frame);
   const N = 30;

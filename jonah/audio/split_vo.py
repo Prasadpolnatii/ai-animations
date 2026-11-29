@@ -46,6 +46,21 @@ MARKS = {"b04": ["and"], "b05": ["three"], "outro": ["it", "what"]}
 TAIL_TRIM: dict[str, tuple[float, float]] = {}
 
 
+def quietest(y: np.ndarray, sr: int, end: float, start: float) -> float:
+    """The quietest 20 ms between a word's (transcribed) end and the next word's start, looking a
+    little past both (word ends run late in the audio)."""
+    win = int(0.02 * sr)
+    hop = int(0.005 * sr)
+    lo = int(max(0.0, end - 0.05) * sr)
+    hi = int(min(len(y) / sr, max(start, end) + 0.2) * sr)
+    best, best_t = 1e9, (end + start) / 2
+    for k in range(lo, max(lo + 1, hi - win), hop):
+        e = float(np.mean(y[k : k + win] ** 2))
+        if e < best:
+            best, best_t = e, (k + win / 2) / sr
+    return best_t
+
+
 def main(wav: str, transcript: str) -> None:
     d = json.load(open(transcript))
     words = [(w["word"].strip(), w["start"], w["end"]) for s in d["segments"] for w in s["words"]]
@@ -68,17 +83,20 @@ def main(wav: str, transcript: str) -> None:
     for k, (lid, beat, _, text) in enumerate(LINES):
         wi = starts[k]
         wj = starts[k + 1] - 1 if k + 1 < len(starts) else len(words) - 1
-        a = (words[wi - 1][2] + words[wi][1]) / 2 if wi > 0 else max(0.0, words[wi][1] - 0.05)
-        nxt = words[wj + 1][1] if wj + 1 < len(words) else len(y) / sr
-        b = min((words[wj][2] + nxt) / 2, words[wj][2] + 0.25)
+        # Cut at the quietest moment between the words, not halfway: the transcript's word ends are a
+        # little early, and a midpoint cut can leave a word's last consonant ("-st", "-ted") at the
+        # start of the next line.
+        a = quietest(y, sr, words[wi - 1][2], words[wi][1]) if wi > 0 else max(0.0, words[wi][1] - 0.05)
+        b = quietest(y, sr, words[wj][2], words[wj + 1][1]) if wj + 1 < len(words) else min(len(y) / sr, words[wj][2] + 0.25)
         seg = y[int(a * sr) : int(b * sr)].copy()
         loud = np.where(np.abs(seg) > 0.01)[0]
         head = max(0, loud[0] - int(0.04 * sr))
         seg = seg[head : min(len(seg), loud[-1] + int(0.06 * sr))]
         clip_start = a + head / sr
-        f = int(0.008 * sr)
-        seg[:f] *= np.linspace(0, 1, f)
-        seg[-f:] *= np.linspace(1, 0, f)
+        fi = int(0.01 * sr)
+        fo = int(0.03 * sr)  # a smooth 30 ms fade-out on every line
+        seg[:fi] *= np.linspace(0, 1, fi)
+        seg[-fo:] *= np.linspace(1, 0, fo)
         if lid in TAIL_TRIM:
             cut, fade = TAIL_TRIM[lid]
             seg = seg[: len(seg) - int(cut * sr)]

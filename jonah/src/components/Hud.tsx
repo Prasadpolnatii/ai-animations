@@ -1,7 +1,7 @@
 import React from "react";
 import { Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
 import { body, display } from "../fonts";
-import { kmFromNineveh } from "../story";
+import { DEEP_END, SWALLOW_FRAME, kmFromNineveh } from "../story";
 import { GOLD, SCHEDULE } from "../timeline";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -13,8 +13,10 @@ export const Header: React.FC = () => {
   const frame = useCurrentFrame();
   const km = kmFromNineveh(frame);
   const trend = kmFromNineveh(frame + 6) - kmFromNineveh(frame - 6);
-  const west = interpolate(trend, [2, 12], [0, 1], clamp);
-  const east = interpolate(trend, [-12, -2], [1, 0], clamp);
+  // inside the fish (while it circles for three days) the distance wobbles: say where he is instead
+  const deep = interpolate(frame, [SWALLOW_FRAME - 4, SWALLOW_FRAME + 6, DEEP_END - 6, DEEP_END + 4], [0, 1, 1, 0], clamp);
+  const west = interpolate(trend, [2, 12], [0, 1], clamp) * (1 - deep);
+  const east = interpolate(trend, [-12, -2], [1, 0], clamp) * (1 - deep);
   return (
     <>
       <Interactive.Div
@@ -63,6 +65,9 @@ export const Header: React.FC = () => {
           </div>
           <div style={{ position: "absolute", right: 0, bottom: 14, fontSize: 40, fontWeight: 600, letterSpacing: 3, color: GOLD, opacity: east }}>
             {"GOING EAST \u2192"}
+          </div>
+          <div style={{ position: "absolute", right: 0, bottom: 14, fontSize: 40, fontWeight: 600, letterSpacing: 3, color: "#8fd3ff", opacity: deep }}>
+            IN THE DEEP
           </div>
         </div>
       </div>
