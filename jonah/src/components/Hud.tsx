@@ -14,9 +14,12 @@ export const Header: React.FC = () => {
   const km = kmFromNineveh(frame);
   const trend = kmFromNineveh(frame + 6) - kmFromNineveh(frame - 6);
   // inside the fish (while it circles for three days) the distance wobbles: say where he is instead
-  const deep = interpolate(frame, [SWALLOW_FRAME - 4, SWALLOW_FRAME + 6, DEEP_END - 6, DEEP_END + 4], [0, 1, 1, 0], clamp);
-  const west = interpolate(trend, [2, 12], [0, 1], clamp) * (1 - deep);
-  const east = interpolate(trend, [-12, -2], [1, 0], clamp) * (1 - deep);
+  // One tag at a time, never two on top of each other: the direction tags are fully out before
+  // "IN THE DEEP" comes in, and it is fully out before they come back.
+  const block = interpolate(frame, [SWALLOW_FRAME - 12, SWALLOW_FRAME - 4, DEEP_END, DEEP_END + 8], [0, 1, 1, 0], clamp);
+  const deep = interpolate(frame, [SWALLOW_FRAME - 4, SWALLOW_FRAME + 4, DEEP_END - 8, DEEP_END], [0, 1, 1, 0], clamp);
+  const west = interpolate(trend, [2, 12], [0, 1], clamp) * (1 - block);
+  const east = interpolate(trend, [-12, -2], [1, 0], clamp) * (1 - block);
   return (
     <>
       <Interactive.Div
