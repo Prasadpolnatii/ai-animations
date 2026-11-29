@@ -23,12 +23,13 @@ export const Header: React.FC = () => {
         name="Series title"
         style={{
           position: "absolute",
-          top: 104,
-          left: 80,
-          right: 80,
+          top: 88,
+          left: 70,
+          right: 70,
           fontFamily: display,
           fontWeight: 500,
-          fontSize: 40,
+          fontSize: 33,
+          textShadow: "0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.6)",
           letterSpacing: 4,
           color: GOLD,
           textTransform: "uppercase",
@@ -39,9 +40,10 @@ export const Header: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: 158,
-          left: 80,
-          right: 80,
+          top: 132,
+          left: 70,
+          right: 70,
+          textShadow: "0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.6)",
           display: "flex",
           alignItems: "flex-end",
           justifyContent: "space-between",
@@ -50,23 +52,23 @@ export const Header: React.FC = () => {
         }}
       >
         <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
-          <span style={{ fontSize: 150, fontWeight: 700, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+          <span style={{ fontSize: 124, fontWeight: 700, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
             {Math.round(km).toLocaleString("en-US")}
           </span>
-          <span style={{ fontSize: 40, fontWeight: 500, opacity: 0.7, letterSpacing: 2, lineHeight: 1.05 }}>
+          <span style={{ fontSize: 33, fontWeight: 500, opacity: 0.75, letterSpacing: 2, lineHeight: 1.05 }}>
             KM FROM
             <br />
             NINEVEH
           </span>
         </div>
         <div style={{ position: "relative", width: 380, height: 60, paddingBottom: 14, whiteSpace: "nowrap" }}>
-          <div style={{ position: "absolute", right: 0, bottom: 14, fontSize: 40, fontWeight: 600, letterSpacing: 3, color: "#ff8a6e", opacity: west }}>
+          <div style={{ position: "absolute", right: 0, bottom: 10, fontSize: 33, fontWeight: 600, letterSpacing: 3, color: "#ff8a6e", opacity: west }}>
             {"\u2190 RUNNING WEST"}
           </div>
-          <div style={{ position: "absolute", right: 0, bottom: 14, fontSize: 40, fontWeight: 600, letterSpacing: 3, color: GOLD, opacity: east }}>
+          <div style={{ position: "absolute", right: 0, bottom: 10, fontSize: 33, fontWeight: 600, letterSpacing: 3, color: GOLD, opacity: east }}>
             {"GOING EAST \u2192"}
           </div>
-          <div style={{ position: "absolute", right: 0, bottom: 14, fontSize: 40, fontWeight: 600, letterSpacing: 3, color: "#8fd3ff", opacity: deep }}>
+          <div style={{ position: "absolute", right: 0, bottom: 10, fontSize: 33, fontWeight: 600, letterSpacing: 3, color: "#8fd3ff", opacity: deep }}>
             IN THE DEEP
           </div>
         </div>
@@ -89,12 +91,13 @@ export const BeatCards: React.FC = () => {
             key={b.index}
             style={{
               position: "absolute",
-              top: 384,
+              top: 300,
               left: 80,
               right: 80,
               display: "flex",
               gap: 28,
               opacity: enter * (1 - exit),
+              textShadow: "0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.6)",
               translate: `0px ${(1 - enter) * 40 + exit * -24}px`,
             }}
           >
@@ -104,7 +107,7 @@ export const BeatCards: React.FC = () => {
                 style={{
                   fontFamily: display,
                   fontWeight: 500,
-                  fontSize: 30,
+                  fontSize: 26,
                   letterSpacing: 3,
                   textTransform: "uppercase",
                   color: "rgba(255,255,255,0.6)",
@@ -116,7 +119,7 @@ export const BeatCards: React.FC = () => {
                 style={{
                   fontFamily: display,
                   fontWeight: 700,
-                  fontSize: b.title.length > 18 ? 70 : 84,
+                  fontSize: b.title.length > 18 ? 60 : 72,
                   lineHeight: 1.05,
                   color: GOLD,
                   textTransform: "uppercase",
@@ -128,7 +131,7 @@ export const BeatCards: React.FC = () => {
               <div
                 style={{
                   fontFamily: body,
-                  fontSize: 40,
+                  fontSize: 35,
                   lineHeight: 1.25,
                   color: "rgba(255,255,255,0.9)",
                   marginTop: 8,

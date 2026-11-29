@@ -120,7 +120,6 @@ const flagGroups = (name: string, path: ReturnType<typeof geoPath>): FlagGroup[]
 export const GLOBE_CX = WIDTH / 2;
 export const GLOBE_CY = 1210;
 const VIEW_TOP = 660;
-const VIEW_BOTTOM = 1780;
 const SAFE_X = 36; // labels stay this far from the frame edges
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -398,7 +397,9 @@ export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; sho
       style={{
         position: "absolute",
         inset: 0,
-        maskImage: `linear-gradient(to bottom, transparent ${VIEW_TOP}px, black ${VIEW_TOP + 60}px, black ${VIEW_BOTTOM - 120}px, transparent ${VIEW_BOTTOM}px)`,
+        // a light veil under the header (the globe shows through), nothing at the bottom: the map
+        // runs to the bottom edge
+        maskImage: `linear-gradient(to bottom, rgba(0,0,0,0.3) 0px, rgba(0,0,0,0.55) ${VIEW_TOP - 360}px, black ${VIEW_TOP - 60}px, black 100%)`,
       }}
     >
       {/* Atmosphere glow behind the globe */}

@@ -22,6 +22,7 @@ export type Beat = {
   places?: Place[];
   journey?: number; // frames for the gold route to draw (and the camera to follow)
   pop?: string; // country that lifts off the globe on arrival
+  hold?: number; // the camera holds this framing until this many frames before the next beat
   major?: boolean;
   accent?: "major" | "minor";
   // unused here, kept for the shared globe engine
@@ -61,9 +62,10 @@ export const BEATS: Beat[] = [
     kicker: "Jonah 1:3",
     title: "He went to Joppa",
     fact: "He found a ship going the other way, and paid the fare.",
-    view: { lon: 34.3, lat: 32.4, radius: 5200 },
+    view: { lon: 34.45, lat: 32.15, radius: 5600 }, // close: the sharpest the satellite map allows
+    hold: 40, // stays on the boat until it sails
     arcs: [[P.gathHepher, P.joppa]],
-    places: [{ name: "Joppa", at: P.joppa, side: "left" }],
+    places: [{ name: "Joppa", at: P.joppa, side: "right" }], // the land side, clear of the boat
     journey: 24,
     pop: "Israel",
     lit: ["Israel"],
@@ -73,11 +75,12 @@ export const BEATS: Beat[] = [
     kicker: "Jonah 1:3",
     title: "Bound for Tarshish",
     fact: "Probably Tartessos in Spain: the far end of the known world.",
-    view: { lon: 15.5, lat: 36.2, radius: 1500 },
+    view: { lon: 14.0, lat: 35.6, radius: 1450 }, // high and wide: Spain to the Levant, all in frame
+    hold: 45,
     arcs: [[P.joppa, P.tarshish]],
     dashed: true,
     places: [{ name: "Tarshish", at: P.tarshish, side: "right" }],
-    journey: 30,
+    journey: 80, // the route draws west while the camera pulls back
     pop: "Spain",
     lit: ["Spain"],
     major: true,

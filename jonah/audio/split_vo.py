@@ -46,6 +46,19 @@ MARKS = {"b04": ["and"], "b05": ["three"], "outro": ["it", "what"]}
 TAIL_TRIM: dict[str, tuple[float, float]] = {}
 
 
+def speech_onset(seg: np.ndarray, sr: int) -> int:
+    """Sample where sustained speech starts: the first 10 ms frame after which at least 9 of the
+    next 12 frames are within 22 dB of the clip's peak. A stop consonant's release left over from
+    the previous word (a "-t" or "-ted" burst, then a gap) is shorter than that and is skipped."""
+    hop = int(0.01 * sr)
+    e = np.array([10 * np.log10(np.mean(seg[k : k + hop] ** 2) + 1e-12) for k in range(0, len(seg) - hop, hop)])
+    thr = e.max() - 22
+    for i in range(len(e) - 12):
+        if np.sum(e[i : i + 12] > thr) >= 9:
+            return i * hop
+    return 0
+
+
 def quietest(y: np.ndarray, sr: int, end: float, start: float) -> float:
     """The quietest 20 ms between a word's (transcribed) end and the next word's start, looking a
     little past both (word ends run late in the audio)."""
@@ -90,7 +103,7 @@ def main(wav: str, transcript: str) -> None:
         b = quietest(y, sr, words[wj][2], words[wj + 1][1]) if wj + 1 < len(words) else min(len(y) / sr, words[wj][2] + 0.25)
         seg = y[int(a * sr) : int(b * sr)].copy()
         loud = np.where(np.abs(seg) > 0.01)[0]
-        head = max(0, loud[0] - int(0.04 * sr))
+        head = max(0, speech_onset(seg, sr) - int(0.04 * sr))
         seg = seg[head : min(len(seg), loud[-1] + int(0.06 * sr))]
         clip_start = a + head / sr
         fi = int(0.01 * sr)

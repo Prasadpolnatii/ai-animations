@@ -42,6 +42,7 @@ const headingOf = (frame: number, a: LonLat, b: LonLat) => {
 };
 // Size of things on the sea grows gently with the zoom (never to true scale: a ship would be a dot)
 const seaScale = (frame: number) => interpolate(viewAt(frame).radius, [1400, 5600], [0.62, 1.1], clamp);
+const shipScale = (frame: number) => interpolate(viewAt(frame).radius, [1400, 5600], [0.7, 1.55], clamp);
 
 // ---------- The ship, from above ----------
 // A Phoenician merchantman in plan: planked hull (pointed bow, round stern with the curled post),
@@ -140,7 +141,7 @@ const ShipOnSea: React.FC<{ frame: number }> = ({ frame }) => {
   if (s.visible <= 0.01) return null;
   const p = project(frame, s.at);
   if (!p) return null;
-  const scale = seaScale(frame);
+  const scale = shipScale(frame);
   // heading: towards where it will be a moment later (or west, when it is stopped)
   const nxt = shipAt(frame + 3).at;
   const moved = Math.hypot(nxt[0] - s.at[0], nxt[1] - s.at[1]) > 1e-5;

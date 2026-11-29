@@ -21,7 +21,7 @@ const B = {
 };
 
 // ---------- The ship: Joppa, west along the great circle towards Tarshish ----------
-const HARBOUR: LonLat = [34.6, 32.1]; // moored just off Joppa
+const HARBOUR: LonLat = [34.3, 32.12]; // moored off Joppa, clear of the coast at the close-up
 const route = geoInterpolate(HARBOUR, P.tarshish);
 export const STORM_FRACTION = 0.115; // the storm strikes ~440 km out (the text doesn't say where)
 export const STORM_AT = route(STORM_FRACTION) as LonLat;

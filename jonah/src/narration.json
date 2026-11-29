@@ -1,103 +1,103 @@
 {
  "intro": {
   "beat": null,
-  "seconds": 5.382,
+  "seconds": 5.36,
   "speed": 1.0,
   "text": "Everyone knows Jonah and the great fish. But do you know where it actually happened?",
   "voice": "ElevenLabs v4"
  },
  "b00": {
   "beat": 0,
-  "seconds": 4.104,
+  "seconds": 4.114,
   "speed": 1.0,
   "text": "God told him to go to Nineveh. About nine hundred kilometers east.",
   "voice": "ElevenLabs v4"
  },
  "b01": {
   "beat": 1,
-  "seconds": 4.191,
+  "seconds": 3.975,
   "speed": 1.0,
   "text": "Jonah went down to Joppa instead, and paid for a ship sailing west.",
   "voice": "ElevenLabs v4"
  },
  "b02": {
   "beat": 2,
-  "seconds": 5.771,
+  "seconds": 5.281,
   "speed": 1.0,
   "text": "To Tarshish. Probably Spain. Nearly four thousand kilometers from his calling.",
   "voice": "ElevenLabs v4"
  },
  "b03": {
   "beat": 3,
-  "seconds": 3.046,
+  "seconds": 3.064,
   "speed": 1.0,
   "text": "Out at sea, God sent a great storm.",
   "voice": "ElevenLabs v4"
  },
  "b04": {
   "beat": 4,
-  "seconds": 3.618,
+  "seconds": 3.478,
   "speed": 1.0,
   "text": "The sailors threw him overboard, and the sea went calm.",
   "voice": "ElevenLabs v4",
   "marks": {
-   "and": 1.695
+   "and": 1.555
   }
  },
  "b05": {
   "beat": 5,
-  "seconds": 4.84,
+  "seconds": 4.855,
   "speed": 1.0,
   "text": "A great fish swallowed him. Three days. Three nights.",
   "voice": "ElevenLabs v4",
   "marks": {
-   "three": 2.82
+   "three": 2.835
   }
  },
  "b06": {
   "beat": 6,
-  "seconds": 2.194,
+  "seconds": 2.09,
   "speed": 1.0,
   "text": "Then it spat him out on dry land.",
   "voice": "ElevenLabs v4"
  },
  "b07": {
   "beat": 7,
-  "seconds": 3.1,
+  "seconds": 3.124,
   "speed": 1.0,
   "text": "And the word of the Lord came to Jonah a second time.",
   "voice": "ElevenLabs v4"
  },
  "b08": {
   "beat": 8,
-  "seconds": 3.482,
+  "seconds": 3.515,
   "speed": 1.0,
   "text": "This time, he went. Nine hundred kilometers east.",
   "voice": "ElevenLabs v4"
  },
  "b09": {
   "beat": 9,
-  "seconds": 3.458,
+  "seconds": 3.487,
   "speed": 1.0,
   "text": "Nineveh: a great city. Three days' walk across.",
   "voice": "ElevenLabs v4"
  },
  "b10": {
   "beat": 10,
-  "seconds": 2.595,
+  "seconds": 2.62,
   "speed": 1.0,
   "text": "One warning, and the whole city repented.",
   "voice": "ElevenLabs v4"
  },
  "outro": {
   "beat": null,
-  "seconds": 6.771,
+  "seconds": 6.411,
   "speed": 1.0,
   "text": "You can run four thousand kilometers from your calling. It will still find you. What is God calling you to?",
   "voice": "ElevenLabs v4",
   "marks": {
-   "it": 3.765,
-   "what": 5.305
+   "it": 3.405,
+   "what": 4.945
   }
  }
 }

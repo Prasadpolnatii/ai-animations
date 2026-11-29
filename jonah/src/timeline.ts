@@ -125,6 +125,7 @@ const KEYS: Key[] = (() => {
     // the first beat holds its framing until its country has lifted (it starts the glide later)
     if (i === 0) return void raw.push({ f: b.arrive + 24, v: wide(b.view) });
     raw.push({ f: (b.journey ? b.arrive : b.birth) + 10, v: wide(b.view) });
+    if (b.hold) raw.push({ f: b.next - b.hold, v: wide(b.view) });
   });
   raw.push({ f: OUTRO_START + OUTRO_FRAMES, v: wide(last.view) });
   let lon = raw[0].v.lon;
@@ -141,6 +142,9 @@ const hermite = (p0: number, p1: number, m0: number, m1: number, t: number, h: n
 };
 const tangent = (k: number, field: "lon" | "lat" | "logR") => {
   if (k === 0 || k === KEYS.length - 1) return 0; // ease out of the start, into the end
+  // a held framing: still at both ends of the hold (no drift or overshoot)
+  const same = (a: Key, b: Key) => a.lon === b.lon && a.lat === b.lat && a.logR === b.logR;
+  if (same(KEYS[k], KEYS[k - 1]) || same(KEYS[k], KEYS[k + 1])) return 0;
   return (KEYS[k + 1][field] - KEYS[k - 1][field]) / (KEYS[k + 1].f - KEYS[k - 1].f);
 };
 
