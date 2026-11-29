@@ -44,7 +44,7 @@ export const shipAt = (f: number): { at: LonLat; visible: number; moving: boolea
 // 0..1 cover: it rolls in over the storm beat's opening, is full through the 3D insert, then clears.
 export const stormAt = (f: number) => {
   const roll = interpolate(f, [B.storm.birth - 12, STORM_IN - 4], [0, 1], { ...clamp, easing: ease });
-  const clear = interpolate(f, [SPLASH, SPLASH + 55], [0, 1], { ...clamp, easing: ease });
+  const clear = interpolate(f, [SPLASH - 6, SPLASH + 40], [0, 1], { ...clamp, easing: ease }); // clearing as we come back
   // diving: the white rush of cloud into the cut to 3D (and only then)
   const diving = interpolate(f, [STORM_IN - 14, STORM_IN, STORM_OUT - 1, STORM_OUT], [0, 1, 1, 0], clamp);
   return { cover: roll * (1 - clear), clearing: clear, diving };

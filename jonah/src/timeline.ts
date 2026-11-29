@@ -122,7 +122,8 @@ type Key = { f: number; lon: number; lat: number; logR: number };
 const KEYS: Key[] = (() => {
   const raw: { f: number; v: View }[] = [{ f: 0, v: wide(scheduled[0].view) }];
   scheduled.forEach((b, i) => {
-    if (i === 0) return;
+    // the first beat holds its framing until its country has lifted (it starts the glide later)
+    if (i === 0) return void raw.push({ f: b.arrive + 24, v: wide(b.view) });
     raw.push({ f: (b.journey ? b.arrive : b.birth) + 10, v: wide(b.view) });
   });
   raw.push({ f: OUTRO_START + OUTRO_FRAMES, v: wide(last.view) });

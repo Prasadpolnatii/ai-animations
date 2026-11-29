@@ -374,13 +374,16 @@ export const StoryOverlays: React.FC = () => {
         </defs>
         <FishShadow frame={frame} />
         <ShipOnSea frame={frame} />
-        <Splash frame={frame} at={STORM_AT} start={SPLASH} size={1.1} seed={4} />
-        <Splash frame={frame} at={STORM_AT} start={SWALLOW_FRAME} size={0.8} seed={8} />
-        <Splash frame={frame} at={P.shore as LonLat} start={RELEASE_FRAME} size={0.7} seed={12} />
       </svg>
       {/* calm, sunlit sea once the storm has gone */}
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 60% 40%, rgba(255,226,170,0.16), transparent 60%)", opacity: sunny, mixBlendMode: "screen" }} />
       <StormOnGlobe frame={frame} />
+      {/* splashes sit above the clearing clouds, so "...and the sea went calm" is seen */}
+      <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
+        <Splash frame={frame} at={STORM_AT} start={SPLASH} size={1.2} seed={4} />
+        <Splash frame={frame} at={STORM_AT} start={SWALLOW_FRAME} size={0.8} seed={8} />
+        <Splash frame={frame} at={P.shore as LonLat} start={RELEASE_FRAME} size={0.7} seed={12} />
+      </svg>
       <DayNight frame={frame} />
     </>
   );
