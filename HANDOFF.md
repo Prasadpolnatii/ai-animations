@@ -29,7 +29,7 @@ satellite globe. Repo `prasadpolnatii/ai-animations`, branch **`claude/christian
 | `christianity-across-the-map/` | Part 1: How Christianity Moved Across the Map | uploaded |
 | `twelve-apostles/` | Part 2: Where the 12 Apostles Went | done (final, covers, PUBLISH.md) |
 | `jonah/` | Jonah: Sent East, Ran West | **v3 approved; final 1080×1920 NOT rendered yet** (waits for the user's "render"); covers + PUBLISH.md done |
-| `paul/` | **Part 3: Paul: One Man. 14,000 km.** | **half-res preview sent (2:43); final 1080×1920 NOT rendered yet** (waits for the user's "render"); see `paul/README.md` |
+| `paul/` | **Part 3: Paul: One Man. 14,000 km.** | **final rendered** (`paul/out/paul.mp4`, 2:43, −15.0 LUFS, −1.4 dBTP); covers + PUBLISH.md done; see `paul/README.md` |
 
 ### Jonah state
 - Approved cut = commit `85a2825` (v3, 63.0 s). The underwater 3D insert was tried and reverted
@@ -126,4 +126,7 @@ beside KM, theatre "built for 25,000", Malta "at least four", grain-ship 3D, let
 - Preview: `paul/out/paul-preview-540x960.mp4` (-15.0 LUFS, -1.4 dBTP). Final:
   `cd paul && npx remotion render Paul out/raw.mp4 --codec=h264 --crf=17 && bash scripts/master.sh out/raw.mp4 out/paul.mp4`
   (the half-res render took ~21 min on 4 cores; the final will take longer).
-- Not done yet: covers (ThumbnailGlobe from jonah, "ONE MAN." / "14,000 KM." · pill "ACTS 9–28"), PUBLISH.md.
+- Route look (approved): walked legs = stitched dashes along Roman roads/passes, sea legs = smooth line + foam V,
+  lantern glow at the head, flags at 26%. KM counter measures along roads: 15,658 km ("over 14,000").
+- Final: `paul/out/paul.mp4`; covers `paul/out/thumbnail-4k-globe{,-scars}-youtube.jpg`; `paul/PUBLISH.md`.
+  `out/` is git-ignored: re-render with the commands in `paul/README.md`.

@@ -82,4 +82,4 @@ ThumbnailGlobe` / `ThumbnailGlobeS`, `--scale=2`).
 
 ## Video
 
-`out/paul.mp4`: 1080×1920, 30 fps, H.264, AAC 256 kb/s, mastered to −15 LUFS, true peak ≤ −1.5 dBTP.
+`out/paul.mp4`: 1080×1920, 30 fps, H.264, AAC 256 kb/s, mastered to −15.0 LUFS, true peak −1.4 dBTP.
