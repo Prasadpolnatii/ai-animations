@@ -2,7 +2,7 @@ import { Audio } from "@remotion/media";
 import React from "react";
 import { Sequence, interpolate, staticFile } from "remotion";
 import narration from "../narration.json";
-import { RELEASE_FRAME, SPLASH } from "../story";
+import { RELEASE_FRAME, SPLASH, SWALLOW_FRAME } from "../story";
 import { FPS, OUTRO_START, SCHEDULE, STORM_IN, TIMELINE_OFFSET, beatById } from "../timeline";
 
 // Score: original, synthesised by audio/compose.py.
@@ -135,6 +135,9 @@ const JonahSfx: React.FC = () => {
       {/* overboard: the splash on "...and the sea went calm", then the calm (bubbles) */}
       <Fx file="deep-plunge" from={SPLASH - 2} volume={0.85} />
       <Fx file="deep-bubbles" from={SPLASH + 10} volume={0.35} />
+      {/* the great fish: a deep rumble as its shadow comes in, a muffled surge and gulp as it breaks the surface */}
+      <Fx file="deep-rumble" from={SPLASH + 24} volume={(f) => 0.7 * interpolate(f, [0, 40, 160, 220], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      <Fx file="deep-gulp" from={SWALLOW_FRAME - 4} volume={0.75} />
       {/* released on dry land */}
       <Fx file="deep-plunge" from={RELEASE_FRAME - 2} volume={0.55} />
     </>

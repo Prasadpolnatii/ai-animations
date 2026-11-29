@@ -33,24 +33,8 @@ export const INTRO_FRAMES = TIMELINE_OFFSET; // the dive hands over to the map s
 // arrive === birth. Each beat is long enough for its narration line.
 export type ScheduledBeat = Beat & { index: number; travelStart: number; birth: number; arrive: number; next: number };
 
-// ---------- The underwater shot (FishTest.tsx) ----------
-// After "...and the sea went calm" on the globe, we go beneath the surface for the whole shot: his
-// plunge from below, the sinking, the fish rising out of the deep and swallowing him (on the word
-// "swallowed"), into black; back to the globe for "Three days. Three nights."
-export const FISH_SHOT_FRAMES = 186;
-export const FISH_SHOT_SWALLOW = 4.85; // s into the shot
-export const FISH_SHOT_PLUNGE = 0.3; // s into the shot
-const DEEP_CUT = VO_LEAD + voFrames("b04") + 5; // frames into the overboard beat: once "calm" is said
-
-const baseSlot = (b: Beat, index: number) =>
+const slotFor = (b: Beat, index: number) =>
   Math.max(b.major ? MAJOR_SLOT : SLOT, VO_LEAD + voFrames(`b${String(index).padStart(2, "0")}`) + VO_GAP);
-// The overboard beat lasts until the next line's "swallowed" meets the swallow in the shot.
-const slotFor = (b: Beat, index: number) => {
-  const base = baseSlot(b, index);
-  if (b.id !== "overboard") return base;
-  const swallowAt = DEEP_CUT + Math.round(FISH_SHOT_SWALLOW * FPS);
-  return Math.max(base, swallowAt - markFrames("b05", "swallowed", 1.1));
-};
 
 const scheduled: ScheduledBeat[] = [];
 {
@@ -250,6 +234,3 @@ export const beatById = (id: string) => scheduled.find((b) => b.id === id)!;
 export const STORM_IN = beatById("storm").birth + 40;
 export const STORM_OUT = Math.min(STORM_IN + 150, beatById("overboard").birth + OVERBOARD_SPLASH_DELAY);
 export const STORM_FRAMES = STORM_OUT - STORM_IN;
-
-export const DEEP_IN = beatById("overboard").birth + DEEP_CUT;
-export const DEEP_OUT = DEEP_IN + FISH_SHOT_FRAMES;

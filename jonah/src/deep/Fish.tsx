@@ -1,6 +1,5 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { injectUnderwater } from "./underwater";
 
 // The great fish (Jonah 1:17): a huge, heavy-bodied fish, modelled in code. The body is lofted along
 // its length from elliptical cross-sections (blunt broad head, deep belly, narrow tail stalk). It swims
@@ -8,8 +7,8 @@ import { injectUnderwater } from "./underwater";
 // vertices below the mouth line swing down about a hinge). Skin: countershaded (dark back, pale
 // belly), mottled, with gill slits and a pale lateral line; the inside of the mouth is dark.
 
-export const FISH_LENGTH = 28;
-const HMAX = 6.2;
+export const FISH_LENGTH = 24;
+const HMAX = 5.4;
 const NS = 140; // rings along the body
 const NT = 48; // points around each ring
 const MOUTH_END = 0.13; // the jaw runs from the snout back to here (fraction of length)
@@ -168,8 +167,7 @@ export const Fish: React.FC<{ time: number; jaw: number; position: THREE.Vector3
   direction,
 }) => {
   const parts = useMemo(() => {
-    // darker than the texture: a vast shape out of the deep
-    const mat = new THREE.MeshStandardMaterial({ map: skinTexture(), color: "#7a847c", roughness: 0.62, metalness: 0.02, side: THREE.DoubleSide });
+    const mat = new THREE.MeshStandardMaterial({ map: skinTexture(), roughness: 0.62, metalness: 0.02, side: THREE.DoubleSide });
     const uniforms = { uTime: { value: 0 }, uJaw: { value: 0 } };
     mat.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, uniforms);
@@ -198,11 +196,10 @@ transformed.z += ${AMP.toFixed(2)} * pow(aS, 1.8) * sin(6.28318 * (aS * 1.05 - u
         `#include <map_fragment>
 if (!gl_FrontFacing) diffuseColor.rgb = vec3(0.025, 0.006, 0.008); // inside the mouth: dark flesh, then black`,
       );
-      injectUnderwater(shader, 0.8, 0.7);
     };
     const finMat = new THREE.MeshStandardMaterial({ color: "#2b3532", roughness: 0.6, side: THREE.DoubleSide, transparent: true, opacity: 0.92 });
     const eyeMat = new THREE.MeshStandardMaterial({ color: "#050607", roughness: 0.05, metalness: 0.2 });
-    const irisMat = new THREE.MeshStandardMaterial({ color: "#3a2f18", roughness: 0.15, metalness: 0.3 }); // dark, wet, a bronze glint
+    const irisMat = new THREE.MeshStandardMaterial({ color: "#7a6a2a", roughness: 0.3, emissive: "#2a2006", emissiveIntensity: 0.6 });
     return {
       body: bodyGeometry(),
       mat,
