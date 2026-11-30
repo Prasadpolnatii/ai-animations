@@ -82,4 +82,15 @@ ThumbnailGlobe` / `ThumbnailGlobeS`, `--scale=2`).
 
 ## Video
 
-`out/paul.mp4`: 1080×1920, 30 fps, H.264, AAC 256 kb/s, mastered to −15.0 LUFS, true peak −1.4 dBTP.
+`out/paul.mp4` (Shorts / Reels): 1080×1920, 30 fps, H.264, AAC 256 kb/s, mastered to −15.0 LUFS,
+true peak −1.4 dBTP.
+
+## 16:9 version (YouTube, regular video)
+
+- Upload `out/paul-wide-4k.mp4`: 3840×2160, Lanczos upscale of the 1920×1080 master, H.264 High
+  5.1, yuv420p, bt709. A 4K upload gets YouTube's high-bitrate VP9/AV1 stream, which looks sharper
+  than a 1080p upload even when viewed at 1080p. `out/paul-wide-1080p.mp4` is the native master.
+- Thumbnail: `out/thumbnail-16x9-youtube.jpg` (1920×1080) or `out/thumbnail-16x9-1280-youtube.jpg`
+  (1280×720): "One man. / Over 14,000 km." · ACTS 9–28, globe on the right.
+- Title, description and tags: as above. On a regular video, drop `#Shorts` from the description
+  and `shorts` from the tags.

@@ -244,11 +244,12 @@ const layoutLabels = (labels: Omit<Label, "x" | "y">[], frame: number): Label[] 
 // starts (negative frames), so the hand-over is seamless.
 // `camera` (map frame) holds the camera on another frame's framing (thumbnails: routes drawn,
 // whole Earth in view); `showLabels` hides the place pills.
-export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; showLabels?: boolean }> = ({
+export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; showLabels?: boolean; veil?: boolean }> = ({
   frame: at,
   camera,
   view: fixedView,
   showLabels = true,
+  veil = true,
 }) => {
   useFlagsLoaded();
   const current = useCurrentFrame();
@@ -326,7 +327,9 @@ export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; sho
         inset: 0,
         // a light veil under the header (the globe shows through), nothing at the bottom: the map
         // runs to the bottom edge
-        maskImage: `linear-gradient(to bottom, rgba(0,0,0,0.3) 0px, rgba(0,0,0,0.55) ${VIEW_TOP - 360}px, black ${VIEW_TOP - 60}px, black 100%)`,
+        maskImage: veil
+          ? `linear-gradient(to bottom, rgba(0,0,0,0.3) 0px, rgba(0,0,0,0.55) ${VIEW_TOP - 360}px, black ${VIEW_TOP - 60}px, black 100%)`
+          : undefined,
       }}
     >
       {/* Atmosphere glow behind the globe */}

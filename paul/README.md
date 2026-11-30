@@ -18,6 +18,19 @@ npx remotion render Paul out/raw.mp4 --codec=h264 --crf=17 && bash scripts/maste
 node scripts/stills.mjs Paul 0.5 out/check 300 1300 3330
 ```
 
+### 16:9 (YouTube) from the same project
+
+`REMOTION_FORMAT=wide` switches the layout: globe right of centre, cards in a left column, header
+band across the top, each view framed a little wider, the 3D lens narrowed to match.
+
+```bash
+REMOTION_FORMAT=wide npx remotion render Paul out/wide-preview-raw.mp4 --scale=0.5
+REMOTION_FORMAT=wide npx remotion render Paul out/wide-raw.mp4 --codec=h264 --crf=14 --color-space=bt709
+bash scripts/master.sh out/wide-raw.mp4 out/paul-wide-1080p.mp4
+bash scripts/upscale-4k.sh out/paul-wide-1080p.mp4 out/paul-wide-4k.mp4   # Lanczos to 3840x2160 for YouTube
+REMOTION_FORMAT=wide npx remotion still ThumbnailWide out/thumbnail-16x9.png
+```
+
 ## How it fits together
 
 | What | Where |

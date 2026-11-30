@@ -26,21 +26,24 @@ const rng = (seed: number) => {
   };
 };
 
-const cameraAt = (time: number) => {
+// 16:9: the camera aims a few metres left of the ship, so the ship (and its sail) sits right of
+// centre, clear of the card column on the left. 9:16 is unchanged.
+const WIDE_AIM = -8;
+const cameraAt = (time: number, aim = 0) => {
   const swell = waveHeight(6, 2, time) * 0.4;
   const sx = 0.05 * Math.sin(time * 2.9) + 0.03 * Math.sin(time * 5.1 + 1);
   const sy = 0.04 * Math.sin(time * 2.3 + 2);
   return {
     pos: new THREE.Vector3(9 - time * 0.6 + sx, 6.5 + swell + sy, 2 - time * 1.4),
-    look: new THREE.Vector3(SHIP[0] + 1.5, 6.5, SHIP[1]),
+    look: new THREE.Vector3(SHIP[0] + 1.5 + aim, 6.5, SHIP[1]),
     roll: 0.02 * Math.sin(time * 0.8),
   };
 };
 
-const CameraRig: React.FC<{ time: number }> = ({ time }) => {
+const CameraRig: React.FC<{ time: number; aim: number }> = ({ time, aim }) => {
   const camera = useThree((s) => s.camera);
   const gl = useThree((s) => s.gl);
-  const c = cameraAt(time);
+  const c = cameraAt(time, aim);
   useLayoutEffect(() => {
     gl.localClippingEnabled = true;
     camera.position.copy(c.pos);
@@ -196,7 +199,7 @@ const Floats: React.FC<{ time: number; mat: THREE.Material; skin: THREE.Material
   </>
 );
 
-const Scene: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
+const Scene: React.FC<{ frame: number; fps: number; aim: number }> = ({ frame, fps, aim }) => {
   const time = frame / fps;
   const cam = cameraAt(time).pos;
   const bow = bowMatrix(time);
@@ -218,7 +221,7 @@ const Scene: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
   );
   return (
     <>
-      <CameraRig time={time} />
+      <CameraRig time={time} aim={aim} />
       <fog attach="fog" args={["#6c7680", 140, 520]} />
       <Sky time={time} flash={0} flashDir={new THREE.Vector3(0, 1, 0)} center={[cam.x, 0, cam.z]} />
       <Ocean
@@ -293,7 +296,7 @@ export const WreckShot: React.FC<{ gain?: number }> = ({ gain = 1 }) => {
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.25 }}
         style={{ filter: "contrast(1.06) saturate(0.8) brightness(1.18) sepia(0.12)" }}
       >
-        <Scene frame={frame} fps={fps} />
+        <Scene frame={frame} fps={fps} aim={width > height ? WIDE_AIM : 0} />
       </ThreeCanvas>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,0.6) 100%)" }} />
       <Grain frame={frame} />

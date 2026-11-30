@@ -4,15 +4,22 @@ import { Paul } from "./Paul";
 import { StormTest } from "./StormTest";
 import { WreckTest } from "./WreckTest";
 import { LookTest } from "./LookTest";
-import { ThumbnailGlobe, ThumbnailGlobeS } from "./ThumbnailGlobe";
-import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./timeline";
+import { ThumbnailGlobe, ThumbnailGlobeS, ThumbnailWide } from "./ThumbnailGlobe";
+import { FPS, HEIGHT, TOTAL_FRAMES, WIDE, WIDTH } from "./timeline";
 
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="Paul" component={Paul} durationInFrames={TOTAL_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Folder name="Thumbnails">
-      <Still id="ThumbnailGlobe" component={ThumbnailGlobe} width={WIDTH} height={HEIGHT} />
-      <Still id="ThumbnailGlobeS" component={ThumbnailGlobeS} width={WIDTH} height={HEIGHT} />
+      {/* the covers match the format being rendered (REMOTION_FORMAT=wide for the 16:9 one) */}
+      {WIDE ? (
+        <Still id="ThumbnailWide" component={ThumbnailWide} width={1920} height={1080} />
+      ) : (
+        <>
+          <Still id="ThumbnailGlobe" component={ThumbnailGlobe} width={WIDTH} height={HEIGHT} />
+          <Still id="ThumbnailGlobeS" component={ThumbnailGlobeS} width={WIDTH} height={HEIGHT} />
+        </>
+      )}
     </Folder>
     <Folder name="Tests">
       <Composition id="StormTest" component={StormTest} durationInFrames={250} fps={30} width={1080} height={1920} />
