@@ -78,6 +78,11 @@ for cfg in "$ROOT"/*/remotion.config.ts; do
   (cd "$dir" && npm ci --no-fund --no-audit --loglevel=error)
 done
 
+if [ -f "$ROOT/lottie-studio/package.json" ]; then
+  echo "== text-to-lottie player (lottie-studio)"
+  (cd "$ROOT/lottie-studio" && npm install --no-fund --no-audit --loglevel=error)
+fi
+
 echo "== Check"
 "$VENV/bin/python" -c "import whisper, faster_whisper, mediapipe, cv2, torch; print('python deps OK')"
 "$BIN/yt-dlp" --version

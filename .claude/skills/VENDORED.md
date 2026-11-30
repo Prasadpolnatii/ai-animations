@@ -13,6 +13,17 @@ for Claude video editing" list.
 | `earshot`, `real-sound` | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) `skills/` (the tool itself is installed by `scripts/setup-video-tools.sh`; MCP server in `/.mcp.json`) | `7a7f7c5` | MIT |
 | `remotion-*` (14 skills, v4.0.547; `remotion-to-hyperframes` is HyperFrames') | [remotion-dev/skills](https://github.com/remotion-dev/skills) (same files as `npx remotion skills add`) | `a3f4098` | [Remotion License](https://www.remotion.dev/docs/license) (no separate LICENSE in that repo) |
 
+| `motion-design` | [lottiefiles/motion-design-skill](https://github.com/lottiefiles/motion-design-skill) `skills/` (installed 2026-11-30) | `d77a9fc` | MIT |
+| `text-to-lottie` (+ its player app in `/lottie-studio`, without `assets/` and `skills/`) | [diffusionstudio/lottie](https://github.com/diffusionstudio/lottie) | `3c72912` | MIT |
+| `gsap-core`, `gsap-timeline`, `gsap-plugins`, `gsap-utils`, `gsap-performance` (the web-only `gsap-scrolltrigger`, `gsap-react`, `gsap-frameworks` left out) | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) `skills/` | `aed9cfd` | MIT |
+
+Our own: `calledtoserve-style` (the channel's house style; ties the skills above to it).
+
+Looked at and not installed (2026-11-30): OpenMontage (AGPL-3.0, a whole production framework that
+overlaps this repo's pipeline; `reverse-any-video` / `style-sampling` already study a reference
+video), Manim skills (math animation, not this channel's content), Anthropic's
+`algorithmic-art` (p5.js generative art; could serve abstract backgrounds later).
+
 ## Local patches
 
 All in `shorts/`, each a small change so it works from this repo and on Linux:
@@ -23,6 +34,9 @@ All in `shorts/`, each a small change so it works from this repo and on Linux:
    instead of always downloading Chrome Headless Shell (blocked in sandboxed cloud sessions).
 3. `scripts/validate.sh`: reads `ffprobe` values with `-of default=nw=1:nk=1`. With FFmpeg 6.1,
    `csv=p=0` adds a trailing comma (`1080,`), so every file failed the resolution and codec checks.
+
+In `text-to-lottie/`: `SKILL.md` gets a short local note pointing at `/lottie-studio` and the
+channel style.
 
 ## Updating
 
