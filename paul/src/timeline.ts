@@ -4,8 +4,11 @@ import { BEATS, Beat, JOURNEY_COLORS, LonLat, Mode, P, View, legSteps } from "./
 import narration from "./narration.json";
 
 export const FPS = 30;
-export const WIDTH = 1080;
-export const HEIGHT = 1920;
+// Two formats from one project: vertical 9:16 (Shorts, Reels; the default) and wide 16:9 (YouTube),
+// chosen when rendering: REMOTION_FORMAT=wide npx remotion render Paul out/wide-raw.mp4
+export const WIDE = process.env.REMOTION_FORMAT === "wide";
+export const WIDTH = WIDE ? 1920 : 1080;
+export const HEIGHT = WIDE ? 1080 : 1920;
 const R_EARTH = 6371;
 
 // ---------- Narration clock ----------
@@ -157,7 +160,8 @@ export const journeyColor = (j: number) => JOURNEY_COLORS[j] ?? JOURNEY_COLORS[1
 // ---------- Camera ----------
 // One continuous move: a smooth curve (cubic Hermite with Catmull-Rom tangents) through each beat's
 // framing. Max radius 5600: tighter than that would upscale the regional satellite texture.
-const wide = (v: View): View => ({ ...v, radius: Math.min(5600, Math.max(400, v.radius)) });
+const FRAME = WIDE ? 0.82 : 1; // 16:9 has less height: frame each view a little wider
+const wide = (v: View): View => ({ ...v, radius: Math.min(5600, Math.max(400, v.radius * FRAME)) });
 const shortestLon = (from: number, to: number) => from + ((((to - from) % 360) + 540) % 360) - 180;
 // In the outro the camera pulls back to the whole route
 const OUTRO_VIEW: View = { lon: 24.2, lat: 37.0, radius: 2350 };
@@ -170,8 +174,8 @@ const KEYS: Key[] = (() => {
     raw.push({ f: (b.journey ? b.arrive : b.birth) + 10, v: wide(b.view) });
     if (b.hold) raw.push({ f: b.next - b.hold, v: wide(b.view) });
   });
-  raw.push({ f: OUTRO_START + 70, v: OUTRO_VIEW });
-  raw.push({ f: OUTRO_START + OUTRO_FRAMES, v: { ...OUTRO_VIEW, radius: OUTRO_VIEW.radius * 0.96 } });
+  raw.push({ f: OUTRO_START + 70, v: wide(OUTRO_VIEW) });
+  raw.push({ f: OUTRO_START + OUTRO_FRAMES, v: wide({ ...OUTRO_VIEW, radius: OUTRO_VIEW.radius * 0.96 }) });
   // keys must increase in time
   const keys = raw.filter((k, i) => i === 0 || k.f > raw[i - 1].f + 4);
   let lon = keys[0].v.lon;

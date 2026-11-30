@@ -289,7 +289,7 @@ export const WreckShot: React.FC<{ gain?: number }> = ({ gain = 1 }) => {
       <ThreeCanvas
         width={width}
         height={height}
-        camera={{ fov: 55, near: 0.1, far: 4000, position: [9, 3.6, 6] }}
+        camera={{ fov: width > height ? 30 : 55, near: 0.1, far: 4000, position: [9, 3.6, 6] }}
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.25 }}
         style={{ filter: "contrast(1.06) saturate(0.8) brightness(1.18) sepia(0.12)" }}
       >

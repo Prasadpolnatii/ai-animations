@@ -270,7 +270,7 @@ const DamascusLight: React.FC<{ frame: number }> = ({ frame }) => {
   const l = lightAt(frame);
   const blind = blindAt(frame);
   if (l <= 0.005 && blind <= 0.005) return null;
-  const p = project(frame, P.damascus as LonLat) ?? [WIDTH / 2, 1100];
+  const p = project(frame, P.damascus as LonLat) ?? [WIDTH / 2, HEIGHT / 2];
   const rays = Array.from({ length: 14 }, (_, i) => {
     const a = (i / 14) * Math.PI * 2 + frame * 0.004;
     const len = 1400;

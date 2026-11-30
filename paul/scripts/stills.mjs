@@ -5,8 +5,9 @@ import path from "node:path";
 const [id, scale, dir, ...frames] = process.argv.slice(2);
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
 const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || null;
-const composition = await selectComposition({ serveUrl, id, browserExecutable });
+const envVariables = process.env.REMOTION_FORMAT ? { REMOTION_FORMAT: process.env.REMOTION_FORMAT } : {};
+const composition = await selectComposition({ serveUrl, id, browserExecutable, envVariables });
 for (const f of frames) {
-  await renderStill({ serveUrl, composition, frame: Number(f), output: `${dir}/${id}-${f}.png`, scale: Number(scale), browserExecutable });
+  await renderStill({ serveUrl, composition, frame: Number(f), output: `${dir}/${id}-${f}.png`, scale: Number(scale), browserExecutable, envVariables });
   console.log("frame", f);
 }

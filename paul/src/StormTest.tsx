@@ -125,7 +125,7 @@ export const StormShot: React.FC<{ gain?: number }> = ({ gain = 1 }) => {
       <ThreeCanvas
         width={width}
         height={height}
-        camera={{ fov: 55, near: 0.1, far: 4000, position: [0, 3.4, 12] }}
+        camera={{ fov: width > height ? 30 : 55, near: 0.1, far: 4000, position: [0, 3.4, 12] }}
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.15 }}
         style={{ filter: "contrast(1.08) saturate(0.82)" }}
       >

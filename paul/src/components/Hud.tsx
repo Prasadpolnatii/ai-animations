@@ -2,7 +2,13 @@ import React from "react";
 import { Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
 import { Scar } from "../data";
 import { body, display } from "../fonts";
-import { GOLD, SCHEDULE, journeyColor, kmTravelledAt, markFrame } from "../timeline";
+import { GOLD, SCHEDULE, WIDE, journeyColor, kmTravelledAt, markFrame } from "../timeline";
+
+// Layout: 9:16 stacks header, then cards over the map; 16:9 keeps the header band at the top and
+// the cards in a column on the left, the globe to the right.
+const L = WIDE
+  ? { band: 200, title: 40, row: 80, side: 72, cardTop: 216, cardWidth: 760 }
+  : { band: 300, title: 78, row: 120, side: 64, cardTop: 286, cardWidth: 936 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
@@ -98,7 +104,7 @@ export const Header: React.FC = () => {
           top: 0,
           left: 0,
           right: 0,
-          height: 300,
+          height: L.band,
           background: "linear-gradient(180deg, rgba(8,10,20,0.55) 0%, rgba(8,10,20,0.32) 60%, rgba(8,10,20,0) 100%)",
         }}
       />
@@ -106,9 +112,9 @@ export const Header: React.FC = () => {
         name="Series title"
         style={{
           position: "absolute",
-          top: 78,
-          left: 64,
-          right: 64,
+          top: L.title,
+          left: L.side,
+          right: L.side,
           fontFamily: display,
           fontWeight: 500,
           fontSize: 30,
@@ -123,9 +129,9 @@ export const Header: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: 120,
-          left: 64,
-          right: 64,
+          top: L.row,
+          left: L.side,
+          right: L.side,
           display: "flex",
           alignItems: "flex-end",
           justifyContent: "space-between",
@@ -164,9 +170,9 @@ export const BeatCards: React.FC = () => {
             key={b.index}
             style={{
               position: "absolute",
-              top: 286,
+              top: L.cardTop,
               left: 72,
-              right: 72,
+              width: L.cardWidth,
               display: "flex",
               gap: 26,
               opacity: enter * (1 - exit),

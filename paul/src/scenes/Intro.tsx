@@ -4,7 +4,7 @@ import { AbsoluteFill, Easing, Img, Interactive, interpolate, staticFile, useCur
 import { GLOBE_CX, GLOBE_CY, Globe } from "../components/Globe";
 import { P } from "../data";
 import { display } from "../fonts";
-import { INTRO_FRAMES, TIMELINE_OFFSET, lineStart, markOffset, viewAt } from "../timeline";
+import { INTRO_FRAMES, TIMELINE_OFFSET, WIDE, lineStart, markOffset, viewAt } from "../timeline";
 
 // The cold open: from frame 0 the satellite Earth turns in and the camera dives through soft clouds
 // towards the eastern Mediterranean, while the hook card builds line by line with the narration
@@ -106,7 +106,7 @@ const HookCard: React.FC<{ frame: number }> = ({ frame }) => {
   // Fully gone before the map's header and first card start fading in (no text on text).
   const exit = interpolate(frame, [INTRO_FRAMES - 13, INTRO_FRAMES - 2], [0, 1], clamp);
   return (
-    <div style={{ position: "absolute", top: 250, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", top: WIDE ? 200 : 250, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <Interactive.Div
         name="Hook card"
         style={{

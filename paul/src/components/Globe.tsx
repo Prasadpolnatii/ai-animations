@@ -15,6 +15,7 @@ import {
   HEIGHT,
   OUTRO_START,
   SCHEDULE,
+  WIDE,
   WIDTH,
   countryState,
   journeyColor,
@@ -120,9 +121,11 @@ const flagGroups = (name: string, path: ReturnType<typeof geoPath>): FlagGroup[]
   ];
 };
 
-export const GLOBE_CX = WIDTH / 2;
-export const GLOBE_CY = 1210;
-const VIEW_TOP = 660;
+// 9:16: the globe sits low, under the header and cards. 16:9: right of centre, clear of the card
+// column on the left.
+export const GLOBE_CX = WIDE ? 1180 : WIDTH / 2;
+export const GLOBE_CY = WIDE ? 610 : 1210;
+const VIEW_TOP = WIDE ? 420 : 660;
 const SAFE_X = 36; // labels stay this far from the frame edges
 const STEP_PX = 15; // one walked dash + gap, on screen
 

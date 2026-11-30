@@ -2,7 +2,10 @@ import React from "react";
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
 import { JOURNEY_COLORS, JOURNEY_NAMES } from "../data";
 import { body, display } from "../fonts";
-import { TOTAL_KM, markOffset } from "../timeline";
+import { TOTAL_KM, WIDE, markOffset } from "../timeline";
+
+// 16:9 has less height: everything a little smaller, the call to action on one line
+const S = WIDE ? 0.78 : 1;
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const pop = Easing.bezier(0.34, 1.56, 0.64, 1);
@@ -31,16 +34,16 @@ export const Outro: React.FC = () => {
         textAlign: "center",
         fontFamily: display,
         textTransform: "uppercase",
-        paddingBottom: 220,
+        paddingBottom: WIDE ? 40 : 220,
         textShadow: "0 4px 24px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.6)",
       }}
     >
-      <Interactive.Div name="Kicker" style={{ fontSize: 50, fontWeight: 500, letterSpacing: 6, color: "rgba(255,255,255,0.86)", opacity: fade(frame, LINE_AT - 2) }}>
+      <Interactive.Div name="Kicker" style={{ fontSize: 50 * S, fontWeight: 500, letterSpacing: 6, color: "rgba(255,255,255,0.86)", opacity: fade(frame, LINE_AT - 2) }}>
         One man
       </Interactive.Div>
       <div
         style={{
-          fontSize: 176,
+          fontSize: 176 * S,
           fontWeight: 700,
           lineHeight: 1.02,
           color: "#ffc93c",
@@ -52,13 +55,13 @@ export const Outro: React.FC = () => {
       >
         {Math.round(km).toLocaleString("en-US")} km
       </div>
-      <Interactive.Div name="Measured" style={{ fontFamily: body, textTransform: "none", fontSize: 30, color: "rgba(255,255,255,0.72)", opacity: fade(frame, OVER + 10) }}>
+      <Interactive.Div name="Measured" style={{ fontFamily: body, textTransform: "none", fontSize: 30 * S, color: "rgba(255,255,255,0.72)", opacity: fade(frame, OVER + 10) }}>
         Along the Roman roads and sea lanes, traced on our map.
       </Interactive.Div>
-      <div style={{ marginTop: 44, fontSize: 92, fontWeight: 700, lineHeight: 1, color: "#ffffff", opacity: fade(frame, THIRTEEN - 3) }}>13 letters</div>
+      <div style={{ marginTop: 44 * S, fontSize: 92 * S, fontWeight: 700, lineHeight: 1, color: "#ffffff", opacity: fade(frame, THIRTEEN - 3) }}>13 letters</div>
       <Interactive.Div
         name="Letters"
-        style={{ fontFamily: body, textTransform: "none", fontSize: 38, lineHeight: 1.3, maxWidth: 900, marginTop: 10, color: "#ffffff", opacity: fade(frame, ALMOST - 3) }}
+        style={{ fontFamily: body, textTransform: "none", fontSize: 38 * S, lineHeight: 1.3, maxWidth: 900, marginTop: 10, color: "#ffffff", opacity: fade(frame, ALMOST - 3) }}
       >
         bear his name: 13 of the New Testament's 27 books
       </Interactive.Div>
@@ -73,9 +76,9 @@ export const Outro: React.FC = () => {
       <Interactive.Div
         name="Call to action"
         style={{
-          marginTop: 70,
-          maxWidth: 920,
-          fontSize: 62,
+          marginTop: 70 * S,
+          maxWidth: WIDE ? 1500 : 920,
+          fontSize: 62 * S,
           fontWeight: 700,
           lineHeight: 1.06,
           color: "#0b0d17",
@@ -90,7 +93,7 @@ export const Outro: React.FC = () => {
       >
         Which of Paul's letters means the most to you?
       </Interactive.Div>
-      <Interactive.Div name="Comment prompt" style={{ marginTop: 26, fontSize: 40, fontWeight: 500, letterSpacing: 3, color: "rgba(255,255,255,0.84)", opacity: fade(frame, WHICH + 40) }}>
+      <Interactive.Div name="Comment prompt" style={{ marginTop: 26 * S, fontSize: 40 * S, fontWeight: 500, letterSpacing: 3, color: "rgba(255,255,255,0.84)", opacity: fade(frame, WHICH + 40) }}>
         Tell us in the comments
       </Interactive.Div>
     </AbsoluteFill>
