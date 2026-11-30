@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "build:single": "vite build --mode single && node scripts/to-artifact.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "photos": "node scripts/optimize-photos.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
@@ -15,6 +16,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "4.3.4",
+    "sharp": "^0.33.5",
     "vite": "5.4.11",
     "vite-plugin-singlefile": "2.0.3"
   }
