@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { MENU, RESTAURANTS, restaurantById, itemById } from '../data.js';
 import { sfx } from '../sound.js';
+import FoodPic from './FoodPic.jsx';
+import credits from '../assets/food/credits.json';
 
 const BURST_WORDS = ['POW!', 'YUM!', 'ZAP!', 'BAM!', 'WHAM!', 'KA-CHOW!'];
 
@@ -22,6 +24,7 @@ export default function Menu({ name, cart, setQty, onNext }) {
   const [filter, setFilter] = useState('all');
   const [bursts, setBursts] = useState([]);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [creditsOpen, setCreditsOpen] = useState(false);
   const [bump, setBump] = useState(0);
 
   const items = filter === 'all' ? MENU : MENU.filter((m) => m.r === filter);
@@ -79,9 +82,11 @@ export default function Menu({ name, cart, setQty, onNext }) {
           return (
             <article key={item.id} className={`food-card${qty ? ' in-cart' : ''}`} style={{ '--rc': r.color }}>
               {item.tag && <span className="badge">{item.tag}</span>}
-              <div className="plate" aria-hidden="true">
-                <span className="main">{item.emoji}</span>
-                <span className="side">{item.side}</span>
+              <div className="photo">
+                <FoodPic item={item} />
+                <span className="sticker" aria-hidden="true">
+                  {item.side}
+                </span>
               </div>
               <h3>{item.name}</h3>
               <p className="from">{r.name}</p>
@@ -100,6 +105,10 @@ export default function Menu({ name, cart, setQty, onNext }) {
           );
         })}
       </div>
+
+      <button type="button" className="link-btn credits-link" onClick={() => setCreditsOpen(true)}>
+        📷 Photo credits
+      </button>
 
       {bursts.map((b) => (
         <span key={b.id} className="burst" style={{ left: b.x, top: b.y }} aria-hidden="true">
@@ -140,7 +149,7 @@ export default function Menu({ name, cart, setQty, onNext }) {
                 const it = itemById(id);
                 return (
                   <li key={id}>
-                    <span className="ol-emoji">{it.emoji}</span>
+                    <FoodPic item={it} className="ol-pic" />
                     <span className="ol-name">
                       {it.name}
                       <small>₹{it.price * q}</small>
@@ -172,6 +181,29 @@ export default function Menu({ name, cart, setQty, onNext }) {
                 }}
               >
                 Pick a Hero ➜
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {creditsOpen && (
+        <div className="modal-back" onClick={() => setCreditsOpen(false)}>
+          <div className="sheet panel credits" role="dialog" aria-label="Photo credits" onClick={(e) => e.stopPropagation()}>
+            <h3 className="sheet-title">Photo credits</h3>
+            <p className="credits-note">Food photos come from Wikimedia Commons and are used under their open licenses. Thank you, photographers!</p>
+            <ul>
+              {credits.map((c) => (
+                <li key={c.id}>
+                  <b>{itemById(c.id)?.name}</b>: “{c.title}” by {c.artist || 'unknown'}, {c.license}.{' '}
+                  <a href={c.page} target="_blank" rel="noreferrer">
+                    Source
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="sheet-actions">
+              <button type="button" className="btn" onClick={() => setCreditsOpen(false)}>
+                Close
               </button>
             </div>
           </div>

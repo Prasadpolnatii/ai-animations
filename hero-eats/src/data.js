@@ -62,6 +62,7 @@ export const RESTAURANTS = [
   { id: 'burger', name: 'Burger Blast', emoji: '🍔', color: '#ffbe0b' },
   { id: 'chicken', name: 'Crispy Cluck', emoji: '🍗', color: '#f15bb5' },
   { id: 'fries', name: 'Fry Factory', emoji: '🍟', color: '#00bbf9' },
+  { id: 'pizza', name: 'Slice Squad Pizza', emoji: '🍕', color: '#9b5de5' },
 ];
 
 export const MENU = [
@@ -94,7 +95,18 @@ export const MENU = [
   { id: 'peri-fries', r: 'fries', name: 'Peri Peri Fries', emoji: '🍟', side: '🌶️', price: 119, spice: 2 },
   { id: 'cheese-fries', r: 'fries', name: 'Cheesy Loaded Fries', emoji: '🍟', side: '🧀', price: 149, spice: 0 },
   { id: 'shake', r: 'fries', name: 'Chocolate Thick Shake', emoji: '🥤', side: '🍫', price: 129, spice: 0 },
+
+  { id: 'margherita', r: 'pizza', name: 'Cheesy Margherita Pizza', emoji: '🍕', side: '🧀', price: 199, spice: 0, tag: 'Bestseller' },
+  { id: 'pepperoni', r: 'pizza', name: 'Pepperoni Power Pizza', emoji: '🍕', side: '⚡', price: 299, spice: 1 },
+  { id: 'veggie-pizza', r: 'pizza', name: 'Farm Fresh Veggie Pizza', emoji: '🍕', side: '🌽', price: 249, spice: 0 },
+  { id: 'chk-pizza', r: 'pizza', name: 'Chicken Tikka Pizza', emoji: '🍕', side: '🍗', price: 329, spice: 2, tag: 'Hero pick' },
+  { id: 'garlic-bread', r: 'pizza', name: 'Garlic Breadsticks', emoji: '🥖', side: '🧄', price: 129, spice: 0 },
+  { id: 'lava-cake', r: 'pizza', name: 'Choco Lava Cake', emoji: '🍫', side: '🌋', price: 99, spice: 0 },
 ];
+
+// Real food photos (from Wikimedia Commons, openly licensed). See src/assets/food/credits.json.
+const PHOTOS = import.meta.glob('./assets/food/*.webp', { eager: true, import: 'default' });
+export const photoFor = (id) => PHOTOS[`./assets/food/${id}.webp`];
 
 export const heroById = (id) => HEROES.find((h) => h.id === id);
 export const restaurantById = (id) => RESTAURANTS.find((r) => r.id === id);

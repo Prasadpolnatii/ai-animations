@@ -399,34 +399,53 @@ button {
   border-radius: 8px;
   transform: rotate(6deg);
 }
-.plate {
+.photo {
   position: relative;
-  aspect-ratio: 1.35;
+  aspect-ratio: 4 / 3;
   max-width: 100%;
   border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 50% 55%, #fff 0 34%, #f1e8d8 35% 40%, transparent 41%),
-    repeating-conic-gradient(from 0deg at 50% 55%, var(--rc) 0deg 12deg, color-mix(in srgb, var(--rc) 75%, #fff) 12deg 24deg);
   border: 2.5px solid var(--ink);
   overflow: hidden;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, var(--rc) 0deg 12deg, color-mix(in srgb, var(--rc) 75%, #fff) 12deg 24deg);
 }
-.plate .main {
+.photo .food-pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+.photo .food-pic-emoji {
+  display: grid;
+  place-items: center;
   font-size: 3.6rem;
-  line-height: 1;
-  filter: drop-shadow(2px 3px 0 rgba(20, 18, 43, 0.35));
-  transition: transform 0.2s;
 }
-.food-card:hover .plate .main {
-  transform: scale(1.12) rotate(-6deg);
+.food-card:hover .photo .food-pic {
+  transform: scale(1.08);
 }
-.plate .side {
+.photo::after {
+  content: '';
   position: absolute;
-  right: 14%;
-  bottom: 10%;
-  font-size: 1.7rem;
-  filter: drop-shadow(1px 2px 0 rgba(20, 18, 43, 0.35));
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(20, 18, 43, 0.35));
+  pointer-events: none;
+}
+.sticker {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-8deg);
 }
 .food-card h3 {
   margin: 10px 0 0;
@@ -617,8 +636,41 @@ button {
   align-items: center;
   gap: 10px;
 }
-.ol-emoji {
-  font-size: 1.8rem;
+.ol-pic {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+.credits-link {
+  display: block;
+  margin: 18px auto 0;
+  color: var(--on-night);
+  opacity: 0.75;
+}
+.credits {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.credits-note {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+.credits ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.credits a {
+  color: #2453d6;
 }
 .ol-name {
   flex: 1;
@@ -1060,8 +1112,21 @@ button {
   gap: 8px;
   margin-top: 14px;
 }
+.chip-pic {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  display: inline-grid;
+  place-items: center;
+  font-size: 1rem;
+}
 .order-chip {
-  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
   border: 2px solid rgba(255, 255, 255, 0.25);
@@ -1247,19 +1312,31 @@ button {
   color: var(--ink);
 }
 .food-pile {
-  font-size: 2rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2px;
+  gap: 6px;
+  margin-bottom: 4px;
 }
-.food-pile span {
+.pile-pic {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  background: var(--paper);
+}
+.food-pile > * {
   animation: drop-in 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
-.food-pile span:nth-child(2n) {
+.food-pile > :nth-child(2n) {
   animation-delay: 0.1s;
 }
-.food-pile span:nth-child(3n) {
+.food-pile > :nth-child(3n) {
   animation-delay: 0.2s;
 }
 .link-btn {

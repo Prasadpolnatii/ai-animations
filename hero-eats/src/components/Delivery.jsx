@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import HeroArt from './HeroArt.jsx';
 import Skyline from './Skyline.jsx';
 import Confetti from './Confetti.jsx';
+import FoodPic from './FoodPic.jsx';
 import { heroById, itemById, restaurantById, FUNNY_PAUSES } from '../data.js';
 import { sfx } from '../sound.js';
 
@@ -250,7 +251,7 @@ export default function Delivery({ name, mode, picked, cart, onRematch, onOrderM
           const it = itemById(id);
           return (
             <span key={id} className="order-chip">
-              {it.emoji} {it.name} <b>×{q}</b>
+              <FoodPic item={it} className="chip-pic" /> {it.name} <b>×{q}</b>
             </span>
           );
         })}
@@ -296,7 +297,9 @@ export default function Delivery({ name, mode, picked, cart, onRematch, onOrderM
               {loser && ` ${loser.hero.name} came 2nd. Still super!`}
             </p>
             <div className="food-pile" aria-hidden="true">
-              {lines.flatMap(([id, q]) => Array.from({ length: Math.min(q, 3) }, (_, k) => <span key={id + k}>{itemById(id).emoji}</span>))}
+              {lines.slice(0, 6).map(([id]) => (
+                <FoodPic key={id} item={itemById(id)} className="pile-pic" lazy={false} />
+              ))}
             </div>
             <div className="sheet-actions">
               {vs && (
