@@ -2,7 +2,7 @@
 
 A kid-friendly demo food delivery app where superheroes race each other to deliver your order.
 
-**Flow:** enter your name → pick food (biryani, mandi, fried rice, burgers, fried chicken, fries) → pick one hero **or two for Hero vs Hero** → watch the animated delivery race with live commentary, speed boosts and confetti.
+**Flow:** enter your name → pick food (biryani, mandi, fried rice, burgers, fried chicken, fries, pizza) → pick one hero **or two for Hero vs Hero** → watch the animated delivery race with live commentary, speed boosts and confetti.
 
 ## Run it
 
@@ -21,6 +21,10 @@ Everything content-related is in [`src/data.js`](src/data.js):
 - `HEROES`: names, colors, catchphrases, stats, boost words
 - `RESTAURANTS` / `MENU`: restaurants, dishes, emoji, prices, spice level
 - `FUNNY_PAUSES`: the silly reasons a hero slows down mid-race
+
+**Food photos** live in `src/assets/food/<dish-id>.webp`. To replace or add one, drop an image
+(png/jpg/webp, any size) named by dish id into `photos-raw/` and run `npm run photos`. It crops to 4:3,
+resizes to 480×360 and compresses to WebP. Dishes without a photo show their emoji instead.
 
 The heroes are drawn in SVG in [`src/components/HeroArt.jsx`](src/components/HeroArt.jsx).
 

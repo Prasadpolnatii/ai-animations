@@ -106,9 +106,11 @@ export default function Menu({ name, cart, setQty, onNext }) {
         })}
       </div>
 
-      <button type="button" className="link-btn credits-link" onClick={() => setCreditsOpen(true)}>
-        📷 Photo credits
-      </button>
+      {credits.length > 0 && (
+        <button type="button" className="link-btn credits-link" onClick={() => setCreditsOpen(true)}>
+          📷 Photo credits
+        </button>
+      )}
 
       {bursts.map((b) => (
         <span key={b.id} className="burst" style={{ left: b.x, top: b.y }} aria-hidden="true">
