@@ -5,8 +5,8 @@
 # The mastered audio is copied untouched.
 #
 #   bash scripts/upscale-4k.sh out/paul-wide-1080p.mp4 out/paul-wide-4k.mp4
-#   BITRATE=22M bash scripts/upscale-4k.sh ...   # a fixed average bitrate instead of CRF 16
-#                                                 # (22M keeps a 2:43 video under 500 MiB)
+#   BITRATE=18M bash scripts/upscale-4k.sh ...   # a fixed average bitrate instead of CRF 16
+#                                                 # (18M keeps a 2:43 video under 400 MiB)
 set -euo pipefail
 if [ -n "${BITRATE:-}" ]; then rate=(-b:v "$BITRATE" -maxrate 32M -bufsize 44M); else rate=(-crf 16); fi
 in="$1"

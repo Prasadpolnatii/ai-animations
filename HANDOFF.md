@@ -130,3 +130,10 @@ beside KM, theatre "built for 25,000", Malta "at least four", grain-ship 3D, let
   lantern glow at the head, flags at 26%. KM counter measures along roads: 15,658 km ("over 14,000").
 - Final: `paul/out/paul.mp4`; covers `paul/out/thumbnail-4k-globe{,-scars}-youtube.jpg`; `paul/PUBLISH.md`.
   `out/` is git-ignored: re-render with the commands in `paul/README.md`.
+
+## Paul 16:9 (YouTube) — done
+
+- Same project, `REMOTION_FORMAT=wide` (see `paul/README.md`). Delivered: `paul/out/paul-wide-4k.mp4`
+  (3840×2160 Lanczos upscale of the 1080p master, 18 Mb/s, bt709, 336 MiB), `paul-wide-1080p-share.mp4`
+  (20 Mb/s), thumbnail `paul/out/thumbnail-16x9-youtube.jpg`. Full 1080p master: `paul-wide-1080p.mp4` (540 MiB).
+- The file-send limit in these sessions moved from 500 to 400 MiB: keep deliverables under ~380 MiB.

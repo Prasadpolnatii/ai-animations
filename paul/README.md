@@ -27,7 +27,7 @@ band across the top, each view framed a little wider, the 3D lens narrowed to ma
 REMOTION_FORMAT=wide npx remotion render Paul out/wide-preview-raw.mp4 --scale=0.5
 REMOTION_FORMAT=wide npx remotion render Paul out/wide-raw.mp4 --codec=h264 --crf=14 --color-space=bt709
 bash scripts/master.sh out/wide-raw.mp4 out/paul-wide-1080p.mp4
-BITRATE=22M bash scripts/upscale-4k.sh out/paul-wide-1080p.mp4 out/paul-wide-4k.mp4   # Lanczos to 3840x2160; 22M keeps it under 500 MiB
+BITRATE=18M bash scripts/upscale-4k.sh out/paul-wide-1080p.mp4 out/paul-wide-4k.mp4   # Lanczos to 3840x2160; 18M keeps it under 400 MiB
 REMOTION_FORMAT=wide npx remotion still ThumbnailWide out/thumbnail-16x9.png
 ```
 
