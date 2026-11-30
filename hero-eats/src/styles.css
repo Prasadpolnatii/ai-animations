@@ -254,10 +254,11 @@ button {
   transform: rotate(-4deg);
   animation: logo-in 0.8s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
-.logo span {
+.logo > span {
   display: block;
+  white-space: nowrap;
 }
-.logo span + span {
+.logo > span + span {
   color: #fff;
   margin-left: 0.6em;
 }
@@ -1518,6 +1519,334 @@ button {
   50% {
     transform: skewX(4deg);
   }
+}
+
+/* ---------- extra motion ---------- */
+/* screen transitions: a comic stripe wipe + the new screen rising in */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: repeating-linear-gradient(-55deg, var(--sun) 0 26px, var(--red) 26px 52px);
+  border-left: 6px solid var(--ink);
+  border-right: 6px solid var(--ink);
+  transform: translateX(-110%) skewX(-12deg);
+  animation: wipe 0.6s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+.screen-in {
+  animation: screen-in 0.45s 0.18s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+}
+
+/* tap sparkles and fly-to-cart copies */
+.spark {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  font-size: 15px;
+  line-height: 1;
+  text-shadow: 0 0 2px var(--ink);
+}
+.flyer {
+  position: fixed;
+  z-index: 70;
+  margin: 0;
+  pointer-events: none;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  object-fit: cover;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* buttons feel squishy */
+.chip:active,
+.icon-btn:active,
+.mode-toggle button:active,
+.hero-stand:active {
+  transform: scale(0.92);
+}
+.chip,
+.icon-btn,
+.mode-toggle button {
+  transition: transform 0.1s, background 0.15s;
+}
+.btn-ready:not(:disabled) {
+  animation: ready-glow 1.4s ease-in-out infinite;
+}
+.btn-add:hover {
+  animation: wiggle 0.4s ease-in-out;
+}
+.qty-pop {
+  display: inline-block;
+  animation: pop-in 0.3s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+/* menu cards bounce in one after another */
+.food-card {
+  animation: card-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  animation-delay: calc(min(var(--i, 0), 12) * 45ms);
+}
+.cart-bar {
+  animation: slide-up 0.45s 0.25s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+}
+
+/* splash: letters drop in, food floats, heroes talk */
+.logo .ch {
+  display: inline-block;
+  animation: letter-drop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+  animation-delay: calc(var(--n) * 70ms + 0.2s);
+}
+.logo .ch:hover {
+  animation: wiggle 0.4s ease-in-out;
+}
+.floater {
+  position: absolute;
+  z-index: -1;
+  width: clamp(58px, 11vw, 104px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--paper);
+  animation: float 5s ease-in-out infinite;
+}
+.floater .food-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+.floater.f0 { top: 40px; left: 2%; animation-delay: -1s; }
+.floater.f1 { top: 20px; right: 2%; animation-delay: -2.5s; }
+.floater.f2 { top: 250px; left: -10px; animation-delay: -0.5s; animation-duration: 6s; }
+.floater.f3 { top: 230px; right: -10px; animation-delay: -3.2s; animation-duration: 5.5s; }
+.floater.f4 { top: 520px; left: 4%; animation-delay: -1.7s; }
+.floater.f5 { top: 500px; right: 4%; animation-delay: -4s; animation-duration: 6.5s; }
+@media (max-width: 520px) {
+  .floater { opacity: 0.85; }
+  .floater.f2 { top: 190px; left: -30px; }
+  .floater.f3 { top: 190px; right: -30px; }
+  .floater.f4, .floater.f5 { display: none; }
+}
+.hero-stand {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  min-width: 0;
+  transition: transform 0.1s;
+}
+.hero-stand:hover .hero-art {
+  filter: drop-shadow(0 0 10px var(--c));
+}
+.say {
+  position: absolute;
+  bottom: calc(100% - 6px);
+  left: 50%;
+  z-index: 3;
+  width: max-content;
+  max-width: 150px;
+  translate: -50% 0;
+  padding: 6px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  animation: say-pop 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+.say::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-top-color: var(--ink);
+}
+.hero-row .hero-stand:first-child .say { left: 0; translate: 0 0; }
+.hero-row .hero-stand:last-child .say { left: auto; right: 0; translate: 0 0; }
+.hero-jump {
+  animation: hero-jump 0.7s cubic-bezier(0.3, 0, 0.3, 1);
+  transform-origin: 50% 90%;
+}
+.tap-hint {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sky);
+  animation: hint 2s ease-in-out infinite;
+}
+
+/* hero select: power-up ring, sliding VS slots, stat bars filling */
+.hero-card-art {
+  position: relative;
+}
+.power-ring {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  border: 5px solid var(--sun);
+  box-shadow: 0 0 0 4px var(--c), 0 0 22px var(--sun);
+  animation: ring 0.6s ease-out forwards;
+  pointer-events: none;
+}
+.slot-l {
+  animation: from-left-sm 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.slot-r {
+  animation: from-right-sm 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.bar {
+  animation: bar-grow 0.9s 0.3s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+}
+
+/* race: speed lines, boost glow, GO shake, house bounce */
+.lane::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 16px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(255, 255, 255, 0.35) 22px 24px, transparent 24px 47px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0 60px, transparent 60px 190px);
+  background-blend-mode: multiply;
+  -webkit-mask-image: repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 23px);
+  mask-image: repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 23px);
+  transition: opacity 0.4s;
+}
+.lane.racing::before {
+  opacity: 0.45;
+  animation: speed-lines 0.35s linear infinite;
+}
+.runner.boosting .sprite {
+  filter: drop-shadow(0 0 6px var(--sun)) drop-shadow(0 0 14px var(--sun));
+}
+.runner.boosting .hero-art {
+  animation: boost-shake 0.12s linear infinite;
+}
+.track.shake {
+  animation: shake-screen 0.45s ease-in-out;
+}
+.countdown.go {
+  color: var(--leaf);
+  animation: go-pop 0.6s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+.house.arrived {
+  animation: house-bounce 0.6s cubic-bezier(0.2, 1.8, 0.4, 1) 2;
+}
+
+/* result: stamp slams down, winner celebrates */
+.result-stamp {
+  animation: stamp 0.5s 0.15s cubic-bezier(0.3, 1.8, 0.5, 1) backwards;
+}
+.result-art .hero-art {
+  animation: victory 0.9s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@keyframes wipe {
+  99% { transform: translateX(150%) skewX(-12deg); visibility: visible; }
+  100% { transform: translateX(150%) skewX(-12deg); visibility: hidden; }
+}
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+}
+@keyframes ready-glow {
+  0%, 100% { box-shadow: 0 5px 0 var(--ink), 0 0 0 0 rgba(255, 210, 63, 0.7); }
+  50% { box-shadow: 0 5px 0 var(--ink), 0 0 0 8px rgba(255, 210, 63, 0); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-6deg) scale(1.06); }
+  75% { transform: rotate(6deg) scale(1.06); }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.85) rotate(-3deg); }
+}
+@keyframes slide-up {
+  from { transform: translateY(120%); }
+}
+@keyframes letter-drop {
+  0% { opacity: 0; transform: translateY(-120px) rotate(-20deg) scale(1.4); }
+  70% { transform: translateY(6px) rotate(3deg) scale(0.95); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-16px) rotate(6deg); }
+}
+@keyframes say-pop {
+  from { opacity: 0; transform: scale(0.4) translateY(12px); }
+}
+@keyframes hero-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(4px) scale(1.15, 0.85); }
+  45% { transform: translateY(-38px) scale(0.92, 1.1) rotate(-10deg); }
+  70% { transform: translateY(0) scale(1.1, 0.9) rotate(0); }
+  85% { transform: translateY(-6px) scale(1); }
+  100% { transform: translateY(0); }
+}
+@keyframes hint {
+  0%, 100% { opacity: 0.6; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes ring {
+  from { transform: scale(0.3); opacity: 1; }
+  to { transform: scale(4.5); opacity: 0; }
+}
+@keyframes from-left-sm {
+  from { transform: translateX(-60px) rotate(-12deg); opacity: 0; }
+}
+@keyframes from-right-sm {
+  from { transform: translateX(60px) rotate(12deg); opacity: 0; }
+}
+@keyframes bar-grow {
+  from { width: 0; }
+}
+@keyframes speed-lines {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 0, -190px 0; }
+}
+@keyframes boost-shake {
+  0% { transform: translate(-1px, 1px); }
+  100% { transform: translate(1px, -1px); }
+}
+@keyframes shake-screen {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-8px, 4px); }
+  40% { transform: translate(7px, -5px); }
+  60% { transform: translate(-5px, 3px); }
+  80% { transform: translate(4px, -2px); }
+}
+@keyframes go-pop {
+  0% { transform: scale(3) rotate(-15deg); opacity: 0; }
+  60% { transform: scale(0.9) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1.1) rotate(0); opacity: 1; }
+}
+@keyframes house-bounce {
+  50% { transform: translateY(-14px) scale(1.25); }
+}
+@keyframes stamp {
+  0% { transform: scale(3) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(0.9); opacity: 1; }
+}
+@keyframes victory {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-14px) rotate(-6deg); }
+  50% { transform: translateY(0) rotate(0) scale(1.05, 0.95); }
+  75% { transform: translateY(-14px) rotate(6deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -52,6 +52,7 @@ export default function Delivery({ name, mode, picked, cart, onRematch, onOrderM
         boostUntil: 0,
         pauseUntil: 0,
         nextEvent: 0.7 + Math.random() * 0.6 + i * 0.25,
+        seg: 0,
         word: '',
         wordUntil: 0,
         doneAt: null,
@@ -136,13 +137,28 @@ export default function Delivery({ name, mode, picked, cart, onRematch, onOrderM
           r.p = Math.min(1, r.p + dt * base * wobble * boost);
         }
 
+        // movement sound effects: a thwip at each new web swing, a stomp at each landing
+        const segs = h.style === 'web' ? 7 : h.style === 'leap' ? 6 : 0;
+        if (segs) {
+          const seg = Math.floor(r.p * segs);
+          if (seg !== r.seg) {
+            r.seg = seg;
+            if (h.style === 'web') sfx.swing();
+            else sfx.stomp();
+          }
+        }
+
         if (r.p >= 1) {
           r.doneAt = s.t;
           if (!s.winner) {
             s.winner = r;
             sfx.win();
             say(vs ? `🏆 ${h.name} reaches ${name || 'your'} house first!` : `🏠 ${h.name} is at your door!`);
-            doneTimer = setTimeout(() => setPhase('done'), 1400);
+            doneTimer = setTimeout(() => {
+              setPhase('done');
+              sfx.stamp();
+              sfx.cheer();
+            }, 1400);
           }
         }
       });
@@ -199,23 +215,23 @@ export default function Delivery({ name, mode, picked, cart, onRematch, onOrderM
         <span className="pin">🏠 {name ? `${name}'s house` : 'Your house'}</span>
       </div>
 
-      <div className="track">
+      <div className={`track${phase === 'count' && count === 0 ? ' shake' : ''}`}>
         {s.runners.map((r, i) => {
           const racing = (phase === 'race' || phase === 'done') && r.doneAt === null;
           const pose = poseFor(r.hero.style, r.p, s.t, racing);
           const word = s.t < r.wordUntil ? r.word : '';
           return (
-            <div key={r.hero.id} className={`lane lane-${r.hero.style}`} style={{ '--c': r.hero.color }}>
+            <div key={r.hero.id} className={`lane lane-${r.hero.style}${racing ? ' racing' : ''}`} style={{ '--c': r.hero.color }}>
               <Skyline seed={i * 7 + 2} />
               <div className="finish" aria-hidden="true" />
-              <span className="house" aria-hidden="true">
+              <span className={`house${r.doneAt !== null ? ' arrived' : ''}`} aria-hidden="true">
                 🏠
               </span>
               <div className="lane-label">
                 {vs && <b>P{i + 1}</b>} {r.hero.name}
                 {winner === r && <span className="crown-mini"> 👑</span>}
               </div>
-              <div className="runner" style={{ left: `calc(${r.p} * (100% - 96px) + 6px)` }}>
+              <div className={`runner${s.t < r.boostUntil && racing ? ' boosting' : ''}`} style={{ left: `calc(${r.p} * (100% - 96px) + 6px)` }}>
                 {pose.web !== undefined && <span className="webline" style={{ transform: `rotate(${pose.web}deg)` }} />}
                 {pose.trail && <span className="trail" style={{ bottom: `${30 - pose.y}px` }} />}
                 {pose.dust && <span className="dust">💨</span>}
@@ -276,7 +292,7 @@ export default function Delivery({ name, mode, picked, cart, onRematch, onOrderM
         ))}
 
       {phase === 'count' && (
-        <div className="countdown" key={count} aria-live="assertive">
+        <div className={`countdown${count === 0 ? ' go' : ''}`} key={count} aria-live="assertive">
           {count === 0 ? 'GO!' : count}
         </div>
       )}

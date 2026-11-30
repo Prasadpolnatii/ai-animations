@@ -3,6 +3,7 @@
 export const HEROES = [
   {
     id: 'web',
+    hello: 'Thwip! Hungry, buddy?',
     name: 'Web Dash',
     style: 'web',
     color: '#e8233a',
@@ -14,6 +15,7 @@ export const HEROES = [
   },
   {
     id: 'comet',
+    hello: 'Faster than a shooting star!',
     name: 'Captain Comet',
     style: 'fly',
     color: '#2453d6',
@@ -25,6 +27,7 @@ export const HEROES = [
   },
   {
     id: 'iron',
+    hello: 'Rocket boots: ready!',
     name: 'Iron Blaze',
     style: 'rocket',
     color: '#d61f2c',
@@ -36,6 +39,7 @@ export const HEROES = [
   },
   {
     id: 'smash',
+    hello: 'SMASH... snack time!',
     name: 'Mega Smash',
     style: 'leap',
     color: '#43b047',

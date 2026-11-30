@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { MENU, RESTAURANTS, restaurantById, itemById } from '../data.js';
 import { sfx } from '../sound.js';
 import FoodPic from './FoodPic.jsx';
+import { flyTo } from '../fx.js';
 import credits from '../assets/food/credits.json';
 
 const BURST_WORDS = ['POW!', 'YUM!', 'ZAP!', 'BAM!', 'WHAM!', 'KA-CHOW!'];
@@ -9,11 +10,13 @@ const BURST_WORDS = ['POW!', 'YUM!', 'ZAP!', 'BAM!', 'WHAM!', 'KA-CHOW!'];
 function Stepper({ qty, onAdd, onRemove, label }) {
   return (
     <div className="stepper" role="group" aria-label={`${label} quantity`}>
-      <button type="button" onClick={onRemove} aria-label={`Remove one ${label}`}>
+      <button type="button" data-sfx="custom" onClick={onRemove} aria-label={`Remove one ${label}`}>
         −
       </button>
-      <span>{qty}</span>
-      <button type="button" onClick={onAdd} aria-label={`Add one more ${label}`}>
+      <span key={qty} className="qty-pop">
+        {qty}
+      </span>
+      <button type="button" data-sfx="custom" onClick={onAdd} aria-label={`Add one more ${label}`}>
         +
       </button>
     </div>
@@ -26,6 +29,7 @@ export default function Menu({ name, cart, setQty, onNext }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [bump, setBump] = useState(0);
+  const bagRef = useRef(null);
 
   const items = filter === 'all' ? MENU : MENU.filter((m) => m.r === filter);
   const lines = Object.entries(cart).filter(([, q]) => q > 0);
@@ -35,7 +39,13 @@ export default function Menu({ name, cart, setQty, onNext }) {
   const add = (item, e) => {
     sfx.pop();
     setQty(item.id, (cart[item.id] || 0) + 1);
-    setBump((b) => b + 1);
+    const land = () => {
+      setBump((b) => b + 1);
+      sfx.coin();
+    };
+    const card = e?.currentTarget?.closest?.('.food-card');
+    if (card) flyTo(card.querySelector('.food-pic'), bagRef.current, land);
+    else land();
     if (e?.clientX) {
       const b = { id: Math.random(), x: e.clientX, y: e.clientY, word: BURST_WORDS[(Math.random() * BURST_WORDS.length) | 0] };
       setBursts((all) => [...all, b]);
@@ -65,22 +75,19 @@ export default function Menu({ name, cart, setQty, onNext }) {
             aria-selected={filter === r.id}
             className="chip"
             style={{ '--rc': r.color }}
-            onClick={() => {
-              sfx.tap();
-              setFilter(r.id);
-            }}
+            onClick={() => setFilter(r.id)}
           >
             {r.emoji} {r.name}
           </button>
         ))}
       </div>
 
-      <div className="food-grid">
-        {items.map((item) => {
+      <div className="food-grid" key={filter}>
+        {items.map((item, i) => {
           const r = restaurantById(item.r);
           const qty = cart[item.id] || 0;
           return (
-            <article key={item.id} className={`food-card${qty ? ' in-cart' : ''}`} style={{ '--rc': r.color }}>
+            <article key={item.id} className={`food-card${qty ? ' in-cart' : ''}`} style={{ '--rc': r.color, '--i': i }}>
               {item.tag && <span className="badge">{item.tag}</span>}
               <div className="photo">
                 <FoodPic item={item} />
@@ -96,7 +103,7 @@ export default function Menu({ name, cart, setQty, onNext }) {
                 {qty ? (
                   <Stepper qty={qty} label={item.name} onAdd={(e) => add(item, e)} onRemove={() => remove(item)} />
                 ) : (
-                  <button type="button" className="btn btn-add" onClick={(e) => add(item, e)}>
+                  <button type="button" className="btn btn-add" data-sfx="custom" onClick={(e) => add(item, e)}>
                     Add +
                   </button>
                 )}
@@ -127,7 +134,9 @@ export default function Menu({ name, cart, setQty, onNext }) {
             onClick={() => count && setSheetOpen(true)}
             disabled={!count}
           >
-            <span className="bag">🛍️{count > 0 && <b>{count}</b>}</span>
+            <span className="bag" ref={bagRef}>
+              🛍️{count > 0 && <b>{count}</b>}
+            </span>
             {count ? (
               <span>
                 <strong>₹{total}</strong> <small>See my order</small>
@@ -136,7 +145,7 @@ export default function Menu({ name, cart, setQty, onNext }) {
               <span>Add some yummy food!</span>
             )}
           </button>
-          <button type="button" className="btn" disabled={!count} onClick={onNext}>
+          <button type="button" className={`btn${count ? ' btn-ready' : ''}`} disabled={!count} onClick={onNext}>
             Pick a Hero ➜
           </button>
         </div>

@@ -4,6 +4,7 @@ import Menu from './components/Menu.jsx';
 import HeroSelect from './components/HeroSelect.jsx';
 import Delivery from './components/Delivery.jsx';
 import { setMuted, sfx } from './sound.js';
+import { sparkle } from './fx.js';
 
 const STEPS = [
   { id: 'menu', label: 'Food' },
@@ -45,8 +46,22 @@ export default function App() {
     window.scrollTo({ top: 0 });
   }, [screen]);
 
+  // Every button click: a soft click sound (unless it plays its own) and a burst of sparkles.
+  useEffect(() => {
+    const onClick = (e) => {
+      const b = e.target.closest?.('button');
+      if (!b || b.disabled) return;
+      if (b.dataset.sfx !== 'custom') sfx.click();
+      if (e.clientX || e.clientY) sparkle(e.clientX, e.clientY);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
+  const [wipe, setWipe] = useState(0);
   const go = (s) => {
-    sfx.tap();
+    sfx.swipe();
+    setWipe((w) => w + 1);
     setScreen(s);
   };
   const setQty = (id, q) => setCart((c) => ({ ...c, [id]: q }));
@@ -88,7 +103,9 @@ export default function App() {
         </button>
       </header>
 
-      <main>
+      {wipe > 0 && <div className="wipe" key={wipe} aria-hidden="true" />}
+
+      <main key={screen} className="screen-in">
         {screen === 'home' && <Splash name={name} setName={setName} onStart={() => go('menu')} />}
         {screen === 'menu' && <Menu name={name.trim()} cart={cart} setQty={setQty} onNext={() => go('heroes')} />}
         {screen === 'heroes' && (

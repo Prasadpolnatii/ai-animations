@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import HeroArt from './HeroArt.jsx';
 import { HEROES, heroById } from '../data.js';
 import { sfx } from '../sound.js';
@@ -5,15 +6,19 @@ import { sfx } from '../sound.js';
 const STAT_LABELS = { speed: 'Speed', strength: 'Strength', cool: 'Coolness' };
 
 export default function HeroSelect({ mode, setMode, picked, setPicked, onGo }) {
+  const [power, setPower] = useState(null); // { id, n } replays the power-up animation
   const toggle = (id) => {
-    sfx.tap();
+    if (mode === 'vs' && picked.includes(id)) {
+      sfx.remove();
+      return setPicked(picked.filter((p) => p !== id));
+    }
+    sfx.hero(id);
+    setPower((p) => ({ id, n: (p?.n || 0) + 1 }));
     if (mode === 'solo') return setPicked([id]);
-    if (picked.includes(id)) return setPicked(picked.filter((p) => p !== id));
     setPicked(picked.length >= 2 ? [picked[1], id] : [...picked, id]);
   };
 
   const switchMode = (m) => {
-    sfx.tap();
     setMode(m);
     if (m === 'solo') setPicked(picked.slice(0, 1).length ? picked.slice(0, 1) : ['web']);
   };
@@ -41,12 +46,12 @@ export default function HeroSelect({ mode, setMode, picked, setPicked, onGo }) {
 
       {mode === 'vs' && (
         <div className="vs-strip panel-dark" aria-live="polite">
-          <div className="vs-slot" style={{ '--c': a?.color }}>
+          <div className="vs-slot slot-l" key={`a-${a?.id}`} style={{ '--c': a?.color }}>
             {a ? <HeroArt id={a.id} size={64} /> : <span className="vs-empty">?</span>}
             <span>{a ? a.name : 'Player 1'}</span>
           </div>
           <span className="vs-word">VS</span>
-          <div className="vs-slot" style={{ '--c': b?.color }}>
+          <div className="vs-slot slot-r" key={`b-${b?.id}`} style={{ '--c': b?.color }}>
             {b ? <HeroArt id={b.id} size={64} /> : <span className="vs-empty">?</span>}
             <span>{b ? b.name : 'Player 2'}</span>
           </div>
@@ -64,12 +69,16 @@ export default function HeroSelect({ mode, setMode, picked, setPicked, onGo }) {
               className={`hero-card${on ? ' picked' : ''}`}
               style={{ '--c': h.color }}
               aria-pressed={on}
+              data-sfx="custom"
               onClick={() => toggle(h.id)}
             >
               {on && <span className="pick-badge">{mode === 'vs' ? `P${idx + 1}` : 'Picked!'}</span>}
               <span className="move-badge">{h.move}</span>
               <div className="hero-card-art">
-                <HeroArt id={h.id} size={104} shadow />
+                {power?.id === h.id && <span className="power-ring" key={power.n} aria-hidden="true" />}
+                <div className={power?.id === h.id ? 'hero-jump' : ''} key={power?.id === h.id ? power.n : 'idle'}>
+                  <HeroArt id={h.id} size={104} shadow />
+                </div>
               </div>
               <h3>{h.name}</h3>
               <p className="power">{h.power}</p>
@@ -102,6 +111,7 @@ export default function HeroSelect({ mode, setMode, picked, setPicked, onGo }) {
           <button
             type="button"
             className="btn btn-go"
+            data-sfx="custom"
             disabled={!ready}
             onClick={() => {
               sfx.vs();
