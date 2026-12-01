@@ -1,0 +1,216 @@
+{
+ "intro": {
+  "beat": null,
+  "at": 0.08,
+  "seconds": 8.995,
+  "speed": 1.0,
+  "text": "Born far from home. Hunted by a king. A refugee in Egypt. And He wasn't even two years old.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "hunted": 2.14,
+   "refugee": 4.34,
+   "and": 6.38
+  }
+ },
+ "b00": {
+  "beat": 0,
+  "at": 9.45,
+  "seconds": 6.139,
+  "speed": 1.0,
+  "text": "Before His second birthday, Jesus travelled about a thousand kilometres. Here is every step.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "here": 4.63
+  }
+ },
+ "b01": {
+  "beat": 1,
+  "at": 16.03,
+  "seconds": 6.618,
+  "speed": 1.0,
+  "text": "It starts in Nazareth. A Roman census sends Joseph to Bethlehem, with Mary, nine months pregnant.",
+  "voice": "ElevenLabs v4"
+ },
+ "b02": {
+  "beat": 2,
+  "at": 22.905,
+  "seconds": 7.306,
+  "speed": 1.0,
+  "text": "More than a hundred kilometres, on foot, through the hills. How long would that take you? Probably four or five days.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "how": 3.435
+  }
+ },
+ "b03": {
+  "beat": 3,
+  "at": 30.455,
+  "seconds": 9.946,
+  "speed": 1.0,
+  "text": "No room in the inn? Luke's word means a guest room. He uses it again for the upper room of the Last Supper. The house was full, so the baby was laid in a manger.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "lukes": 1.505,
+   "house": 6.825
+  }
+ },
+ "b04": {
+  "beat": 4,
+  "at": 40.635,
+  "seconds": 6.901,
+  "speed": 1.0,
+  "text": "That night, in the fields outside the town, shepherds were watching their flocks. Then the sky blazed with light.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "then": 4.505
+  }
+ },
+ "b05": {
+  "beat": 5,
+  "at": 47.77,
+  "seconds": 8.228,
+  "speed": 1.0,
+  "text": "Forty days later, the Temple, nine kilometres away. Their offering was two birds: the offering of families too poor to bring a lamb.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "their": 3.61
+  }
+ },
+ "b06": {
+  "beat": 6,
+  "at": 57.02,
+  "seconds": 8.422,
+  "speed": 1.0,
+  "text": "Then visitors from the east. Magi, following a star. And the Bible never says there were three of them. Only three gifts.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "and": 4.711
+  }
+ },
+ "b07": {
+  "beat": 7,
+  "at": 65.816,
+  "seconds": 4.789,
+  "speed": 1.0,
+  "text": "From where? Babylon? Persia? Arabia? The text doesn't say.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "babylon": 0.935,
+   "persia": 1.795,
+   "arabia": 2.575
+  }
+ },
+ "b08": {
+  "beat": 8,
+  "at": 70.936,
+  "seconds": 8.658,
+  "speed": 1.0,
+  "text": "They asked the one man they should never have asked: King Herod. His fortress palace, the Herodium, stood just five kilometres from Bethlehem.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "his": 4.275
+  }
+ },
+ "b09": {
+  "beat": 9,
+  "at": 79.971,
+  "seconds": 8.86,
+  "speed": 1.0,
+  "text": "They found the child in a house, not a stable. Gold. Frankincense. Myrrh. Then, warned in a dream, they went home another way.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "gold": 3.02,
+   "frankincense": 3.88,
+   "myrrh": 4.96,
+   "then": 5.74
+  }
+ },
+ "b10": {
+  "beat": 10,
+  "at": 89.076,
+  "seconds": 9.707,
+  "speed": 1.0,
+  "text": "Herod was furious. He ordered every boy in Bethlehem, two years old and under, to be killed. But Joseph had been warned. They left that night.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "he": 1.875,
+   "but": 6.615
+  },
+  "boost": [
+   6.555,
+   9.575
+  ]
+ },
+ "b11": {
+  "beat": 11,
+  "at": 99.711,
+  "seconds": 8.099,
+  "speed": 1.0,
+  "text": "Under the stars, down toward the coast. A carpenter, a young mother, and a little child. Running for their lives.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "running": 6.733
+  },
+  "boost": [
+   6.673,
+   7.993
+  ]
+ },
+ "b12": {
+  "beat": 12,
+  "at": 108.109,
+  "seconds": 6.283,
+  "speed": 1.0,
+  "text": "Gaza. The desert. The border of Egypt. About five hundred and twenty kilometres from Nazareth.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "about": 3.415
+  }
+ },
+ "b13": {
+  "beat": 13,
+  "at": 114.594,
+  "seconds": 8.118,
+  "speed": 1.0,
+  "text": "In Egypt, the great pyramids were already two thousand five hundred years old. Where the family stayed, the Bible doesn't say.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "where": 5.47
+  }
+ },
+ "b14": {
+  "beat": 14,
+  "at": 122.919,
+  "seconds": 8.356,
+  "speed": 1.0,
+  "text": "Coptic tradition says they went much further, south along the Nile to Asyut. That would make it about one thousand seven hundred kilometres.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "that": 4.365
+  }
+ },
+ "b15": {
+  "beat": 15,
+  "at": 131.489,
+  "seconds": 8.916,
+  "speed": 1.0,
+  "text": "Then Herod died. Another dream, another journey. They passed by Judea, where Herod's son now ruled, and went home to Nazareth in Galilee.",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "another": 1.735,
+   "they": 4.015
+  }
+ },
+ "outro": {
+  "beat": null,
+  "at": 140.594,
+  "seconds": 9.198,
+  "speed": 1.0,
+  "text": "Before He was two: about a thousand kilometres. Born far from home. A refugee. Which part of the Christmas story surprised you most?",
+  "voice": "ElevenLabs v4",
+  "marks": {
+   "born": 3.29,
+   "which": 6.61
+  }
+ }
+}
