@@ -29,9 +29,14 @@ const Vignette: React.FC = () => (
 
 // `box`: the picture's rows inside the clip (the flight clip came letterboxed). The picture is
 // scaled to fill the frame, and never less than CROP.
-const FlowClip: React.FC<{ file: string; box?: [number, number]; overlay?: (t: number, map: Map) => React.ReactNode }> = ({
+// `scrim`: a dark gradient at the top, so the header stays crisp over a bright sky
+const Scrim: React.FC = () => (
+  <AbsoluteFill style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0) 30%)" }} />
+);
+const FlowClip: React.FC<{ file: string; box?: [number, number]; scrim?: boolean; overlay?: (t: number, map: Map) => React.ReactNode }> = ({
   file,
   box = [0, CLIP_H],
+  scrim = false,
   overlay,
 }) => {
   const { t, width, height, wide } = useFrameInfo();
@@ -57,6 +62,7 @@ const FlowClip: React.FC<{ file: string; box?: [number, number]; overlay?: (t: n
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
         {el}
         <Vignette />
+        {scrim ? <Scrim /> : null}
         {overlay ? overlay(t, map) : null}
       </AbsoluteFill>
     );
@@ -71,6 +77,7 @@ const FlowClip: React.FC<{ file: string; box?: [number, number]; overlay?: (t: n
         {col.el}
       </div>
       <Vignette />
+      {scrim ? <Scrim /> : null}
       {overlay ? overlay(t, col.map) : null}
     </AbsoluteFill>
   );
@@ -83,9 +90,9 @@ const track = (a: [number, number, number], b: [number, number, number], t: numb
 };
 
 export const DuskFlow: React.FC = () => <FlowClip file="dusk.mp4" />;
-export const ShepherdsFlow: React.FC = () => <FlowClip file="shepherds.mp4" />;
+export const ShepherdsFlow: React.FC = () => <FlowClip file="shepherds.mp4" scrim />;
 export const FlightFlow: React.FC = () => <FlowClip file="flight.mp4" box={[152, 1618]} />;
-export const PyramidsFlow: React.FC = () => <FlowClip file="pyramids.mp4" />;
+export const PyramidsFlow: React.FC = () => <FlowClip file="pyramids.mp4" scrim />;
 
 // Matthew 2:11: each gift labelled as it is named (positions tracked in the retimed clip)
 const GIFTS: { text: string; word: string; fb: number; a: [number, number, number]; b: [number, number, number]; dx: number; dy: number }[] = [
@@ -190,7 +197,11 @@ export const HouseFlow: React.FC = () => {
         );
       })}
       <Vignette />
-      <PinLabel x={room.x} y={room.y} text="Guest room · full" t={t} at={T_FULL} dy={-50} />
+      {/* the camera pans down to the manger, carrying the guest room up: its label fades before
+          the pill could rise above 26% of the frame, into the header */}
+      <div style={{ opacity: Math.min(1, Math.max(0, (room.y - 0.31) / 0.035)) }}>
+        <PinLabel x={room.x} y={room.y} text="Guest room · full" t={t} at={T_FULL} dy={-50} />
+      </div>
       <PinLabel x={manger.x} y={manger.y} text="The manger" t={t} at={T_MANGER} dy={-80} />
     </AbsoluteFill>
   );

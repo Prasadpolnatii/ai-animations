@@ -1,7 +1,10 @@
 // Build the ancient regions shown on the map: each drawn border is clipped to the real coastline
 // (Natural Earth 10 m land, world-atlas), so nothing spills into the sea.
 //
-//   node scripts/build-regions.mjs   -> src/regions.json
+//   node scripts/build-regions.mjs   -> src/regions.json, src/shores.json
+//
+// (Run scripts/build-water.py first: the lakes traced from our satellite texture are cut out of
+// the regions, and go with the Mediterranean coast and the Jordan into the shoreline glow.)
 //
 // The borders are approximate (Herod's kingdom, about 4 BC; Josephus, Jewish War 3.3), drawn along
 // real features where there are some: the Jordan, the west shore of the Sea of Galilee and the
@@ -46,8 +49,10 @@ const circle = ([cx, cy], r, n = 24) => Array.from({ length: n }, (_, i) => [cx 
 const close = (ring) => [...ring, ring[0]];
 const clip = (multi) => pc.intersection(multi, near);
 
+const water = JSON.parse(fs.readFileSync("src/water.json", "utf8"));
+const LAKES = Object.values(water.lakes).map((ring) => [ring]);
 const regions = {};
-for (const [name, ring] of Object.entries(RAW)) regions[name] = clip([[close(ring)]]);
+for (const [name, ring] of Object.entries(RAW)) regions[name] = pc.difference(clip([[close(ring)]]), ...LAKES);
 regions.Egypt = clip(pc.union([[close(DELTA)]], [[close(strip(NILE, 0.24, 0.09))]], [[close(circle([30.78, 29.33], 0.28))]]));
 
 // d3-geo wants each ring wound so the polygon is the small side of the sphere
@@ -62,3 +67,31 @@ for (const [name, mp] of Object.entries(regions)) {
   console.log(name, fixed.length, "parts", fixed.reduce((n, p) => n + p[0].length, 0), "points");
 }
 fs.writeFileSync("src/regions.json", JSON.stringify(out));
+
+// The Mediterranean shore from the Nile Delta to Lebanon (the Red Sea gulfs and Cyprus left out),
+// as lines: the runs of each coastline ring inside the box
+const BOX = { lon0: 29.4, lon1: 36.4, lat0: 30.85, lat1: 34.3 };
+const inBox = ([x, y]) => x > BOX.lon0 && x < BOX.lon1 && y > BOX.lat0 && y < BOX.lat1;
+const coast = [];
+for (const poly of near)
+  for (const ring of poly) {
+    let run = [];
+    for (const p of ring) {
+      if (inBox(p)) run.push(p);
+      else {
+        if (run.length > 1) coast.push(run);
+        run = [];
+      }
+    }
+    if (run.length > 1) coast.push(run);
+  }
+const round = (l) => l.map(([x, y]) => [Math.round(x * 1e4) / 1e4, Math.round(y * 1e4) / 1e4]);
+fs.writeFileSync(
+  "src/shores.json",
+  JSON.stringify({
+    coast: { type: "MultiLineString", coordinates: coast.map(round) },
+    lakes: { type: "MultiLineString", coordinates: Object.values(water.lakes) },
+    jordan: { type: "LineString", coordinates: water.jordan },
+  }),
+);
+console.log("coast", coast.length, "runs", coast.reduce((n, r) => n + r.length, 0), "points");

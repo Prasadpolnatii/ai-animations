@@ -61,14 +61,15 @@ export type Region = { name: string; geo: { type: "MultiPolygon"; coordinates: n
 const GEO = regionShapes as Record<string, Region["geo"]>;
 const region = (name: string, label: LonLat, color: string): Region => ({ name, geo: GEO[name], label, color });
 export const REGIONS: Region[] = [
-  region("Galilee", [35.36, 32.86], "#7fa37a"),
-  region("Samaria", [35.2, 32.3], "#c98f9f"),
-  region("Judea", [35.12, 31.82], "#d8b36a"),
+  region("Galilee", [35.45, 32.98], "#7fa37a"),
+  region("Samaria", [34.98, 32.52], "#c98f9f"),
+  region("Judea", [34.86, 31.72], "#d8b36a"),
   region("Idumea", [35.0, 31.22], "#c9785b"),
   region("Egypt", [30.75, 30.75], "#6f93b8"),
 ];
 
-export type Option = { name: string; stops: Stop[]; mark: string }; // a possible route, drawn dashed
+// a possible route, drawn dashed; `label`: which side of its pin the name sits (clear of its neighbours)
+export type Option = { name: string; stops: Stop[]; mark: string; label?: "left" | "right" };
 
 export type Beat = {
   id: string;
@@ -190,8 +191,8 @@ export const BEATS: Beat[] = [
     view: { lon: 41.6, lat: 31.2, radius: 1750 },
     age: "Under 2",
     options: [
-      { name: "Babylon?", stops: ["babylon", "palmyra", "damascus", "jerusalem"], mark: "babylon" },
-      { name: "Persia?", stops: ["susa", "babylon", "palmyra", "damascus", "jerusalem"], mark: "persia" },
+      { name: "Babylon?", stops: ["babylon", "palmyra", "damascus", "jerusalem"], mark: "babylon", label: "left" },
+      { name: "Persia?", stops: ["susa", "babylon", "palmyra", "damascus", "jerusalem"], mark: "persia", label: "right" },
       { name: "Arabia?", stops: ["tayma", "petra", "jerusalem"], mark: "arabia" },
     ],
   },

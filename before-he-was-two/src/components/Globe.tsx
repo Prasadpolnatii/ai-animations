@@ -26,6 +26,9 @@ import {
   viewAt,
 } from "../timeline";
 import { SatelliteGlobe } from "./SatelliteGlobe";
+import { FLAT, homography, stemFor, tiltAt, tiltProjection } from "../tilt";
+import shores from "../shores.json";
+import { Ruler, RULERS } from "./Rulers";
 
 const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
 const COUNTRIES = (feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>)
@@ -154,11 +157,6 @@ const arcLine = (a: LonLat, b: LonLat, t: number) => {
   return { type: "LineString" as const, coordinates: coords };
 };
 
-// Label geometry (Oswald 600 caps at 34px, 1px tracking)
-const LABEL_SIZE = 34;
-const PILL_H = 50;
-const PILL_PAD = 16;
-const labelWidth = (text: string) => text.length * LABEL_SIZE * 0.53 + text.length * 1 + PILL_PAD * 2;
 
 // Decode every flag before the first frame, so none pops in late.
 const useFlagsLoaded = () => {
@@ -211,48 +209,32 @@ type Label = {
 };
 
 const overlaps = (a: { x: number; y: number; w: number }, b: { x: number; y: number; w: number }, gap = 6) =>
-  a.x < b.x + b.w + gap && b.x < a.x + a.w + gap && a.y < b.y + PILL_H + gap && b.y < a.y + PILL_H + gap;
+  a.x < b.x + b.w + gap && b.x < a.x + a.w + gap && a.y < b.y + PIN_H + gap && b.y < a.y + PIN_H + gap;
 
-// Place each label beside its dot: try the preferred side, then the other, at a few vertical
-// offsets, and take the first spot that is inside the frame and clear of every placed label.
-const layoutLabels = (labels: Omit<Label, "x" | "y">[], frame: number): Label[] => {
+// Stem pins: each label rides a vertical stem above its dot. The nearest (lowest) dots get the
+// shortest stems; a pill that would overlap one already placed climbs a step higher. Pills stay
+// inside the frame (the stem stays on its dot).
+const PIN_H = 40;
+const PIN_SIZE = 27;
+const pinWidth = (text: string) => text.length * PIN_SIZE * 0.53 + text.length + 26;
+const layoutPins = (labels: Omit<Label, "x" | "y">[], stem: number, frame: number): Label[] => {
   const placed: Label[] = [];
-  for (const l of labels) {
-    const right = l.dotX + 20;
-    const left = l.dotX - 20 - l.w;
-    const preferRight = l.side ? l.side === "right" : right + l.w <= WIDTH - SAFE_X;
-    const xs = preferRight ? [right, left] : [left, right];
-    const centreY = l.dotY - PILL_H / 2;
-    const offsets = [0, -(PILL_H + 8), PILL_H + 8, -2 * (PILL_H + 8), 2 * (PILL_H + 8)];
-    let spot: { x: number; y: number } | null = null;
-    for (const dy of offsets) {
-      for (const x of xs) {
-        const cand = { x, y: centreY + dy, w: l.w };
-        const inFrame = x >= SAFE_X && x + l.w <= WIDTH - SAFE_X;
-        if (inFrame && !placed.some((p) => p.opacity > 0.05 && overlaps(cand, p))) {
-          spot = cand;
-          break;
-        }
-      }
-      if (spot) break;
+  for (const l of [...labels].sort((a, b) => b.dotY - a.dotY)) {
+    const w = pinWidth(l.text);
+    const x = Math.min(Math.max(l.dotX - w / 2, SAFE_X), WIDTH - SAFE_X - w);
+    let y = l.dotY - stem - PIN_H;
+    for (let k = 0; k < 5; k++) {
+      const cand = { x, y: l.dotY - stem - k * (PIN_H + 10) - PIN_H, w };
+      y = cand.y;
+      if (!placed.some((p) => p.opacity > 0.05 && overlaps(cand, p))) break;
     }
-    let opacity = l.opacity;
-    if (!spot) {
-      // No clean spot (only happens while a label is leaving the frame): fade it out instead.
-      const x = Math.min(Math.max(xs[0], SAFE_X), WIDTH - SAFE_X - l.w);
-      spot = { x, y: centreY };
-      opacity *= interpolate(Math.abs(xs[0] - x), [0, 30], [1, 0], clamp);
-    }
-    placed.push({ ...l, ...spot, opacity });
+    placed.push({ ...l, w, x, y });
   }
-  // Verification hook: any visible collision or clipping is logged (grep render logs).
-  placed.forEach((a, i) => {
-    if (a.opacity < 0.3) return;
-    if (a.x < 0 || a.x + a.w > WIDTH) console.warn(`LABEL_CLIP frame=${frame} ${a.text}`);
+  placed.forEach((a, i) =>
     placed.slice(i + 1).forEach((b) => {
-      if (b.opacity >= 0.3 && overlaps(a, b, 0)) console.warn(`LABEL_OVERLAP frame=${frame} ${a.text} / ${b.text}`);
-    });
-  });
+      if (a.opacity >= 0.3 && b.opacity >= 0.3 && overlaps(a, b, 0)) console.warn(`LABEL_OVERLAP frame=${frame} ${a.text} / ${b.text}`);
+    }),
+  );
   return placed;
 };
 
@@ -283,7 +265,10 @@ export const Globe: React.FC<{
   const frame = at ?? current;
   // a fixed view (covers), another frame's camera, or this frame's
   const view = fixedView ?? viewAt(camera ?? frame);
-  const projection = projectionForView(view);
+  // the 3D camera: a tilt on a few beats (none on covers)
+  const tilt = fixedView ? FLAT : tiltAt(camera ?? frame);
+  const H = homography(tilt, GLOBE_CX, GLOBE_CY);
+  const projection = tiltProjection(projectionForView(view), H);
   const path = geoPath(projection);
   const center: LonLat = [view.lon, view.lat];
   const visible = (p: LonLat) => geoDistance(p, center) < Math.PI / 2 - 0.02;
@@ -317,11 +302,12 @@ export const Globe: React.FC<{
       const opacity = leave < start + 24 ? 0 : interpolate(frame, [start + 4, start + 12, leave - 8, leave], [0, 1, 1, 0], clamp);
       if (opacity > 0.01) {
         const text = p.name.toUpperCase();
-        labelCandidates.push({ key, dotX: xy[0], dotY: xy[1], w: labelWidth(text), text, opacity, side: p.side });
+        labelCandidates.push({ key, dotX: xy[0], dotY: xy[1], w: 0, text, opacity, side: p.side });
       }
     }),
   );
-  const labels = layoutLabels(labelCandidates, frame);
+  const stem = stemFor(tilt);
+  const pins = layoutPins(labelCandidates, stem, frame);
 
   const first = SCHEDULE[0];
   const ghost = interpolate(frame, [first.birth + 70, first.birth + 100, first.next - 16, first.next + 6], [0, 1, 1, 0], clamp);
@@ -371,10 +357,13 @@ export const Globe: React.FC<{
         <circle cx={GLOBE_CX} cy={GLOBE_CY} r={view.radius * 1.12} fill="url(#halo)" />
       </svg>
 
-      <SatelliteGlobe view={view} cx={GLOBE_CX} cy={GLOBE_CY} width={WIDTH} height={HEIGHT} />
+      <SatelliteGlobe view={view} cx={GLOBE_CX} cy={GLOBE_CY} width={WIDTH} height={HEIGHT} tilt={tilt} />
 
       <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
         <defs>
+          <filter id="shoreGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation={5} />
+          </filter>
           <filter id="desaturate">
             <feColorMatrix type="saturate" values="0.1" />
           </filter>
@@ -408,6 +397,24 @@ export const Globe: React.FC<{
             />
           );
         })}
+
+        {/* The shore: a faint cyan-silver glow along the Mediterranean, the Sea of Galilee, the
+            Jordan and the Dead Sea (traced from this same satellite picture: scripts/build-water.py) */}
+        <g opacity={regionShow * (0.75 + 0.25 * tilt.amount)}>
+          {[
+            { d: path(shores.coast as never), w: 1 },
+            { d: path(shores.lakes as never), w: 1 },
+            { d: path(shores.jordan as never), w: 0.7 },
+          ].map(({ d, w }, i) =>
+            d ? (
+              <g key={`shore-${i}`}>
+                <path d={d} fill="none" stroke="#8fe6ff" strokeOpacity={0.32} strokeWidth={9 * w} strokeLinejoin="round" strokeLinecap="round" filter="url(#shoreGlow)" />
+                <path d={d} fill="none" stroke="#bff3ff" strokeOpacity={0.35} strokeWidth={3.2 * w} strokeLinejoin="round" strokeLinecap="round" />
+                <path d={d} fill="none" stroke="#f0fcff" strokeOpacity={0.6} strokeWidth={1.2 * w} strokeLinejoin="round" strokeLinecap="round" />
+              </g>
+            ) : null,
+          )}
+        </g>
 
         {political > 0
           ? COUNTRIES.map((c, i) => {
@@ -545,9 +552,9 @@ export const Globe: React.FC<{
                   <g opacity={Math.min(1, t * 3)}>
                     <circle cx={from[0]} cy={from[1]} r={9} fill={MAGI_COLOR} stroke="#ffffff" strokeWidth={3} />
                     <text
-                      x={from[0]}
+                      x={from[0] + (o.label === "left" ? -14 : o.label === "right" ? 14 : 0)}
                       y={from[1] - 22}
-                      textAnchor="middle"
+                      textAnchor={o.label === "left" ? "end" : o.label === "right" ? "start" : "middle"}
                       fill="#ffffff"
                       stroke="#0b0d17"
                       strokeWidth={6}
@@ -637,41 +644,32 @@ export const Globe: React.FC<{
           </g>
         ) : null}
 
-        {/* Place dots */}
-        {dots.map((d) => (
-          <g key={d.key}>
-            {d.ring > 0 && d.ring < 1 ? (
-              <circle cx={d.x} cy={d.y} r={10 + d.ring * 46} fill="none" stroke="#ffffff" strokeWidth={3} opacity={1 - d.ring} />
-            ) : null}
-            <circle cx={d.x} cy={d.y} r={10 * d.pop} fill="#ffffff" stroke={GOLD} strokeWidth={4} opacity={d.opacity} />
-          </g>
+        {/* Distance rulers beside the routes, matching the counter */}
+        {RULERS.map((r) => (
+          <Ruler key={r.key} ruler={r} frame={frame} project={(p) => projection(p) as [number, number] | null} />
         ))}
 
-        {/* Labels on navy pills, so they never blend into a bright flag */}
-        {(showLabels ? labels : []).map((l) => (
+        {/* Places: a warm-gold dot on the ground (flattened by the tilt), pulsing; a thin stem up
+            to a compact pill */}
+        {dots.map((d) => {
+          const ph = ((frame + Number(d.key.split("-")[0]) * 11) % 48) / 48;
+          const squash = Math.cos(tilt.pitch);
+          return (
+            <g key={d.key} opacity={d.opacity}>
+              {d.ring > 0 && d.ring < 1 ? (
+                <ellipse cx={d.x} cy={d.y} rx={10 + d.ring * 46} ry={(10 + d.ring * 46) * squash} fill="none" stroke="#ffffff" strokeWidth={3} opacity={1 - d.ring} />
+              ) : null}
+              <ellipse cx={d.x} cy={d.y} rx={9 + 20 * ph} ry={(9 + 20 * ph) * squash} fill="none" stroke={GOLD} strokeWidth={2} opacity={0.6 * (1 - ph) * d.pop} />
+              <ellipse cx={d.x} cy={d.y} rx={8 * d.pop} ry={8 * d.pop * squash} fill={GOLD} stroke="#fff6dc" strokeWidth={2.5} />
+            </g>
+          );
+        })}
+        {(showLabels ? pins : []).map((l) => (
           <g key={l.key} opacity={l.opacity}>
-            <rect
-              x={l.x}
-              y={l.y}
-              width={l.w}
-              height={PILL_H}
-              rx={PILL_H / 2}
-              fill="#0b1026"
-              fillOpacity={0.95}
-              stroke={GOLD}
-              strokeOpacity={0.55}
-              strokeWidth={1.5}
-            />
-            <text
-              x={l.x + l.w / 2}
-              y={l.y + PILL_H / 2 + 12}
-              textAnchor="middle"
-              fill="#ffffff"
-              fontFamily={display}
-              fontWeight={600}
-              fontSize={LABEL_SIZE}
-              letterSpacing={1}
-            >
+            <line x1={l.dotX} y1={l.dotY - 4} x2={l.dotX} y2={l.y + PIN_H} stroke="#0b0d17" strokeOpacity={0.35} strokeWidth={3.5} />
+            <line x1={l.dotX} y1={l.dotY - 4} x2={l.dotX} y2={l.y + PIN_H} stroke="#ffe7ad" strokeWidth={1.5} />
+            <rect x={l.x} y={l.y} width={l.w} height={PIN_H} rx={PIN_H / 2} fill="#0b1026" fillOpacity={0.74} stroke={GOLD} strokeOpacity={0.5} strokeWidth={1.2} />
+            <text x={l.x + l.w / 2} y={l.y + PIN_H / 2 + 9.5} textAnchor="middle" fill="#ffffff" fontFamily={display} fontWeight={600} fontSize={PIN_SIZE} letterSpacing={1}>
               {l.text}
             </text>
           </g>
