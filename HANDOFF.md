@@ -137,3 +137,12 @@ beside KM, theatre "built for 25,000", Malta "at least four", grain-ship 3D, let
   (3840×2160 Lanczos upscale of the 1080p master, 18 Mb/s, bt709, 336 MiB), `paul-wide-1080p-share.mp4`
   (20 Mb/s), thumbnail `paul/out/thumbnail-16x9-youtube.jpg`. Full 1080p master: `paul-wide-1080p.mp4` (540 MiB).
 - The file-send limit in these sessions moved from 500 to 400 MiB: keep deliverables under ~380 MiB.
+
+## Paul Telugu audio track — done
+
+- Script `paul/SCRIPT-te.md` (sized to the English line slots). Takes split with
+  `audio/place_vo_te.py A.wav B.wav C.wav --cuts ...` (auto breaks picked wrong pauses in 5 lines;
+  verify each line with a phonetic Whisper pass, `--language hi`, then fix with --cuts).
+- Mix: `REMOTION_LANG=te npx remotion render Paul out/te-raw.wav --codec=wav` (~25 min),
+  `bash scripts/master-audio.sh out/te-raw.wav out/paul-telugu-audio.m4a` (−15.0 LUFS, −1.4 dBTP,
+  162.80 s = the video). Also `out/paul-wide-4k-telugu.mp4` (video copied, Telugu audio).
