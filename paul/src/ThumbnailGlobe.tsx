@@ -241,3 +241,31 @@ export const ThumbnailWide: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// ---------- YouTube channel banner (2560x1440, render at --scale=1.3333 in the wide format) ----------
+// A wide satellite strip of Paul's world with every journey glowing faintly, no flags; the channel
+// name and line sit inside YouTube's safe area (the centre 1546x423 of 2560x1440 = 1160x317 here).
+//   REMOTION_FORMAT=wide npx remotion still ChannelBanner out/channel-banner.png --scale=1.3333
+// the camera itself aims so the Aegean sits at the frame centre (the globe engine draws around
+// GLOBE_CX/GLOBE_CY, right of centre in the wide format), so the map fills the whole frame
+const B_VIEW: View = { lon: 28.1, lat: 35.7, radius: 4300 };
+export const ChannelBanner: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ background: "#03050a" }}>
+      <AbsoluteFill style={{ filter: "saturate(0.9) brightness(0.92)" }}>
+        <Globe frame={END} view={B_VIEW} showLabels={false} veil={false} flags={false} />
+      </AbsoluteFill>
+      {/* darken towards the edges, and a soft band behind the words */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 62% 70% at 50% 50%, rgba(3,5,10,0) 30%, rgba(3,5,10,0.55) 75%, rgba(3,5,10,0.9) 100%)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(3,5,10,0) 33%, rgba(3,5,10,0.62) 44%, rgba(3,5,10,0.62) 58%, rgba(3,5,10,0) 69%)" }} />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", fontFamily: heavy, textTransform: "uppercase", textAlign: "center" }}>
+        <svg width={50} height={68} viewBox="0 0 34 46" style={{ marginBottom: 16, filter: "drop-shadow(0 0 10px rgba(140,180,255,0.8))" }}>
+          <rect x={14} y={0} width={6} height={46} rx={2} fill="#ffffff" />
+          <rect x={2} y={12} width={30} height={6} rx={2} fill="#ffffff" />
+        </svg>
+        <div style={{ fontWeight: 900, fontSize: 92, lineHeight: 1, letterSpacing: 3, color: "#ffffff", textShadow: "0 4px 22px rgba(0,0,0,0.9)" }}>Called to Serve</div>
+        <div style={{ fontWeight: 800, fontSize: 38, letterSpacing: 8, marginTop: 16, color: GOLD, textShadow: "0 3px 14px rgba(0,0,0,0.9)" }}>Bible stories on the map</div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};

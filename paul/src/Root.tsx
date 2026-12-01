@@ -4,7 +4,7 @@ import { Paul } from "./Paul";
 import { StormTest } from "./StormTest";
 import { WreckTest } from "./WreckTest";
 import { LookTest } from "./LookTest";
-import { ThumbnailGlobe, ThumbnailGlobeS, ThumbnailWide } from "./ThumbnailGlobe";
+import { ChannelBanner, ThumbnailGlobe, ThumbnailGlobeS, ThumbnailWide } from "./ThumbnailGlobe";
 import { FPS, HEIGHT, TOTAL_FRAMES, WIDE, WIDTH } from "./timeline";
 
 export const RemotionRoot: React.FC = () => (
@@ -13,7 +13,10 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Thumbnails">
       {/* the covers match the format being rendered (REMOTION_FORMAT=wide for the 16:9 one) */}
       {WIDE ? (
-        <Still id="ThumbnailWide" component={ThumbnailWide} width={1920} height={1080} />
+        <>
+          <Still id="ThumbnailWide" component={ThumbnailWide} width={1920} height={1080} />
+          <Still id="ChannelBanner" component={ChannelBanner} width={1920} height={1080} />
+        </>
       ) : (
         <>
           <Still id="ThumbnailGlobe" component={ThumbnailGlobe} width={WIDTH} height={HEIGHT} />

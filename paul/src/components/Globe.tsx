@@ -244,12 +244,13 @@ const layoutLabels = (labels: Omit<Label, "x" | "y">[], frame: number): Label[] 
 // starts (negative frames), so the hand-over is seamless.
 // `camera` (map frame) holds the camera on another frame's framing (thumbnails: routes drawn,
 // whole Earth in view); `showLabels` hides the place pills.
-export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; showLabels?: boolean; veil?: boolean }> = ({
+export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; showLabels?: boolean; veil?: boolean; flags?: boolean }> = ({
   frame: at,
   camera,
   view: fixedView,
   showLabels = true,
   veil = true,
+  flags = true,
 }) => {
   useFlagsLoaded();
   const current = useCurrentFrame();
@@ -265,7 +266,7 @@ export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; sho
   // Flag groups for every country currently showing its flag
   const groups = new Map<string, FlagGroup[]>();
   for (const c of FLAGGED) {
-    const { lit, faded } = countryState(c.properties.name, frame);
+    const { lit, faded } = flags ? countryState(c.properties.name, frame) : { lit: 0, faded: 0 };
     if (lit > 0 || faded > 0) groups.set(c.properties.name, flagGroups(c.properties.name, path));
   }
 
@@ -365,7 +366,7 @@ export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; sho
           const d = path(c);
           if (!d) return null;
           const name = c.properties.name;
-          const { lit, faded, flash } = countryState(name, frame);
+          const { lit, faded, flash } = flags ? countryState(name, frame) : { lit: 0, faded: 0, flash: 0 };
           const gs = groups.get(name) ?? [];
           return (
             <g key={name + (c.id ?? "")}>
