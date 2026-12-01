@@ -16,6 +16,19 @@ import {
   markFrame,
 } from "../timeline";
 import narration from "../narration.json";
+import narrationTe from "../narration-te.json";
+
+// Narration language: English (default) or Telugu (REMOTION_LANG=te), for YouTube's multi-language
+// audio. The picture and its timing never change; a Telugu line starts on its English line's beat
+// (or right after the previous Telugu line), as placed by audio/place_vo_te.py in narration-te.json.
+const LANG = process.env.REMOTION_LANG === "te" ? "te" : "en";
+type TeLine = { from: number; seconds: number; boost?: number[] };
+const TE = narrationTe as Record<string, TeLine>;
+const CUES =
+  LANG === "te"
+    ? Object.entries(TE).map(([id, l]) => ({ id, from: l.from, frames: Math.ceil(l.seconds * FPS) }))
+    : VO_CUES;
+const VO_DIR = LANG === "te" ? "audio/vo-te" : "audio/vo";
 
 // Music: two Google Flow Music tracks (supplied). "Reverent D Minor Underscore" from the cold open
 // through the arrest; a 2.5 s crossfade on "Next stop: Rome" into "Storm and Resolution", placed so
@@ -29,9 +42,9 @@ const db = (d: number) => 10 ** (d / 20);
 // ---------- Narration ----------
 export const Narration: React.FC = () => (
   <>
-    {VO_CUES.map((c) => (
+    {CUES.map((c) => (
       <Sequence key={c.id} name={`vo ${c.id}`} from={c.from} durationInFrames={c.frames + 4} layout="none">
-        <Audio src={staticFile(`audio/vo/${c.id}.wav`)} volume={1} />
+        <Audio src={staticFile(`${VO_DIR}/${c.id}.wav`)} volume={1} />
       </Sequence>
     ))}
   </>
@@ -52,7 +65,7 @@ const MERGE = 36;
 const DOWN = 8;
 const UP = 16;
 const under: [number, number][] = [];
-for (const c of VO_CUES) {
+for (const c of CUES) {
   const lastU = under[under.length - 1];
   if (lastU && c.from - lastU[1] < MERGE) lastU[1] = c.from + c.frames;
   else under.push([c.from, c.from + c.frames]);
@@ -64,7 +77,8 @@ const duck = (f: number) => {
 };
 // The whispered "Every hope of being saved was gone": the storm music dips further under it
 const vo = narration as Record<string, { boost?: number[] }>;
-const WHISPER = [lineStart("b10") + Math.round((vo.b10.boost?.[0] ?? 0) * FPS), lineStart("b10") + Math.round((vo.b10.boost?.[1] ?? 0) * FPS)];
+const whisperOf = (from: number, boost?: number[]) => [from + Math.round((boost?.[0] ?? 0) * FPS), from + Math.round((boost?.[1] ?? 0) * FPS)];
+const WHISPER = LANG === "te" && TE.b10 ? whisperOf(TE.b10.from, TE.b10.boost) : whisperOf(lineStart("b10"), vo.b10.boost);
 const whisperDip = (f: number) => interpolate(f, [WHISPER[0] - 10, WHISPER[0], WHISPER[1], WHISPER[1] + 12], [0, 1, 1, 0], clamp);
 
 const REVERENT_GAIN = db(-2); // the underscore between lines
