@@ -6,6 +6,8 @@
 // at the Nile Delta (the minimum); the Coptic tradition south to Asyut is drawn dashed and not
 // counted. The Magi's home is not stated: three possible routes are drawn dashed.
 
+import regionShapes from "./regions.json";
+
 export type LonLat = [number, number];
 export type Place = { name: string; at: LonLat; side?: "left" | "right" };
 export type View = { lon: number; lat: number; radius: number }; // radius = globe radius in px
@@ -53,14 +55,17 @@ type Step = [LonLat, Mode];
 // Every leg here is on foot (or by donkey); towns are the stops, so the walker pauses in each
 export const legSteps = (_a: Stop, b: Stop): Step[] => [[P[b] as LonLat, "land"]];
 
-// Ancient regions (approximate) shown instead of modern flags
-export type Region = { name: string; poly: LonLat[]; label: LonLat; color: string };
+// Ancient regions (approximate) shown instead of modern flags: borders along the Jordan and the
+// shores, clipped to the real coastline by scripts/build-regions.mjs (src/regions.json)
+export type Region = { name: string; geo: { type: "MultiPolygon"; coordinates: number[][][][] }; label: LonLat; color: string };
+const GEO = regionShapes as Record<string, Region["geo"]>;
+const region = (name: string, label: LonLat, color: string): Region => ({ name, geo: GEO[name], label, color });
 export const REGIONS: Region[] = [
-  { name: "Galilee", poly: [[34.95, 33.12], [35.66, 33.12], [35.62, 32.55], [34.98, 32.6]], label: [35.32, 32.92], color: "#7fa37a" },
-  { name: "Samaria", poly: [[34.9, 32.55], [35.6, 32.5], [35.52, 32.05], [34.92, 32.08]], label: [35.24, 32.3], color: "#c98f9f" },
-  { name: "Judea", poly: [[34.72, 32.07], [35.52, 32.05], [35.48, 31.36], [34.85, 31.36]], label: [35.0, 31.62], color: "#d8b36a" },
-  { name: "Idumea", poly: [[34.55, 31.36], [35.46, 31.36], [35.3, 30.9], [34.55, 31.0]], label: [34.98, 31.15], color: "#c9785b" },
-  { name: "Egypt", poly: [[29.6, 31.5], [32.7, 31.4], [32.4, 29.9], [31.6, 27.0], [30.6, 27.0], [30.6, 29.6]], label: [30.9, 30.85], color: "#6f93b8" },
+  region("Galilee", [35.36, 32.86], "#7fa37a"),
+  region("Samaria", [35.2, 32.3], "#c98f9f"),
+  region("Judea", [35.12, 31.82], "#d8b36a"),
+  region("Idumea", [35.0, 31.22], "#c9785b"),
+  region("Egypt", [30.75, 30.75], "#6f93b8"),
 ];
 
 export type Option = { name: string; stops: Stop[]; mark: string }; // a possible route, drawn dashed

@@ -27,11 +27,8 @@ const HookCard: React.FC<{ frame: number }> = ({ frame }) => {
       <Interactive.Div
         name="Hook card"
         style={{
-          padding: "24px 50px 26px",
-          borderRadius: 28,
-          background: "rgba(10, 13, 30, 0.72)",
-          border: `4px solid ${HOOK_GOLD}`,
-          boxShadow: `0 20px 60px rgba(0,0,0,0.55), 0 0 36px rgba(245,199,54,0.28)`,
+          // no box: the words sit straight on the night sky, lifted by a soft shadow
+          padding: "0 40px",
           fontFamily: display,
           fontWeight: 700,
           textTransform: "uppercase",
@@ -53,7 +50,9 @@ const HookCard: React.FC<{ frame: number }> = ({ frame }) => {
                 letterSpacing: 1,
                 marginTop: l.gold ? 10 : 0,
                 color: l.gold ? HOOK_GOLD : "#ffffff",
-                textShadow: l.gold ? "0 0 28px rgba(245,199,54,0.45)" : undefined,
+                textShadow: l.gold
+                  ? "0 4px 18px rgba(0,0,0,0.85), 0 0 30px rgba(245,199,54,0.5)"
+                  : "0 4px 18px rgba(0,0,0,0.9), 0 2px 4px rgba(0,0,0,0.8)",
                 opacity: t,
                 translate: `0px ${(1 - t) * 14}px`,
               }}

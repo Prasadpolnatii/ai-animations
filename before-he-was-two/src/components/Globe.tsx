@@ -389,9 +389,9 @@ export const Globe: React.FC<{
 
         <path d={path(GRATICULE) ?? ""} fill="none" stroke="#ffffff" strokeOpacity={0.05} strokeWidth={1} />
 
-        {/* ancient regions (approximate), always faintly there; brighter while a beat names them */}
+        {/* ancient regions (approximate, clipped to the coast), always faintly there; brighter while a beat names them */}
         {REGIONS.map((r) => {
-          const d = path({ type: "Polygon", coordinates: [[...r.poly, r.poly[0]].reverse()] } as never);
+          const d = path(r.geo as never);
           if (!d) return null;
           const on = SCHEDULE.some((b) => b.regions?.includes(r.name) && frame >= b.birth - 6 && frame < b.next);
           return (

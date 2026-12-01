@@ -2,11 +2,12 @@ import { Audio } from "@remotion/media";
 import React from "react";
 import { Sequence, interpolate, staticFile } from "remotion";
 import { FPS, SCHEDULE, SHOTS, TIMELINE_OFFSET, TOTAL_FRAMES, VO_CUES, markFrame } from "../timeline";
+import narration from "../narration.json";
 import narrationTe from "../narration-te.json";
 
 // Narration: ElevenLabs v4 (audio/split_vo.py, audio/level_vo.py); Telugu with REMOTION_LANG=te.
-// Music: two Google Flow Music tracks ("Silent Hills", "Flight by Night"), crossfading on Herod's
-// order; they go in public/audio/music/ when supplied (MUSIC below). Sound effects: earshot.
+// Music: two Google Flow Music tracks (Score below). Sound effects and ambience: earshot (the Flow
+// video clips are muted, so each shot's world comes from these).
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const db = (d: number) => 10 ** (d / 20);
@@ -41,25 +42,53 @@ const duck = (f: number) => {
   return d;
 };
 
-// The Flow tracks, when supplied: { file, from (composition frame), trim (track frame), until }
+// The two Google Flow Music tracks. "Star of Bethlehem Underscore" from the cold open to Herod's
+// order; there a 2.5 s equal-power crossfade into "Flight to Egypt and Sunrise", placed so its
+// swell (112.0 s into the track) lands on the sunrise over the pyramids and its soft ending starts
+// with the outro.
 const XF = TIMELINE_OFFSET + (SCHEDULE.find((b) => b.id === "herod")?.birth ?? 0);
-export const MUSIC: { file: string; from: number; trim: number; until: number }[] = [];
+const XF_END = XF + Math.round(2.5 * FPS);
+const SWELL_AT = 112.0;
+const SUNRISE = TIMELINE_OFFSET + (SHOTS.find((s) => s.id === "pyramids")?.from ?? 0) + 8; // the shot, in from black
+const FLIGHT_TRACK_FROM = Math.round((SWELL_AT * FPS - (SUNRISE - XF))); // track frame at the crossfade
+const vo = narration as Record<string, { boost?: number[] }>;
+// The whispered "they left that night" and "running for their lives": the music dips further under them
+const WHISPERS = LANG === "te" ? [] : ["b10", "b11"].map((id) => {
+  const f = VO_CUES.find((c) => c.id === id)!.from;
+  const b = vo[id].boost ?? [0, 0];
+  return [f + Math.round(b[0] * FPS), f + Math.round(b[1] * FPS)];
+});
+const whisperDip = (f: number) => Math.max(0, ...WHISPERS.map(([a, b]) => interpolate(f, [a - 10, a, b, b + 12], [0, 1, 1, 0], clamp)));
+const power = (t: number) => Math.sin((t * Math.PI) / 2);
+
 export const Score: React.FC = () => (
   <>
-    {MUSIC.map((m, i) => (
-      <Sequence key={m.file} name={`music ${m.file}`} from={m.from} durationInFrames={m.until - m.from} layout="none">
-        <Audio
-          src={staticFile(`audio/music/${m.file}`)}
-          trimBefore={m.trim}
-          volume={(f) => {
-            const g = f + m.from;
-            const fadeIn = i === 0 ? interpolate(g, [0, 8], [0, 1], clamp) : interpolate(g, [XF, XF + 75], [0, 1], clamp);
-            const fadeOut = i === 0 ? interpolate(g, [XF, XF + 75], [1, 0], clamp) : interpolate(g, [TOTAL_FRAMES - 45, TOTAL_FRAMES - 2], [1, 0], clamp);
-            return db(-2) * db(-13 * duck(g)) * fadeIn * fadeOut;
-          }}
-        />
-      </Sequence>
-    ))}
+    <Sequence name="music: Star of Bethlehem Underscore" durationInFrames={XF_END + 2} layout="none">
+      <Audio
+        src={staticFile("audio/music/star-of-bethlehem.wav")}
+        volume={(f) =>
+          db(-2) *
+          db(-13 * duck(f)) *
+          interpolate(f, [0, 8], [0, 1], clamp) *
+          Math.cos((interpolate(f, [XF, XF_END], [0, 1], clamp) * Math.PI) / 2)
+        }
+      />
+    </Sequence>
+    <Sequence name="music: Flight to Egypt and Sunrise" from={XF} layout="none">
+      <Audio
+        src={staticFile("audio/music/flight-sunrise.wav")}
+        trimBefore={FLIGHT_TRACK_FROM}
+        volume={(f) => {
+          const g = f + XF;
+          return (
+            db(-4.5) *
+            db(-11 * duck(g) - 4 * whisperDip(g)) *
+            interpolate(g, [XF, XF_END], [0, 1], { ...clamp, easing: power }) *
+            interpolate(g, [TOTAL_FRAMES - 45, TOTAL_FRAMES - 2], [1, 0], clamp)
+          );
+        }}
+      />
+    </Sequence>
   </>
 );
 
