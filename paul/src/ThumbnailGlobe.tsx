@@ -287,8 +287,8 @@ export const ChannelBannerLight: React.FC = () => {
   });
   return (
     <AbsoluteFill style={{ background: "#03050a" }}>
-      <AbsoluteFill style={{ filter: "saturate(0.85) brightness(0.8)" }}>
-        <Globe frame={0} view={L_VIEW} showLabels={false} veil={false} flags={false} />
+      <AbsoluteFill style={{ filter: "saturate(1.05) brightness(0.95)" }}>
+        <Globe frame={0} view={L_VIEW} showLabels={false} veil={false} flags={false} political={0.68} />
       </AbsoluteFill>
       {/* the light: soft rays and a warm glow spreading from Jerusalem */}
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, mixBlendMode: "screen" }}>

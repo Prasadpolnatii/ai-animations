@@ -2,7 +2,7 @@ import { geoArea, geoCentroid, geoDistance, geoGraticule10, geoInterpolate, geoO
 import type { Feature, FeatureCollection, Geometry, Polygon } from "geojson";
 import React, { useEffect, useState } from "react";
 import { continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { feature } from "topojson-client";
+import { feature, neighbors } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-50m.json";
 import type { LonLat, View } from "../data";
@@ -30,6 +30,21 @@ const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name
 const COUNTRIES = (feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>)
   .features as Feature<Geometry, { name: string }>[];
 const GRATICULE = geoGraticule10();
+
+// A political-map colouring (banners, covers): every country its own muted colour, and no two
+// neighbours alike (greedy colouring over the atlas's shared borders).
+const POLITICAL = ["#c9785b", "#d8b36a", "#7fa37a", "#6f93b8", "#a07cb0", "#c98f9f", "#8fb3a8"];
+const POLITICAL_COLOR: string[] = (() => {
+  const nb = neighbors(topo.objects.countries.geometries as never) as number[][];
+  const out: number[] = [];
+  nb.forEach((ns, i) => {
+    const used = new Set(ns.filter((j) => j < i).map((j) => out[j]));
+    let c = i % POLITICAL.length;
+    for (let k = 0; k < POLITICAL.length && used.has(c); k++) c = (c + 1) % POLITICAL.length;
+    out[i] = c;
+  });
+  return out.map((c) => POLITICAL[c]);
+})();
 
 // Flags (flag-icons, MIT) for every country the story lights up, keyed by Natural Earth name.
 const FLAGS = flagCodes as Record<string, string>;
@@ -244,13 +259,23 @@ const layoutLabels = (labels: Omit<Label, "x" | "y">[], frame: number): Label[] 
 // starts (negative frames), so the hand-over is seamless.
 // `camera` (map frame) holds the camera on another frame's framing (thumbnails: routes drawn,
 // whole Earth in view); `showLabels` hides the place pills.
-export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; showLabels?: boolean; veil?: boolean; flags?: boolean }> = ({
+// `political`: fill every country with its political-map colour at this opacity (0 = off)
+export const Globe: React.FC<{
+  frame?: number;
+  camera?: number;
+  view?: View;
+  showLabels?: boolean;
+  veil?: boolean;
+  flags?: boolean;
+  political?: number;
+}> = ({
   frame: at,
   camera,
   view: fixedView,
   showLabels = true,
   veil = true,
   flags = true,
+  political = 0,
 }) => {
   useFlagsLoaded();
   const current = useCurrentFrame();
@@ -362,6 +387,13 @@ export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; sho
 
         <path d={path(GRATICULE) ?? ""} fill="none" stroke="#ffffff" strokeOpacity={0.05} strokeWidth={1} />
 
+        {political > 0
+          ? COUNTRIES.map((c, i) => {
+              const d = path(c);
+              return d ? <path key={`pol-${i}`} d={d} fill={POLITICAL_COLOR[i]} opacity={political} /> : null;
+            })
+          : null}
+
         {COUNTRIES.map((c) => {
           const d = path(c);
           if (!d) return null;
@@ -386,8 +418,8 @@ export const Globe: React.FC<{ frame?: number; camera?: number; view?: View; sho
                 d={d}
                 fill="none"
                 stroke="#ffffff"
-                strokeOpacity={flash > 0 ? Math.max(0.3, flash) : lit > 0 ? 0.45 : 0.18}
-                strokeWidth={flash > 0 ? 3 : lit > 0 ? 1.2 : 0.7}
+                strokeOpacity={flash > 0 ? Math.max(0.3, flash) : lit > 0 ? 0.45 : political > 0 ? 0.55 : 0.18}
+                strokeWidth={flash > 0 ? 3 : lit > 0 ? 1.2 : political > 0 ? 1.6 : 0.7}
                 strokeLinejoin="round"
               />
             </g>
