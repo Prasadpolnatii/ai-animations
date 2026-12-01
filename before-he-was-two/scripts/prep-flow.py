@@ -28,6 +28,8 @@ CLIPS = {
     "pyramids": ("Great_Pyramids_of_Giza_sunrise", 291),
     "herodium": ("Herodium_fortress_at_night", 295),
 }
+# Veo's mark ("Veo", bottom right, about x 1020-1060, y 1878-1898), painted out of these files
+DELOGO = {"herodium": "delogo=x=1008:y=1866:w=66:h=44"}
 SHEPHERDS = ("Shepherds_sitting_by_campfire", 262)
 SRC_LEN = 7.85
 BURST_SRC = 3.05  # the light bursts here in the source clip
@@ -42,6 +44,8 @@ def uniform(shot: str, name: str, frames: int) -> None:
     dur = (frames + 6) / FPS
     rate = min(1.0, (SRC_LEN - 0.05) / dur)
     vf = f"setpts=PTS/{rate:.4f},{MI},trim=duration={dur:.3f},setpts=PTS-STARTPTS"
+    if shot in DELOGO:  # paint Veo's corner mark out of the file too (the 1.07x crop already hides it)
+        vf += f",{DELOGO[shot]}"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src(name), "-vf", vf, *ENC, os.path.join(OUT, f"{shot}.mp4")], check=True)
     print(f"{shot}: rate {rate:.3f}, {dur:.2f} s")
 
