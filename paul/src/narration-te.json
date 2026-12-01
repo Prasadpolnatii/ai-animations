@@ -9,18 +9,18 @@
  },
  "b01": {
   "from": 501,
-  "seconds": 3.308
+  "seconds": 5.191
  },
  "b02": {
   "from": 688,
-  "seconds": 10.712,
+  "seconds": 8.938,
   "boost": [
-   4.34,
-   7.88
+   3.37,
+   6.11
   ]
  },
  "b03": {
-  "from": 1016,
+  "from": 995,
   "seconds": 7.48
  },
  "b04": {
@@ -33,19 +33,19 @@
  },
  "b05": {
   "from": 1551,
-  "seconds": 4.785
+  "seconds": 6.493
  },
  "b06": {
   "from": 1779,
-  "seconds": 8.761
+  "seconds": 9.119
  },
  "b07": {
   "from": 2123,
-  "seconds": 6.853
+  "seconds": 7.049
  },
  "b08": {
   "from": 2411,
-  "seconds": 8.327
+  "seconds": 6.248
  },
  "b09": {
   "from": 2704,
@@ -65,11 +65,11 @@
  },
  "b12": {
   "from": 3796,
-  "seconds": 5.013
+  "seconds": 6.672
  },
  "b13": {
   "from": 4036,
-  "seconds": 12.479
+  "seconds": 10.894
  },
  "outro": {
   "from": 4427,

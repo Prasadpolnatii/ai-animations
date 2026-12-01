@@ -12,7 +12,8 @@ lifted) and src/narration-te.json (frame each line starts, its length, its whisp
 Line breaks: Whisper's Telugu word timings are too rough to cut on, so the breaks are chosen among
 the take's pauses: for each chunk, the set of pauses that best matches where each line should end
 (by its length in aksharas in SCRIPT-te.md, pause tags counted as time), preferring longer pauses.
-It prints every line's length and placement; listen to the result before mixing.
+It prints every line's length and placement. Check the lines (a phonetic Whisper pass per line,
+`--language hi`, reads Telugu well enough) and fix any wrong break with --cuts.
 """
 
 import json
@@ -154,7 +155,12 @@ def english_starts() -> dict[str, int]:
     return out
 
 
-def main(takes: list[str]) -> None:
+def snap(ps, t: float) -> float:
+    """The quietest point of the pause at (or nearest to) time t."""
+    return min(ps, key=lambda p: 0 if p[0] <= t <= p[1] else min(abs(t - p[0]), abs(t - p[1])))[2]
+
+
+def main(takes: list[str], manual: list[list[float]] | None = None) -> None:
     lines = lines_from_script()
     groups = CHUNKS if len(takes) == 3 else [16]
     if len(takes) not in (1, 3):
@@ -174,7 +180,12 @@ def main(takes: list[str]) -> None:
         speech_to = len(y) / sr - np.argmax(np.abs(y[::-1]) > 0.004) / sr
         expected = [speech_from + c * (speech_to - speech_from) for c in cum[:-1]]
         ps = [p for p in pauses(y, sr) if speech_from + 0.3 < p[2] < speech_to - 0.3]
-        cuts = [0.0] + (choose_breaks(ps, expected, dur) if count > 1 else []) + [dur]
+        if manual:
+            breaks = [snap(ps, t) for t in manual[takes.index(take)]]
+            assert len(breaks) == count - 1, f"{take}: need {count - 1} cut times, got {len(breaks)}"
+        else:
+            breaks = choose_breaks(ps, expected, dur) if count > 1 else []
+        cuts = [0.0] + breaks + [dur]
         for n in range(count):
             lid = IDS[k0 + n]
             seg, _ = trim(y[int(cuts[n] * sr) : int(cuts[n + 1] * sr)], sr)
@@ -220,4 +231,12 @@ def main(takes: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    # --cuts "7.0,15.4,20.6,29.9,37.7" "6.7,16.0,23.2,29.6" "12.7,21.5,28.3,39.6": set each chunk's line
+    # breaks by hand (seconds; each snaps to the quietest point of the pause there)
+    args = sys.argv[1:]
+    if "--cuts" in args:
+        i = args.index("--cuts")
+        takes, manual = args[:i], [[float(t) for t in c.split(",")] for c in args[i + 1 :]]
+        main(takes, manual)
+    else:
+        main(args)
