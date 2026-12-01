@@ -4,7 +4,7 @@ import { Paul } from "./Paul";
 import { StormTest } from "./StormTest";
 import { WreckTest } from "./WreckTest";
 import { LookTest } from "./LookTest";
-import { ChannelBanner, ThumbnailGlobe, ThumbnailGlobeS, ThumbnailWide } from "./ThumbnailGlobe";
+import { ChannelBanner, ChannelBannerLight, ThumbnailGlobe, ThumbnailGlobeS, ThumbnailWide } from "./ThumbnailGlobe";
 import { FPS, HEIGHT, TOTAL_FRAMES, WIDE, WIDTH } from "./timeline";
 
 export const RemotionRoot: React.FC = () => (
@@ -16,6 +16,7 @@ export const RemotionRoot: React.FC = () => (
         <>
           <Still id="ThumbnailWide" component={ThumbnailWide} width={1920} height={1080} />
           <Still id="ChannelBanner" component={ChannelBanner} width={1920} height={1080} />
+          <Still id="ChannelBannerLight" component={ChannelBannerLight} width={1920} height={1080} />
         </>
       ) : (
         <>

@@ -269,3 +269,58 @@ export const ChannelBanner: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// ---------- Channel banner, "Light from Jerusalem" (the whole channel, not one story) ----------
+// The Bible lands from Egypt and Sinai to Mesopotamia at night; the channel's cross stands on
+// Jerusalem and its light spreads over them. Same name and line; cross placed so it has air above
+// it in every crop.
+//   REMOTION_FORMAT=wide npx remotion still ChannelBannerLight out/channel-banner-light.png --scale=1.3333
+const L_VIEW: View = { lon: 39.6, lat: 29.4, radius: 3100 };
+export const ChannelBannerLight: React.FC = () => {
+  const proj = projectionForView(L_VIEW);
+  const [jx, jy] = proj(P.jerusalem as [number, number]) ?? [960, 450];
+  const rays = Array.from({ length: 18 }, (_, i) => {
+    const a = (i / 18) * Math.PI * 2 + 0.12;
+    const len = 1500;
+    const w = i % 2 ? 0.035 : 0.022;
+    return `${jx},${jy} ${jx + Math.cos(a - w) * len},${jy + Math.sin(a - w) * len} ${jx + Math.cos(a + w) * len},${jy + Math.sin(a + w) * len}`;
+  });
+  return (
+    <AbsoluteFill style={{ background: "#03050a" }}>
+      <AbsoluteFill style={{ filter: "saturate(0.85) brightness(0.8)" }}>
+        <Globe frame={0} view={L_VIEW} showLabels={false} veil={false} flags={false} />
+      </AbsoluteFill>
+      {/* the light: soft rays and a warm glow spreading from Jerusalem */}
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, mixBlendMode: "screen" }}>
+        <defs>
+          <radialGradient id="rayFade" cx={jx} cy={jy} r={1100} gradientUnits="userSpaceOnUse">
+            <stop offset={0} stopColor="#ffe9b8" stopOpacity={0.4} />
+            <stop offset={0.35} stopColor="#ffd27a" stopOpacity={0.1} />
+            <stop offset={1} stopColor="#ffd27a" stopOpacity={0} />
+          </radialGradient>
+        </defs>
+        {rays.map((r, i) => (
+          <polygon key={i} points={r} fill="url(#rayFade)" />
+        ))}
+      </svg>
+      <AbsoluteFill
+        style={{
+          mixBlendMode: "screen",
+          background: `radial-gradient(circle at ${jx}px ${jy}px, rgba(255,236,190,0.9) 0px, rgba(255,205,120,0.45) 70px, rgba(255,190,100,0.16) 260px, rgba(255,180,90,0) 620px)`,
+        }}
+      />
+      {/* edges fall to night; a soft band keeps the words clear */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 72% at 50% 50%, rgba(3,5,10,0) 35%, rgba(3,5,10,0.55) 78%, rgba(3,5,10,0.92) 100%)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(3,5,10,0) 44%, rgba(3,5,10,0.5) 51%, rgba(3,5,10,0.5) 62%, rgba(3,5,10,0) 70%)" }} />
+      {/* the cross, standing on Jerusalem */}
+      <svg width={52} height={70} viewBox="0 0 34 46" style={{ position: "absolute", left: jx - 26, top: jy - 52, filter: "drop-shadow(0 0 12px rgba(255,230,170,0.95)) drop-shadow(0 0 26px rgba(140,180,255,0.6))" }}>
+        <rect x={14} y={0} width={6} height={46} rx={2} fill="#ffffff" />
+        <rect x={2} y={12} width={30} height={6} rx={2} fill="#ffffff" />
+      </svg>
+      <div style={{ position: "absolute", left: 0, right: 0, top: jy + 40, textAlign: "center", fontFamily: heavy, textTransform: "uppercase" }}>
+        <div style={{ fontWeight: 900, fontSize: 92, lineHeight: 1, letterSpacing: 3, color: "#ffffff", textShadow: "0 4px 22px rgba(0,0,0,0.9)" }}>Called to Serve</div>
+        <div style={{ fontWeight: 800, fontSize: 38, letterSpacing: 8, marginTop: 16, color: GOLD, textShadow: "0 3px 14px rgba(0,0,0,0.9)" }}>Bible stories on the map</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
