@@ -397,7 +397,7 @@ const Rig: React.FC<{ cam: Cam; wideFov: number; tallFov: number }> = ({ cam, wi
   return null;
 };
 
-const Grain: React.FC<{ frame: number; opacity: number }> = ({ frame, opacity }) => (
+export const Grain: React.FC<{ frame: number; opacity: number }> = ({ frame, opacity }) => (
   <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, mixBlendMode: "overlay", opacity }}>
     <filter id={`grain-${frame % 7}`}>
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={frame} stitchTiles="stitch" />

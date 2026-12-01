@@ -104,7 +104,9 @@ const BEDS: Record<string, [string, number][]> = {
   house: [["amb/fire-camp", 0.07]],
   shepherds: [["amb/night-crickets", 0.16], ["amb/fire-camp", 0.22]],
   caravan: [["amb/wind-open", 0.22]],
+  temple: [["amb/forest-morning", 0.14], ["amb/wind-open", 0.08]],
   herodium: [["amb/night-crickets", 0.18], ["amb/fire-camp", 0.08]],
+  order: [["amb/night-crickets", 0.14], ["amb/wind-open", 0.1]],
   gifts: [["amb/fire-camp", 0.1]],
   flight: [["amb/night-crickets", 0.15], ["amb/wind-open", 0.14]],
   pyramids: [["amb/forest-morning", 0.12], ["amb/wind-open", 0.1]],
@@ -130,6 +132,11 @@ const ShotSfx: React.FC = () => {
       <Sfx file="sfx/light-swell" from={blaze - Math.round(1.55 * FPS)} volume={0.28} />
       <Sfx file="sfx/light-gong" from={blaze} volume={0.22} frames={Math.round(5 * FPS)} />
       <Sfx file="amb/owl-hoot" from={shot("herodium").from + 70} volume={0.14} />
+      {/* the doves flying in past the lens (Temple), Herod's anger (a drum), an owl over the town */}
+      <Sfx file="sfx/wings" from={markFrame("b05", "their") + 4} volume={0.3} />
+      <Sfx file="sfx/wings" from={markFrame("b05", "their") + 16} volume={0.2} />
+      <Sfx file="sfx/drum" from={markFrame("b10", "furious") - 2} volume={0.34} />
+      <Sfx file="amb/owl-hoot" from={markFrame("b10", "but") - 20} volume={0.1} />
     </>
   );
 };
@@ -151,7 +158,7 @@ export const MapSfx: React.FC = () => (
   <>
     <ShotSfx />
     <Sfx file="sfx/dive-whoosh" from={0} volume={0.18} />
-    {SCHEDULE.filter((b) => b.journey).map((b, i) => {
+    {SCHEDULE.filter((b) => b.journey && !b.shot).map((b, i) => {
       const fl = FLIGHTS[i % FLIGHTS.length];
       return <Sfx key={b.id} file={fl.file} from={Math.round(b.arrive - (fl.peak + 0.08) * FPS)} volume={fl.volume} />;
     })}

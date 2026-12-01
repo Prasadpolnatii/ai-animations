@@ -30,10 +30,12 @@ const Vignette: React.FC = () => (
 // `box`: the picture's rows inside the clip (the flight clip came letterboxed). The picture is
 // scaled to fill the frame, and never less than CROP.
 // `scrim`: a dark gradient at the top, so the header stays crisp over a bright sky
-const Scrim: React.FC = () => (
-  <AbsoluteFill style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0) 30%)" }} />
+const Scrim: React.FC<{ strong?: boolean }> = ({ strong }) => (
+  <AbsoluteFill
+    style={{ background: strong ? "linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 20%, rgba(0,0,0,0) 34%)" : "linear-gradient(to bottom, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0) 30%)" }}
+  />
 );
-const FlowClip: React.FC<{ file: string; box?: [number, number]; scrim?: boolean; overlay?: (t: number, map: Map) => React.ReactNode }> = ({
+const FlowClip: React.FC<{ file: string; box?: [number, number]; scrim?: boolean | "strong"; overlay?: (t: number, map: Map) => React.ReactNode }> = ({
   file,
   box = [0, CLIP_H],
   scrim = false,
@@ -62,7 +64,7 @@ const FlowClip: React.FC<{ file: string; box?: [number, number]; scrim?: boolean
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
         {el}
         <Vignette />
-        {scrim ? <Scrim /> : null}
+        {scrim ? <Scrim strong={scrim === "strong"} /> : null}
         {overlay ? overlay(t, map) : null}
       </AbsoluteFill>
     );
@@ -77,7 +79,7 @@ const FlowClip: React.FC<{ file: string; box?: [number, number]; scrim?: boolean
         {col.el}
       </div>
       <Vignette />
-      {scrim ? <Scrim /> : null}
+      {scrim ? <Scrim strong={scrim === "strong"} /> : null}
       {overlay ? overlay(t, col.map) : null}
     </AbsoluteFill>
   );
@@ -93,6 +95,20 @@ export const DuskFlow: React.FC = () => <FlowClip file="dusk.mp4" />;
 export const ShepherdsFlow: React.FC = () => <FlowClip file="shepherds.mp4" scrim />;
 export const FlightFlow: React.FC = () => <FlowClip file="flight.mp4" box={[152, 1618]} />;
 export const PyramidsFlow: React.FC = () => <FlowClip file="pyramids.mp4" scrim />;
+
+// Matthew 2:3-8: the Herodium at night (Veo: "Herodium fortress at night"), its own audio muted like
+// every Flow clip. The summit fortress holds near clip (550, 535) as the camera climbs the walls;
+// its pin hangs below it, clear of the card. The moon sits under the card's text: a stronger scrim.
+export const HerodiumFlow: React.FC = () => (
+  <FlowClip
+    file="herodium.mp4"
+    scrim="strong"
+    overlay={(t, map) => {
+      const p = map(550, 540);
+      return <PinLabel x={p.x} y={p.y} text="The Herodium" t={t} at={at("b08", "herodium", 5.62)} until={9.3} dy={170} />;
+    }}
+  />
+);
 
 // Matthew 2:11: each gift labelled as it is named (positions tracked in the retimed clip)
 const GIFTS: { text: string; word: string; fb: number; a: [number, number, number]; b: [number, number, number]; dx: number; dy: number }[] = [

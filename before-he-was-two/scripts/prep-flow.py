@@ -26,6 +26,7 @@ CLIPS = {
     "gifts": ("Gold_coins_and_incense_lamps", 278),
     "flight": ("Travelers_and_donkey_walking_desert", 281),
     "pyramids": ("Great_Pyramids_of_Giza_sunrise", 291),
+    "herodium": ("Herodium_fortress_at_night", 295),
 }
 SHEPHERDS = ("Shepherds_sitting_by_campfire", 262)
 SRC_LEN = 7.85

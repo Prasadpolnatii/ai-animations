@@ -1,19 +1,33 @@
 # Handoff: "Before He Was Two: Jesus' First 1,000 km" (continue here)
 
 Channel **Called to Serve** (@CalledtoServe_18 YouTube + Instagram): Christian history on a satellite map.
-Repo `prasadpolnatii/ai-animations`, work branch **`ccr-408ad146-5lse4x`** (commit + push there; no PRs
+Repo `prasadpolnatii/ai-animations`, work branch **`ccr-becfc49e-6levas`** (was `ccr-408ad146-5lse4x`) (commit + push there; no PRs
 unless asked). Project folder: `before-he-was-two/`. Also read the repo-root `HANDOFF.md` and the
 `calledtoserve-style` skill for the channel's house rules.
 
 ## Status (Dec 1 2026)
 
-- **Preview 3 sent** (`out/bhwt-preview3-540x960.mp4`, 2:43, 9:16, −15.0 LUFS, TP −1.3 dBFS, 0 label
-  overlaps). **Waiting for the user's notes / approval.** Preview 2 (Flow shots, music, mix) was approved.
-- Last commit: `8e651f7` (3D map + preview-2 fixes). All work is pushed.
+- **Preview 4** (`out/bhwt-preview4-540x960.mp4`) applies the user's preview-3 notes:
+  - 0:50–0:59 (Temple, b05) was narration over a static map (9 km is ~30 px at the max zoom):
+    now a painted 2D shot `src/shots/Temple.tsx` — the family walks the road up to Herod's Temple,
+    "The Temple" pin, two turtledoves fly in on "two birds", the lamb they couldn't afford appears
+    as a dashed outline on "lamb". Wings SFX (earshot `wings/flap` → `public/audio/sfx/wings.wav`).
+  - 1:14–1:23 (Herodium, b08): the user's Veo clip `Herodium_fortress_at_night` replaces the 3D
+    shot (`HerodiumFlow` in Flow.tsx, muted like every Flow clip, strong top scrim because the moon
+    sits under the card, "The Herodium" pin below the fortress). Retimed by `scripts/prep-flow.py`.
+  - 1:33–1:45 ("Herod was furious", b10): painted night shot `src/shots/Order.tsx` — the Herodium
+    flares red (drum hit, earshot `bass_drum/orchestral` → `sfx/drum.wav`), torches march down the
+    road, a red dashed ring = "Bethlehem and all its vicinity", one window glows gold on "But Joseph
+    had been warned", their lantern leaves on "They left that night" with a coral dashed trail (the
+    Egypt route colour). No violence shown; the town's lights go out only after the family is gone.
+  - Shared 2D stage helpers: `src/shots/stage.tsx` (2400×1920 scene units, 9:16 and 16:9 slices).
+  - Word marks for b05, b08, b10 added to `src/narration.json` (Whisper small).
+- Waiting for the user's notes on preview 4. The 3D Herodium (`Herodium.tsx`) is kept but unused.
+- Work branch in this session: `ccr-becfc49e-6levas` (holds all of `ccr-408ad146-5lse4x` plus this).
 
 ## Next steps (in order, each only after the user approves the previous)
 
-1. Apply any notes on preview 3, re-render the 9:16 half-res preview, send.
+1. Apply any notes on preview 4, re-render the 9:16 half-res preview, send.
 2. 16:9 half-res preview (`REMOTION_FORMAT=wide`) — the Flow clips are 9:16, so in 16:9 they stand
    in a centred column over a blurred copy. Suggest the user make 16:9 Veo versions for the YouTube
    flagship (I already pushed back on this once; offer, don't insist).

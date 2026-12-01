@@ -170,6 +170,7 @@ export const BEATS: Beat[] = [
     route: [{ j: 0, stops: ["bethlehem", "jerusalem", "bethlehem"] }],
     journey: 70,
     places: [place("Jerusalem", "jerusalem", "right"), place("Bethlehem", "bethlehem", "left")],
+    shot: "temple",
   },
   {
     id: "magi",
@@ -227,6 +228,7 @@ export const BEATS: Beat[] = [
     age: "Under 2",
     dim: true,
     places: [place("Bethlehem", "bethlehem", "left")],
+    shot: "order",
   },
   {
     id: "flight",
