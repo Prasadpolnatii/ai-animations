@@ -39,7 +39,7 @@ export type Fire = { at: LonLat; from: number; to: number };
 export type Stat = { from: number; to: number; rollFrom: number; rollTo: number; value: number; label: string; source: string; ratioAt: number; ratio: number; ratioText: string };
 // A cinematic shot (SHOTS.md): a Veo clip (public/footage, muted, cropped 1.07x to remove the Veo mark)
 // or one of our 3D renders, over the map. srcStart: seconds into the source; rate: playback speed.
-export type Clip = { id: string; file: string; from: number; to: number; srcStart: number; rate?: number; zoom?: number };
+export type Clip = { id: string; file: string; from: number; to: number; srcStart: number; rate?: number; zoom?: number; origin?: string };
 
 const s = (sec: number) => Math.round(sec * FPS);
 const toPts = (stops: (Stop | LonLat)[], mode: Mode = "land"): Pt[] =>
@@ -567,12 +567,12 @@ ROUTES.push({
 });
 
 CAPTIONS.push(
-  { from: cue("S8", "64", 1, -0.2), to: cue("S8", "perpetua", 1, -0.4), tags: ["HISTORY"], title: "NERO BLAMES THE CHRISTIANS · AD 64", source: "Tacitus, Annals 15.44", icon: "flame" },
+  { from: cue("S8", "64", 1, -0.2), to: cue("S8", "203", 1, -0.5), tags: ["HISTORY"], title: "NERO BLAMES THE CHRISTIANS · AD 64", source: "Tacitus, Annals 15.44", icon: "flame" },
   { from: cue("S8", "perpetua", 1, 0.2), to: lineEnd("S8") + s(0.3), tags: ["HISTORY"], title: "PERPETUA · CARTHAGE, AD 203", source: "The Passion of Perpetua and Felicity: her prison diary, in her own words", icon: "letter" },
   { from: cue("S10", "armenia", 1, -0.1), to: lineEnd("S10") + s(0.2), tags: ["HISTORY"], title: "ARMENIA · c. 301–314", source: "King Tiridates III is baptised; the exact year is debated", icon: "crown" },
   { from: cue("S11", "312", 1, -0.1), to: cue("S11", "313", 1, -0.4), tags: ["HISTORY"], title: "THE MILVIAN BRIDGE · AD 312", source: "Lactantius, On the Deaths of the Persecutors 44", icon: "cross" },
   { from: cue("S11", "313", 1, -0.2), to: lineEnd("S11") + s(0.5), tags: ["HISTORY"], title: "MILAN · AD 313", source: "Lactantius, On the Deaths of the Persecutors 48: freedom of worship", icon: "scroll" },
-  { from: cue("S12", "nicaea", 1, -0.1), to: NICAEA_TO, tags: ["HISTORY"], title: "THE COUNCIL OF NICAEA · AD 325", source: "Eusebius, Life of Constantine 3.7–8 · the lines' starting points are illustrative", icon: "scroll" },
+  { from: cue("S12", "nicaea", 1, -0.1), to: cue("S12", "creed", 1, -0.4), tags: ["HISTORY"], title: "THE COUNCIL OF NICAEA · AD 325", source: "Eusebius, Life of Constantine 3.7–8 · the lines' starting points are illustrative", icon: "scroll" },
   { from: cue("S14", "380", 1, -0.2), to: lineEnd("S14") + s(0.6), tags: ["HISTORY"], title: "THEODOSIUS · AD 380", source: "Theodosian Code 16.1.2: the faith of Nicaea for all his peoples", icon: "scroll" },
 );
 YEARS.push(
@@ -611,6 +611,52 @@ SFX.push(
   { file: "sfx/light-swell", f: cue("S14", "empire", 1, -0.6), volume: 0.14 },
   { file: "sfx/boom-1", f: cue("S14", "stay", 1, -0.1), volume: 0.12 },
 );
+// Ezana's coins (S13), the real objects: the early gold coin with the crescent and disc (British
+// Museum 1989,0518.41, c. 300-340) fills the frame; on "cross" it slides left and a later coin of
+// Ezana (both faces) comes in, the crosses of its legend ringed one by one (top, bottom, sides)
+const EZ0 = cue("S13", "coins", 1, -0.3);
+const EZ1 = lineEnd("S13") + s(0.4);
+const EZX = cue("S13", "cross", 1, -0.1);
+const CNG_CROSSES: [number, number][] = [[0.246, 0.158], [0.283, 0.866], [0.077, 0.534], [0.447, 0.46], [0.685, 0.176], [0.546, 0.522], [0.755, 0.874], [0.933, 0.55]];
+EVIDENCE.push({
+  id: "ezana",
+  from: EZ0,
+  to: EZ1,
+  tags: ["ARCHAEOLOGY"],
+  title: "EZANA'S GOLD COINS",
+  source: "Before: the crescent and disc · after: the cross · c. 340",
+  plates: [
+    {
+      file: "evidence/ezana-bm-1989-0518-41.png",
+      size: [650, 650],
+      from: EZ0,
+      to: EZ1,
+      boxes: [
+        { f: EZ0, rect: [560, 90, 800, 760] },
+        { f: EZX + s(0.5), dur: 26, rect: [100, 250, 500, 500] },
+      ],
+      focus: [0.46, 0.2],
+      zoom: [1, 1.04],
+      marks: [{ kind: "ring", f: cue("S13", "crescent", 1, -0.15), at: [0.46, 0.13], r: 0.12, label: "CRESCENT AND DISC", labelAt: [0.46, -0.012] }],
+      credit: "British Museum 1989,0518.41, c. 300–340 · photo CC BY-SA 4.0",
+    },
+    {
+      file: "evidence/ezana-cng-330-360.png",
+      size: [1656, 852],
+      from: EZX,
+      to: EZ1,
+      boxes: [{ f: EZX, rect: [680, 190, 1160, 640] }],
+      zoom: [1, 1.03],
+      marks: CNG_CROSSES.map((at, k) => ({ kind: "ring" as const, f: EZX + s(0.5) + k * 4, at, r: 0.034, ...(k === 0 ? { label: "THE CROSS · c. 330–360", labelAt: [0.5, -0.04] as [number, number] } : {}) })),
+      credit: "Classical Numismatic Group, c. 330–360 · photo CC BY-SA 3.0",
+    },
+  ],
+});
+// Nicaea (shot 5, regenerated): travellers arriving at the lakeside city, after the lines converge.
+// A 1.6x crop anchored at the bottom keeps a later tower and dome on the skyline out of frame.
+CLIPS.push({ id: "nicaea", file: "footage/05-nicaea-v2.mp4", from: cue("S12", "creed", 1, -0.4), to: lineEnd("S12") + s(1.6), srcStart: 2.6, zoom: 1.6, origin: "50% 100%" });
+SFX.push({ file: "sfx/surf", f: cue("S12", "creed", 1, -0.5), volume: 0.08 });
+
 // Perpetua's cell (shot 4): a lamp and a hand writing, held through "You can still read it"
 CLIPS.push({ id: "perpetua", file: "footage/04-perpetua.mp4", from: cue("S8", "perpetua", 1, -0.3), to: lineEnd("S8") + s(0.5), srcStart: 0.3 });
 SFX.push({ file: "sfx/fire", f: cue("S8", "perpetua", 1, -0.2), volume: 0.06 });

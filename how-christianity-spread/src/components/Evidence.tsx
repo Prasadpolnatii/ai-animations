@@ -90,7 +90,7 @@ const PlateView: React.FC<{ p: Plate; frame: number; fadeIn: number; fadeOut: nu
   const fy = y + (p.focus?.[1] ?? 0.5) * h * k;
   return (
     <div style={{ position: "absolute", inset: 0, opacity: Math.min(i, o), filter: `blur(${(1 - i) * 10}px)`, transform: `scale(${push})`, transformOrigin: `${fx}px ${fy}px` }}>
-      <Img src={staticFile(p.file)} style={{ position: "absolute", left: x, top: y, width: w * k, height: h * k }} />
+      <Img src={staticFile(p.file)} style={{ position: "absolute", left: x, top: y, width: w * k, height: h * k, filter: p.fit === "photo" ? undefined : "drop-shadow(0 24px 40px rgba(0,0,0,0.75)) drop-shadow(0 0 60px rgba(255,201,60,0.12))" }} />
       <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         {(p.marks ?? []).map((m, n) => (
           <MarkView key={n} m={m} frame={frame} x={x} y={y} W={w * k} H={h * k} />
@@ -106,7 +106,7 @@ const EvidenceView: React.FC<{ e: EvidenceT; frame: number }> = ({ e, frame }) =
   const lt = interpolate(frame, [e.from + 8, e.from + 22], [0, 1], { ...clamp, easing: cardIn });
   const ltOut = interpolate(frame, [e.to - 9, e.to], [1, 0], clamp);
   const ltOp = Math.min(lt, ltOut);
-  const credit = e.plates.find((p) => frame >= p.from && frame <= p.to)?.credit ?? e.plates[0].credit;
+  const credit = e.plates.filter((p) => frame >= p.from && frame <= p.to).map((p) => p.credit).join("   ·   ");
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       {/* the room: near-black with a soft pool of light where the object sits */}

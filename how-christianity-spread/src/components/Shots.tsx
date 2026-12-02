@@ -17,7 +17,7 @@ const ClipView: React.FC<{ c: Clip }> = ({ c }) => {
   const zoom = (c.zoom ?? 1.07) * (1 + 0.025 * (frame / dur));
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "50% 50%" }}>
+      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: c.origin ?? "50% 50%" }}>
         <OffthreadVideo src={staticFile(c.file)} startFrom={Math.round(c.srcStart * FPS)} playbackRate={c.rate ?? 1} muted style={{ width: "100%", height: "100%" }} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,0.5) 100%)" }} />
