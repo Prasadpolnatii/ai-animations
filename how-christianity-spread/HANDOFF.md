@@ -1,53 +1,135 @@
 # Handoff: "To the Ends of the Earth: How Christianity Spread Across the World" (16:9)
 
-Channel **Called to Serve**. Repo `prasadpolnatii/ai-animations`, branch `ccr-becfc49e-6levas`.
-Read `BLUEPRINT.md` (approved plan, scene by scene) and `SCRIPT.md` (approved narration with sources).
+Channel **Called to Serve**. Repo `prasadpolnatii/ai-animations`, branch `ccr-becfc49e-6levas` (push only
+there; no PRs unless asked). Project folder: `how-christianity-spread/`.
 
-## Status (Dec 2 2026, later)
+**Current docs:** `SCRIPT.md` (v2, approved: 38 scenes S1–S38, the narration with sources and hook map) and
+`SHOTS.md` (approved: 12 cinematic shots, the Veo prompts, the review of the delivered clips).
+`BLUEPRINT.md` is the approved v1 visual plan, still on **v1 scene numbers (S1–S44)**: use it for ideas (hero
+cards, regions, icons per scene), and take scene numbers from SCRIPT.md.
 
-- **Script v2 approved** (`SCRIPT.md`, 38 scenes, 69 hook moments; v1 kept as `SCRIPT-v1.md`, its takes in
-  `audio/takes-v1/`). **Shot plan approved** (`SHOTS.md`: 12 cinematic shots, 9 Veo prompts for the user,
-  3 built in 3D).
-- v2 takes recorded (10:24 of speech) and split into S1–S38 (`public/audio/vo`, `src/narration.json`).
-  Whisper artefacts checked ("country" in S28, "kingdom" in S24 are 0.04–0.16 s ghosts, not words).
-- Chapter I re-cued to v2, with the cold-open teaser (the globe whips to Ireland, Rome, Xi'an and Kongo as
-  each mystery is named). **BLUEPRINT.md still has v1 scene numbers: SHOTS.md + SCRIPT.md are current.**
-- 3D ocean shots built (`src/sea/`: Jonah's sea with sunrise/night moods, `Caravel.tsx` with caravel and
-  square rigs): compositions `Shot-Atlantic`, `Shot-Crossing`. Preview `out/ete-ocean-shots-960x540.mp4`.
-- 10 Veo clips in `public/footage/` (review in SHOTS.md: 05 Nicaea and 09a Constantinople to regenerate).
-- Score: 6 Google Flow Music cues (`public/audio/music/cue1..6.flac`, one per chapter; cue 1 also covers the
-  cold open, cue 6 the outro, aligned so its ending lands on the last frame). `Score` in
-  `components/Soundtrack.tsx`: 2.5 s equal-power crossfades at each chapter card, 13 dB under the voice
-  (measured LUFS per cue), lifting 11 dB in the pauses.
-- Cold open: a far Earth pushes in onto Jerusalem on "one city", then pulls back for "Today, 2.3 billion".
-- Chapter I v3 preview sent (`out/ete-ch1-v3-preview-960x540.mp4`).
-- Chapter II built (S8–S14) and previewed (`out/ete-ch2-preview-960x540.mp4`): Rome/Carthage, the Perpetua
-  shot, the Dura-Europos and Ezana hero cards, Armenia and Aksum lifts, the empire red → ivory (313) → gold
-  (380), Nicaea's ~280 converging lines, the 395 seam foreshadowed. No Nicaea Veo shot until 05 is
-  regenerated. Next: Chapter III (S15–S18).
+## Status (Dec 2 2026)
+
+| Part | Scenes | Status |
+| --- | --- | --- |
+| Cold Open + I · Jerusalem | S1–S7 | ✅ built, previewed with music (`out/ete-ch1-v3-preview-960x540.mp4`) |
+| II · The Empire (AD 64–380) | S8–S14 | ✅ built, previewed (`out/ete-ch2-preview-960x540.mp4`); waiting for the user's notes |
+| III · Beyond the Frontiers (376–597) | S15–S18 | **next** |
+| IV · Crescent, Crown and Cross (635–1453) | S19–S25 | to build |
+| V · New Worlds (1480s–1663) | S26–S32 | to build |
+| VI · To the Ends of the Earth (1730s–today) + outro | S33–S38 | to build |
+
+`out/` is git-ignored: previews live only in the container (they were all sent to the user).
+
+Done so far:
+- The v2 takes (10:24 of speech) are split into S1–S38 (`public/audio/vo/`, `src/narration.json`).
+- Score: 6 Google Flow Music cues, `public/audio/music/cue1..6.flac` (FLAC, from the user's Drive), one per
+  chapter (cue 1 = cold open + I, cue 6 = VI + outro). `Score` in `src/components/Soundtrack.tsx`:
+  - 2.5 s equal-power crossfades starting 3 frames into each chapter card;
+  - each cue 13 dB under the voice (−19.2 LUFS voice; cue LUFS measured and stored in `CUES`), rising
+    `LIFT` = 11 dB in the pauses;
+  - cue 6 is trimmed so its own ending lands on the last frame.
+- 3D ocean shots (`src/sea/`, compositions `Shot-Atlantic` and `Shot-Crossing`, 300 frames each, preview
+  sent) are not yet rendered as files or placed in the film: they go at S26–S27 and S29.
+- 10 Veo clips are in `public/footage/` (1920×1080, 24 fps, 7.85 s). Used so far: 02 Pentecost (S4),
+  03 Paul's ship (after S6), 04 Perpetua (S8).
+
+## Waiting on the user
+
+- Notes on the Chapter I v3 and Chapter II previews.
+- Regenerated Veo **05 Nicaea** and **09a Constantinople** (stricter prompts at the end of SHOTS.md: both
+  had anachronistic minarets and domes). Until then Nicaea is map lines only. **09b Hagia Sophia** is usable
+  with a 1.4× crop (`zoom: 1.4` on the clip).
+
+## Next: what each remaining chapter uses (SHOTS.md and BLUEPRINT.md)
+
+- **III (S15–S18):**
+  - 06 Danube clip (S15–S16, "the borders did not hold");
+  - 07 Patrick clip (S17, pays off the cold-open "former slave" teaser);
+  - the Codex Argenteus and Patrick's Confessio hero cards, Gothic lands, Jerome / Bethlehem;
+  - the empire splitting in 395 (the seam is already foreshadowed at the end of S14).
+- **IV (S19–S25):**
+  - 08 Xi'an Stele clip (S19, pays off the "stone slab" teaser);
+  - the Silk Road glide, Church of the East dots, Islamic rule overlays;
+  - the S24 montage (Jelling, Poland 966, Kyiv 988, Iceland, Hungary);
+  - 09a/09b for Constantinople 1453 (S25: the biggest held moment).
+- **V (S26–S32):**
+  - PAD already holds a 3.2 s breath after 1453, then the card, then 2 s for the caravel;
+  - render `Shot-Atlantic` (S26–S27) and `Shot-Crossing` (S29, PAD S30 holds 3.6 s after it) to mp4 at
+    full res and place them as CLIPS;
+  - Kongo / Afonso's letters (pays off the "king who begged" teaser), Tordesillas, the Americas.
+- **VI (S33–S38):**
+  - 12 Mosi-oa-Tunya clip (S34), Carey / Serampore, the Eliot Bible;
+  - the "est. Christians" HUD line from 1910;
+  - outro: back to space with every route glowing.
 
 ## Rules (the user's)
 
-- Verified facts only: every on-screen claim tagged SCRIPTURE or HISTORY, with its source; no traditions.
-- Half-res preview before any final; finals only on the user's go-ahead.
-- Master −15 LUFS, true peak ≤ −1.5 dBTP (`TP=-1.9 LIMIT=0.75 bash scripts/master.sh in out`).
-- Hero visuals are all built in Remotion (no Google Flow images). Hard chapters: symbolic icons only.
-- The "est. Christians" line only from 1910 (Pew); before that it is hidden (S1 shows 2020).
+- **Verified facts only** (Scripture or documented history/archaeology); no traditions or legends (e.g. no
+  Constantine vision). Every on-screen claim is tagged SCRIPTURE / HISTORY / ARCHAEOLOGY with its source.
+  Anything illustrative is labelled so (approximate borders, "lines illustrative", "schematic").
+- No faces of Jesus or the apostles. Hard chapters (persecution, conquest, slave trade) are shown
+  symbolically.
+- All hero visuals are built in Remotion (no generated images). Veo clips are muted, cropped 1.07×
+  (removes the Veo mark), with our own SFX.
+- The "est. Christians" HUD line is shown only from 1910 (Pew); S1 shows 2020.
+- Half-res preview of each chapter before moving on; **finals only on the user's go-ahead** (then: 1080p
+  master, 4K upscale `scripts/upscale-4k.sh`, cover, PUBLISH.md with "altered/synthetic content" ticked).
+- Master −15 LUFS, true peak ≤ −1.5 dBTP: `TP=-1.9 LIMIT=0.75 bash scripts/master.sh in.mp4 out.mp4`.
+- User preference: software engineer in React. Keep the user's email private.
+
+## Timeline facts (30 fps)
+
+- **Chapter cards** (frames): I 1445 · II 3992 · III 7061 · IV 9175 · V 13063 · VI 16800.
+- **Total:** 20091 frames (11:10).
+- Preview ranges used so far:
+  - Ch I: `--frames=0-4070`;
+  - Ch II: `--frames=3930-7110`;
+  - Ch III would be about `7000-9250`.
 
 ## How it's built
 
-- Remotion 4.0.547. Browser: `export REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell`.
-- Narration: `~/.shorts-skill/bin/python -I audio/words.py audio/takes/{A,B,C,D}.wav` (faster-whisper,
-  VAD on, no carry-over: it skipped words without), `~/.audio-venv/bin/python -I audio/gaps.py` (no
-  untranscribed speech), `~/.audio-venv/bin/python -I audio/split_vo.py` (one hand-set cut: `CUT`).
-- `src/timeline.ts`: line starts (`PAD` adds chapter cards and breaths), `cue(line, word)`, the camera
-  (Hermite keys), chapters. `src/tilt.ts`: 3D tilt windows. `src/scenes.ts`: every event (camera keys,
-  tilts, territories, lifts, routes, pins, dots, pulses, captions, hero cards, years, SFX).
-- `src/components/MapLayer.tsx` (satellite globe + data layers, `LiftedRegion`), `Overlays.tsx` (HUD,
-  captions with evidence chips, icons, chapter and scripture cards), `Heroes.tsx` (animated hero cards).
-- Territories: `node scripts/build-regions.mjs` → `src/regions.json` (approximate, clipped to the coast).
-  Paul's route: `src/paul-route.json`, exported from `paul/src/data.ts`.
-- Preview of a range: `npx remotion render EndsOfTheEarth out/x-raw.mp4 --frames=0-3460 --scale=0.5 --concurrency=4 --gl=angle`
-  (~3.5 min for 2 minutes). Stills: `node scripts/stills.mjs EndsOfTheEarth 0.5 <dir> <frames…>`.
-- The sandbox blocks pewresearch.org, Wikipedia and Our World in Data; web facts were checked with the
-  WebSearch tool. The user's Google Drive is connected through Composio (read access).
+**Environment**
+- Remotion 4.0.547. Run `export REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell` first.
+- Preview: `npx remotion render EndsOfTheEarth out/x-raw.mp4 --frames=A-B --scale=0.5 --concurrency=4 --gl=angle`. About 4 min per 2 minutes of film. An audio-only render (`--codec=wav`) is slower, about 8 min.
+- Stills: `node scripts/stills.mjs EndsOfTheEarth 0.5 <dir> <frames…>`. To get frame numbers, write a tsx script that imports `cue`/`lineEnd` from `src/timeline` and run it with `npx -y tsx`.
+
+**`src/timeline.ts`**
+- `PAD` adds the chapter cards and breaths before a line.
+- `cue(line, word, n, offsetSec)` gives the frame a word is spoken. Words are as Whisper heard them (numbers as digits, e.g. `cue("S8","64")`). An unknown word throws.
+- Also: `lineStart` / `lineEnd`, `CHAPTERS`, and the Hermite camera (`viewAt`).
+
+**`src/scenes.ts`: every event, chapter by chapter**
+- Ch I fills the arrays: CAMS, TILTS, OVERLAYS, LIFTS, ROUTES, ARCS, PINS, PULSES, DOTS, MAP_PILLS, CAPTIONS, HEROES, YEARS, EST, SFX, CLIPS.
+- **Each later chapter is a block that `.push()`es into those arrays** (see the `II · The Empire` block). Add Ch III as a new block before `setCameraKeys(cams)`.
+- The camera: a `View` is `{lon, lat, radius}`, where radius is the globe radius in px (~1200 shows the whole Mediterranean; 3500+ is a region).
+- Arc options: `thin` (hairline crowd, used for Nicaea) and `dur`.
+- Overlay options: `stroke` and `labels` windows.
+- Hero ids: `pentecost | paul | dura | ezana`.
+- Icons: cross, water, letter, scroll, chain, flame, crown, house, coin.
+
+**Components**
+- `MapLayer.tsx`: the satellite globe and its layers (`GLOBE_CX` 1180, so the left side is free for hero cards).
+- `Overlays.tsx`: HUD, captions, chips, icons, chapter and scripture cards.
+- `Heroes.tsx`: hero cards. Add art to `ART_FOR`. Each card is 420 px, at top-left.
+- `Shots.tsx`: the Veo / 3D clips.
+- `Soundtrack.tsx`: Narration, SFX, Score.
+
+**Regions and data**
+- Regions: `node scripts/build-regions.mjs` → `src/regions.json`. Current regions: Judea, RomanEmpire (AD 30), RomanEmpire4c (64–380: + Britain and Mauretania, − Dacia), Bithynia, Kush, Armenia, Aksum. All are approximate and clipped to the coastline.
+- Places: `P` in `src/data.ts`. Colours: `C`.
+- SFX bank: `public/audio/sfx/*.wav` (flight-1..4, rise, bloom-minor/major, light-swell, light-gong, fire, surf, boom-1..3, wings, …). Use `earshot` to make new ones.
+
+**Audio pipeline**
+- `~/.shorts-skill/bin/python -I audio/words.py` → `~/.audio-venv/bin/python -I audio/gaps.py` → `~/.audio-venv/bin/python -I audio/split_vo.py`.
+
+**Network and outside services**
+- Facts are checked with WebSearch: the sandbox blocks Wikipedia, Pew and OWID.
+- Google Drive is read through Composio (account alias `drive-read`). drive.google.com itself is blocked, so files are downloaded via GOOGLEDRIVE_DOWNLOAD_FILE and then curl on the signed URL.
+
+## Gotchas
+
+- Don't reformat `src/narration.json` with json.dump; make targeted edits.
+- Veo clips are 24 fps: retime by baking (minterpolate), not with playbackRate.
+- Keep downloaded files in their own folder; run any Python that reads them with `-I`.
+- Commits end with the Co-Authored-By / Claude-Session lines; no model names in commits or docs.
