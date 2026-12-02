@@ -34,6 +34,16 @@ export const P = {
   crete: [24.9, 35.2],
   arabia: [36.0, 29.6], // Nabataean Arabia
   // Bithynia and Pontus (Pliny, c. 112)
+  // Chapter II
+  carthage: [10.32, 36.85],
+  dura: [40.73, 34.75], // Dura-Europos, on the Euphrates
+  vagharshapat: [44.29, 40.16], // the Armenian royal city
+  milvian: [12.467, 41.936], // the Milvian Bridge, north of Rome
+  milan: [9.19, 45.46],
+  aksum: [38.72, 14.13],
+  thessalonica: [22.94, 40.64], // where the edict of 380 was issued
+  cordoba: [-4.78, 37.88], // Hosius of Córdoba, at Nicaea
+  ctesiphon: [44.58, 33.09], // Seleucia-Ctesiphon: "Persia"
   nicomedia: [29.92, 40.77],
   nicaea: [29.72, 40.43],
   prusa: [29.06, 40.18],

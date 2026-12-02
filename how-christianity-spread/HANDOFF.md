@@ -20,7 +20,11 @@ Read `BLUEPRINT.md` (approved plan, scene by scene) and `SCRIPT.md` (approved na
   `components/Soundtrack.tsx`: 2.5 s equal-power crossfades at each chapter card, 13 dB under the voice
   (measured LUFS per cue), lifting 11 dB in the pauses.
 - Cold open: a far Earth pushes in onto Jerusalem on "one city", then pulls back for "Today, 2.3 billion".
-- Chapter I v3 preview sent (`out/ete-ch1-v3-preview-960x540.mp4`). Next: Chapter II (S8–S14).
+- Chapter I v3 preview sent (`out/ete-ch1-v3-preview-960x540.mp4`).
+- Chapter II built (S8–S14) and previewed (`out/ete-ch2-preview-960x540.mp4`): Rome/Carthage, the Perpetua
+  shot, the Dura-Europos and Ezana hero cards, Armenia and Aksum lifts, the empire red → ivory (313) → gold
+  (380), Nicaea's ~280 converging lines, the 395 seam foreshadowed. No Nicaea Veo shot until 05 is
+  regenerated. Next: Chapter III (S15–S18).
 
 ## Rules (the user's)
 

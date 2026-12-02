@@ -15,6 +15,13 @@
 //   beyond Amisus.
 // - Kush: the Nile valley around Meroë, from the Fifth to the Sixth Cataract (the "Ethiopia" of
 //   Acts 8:27).
+// - The Roman Empire of Chapter II (AD 64-380): the AD 30 empire plus Britain to Hadrian's Wall (from
+//   43; the Wall from 122) and the Mauretanian provinces (from 40). Dacia (106-275) is left out.
+// - Greater Armenia, c. 301: from the upper Euphrates to the Kura and the lower Araxes, with Lake Van
+//   and Lake Sevan inside (Garsoian, in The Armenian People from Ancient to Modern Times, map of the
+//   Arsacid kingdom).
+// - Aksum, c. 340: the northern Ethiopian and Eritrean highlands, from Adulis on the Red Sea to the
+//   Takazze (the kingdom's core in Ezana's inscriptions; his claims over Kush and Arabia are left out).
 import fs from "node:fs";
 import { feature } from "topojson-client";
 import pc from "polygon-clipping";
@@ -89,6 +96,14 @@ const BITHYNIA = [
 // ---------- Kush (Meroë) ----------
 const KUSH = [[32.1, 19.7], [33.7, 19.6], [34.6, 18.2], [34.7, 16.2], [33.6, 15.4], [32.6, 15.6], [32.3, 17.0], [31.7, 18.4]];
 
+// ---------- Chapter II ----------
+// Britain south of Hadrian's Wall (Ireland stays out: the line runs down the Irish Sea)
+const BRITAIN = [[-6.6, 49.6], [-5.9, 51.6], [-5.2, 53.4], [-3.6, 54.4], [-3.4, 54.98], [-1.5, 55.05], [0.5, 54.5], [2.4, 52.8], [2.4, 50.6]];
+// Mauretania Tingitana and Caesariensis: the coastlands of Morocco and Algeria
+const MAURETANIA = [[-7.2, 36.2], [-7.2, 33.9], [-5.2, 33.5], [-3.0, 34.6], [0.0, 34.9], [3.2, 35.3], [5.8, 35.6], [7.4, 36.0], [7.6, 37.4], [-2.0, 36.9]];
+const ARMENIA = [[38.7, 39.0], [38.9, 39.9], [39.8, 40.5], [40.6, 40.9], [41.6, 41.3], [42.6, 41.5], [43.5, 41.3], [44.5, 41.25], [45.4, 41.3], [46.2, 41.1], [46.9, 40.6], [47.5, 40.0], [47.7, 39.4], [47.1, 38.9], [46.4, 38.6], [45.6, 38.3], [44.9, 37.9], [44.3, 37.4], [43.4, 37.6], [42.6, 37.9], [41.6, 38.2], [40.6, 38.3], [39.6, 38.5]];
+const AKSUM = [[36.5, 13.3], [36.6, 15.4], [37.4, 16.4], [38.4, 17.6], [39.4, 15.9], [40.2, 15.0], [41.2, 13.9], [40.3, 12.7], [39.6, 12.4], [38.4, 12.2], [37.4, 12.6]];
+
 const water = JSON.parse(fs.readFileSync("src/water.json", "utf8"));
 const LAKES = Object.values(water.lakes).map((ring) => [ring]);
 const BOX_MED = [-15, 42, 20, 56];
@@ -106,10 +121,16 @@ const regions = {
     ...LAKES,
   ),
   Bithynia: clipTo(LAND50, BOX_MED)(BITHYNIA),
+  Armenia: pc.difference(clipTo(LAND50, [36, 50, 35, 44])(ARMENIA), ...LAKES),
+  Aksum: clipTo(LAND50, [30, 50, 5, 20])(AKSUM),
   Kush: pc.union([[close(KUSH)]]),
 };
 
 // d3-geo wants each ring wound so the polygon is the small side of the sphere (as before-he-was-two)
+regions.RomanEmpire4c = pc.difference(
+  pc.union(regions.RomanEmpire, clipTo(LAND50, [-12, 3, 49, 56])(BRITAIN), clipTo(LAND50, BOX_MED)(MAURETANIA)),
+  ...LAKES,
+);
 const out = {};
 for (const [name, mp] of Object.entries(regions)) {
   const fixed = mp.map((poly) => {

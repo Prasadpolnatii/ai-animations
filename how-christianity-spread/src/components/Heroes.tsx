@@ -118,7 +118,129 @@ const PaulArt: React.FC<{ local: number }> = ({ local }) => {
   );
 };
 
-const ART_FOR: Record<Hero["id"], React.FC<{ local: number }>> = { pentecost: PentecostArt, paul: PaulArt };
+// ---------- The Dura-Europos house church (c. 240) ----------
+// A schematic of the excavated plan (Yale, 1931-32): a courtyard house whose south rooms were joined
+// into one assembly hall, and whose north-west room became a baptistery, its walls painted. The walls
+// draw themselves, then the two church rooms fill.
+const DURA_WALLS = [
+  "M60 70 H360 V350 H60 Z", // the outer wall
+  "M60 150 H140 M140 70 V262", // the baptistery and the west rooms
+  "M140 150 H300 V262", // the courtyard's north and east sides
+  "M300 70 V150 M300 200 H360", // the east rooms
+  "M60 262 H360", // the assembly hall's north wall
+  "M330 262 V350", // the dais end
+];
+const DuraArt: React.FC<{ local: number }> = ({ local }) => {
+  const draw = (k: number) => interpolate(local, [6 + k * 8, 40 + k * 8], [0, 1], { ...clamp, easing: Easing.bezier(0.45, 0, 0.25, 1) });
+  const hall = interpolate(local, [95, 125], [0, 1], clamp);
+  const bapt = interpolate(local, [135, 165], [0, 1], clamp);
+  const label = (o: number) => ({ fill: "#ffffff", fillOpacity: 0.85 * o, fontFamily: display, fontWeight: 500, fontSize: 14, letterSpacing: 2, textAnchor: "middle" as const });
+  return (
+    <svg width={ART} height={ART} viewBox={`0 0 ${ART} ${ART}`}>
+      <rect x={60} y={70} width={300} height={280} fill="#1a2140" opacity={interpolate(local, [0, 20], [0, 1], clamp)} />
+      {/* the assembly hall (soft gold) and the baptistery (soft blue), with its font under a canopy at the west end */}
+      <rect x={60} y={262} width={270} height={88} fill={GOLD} fillOpacity={0.22 * hall} />
+      <rect x={330} y={262} width={30} height={88} fill={GOLD} fillOpacity={0.4 * hall} />
+      <rect x={60} y={70} width={80} height={80} fill="#5ad1ff" fillOpacity={0.24 * bapt} />
+      <g opacity={bapt}>
+        <rect x={68} y={92} width={26} height={40} rx={3} fill="none" stroke="#bff3ff" strokeWidth={2} />
+        <path d="M66 94 Q81 76 96 94" fill="none" stroke="#bff3ff" strokeWidth={2} />
+        {/* the painted walls: small panels along the room */}
+        {[0, 1, 2].map((k) => (
+          <rect key={k} x={102 + k * 0} y={80 + k * 22} width={30} height={14} fill="none" stroke="#bff3ff" strokeOpacity={0.55} strokeWidth={1.2} />
+        ))}
+      </g>
+      {DURA_WALLS.map((d, k) => (
+        <path key={k} d={d} pathLength={1} fill="none" stroke="#f3ead2" strokeWidth={k === 0 ? 5 : 3.2} strokeLinecap="square" strokeDasharray="1 1" strokeDashoffset={1 - draw(k)} />
+      ))}
+      {/* the doorway from the street */}
+      <rect x={356} y={160} width={8} height={28} fill="#0b1026" opacity={draw(0)} />
+      <text x={220} y={212} {...label(interpolate(local, [60, 80], [0, 1], clamp))}>COURTYARD</text>
+      <text x={195} y={312} {...label(hall)}>ASSEMBLY HALL</text>
+      <text x={100} y={166} {...label(bapt)} fontSize={12}>BAPTISTERY</text>
+      <text x={210} y={52} {...label(interpolate(local, [20, 40], [0, 0.8], clamp))} fontSize={12} letterSpacing={4}>
+        N ↑ · ABOUT 20 M ACROSS
+      </text>
+      <text x={ART / 2} y={392} textAnchor="middle" fill="#ffffff" fillOpacity={0.65 * interpolate(local, [40, 60], [0, 1], clamp)} fontFamily={body} fontSize={15}>
+        Schematic plan, after the Yale excavation
+      </text>
+    </svg>
+  );
+};
+
+// ---------- Ezana's coin (c. 340) ----------
+// A gold coin turns: the old face (a crescent holding a disc) flips over to the new one (a cross),
+// on "became a cross"; then a glint. Drawn as symbols only, no portrait.
+const CoinFace: React.FC<{ face: "old" | "new"; id: string }> = ({ face, id }) => (
+  <g>
+    <defs>
+      <radialGradient id={`${id}-g`} cx="0.38" cy="0.32" r="0.8">
+        <stop offset="0" stopColor="#ffe9a6" />
+        <stop offset="0.55" stopColor="#d9a93c" />
+        <stop offset="1" stopColor="#8a6419" />
+      </radialGradient>
+    </defs>
+    <circle r={140} fill={`url(#${id}-g)`} />
+    {Array.from({ length: 60 }, (_, k) => {
+      const a = (k / 60) * Math.PI * 2;
+      return <circle key={k} cx={Math.cos(a) * 128} cy={Math.sin(a) * 128} r={3} fill="#7a5410" fillOpacity={0.55} />;
+    })}
+    <circle r={116} fill="none" stroke="#7a5410" strokeOpacity={0.4} strokeWidth={2} />
+    {face === "old" ? (
+      <g fill="#6b4a0e" fillOpacity={0.85}>
+        <path d="M-52 -6 A56 56 0 0 0 52 -6 A46 46 0 0 1 -52 -6 Z" transform="translate(0 20)" />
+        <circle cx={0} cy={-18} r={26} />
+      </g>
+    ) : (
+      <g fill="#6b4a0e" fillOpacity={0.85}>
+        <path d="M-14 -70 H14 V-14 H70 V14 H14 V70 H-14 V14 H-70 V-14 H-14 Z" />
+      </g>
+    )}
+  </g>
+);
+const EzanaArt: React.FC<{ local: number }> = ({ local }) => {
+  // a slow sway, then the flip (half a turn) on "became a cross", landing with a small settle
+  const flip = interpolate(local, [108, 140], [0, 1], { ...clamp, easing: Easing.bezier(0.6, 0, 0.3, 1) });
+  const sway = 0.28 * Math.sin(local / 24) * (1 - flip) + 0.12 * Math.sin(local / 30) * flip * interpolate(local, [140, 200], [1, 0.3], clamp);
+  const theta = flip * Math.PI + sway;
+  const c = Math.cos(theta);
+  const face = c >= 0 ? "old" : "new";
+  const edge = Math.abs(Math.sin(theta)) * 12;
+  const glint = interpolate(local, [148, 178], [-1, 1], clamp);
+  const label = (o: number) => ({ textAnchor: "middle" as const, fill: "#ffffff", fillOpacity: 0.7 * o, fontFamily: display, fontWeight: 500, fontSize: 15, letterSpacing: 3 });
+  return (
+    <svg width={ART} height={ART} viewBox={`${-ART / 2} ${-ART / 2} ${ART} ${ART}`}>
+      <defs>
+        <clipPath id="ez-clip">
+          <circle r={140} />
+        </clipPath>
+        <linearGradient id="ez-glint" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity={0} />
+          <stop offset="0.5" stopColor="#fff" stopOpacity={0.55} />
+          <stop offset="1" stopColor="#fff" stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      <ellipse cx={0} cy={168} rx={120} ry={10} fill="#000" fillOpacity={0.35} />
+      <g transform="translate(0 -14)">
+        {/* the coin's edge, seen as it turns */}
+        <ellipse cx={(c >= 0 ? 1 : -1) * edge * 0.5} cy={0} rx={Math.max(1, 140 * Math.abs(c)) + edge * 0.5} ry={140} fill="#8a6419" />
+        <g transform={`scale(${Math.max(0.02, Math.abs(c))} 1)`}>
+          <CoinFace face={face} id={`ez-${face}`} />
+          {face === "new" ? (
+            <g clipPath="url(#ez-clip)">
+              <rect x={-60 + glint * 200} y={-160} width={120} height={320} fill="url(#ez-glint)" transform="rotate(20)" />
+            </g>
+          ) : null}
+        </g>
+      </g>
+      <text x={-110} y={186} {...label(interpolate(local, [20, 40], [0, 1], clamp) * (face === "old" ? 1 : 0.45))}>CRESCENT AND DISC</text>
+      <text x={110} y={186} {...label(interpolate(local, [125, 145], [0, 1], clamp))}>CROSS</text>
+      <text x={0} y={186} {...label(interpolate(local, [125, 145], [0, 1], clamp))}>→</text>
+    </svg>
+  );
+};
+
+const ART_FOR: Record<Hero["id"], React.FC<{ local: number }>> = { pentecost: PentecostArt, paul: PaulArt, dura: DuraArt, ezana: EzanaArt };
 
 const HeroCard: React.FC<{ h: Hero; frame: number }> = ({ h, frame }) => {
   if (frame < h.from || frame > h.to) return null;

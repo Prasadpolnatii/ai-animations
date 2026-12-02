@@ -46,6 +46,23 @@ export const Icon: React.FC<{ name: IconName; size?: number; color?: string }> =
           <rect {...p} x={8} y={17} width={18} height={12} rx={6} />
           <rect {...p} x={22} y={19} width={18} height={12} rx={6} />
         </>
+      ) : name === "crown" ? (
+        <>
+          <path {...p} d="M10 34 L8 16 L17 24 L24 12 L31 24 L40 16 L38 34 Z" />
+          <path {...p} d="M24 2 V9 M21 5 H27" strokeWidth={2} />
+          <path {...p} d="M11 39 H37" strokeOpacity={0.7} />
+        </>
+      ) : name === "house" ? (
+        <>
+          <path {...p} d="M8 22 L24 10 L40 22 V39 H8 Z" />
+          <path {...p} d="M24 22 V34 M19 27 H29" strokeOpacity={0.8} />
+        </>
+      ) : name === "coin" ? (
+        <>
+          <circle {...p} cx={24} cy={24} r={15} />
+          <circle {...p} cx={24} cy={24} r={11} strokeOpacity={0.45} />
+          <path {...p} d="M24 17 V31 M18 22 H30" strokeWidth={2.6} />
+        </>
       ) : (
         <path {...p} d="M24 8 C30 16 32 22 30 28 A6 6 0 0 1 18 28 C16 22 20 16 24 8 Z" />
       )}

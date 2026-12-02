@@ -41,6 +41,8 @@ const arcLine = (a: LonLat, b: LonLat, t: number) => {
   return { type: "LineString" as const, coordinates: Array.from({ length: n + 1 }, (_, i) => f((i / n) * t)) };
 };
 
+const arcPoint = (a: LonLat, b: LonLat, t: number) => geoInterpolate(a, b)(t) as LonLat;
+
 // A route's legs drawn up to a fraction t (by length on the globe)
 const routeLegs = (r: Route, t: number) => {
   const lens = r.pts.slice(1).map((p, k) => geoDistance([r.pts[k][0], r.pts[k][1]], [p[0], p[1]]));
@@ -153,7 +155,7 @@ export const MapLayer: React.FC = () => {
           if (!d) return null;
           return (
             <g key={`ov-${i}`} opacity={op}>
-              <path d={d} fill={o.color} fillOpacity={o.fill ?? 0.18} stroke="#ff9a85" strokeOpacity={0.8} strokeWidth={1.8} strokeDasharray="8 6" strokeLinejoin="round" />
+              <path d={d} fill={o.color} fillOpacity={o.fill ?? 0.18} stroke={o.stroke ?? "#ff9a85"} strokeOpacity={0.8} strokeWidth={1.8} strokeDasharray="8 6" strokeLinejoin="round" />
               {(o.labels ?? []).map((l, k) => {
                 const lo = fadeWin(frame, l.from, l.to, 10, 9);
                 const lxy = lo > 0 && visible(l.at) ? projection(l.at) : null;
@@ -212,10 +214,22 @@ export const MapLayer: React.FC = () => {
 
         {/* thin arcs (the peoples of Acts 2 in Jerusalem) */}
         {ARCS.map((a, i) => {
-          const t = interpolate(frame, [a.from, a.from + 22], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
+          const t = interpolate(frame, [a.from, a.from + (a.dur ?? 22)], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
           const op = fadeWin(frame, a.from, a.to, 6, 12);
           if (t <= 0 || op <= 0) return null;
           const d = path(arcLine(a.a, a.b, t)) ?? "";
+          if (a.thin) {
+            // a crowd of lines (Nicaea): a hairline with a bright head, and a dot where it set out
+            const head = t < 1 && visible(arcPoint(a.a, a.b, t)) ? projection(arcPoint(a.a, a.b, t)) : null;
+            const tail = visible(a.a) ? projection(a.a) : null;
+            return (
+              <g key={`arc-${i}`} opacity={op}>
+                <path d={d} fill="none" stroke={a.color} strokeOpacity={0.5} strokeWidth={1.1} strokeLinecap="round" />
+                {tail ? <circle cx={tail[0]} cy={tail[1]} r={2.2} fill={a.color} fillOpacity={0.85} /> : null}
+                {head ? <circle cx={head[0]} cy={head[1]} r={2.6} fill="#fff6dc" /> : null}
+              </g>
+            );
+          }
           return (
             <g key={`arc-${i}`} opacity={op}>
               <path d={d} fill="none" stroke={C.ink} strokeOpacity={0.45} strokeWidth={6} strokeLinecap="round" />

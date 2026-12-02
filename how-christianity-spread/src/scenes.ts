@@ -3,22 +3,22 @@
 import { geoBounds, geoContains, geoDistance } from "d3-geo";
 import paulRoute from "./paul-route.json";
 import { C, LonLat, Mode, PAUL_COLORS, REGION, Stop, View, at } from "./data";
-import { FPS, cue, lineEnd, lineStart, setCameraKeys, CamKey, TOTAL_FRAMES } from "./timeline";
+import { FPS, cue, lineEnd, lineStart, setCameraKeys, CamKey } from "./timeline";
 import { TiltWindow, setTiltWindows } from "./tilt";
 
 export type Tag = "SCRIPTURE" | "HISTORY" | "ARCHAEOLOGY";
-export type IconName = "cross" | "water" | "letter" | "scroll" | "chain" | "flame";
+export type IconName = "cross" | "water" | "letter" | "scroll" | "chain" | "flame" | "crown" | "house" | "coin";
 
-export type Overlay = { region: string; color: string; from: number; to: number; fill?: number; label?: string; labels?: { at: LonLat; from: number; to: number }[] };
+export type Overlay = { region: string; color: string; from: number; to: number; fill?: number; stroke?: string; label?: string; labels?: { at: LonLat; from: number; to: number }[] };
 export type Lift = { region: string; from: number; to: number; color: string; strength?: number; warm?: boolean; label?: string; labelAt?: LonLat };
 export type Pt = [number, number, Mode];
 export type Route = { id: string; pts: Pt[]; color: string; from: number; dur: number; to: number; style?: "solid" | "approx"; width?: number };
 export type Pin = { name: string; at: LonLat; from: number; to: number };
 export type Dot = { at: LonLat; from: number; to: number; size?: number };
 export type Pulse = { at: LonLat; from: number; color: string; rings?: number };
-export type Arc = { a: LonLat; b: LonLat; from: number; to: number; color: string };
+export type Arc = { a: LonLat; b: LonLat; from: number; to: number; color: string; thin?: boolean; dur?: number };
 export type Caption = { from: number; to: number; tags: Tag[]; title: string; source: string; icon?: IconName };
-export type Hero = { id: "pentecost" | "paul"; from: number; to: number; tags: Tag[]; title: string; source: string };
+export type Hero = { id: "pentecost" | "paul" | "dura" | "ezana"; from: number; to: number; tags: Tag[]; title: string; source: string };
 export type YearKey = { f: number; value: number; label: string; roll?: boolean };
 export type Glow = { from: number; to: number; fadeIn: number; fadeOut: number };
 export type Pill = { from: number; to: number; text: string; sub?: string; at: LonLat };
@@ -83,7 +83,6 @@ const cams: CamKey[] = [
   { f: S7 - s(0.4), v: { ...MEDITERRANEAN, lon: 23.6, radius: 2200 } },
   { f: cue("S7", "governor"), v: BITHYNIA },
   { f: lineEnd("S7") + s(0.5), v: { ...BITHYNIA, lon: 32.9, radius: 6900 } },
-  { f: TOTAL_FRAMES, v: { ...BITHYNIA, lon: 32.9, radius: 6900 } },
 ];
 
 const tilts: TiltWindow[] = [
@@ -99,7 +98,7 @@ export const OVERLAYS: Overlay[] = [
     region: "RomanEmpire",
     color: C.rome,
     from: S3 - s(0.8),
-    to: lineEnd("S14"),
+    to: lineStart("S8") - s(1.4), // under the Chapter II card it gives way to the later empire
     fill: 0.2,
     label: "ROMAN EMPIRE · c. AD 30 · APPROXIMATE",
     // the label shows where the empire is the subject, never over a pin or a route
@@ -279,6 +278,224 @@ SFX.push(
   { file: "sfx/fire", f: cue("S4", "heard", 1, -0.4), volume: 0.1 },
   { file: "sfx/surf", f: lineEnd("S6") + s(0.2), volume: 0.22 },
 );
+
+// ---------- II · The Empire (AD 64–380) ----------
+const S8 = lineStart("S8");
+const S9 = lineStart("S9");
+const S11 = lineStart("S11");
+const S12 = lineStart("S12");
+const S13 = lineStart("S13");
+const ROME_CITY: View = { lon: 12.9, lat: 41.4, radius: 3600 };
+const CARTHAGE: View = { lon: 10.6, lat: 36.6, radius: 3600 };
+const DURA: View = { lon: 40.4, lat: 34.6, radius: 3800 };
+const ARMENIA: View = { lon: 43.6, lat: 39.4, radius: 2900 };
+const MILAN: View = { lon: 10.6, lat: 43.9, radius: 3500 };
+const EMPIRE: View = { lon: 17.5, lat: 39.5, radius: 1200 };
+const NICAEA: View = { lon: 29.9, lat: 40.2, radius: 3900 };
+const AKSUM_V: View = { lon: 38.2, lat: 14.6, radius: 2700 };
+cams.push(
+  // under the card, from Bithynia to Rome
+  { f: S8 - s(0.4), v: ROME_CITY },
+  { f: cue("S8", "rome", 1, 0.5), v: { ...ROME_CITY, lon: 12.6, radius: 3900 } },
+  { f: cue("S8", "carthage", 1, -0.1), v: CARTHAGE },
+  { f: lineEnd("S8") + s(0.3), v: { ...CARTHAGE, lon: 10.4, radius: 3900 } },
+  // across the eastern Mediterranean to the Euphrates
+  { f: S9 + s(1.4), v: { lon: 26.5, lat: 36.0, radius: 1500 } },
+  { f: cue("S9", "dura", 1, -0.1), v: DURA },
+  { f: lineEnd("S9"), v: { ...DURA, lon: 40.6, radius: 4400 } },
+  { f: cue("S10", "armenia", 1, -0.3), v: ARMENIA },
+  { f: lineEnd("S10") + s(0.2), v: { ...ARMENIA, lon: 44.0, radius: 3100 } },
+  // a whip west to Rome, the Milvian Bridge, then Milan, then the whole empire as freedom comes
+  { f: cue("S11", "everything", 1, 0.2), v: { lon: 12.6, lat: 42.3, radius: 3000 } },
+  { f: cue("S11", "milvian", 1, 0.2), v: { lon: 12.5, lat: 41.95, radius: 5200 } },
+  { f: cue("S11", "milan"), v: MILAN },
+  { f: cue("S11", "freedom", 1, -0.3), v: { ...MILAN, radius: 3300 } },
+  { f: lineEnd("S11") + s(0.5), v: EMPIRE },
+  // Nicaea: the lines converge across the whole map, then the push into the city
+  { f: cue("S12", "them", 1, 0.2), v: { ...EMPIRE, lon: 18.5, radius: 1260 } },
+  { f: cue("S12", "churches"), v: NICAEA },
+  { f: S13 - s(0.5), v: { ...NICAEA, radius: 4200 } },
+  // south, down the Red Sea, to Aksum
+  { f: cue("S13", "in", 1, -0.2), v: { lon: 35.5, lat: 27.0, radius: 1500 } },
+  { f: cue("S13", "ezana", 1, 0.3), v: AKSUM_V },
+  { f: lineEnd("S13") + s(0.3), v: { ...AKSUM_V, lon: 38.6, radius: 3000 } },
+  // 380: the whole empire
+  { f: cue("S14", "emperor"), v: { ...EMPIRE, lon: 19.5 } },
+  { f: cue("S14", "but"), v: { ...EMPIRE, lon: 18.5, radius: 1150 } },
+  { f: lineEnd("S14") + s(2.0), v: { ...EMPIRE, lon: 18.2, radius: 1120 } },
+);
+tilts.push(
+  { from: cue("S9", "dura", 1, -0.6), to: lineEnd("S9") + s(0.2), yaw: [-5, 4], zoom: [1.08, 1.12] },
+  { from: cue("S10", "armenia", 1, -0.5), to: lineEnd("S10"), yaw: [4, -4], zoom: [1.08, 1.12] },
+  { from: cue("S13", "ezana", 1, 0.0), to: lineEnd("S13") + s(0.2), yaw: [-4, 4], zoom: [1.06, 1.1] },
+);
+
+// The empire (1st-4th c.: Britain and Mauretania in, Dacia out), red; ivory once Christians may
+// worship freely (313); gold when Theodosius makes the faith of Nicaea its own (380)
+OVERLAYS.push(
+  {
+    region: "RomanEmpire4c",
+    color: C.rome,
+    from: lineStart("S8") - s(2.2),
+    to: cue("S11", "freedom", 1, 0.5),
+    fill: 0.2,
+    label: "ROMAN EMPIRE · AD 64–313 · APPROXIMATE",
+    labels: [{ at: [16.6, 40.1], from: cue("S11", "everything", 1, 0.4), to: cue("S11", "312", 1, 0.6) }],
+  },
+  {
+    region: "RomanEmpire4c",
+    color: "#f3ead2",
+    stroke: "#fff3d0",
+    from: cue("S11", "freedom", 1, -0.4),
+    to: cue("S14", "empire", 1, 0.6),
+    fill: 0.15,
+    label: "FREEDOM TO WORSHIP · AD 313",
+    labels: [{ at: [14.0, 37.2], from: cue("S11", "worship", 1, 0.2), to: lineEnd("S11") + s(1.4) }],
+  },
+  {
+    region: "RomanEmpire4c",
+    color: C.gold,
+    stroke: "#ffe6a0",
+    from: cue("S14", "empire", 1, -0.2),
+    to: lineEnd("S14") + s(2.0),
+    fill: 0.3,
+    label: "ROMAN EMPIRE · AD 380",
+    labels: [{ at: [14.0, 37.2], from: cue("S14", "christian", 1, -0.6), to: cue("S14", "stay", 1, 0.2) }],
+  },
+);
+LIFTS.push(
+  { region: "Armenia", color: "#d98c5f", from: cue("S10", "armenia", 1, -0.2), to: lineEnd("S10") + s(0.3), label: "ARMENIA", labelAt: [44.0, 39.0] },
+  { region: "Aksum", color: "#c9a35b", from: cue("S13", "aksum", 1, -0.1), to: lineEnd("S13") + s(0.2), label: "AKSUM", labelAt: [38.9, 15.3] },
+);
+
+// Nicaea (325): Eusebius counts "more than 250" bishops, Athanasius about 300. One line per bishop
+// (280), from cities spread as the lists of signatures are: most from the Greek East (Asia Minor,
+// Syria, Egypt), a few from the West; Spain (Hosius of Córdoba) and Persia (John "of Persia") are
+// drawn as they are named. Where each line starts is illustrative, and the caption says so.
+const scatterIn = (region: string, box: [number, number, number, number], n: number, seed: number): LonLat[] => {
+  const f = { type: "Feature" as const, properties: {}, geometry: REGION(region).geo };
+  const r = rng(seed);
+  const out: LonLat[] = [];
+  for (let k = 0; out.length < n && k < n * 200; k++) {
+    const p: LonLat = [box[0] + r() * (box[1] - box[0]), box[2] + r() * (box[3] - box[2])];
+    if (geoContains(f, p)) out.push(p);
+  }
+  return out;
+};
+const BISHOPS: LonLat[] = [
+  ...scatterIn("RomanEmpire4c", [26, 41, 36, 42.2], 112, 3), // Asia Minor
+  ...scatterIn("RomanEmpire4c", [34.5, 39.5, 30.8, 37.6], 64, 5), // Syria, Phoenicia, Palestine
+  ...scatterIn("RomanEmpire4c", [25, 33.2, 24.5, 31.6], 42, 9), // Egypt and Libya
+  ...scatterIn("RomanEmpire4c", [19.5, 29, 36.4, 44.5], 30, 13), // Greece, Macedonia, Thrace
+  ...scatterIn("RomanEmpire4c", [-2, 16, 33, 46], 12, 17), // Italy, Gaul, Africa
+  ...([at("carthage"), at("rome"), at("vagharshapat"), [41.0, 37.1], [43.4, 36.3], [38.8, 37.2]] as LonLat[]), // Carthage, Rome's legates; Armenia; beyond the Euphrates
+].filter((p) => geoDistance(p, at("nicaea")) > 0.02);
+const NICAEA_FROM = cue("S12", "bishops", 1, -0.1);
+const NICAEA_SPAN = cue("S12", "300") - NICAEA_FROM;
+const NICAEA_TO = lineEnd("S12") + s(1.5);
+const order = (() => {
+  const r = rng(29);
+  return BISHOPS.map((p) => ({ p, k: r() })).sort((a, b) => a.k - b.k);
+})();
+ARCS.push(
+  ...order.map(({ p }, i) => ({
+    a: p,
+    b: at("nicaea"),
+    from: NICAEA_FROM + Math.round(Math.pow(i / order.length, 0.85) * NICAEA_SPAN),
+    to: NICAEA_TO,
+    color: C.gold,
+    thin: true,
+    dur: 26,
+  })),
+  { a: at("cordoba"), b: at("nicaea"), from: cue("S12", "spain", 1, -0.2), to: NICAEA_TO, color: C.gold, dur: 30 },
+  { a: at("ctesiphon"), b: at("nicaea"), from: cue("S12", "persia", 1, -0.3), to: NICAEA_TO, color: C.gold, dur: 26 },
+);
+
+PINS.push(
+  { name: "ROME · AD 64", at: at("rome"), from: cue("S8", "64", 1, -0.1), to: cue("S8", "carthage", 1, -0.6) },
+  { name: "CARTHAGE · AD 203", at: at("carthage"), from: cue("S8", "203", 1, 0.3), to: cue("S8", "perpetua", 1, -0.2) },
+  { name: "DURA-EUROPOS", at: at("dura"), from: cue("S9", "dura", 1, -0.1), to: lineEnd("S9") + s(0.2) },
+  { name: "MILVIAN BRIDGE · 312", at: at("milvian"), from: cue("S11", "312", 1, 0.1), to: cue("S11", "313", 1, -0.1) },
+  { name: "MILAN · 313", at: at("milan"), from: cue("S11", "milan", 1, -0.2), to: lineEnd("S11") + s(0.3) },
+  { name: "SPAIN", at: at("cordoba"), from: cue("S12", "spain", 1, -0.1), to: cue("S12", "churches", 1, -0.3) },
+  { name: "PERSIA", at: at("ctesiphon"), from: cue("S12", "persia", 1, -0.2), to: cue("S12", "churches", 1, -0.3) },
+  { name: "NICAEA", at: at("nicaea"), from: cue("S12", "nicaea", 1, -0.1), to: NICAEA_TO },
+  { name: "THESSALONICA · 380", at: at("thessalonica"), from: cue("S14", "theodosius"), to: cue("S14", "christian", 1, -0.2) },
+);
+PULSES.push(
+  { at: at("rome"), from: cue("S8", "fire"), color: C.rome, rings: 2 },
+  { at: at("carthage"), from: cue("S8", "203", 1, 0.3), color: C.rome, rings: 1 },
+  { at: at("dura"), from: cue("S9", "church"), color: C.gold, rings: 2 },
+  { at: at("milan"), from: cue("S11", "freedom"), color: C.gold, rings: 2 },
+  { at: at("nicaea"), from: cue("S12", "300"), color: C.gold, rings: 3 },
+  { at: at("aksum"), from: cue("S13", "cross"), color: C.gold, rings: 2 },
+  { at: at("thessalonica"), from: cue("S14", "380", 1, 0.2), color: C.gold, rings: 1 },
+);
+MAP_PILLS.push({ from: cue("S12", "300", 1, -0.1), to: NICAEA_TO, text: "250–300 BISHOPS", sub: "EUSEBIUS · ATHANASIUS", at: [29.8, 43.4] });
+
+// 395 foreshadowed: a faint dashed seam where the empire will split (told in Chapter III)
+ROUTES.push({
+  id: "seam",
+  pts: [[19.4, 45.1, "land"], [19.3, 44.0, "land"], [19.5, 42.6, "land"], [19.6, 41.8, "sea"], [18.8, 39.6, "sea"], [19.2, 33.5, "sea"], [19.2, 30.6, "land"]],
+  color: "#ffffff",
+  from: cue("S14", "stay", 1, -0.2),
+  dur: s(1.6),
+  to: lineEnd("S14") + s(1.8),
+  style: "approx",
+});
+
+CAPTIONS.push(
+  { from: cue("S8", "64", 1, -0.2), to: cue("S8", "perpetua", 1, -0.4), tags: ["HISTORY"], title: "NERO BLAMES THE CHRISTIANS · AD 64", source: "Tacitus, Annals 15.44", icon: "flame" },
+  { from: cue("S8", "perpetua", 1, 0.2), to: lineEnd("S8") + s(0.3), tags: ["HISTORY"], title: "PERPETUA · CARTHAGE, AD 203", source: "The Passion of Perpetua and Felicity: her prison diary, in her own words", icon: "letter" },
+  { from: cue("S10", "armenia", 1, -0.1), to: lineEnd("S10") + s(0.2), tags: ["HISTORY"], title: "ARMENIA · c. 301–314", source: "King Tiridates III is baptised; the exact year is debated", icon: "crown" },
+  { from: cue("S11", "312", 1, -0.1), to: cue("S11", "313", 1, -0.4), tags: ["HISTORY"], title: "THE MILVIAN BRIDGE · AD 312", source: "Lactantius, On the Deaths of the Persecutors 44", icon: "cross" },
+  { from: cue("S11", "313", 1, -0.2), to: lineEnd("S11") + s(0.5), tags: ["HISTORY"], title: "MILAN · AD 313", source: "Lactantius, On the Deaths of the Persecutors 48: freedom of worship", icon: "scroll" },
+  { from: cue("S12", "nicaea", 1, -0.1), to: NICAEA_TO, tags: ["HISTORY"], title: "THE COUNCIL OF NICAEA · AD 325", source: "Eusebius, Life of Constantine 3.7–8 · the lines' starting points are illustrative", icon: "scroll" },
+  { from: cue("S14", "380", 1, -0.2), to: lineEnd("S14") + s(0.6), tags: ["HISTORY"], title: "THEODOSIUS · AD 380", source: "Theodosian Code 16.1.2: the faith of Nicaea for all his peoples", icon: "scroll" },
+);
+HEROES.push(
+  { id: "dura", from: cue("S9", "dura", 1, -0.2), to: lineEnd("S9") + s(0.4), tags: ["ARCHAEOLOGY"], title: "DURA-EUROPOS · c. 240", source: "A house turned into a church · excavated 1931–32" },
+  { id: "ezana", from: cue("S13", "coins", 1, -0.3), to: lineEnd("S13") + s(0.3), tags: ["ARCHAEOLOGY"], title: "EZANA'S COINS · c. 340", source: "King of Aksum · in museums today" },
+);
+YEARS.push(
+  { f: S8, value: 112, label: "c. AD 112" },
+  { f: cue("S8", "64"), value: 64, label: "AD 64", roll: true },
+  { f: cue("S8", "203", 1, -0.6), value: 64, label: "AD 64" },
+  { f: cue("S8", "203"), value: 203, label: "AD 203", roll: true },
+  { f: cue("S9", "240", 1, -0.6), value: 203, label: "AD 203" },
+  { f: cue("S9", "240"), value: 240, label: "c. AD 240", roll: true },
+  { f: cue("S10", "301", 1, -0.6), value: 240, label: "c. AD 240" },
+  { f: cue("S10", "301"), value: 301, label: "c. AD 301–314", roll: true },
+  { f: cue("S11", "312", 1, -0.6), value: 301, label: "c. AD 301–314" },
+  { f: cue("S11", "312"), value: 312, label: "AD 312", roll: true },
+  { f: cue("S11", "313", 1, -0.4), value: 312, label: "AD 312" },
+  { f: cue("S11", "313"), value: 313, label: "AD 313", roll: true },
+  { f: S12 - s(0.2), value: 313, label: "AD 313" },
+  { f: cue("S12", "later"), value: 325, label: "AD 325", roll: true },
+  { f: cue("S13", "340", 1, -0.6), value: 325, label: "AD 325" },
+  { f: cue("S13", "340"), value: 340, label: "c. AD 340", roll: true },
+  { f: cue("S14", "380", 1, -0.6), value: 340, label: "c. AD 340" },
+  { f: cue("S14", "380"), value: 380, label: "AD 380", roll: true },
+);
+SFX.push(
+  { file: "sfx/fire", f: cue("S8", "fire", 1, -0.3), volume: 0.1 },
+  { file: "sfx/flight-3", f: cue("S8", "carthage", 1, -1.4), volume: 0.12 },
+  { file: "sfx/flight-1", f: S9 + s(0.2), volume: 0.13 },
+  { file: "sfx/bloom-minor", f: cue("S9", "church", 1, -0.1), volume: 0.12 },
+  { file: "sfx/flight-2", f: cue("S10", "armenia", 1, -1.3), volume: 0.13 },
+  { file: "sfx/flight-4", f: S11 - s(0.3), volume: 0.15 },
+  { file: "sfx/flight-1", f: cue("S11", "milan", 1, -1.2), volume: 0.12 },
+  { file: "sfx/light-swell", f: cue("S11", "freedom", 1, -0.8), volume: 0.13 },
+  { file: "sfx/rise", f: cue("S12", "bishops", 1, -0.4), volume: 0.14 },
+  { file: "sfx/bloom-major", f: cue("S12", "300", 1, -0.1), volume: 0.14 },
+  { file: "sfx/flight-3", f: S13 - s(0.6), volume: 0.13 },
+  { file: "sfx/light-gong", f: cue("S13", "cross", 1, -0.2), volume: 0.1 },
+  { file: "sfx/light-swell", f: cue("S14", "empire", 1, -0.6), volume: 0.14 },
+  { file: "sfx/boom-1", f: cue("S14", "stay", 1, -0.1), volume: 0.12 },
+);
+// Perpetua's cell (shot 4): a lamp and a hand writing, held through "You can still read it"
+CLIPS.push({ id: "perpetua", file: "footage/04-perpetua.mp4", from: cue("S8", "perpetua", 1, -0.3), to: lineEnd("S8") + s(0.5), srcStart: 0.3 });
+SFX.push({ file: "sfx/fire", f: cue("S8", "perpetua", 1, -0.2), volume: 0.06 });
 
 setCameraKeys(cams);
 setTiltWindows(tilts);
