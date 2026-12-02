@@ -34,6 +34,8 @@ const toPts = (stops: (Stop | LonLat)[], mode: Mode = "land"): Pt[] =>
 // ---------- Views ----------
 const SPACE: View = { lon: 18, lat: 24, radius: 300 };
 const SPACE_TURNED: View = { lon: 28, lat: 27, radius: 315 };
+// the four mysteries of the cold open, each a quick whip of the globe
+const TEASE = (p: LonLat): View => ({ lon: p[0], lat: p[1], radius: 950 });
 const LEVANT_WIDE: View = { lon: 35.0, lat: 31.9, radius: 2600 };
 const LEVANT_QUOTE: View = { lon: 34.6, lat: 32.4, radius: 4200 };
 const JERUSALEM: View = { lon: 35.1, lat: 31.85, radius: 13000 };
@@ -43,7 +45,6 @@ const MEDITERRANEAN: View = { lon: 24.2, lat: 37.0, radius: 2300 };
 const BITHYNIA: View = { lon: 32.4, lat: 40.9, radius: 6400 };
 
 // ---------- Cold open + I · Jerusalem ----------
-const S1 = lineStart("S1");
 const S2 = lineStart("S2");
 const S3 = lineStart("S3");
 const S5 = lineStart("S5");
@@ -52,7 +53,12 @@ const S7 = lineStart("S7");
 
 const cams: CamKey[] = [
   { f: 0, v: SPACE },
-  { f: S2 + s(0.2), v: SPACE_TURNED },
+  { f: cue("S2", "former", 1, -0.6), v: SPACE_TURNED },
+  { f: cue("S2", "former", 1, 0.3), v: TEASE(at("ireland")) },
+  { f: cue("S2", "emperor", 1, 0.1), v: TEASE(at("rome")) },
+  { f: cue("S2", "stone", 1, 0.2), v: TEASE(at("xian")) },
+  { f: cue("S2", "king", 1, 0.2), v: TEASE(at("kongo")) },
+  { f: cue("S2", "sentence", 1, 0.2), v: { lon: 30, lat: 20, radius: 600 } },
   // the dive onto Jerusalem as it is named
   { f: cue("S2", "jerusalem", 1, 0.3), v: LEVANT_WIDE },
   { f: cue("S2", "you"), v: LEVANT_QUOTE },
@@ -62,7 +68,7 @@ const cams: CamKey[] = [
   { f: lineEnd("S3") - s(0.6), v: { ...JERUSALEM, lon: 35.13, radius: 14500 } },
   { f: cue("S4", "acts"), v: PENTECOST },
   { f: lineEnd("S4"), v: { ...PENTECOST, lon: 33.6 } },
-  { f: cue("S5", "philip", 1, -0.6), v: WIDENS },
+  { f: cue("S5", "samaria", 1, -0.8), v: WIDENS },
   { f: lineEnd("S5"), v: { ...WIDENS, lat: 27.4 } },
   { f: cue("S6", "saul", 1, -0.3), v: MEDITERRANEAN },
   { f: S7 - s(0.4), v: { ...MEDITERRANEAN, lon: 23.6, radius: 2200 } },
@@ -77,7 +83,7 @@ const tilts: TiltWindow[] = [
 ];
 
 // S1: every country, lit faint gold ("in almost every country"); it drains as the years run back
-export const GLOWS: Glow[] = [{ from: 0, to: cue("S2", "jerusalem"), fadeIn: s(1.2), fadeOut: s(2.6) }];
+export const GLOWS: Glow[] = [{ from: cue("S1", "today", 1, -0.3), to: cue("S2", "former", 1, 0.2), fadeIn: s(1.2), fadeOut: s(0.8) }];
 
 export const OVERLAYS: Overlay[] = [
   {
@@ -90,14 +96,14 @@ export const OVERLAYS: Overlay[] = [
     // the label shows where the empire is the subject, never over a pin or a route
     labels: [
       { at: [36.9, 32.55], from: cue("S3", "roman", 1, -0.3), to: lineEnd("S3") },
-      { at: [17.5, 38.2], from: cue("S4", "acts", 1, 0.4), to: cue("S4", "parthians", 1, -0.2) },
+      { at: [17.5, 38.2], from: cue("S4", "acts", 1, 0.4), to: cue("S4", "parthia", 1, -0.2) },
     ],
   },
 ];
 
 export const LIFTS: Lift[] = [
   { region: "Judea", color: "#d8b36a", from: cue("S3", "crucified", 1, -0.3), to: lineEnd("S3") + s(0.2), label: "JUDEA", labelAt: [34.95, 31.55] },
-  { region: "Kush", color: "#c98f5b", from: cue("S5", "kush", 1, -0.2), to: lineEnd("S5"), strength: 0.8, label: "KUSH", labelAt: [33.4, 14.7] },
+  { region: "Kush", color: "#c98f5b", from: cue("S5", "cush", 1, -0.2), to: lineEnd("S5"), strength: 0.8, label: "KUSH", labelAt: [33.4, 14.7] },
   { region: "Bithynia", color: "#8fb3a8", from: cue("S7", "governor", 1, 0.3), to: lineEnd("S7") + s(0.8), label: "BITHYNIA AND PONTUS", labelAt: [32.2, 40.35] },
 ];
 
@@ -124,9 +130,9 @@ const COAST_TO_ANTIOCH: LonLat[] = [
 ];
 
 export const ROUTES: Route[] = [
-  { id: "samaria", pts: toPts(["jerusalem", "sebaste"]), color: C.gold, from: cue("S5", "philip"), dur: s(0.8), to: lineEnd("S5") + s(0.5) },
+  { id: "samaria", pts: toPts(["jerusalem", "sebaste"]), color: C.gold, from: cue("S5", "samaria"), dur: s(0.8), to: lineEnd("S5") + s(0.5) },
   { id: "gaza", pts: toPts(["jerusalem", "gaza"]), color: C.gold, from: cue("S5", "desert"), dur: s(0.8), to: lineEnd("S5") + s(0.5) },
-  { id: "kush", pts: toPts(NILE_TO_MEROE), color: C.oriental, from: cue("S5", "kush", 1, -0.4), dur: s(1.8), to: lineEnd("S5") + s(0.5), style: "approx" },
+  { id: "kush", pts: toPts(NILE_TO_MEROE), color: C.oriental, from: cue("S5", "cush", 1, -0.4), dur: s(1.8), to: lineEnd("S5") + s(0.5), style: "approx" },
   { id: "antioch", pts: toPts(COAST_TO_ANTIOCH), color: C.gold, from: cue("S5", "antioch", 1, -0.3), dur: s(1.0), to: lineEnd("S5") + s(0.5) },
   ...paulLegs.map((l, i) => {
     const dur = Math.max(4, Math.round(((PAUL_TO - PAUL_FROM) * l.km) / PAUL_KM));
@@ -138,9 +144,8 @@ export const ROUTES: Route[] = [
 
 // The peoples of Acts 2: a thin arc from each homeland to Jerusalem as its name is spoken
 const ACTS2: [string, Stop][] = [
-  ["parthians", "parthia"],
-  ["medes", "media"],
-  ["elamites", "elam"],
+  ["parthia", "parthia"],
+  ["media", "media"],
   ["mesopotamia", "mesopotamia"],
   ["egypt", "egypt"],
   ["libya", "libya"],
@@ -151,12 +156,17 @@ const PEOPLE: Record<Stop, string> = { parthia: "PARTHIA", media: "MEDIA", elam:
 export const ARCS: Arc[] = ACTS2.map(([word, stop]) => ({ a: at(stop), b: at("jerusalem"), from: cue("S4", word, 1, -0.1), to: lineEnd("S4") + s(0.3), color: C.gold }));
 
 export const PINS: Pin[] = [
+  // the cold open's four mysteries
+  { name: "IRELAND", at: at("ireland"), from: cue("S2", "former", 1, 0.2), to: cue("S2", "emperor", 1, -0.1) },
+  { name: "ROME", at: at("rome"), from: cue("S2", "emperor", 1, 0.0), to: cue("S2", "stone", 1, -0.1) },
+  { name: "XI'AN", at: at("xian"), from: cue("S2", "stone", 1, 0.1), to: cue("S2", "king", 1, -0.1) },
+  { name: "KONGO", at: at("kongo"), from: cue("S2", "king", 1, 0.1), to: cue("S2", "and", 1, 0.2) },
   { name: "JERUSALEM", at: at("jerusalem"), from: cue("S2", "jerusalem", 1, -0.2), to: cue("S2", "you", 1, -0.3) },
   { name: "JERUSALEM", at: at("jerusalem"), from: S3 + s(0.5), to: lineEnd("S3") },
   ...ACTS2.map(([word, stop]) => ({ name: PEOPLE[stop], at: at(stop), from: cue("S4", word, 1, -0.1), to: lineEnd("S4") })),
   { name: "SAMARIA", at: at("sebaste"), from: cue("S5", "samaria"), to: lineEnd("S5") },
   { name: "GAZA", at: at("gaza"), from: cue("S5", "gaza"), to: lineEnd("S5") },
-  { name: "MEROË", at: at("meroe"), from: cue("S5", "ethiopia", 1, -0.4), to: lineEnd("S5") },
+  { name: "MEROË", at: at("meroe"), from: cue("S5", "cush", 1, 0.5), to: lineEnd("S5") },
   { name: "ANTIOCH", at: at("antioch"), from: cue("S5", "antioch", 1, 0.4), to: lineEnd("S5") },
   { name: "TARSUS", at: [34.89, 36.92], from: cue("S6", "saul"), to: cue("S6", "rome", 1, -0.3) },
   { name: "ROME", at: at("rome"), from: cue("S6", "rome"), to: S7 },
@@ -164,6 +174,11 @@ export const PINS: Pin[] = [
 ];
 
 export const PULSES: Pulse[] = [
+  { at: at("jerusalem"), from: cue("S1", "one"), color: C.gold, rings: 2 },
+  { at: at("ireland"), from: cue("S2", "former", 1, 0.3), color: C.gold, rings: 1 },
+  { at: at("rome"), from: cue("S2", "emperor", 1, 0.1), color: C.gold, rings: 1 },
+  { at: at("xian"), from: cue("S2", "stone", 1, 0.2), color: C.gold, rings: 1 },
+  { at: at("kongo"), from: cue("S2", "king", 1, 0.2), color: C.gold, rings: 1 },
   { at: at("jerusalem"), from: cue("S2", "jerusalem"), color: C.gold, rings: 1 },
   { at: at("jerusalem"), from: cue("S4", "pentecost"), color: C.gold, rings: 3 },
 ];
@@ -197,9 +212,9 @@ export const MAP_PILLS: Pill[] = [
 ];
 
 export const CAPTIONS: Caption[] = [
-  { from: S1 + s(0.6), to: S2 + s(1.6), tags: ["HISTORY"], title: "2.3 BILLION CHRISTIANS · 2020", source: "Pew Research Center (2025): 28.8% of the world", icon: "cross" },
+  { from: cue("S1", "today", 1, 0.2), to: S2 + s(0.2), tags: ["HISTORY"], title: "2.3 BILLION CHRISTIANS · 2020", source: "Pew Research Center (2025): 28.8% of the world", icon: "cross" },
   { from: S3 + s(0.2), to: lineEnd("S3") + s(0.1), tags: ["SCRIPTURE", "HISTORY"], title: "THE CRUCIFIXION · c. AD 30", source: "The Gospels · Tacitus, Annals 15.44", icon: "cross" },
-  { from: S5 + s(0.2), to: lineEnd("S5") + s(0.2), tags: ["SCRIPTURE"], title: "THE CIRCLE WIDENS", source: "Acts 8:5–8, 8:26–39, 11:26 · Acts 8's “Ethiopia” is Kush (Meroë)", icon: "water" },
+  { from: S5 + s(0.2), to: lineEnd("S5") + s(0.2), tags: ["SCRIPTURE"], title: "THE CIRCLE WIDENS", source: "Acts 8:5–8, 8:26–39, 11:26 · the queen of Kush (Meroë)", icon: "water" },
   { from: S7 + s(0.2), to: lineEnd("S7") + s(0.5), tags: ["HISTORY"], title: "PLINY THE YOUNGER · c. AD 112", source: "Letters 10.96, to the emperor Trajan", icon: "letter" },
 ];
 
@@ -209,13 +224,13 @@ export const HEROES: Hero[] = [
 ];
 
 // The Acts 1:8 card (S2), and the chapter cards (timeline.ts CHAPTERS)
-export const SCRIPTURE_CARDS = [{ from: cue("S2", "you", 1, -0.5), to: lineEnd("S2") + s(1.0), ref: "ACTS 1:8", text: "“You will be my witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.”" }];
+export const SCRIPTURE_CARDS = [{ from: cue("S2", "you", 1, -0.5), to: cue("S2", "took", 1, 0.2), ref: "ACTS 1:8", text: "“You will be my witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.”" }];
 
 // The year counter, and the playhead on the timeline ruler
 export const YEARS: YearKey[] = [
   { f: 0, value: 2020, label: "TODAY" },
-  { f: S2 + s(0.1), value: 2020, label: "TODAY" },
-  { f: cue("S2", "jerusalem"), value: 30, label: "c. AD 30", roll: true },
+  { f: cue("S2", "took", 1, -0.4), value: 2020, label: "TODAY" },
+  { f: cue("S2", "journey"), value: 30, label: "c. AD 30", roll: true },
   { f: S5, value: 30, label: "c. AD 30" },
   { f: S5 + s(0.6), value: 34, label: "AD 30s", roll: true },
   { f: S6 + s(0.4), value: 34, label: "AD 30s" },
@@ -224,15 +239,19 @@ export const YEARS: YearKey[] = [
   { f: cue("S7", "112"), value: 112, label: "c. AD 112", roll: true },
 ];
 // "est. Christians" is shown only where Pew gives a figure (1910 and 2020): here, today
-export const EST = [{ from: 0, to: cue("S2", "jerusalem", 1, -0.4), text: "est. 2.3 billion · Pew" }];
+export const EST = [{ from: cue("S1", "today", 1, -0.2), to: cue("S2", "took", 1, -0.4), text: "est. 2.3 billion · Pew" }];
 
 export const SFX: Sfx[] = [
-  { file: "sfx/dive-whoosh", f: S2 + s(1.5), volume: 0.2 },
+  { file: "sfx/flight-1", f: cue("S2", "former", 1, -0.5), volume: 0.12 },
+  { file: "sfx/flight-2", f: cue("S2", "emperor", 1, -0.5), volume: 0.12 },
+  { file: "sfx/flight-3", f: cue("S2", "stone", 1, -0.5), volume: 0.12 },
+  { file: "sfx/flight-4", f: cue("S2", "king", 1, -0.5), volume: 0.12 },
+  { file: "sfx/dive-whoosh", f: cue("S2", "jerusalem", 1, -1.4), volume: 0.2 },
   { file: "sfx/light-swell", f: cue("S2", "you", 1, -1.2), volume: 0.14 },
   { file: "sfx/flight-2", f: S3 - s(1.6), volume: 0.16 },
   { file: "sfx/bloom-minor", f: cue("S4", "pentecost"), volume: 0.16 },
   { file: "sfx/flight-1", f: cue("S4", "acts", 1, -1.2), volume: 0.14 },
-  { file: "sfx/flight-3", f: cue("S5", "philip", 1, -1.4), volume: 0.13 },
+  { file: "sfx/flight-3", f: cue("S5", "samaria", 1, -1.4), volume: 0.13 },
   { file: "sfx/flight-4", f: cue("S6", "saul", 1, -1.2), volume: 0.13 },
   { file: "sfx/flight-2", f: cue("S7", "governor", 1, -1.4), volume: 0.13 },
   { file: "sfx/bloom-minor", f: cue("S7", "towns", 1, -0.3), volume: 0.12 },

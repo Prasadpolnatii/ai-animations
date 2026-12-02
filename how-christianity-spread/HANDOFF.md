@@ -3,15 +3,18 @@
 Channel **Called to Serve**. Repo `prasadpolnatii/ai-animations`, branch `ccr-becfc49e-6levas`.
 Read `BLUEPRINT.md` (approved plan, scene by scene) and `SCRIPT.md` (approved narration with sources).
 
-## Status (Dec 2 2026)
+## Status (Dec 2 2026, later)
 
-- The 4 ElevenLabs takes are in `audio/takes/` (A–D, 11:55 of speech), split into the 44 scene lines
-  (`public/audio/vo/S1.wav`… and `src/narration.json` with every word's time).
-- Film length on the recorded timing: **12:37**.
-- **Built: Cold Open + Chapter I (S1–S7).** Preview sent: `out/ete-ch1-preview-960x540.mp4` (0:00–1:55,
-  narration + SFX, no music yet). Waiting for the user's notes, and for the 4 Google Flow Music cues.
-- Next: Chapter II (S8–S14: Nero/Perpetua, Dura-Europos, Armenia, Milan, the Nicaea showpiece, Ezana's
-  coin, Theodosius), with hero cards Perpetua's diary, Dura-Europos, Nicaea and Ezana's coin.
+- **Script v2 approved** (`SCRIPT.md`, 38 scenes, 69 hook moments; v1 kept as `SCRIPT-v1.md`, its takes in
+  `audio/takes-v1/`). **Shot plan approved** (`SHOTS.md`: 12 cinematic shots, 9 Veo prompts for the user,
+  3 built in 3D).
+- v2 takes recorded (10:24 of speech) and split into S1–S38 (`public/audio/vo`, `src/narration.json`).
+  Whisper artefacts checked ("country" in S28, "kingdom" in S24 are 0.04–0.16 s ghosts, not words).
+- Chapter I re-cued to v2, with the cold-open teaser (the globe whips to Ireland, Rome, Xi'an and Kongo as
+  each mystery is named). **BLUEPRINT.md still has v1 scene numbers: SHOTS.md + SCRIPT.md are current.**
+- 3D ocean shots built (`src/sea/`: Jonah's sea with sunrise/night moods, `Caravel.tsx` with caravel and
+  square rigs): compositions `Shot-Atlantic`, `Shot-Crossing`. Preview `out/ete-ocean-shots-960x540.mp4`.
+- Next: the user's 10 Veo clips and 4 music cues; rebuild Chapter I preview on v2; Chapter II onward.
 
 ## Rules (the user's)
 

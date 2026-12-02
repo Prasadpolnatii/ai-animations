@@ -1,4 +1,4 @@
-"""Split the four ElevenLabs takes (A-D) into the 44 scene lines (S1-S44) by word timings.
+"""Split the four ElevenLabs takes (A-D) into the scene lines (S1-S38 in script v2) by word timings.
 
     ~/.shorts-skill/bin/python -I audio/words.py audio/takes/{A,B,C,D}.wav   # word timings
     ~/.audio-venv/bin/python -I audio/split_vo.py                            # -> public/audio/vo, src/narration.json
@@ -28,9 +28,8 @@ ROOT = os.path.dirname(HERE)
 TAKES = ["A", "B", "C", "D"]
 
 # Cuts set by hand where Whisper's word times are wrong (seconds into the take, at the start of the
-# scene): in take A, Whisper stretched "of" over "earth. This is how that happened."; the real
-# silence before "Around" is 29.45-29.88 s.
-CUT = {"S3": 29.86}
+# scene). v1 needed one ("S3": 29.86 in take A); the v2 takes are checked by gaps.py and the report below.
+CUT: dict[str, float] = {}
 
 NUMS = {
     "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",

@@ -24,23 +24,21 @@ export const LINE_ORDER = Object.keys(vo);
 export const CARD_SECONDS = 2.6;
 export const PAD: Record<string, number> = {
   S1: 0.8, // the globe turns before the first word
-  S2: 0.5,
+  S2: 0.4,
   S3: CARD_SECONDS + 0.9, // card I
   S4: 0.4,
-  S6: 0.8,
-  S7: 1.6, // Paul's routes finish drawing
+  S6: 0.6,
+  S7: 1.4, // Paul's routes finish drawing
   S8: CARD_SECONDS + 0.9, // card II
   S13: 1.8, // Nicaea's lines settle
   S15: CARD_SECONDS + 0.9, // card III
-  S21: CARD_SECONDS + 0.9, // card IV
-  S22: 0.8,
-  S25: 1.2,
-  S29: CARD_SECONDS + 3.2, // a held breath after 1453, then card V
-  S31: 0.8,
-  S33: 1.6, // after the slave trade, a pause before Europe
-  S36: CARD_SECONDS + 1.6, // card VI
-  S43: 1.0,
-  S44: 1.6,
+  S19: CARD_SECONDS + 0.9, // card IV
+  S20: 0.6,
+  S26: CARD_SECONDS + 3.2 + 2.0, // a held breath after 1453, card V, then the caravel at sea
+  S30: 3.6, // after the crossing: a held breath
+  S33: CARD_SECONDS + 1.6, // card VI
+  S37: 1.0,
+  S38: 1.6,
 };
 const TAIL = 5.0; // the outro holds after the last word
 
@@ -85,9 +83,9 @@ export const CHAPTERS: Chapter[] = [
   chapter("I", "Jerusalem", "c. AD 30–112", "S3"),
   chapter("II", "The Empire", "AD 64–380", "S8"),
   chapter("III", "Beyond the Frontiers", "AD 376–597", "S15"),
-  chapter("IV", "Crescent, Crown and Cross", "AD 635–1453", "S21"),
-  chapter("V", "New Worlds", "1480s–1663", "S29"),
-  chapter("VI", "To the Ends of the Earth", "1730s–today", "S36"),
+  chapter("IV", "Crescent, Crown and Cross", "AD 635–1453", "S19"),
+  chapter("V", "New Worlds", "1480s–1663", "S26"),
+  chapter("VI", "To the Ends of the Earth", "1730s–today", "S33"),
 ];
 export const CARD_FRAMES = Math.round(CARD_SECONDS * FPS);
 export const chapterAt = (frame: number) => [...CHAPTERS].reverse().find((c) => frame >= c.card + CARD_FRAMES - 10);

@@ -15,6 +15,10 @@ export const P = {
   meroe: [33.75, 16.94], // the royal city of Kush
   antioch: [36.16, 36.2],
   rome: [12.48, 41.89],
+  // the cold open's four mysteries
+  ireland: [-7.7, 53.4],
+  xian: [108.94, 34.34], // Chang'an
+  kongo: [14.24, -6.27], // Mbanza Kongo
   // the peoples of Acts 2:9-11, placed in their homelands
   parthia: [54.0, 36.5],
   media: [48.5, 35.3],
