@@ -7,15 +7,15 @@ import { SCHEDULE, TIMELINE_FRAMES, journeyColor } from "./timeline";
 
 // Covers in the channel's best-performing style: black background, one clean satellite globe with
 // a blue atmosphere rim, a short two-line hook at the top (white, then gold), a small scripture
-// pill, the vertical "calledtoserve" mark. On the globe: Paul's whole route at the end of the
-// video, colour-coded by journey, glowing, from Jerusalem to Rome.
+// pill, the vertical "calledtoserve" mark. On the globe: the family's whole route as the video
+// ends (Nazareth, Bethlehem, Egypt and home), colour-coded like the map, glowing; the Coptic
+// tradition's leg is left off (it is not in the Bible).
 // Hook and globe sit inside the middle 3:4 band, so the Instagram grid tile shows them whole.
 //   npx remotion still ThumbnailGlobe  out/thumbnail-4k-globe.png        --scale=2
-//   npx remotion still ThumbnailGlobeS out/thumbnail-4k-globe-scars.png  --scale=2
 
 const GOLD = "#F5C736";
 const R = 470;
-const VIEW: View = { lon: 24, lat: 36.5, radius: R }; // the whole Earth, Paul's Mediterranean at its centre
+const VIEW: View = { lon: 33.5, lat: 29.5, radius: R }; // the whole Earth, the Holy Land and Egypt at its centre
 const TEXT_TOP = 300;
 const END = TIMELINE_FRAMES - 1; // the globe as the video ends: every journey drawn
 
@@ -25,12 +25,13 @@ const ArcGlow: React.FC<{ view?: View }> = ({ view = VIEW }) => {
     <>
       {SCHEDULE.flatMap((b) =>
         b.arcs.map((a, k) => {
+          if (!a.counted) return null;
           const p = proj(a.a);
           const q = proj(a.b);
           if (!p || !q) return null;
           return (
             <g key={`${b.index}-${k}`}>
-              <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={journeyColor(a.j)} strokeOpacity={0.85} strokeWidth={13} strokeLinecap="round" filter="url(#routeGlow)" />
+              <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={journeyColor(a.j)} strokeOpacity={0.9} strokeWidth={16} strokeLinecap="round" filter="url(#routeGlow)" />
               <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={journeyColor(a.j)} strokeWidth={5} strokeLinecap="round" />
               <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke="#fffaf0" strokeOpacity={0.7} strokeWidth={1.6} strokeLinecap="round" />
             </g>
@@ -43,8 +44,8 @@ const ArcGlow: React.FC<{ view?: View }> = ({ view = VIEW }) => {
 
 const Cover: React.FC<{ lines: [string, string]; pill: string }> = ({ lines, pill }) => {
   const proj = projectionForView(VIEW);
-  const start = proj(P.jerusalem as [number, number]);
-  const end = proj(P.nazareth as [number, number]);
+  const start = proj(P.nazareth as [number, number]); // home, where it starts and ends
+  const end = proj(P.bethlehem as [number, number]); // the birth
   return (
     <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 63%, #0b0f1c 0%, #030407 55%, #000000 100%)" }}>
       {/* atmosphere: a soft blue glow around the limb */}
@@ -58,7 +59,7 @@ const Cover: React.FC<{ lines: [string, string]; pill: string }> = ({ lines, pil
         </defs>
         <circle cx={GLOBE_CX} cy={GLOBE_CY} r={R * 1.22} fill="url(#atmo)" />
       </svg>
-      <Globe frame={END} view={VIEW} showLabels={false} />
+      <Globe frame={END} view={VIEW} showLabels={false} borders={false} overlays={false} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <defs>
           <filter id="rimGlow" x="-20%" y="-20%" width="140%" height="140%">
@@ -85,8 +86,8 @@ const Cover: React.FC<{ lines: [string, string]; pill: string }> = ({ lines, pil
           textAlign: "center",
           fontFamily: heavy,
           fontWeight: 900,
-          fontSize: 80,
-          lineHeight: 1.08,
+          fontSize: 64,
+          lineHeight: 1.1,
           letterSpacing: 1,
           textTransform: "uppercase",
           textShadow: "0 4px 18px rgba(0,0,0,0.9)",
@@ -95,7 +96,7 @@ const Cover: React.FC<{ lines: [string, string]; pill: string }> = ({ lines, pil
         <div style={{ color: "#ffffff" }}>{lines[0]}</div>
         <div style={{ color: GOLD }}>{lines[1]}</div>
       </div>
-      <div style={{ position: "absolute", top: TEXT_TOP + 206, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "absolute", top: TEXT_TOP + 172, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
         <div
           style={{
             fontFamily: heavy,
@@ -134,25 +135,22 @@ const Cover: React.FC<{ lines: [string, string]; pill: string }> = ({ lines, pil
   );
 };
 
-// Recommended: the title's promise
-export const ThumbnailGlobe: React.FC = () => <Cover lines={["One man.", "Over 14,000 km."]} pill="Acts 9–28" />;
-
-// Alternative: the cold open's scars
-export const ThumbnailGlobeS: React.FC = () => <Cover lines={["Whipped. Stoned.", "Shipwrecked."]} pill="2 Corinthians 11:25" />;
+// The title's promise
+export const ThumbnailGlobe: React.FC = () => <Cover lines={["Before He was two.", "About 1,000 km."]} pill="Matthew 2 · Luke 2" />;
 
 // ---------- 16:9 (YouTube) thumbnail ----------
 // The same cover, laid out wide: the hook and pill on the left, the globe on the right with the
 // whole route glowing. Render it in the wide format (the globe engine is sized per format):
 //   REMOTION_FORMAT=wide npx remotion still ThumbnailWide out/thumbnail-16x9.png
 const W_R = 430;
-const W_VIEW: View = { lon: 24, lat: 36.5, radius: W_R };
+const W_VIEW: View = { lon: 33.5, lat: 29.5, radius: W_R };
 const W_CX = 1460; // where the globe sits in the 1920x1080 frame
 const W_CY = 545;
 
 export const ThumbnailWide: React.FC = () => {
   const proj = projectionForView(W_VIEW);
-  const start = proj(P.jerusalem as [number, number]);
-  const end = proj(P.nazareth as [number, number]);
+  const start = proj(P.nazareth as [number, number]); // home, where it starts and ends
+  const end = proj(P.bethlehem as [number, number]); // the birth
   // the globe engine draws around (GLOBE_CX, GLOBE_CY): move that to (W_CX, W_CY)
   const shift = `translate(${W_CX - GLOBE_CX}px, ${W_CY - GLOBE_CY}px)`;
   return (
@@ -168,7 +166,7 @@ export const ThumbnailWide: React.FC = () => {
           </defs>
           <circle cx={GLOBE_CX} cy={GLOBE_CY} r={W_R * 1.22} fill="url(#atmoW)" />
         </svg>
-        <Globe frame={END} view={W_VIEW} showLabels={false} veil={false} />
+        <Globe frame={END} view={W_VIEW} showLabels={false} veil={false} borders={false} overlays={false} />
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
           <defs>
             <filter id="rimGlow" x="-20%" y="-20%" width="140%" height="140%">
@@ -201,8 +199,8 @@ export const ThumbnailWide: React.FC = () => {
           textShadow: "0 4px 18px rgba(0,0,0,0.9)",
         }}
       >
-        <div style={{ color: "#ffffff" }}>One man.</div>
-        <div style={{ color: GOLD }}>Over 14,000 km.</div>
+        <div style={{ color: "#ffffff" }}>Before He was two.</div>
+        <div style={{ color: GOLD }}>About 1,000 km.</div>
         <div style={{ display: "flex", marginTop: 30 }}>
           <div
             style={{
@@ -216,7 +214,7 @@ export const ThumbnailWide: React.FC = () => {
               textShadow: "none",
             }}
           >
-            Acts 9–28
+            Matthew 2 · Luke 2
           </div>
         </div>
       </div>

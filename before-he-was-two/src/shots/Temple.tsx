@@ -4,8 +4,7 @@ import { Cam2D, Stage, bezierWalker, camPoint, camTransform, clamp01, pathOf, ra
 
 // Luke 2:22-24, Leviticus 12:8. Forty days after the birth, the family walks the 9 km road up to
 // Jerusalem; Herod's Temple stands gold in the morning sun. On "two birds" two turtledoves fly in
-// past the lens and up to the Temple; on "lamb" the lamb they could not afford appears only as a
-// dashed outline (the channel's dashed line = not there).
+// past the lens and glide on across the sunrise sky over the Temple until the cut.
 
 const T = (word?: string, fb = 0) => shotTime("temple", "b05", word, fb);
 
@@ -21,15 +20,18 @@ const ROAD: Pt[] = [
 ];
 const road = bezierWalker(ROAD);
 
-// the doves' flight: in past the lens from the right, then up to the Temple court
+// the doves' flight: in past the lens from the right, up over the Temple and on toward the sun
 const DOVE: Pt[] = [
   [1150, 1420],
   [960, 1380],
-  [820, 1260],
-  [720, 1080],
-  [650, 960],
-  [600, 900],
-  [560, 870],
+  [860, 1150],
+  [740, 900],
+  [640, 730],
+  [520, 700],
+  [400, 680],
+  [300, 670],
+  [220, 675],
+  [150, 685],
 ];
 const dovePath = bezierWalker(DOVE);
 
@@ -59,10 +61,10 @@ const houses = (() => {
   return out.sort((a, b) => a[1] - b[1]);
 })();
 
-const Dove: React.FC<{ t: number; seed: number }> = ({ t, seed }) => {
-  // wingbeat: fast, easing into a glide as they near the Temple
-  const flap = Math.sin(t * 2 * Math.PI * 5.2 + seed);
-  const k = 0.25 + 0.75 * flap; // wing up (1) to down (-0.5)
+const Dove: React.FC<{ t: number; seed: number; glide: number }> = ({ t, seed, glide }) => {
+  // wingbeat: fast as they come in, settling into a glide (wings held up, a slow beat now and then)
+  const flap = Math.sin(t * 2 * Math.PI * (5.2 - 2.4 * glide) + seed);
+  const k = 0.25 + 0.75 * flap * (1 - 0.7 * glide) + 0.3 * glide; // wing up (1) to down (-0.5)
   const wing = (dark: boolean) => (
     <path
       d="M-14 -6 C-2 -58 34 -92 74 -104 C52 -66 34 -34 22 -4 Z"
@@ -85,17 +87,10 @@ const Dove: React.FC<{ t: number; seed: number }> = ({ t, seed }) => {
   );
 };
 
-// A lamb in profile, one closed outline
-const LAMB =
-  "M-120 -10 C-140 -60 -90 -90 -50 -78 C-30 -110 30 -110 50 -80 C90 -96 130 -60 118 -18 C140 0 126 40 96 40 " +
-  "L96 110 L80 110 L78 46 L-40 46 L-42 110 L-58 110 L-60 42 C-96 44 -122 24 -120 -10 Z " +
-  "M-120 -30 C-150 -40 -184 -26 -186 4 C-188 30 -160 44 -132 32 M-176 -12 L-204 -24";
-
 export const TempleShot: React.FC = () => {
   const { t, toFrac } = useStage();
   const tTemple = T("temple", 1.3);
   const tTheir = T("their", 3.61);
-  const tLamb = T("lamb", 7.76);
   const cam: Cam2D = { fx: 560, fy: 960, z: 1 + 0.3 * ramp(t, 0, 9.6) };
   const r = useMemo(() => rng(5), []);
   const motes = useMemo(() => Array.from({ length: 26 }, () => [r() * 1300 - 100, 700 + r() * 1200, r()]), [r]);
@@ -107,19 +102,20 @@ export const TempleShot: React.FC = () => {
 
   // the doves
   const dove = (delay: number, dx: number, dy: number, seed: number) => {
-    const u = ramp(t, tTheir - 0.15 + delay, tTheir + 3.9 + delay);
-    if (u <= 0) return null;
+    // eases in, then a steady glide right through the cut (no stop, no fade)
+    const x0 = clamp01((t - (tTheir - 0.15 + delay)) / 5.6);
+    if (x0 <= 0) return null;
+    const u = x0 < 0.2 ? (x0 * x0) / 0.4 : x0 - 0.1;
     const [x, y] = dovePath.at(u);
-    const s = 1.7 - 1.5 * u;
-    const fade = 1 - clamp01((u - 0.9) / 0.1) * 0.6;
+    const s = 1.7 - 1.15 * Math.min(1, u * 1.4);
+    const fade = 1;
     return (
       <g transform={`translate(${x + dx * (1 - u)} ${y + dy * (1 - u) + Math.sin(t * 3 + seed) * 6}) scale(${s}) rotate(${-14 + 8 * Math.sin(t * 1.6 + seed)})`} opacity={fade}>
-        <Dove t={t} seed={seed} />
+        <Dove t={t} seed={seed} glide={clamp01((u - 0.35) / 0.3)} />
       </g>
     );
   };
 
-  const lamb = clamp01((t - tLamb + 0.1) / 0.55);
   const temple = camPoint(cam, 540, 770, 0.8);
   const templeF = toFrac(temple.x, temple.y);
 
@@ -164,9 +160,6 @@ export const TempleShot: React.FC = () => {
           <stop offset="0" stopColor="#fff0c0" stopOpacity="0.5" />
           <stop offset="1" stopColor="#ffe7a8" stopOpacity="0" />
         </radialGradient>
-        <clipPath id="tp-lamb-wipe">
-          <rect x={-220} y={-130} width={440 * lamb} height={260} />
-        </clipPath>
       </defs>
 
       {/* sky and sun */}
@@ -288,12 +281,6 @@ export const TempleShot: React.FC = () => {
             );
           })}
         </g>
-        {/* the lamb they could not bring */}
-        {lamb > 0 ? (
-          <g transform="translate(700 1390) scale(0.95)" clipPath="url(#tp-lamb-wipe)" opacity={0.9}>
-            <path d={LAMB} fill="none" stroke="#F5C736" strokeWidth={5} strokeDasharray="16 12" strokeLinecap="round" />
-          </g>
-        ) : null}
       </g>
 
       {/* dust motes in the sunlight */}

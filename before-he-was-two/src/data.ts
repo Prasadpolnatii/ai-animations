@@ -290,7 +290,8 @@ export const BEATS: Beat[] = [
     age: "Under 2",
     journeyColor: 2,
     route: [{ j: 2, stops: ["bubastis", "pelusium", "raphia", "gaza", "ashkelon", "joppa", "caesarea", "megiddo", "nazareth"] }],
-    journey: 150,
+    // the line runs up Judea's coast as "passed by Judea" is said and reaches Nazareth on "Nazareth"
+    journey: 236,
     places: [place("Nazareth", "nazareth", "right")],
     regions: ["Judea", "Galilee"],
   },

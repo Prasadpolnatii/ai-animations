@@ -24,6 +24,7 @@ import {
   placeFrame,
   segmentProgress,
   viewAt,
+  regionLiftAt,
 } from "../timeline";
 import { SatelliteGlobe } from "./SatelliteGlobe";
 import { FLAT, homography, stemFor, tiltAt, tiltProjection } from "../tilt";
@@ -251,6 +252,8 @@ export const Globe: React.FC<{
   veil?: boolean;
   flags?: boolean;
   political?: number;
+  borders?: boolean; // the faint modern country outlines (off on the covers)
+  overlays?: boolean; // routes, dots, pills, region names (off on the covers: they draw their own route)
 }> = ({
   frame: at,
   camera,
@@ -259,6 +262,8 @@ export const Globe: React.FC<{
   veil = true,
   flags = true,
   political = 0,
+  borders = true,
+  overlays = true,
 }) => {
   useFlagsLoaded();
   const current = useCurrentFrame();
@@ -383,14 +388,16 @@ export const Globe: React.FC<{
           const d = path(r.geo as never);
           if (!d) return null;
           const on = SCHEDULE.some((b) => b.regions?.includes(r.name) && frame >= b.birth - 6 && frame < b.next);
+          // its footprint stays on the ground, fainter, while the region is lifted (LiftedRegion)
+          const under = 1 - 0.55 * Math.min(1, regionLiftAt(r.name, frame).lift);
           return (
             <path
               key={`region-${r.name}`}
               d={d}
               fill={r.color}
-              fillOpacity={(on ? 0.3 : 0.14) * regionShow}
+              fillOpacity={(on ? 0.3 : 0.14) * regionShow * under}
               stroke={r.color}
-              strokeOpacity={(on ? 0.75 : 0.3) * regionShow}
+              strokeOpacity={(on ? 0.75 : 0.3) * regionShow * under}
               strokeWidth={on ? 2.4 : 1.2}
               strokeDasharray="6 6"
               strokeLinejoin="round"
@@ -416,6 +423,16 @@ export const Globe: React.FC<{
           )}
         </g>
 
+        {/* the regions that are lifted off the map right now (over the shore glow, under the routes) */}
+        {REGIONS.map((r) => {
+          const { lift, warm } = regionLiftAt(r.name, frame);
+          if (lift < 0.003 || regionShow <= 0) return null;
+          const d = path(r.geo as never);
+          if (!d) return null;
+          const [cx, cy] = path.centroid(r.geo as never);
+          return <LiftedRegion key={`lift-${r.name}`} id={r.name} d={d} cx={cx} cy={cy} color={r.color} lift={lift} warm={warm} show={regionShow} />;
+        })}
+
         {political > 0
           ? COUNTRIES.map((c, i) => {
               const d = path(c);
@@ -424,6 +441,7 @@ export const Globe: React.FC<{
           : null}
 
         {COUNTRIES.map((c) => {
+          if (!borders) return null;
           const d = path(c);
           if (!d) return null;
           const name = c.properties.name;
@@ -460,7 +478,7 @@ export const Globe: React.FC<{
       {liftD && liftCountry ? <LiftedCountry name={liftCountry.properties.name} d={liftD} path={path} lift={lift} /> : null}
 
       {/* Routes, dots and city pills always sit above the lifted country (z 2 over z 1). */}
-      <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0, zIndex: 2 }}>
+      <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0, zIndex: 2, display: overlays ? undefined : "none" }}>
         {/* The overview: every leg of every journey, ghosted, while "over 14,000 km" is said */}
         {ghost > 0.01 ? (
           <g opacity={ghost}>
@@ -501,11 +519,12 @@ export const Globe: React.FC<{
           const xy = projection(r.label);
           if (!xy) return null;
           const o = interpolate(frame, [b.birth, b.birth + 12, b.next - 14, b.next - 4], [0, 1, 1, 0], clamp) * regionShow;
+          const rise = REGION_RISE * regionLiftAt(r.name, frame).lift;
           return (
             <text
               key={`rl-${r.name}`}
               x={xy[0]}
-              y={xy[1]}
+              y={xy[1] - rise}
               textAnchor="middle"
               fill="#ffffff"
               fillOpacity={0.85 * o}
@@ -792,5 +811,75 @@ const LiftedCountry: React.FC<{ name: string; d: string; path: ReturnType<typeof
         </svg>
       </div>
     </>
+  );
+};
+
+// ---------- An ancient region lifted off the map ----------
+// The signature pop-up (as the countries in twelve-apostles, with no flag): a soft shadow stays on
+// the ground, the region rises ~14 px and grows 4%, a thin extruded edge in a darker shade of its own
+// colour shows its thickness, the face keeps the region's translucent colour (the satellite map
+// shows through), and a luminous rim in its colour runs round it. `warm`: a gold glow on the rim.
+const REGION_RISE = 14;
+const REGION_DEPTH = 8;
+const REGION_SCALE = 0.04;
+const shade = (hex: string, k: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  const c = (v: number) => Math.round(v * k).toString(16).padStart(2, "0");
+  return `#${c(n >> 16)}${c((n >> 8) & 255)}${c(n & 255)}`;
+};
+const tint = (hex: string, k: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  const c = (v: number) => Math.round(v + (255 - v) * k).toString(16).padStart(2, "0");
+  return `#${c(n >> 16)}${c((n >> 8) & 255)}${c(n & 255)}`;
+};
+const LiftedRegion: React.FC<{ id: string; d: string; cx: number; cy: number; color: string; lift: number; warm: boolean; show: number }> = ({
+  id,
+  d,
+  cx,
+  cy,
+  color,
+  lift,
+  warm,
+  show,
+}) => {
+  const o = Math.min(1, lift) * show;
+  const top = `translate(${cx} ${cy - REGION_RISE * lift}) scale(${1 + REGION_SCALE * lift}) translate(${-cx} ${-cy})`;
+  const steps = Array.from({ length: REGION_DEPTH }, (_, i) => REGION_DEPTH - i);
+  const key = id.replace(/\W/g, "");
+  return (
+    <g>
+      <defs>
+        <filter id={`rl-shadow-${key}`} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation={6 + 6 * o} />
+        </filter>
+        <filter id={`rl-glow-${key}`} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation={warm ? 9 : 5} />
+        </filter>
+        {/* the edge shows only outside the face, so the face stays see-through */}
+        <mask id={`rl-edge-${key}`} maskUnits="userSpaceOnUse" x={-1e4} y={-1e4} width={2e4} height={2e4}>
+          <rect x={-1e4} y={-1e4} width={2e4} height={2e4} fill="white" />
+          <path d={d} fill="black" />
+        </mask>
+        <linearGradient id={`rl-sheen-${key}`} x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity={0.22} />
+          <stop offset="55%" stopColor="#ffffff" stopOpacity={0} />
+          <stop offset="100%" stopColor="#000000" stopOpacity={0.12} />
+        </linearGradient>
+      </defs>
+      {/* the shadow on the ground */}
+      <path d={d} fill="#000000" opacity={0.45 * o} filter={`url(#rl-shadow-${key})`} transform={`translate(${4 * lift} ${12 * lift})`} />
+      <g transform={top} opacity={o}>
+        <g mask={`url(#rl-edge-${key})`}>
+          {steps.map((k) => (
+            <path key={k} d={d} transform={`translate(0 ${k * lift})`} fill={shade(color, k === 1 ? 0.62 : 0.34)} fillOpacity={0.92} />
+          ))}
+        </g>
+        <path d={d} fill={color} fillOpacity={0.34} />
+        <path d={d} fill={`url(#rl-sheen-${key})`} />
+        {warm ? <path d={d} fill="none" stroke="#ffc93c" strokeWidth={12} strokeOpacity={0.55} strokeLinejoin="round" filter={`url(#rl-glow-${key})`} /> : null}
+        <path d={d} fill="none" stroke={tint(color, 0.35)} strokeWidth={7} strokeOpacity={0.7} strokeLinejoin="round" filter={`url(#rl-glow-${key})`} />
+        <path d={d} fill="none" stroke={tint(color, 0.7)} strokeWidth={2.2} strokeOpacity={0.95} strokeLinejoin="round" />
+      </g>
+    </g>
   );
 };

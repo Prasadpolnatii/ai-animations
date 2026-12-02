@@ -240,6 +240,49 @@ export const liftAt = (b: ScheduledBeat, frame: number) => {
   return Math.max(0, up * (1 - down));
 };
 
+// ---------- Ancient regions lifting off the map ----------
+// The signature pop-up lift (as the countries in twelve-apostles), for the ancient regions and
+// with no flags: each region rises off the tilted map in its own colour (Globe.tsx LiftedRegion).
+// strength < 1: a gentler lift; warm: a gold glow on the rim (Galilee, home at last).
+type RegionLift = { region: string; up: number; down: number; strength: number; warm?: boolean };
+export const REGION_LIFTS: RegionLift[] = (() => {
+  const every = beatById("every-step");
+  const road = beatById("road");
+  const home = beatById("home");
+  // the walker enters Samaria at Ginae, Judea at Bethel
+  const samaria = placeFrame(road, P.ginae as LonLat);
+  const judea = placeFrame(road, P.bethel as LonLat);
+  const judeaSaid = markFrame("b15", "judea", 4.7);
+  return [
+    // "Here is every step": the three lands of the story, one after another
+    { region: "Galilee", up: every.birth + 64, down: every.next - 24, strength: 1 },
+    { region: "Judea", up: every.birth + 84, down: every.next - 24, strength: 1 },
+    { region: "Egypt", up: every.birth + 104, down: every.next - 24, strength: 1 },
+    // 112 km on foot: each region lifts while the walker crosses it
+    { region: "Galilee", up: road.birth + 4, down: samaria, strength: 1 },
+    { region: "Samaria", up: samaria - 6, down: judea, strength: 1 },
+    { region: "Judea", up: judea - 6, down: road.next - 22, strength: 1 },
+    // home: Judea, where Archelaus ruled, gently; then Galilee as the line reaches Nazareth
+    { region: "Judea", up: judeaSaid - 4, down: judeaSaid + 56, strength: 0.8 },
+    { region: "Galilee", up: home.arrive - 8, down: home.next - 10, strength: 1, warm: true },
+  ];
+})();
+export const regionLiftAt = (name: string, frame: number) => {
+  let lift = 0;
+  let warm = false;
+  for (const l of REGION_LIFTS) {
+    if (l.region !== name || frame < l.up || frame > l.down + 18) continue;
+    const up = interpolate(frame, [l.up, l.up + 16], [0, 1], { ...clamp, easing: popEase });
+    const down = interpolate(frame, [l.down, l.down + 16], [0, 1], { ...clamp, easing: ease });
+    const v = up * (1 - down) * l.strength;
+    if (v > lift) {
+      lift = v;
+      warm = !!l.warm;
+    }
+  }
+  return { lift, warm };
+};
+
 // ---------- Country states ----------
 export const LAND = "#2b3150";
 export const GOLD = "#ffc93c";

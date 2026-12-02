@@ -9,9 +9,11 @@
 set -euo pipefail
 in="$1"
 out="$2"
-target="I=-15:TP=-1.5:LRA=11"
+# TP / LIMIT can be tightened when a master lands too close to the ceiling, e.g.
+#   TP=-2.0 LIMIT=0.7 bash scripts/master.sh in.mp4 out.mp4
+target="I=-15:TP=${TP:--1.5}:LRA=11"
 # A fast limiter catches the brief stacks first; loudnorm (true-peak aware) does the rest.
-limiter="alimiter=limit=0.8:attack=3:release=60:level=false"
+limiter="alimiter=limit=${LIMIT:-0.8}:attack=3:release=60:level=false"
 
 stats=$(ffmpeg -hide_banner -nostats -i "$in" -af "$limiter,loudnorm=$target:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
 get() { printf '%s' "$stats" | python3 -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }
