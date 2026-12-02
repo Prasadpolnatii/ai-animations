@@ -132,9 +132,11 @@ const ShotSfx: React.FC = () => {
       <Sfx file="sfx/light-swell" from={blaze - Math.round(1.55 * FPS)} volume={0.28} />
       <Sfx file="sfx/light-gong" from={blaze} volume={0.22} frames={Math.round(5 * FPS)} />
       <Sfx file="amb/owl-hoot" from={shot("herodium").from + 70} volume={0.14} />
-      {/* the doves flying in past the lens (Temple), Herod's anger (a drum), an owl over the town */}
-      <Sfx file="sfx/wings" from={markFrame("b05", "their") + 4} volume={0.3} />
-      <Sfx file="sfx/wings" from={markFrame("b05", "their") + 16} volume={0.2} />
+      {/* the two doves crossing the Temple's upper facade (they enter the clip at ~1.0 s of the
+          source, 1.18 s at 0.85x; the flap peaks 0.53 s into the sound), Herod's anger (a drum),
+          an owl over the town */}
+      <Sfx file="sfx/wings" from={shot("temple").from + Math.round(0.75 * FPS)} volume={0.2} />
+      <Sfx file="sfx/wings" from={shot("temple").from + Math.round(1.95 * FPS)} volume={0.14} />
       <Sfx file="sfx/drum" from={markFrame("b10", "furious") - 2} volume={0.34} />
       <Sfx file="amb/owl-hoot" from={markFrame("b10", "but") - 20} volume={0.1} />
     </>

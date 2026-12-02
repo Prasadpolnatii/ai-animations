@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { Grain } from "../three/kit";
 import { SHOTS, TIMELINE_OFFSET, lineStart, markOffset } from "../timeline";
 
-// A painted 2D stage for the shots built as motion graphics (the Temple, Herod's order).
+// A painted 2D stage for the shots built as motion graphics (Herod's order).
 // Scene units: a 2400 x 1920 picture, x from -660 to 1740, drawn with "slice": 9:16 shows the
 // middle 1080 columns (x 0..1080, 1:1), 16:9 shows the full width and rows ~285..1635.
 // Keep what matters inside x 0..1080 and y 450..1620 (the header and card sit above 450 in 9:16).

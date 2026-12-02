@@ -29,7 +29,7 @@ CLIPS = {
     "herodium": ("Herodium_fortress_at_night", 295),
 }
 # Veo's mark ("Veo", bottom right, about x 1020-1060, y 1878-1898), painted out of these files
-DELOGO = {"herodium": "delogo=x=1008:y=1866:w=66:h=44"}
+DELOGO = {"herodium": "delogo=x=1008:y=1866:w=66:h=44", "temple": "delogo=x=1008:y=1866:w=66:h=44"}
 SHEPHERDS = ("Shepherds_sitting_by_campfire", 262)
 SRC_LEN = 7.85
 BURST_SRC = 3.05  # the light bursts here in the source clip
@@ -64,7 +64,22 @@ def shepherds() -> None:
     print(f"shepherds: {slow:.3f}x to the burst at {BURST_SHOT:.2f} s, then 1x; {dur:.2f} s")
 
 
+# shot id: (source name, shot frames, speed): played at a set speed (the Temple at 0.85x, as the
+# user asked), motion-interpolated to 30 fps; if it ends before the shot, its last frame holds
+# (the clip's last second is still, and the shot dips to black there)
+FIXED = {"temple": ("Travelers_approaching_limestone", 286, 0.85)}
+
+
+def fixed_rate(shot: str, name: str, frames: int, rate: float) -> None:
+    dur = (frames + 6) / FPS
+    vf = f"setpts=PTS/{rate:.4f},{MI},tpad=stop_mode=clone:stop_duration=2,trim=duration={dur:.3f},setpts=PTS-STARTPTS"
+    if shot in DELOGO:
+        vf += f",{DELOGO[shot]}"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src(name), "-vf", vf, *ENC, os.path.join(OUT, f"{shot}.mp4")], check=True)
+    print(f"{shot}: rate {rate:.3f} ({SRC_LEN / rate:.2f} s of motion), {dur:.2f} s")
+
+
 with ThreadPoolExecutor(3) as ex:
-    jobs = [ex.submit(uniform, k, *v) for k, v in CLIPS.items()] + [ex.submit(shepherds)]
+    jobs = [ex.submit(uniform, k, *v) for k, v in CLIPS.items()] + [ex.submit(shepherds)] + [ex.submit(fixed_rate, k, *v) for k, v in FIXED.items()]
     for j in jobs:
         j.result()

@@ -96,6 +96,11 @@ export const ShepherdsFlow: React.FC = () => <FlowClip file="shepherds.mp4" scri
 export const FlightFlow: React.FC = () => <FlowClip file="flight.mp4" box={[152, 1618]} />;
 export const PyramidsFlow: React.FC = () => <FlowClip file="pyramids.mp4" scrim />;
 
+// Luke 2:22-24: Joseph and Mary come up to the Temple; two doves cross its upper facade (Veo:
+// "Travelers approaching limestone..."). Played at 0.85x (baked into the file, motion-interpolated,
+// so it stays smooth at 30 fps); a top scrim keeps the card and the AGE tag crisp over the bright sky.
+export const TempleFlow: React.FC = () => <FlowClip file="temple.mp4" scrim />;
+
 // Matthew 2:3-8: the Herodium at night (Veo: "Herodium fortress at night"), its own audio muted like
 // every Flow clip. The summit fortress holds near clip (550, 535) as the camera climbs the walls;
 // its pin hangs below it, clear of the card. The moon sits under the card's text: a stronger scrim.
