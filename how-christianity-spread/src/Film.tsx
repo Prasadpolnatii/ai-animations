@@ -1,0 +1,25 @@
+import React from "react";
+import { AbsoluteFill } from "remotion";
+import "./fonts";
+import "./scenes";
+import { Heroes } from "./components/Heroes";
+import { MapLayer } from "./components/MapLayer";
+import { Captions, ChapterCards, Hud, ScriptureCards } from "./components/Overlays";
+import { Effects, Narration } from "./components/Soundtrack";
+import { Watermark } from "./components/Watermark";
+
+// "To the Ends of the Earth: How Christianity Spread Across the World" (16:9). One continuous map;
+// over it the hero cards, captions, the HUD, the scripture and chapter cards, and the watermark.
+export const Film: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(circle at 62% 56%, #141a33 0%, #070912 70%)" }}>
+    <MapLayer />
+    <Captions />
+    <Heroes />
+    <Hud />
+    <ScriptureCards />
+    <ChapterCards />
+    <Watermark />
+    <Narration />
+    <Effects />
+  </AbsoluteFill>
+);

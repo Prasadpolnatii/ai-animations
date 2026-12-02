@@ -1,7 +1,7 @@
 # Blueprint: "To the Ends of the Earth: How Christianity Spread Across the World"
 
-Called to Serve · 16:9 1920×1080 (4K upscale for YouTube) · **about 13:20** · NASA Blue Marble satellite map,
-3D tilt, region lift · narration in `SCRIPT.md` (1,916 words, 4 ElevenLabs takes).
+Called to Serve · 16:9 1920×1080 (4K upscale for YouTube) · **12:37 (re-timed to the recorded takes)** · NASA Blue Marble satellite map,
+3D tilt, region lift · narration in `SCRIPT.md` (1,916 words, 4 ElevenLabs takes, recorded Dec 2 2026).
 
 Status: **v3, blueprint and script approved (Dec 2 2026).** Waiting for the 4 ElevenLabs takes; the build starts
 from the recorded timing. Every hero visual is built in Remotion: no Google Flow images in this film.
@@ -68,22 +68,25 @@ Its weak points, which we fix:
 
 ---
 
-## 2. Our structure (≈ 13:20)
+## 2. Our structure (12:37, re-timed to the recorded takes)
 
-The chapters follow Acts 1:8 outward, from Jerusalem to the ends of the earth. Timings are measured
-from the script at our real ElevenLabs pace (2.61 words per second, pauses included, from the Before He
-Was Two takes), plus 2.5-second chapter cards and picture pads. They will be re-cut to the recorded takes.
+The chapters follow Acts 1:8 outward, from Jerusalem to the ends of the earth. Timings are the real ones: the four recorded takes
+(11:55 of speech) split into the 44 scene lines by Whisper word timings (`audio/split_vo.py`), kept at
+the takes' own pace, plus 2.6-second chapter cards and picture breaths (`PAD` in `src/timeline.ts`).
+Every picture event is cued to a spoken word (`cue(line, word)` in `src/scenes.ts`). The narrator read
+a little faster than the script estimate, so the film is 12:37 rather than ~13:20; the pace is the
+take's own (never sped up or slowed).
 
 | Chapter | Time | Years | Scenes | Take |
 | --- | --- | --- | --- | --- |
-| Cold open | 0:00–0:32 | today → c. 30 | S1–S2 | A |
-| I · Jerusalem | 0:32–2:02 | c. 30–112 | S3–S7 | A |
-| II · The Empire | 2:02–4:06 | 64–380 | S8–S14 | A |
-| III · Beyond the Frontiers | 4:06–5:53 | 376–597 | S15–S20 | B |
-| IV · Crescent, Crown and Cross | 5:53–8:36 | 635–1453 | S21–S28 | B |
-| V · New Worlds | 8:36–11:04 | 1480s–1663 | S29–S35 | C |
-| VI · To the Ends of the Earth | 11:04–13:04 | 1730s–today | S36–S43 | D |
-| Outro | 13:06–13:23 | today | S44 | D |
+| Cold open | 0:00–0:31 | today → c. 30 | S1–S2 | A |
+| I · Jerusalem | 0:31–1:53 | c. 30–112 | S3–S7 | A |
+| II · The Empire | 1:53–3:45 | 64–380 | S8–S14 | A |
+| III · Beyond the Frontiers | 3:45–5:20 | 376–597 | S15–S20 | B |
+| IV · Crescent, Crown and Cross | 5:20–7:49 | 635–1453 | S21–S28 | B |
+| V · New Worlds | 7:49–10:18 | 1480s–1663 | S29–S35 | C |
+| VI · To the Ends of the Earth | 10:18–12:18 | 1730s–today | S36–S43 | D |
+| Outro | 12:18–12:37 | today | S44 | D |
 
 Rhythm:
 - A new visual every 8–12 s.
@@ -91,8 +94,8 @@ Rhythm:
 - A question or turn roughly every 30–45 s.
 
 **Breathing room, as you asked:**
-- **1453** (S28): about 26 s, ending on a held shot of Hagia Sophia.
-- **North America** (S35): about 23 s, with four pins drawn one by one.
+- **1453** (S28): 24 s (7:25–7:49, the line plus a 3-second held breath), ending on a held shot of Hagia Sophia.
+- **North America** (S35): 23 s (9:55–10:18), with four pins drawn one by one.
 
 ---
 
@@ -105,78 +108,78 @@ Scene numbers match `SCRIPT.md`. Times are cues for where each line starts.
 ### Cold open
 | # | Cue | Tag | Camera | Animation | Sticker / pill |
 | --- | --- | --- | --- | --- | --- |
-| S1 | 0:00 | HISTORY | globe from space, slow spin, radius 260 | Christian-majority countries glow faint gold (modern borders shown **only** here and in the outro) | pill "2.3 BILLION · PEW 2025" |
+| S1 | 0:00 | HISTORY | globe from space, slow spin, radius 260 | every country glows faint gold, uniformly ("in almost every country", Pew). Not a majority map: Pew's country table can't be reached from the build machine, so no per-country claim is drawn. Modern borders only here and in the outro | pill "2.3 BILLION · PEW 2025" |
 | S2 | 0:11 | SCRIPTURE | the dive onto the Levant (as in Before He Was Two), tilt in | the glow drains away as the year counter runs back to c. AD 30; one gold dot left: Jerusalem. The Acts 1:8 card writes on | card: Acts 1:8 |
 
-### I · Jerusalem (card 0:32)
+### I · Jerusalem (card 0:31)
 | # | Cue | Tag | Camera | Animation | Sticker / pill |
 | --- | --- | --- | --- | --- | --- |
-| S3 | 0:35 | SCRIPTURE + HISTORY | Jerusalem, radius 13,000, tilted | Roman Empire overlay (muted red, translucent) fades in; Judea lifts | icon: cross · pill "TACITUS, ANNALS 15.44" |
-| S4 | 0:50 | SCRIPTURE | pull back to the Near East, radius 3,000 | a ring pulses out of Jerusalem; pins pop for the places Acts 2:9–11 names | **hero: Pentecost** (tongues of fire, many peoples) |
-| S5 | 1:06 | SCRIPTURE | Samaria → the Gaza road → south to Meroë → north to Antioch | three short routes; pin "KUSH (MEROË)" with the note "called 'Ethiopia' in Acts 8" | icons: water (baptism), scroll |
-| S6 | 1:25 | SCRIPTURE | the Mediterranean, radius 5,600 | Paul's journeys redrawn fast from `paul/` (colour-coded); a KM counter flashes "14,000+ km" | **hero: Paul** (a prisoner's chain and a letter) |
-| S7 | 1:42 | HISTORY | Bithynia (northern Turkey), tilted | Bithynia lifts; church dots bloom in towns, then villages, then farmland | icon: letter · pill "PLINY, LETTERS 10.96" |
+| S3 | 0:34 | SCRIPTURE + HISTORY | Jerusalem, radius 13,000, tilted | Roman Empire overlay (muted red, translucent) fades in; Judea lifts | icon: cross · pill "TACITUS, ANNALS 15.44" |
+| S4 | 0:48 | SCRIPTURE | pull back to the Near East, radius 3,000 | a ring pulses out of Jerusalem; pins pop for the places Acts 2:9–11 names | **hero: Pentecost** (tongues of fire, many peoples) |
+| S5 | 1:05 | SCRIPTURE | Samaria → the Gaza road → south to Meroë → north to Antioch | three short routes; pin "KUSH (MEROË)" with the note "called 'Ethiopia' in Acts 8" | icons: water (baptism), scroll |
+| S6 | 1:22 | SCRIPTURE | the Mediterranean, radius 5,600 | Paul's journeys redrawn fast from `paul/` (colour-coded); a KM counter flashes "14,000+ km" | **hero: Paul** (a prisoner's chain and a letter) |
+| S7 | 1:38 | HISTORY | Bithynia (northern Turkey), tilted | Bithynia lifts; church dots bloom in towns, then villages, then farmland | icon: letter · pill "PLINY, LETTERS 10.96" |
 
-### II · The Empire (card 2:02)
+### II · The Empire (card 1:53)
 | # | Cue | Tag | Camera | Animation | Sticker / pill |
 | --- | --- | --- | --- | --- | --- |
-| S8 | 2:05 | HISTORY | Rome, then Carthage | sober red flicker at Rome (64) and Carthage (203) | **hero: Perpetua's prison diary** (a lamp and papyrus, no figures) |
-| S9 | 2:25 | HISTORY · archaeology | the Euphrates, Dura-Europos | the dot grows into a house-plan outline that draws itself | **hero: the Dura-Europos house church** |
-| S10 | 2:41 | HISTORY | the Caucasus, tilted | Armenia lifts; year shows "c. 301–314" | icon: crown + cross |
-| S11 | 2:58 | HISTORY | Rome → Milan | Milvian Bridge pin (312); the empire wash turns from muted red to ivory ("worship freely", 313) | icon: scroll · pill "LACTANTIUS, ch. 48" |
-| S12 | 3:15 | HISTORY | push into Nicaea | **the showpiece:** ~250–300 thin lines fly in from bishops' cities, Spain to Persia, and meet at Nicaea | **hero: the Council of Nicaea** |
-| S13 | 3:34 | HISTORY · archaeology | down the Red Sea to Aksum | Aksum lifts | **hero: Ezana's coin** (crescent → cross) |
-| S14 | 3:51 | HISTORY | pull back over the empire | the empire fills gold | icon: law tablet · pill "EDICT OF THESSALONICA, 380" |
+| S8 | 1:57 | HISTORY | Rome, then Carthage | sober red flicker at Rome (64) and Carthage (203) | **hero: Perpetua's prison diary** (a lamp and papyrus, no figures) |
+| S9 | 2:13 | HISTORY · archaeology | the Euphrates, Dura-Europos | the dot grows into a house-plan outline that draws itself | **hero: the Dura-Europos house church** |
+| S10 | 2:29 | HISTORY | the Caucasus, tilted | Armenia lifts; year shows "c. 301–314" | icon: crown + cross |
+| S11 | 2:44 | HISTORY | Rome → Milan | Milvian Bridge pin (312); the empire wash turns from muted red to ivory ("worship freely", 313) | icon: scroll · pill "LACTANTIUS, ch. 48" |
+| S12 | 2:59 | HISTORY | push into Nicaea | **the showpiece:** ~250–300 thin lines fly in from bishops' cities, Spain to Persia, and meet at Nicaea | **hero: the Council of Nicaea** |
+| S13 | 3:17 | HISTORY · archaeology | down the Red Sea to Aksum | Aksum lifts | **hero: Ezana's coin** (crescent → cross) |
+| S14 | 3:31 | HISTORY | pull back over the empire | the empire fills gold | icon: law tablet · pill "EDICT OF THESSALONICA, 380" |
 
-### III · Beyond the Frontiers (card 4:06)
+### III · Beyond the Frontiers (card 3:45)
 | # | Cue | Tag | Camera | Animation | Sticker / pill |
 | --- | --- | --- | --- | --- | --- |
-| S15 | 4:09 | HISTORY · archaeology | the Danube, tilted | Gothic arrows cross (376); Gothic lands in ivory hatching, labelled plainly "rejected at Nicaea" | **hero: the Codex Argenteus** (silver ink on purple) |
-| S16 | 4:34 | HISTORY | Bethlehem (a callback to Before He Was Two) | | **hero: Jerome's Vulgate** (a desk, Hebrew and Latin) |
-| S17 | 4:47 | HISTORY | Rome, wide | the sack of 410; the Western Empire's border fades out (476) | icon: broken column |
-| S18 | 4:59 | HISTORY | Britain and Ireland, tilted | Palladius' route (431), then Patrick's (Britain → Ireland) | **hero: Patrick's Confessio** · pill "PROSPER, CHRONICLE, 431" |
-| S19 | 5:19 | HISTORY | Reims | Francia lifts | icon: baptismal font · pill "c. 500" |
-| S20 | 5:29 | HISTORY | Iona → Toledo → Rome → Canterbury | three quick routes: Columba (563), Visigothic Spain flips from hatched to gold (589), Augustine (597) | icons: boat, crown, book |
+| S15 | 3:48 | HISTORY · archaeology | the Danube, tilted | Gothic arrows cross (376); Gothic lands in ivory hatching, labelled plainly "rejected at Nicaea" | **hero: the Codex Argenteus** (silver ink on purple) |
+| S16 | 4:11 | HISTORY | Bethlehem (a callback to Before He Was Two) | | **hero: Jerome's Vulgate** (a desk, Hebrew and Latin) |
+| S17 | 4:22 | HISTORY | Rome, wide | the sack of 410; the Western Empire's border fades out (476) | icon: broken column |
+| S18 | 4:33 | HISTORY | Britain and Ireland, tilted | Palladius' route (431), then Patrick's (Britain → Ireland) | **hero: Patrick's Confessio** · pill "PROSPER, CHRONICLE, 431" |
+| S19 | 4:50 | HISTORY | Reims | Francia lifts | icon: baptismal font · pill "c. 500" |
+| S20 | 4:58 | HISTORY | Iona → Toledo → Rome → Canterbury | three quick routes: Columba (563), Visigothic Spain flips from hatched to gold (589), Augustine (597) | icons: boat, crown, book |
 
-### IV · Crescent, Crown and Cross (card 5:53)
+### IV · Crescent, Crown and Cross (card 5:20)
 | # | Cue | Tag | Camera | Animation | Sticker / pill |
 | --- | --- | --- | --- | --- | --- |
-| S21 | 5:56 | HISTORY · archaeology | a long glide east along the Silk Road to Chang'an | a Church of the East network of dots across Persia and Central Asia; Alopen's route; Tang China outlined | **hero: the Xi'an Stele** |
-| S22 | 6:21 | HISTORY | back west, wide | an Islamic-rule overlay (sober green) spreads with the years 634 → 720; Jerusalem "637/638"; Christian dots **stay** inside it | icon: coin (the jizya) |
-| S23 | 6:46 | HISTORY | Aachen and Rome, then Saxony | the Carolingian empire lifts; Saxony fills under a sober red edge | icon: crown; icon: sword (the hard truth) |
-| S24 | 7:02 | HISTORY · archaeology | a fast sweep north and east | montage, ~4 s each: Jelling (Denmark), Poland 966, Kyiv 988, Iceland c. 1000, Hungary c. 1000 | **hero: the Jelling stone** + 4 small icons |
-| S25 | 7:29 | HISTORY | Rome ↔ Constantinople | the gold splits: Latin west (gold), Greek east (violet) | icon: a split line |
-| S26 | 7:42 | HISTORY | Clermont → Constantinople → Jerusalem | the First Crusade route (coral); crusader states appear, then fade by 1291 while the year runs | icons: sword and shield |
-| S27 | 8:02 | HISTORY | Iberia, then Lithuania | the Reconquista edge creeps south; Lithuania lifts (1387) | icon: font |
-| S28 | 8:10 | HISTORY | **held**: a slow push into Constantinople, walls traced | the Ottoman overlay closes over the city; a 3-second hold on Hagia Sophia; then a pin flies north to Moscow | **hero: Hagia Sophia, 1453** |
+| S21 | 5:23 | HISTORY · archaeology | a long glide east along the Silk Road to Chang'an | a Church of the East network of dots across Persia and Central Asia; Alopen's route; Tang China outlined | **hero: the Xi'an Stele** |
+| S22 | 5:45 | HISTORY | back west, wide | an Islamic-rule overlay (sober green) spreads with the years 634 → 720; Jerusalem "637/638"; Christian dots **stay** inside it | icon: coin (the jizya) |
+| S23 | 6:08 | HISTORY | Aachen and Rome, then Saxony | the Carolingian empire lifts; Saxony fills under a sober red edge | icon: crown; icon: sword (the hard truth) |
+| S24 | 6:23 | HISTORY · archaeology | a fast sweep north and east | montage, ~4 s each: Jelling (Denmark), Poland 966, Kyiv 988, Iceland c. 1000, Hungary c. 1000 | **hero: the Jelling stone** + 4 small icons |
+| S25 | 6:47 | HISTORY | Rome ↔ Constantinople | the gold splits: Latin west (gold), Greek east (violet) | icon: a split line |
+| S26 | 7:00 | HISTORY | Clermont → Constantinople → Jerusalem | the First Crusade route (coral); crusader states appear, then fade by 1291 while the year runs | icons: sword and shield |
+| S27 | 7:17 | HISTORY | Iberia, then Lithuania | the Reconquista edge creeps south; Lithuania lifts (1387) | icon: font |
+| S28 | 7:25 | HISTORY | **held**: a slow push into Constantinople, walls traced | the Ottoman overlay closes over the city; a 3-second hold on Hagia Sophia; then a pin flies north to Moscow | **hero: Hagia Sophia, 1453** |
 
-### V · New Worlds (card 8:36)
+### V · New Worlds (card 7:49)
 | # | Cue | Tag | Camera | Animation | Sticker / pill |
 | --- | --- | --- | --- | --- | --- |
-| S29 | 8:39 | HISTORY | the first full Atlantic globe; Lisbon → Kongo by sea | Kongo lifts; a pill for Afonso's letters, 1526 | **hero: Afonso's letter** (a page with a seal) |
-| S30 | 9:02 | HISTORY | Granada, then Palos → the Caribbean | Granada falls; Columbus' route glides; the Tordesillas line draws pole to pole | icons: ship, line |
-| S31 | 9:19 | HISTORY | Mexico, then Peru | colonial overlays fill; pill "conversion by conquest" | icons: crown and sword; icon: pen (Las Casas) |
-| S32 | 9:42 | HISTORY | the South Atlantic | thin, sober arcs West Africa → the Americas; counters "12.5 MILLION EMBARKED", "10.7 MILLION LANDED" (SlaveVoyages) | icon: a ship's hull (no figures) |
-| S33 | 10:03 | HISTORY | Wittenberg, then northern Europe | a ripple from Wittenberg; Protestant cyan spreads north; England 1534 | icon: printing press |
-| S34 | 10:26 | HISTORY | Lisbon → Goa → Malacca → Japan | Xavier's route; the Philippines lift (1565) | icon: ship and cross |
-| S35 | 10:42 | HISTORY · archaeology | **held**: North America, tilted | four pins drawn one by one: St. Augustine 1565, Quebec 1608, Plymouth 1620, then Eliot's Bible 1663 | **hero: the Eliot Bible** (an open page in the Massachusett language) |
+| S29 | 7:52 | HISTORY | the first full Atlantic globe; Lisbon → Kongo by sea | Kongo lifts; a pill for Afonso's letters, 1526 | **hero: Afonso's letter** (a page with a seal) |
+| S30 | 8:16 | HISTORY | Granada, then Palos → the Caribbean | Granada falls; Columbus' route glides; the Tordesillas line draws pole to pole | icons: ship, line |
+| S31 | 8:34 | HISTORY | Mexico, then Peru | colonial overlays fill; pill "conversion by conquest" | icons: crown and sword; icon: pen (Las Casas) |
+| S32 | 8:58 | HISTORY | the South Atlantic | thin, sober arcs West Africa → the Americas; counters "12.5 MILLION EMBARKED", "10.7 MILLION LANDED" (SlaveVoyages) | icon: a ship's hull (no figures) |
+| S33 | 9:17 | HISTORY | Wittenberg, then northern Europe | a ripple from Wittenberg; Protestant cyan spreads north; England 1534 | icon: printing press |
+| S34 | 9:39 | HISTORY | Lisbon → Goa → Malacca → Japan | Xavier's route; the Philippines lift (1565) | icon: ship and cross |
+| S35 | 9:55 | HISTORY · archaeology | **held**: North America, tilted | four pins drawn one by one: St. Augustine 1565, Quebec 1608, Plymouth 1620, then Eliot's Bible 1663 | **hero: the Eliot Bible** (an open page in the Massachusett language) |
 
-### VI · To the Ends of the Earth (card 11:04, with Acts 1:8)
+### VI · To the Ends of the Earth (card 10:18, with Acts 1:8)
 | # | Cue | Tag | Camera | Animation | Sticker / pill |
 | --- | --- | --- | --- | --- | --- |
-| S36 | 11:07 | HISTORY | the North Atlantic | revival pulses across Britain and the colonies | icon: open-air preacher |
-| S37 | 11:21 | HISTORY | → Bengal | Carey's route; a languages counter ticks | **hero: the Serampore press** |
-| S38 | 11:33 | HISTORY | Sydney → Tahiti → the Bay of Islands | island hops on the globe | icons: tree, ship, cross |
-| S39 | 11:47 | HISTORY | Burma, Calabar, then a long route across Africa | three pins; Livingstone's crossing (1853–56) | **hero: Mosi-oa-Tunya** ("the smoke that thunders") |
-| S40 | 12:08 | HISTORY | Beijing → Seoul | Yi Seung-hun's route home (1784); Korea lifts | icon: book |
-| S41 | 12:23 | HISTORY | China | a sober grey pulse (1900); then dots | icon: candle |
-| S42 | 12:35 | HISTORY | over Eurasia | a grey overlay closes over the USSR and Eastern Europe; Albania marked 1967; the grey lifts 1989–91 as church dots return | icon: a padlock opening |
-| S43 | 12:50 | HISTORY | the whole globe | **two bars**: share of the world's Christians in Europe vs sub-Saharan Africa, 1910 → 2020 (Pew); Africa brightens | pill "PEW 2011 · PEW 2025" |
+| S36 | 10:21 | HISTORY | the North Atlantic | revival pulses across Britain and the colonies | icon: open-air preacher |
+| S37 | 10:35 | HISTORY | → Bengal | Carey's route; a languages counter ticks | **hero: the Serampore press** |
+| S38 | 10:47 | HISTORY | Sydney → Tahiti → the Bay of Islands | island hops on the globe | icons: tree, ship, cross |
+| S39 | 11:01 | HISTORY | Burma, Calabar, then a long route across Africa | three pins; Livingstone's crossing (1853–56) | **hero: Mosi-oa-Tunya** ("the smoke that thunders") |
+| S40 | 11:21 | HISTORY | Beijing → Seoul | Yi Seung-hun's route home (1784); Korea lifts | icon: book |
+| S41 | 11:36 | HISTORY | China | a sober grey pulse (1900); then dots | icon: candle |
+| S42 | 11:48 | HISTORY | over Eurasia | a grey overlay closes over the USSR and Eastern Europe; Albania marked 1967; the grey lifts 1989–91 as church dots return | icon: a padlock opening |
+| S43 | 12:05 | HISTORY | the whole globe | **two bars**: share of the world's Christians in Europe vs sub-Saharan Africa, 1910 → 2020 (Pew); Africa brightens | pill "PEW 2011 · PEW 2025" |
 
 ### Outro
 | # | Cue | Tag | Camera | Animation | Sticker / pill |
 | --- | --- | --- | --- | --- | --- |
-| S44 | 13:06 | SCRIPTURE | a slow globe spin | every route from the film ghosts back at once; the Acts 1:8 card returns; CTA | CTA "Where did the faith first reach your family?" |
+| S44 | 12:18 | SCRIPTURE | a slow globe spin | every route from the film ghosts back at once; the Acts 1:8 card returns; CTA | CTA "Where did the faith first reach your family?" |
 
 ---
 
