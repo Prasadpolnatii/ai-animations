@@ -27,7 +27,7 @@ export type Caption = { from: number; to: number; tags: Tag[]; title: string; so
 // image's pixel size; fit "object" = a lit object on black, "photo" = fills the frame. focus: where
 // the push-in heads (fractions of the image); marks draw on their spoken word.
 export type Mark = { kind: "ring" | "box"; f: number; at: [number, number]; r?: number; rect?: [number, number, number, number]; label?: string; labelAt?: [number, number] };
-export type Plate = { file: string; size: [number, number]; from: number; to: number; fit?: "object" | "photo"; boxes?: { f: number; rect: [number, number, number, number]; dur?: number }[]; focus?: [number, number]; zoom?: [number, number]; marks?: Mark[]; credit: string };
+export type Plate = { file: string; size: [number, number]; from: number; to: number; fit?: "object" | "photo"; anchor?: boolean; boxes?: { f: number; rect: [number, number, number, number]; dur?: number }[]; focus?: [number, number]; zoom?: [number, number]; marks?: Mark[]; credit: string };
 export type Evidence = { id: string; from: number; to: number; plates: Plate[]; tags: Tag[]; title: string; source: string };
 export type YearKey = { f: number; value: number; label: string; roll?: boolean };
 export type Glow = { from: number; to: number; fadeIn: number; fadeOut: number };
@@ -695,7 +695,7 @@ EVIDENCE.push({
   from: EZ0,
   to: EZ1,
   tags: ["ARCHAEOLOGY"],
-  title: "EZANA'S C.gold COINS",
+  title: "EZANA'S GOLD COINS",
   source: "Before: the crescent and disc · after: the cross · c. 340",
   plates: [
     {
@@ -1499,6 +1499,102 @@ SFX.push(
   { file: "sfx/bloom-major", f: cue("S37", "africa", 1, -0.1), volume: 0.13 },
   { file: "sfx/light-swell", f: cue("S38", "one", 1, -0.4), volume: 0.13 },
   { file: "sfx/finale-hit", f: cue("S38", "ends", 1, -0.1), volume: 0.14 },
+);
+
+// ---------- The evidence of Chapters III-V: the real objects ----------
+EVIDENCE.push(
+  {
+    // S15: a page of Ulfilas' Gothic Gospels, silver (and gold) ink on purple vellum
+    id: "codex",
+    from: cue("S15", "copy", 1, -0.3),
+    to: cue("S15", "sweden", 1, -0.1),
+    tags: ["ARCHAEOLOGY"],
+    title: "THE CODEX ARGENTEUS · c. 520",
+    source: "Ulfilas' Gothic Gospels, silver ink on purple · Uppsala University Library",
+    plates: [
+      {
+        file: "evidence/codex-argenteus-uppsala.jpg",
+        size: [2454, 3003],
+        from: cue("S15", "copy", 1, -0.3),
+        to: cue("S15", "sweden", 1, -0.1),
+        focus: [0.46, 0.35],
+        zoom: [1, 1.06],
+        marks: [{ kind: "box", f: cue("S15", "silver", 1, -0.1), at: [0.46, 0.08], rect: [0.12, 0.09, 0.68, 0.53], label: "SILVER INK ON PURPLE", labelAt: [0.46, 0.072] }],
+        credit: "Codex Argenteus, John 12 · Uppsala University Library (CC0)",
+      },
+    ],
+  },
+  {
+    // S19: the Xi'an Stele itself (Beilin Museum), framed on its carved head and title
+    id: "stele",
+    from: cue("S19", "carved", 1, -0.35),
+    to: cue("S19", "alopin", 1, -0.2),
+    tags: ["ARCHAEOLOGY"],
+    title: "THE XI'AN STELE · 781",
+    source: "2.79 m tall · found in the 1620s · Beilin Museum, Xi'an",
+    plates: [
+      {
+        file: "evidence/xian-stele.jpg",
+        size: [2150, 5100],
+        from: cue("S19", "carved", 1, -0.35),
+        to: cue("S19", "alopin", 1, -0.2),
+        fit: "photo",
+        anchor: true,
+        focus: [0.5, 0.14],
+        zoom: [1, 1.06],
+        marks: [{ kind: "box", f: cue("S19", "781", 1, -0.1), at: [0.5, 0.09], rect: [0.392, 0.093, 0.222, 0.128], label: "ITS CARVED TITLE", labelAt: [0.5, 0.088] }],
+        credit: "Gary Todd / Wikimedia Commons (CC0)",
+      },
+    ],
+  },
+  {
+    // S22: the great Jelling stone, its runes
+    id: "jelling",
+    from: cue("S22", "runestone", 1, -0.3),
+    to: cue("S22", "poland", 1, -0.3),
+    tags: ["ARCHAEOLOGY"],
+    title: "THE JELLING STONE · c. 965",
+    source: "King Harald's runestone: he \"made the Danes Christian\" · Jelling, Denmark",
+    plates: [
+      {
+        file: "evidence/jelling-runestone.jpg",
+        size: [1024, 1444],
+        from: cue("S22", "runestone", 1, -0.3),
+        to: cue("S22", "poland", 1, -0.3),
+        fit: "photo",
+        anchor: true,
+        focus: [0.75, 0.74],
+        zoom: [1, 1.05],
+        marks: [{ kind: "box", f: cue("S22", "says", 1, -0.1), at: [0.83, 0.7], rect: [0.73, 0.725, 0.2, 0.085], label: "RUNES", labelAt: [0.83, 0.715] }],
+        credit: "Per Meistrup / Wikimedia Commons (CC BY-SA 4.0)",
+      },
+    ],
+  },
+  {
+    // S32: the Eliot Bible's title page (1663)
+    id: "eliot",
+    from: cue("S32", "1663", 1, -0.3),
+    to: lineEnd("S32") + s(0.5),
+    tags: ["ARCHAEOLOGY"],
+    title: "THE ELIOT BIBLE · 1663",
+    source: "the whole Bible in the Massachusett language · printed at Cambridge, Massachusetts",
+    plates: [
+      {
+        file: "evidence/eliot-bible-1663.jpg",
+        size: [2396, 3160],
+        from: cue("S32", "1663", 1, -0.3),
+        to: lineEnd("S32") + s(0.5),
+        focus: [0.5, 0.45],
+        zoom: [1, 1.05],
+        marks: [
+          { kind: "box", f: cue("S32", "1663", 1, 0.1), at: [0.495, 0.88], rect: [0.415, 0.893, 0.16, 0.034], label: "1663", labelAt: [1.3, 0.916] },
+          { kind: "box", f: cue("S32", "elliott", 1, -0.1), at: [0.5, 0.6], rect: [0.23, 0.613, 0.54, 0.038], label: "THE TRANSLATOR", labelAt: [1.36, 0.638] },
+          { kind: "box", f: cue("S32", "massachusetts", 1, -0.3), at: [0.5, 0.18], rect: [0.125, 0.186, 0.735, 0.052], label: "THE WHOLE BIBLE", labelAt: [1.36, 0.218] },
+        ],
+        credit: "Houghton Library, Harvard (public domain)",
+      },
+    ],
+  },
 );
 
 // ---------- Chapter openings: the first seconds after each card hit hard ----------

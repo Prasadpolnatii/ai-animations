@@ -26,7 +26,9 @@ const placeOf = (p: Plate, frame: number) => {
   const [w, h] = p.size;
   if (p.fit === "photo") {
     const k = Math.max(WIDTH / w, HEIGHT / h);
-    return { k, x: (WIDTH - w * k) / 2, y: (HEIGHT - h * k) / 2 };
+    // anchor: a tall photo is framed on its focus (e.g. the top of a stele), not its middle
+    const fy = p.anchor ? Math.min(0, Math.max(HEIGHT - h * k, HEIGHT / 2 - (p.focus?.[1] ?? 0.5) * h * k)) : (HEIGHT - h * k) / 2;
+    return { k, x: (WIDTH - w * k) / 2, y: fy };
   }
   // boxes: the plate moves between screen boxes [x, y, w, h] (a before-and-after pair)
   if (p.boxes && p.boxes.length) {
@@ -39,7 +41,7 @@ const placeOf = (p: Plate, frame: number) => {
     const r = a.rect.map((v, n) => v + (b.rect[n] - v) * t) as [number, number, number, number];
     return fitIn(w, h, r);
   }
-  return fitIn(w, h, [210, 70, 1500, 780]);
+  return fitIn(w, h, [210, 44, 1500, 740]);
 };
 
 // A mark on the photo, drawn on its spoken word. Positions are fractions of the image (0..1);
