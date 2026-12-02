@@ -127,3 +127,39 @@ logos.** Generate 2 takes of each if you can; I'll choose and retime.
 - Your work: record the 4 takes of `SCRIPT-v2.md`, generate 9 Veo clips (10 with 9a and 9b), and the
   4 Google Flow Music cues.
 - My work: the 3D shots, then the build, chapter by chapter, with a half-res preview of each.
+
+## Review of the delivered clips (Dec 2 2026)
+
+All 10 clips: 1920×1080, 24 fps, 7.85 s, in `public/footage/`.
+
+| Clip | Verdict |
+| --- | --- |
+| 02 Pentecost | ✅ believers from behind, the wind, flames resting above each (Acts 2:2–3) |
+| 03 Paul's ship | ✅ prisoner chained, seen from behind, soldiers; the rope-ladder rigging (ratlines) is later than Roman ships: a small anachronism, accepted |
+| 04 Perpetua | ✅ |
+| 05 Nicaea | ❌ Renaissance-style domes and a minaret-like tower in AD 325, in the middle of the skyline (can't be cropped): **regenerate** |
+| 06 Danube | ✅ |
+| 07 Patrick | ✅ |
+| 08 Xi'an Stele | ✅ the cross above the lotus and clouds, as on the real stele |
+| 09a Constantinople | ❌ Hagia Sophia with minarets and other mosques on the skyline: wrong for 1453 (minarets came after the conquest), next to the dome (can't be cropped): **regenerate** |
+| 09b Hagia Sophia | ✅ with a 1.4× crop: its minarets stand only at the frame edges |
+| 12 Mosi-oa-Tunya | ✅ |
+
+### Regenerate: shot 5, Nicaea (stricter prompt)
+> Dawn over a calm lake in Asia Minor in late antiquity, the year 325. On its shore, a walled Roman city:
+> stone walls with square towers, red clay-tiled roofs, colonnaded streets, a large rectangular Roman
+> basilica with a low pitched tiled roof. Along the roads and in small wooden boats on the lake, lines of
+> travellers in long robes arrive toward the city gate. Slow aerial drone shot gliding toward the city,
+> mist on the water, soft golden light, cinematic, photoreal. No domes, no minarets, no tall thin towers,
+> no bell towers, no spires, no mosques, no Renaissance buildings, no text.
+
+### Regenerate: shot 9a, Constantinople's walls (stricter prompt)
+> Dawn, 1453. The immense Theodosian land walls of Constantinople: an outer and an inner wall of stone and
+> red brick bands with square towers, a moat in front, stretching into the distance. Smoke from cannon
+> fire drifts in front of the walls. Far beyond, over the red-tiled roofs of the city, one great shallow
+> dome of a Byzantine church catches the first sunlight. Slow aerial shot moving along the walls, dramatic
+> sky, cinematic, photoreal. No minarets anywhere, no mosques, no tall thin towers, no pencil-shaped
+> towers, no crescents, no people in close-up, no gore, no text.
+
+If Veo still adds minarets: generate the walls alone (no city or dome in frame); 09b already holds the
+dome for the "within days, it was a mosque" moment.

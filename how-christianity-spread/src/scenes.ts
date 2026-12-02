@@ -23,6 +23,9 @@ export type YearKey = { f: number; value: number; label: string; roll?: boolean 
 export type Glow = { from: number; to: number; fadeIn: number; fadeOut: number };
 export type Pill = { from: number; to: number; text: string; sub?: string; at: LonLat };
 export type Sfx = { file: string; f: number; volume: number };
+// A cinematic shot (SHOTS.md): a Veo clip (public/footage, muted, cropped 1.07x to remove the Veo mark)
+// or one of our 3D renders, over the map. srcStart: seconds into the source; rate: playback speed.
+export type Clip = { id: string; file: string; from: number; to: number; srcStart: number; rate?: number; zoom?: number };
 
 const s = (sec: number) => Math.round(sec * FPS);
 const toPts = (stops: (Stop | LonLat)[], mode: Mode = "land"): Pt[] =>
@@ -208,19 +211,19 @@ export const DOTS: Dot[] = [
 ];
 
 export const MAP_PILLS: Pill[] = [
-  { from: cue("S6", "measured", 1, -0.2), to: S7 + s(0.4), text: "14,000+ KM", sub: "MEASURED ON OUR MAP", at: [24.0, 33.6] },
+  { from: cue("S6", "measured", 1, -0.2), to: lineEnd("S6") + s(0.3), text: "14,000+ KM", sub: "MEASURED ON OUR MAP", at: [24.0, 33.6] },
 ];
 
 export const CAPTIONS: Caption[] = [
   { from: cue("S1", "today", 1, 0.2), to: S2 + s(0.2), tags: ["HISTORY"], title: "2.3 BILLION CHRISTIANS · 2020", source: "Pew Research Center (2025): 28.8% of the world", icon: "cross" },
   { from: S3 + s(0.2), to: lineEnd("S3") + s(0.1), tags: ["SCRIPTURE", "HISTORY"], title: "THE CRUCIFIXION · c. AD 30", source: "The Gospels · Tacitus, Annals 15.44", icon: "cross" },
   { from: S5 + s(0.2), to: lineEnd("S5") + s(0.2), tags: ["SCRIPTURE"], title: "THE CIRCLE WIDENS", source: "Acts 8:5–8, 8:26–39, 11:26 · the queen of Kush (Meroë)", icon: "water" },
-  { from: S7 + s(0.2), to: lineEnd("S7") + s(0.5), tags: ["HISTORY"], title: "PLINY THE YOUNGER · c. AD 112", source: "Letters 10.96, to the emperor Trajan", icon: "letter" },
+  { from: cue("S7", "around"), to: lineEnd("S7") + s(0.5), tags: ["HISTORY"], title: "PLINY THE YOUNGER · c. AD 112", source: "Letters 10.96, to the emperor Trajan", icon: "letter" },
 ];
 
 export const HEROES: Hero[] = [
-  { id: "pentecost", from: cue("S4", "pentecost", 1, -0.3), to: lineEnd("S4") + s(0.2), tags: ["SCRIPTURE"], title: "PENTECOST", source: "Acts 2:1–11 · the peoples named in Jerusalem" },
-  { id: "paul", from: S6 + s(0.1), to: S7 - s(0.2), tags: ["SCRIPTURE"], title: "PAUL OF TARSUS", source: "Acts 9, 13–28 · his letters" },
+  { id: "pentecost", from: cue("S4", "pentecost", 1, -0.3), to: cue("S4", "each", 1, -0.3), tags: ["SCRIPTURE"], title: "PENTECOST", source: "Acts 2:1–11 · the peoples named in Jerusalem" },
+  { id: "paul", from: S6 + s(0.1), to: lineEnd("S6") + s(0.2), tags: ["SCRIPTURE"], title: "PAUL OF TARSUS", source: "Acts 9, 13–28 · his letters" },
 ];
 
 // The Acts 1:8 card (S2), and the chapter cards (timeline.ts CHAPTERS)
@@ -256,6 +259,20 @@ export const SFX: Sfx[] = [
   { file: "sfx/flight-2", f: cue("S7", "governor", 1, -1.4), volume: 0.13 },
   { file: "sfx/bloom-minor", f: cue("S7", "towns", 1, -0.3), volume: 0.12 },
 ];
+
+// ---------- The cinematic shots ----------
+export const CLIPS: Clip[] = [
+  // Pentecost (Acts 2:2-3): the wind and the flames, as the peoples hear "in their own language"
+  { id: "pentecost", file: "footage/02-pentecost.mp4", from: cue("S4", "each", 1, -0.4), to: lineEnd("S4") + s(1.0), srcStart: 2.3 },
+  // In chains to Rome (Acts 27-28:20): a held breath after Paul's line; "But would it survive without them?" starts over it
+  { id: "paul-ship", file: "footage/03-paul-ship.mp4", from: lineEnd("S6") + s(0.25), to: cue("S7", "around", 1, -0.25), srcStart: 0.8 },
+];
+// each shot's own sound (earshot), under the narration
+SFX.push(
+  { file: "sfx/rise", f: cue("S4", "each", 1, -0.6), volume: 0.16 },
+  { file: "sfx/fire", f: cue("S4", "heard", 1, -0.4), volume: 0.1 },
+  { file: "sfx/surf", f: lineEnd("S6") + s(0.2), volume: 0.22 },
+);
 
 setCameraKeys(cams);
 setTiltWindows(tilts);

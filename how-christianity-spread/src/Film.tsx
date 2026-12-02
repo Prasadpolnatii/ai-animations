@@ -4,6 +4,7 @@ import "./fonts";
 import "./scenes";
 import { Heroes } from "./components/Heroes";
 import { MapLayer } from "./components/MapLayer";
+import { Shots } from "./components/Shots";
 import { Captions, ChapterCards, Hud, ScriptureCards } from "./components/Overlays";
 import { Effects, Narration } from "./components/Soundtrack";
 import { Watermark } from "./components/Watermark";
@@ -13,6 +14,7 @@ import { Watermark } from "./components/Watermark";
 export const Film: React.FC = () => (
   <AbsoluteFill style={{ background: "radial-gradient(circle at 62% 56%, #141a33 0%, #070912 70%)" }}>
     <MapLayer />
+    <Shots />
     <Captions />
     <Heroes />
     <Hud />

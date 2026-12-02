@@ -28,7 +28,7 @@ export const PAD: Record<string, number> = {
   S3: CARD_SECONDS + 0.9, // card I
   S4: 0.4,
   S6: 0.6,
-  S7: 1.4, // Paul's routes finish drawing
+  S7: 4.4, // Paul's routes finish drawing, then the ship in chains (shot 3), held
   S8: CARD_SECONDS + 0.9, // card II
   S13: 1.8, // Nicaea's lines settle
   S15: CARD_SECONDS + 0.9, // card III
