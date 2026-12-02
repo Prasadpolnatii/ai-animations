@@ -10,13 +10,13 @@ import { WIDE } from "./timeline";
 // on the same tilted ground. Straight lines stay straight under a homography, so the vector layers
 // stay exact. Labels and pins are placed at their tilted points but stay upright.
 
-const PITCH = (40 * Math.PI) / 180;
+const PITCH_DEG = 40;
 export const TILT_DISTANCE = 1800; // camera distance in px: the strength of the perspective
 const RAMP = 48; // frames to tilt in (and out, while a shot covers the map)
 
 // A tilt window: from/to in frames; yaw in degrees (start, end) across it; zoom makes up for the
 // foreshortening. The windows come from the scenes (src/scenes.ts).
-export type TiltWindow = { from: number; to: number; yaw: [number, number]; zoom: [number, number] };
+export type TiltWindow = { from: number; to: number; yaw: [number, number]; zoom: [number, number]; pitch?: number };
 let WINDOWS: TiltWindow[] = [];
 export const setTiltWindows = (w: TiltWindow[]) => {
   WINDOWS = w;
@@ -29,21 +29,30 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const inOut = Easing.bezier(0.45, 0, 0.25, 1);
 const rad = (d: number) => (d * Math.PI) / 180;
 
+// Windows may overlap or follow each other closely: their pitch, yaw and zoom are blended by how
+// much each is on, so one tilted scene hands over to the next without a jump (the camera stays in
+// 3D between them instead of dropping flat).
 export const tiltAt = (frame: number): Tilt => {
+  let wsum = 0;
+  let amount = 0;
+  let pitch = 0;
+  let yaw = 0;
+  let zoom = 0;
   for (const w of WINDOWS) {
     if (frame < w.from || frame >= w.to + RAMP) continue;
     const ramp = interpolate(frame, [w.from, w.from + RAMP], [0, 1], { ...clamp, easing: inOut });
     const out = interpolate(frame, [w.to, w.to + RAMP], [0, 1], { ...clamp, easing: inOut });
-    const amount = ramp * (1 - out);
+    const a = ramp * (1 - out);
+    if (a <= 0) continue;
     const k = interpolate(frame, [w.from, w.to], [0, 1], { ...clamp, easing: inOut });
-    return {
-      pitch: PITCH * amount,
-      yaw: rad(w.yaw[0] + (w.yaw[1] - w.yaw[0]) * k) * amount,
-      zoom: 1 + (w.zoom[0] + (w.zoom[1] - w.zoom[0]) * k - 1) * amount,
-      amount,
-    };
+    wsum += a;
+    amount = Math.min(1, amount + a);
+    pitch += a * rad(w.pitch ?? PITCH_DEG);
+    yaw += a * rad(w.yaw[0] + (w.yaw[1] - w.yaw[0]) * k);
+    zoom += a * (w.zoom[0] + (w.zoom[1] - w.zoom[0]) * k);
   }
-  return FLAT;
+  if (wsum <= 0) return FLAT;
+  return { pitch: (pitch / wsum) * amount, yaw: (yaw / wsum) * amount, zoom: 1 + (zoom / wsum - 1) * amount, amount };
 };
 
 export type Homography = {

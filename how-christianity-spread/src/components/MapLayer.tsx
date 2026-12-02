@@ -218,7 +218,11 @@ export const MapLayer: React.FC = () => {
           if (!d) return null;
           return (
             <g key={`ov-${i}`} opacity={op}>
-              <path d={d} fill={o.color} fillOpacity={o.fill ?? 0.18} stroke={o.stroke ?? "#ff9a85"} strokeOpacity={0.8} strokeWidth={1.8} strokeDasharray="8 6" strokeLinejoin="round" />
+              {/* a deep, saturated tint: a multiplied shade darkens the land beneath, the colour sits on top */}
+              <path d={d} fill={shade(o.color, 0.62)} fillOpacity={Math.min(0.9, (o.fill ?? 0.18) * 2.6)} style={{ mixBlendMode: "multiply" }} />
+              <path d={d} fill={o.color} fillOpacity={Math.min(0.6, (o.fill ?? 0.18) * 1.5)} />
+              <path d={d} fill="none" stroke={o.stroke ?? tint(o.color, 0.35)} strokeOpacity={0.35} strokeWidth={6} strokeLinejoin="round" filter="url(#softGlow)" />
+              <path d={d} fill="none" stroke={o.stroke ?? tint(o.color, 0.35)} strokeOpacity={0.95} strokeWidth={2.4} strokeDasharray="8 6" strokeLinejoin="round" />
               {(o.labels ?? []).map((l, k) => {
                 const lo = fadeWin(frame, l.from, l.to, 10, 9);
                 const lxy = lo > 0 && visible(l.at) ? projection(l.at) : null;
@@ -483,7 +487,8 @@ const LiftedRegion: React.FC<{ id: string; d: string; cx: number; cy: number; co
             <path key={k} d={d} transform={`translate(0 ${k * lift})`} fill={shade(color, k === 1 ? 0.62 : 0.34)} fillOpacity={0.92} />
           ))}
         </g>
-        <path d={d} fill={color} fillOpacity={0.34} />
+        <path d={d} fill={shade(color, 0.6)} fillOpacity={0.55} style={{ mixBlendMode: "multiply" }} />
+        <path d={d} fill={color} fillOpacity={0.5} />
         <path d={d} fill={`url(#rl-sheen-${key})`} />
         {warm ? <path d={d} fill="none" stroke="#ffc93c" strokeWidth={12} strokeOpacity={0.55} strokeLinejoin="round" filter={`url(#rl-glow-${key})`} /> : null}
         <path d={d} fill="none" stroke={tint(color, 0.35)} strokeWidth={7} strokeOpacity={0.7} strokeLinejoin="round" filter={`url(#rl-glow-${key})`} />

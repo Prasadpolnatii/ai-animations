@@ -107,6 +107,12 @@ const tilts: TiltWindow[] = [
   { from: -48, to: cue("S1", "promise", 1, -0.3), yaw: [-9, 3], zoom: [1.14, 1.2] },
   { from: S3 - s(0.6), to: lineEnd("S3") - s(1.2), yaw: [-6, 5], zoom: [1.12, 1.16] },
   { from: cue("S7", "governor"), to: lineEnd("S7") + s(1.0), yaw: [5, -4], zoom: [1.08, 1.12] },
+  // the 3D camera is the norm on the map: each scene tilted back with a slow orbit (wide views a
+  // little flatter so the far coast stays on screen)
+  { from: cue("S2", "jerusalem", 1, -0.2), to: lineEnd("S2") + s(0.4), yaw: [6, -3], zoom: [1.08, 1.12], pitch: 34 },
+  { from: cue("S4", "pentecost", 1, -0.4), to: cue("S4", "each", 1, -0.6), yaw: [-7, 2], zoom: [1.04, 1.08], pitch: 34 },
+  { from: S5, to: lineEnd("S5") + s(0.3), yaw: [4, -5], zoom: [1.04, 1.08], pitch: 34 },
+  { from: S6 + s(0.2), to: lineEnd("S6"), yaw: [-6, 5], zoom: [1.05, 1.09], pitch: 36 },
 ];
 
 // S1: every country, lit faint gold ("in almost every country"); it drains as the years run back
@@ -447,9 +453,14 @@ cams.push(
   { f: lineEnd("S14") + s(2.0), v: { ...EMPIRE, lon: 18.2, radius: 1120 } },
 );
 tilts.push(
-  { from: cue("S9", "dura", 1, -0.6), to: lineEnd("S9") + s(0.2), yaw: [-5, 4], zoom: [1.08, 1.12] },
+  { from: S8 - s(1.2), to: cue("S8", "perpetua", 1, -0.3), yaw: [6, -4], zoom: [1.06, 1.1], pitch: 38 },
+  { from: S9 + s(0.6), to: lineEnd("S9") + s(0.2), yaw: [-5, 4], zoom: [1.08, 1.12] },
   { from: cue("S10", "armenia", 1, -0.5), to: lineEnd("S10"), yaw: [4, -4], zoom: [1.08, 1.12] },
-  { from: cue("S13", "ezana", 1, 0.0), to: lineEnd("S13") + s(0.2), yaw: [-4, 4], zoom: [1.06, 1.1] },
+  { from: S11 - s(0.2), to: lineEnd("S11") + s(0.4), yaw: [-5, 5], zoom: [1.06, 1.1], pitch: 36 },
+  // Nicaea: the bishops' lines converge across a tilted empire
+  { from: S12, to: cue("S12", "creed", 1, -0.4), yaw: [7, -3], zoom: [1.04, 1.07], pitch: 32 },
+  { from: S13, to: lineEnd("S13") + s(0.2), yaw: [-4, 4], zoom: [1.06, 1.1] },
+  { from: lineStart("S14"), to: lineEnd("S14") + s(1.6), yaw: [-6, 4], zoom: [1.04, 1.07], pitch: 32 },
 );
 
 // The empire (1st-4th c.: Britain and Mauretania in, Dacia out), red; ivory once Christians may
