@@ -58,6 +58,10 @@ slowly moving Earth", and the left-side hero cards looked like dashboard widgets
   evidence: the map and the shots carry them.
 - **The globe is centred** (cx 960); it slides right only while the counter holds the left
   (`GLOBE_SHIFTS`). Pins may now go left to x 120.
+- S9 Dura-Europos (images from the user): the house-church ruins today (`DuraEuropos-Church.jpg`,
+  Wikimedia Commons, **licence and author to confirm**), Yale's reconstructed baptistery (z107, CC0;
+  its faded walking-on-water scene has a tiny Christ figure, so the push heads for the font and the box
+  marks the painted walls), the procession-of-women painting (YDEA 34496, CC0, cut out with `--dark`).
 - S13 Ezana: British Museum 1989,0518.41 (crescent and disc, c. 300–340) → a later coin of Ezana, both
   faces (CNG, c. 330–360), eight legend crosses ringed.
 - S12: regenerated Nicaea clip (`05-nicaea-v2.mp4`) after the lines converge, `zoom: 1.6`,

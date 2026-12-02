@@ -630,6 +630,55 @@ SFX.push(
   { file: "sfx/light-swell", f: cue("S14", "empire", 1, -0.6), volume: 0.14 },
   { file: "sfx/boom-1", f: cue("S14", "stay", 1, -0.1), volume: 0.12 },
 );
+// Dura-Europos (S9), the real place: the ruins of the house church on "archaeologists found a
+// house"; Yale's reconstructed baptistery on "its walls painted" (the push heads for the font and
+// arch; the painted walls boxed); then one of its paintings, the procession of women, on "240"
+const DU0 = cue("S9", "archaeologists", 1, -0.25);
+const DU1 = lineEnd("S9") + s(0.4);
+const DUP = cue("S9", "its", 1, -0.35);
+const DUW = cue("S9", "240", 1, -0.5);
+EVIDENCE.push({
+  id: "dura",
+  from: DU0,
+  to: DU1,
+  tags: ["ARCHAEOLOGY"],
+  title: "DURA-EUROPOS · c. 240",
+  source: "A house turned into a church · excavated by Yale, 1931–32",
+  plates: [
+    {
+      file: "evidence/dura-house-church-ruins.jpg",
+      size: [2048, 1536],
+      from: DU0,
+      to: DUP + s(0.5),
+      fit: "photo",
+      focus: [0.5, 0.45],
+      zoom: [1, 1.08],
+      marks: [{ kind: "box", f: cue("S9", "house", 1, -0.1), at: [0.5, 0.2], rect: [0.19, 0.24, 0.68, 0.46], label: "THE HOUSE CHURCH", labelAt: [0.53, 0.215] }],
+      credit: "The house church at Dura-Europos today · Wikimedia Commons",
+    },
+    {
+      file: "evidence/dura-baptistery-yale-z107.jpg",
+      size: [1975, 1425],
+      from: DUP,
+      to: DUW + s(0.5),
+      fit: "photo",
+      focus: [0.45, 0.45],
+      zoom: [1, 1.05],
+      marks: [{ kind: "box", f: cue("S9", "painted", 1, -0.1), at: [0.7, 0.13], rect: [0.48, 0.17, 0.47, 0.53], label: "PAINTED WALLS", labelAt: [0.715, 0.235] }],
+      credit: "The baptistery, reconstructed · Yale University Art Gallery, Dura-Europos archive (CC0)",
+    },
+    {
+      file: "evidence/dura-procession-of-women.png",
+      size: [1920, 1364],
+      from: DUW,
+      to: DU1,
+      focus: [0.55, 0.4],
+      zoom: [1, 1.05],
+      credit: "Baptistery wall painting, procession of women, c. 240 · Yale University Art Gallery (CC0)",
+    },
+  ],
+});
+
 // Ezana's coins (S13), the real objects: the early gold coin with the crescent and disc (British
 // Museum 1989,0518.41, c. 300-340) fills the frame; on "cross" it slides left and a later coin of
 // Ezana (both faces) comes in, the crosses of its legend ringed one by one (top, bottom, sides)
