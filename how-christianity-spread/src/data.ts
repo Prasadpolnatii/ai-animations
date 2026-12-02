@@ -65,6 +65,59 @@ export const P = {
   tahiti: [-149.57, -17.53],
   bayofislands: [174.1, -35.25], // New Zealand, 1814
   victoriafalls: [25.86, -17.92],
+  // Chapters III-VI
+  durostorum: [27.27, 44.12], // where the Goths crossed, on the lower Danube
+  nicopolis: [25.61, 43.21], // Nicopolis ad Istrum: Ulfilas' Goths settled in Moesia
+  uppsala: [17.64, 59.86], // the Codex Argenteus, Uppsala University Library
+  bethlehem: [35.2, 31.7],
+  ravenna: [12.2, 44.42], // the last western emperor deposed, 476
+  britain: [-3.0, 53.4], // Patrick's Britain (the Confessio's village is unknown)
+  reims: [4.03, 49.26],
+  toledo: [-4.03, 39.86],
+  merv: [61.83, 37.66],
+  samarkand: [66.96, 39.65],
+  birka: [17.54, 59.33],
+  medina: [39.61, 24.47],
+  aachen: [6.08, 50.78],
+  paderborn: [8.75, 51.72], // the Saxon wars
+  jelling: [9.42, 55.76],
+  gniezno: [17.6, 52.53],
+  constantinople: [28.98, 41.01],
+  clermont: [3.08, 45.78],
+  lisbon: [-9.14, 38.72],
+  palos: [-6.89, 37.23],
+  canaries: [-15.4, 28.1],
+  sansalvador: [-74.5, 24.05], // Columbus' landfall, 1492
+  chiapas: [-92.64, 16.74], // Las Casas, bishop of Chiapas
+  elmina: [-1.35, 5.08],
+  ouidah: [2.09, 6.36],
+  bonny: [7.15, 4.43],
+  luanda: [13.23, -8.84],
+  bahia: [-38.5, -12.97],
+  recife: [-34.88, -8.05],
+  rio: [-43.2, -22.9],
+  jamaica: [-76.8, 17.97],
+  havana: [-82.36, 23.13],
+  barbados: [-59.6, 13.1],
+  cartagena: [-75.51, 10.39],
+  charleston: [-79.93, 32.78],
+  wittenberg: [12.65, 51.87],
+  capetown: [18.42, -33.92],
+  goa: [73.83, 15.5],
+  malacca: [102.25, 2.19],
+  cebu: [123.9, 10.3],
+  staugustine: [-81.31, 29.89],
+  quebec: [-71.21, 46.81],
+  jamestown: [-76.78, 37.21],
+  london: [-0.12, 51.5],
+  northampton: [-72.63, 42.32], // the Great Awakening in New England
+  calabar: [8.33, 4.95],
+  rangoon: [96.2, 16.8],
+  canton: [113.26, 23.13],
+  quelimane: [36.89, -17.88],
+  beijing: [116.4, 39.9],
+  tirana: [19.82, 41.33],
+  moscow: [37.62, 55.75],
 } satisfies Record<string, LonLat>;
 export type Stop = keyof typeof P;
 export const at = (s: Stop) => P[s] as LonLat;

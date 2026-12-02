@@ -183,8 +183,13 @@ const Fire: React.FC<{ x: number; y: number; frame: number; from: number; to: nu
   );
 };
 
-const fadeWin = (frame: number, from: number, to: number, inF = 12, outF = 12) =>
-  interpolate(frame, [from, from + inF, to - outF, to], [0, 1, 1, 0], clamp);
+const fadeWin = (frame: number, from: number, to: number, inF = 12, outF = 12) => {
+  // a short window shrinks its fades so the ranges stay increasing
+  const k = Math.min(1, (to - from - 2) / (inF + outF));
+  const i = Math.max(1, Math.floor(inF * k));
+  const o = Math.max(1, Math.floor(outF * k));
+  return interpolate(frame, [from, from + i, Math.max(from + i + 1, to - o), Math.max(from + i + 2, to)], [0, 1, 1, 0], clamp);
+};
 
 export const MapLayer: React.FC = () => {
   const frame = useCurrentFrame();

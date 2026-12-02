@@ -2,8 +2,8 @@
 // timed to a spoken word (cue(line, word)), so the picture follows the takes' own pace.
 import { geoBounds, geoContains, geoDistance } from "d3-geo";
 import paulRoute from "./paul-route.json";
-import { C, LonLat, Mode, PAUL_COLORS, REGION, Stop, View, at } from "./data";
-import { CHAPTERS, FPS, cue, lineEnd, lineStart, setCameraKeys, CamKey } from "./timeline";
+import { C, LonLat, Mode, P, PAUL_COLORS, REGION, Stop, View, at } from "./data";
+import { CARD_FRAMES, CHAPTERS, FPS, cue, lineEnd, lineStart, setCameraKeys, CamKey } from "./timeline";
 import { TiltWindow, setTiltWindows } from "./tilt";
 
 export type Tag = "SCRIPTURE" | "HISTORY" | "ARCHAEOLOGY";
@@ -46,6 +46,8 @@ export type Stat = { from: number; to: number; rollFrom: number; rollTo: number;
 export type Clip = { id: string; file: string; from: number; to: number; srcStart: number; rate?: number; zoom?: number; origin?: string };
 
 const s = (sec: number) => Math.round(sec * FPS);
+const RED = "#ff6a55";
+const GOLD_HOOK = "#ffc93c";
 const toPts = (stops: (Stop | LonLat)[], mode: Mode = "land"): Pt[] =>
   stops.map((x) => {
     const p = typeof x === "string" ? at(x) : x;
@@ -356,6 +358,7 @@ export const STATS: Stat[] = [
   },
 ];
 export const HUD_IN = cue("S1", "today", 1, -0.3);
+export const FIRES: Fire[] = [];
 // the globe slides right while the counter holds the left of the frame
 export const GLOBE_SHIFTS = [{ from: cue("S1", "today", 1, -0.2), to: S2 + s(0.4), cx: 1200, ease: s(0.9) }];
 
@@ -599,8 +602,9 @@ YEARS.push(
   { f: cue("S8", "64"), value: 64, label: "AD 64", roll: true },
   { f: cue("S8", "203", 1, -0.6), value: 64, label: "AD 64" },
   { f: cue("S8", "203"), value: 203, label: "AD 203", roll: true },
-  { f: cue("S9", "240", 1, -0.6), value: 203, label: "AD 203" },
-  { f: cue("S9", "240"), value: 240, label: "c. AD 240", roll: true },
+  // the year lands on c. 240 as Dura-Europos comes on screen
+  { f: cue("S9", "archaeologists", 1, -1.75), value: 203, label: "AD 203" },
+  { f: cue("S9", "archaeologists", 1, -0.25), value: 240, label: "c. AD 240", roll: true },
   { f: cue("S10", "301", 1, -0.6), value: 240, label: "c. AD 240" },
   { f: cue("S10", "301"), value: 301, label: "c. AD 301–314", roll: true },
   { f: cue("S11", "312", 1, -0.6), value: 301, label: "c. AD 301–314" },
@@ -654,7 +658,7 @@ EVIDENCE.push({
       focus: [0.5, 0.45],
       zoom: [1, 1.08],
       marks: [{ kind: "box", f: cue("S9", "house", 1, -0.1), at: [0.5, 0.2], rect: [0.19, 0.24, 0.68, 0.46], label: "THE HOUSE CHURCH", labelAt: [0.53, 0.215] }],
-      credit: "The house church at Dura-Europos today · Wikimedia Commons",
+      credit: "The house church at Dura-Europos today · Heretiq / Wikimedia Commons (CC BY-SA 2.5)",
     },
     {
       file: "evidence/dura-baptistery-yale-z107.jpg",
@@ -691,7 +695,7 @@ EVIDENCE.push({
   from: EZ0,
   to: EZ1,
   tags: ["ARCHAEOLOGY"],
-  title: "EZANA'S GOLD COINS",
+  title: "EZANA'S C.gold COINS",
   source: "Before: the crescent and disc · after: the cross · c. 340",
   plates: [
     {
@@ -729,9 +733,776 @@ SFX.push({ file: "sfx/surf", f: cue("S12", "creed", 1, -0.5), volume: 0.08 });
 CLIPS.push({ id: "perpetua", file: "footage/04-perpetua.mp4", from: cue("S8", "perpetua", 1, -0.3), to: lineEnd("S8") + s(0.5), srcStart: 0.3 });
 SFX.push({ file: "sfx/fire", f: cue("S8", "perpetua", 1, -0.2), volume: 0.06 });
 
+// =====================================================================================================
+// ---------- III · Beyond the Frontiers (376-597) ----------
+// =====================================================================================================
+const S15 = lineStart("S15");
+const S16 = lineStart("S16");
+const S17 = lineStart("S17");
+const S18 = lineStart("S18");
+const DANUBE: View = { lon: 26.6, lat: 45.0, radius: 4400 };
+const BETHLEHEM_V: View = { lon: 35.2, lat: 31.75, radius: 7000 };
+const ROME_V: View = { lon: 12.5, lat: 41.9, radius: 3800 };
+const WEST_EAST: View = { lon: 17, lat: 41, radius: 1250 };
+const ISLES: View = { lon: -5.2, lat: 53.6, radius: 4200 };
+const WEST_EUROPE: View = { lon: 1.5, lat: 46, radius: 2100 };
+cams.push(
+  { f: S15 - s(2.4), v: { ...DANUBE, radius: 3600 } },
+  { f: cue("S15", "many", 1, -0.3), v: DANUBE },
+  { f: cue("S15", "bible", 1, 0.2), v: { ...DANUBE, lon: 26.0, radius: 4800 } },
+  { f: cue("S15", "copy", 1, 0.2), v: { lon: 20, lat: 52, radius: 1500 } },
+  { f: cue("S15", "sweden", 1, 0.3), v: { lon: 18, lat: 56, radius: 1700 } },
+  { f: S16 + s(0.4), v: BETHLEHEM_V },
+  { f: cue("S16", "405", 1, 0.6), v: { ...BETHLEHEM_V, radius: 7600 } },
+  { f: cue("S16", "sacked", 1, -0.3), v: ROME_V },
+  { f: cue("S16", "476", 1, -0.2), v: WEST_EAST },
+  { f: cue("S16", "deposed", 1, 0.2), v: { ...WEST_EAST, lon: 12, radius: 1300 } },
+  { f: lineEnd("S16") + s(0.2), v: { ...WEST_EAST, lon: 8, radius: 1350 } },
+  { f: S17 + s(0.6), v: ISLES },
+  { f: cue("S17", "escaped", 1, 0.4), v: { ...ISLES, lon: -5.6, radius: 4600 } },
+  { f: lineEnd("S17"), v: { ...ISLES, lon: -5.0, radius: 4300 } },
+  { f: S18 + s(0.6), v: WEST_EUROPE },
+  { f: cue("S18", "spain", 1, 0.2), v: { lon: -2, lat: 42.5, radius: 2300 } },
+  { f: cue("S18", "augustine", 1, -0.4), v: { lon: 3, lat: 47.5, radius: 1900 } },
+  { f: cue("S18", "but", 1, 0.0), v: { lon: 8, lat: 47, radius: 1500 } },
+  { f: cue("S18", "knew", 1, 0.2), v: { lon: 62, lat: 38, radius: 900 } },
+);
+tilts.push(
+  { from: S15 - s(2.4), to: lineEnd("S15") - s(1.6), yaw: [-6, 5], zoom: [1.06, 1.1], pitch: 38 },
+  { from: S16, to: cue("S16", "476", 1, -0.4), yaw: [5, -4], zoom: [1.08, 1.12] },
+  { from: cue("S16", "476", 1, 0.2), to: lineEnd("S16"), yaw: [-5, 4], zoom: [1.04, 1.07], pitch: 32 },
+  { from: S17, to: lineEnd("S17") + s(0.4), yaw: [-6, 6], zoom: [1.08, 1.12] },
+  { from: S18 + s(0.4), to: cue("S18", "but", 1, 0.2), yaw: [5, -5], zoom: [1.05, 1.08], pitch: 34 },
+);
+LIFTS.push(
+  { region: "Goths", color: "#b07bff", from: cue("S15", "many", 1, -0.4), to: lineEnd("S15") - s(1.2), label: "THE GOTHS", labelAt: [26.8, 46.6] },
+  { region: "Ireland", color: "#1fe39a", from: cue("S17", "ireland", 1, -0.3), to: lineEnd("S17") + s(0.3), label: "IRELAND", labelAt: [-8.0, 53.0] },
+  { region: "Francia", color: "#a66bff", from: cue("S18", "clovis", 1, -0.2), to: cue("S18", "visigoths", 1, -0.2), label: "THE FRANKS", labelAt: [2.0, 47.6] },
+  { region: "Iberia", color: "#ff8a00", from: cue("S18", "visigoths", 1, -0.1), to: cue("S18", "597", 1, -0.1), label: "VISIGOTHIC SPAIN", labelAt: [-4.0, 40.3] },
+);
+OVERLAYS.push(
+  { region: "RomanWest", color: C.rome, from: cue("S16", "476", 1, -0.5), to: cue("S16", "deposed", 1, 0.9), fill: 0.22, label: "WEST", labels: [{ at: [5.0, 45.5], from: cue("S16", "476", 1, -0.2), to: cue("S16", "deposed", 1, 0.4) }] },
+  { region: "RomanEast", color: "#a66bff", stroke: "#e0ccff", from: cue("S16", "476", 1, -0.5), to: lineEnd("S16") + s(0.6), fill: 0.2, label: "EAST", labels: [{ at: [31.5, 39.3], from: cue("S16", "476", 1, -0.2), to: lineEnd("S16") }] },
+);
+// The Goths cross (376): three arrows over the lower Danube
+ARCS.push(
+  ...([[[28.4, 45.7], [27.6, 43.6]], [[26.8, 45.4], [26.2, 43.4]], [[29.4, 45.9], [28.6, 43.9]], [[25.4, 45.2], [24.9, 43.3]]] as [LonLat, LonLat][]).map(([a, b], i) => ({
+    a,
+    b,
+    from: S15 + s(0.3) + i * 4,
+    to: lineEnd("S15") - s(1.4),
+    color: "#ffb020",
+    dur: 30,
+  })),
+);
+// Augustine's mission, Rome to Kent (597), by land through Gaul
+ROUTES.push({ id: "augustine", pts: toPts(["rome", [8.9, 44.4], [4.8, 43.9], [4.8, 45.8], [2.35, 48.85], [1.85, 50.95], "canterbury"]), color: C.gold, from: cue("S18", "597", 1, -0.2), dur: s(2.6), to: cue("S18", "but", 1, 0.6) });
+// Patrick: taken from Britain to Ireland; he escaped (the Confessio gives no route); went back
+ROUTES.push(
+  { id: "patrick-taken", pts: toPts(["britain", [-6.1, 54.4]], "sea"), color: MARK.persecution, from: cue("S17", "kidnapped", 1, -0.2), dur: s(1.4), to: cue("S17", "back", 1, -0.4) },
+  { id: "patrick-escape", pts: toPts([[-6.6, 54.1], [-4.5, 53.0]], "sea"), color: "#ffffff", from: cue("S17", "escaped", 1, -0.1), dur: s(1.0), to: cue("S17", "back", 1, -0.4), style: "approx" },
+  { id: "patrick-back", pts: toPts(["britain", [-6.0, 54.25]], "sea"), color: C.gold, from: cue("S17", "back", 1, -0.2), dur: s(1.2), to: lineEnd("S17") + s(0.3), width: 1.3 },
+);
+PINS.push(
+  { name: "ULFILAS · GOTHIC BIBLE", icon: "book", color: MARK.writing, at: at("nicopolis"), from: cue("S15", "ulfilas", 1, -0.2), to: cue("S15", "copy", 1, 0.0) },
+  { name: "UPPSALA · CODEX ARGENTEUS", icon: "book", color: MARK.archaeology, at: at("uppsala"), from: cue("S15", "sweden", 1, -0.3), to: lineEnd("S15") + s(0.6) },
+  { name: "BETHLEHEM · JEROME", icon: "scroll", color: MARK.writing, at: at("bethlehem"), from: cue("S16", "jerome", 1, -0.2), to: cue("S16", "five", 1, 0.2) },
+  { name: "ROME · 410", icon: "flame", color: MARK.persecution, at: at("rome"), from: cue("S16", "sacked", 1, -0.1), to: cue("S16", "476", 1, -0.3) },
+  { name: "RAVENNA · 476", icon: "crown", color: MARK.ruler, at: at("ravenna"), from: cue("S16", "deposed", 1, -0.4), to: lineEnd("S16") - s(1.0) },
+  { name: "BRITAIN", icon: "people", color: MARK.people, at: at("britain"), from: cue("S17", "patrick", 1, -0.2), to: cue("S17", "back", 1, -0.4) },
+  { name: "ENSLAVED IN IRELAND", icon: "chain", color: MARK.persecution, at: [-6.6, 54.4], from: cue("S17", "enslaved", 1, -0.1), to: cue("S17", "back", 1, -0.4) },
+  { name: "PATRICK'S RETURN", icon: "cross", color: MARK.faith, at: [-6.4, 54.3], from: cue("S17", "we", 1, -0.3), to: lineEnd("S17") + s(0.3) },
+  { name: "REIMS · c. 500", icon: "crown", color: MARK.ruler, at: at("reims"), from: cue("S18", "franks", 1, -0.2), to: cue("S18", "visigoths", 1, -0.2) },
+  { name: "TOLEDO · 589", icon: "crown", color: MARK.ruler, at: at("toledo"), from: cue("S18", "589", 1, -0.3), to: cue("S18", "597", 1, -0.1) },
+  { name: "CANTERBURY · 597", icon: "church", color: MARK.faith, at: at("canterbury"), from: cue("S18", "kent", 1, -0.3), to: cue("S18", "but", 1, 0.6) },
+);
+PULSES.push(
+  { at: at("rome"), from: cue("S16", "sacked"), color: C.rome, rings: 2 },
+  { at: at("canterbury"), from: cue("S18", "kent"), color: C.gold, rings: 2 },
+);
+FIRES.push({ at: at("rome"), from: cue("S16", "sacked", 1, -0.2), to: cue("S16", "476", 1, -0.3) });
+// "The faith did not": churches stay lit across the fallen West
+DOTS.push(...scatter("RomanWest", 70, 41).map((p, i) => ({ at: p, from: cue("S16", "faith", 1, -0.3) + Math.round(i * 0.4), to: lineEnd("S16") + s(1.2), size: 3.4 })));
+PUNCHES.push(
+  {
+    from: S15 - s(0.1),
+    to: cue("S15", "but", 1, -0.1),
+    y: 250,
+    size: 72,
+    dim: 0.25,
+    lines: [
+      [{ text: "IN 376", f: cue("S15", "in", 1, -0.05), color: GOLD_HOOK }],
+      [{ text: "THE GOTHS CROSSED", f: cue("S15", "gods", 1, -0.05) }, { text: "THE DANUBE", f: cue("S15", "danube", 1, -0.05) }],
+    ],
+  },
+  {
+    from: cue("S16", "first", 1, -0.1),
+    to: lineEnd("S16") + s(1.2),
+    y: 250,
+    size: 78,
+    dim: 0.3,
+    lines: [
+      [{ text: "THE EMPIRE FELL.", f: cue("S16", "empire", 1, -0.15), color: RED }],
+      [{ text: "THE FAITH DID NOT.", f: cue("S16", "faith", 1, -0.1), color: GOLD_HOOK }],
+    ],
+  },
+);
+CAPTIONS.push(
+  { from: cue("S15", "bishop", 1, -0.2), to: lineEnd("S15") + s(0.4), tags: ["HISTORY", "ARCHAEOLOGY"], title: "ULFILAS' GOTHIC BIBLE", source: "Philostorgius 2.5 · a copy in silver ink on purple: the Codex Argenteus, Uppsala", icon: "scroll" },
+  { from: cue("S16", "jerome", 1, -0.1), to: cue("S16", "five", 1, 0.1), tags: ["HISTORY"], title: "JEROME'S VULGATE · c. 405", source: "the Bible in Latin, finished in Bethlehem (his prefaces)", icon: "scroll" },
+  { from: cue("S16", "476", 1, -0.1), to: cue("S16", "first", 1, -0.3), tags: ["HISTORY"], title: "THE WEST FALLS · 410 · 476", source: "Rome sacked by the Goths, 410 · Romulus Augustulus deposed, 476 · the empire divided since 395", icon: "crown" },
+  { from: cue("S17", "we", 1, -0.2), to: lineEnd("S17") + s(0.4), tags: ["HISTORY"], title: "PATRICK'S CONFESSIO", source: "his own account: taken at sixteen, escaped, came back (Confessio 1, 17, 23)", icon: "letter" },
+  { from: cue("S18", "clovis", 1, -0.1), to: cue("S18", "visigoths", 1, -0.3), tags: ["HISTORY"], title: "CLOVIS, KING OF THE FRANKS · c. 500", source: "baptised at Reims (Avitus of Vienne's letter to him)", icon: "crown" },
+  { from: cue("S18", "visigoths", 1, -0.1), to: cue("S18", "597", 1, -0.3), tags: ["HISTORY"], title: "THE VISIGOTHS · 589", source: "Third Council of Toledo: King Reccared's kingdom becomes Catholic", icon: "crown" },
+  { from: cue("S18", "597", 1, -0.1), to: cue("S18", "but", 1, 0.2), tags: ["HISTORY"], title: "AUGUSTINE IN KENT · 597", source: "Gregory the Great's letters · Bede, Ecclesiastical History 1.25–26", icon: "cross" },
+);
+CLIPS.push(
+  // the Danube crossing (shot 6), as the year is said
+  { id: "danube", file: "footage/06-danube.mp4", from: S15 - s(0.3), to: cue("S15", "many", 1, -0.4), srcStart: 0.4 },
+  // Patrick's return (shot 7): the former slave goes back; pays off the cold open's teaser
+  { id: "patrick", file: "footage/07-patrick.mp4", from: cue("S17", "back", 1, -0.4), to: cue("S17", "we", 1, -0.3), srcStart: 0.6 },
+);
+YEARS.push(
+  { f: S15 - s(1.6), value: 380, label: "AD 380" },
+  { f: S15 + s(0.4), value: 376, label: "AD 376", roll: true },
+  { f: cue("S16", "405", 1, -0.6), value: 376, label: "AD 376" },
+  { f: cue("S16", "405"), value: 405, label: "c. AD 405", roll: true },
+  { f: cue("S16", "sacked", 1, -0.6), value: 405, label: "c. AD 405" },
+  { f: cue("S16", "sacked"), value: 410, label: "AD 410", roll: true },
+  { f: cue("S16", "476", 1, -0.6), value: 410, label: "AD 410" },
+  { f: cue("S16", "476"), value: 476, label: "AD 476", roll: true },
+  { f: cue("S17", "patrick", 1, -0.6), value: 476, label: "AD 476" },
+  { f: cue("S17", "patrick"), value: 450, label: "5TH CENTURY", roll: true },
+  { f: cue("S18", "500", 1, -0.6), value: 450, label: "5TH CENTURY" },
+  { f: cue("S18", "500"), value: 500, label: "c. AD 500", roll: true },
+  { f: cue("S18", "589", 1, -0.6), value: 500, label: "c. AD 500" },
+  { f: cue("S18", "589"), value: 589, label: "AD 589", roll: true },
+  { f: cue("S18", "597", 1, -0.6), value: 589, label: "AD 589" },
+  { f: cue("S18", "597"), value: 597, label: "AD 597", roll: true },
+);
+SFX.push(
+  { file: "sfx/boom-3", f: cue("S15", "danube", 1, -0.1), volume: 0.12 },
+  { file: "sfx/flight-2", f: cue("S15", "copy", 1, -0.6), volume: 0.12 },
+  { file: "sfx/flight-3", f: S16 - s(0.4), volume: 0.13 },
+  { file: "sfx/fire", f: cue("S16", "sacked", 1, -0.3), volume: 0.1 },
+  { file: "sfx/flight-1", f: cue("S16", "476", 1, -0.9), volume: 0.12 },
+  { file: "sfx/boom-1", f: cue("S16", "fell", 1, -0.1), volume: 0.13 },
+  { file: "sfx/light-swell", f: cue("S16", "faith", 1, -0.5), volume: 0.13 },
+  { file: "sfx/flight-4", f: S17 - s(0.3), volume: 0.13 },
+  { file: "sfx/surf", f: cue("S17", "back", 1, -0.4), volume: 0.2 },
+  { file: "sfx/flight-2", f: S18 - s(0.2), volume: 0.12 },
+  { file: "sfx/bloom-minor", f: cue("S18", "kent", 1, -0.1), volume: 0.12 },
+  { file: "sfx/rise", f: cue("S18", "but", 1, 0.2), volume: 0.13 },
+  { file: "sfx/dive-whoosh", f: cue("S18", "much", 1, -0.4), volume: 0.16 },
+);
+
+// =====================================================================================================
+// ---------- IV · Crescent, Crown and Cross (635-1453) ----------
+// =====================================================================================================
+const S19 = lineStart("S19");
+const S20 = lineStart("S20");
+const S21 = lineStart("S21");
+const S22 = lineStart("S22");
+const S23 = lineStart("S23");
+const S24 = lineStart("S24");
+const S25 = lineStart("S25");
+const SILK: View = { lon: 82, lat: 36, radius: 1250 };
+const EURASIA: View = { lon: 62, lat: 46, radius: 700 };
+const MENA: View = { lon: 22, lat: 30, radius: 1050 };
+const FRANKS_V: View = { lon: 8, lat: 49, radius: 2700 };
+const CONST_V: View = { lon: 28.97, lat: 41.0, radius: 9000 };
+cams.push(
+  { f: S19 - s(2.0), v: { lon: 75, lat: 37, radius: 1100 } },
+  { f: cue("S19", "carved", 1, -0.2), v: { lon: 108.9, lat: 34.3, radius: 2600 } },
+  { f: cue("S19", "alopin", 1, -0.3), v: SILK },
+  { f: cue("S19", "635", 1, 0.2), v: { ...SILK, lon: 92 } },
+  { f: cue("S19", "christianity", 1, -0.2), v: EURASIA },
+  { f: lineEnd("S19") + s(0.3), v: { ...EURASIA, lon: 60, radius: 680 } },
+  { f: S20 + s(0.6), v: MENA },
+  { f: cue("S20", "spain", 1, 0.2), v: { ...MENA, lon: 12, radius: 1000 } },
+  { f: cue("S20", "jerusalem", 1, -0.2), v: { lon: 35.5, lat: 32.5, radius: 3200 } },
+  { f: cue("S20", "remained", 1, -0.2), v: { lon: 33, lat: 30.5, radius: 2000 } },
+  { f: lineEnd("S20") + s(0.3), v: { lon: 33.5, lat: 31.0, radius: 2100 } },
+  { f: S21 + s(0.4), v: FRANKS_V },
+  { f: cue("S21", "800", 1, -0.4), v: { lon: 11, lat: 44.5, radius: 2600 } },
+  { f: cue("S21", "saxons", 1, -0.6), v: { lon: 9, lat: 52, radius: 3800 } },
+  { f: lineEnd("S21"), v: { lon: 9.4, lat: 52.2, radius: 4100 } },
+  { f: cue("S22", "north", 1, -0.4), v: { lon: 14, lat: 56, radius: 1700 } },
+  { f: cue("S22", "denmark", 1, -0.3), v: { lon: 9.8, lat: 56.0, radius: 4400 } },
+  { f: cue("S22", "poland", 1, -0.4), v: { lon: 18.5, lat: 52.2, radius: 3800 } },
+  { f: cue("S22", "kiev", 1, -0.5), v: { lon: 30.5, lat: 51.5, radius: 3200 } },
+  { f: cue("S22", "icelands", 1, -0.8), v: { lon: -19, lat: 64.8, radius: 4300 } },
+  { f: lineEnd("S22") + s(0.2), v: { lon: -19.5, lat: 64.8, radius: 4600 } },
+  { f: S23 + s(0.6), v: { lon: 21, lat: 46, radius: 1450 } },
+  { f: lineEnd("S23"), v: { lon: 24, lat: 47, radius: 1400 } },
+  { f: S24 + s(0.4), v: { lon: 22, lat: 41, radius: 1500 } },
+  { f: cue("S24", "jerusalem", 1, 0.0), v: { lon: 35.5, lat: 33.5, radius: 3300 } },
+  { f: lineEnd("S24"), v: { lon: 36, lat: 34, radius: 3500 } },
+  { f: S25 + s(0.4), v: CONST_V },
+  { f: cue("S25", "one", 1, -0.3), v: { ...CONST_V, radius: 9800 } },
+  { f: cue("S25", "another", 1, 0.0), v: { lon: 5, lat: 38, radius: 1300 } },
+  { f: lineEnd("S25") + s(0.6), v: { lon: -22, lat: 33, radius: 1000 } },
+);
+tilts.push(
+  { from: cue("S19", "carved", 1, -0.3), to: lineEnd("S19") - s(4.6), yaw: [-6, 5], zoom: [1.04, 1.08], pitch: 34 },
+  { from: S20, to: lineEnd("S20") + s(0.3), yaw: [5, -5], zoom: [1.04, 1.07], pitch: 32 },
+  { from: S21, to: lineEnd("S21") + s(0.3), yaw: [-5, 5], zoom: [1.06, 1.1] },
+  { from: cue("S22", "denmark", 1, -0.4), to: lineEnd("S22") + s(0.2), yaw: [6, -5], zoom: [1.06, 1.1] },
+  { from: S23 + s(0.2), to: lineEnd("S23") + s(0.2), yaw: [-5, 5], zoom: [1.04, 1.07], pitch: 32 },
+  { from: S24, to: lineEnd("S24") + s(0.2), yaw: [5, -4], zoom: [1.05, 1.09], pitch: 36 },
+  { from: S25 + s(0.2), to: cue("S25", "another", 1, -0.4), yaw: [-7, 6], zoom: [1.1, 1.14] },
+);
+OVERLAYS.push(
+  { region: "Tang", color: C.gold, stroke: "#ffe6a0", from: cue("S19", "tang", 1, -0.3), to: cue("S19", "christianity", 1, 0.4), fill: 0.18, label: "TANG CHINA · APPROXIMATE", labels: [{ at: [106, 30], from: cue("S19", "tang", 1, 0.0), to: cue("S19", "christianity", 1, 0.0) }] },
+  { region: "Islam644", color: "#2fd08a", stroke: "#b8ffd9", from: cue("S20", "634", 1, -0.4), to: cue("S20", "720", 1, 0.4), fill: 0.22, label: "MUSLIM RULE · c. 644" , labels: [{ at: [40, 26], from: cue("S20", "634", 1, 0.0), to: cue("S20", "720", 1, 0.0) }] },
+  { region: "Islam720", color: "#2fd08a", stroke: "#b8ffd9", from: cue("S20", "720", 1, -0.2), to: lineEnd("S20") + s(0.6), fill: 0.22, label: "MUSLIM RULE · c. 720 · APPROXIMATE", labels: [{ at: [10, 31], from: cue("S20", "720", 1, 0.2), to: cue("S20", "jerusalem", 1, -0.4) }] },
+  { region: "Carolingian", color: "#a66bff", stroke: "#e0ccff", from: cue("S21", "charlemagne", 1, -0.3), to: lineEnd("S21") + s(0.4), fill: 0.22, label: "CHARLEMAGNE'S EMPIRE · APPROXIMATE", labels: [{ at: [4.0, 46.5], from: cue("S21", "crowned", 1, 0.0), to: cue("S21", "sword", 1, 0.0) }] },
+  { region: "Latin1054", color: C.gold, stroke: "#ffe6a0", from: cue("S23", "catholic", 1, -0.3), to: lineEnd("S23") + s(0.6), fill: 0.26, label: "CATHOLIC WEST", labels: [{ at: [6, 48.5], from: cue("S23", "catholic", 1, 0.0), to: lineEnd("S23") + s(0.4) }] },
+  { region: "Greek1054", color: "#a66bff", stroke: "#e0ccff", from: cue("S23", "orthodox", 1, -0.3), to: lineEnd("S23") + s(0.6), fill: 0.26, label: "ORTHODOX EAST", labels: [{ at: [33, 39.2], from: cue("S23", "orthodox", 1, 0.0), to: lineEnd("S23") + s(0.4) }] },
+  { region: "Crusader", color: "#ff8a6e", stroke: "#ffd0c4", from: cue("S24", "their", 1, -0.3), to: lineEnd("S24") + s(0.6), fill: 0.3, label: "CRUSADER STATES · 1099–1291", labels: [{ at: [39.6, 36.6], from: cue("S24", "kingdoms", 1, 0.0), to: lineEnd("S24") + s(0.4) }] },
+);
+LIFTS.push(
+  { region: "Saxony", color: "#ff4a3d", from: cue("S21", "saxons", 1, -0.3), to: lineEnd("S21") + s(0.4), label: "SAXONY", labelAt: [9.2, 52.6] },
+  { region: "Denmark", color: "#a66bff", from: cue("S22", "denmark", 1, -0.2), to: cue("S22", "poland", 1, -0.3), label: "DENMARK", labelAt: [9.0, 56.3] },
+  { region: "Poland", color: "#ff8a00", from: cue("S22", "poland", 1, -0.2), to: cue("S22", "kiev", 1, -0.4), label: "POLAND", labelAt: [19.2, 51.4] },
+  { region: "Rus", color: "#22d3ff", from: cue("S22", "kiev", 1, -0.3), to: cue("S22", "around", 1, -0.2), label: "KYIVAN RUS'", labelAt: [31.0, 53.6] },
+  { region: "Iceland", color: "#1fe39a", from: cue("S22", "icelands", 1, -0.4), to: lineEnd("S22") + s(0.4), label: "ICELAND", labelAt: [-18.3, 65.2] },
+);
+// Alopen's road (illustrative: the Silk Road through Persia and Central Asia to Chang'an)
+ROUTES.push(
+  { id: "alopen", pts: toPts(["ctesiphon", [51.4, 35.7], "merv", "samarkand", [75.99, 39.47], [87.6, 43.8], [94.7, 40.1], [103.8, 36.06], "xian"]), color: C.gold, from: cue("S19", "alopin", 1, -0.1), dur: s(2.6), to: cue("S19", "christianity", 1, 0.6) },
+  // the First Crusade (1096-1099): Clermont to Constantinople, Antioch and Jerusalem
+  { id: "crusade", pts: toPts(["clermont", [7.3, 47.6], [16.4, 48.2], [20.5, 44.8], "constantinople", [32.9, 39.9], "antioch", "jerusalem"]), color: "#ff8a6e", from: S24 - s(0.2), dur: s(2.6), to: lineEnd("S24") + s(0.4) },
+  // 1054: the church breaks in two (a crack down the old seam)
+  { id: "schism", pts: [[19.4, 50.0, "land"], [19.4, 45.1, "land"], [19.3, 44.0, "land"], [19.5, 42.6, "land"], [19.6, 41.8, "sea"], [18.8, 39.6, "sea"], [19.2, 33.5, "sea"]], color: "#ffffff", from: cue("S23", "broke", 1, -0.2), dur: s(1.2), to: lineEnd("S23") + s(0.4), style: "approx" },
+);
+// Church of the East: congregations along the road (illustrative)
+DOTS.push(...([[44.6, 33.1], [48.5, 34.8], [51.4, 35.7], [56.0, 36.4], [61.8, 37.7], [64.4, 39.8], [67.0, 39.6], [72.0, 40.6], [76.0, 39.5], [80.3, 41.2], [87.6, 43.8], [89.2, 42.9], [94.7, 40.1], [100.8, 37.0], [103.8, 36.1]] as LonLat[]).map((p, i) => ({ at: p, from: cue("S19", "scriptures", 1, -0.4) + i * 2, to: cue("S19", "christianity", 1, 0.6), size: 5 })));
+// Christians remain in Egypt and Syria
+DOTS.push(...scatter("Islam644", 80, 23).filter((p) => (p[0] > 29 && p[0] < 34 && p[1] < 31.5 && p[1] > 24) || (p[0] > 35 && p[0] < 41 && p[1] > 32 && p[1] < 37.5)).map((p, i) => ({ at: p, from: cue("S20", "remained", 1, -0.3) + i, to: lineEnd("S20") + s(0.6), size: 4 })));
+DOTS.push(...([[31.0, 30.6], [31.4, 30.0], [30.9, 29.3], [31.2, 28.1], [31.6, 27.2], [32.7, 26.0], [32.9, 24.5], [29.9, 31.1], [31.8, 31.0], [36.3, 33.5], [36.7, 34.7], [37.1, 36.2], [36.2, 36.2], [38.3, 35.9], [35.5, 33.9], [36.6, 32.6]] as LonLat[]).map((p, i) => ({ at: p, from: cue("S20", "majority", 1, -0.6) + i * 2, to: lineEnd("S20") + s(0.6), size: 6 })));
+PINS.push(
+  { name: "CHANG'AN · 635", icon: "cross", color: MARK.faith, at: at("xian"), from: cue("S19", "635", 1, -0.3), to: lineEnd("S19") + s(0.3) },
+  { name: "BIRKA, SWEDEN · 829", icon: "ship", color: MARK.people, at: at("birka"), from: cue("S19", "sweden", 1, -0.4), to: lineEnd("S19") + s(0.3) },
+  { name: "ARABIA", icon: "people", color: "#2fd08a", at: at("medina"), from: cue("S20", "arabia", 1, -0.3), to: cue("S20", "720", 1, 0.0) },
+  { name: "JERUSALEM · 637/638", icon: "cross", color: MARK.faith, at: at("jerusalem"), from: cue("S20", "jerusalem", 1, -0.1), to: cue("S20", "christians", 1, -0.1) },
+  { name: "ROME · 800", icon: "crown", color: MARK.ruler, at: at("rome"), from: cue("S21", "crowned", 1, -0.2), to: cue("S21", "sword", 1, -0.4) },
+  { name: "THE SAXON WARS", icon: "sword", color: MARK.persecution, at: at("paderborn"), from: cue("S21", "saxons", 1, -0.2), to: lineEnd("S21") + s(0.3) },
+  { name: "JELLING", icon: "stele", color: MARK.archaeology, at: at("jelling"), from: cue("S22", "runestone", 1, -0.2), to: cue("S22", "poland", 1, -0.3) },
+  { name: "GNIEZNO · 966", icon: "crown", color: MARK.ruler, at: at("gniezno"), from: cue("S22", "966", 1, -0.4), to: cue("S22", "kiev", 1, -0.4) },
+  { name: "KYIV · 988", icon: "crown", color: MARK.ruler, at: at("kyiv"), from: cue("S22", "988", 1, -0.4), to: cue("S22", "around", 1, -0.2) },
+  { name: "THE ALTHING · c. 1000", icon: "people", color: MARK.people, at: at("iceland"), from: cue("S22", "assembly", 1, -0.3), to: lineEnd("S22") + s(0.4) },
+  { name: "ROME · THE POPE", icon: "temple", color: MARK.faith, at: at("rome"), from: cue("S23", "pope", 1, -0.2), to: lineEnd("S23") + s(0.4) },
+  { name: "CONSTANTINOPLE · THE PATRIARCH", icon: "temple", color: MARK.ruler, at: at("constantinople"), from: cue("S23", "patriarch", 1, -0.2), to: lineEnd("S23") + s(0.4) },
+  { name: "JERUSALEM · 1099", icon: "sword", color: MARK.persecution, at: at("jerusalem"), from: cue("S24", "took", 1, -0.2), to: lineEnd("S24") + s(0.3) },
+  { name: "CONSTANTINOPLE · 1453", icon: "flame", color: MARK.persecution, at: at("constantinople"), from: cue("S25", "1453", 1, -0.3), to: cue("S25", "another", 1, 0.0) },
+);
+PULSES.push(
+  { at: at("xian"), from: cue("S19", "635"), color: C.gold, rings: 2 },
+  { at: at("jerusalem"), from: cue("S20", "surrendered"), color: "#2fd08a", rings: 1 },
+  { at: at("constantinople"), from: cue("S25", "broke"), color: C.rome, rings: 3 },
+);
+ARCS.push({ a: at("xian"), b: at("birka"), from: cue("S19", "two", 1, -0.2), to: lineEnd("S19") + s(0.3), color: C.gold, dur: 34 });
+MAP_PILLS.push(
+  { from: cue("S19", "centuries", 1, -0.1), to: lineEnd("S19") + s(0.3), text: "635 · 829", sub: "CHINA BEFORE SWEDEN", at: [62, 56] },
+  { from: cue("S24", "200", 1, -0.3), to: lineEnd("S24") + s(0.3), text: "LESS THAN 200 YEARS", sub: "1099–1291", at: [38.8, 31.2] },
+);
+PUNCHES.push(
+  {
+    from: S19 - s(0.1),
+    to: cue("S19", "carved", 1, -0.3),
+    y: 250,
+    size: 70,
+    dim: 0.2,
+    lines: [
+      [{ text: "A STONE SLAB", f: cue("S19", "stone", 1, -0.05) }],
+      [{ text: "DUG UP IN", f: cue("S19", "dug", 1, -0.05) }, { text: "CHINA", f: cue("S19", "china", 1, -0.05), color: GOLD_HOOK }],
+    ],
+  },
+  {
+    from: S22 - s(0.1),
+    to: cue("S22", "north", 1, -0.3),
+    y: 250,
+    size: 64,
+    dim: 0.25,
+    lines: [
+      [{ text: "HOW DO YOU CONVERT", f: cue("S22", "how", 1, -0.05) }],
+      [{ text: "A WHOLE", f: cue("S22", "whole", 1, -0.05) }, { text: "KINGDOM?", f: cue("S22", "kingdom", 1, -0.05), color: GOLD_HOOK }],
+    ],
+  },
+  {
+    from: S23 - s(0.1),
+    to: cue("S23", "in", 1, 0.2),
+    y: 250,
+    size: 70,
+    dim: 0.25,
+    lines: [[{ text: "THE CHURCH ITSELF", f: cue("S23", "church", 1, -0.05) }], [{ text: "BROKE IN TWO", f: cue("S23", "broke", 1, -0.05), color: RED }]],
+  },
+  {
+    from: S25 - s(0.1),
+    to: cue("S25", "on", 1, 0.1),
+    y: 250,
+    size: 78,
+    dim: 0.35,
+    lines: [[{ text: "AND THEN,", f: cue("S25", "and", 1, -0.05) }], [{ text: "THE UNTHINKABLE", f: cue("S25", "unthinkable", 1, -0.05), color: RED }]],
+  },
+);
+CAPTIONS.push(
+  { from: cue("S19", "carved", 1, -0.1), to: cue("S19", "christianity", 1, -0.3), tags: ["HISTORY", "ARCHAEOLOGY"], title: "THE XI'AN STELE · 781", source: "2.79 m tall, found in the 1620s: Alopen reached the Tang court in 635", icon: "scroll" },
+  { from: cue("S20", "between", 1, -0.1), to: cue("S20", "christians", 1, -0.3), tags: ["HISTORY"], title: "THE ARAB CONQUESTS · 634–720", source: "Syria, Egypt, North Africa, most of Spain · Jerusalem surrenders 637/638", icon: "crown" },
+  { from: cue("S20", "christians", 1, -0.2), to: lineEnd("S20") + s(0.4), tags: ["HISTORY"], title: "CHRISTIANS UNDER MUSLIM RULE", source: "protected but taxed · still the majority in Egypt and Syria for centuries", icon: "coin" },
+  { from: cue("S21", "crowned", 1, -0.1), to: cue("S21", "saxons", 1, -0.4), tags: ["HISTORY"], title: "CHARLEMAGNE, EMPEROR · 800", source: "crowned in Rome on Christmas Day (Royal Frankish Annals)", icon: "crown" },
+  { from: cue("S21", "saxons", 1, -0.2), to: lineEnd("S21") + s(0.4), tags: ["HISTORY"], title: "THE SAXON WARS", source: "Capitulatio de partibus Saxoniae: refusing baptism punishable by death", icon: "flame" },
+  { from: cue("S22", "runestone", 1, -0.2), to: cue("S22", "poland", 1, -0.4), tags: ["HISTORY", "ARCHAEOLOGY"], title: "THE JELLING STONE · c. 965", source: "Harald \"made the Danes Christian\": the runes still say so", icon: "scroll" },
+  { from: cue("S22", "poland", 1, -0.2), to: lineEnd("S22") + s(0.4), tags: ["HISTORY"], title: "KINGS AND ASSEMBLIES", source: "Poland 966 · Kyiv 988 · Iceland's Althing, c. 1000 (Ari, Íslendingabók)", icon: "crown" },
+  { from: cue("S23", "1054", 1, -0.2), to: lineEnd("S23") + s(0.4), tags: ["HISTORY"], title: "THE GREAT SCHISM · 1054", source: "Pope's envoys and the Patriarch excommunicate each other, July 1054", icon: "scroll" },
+  { from: cue("S24", "1099", 1, -0.2), to: lineEnd("S24") + s(0.4), tags: ["HISTORY"], title: "THE FIRST CRUSADE · 1099", source: "Jerusalem taken, many Muslims and Jews killed · Acre falls, 1291", icon: "flame" },
+  { from: cue("S25", "hagia", 1, -0.3), to: cue("S25", "one", 1, -0.2), tags: ["HISTORY"], title: "HAGIA SOPHIA · 537–1453", source: "the largest church in the world for 900+ years (until Seville, 1520) · a mosque from June 1453", icon: "cross" },
+);
+CLIPS.push(
+  // the stone in the earth (shot 8): pays off the cold open's teaser
+  { id: "xian", file: "footage/08-xian-stele.mp4", from: S19 - s(0.3), to: cue("S19", "carved", 1, -0.35), srcStart: 0.3 },
+  // Constantinople, 1453 (shots 9a, regenerated, and 9b, cropped past its later minarets)
+  { id: "walls", file: "footage/09a-constantinople-v2.mp4", from: cue("S25", "ottoman", 1, -0.3), to: cue("S25", "for", 1, -0.2), srcStart: 1.0 },
+  { id: "hagia", file: "footage/09b-hagia-sophia.mp4", from: cue("S25", "hagia", 1, -0.5), to: cue("S25", "one", 1, -0.2), srcStart: 0.5, zoom: 1.4 },
+);
+YEARS.push(
+  { f: S19 - s(1.6), value: 597, label: "AD 597" },
+  { f: S19 + s(0.2), value: 1625, label: "1620s", roll: true },
+  { f: cue("S19", "781", 1, -0.6), value: 1625, label: "1620s" },
+  { f: cue("S19", "781"), value: 781, label: "AD 781", roll: true },
+  { f: cue("S19", "635", 1, -0.6), value: 781, label: "AD 781" },
+  { f: cue("S19", "635"), value: 635, label: "AD 635", roll: true },
+  { f: cue("S20", "634", 1, -0.6), value: 635, label: "AD 635" },
+  { f: cue("S20", "634"), value: 634, label: "AD 634", roll: true },
+  { f: cue("S20", "720", 1, -0.6), value: 634, label: "AD 634" },
+  { f: cue("S20", "720"), value: 720, label: "AD 720", roll: true },
+  { f: cue("S20", "637", 1, -0.6), value: 720, label: "AD 720" },
+  { f: cue("S20", "637"), value: 637, label: "AD 637/638", roll: true },
+  { f: cue("S21", "800", 1, -0.6), value: 637, label: "AD 637/638" },
+  { f: cue("S21", "800"), value: 800, label: "AD 800", roll: true },
+  { f: cue("S22", "runestone", 1, -0.6), value: 800, label: "AD 800" },
+  { f: cue("S22", "runestone"), value: 965, label: "c. 965", roll: true },
+  { f: cue("S22", "966", 1, -0.6), value: 965, label: "c. 965" },
+  { f: cue("S22", "966"), value: 966, label: "966" },
+  { f: cue("S22", "988", 1, -0.6), value: 966, label: "966" },
+  { f: cue("S22", "988"), value: 988, label: "988", roll: true },
+  { f: cue("S22", "1000", 1, -0.6), value: 988, label: "988" },
+  { f: cue("S22", "1000"), value: 1000, label: "c. 1000", roll: true },
+  { f: cue("S23", "1054", 1, -0.6), value: 1000, label: "c. 1000" },
+  { f: cue("S23", "1054"), value: 1054, label: "1054", roll: true },
+  { f: cue("S24", "1099", 1, -0.6), value: 1054, label: "1054" },
+  { f: cue("S24", "1099"), value: 1099, label: "1099", roll: true },
+  { f: cue("S24", "200", 1, -0.6), value: 1099, label: "1099" },
+  { f: cue("S24", "200"), value: 1291, label: "1099–1291", roll: true },
+  { f: cue("S25", "1453", 1, -0.6), value: 1291, label: "1099–1291" },
+  { f: cue("S25", "1453"), value: 1453, label: "1453", roll: true },
+);
+SFX.push(
+  { file: "sfx/boom-2", f: cue("S19", "stone", 1, -0.1), volume: 0.12 },
+  { file: "sfx/flight-1", f: cue("S19", "alopin", 1, -0.5), volume: 0.12 },
+  { file: "sfx/bloom-minor", f: cue("S19", "635", 1, -0.1), volume: 0.12 },
+  { file: "sfx/dive-whoosh", f: cue("S19", "christianity", 1, -0.6), volume: 0.15 },
+  { file: "sfx/light-gong", f: cue("S19", "sweden", 1, -0.2), volume: 0.08 },
+  { file: "sfx/flight-3", f: S20 - s(0.2), volume: 0.13 },
+  { file: "sfx/rise", f: cue("S20", "between", 1, -0.2), volume: 0.12 },
+  { file: "sfx/flight-2", f: S21 - s(0.3), volume: 0.12 },
+  { file: "sfx/boom-1", f: cue("S21", "sword", 1, -0.1), volume: 0.12 },
+  { file: "sfx/boom-3", f: cue("S22", "kingdom", 1, -0.1), volume: 0.11 },
+  { file: "sfx/flight-4", f: cue("S22", "denmark", 1, -0.6), volume: 0.12 },
+  { file: "sfx/flight-1", f: cue("S22", "poland", 1, -0.6), volume: 0.12 },
+  { file: "sfx/flight-2", f: cue("S22", "kiev", 1, -0.7), volume: 0.12 },
+  { file: "sfx/flight-3", f: cue("S22", "icelands", 1, -1.0), volume: 0.12 },
+  { file: "sfx/boom-2", f: cue("S23", "broke", 1, -0.1), volume: 0.13 },
+  { file: "sfx/flight-4", f: S24 - s(0.3), volume: 0.12 },
+  { file: "sfx/boom-3", f: cue("S25", "unthinkable", 1, -0.1), volume: 0.15 },
+  { file: "sfx/quake", f: cue("S25", "ottoman", 1, -0.3), volume: 0.12 },
+  { file: "sfx/light-swell", f: cue("S25", "hagia", 1, -0.6), volume: 0.12 },
+  { file: "sfx/dive-whoosh", f: cue("S25", "another", 1, -0.4), volume: 0.15 },
+);
+
+// =====================================================================================================
+// ---------- V · New Worlds (1480s-1663) ----------
+// =====================================================================================================
+const S26 = lineStart("S26");
+const S27 = lineStart("S27");
+const S29 = lineStart("S29");
+const S30 = lineStart("S30");
+const S31 = lineStart("S31");
+const S32 = lineStart("S32");
+const KONGO_V: View = { lon: 14.2, lat: -6.2, radius: 4200 };
+const ATLANTIC: View = { lon: -42, lat: 20, radius: 680 };
+const SOUTH_ATL: View = { lon: -22, lat: 0, radius: 720 };
+cams.push(
+  { f: S26 - s(2.4), v: { lon: -8, lat: 15, radius: 900 } },
+  { f: cue("S26", "congo", 1, -0.4), v: KONGO_V },
+  { f: cue("S26", "wrote", 1, -0.4), v: { ...KONGO_V, radius: 4600 } },
+  { f: cue("S26", "slaves", 1, 0.0), v: { lon: 0, lat: 10, radius: 1000 } },
+  { f: lineEnd("S26") + s(0.3), v: { lon: -12, lat: 14, radius: 900 } },
+  { f: S27 + s(0.8), v: ATLANTIC },
+  { f: cue("S27", "line", 1, -0.4), v: { ...ATLANTIC, lon: -40, radius: 620 } },
+  { f: lineEnd("S27") + s(0.3), v: { ...ATLANTIC, lon: -48, radius: 640 } },
+  { f: cue("S28", "aztec", 1, -0.3), v: { lon: -99.1, lat: 19.4, radius: 3200 } },
+  { f: cue("S28", "1532", 1, -0.2), v: { lon: -78.5, lat: -7.2, radius: 3000 } },
+  { f: cue("S28", "native", 1, -0.3), v: { lon: -82, lat: 5, radius: 950 } },
+  { f: cue("S28", "friar", 1, -0.3), v: { lon: -88, lat: 17, radius: 2000 } },
+  { f: lineEnd("S28"), v: { lon: -86, lat: 16, radius: 1900 } },
+  { f: S29 + s(0.6), v: SOUTH_ATL },
+  { f: lineEnd("S29"), v: { ...SOUTH_ATL, lon: -25, radius: 700 } },
+  { f: S30 + s(0.4), v: { lon: 12.65, lat: 51.87, radius: 3800 } },
+  { f: cue("S30", "spread", 1, 0.0), v: { lon: 11, lat: 51, radius: 2600 } },
+  { f: cue("S30", "decades", 1, -0.2), v: { lon: 10, lat: 55, radius: 1500 } },
+  { f: lineEnd("S30") + s(0.3), v: { lon: 11, lat: 55, radius: 1450 } },
+  { f: S31 + s(0.6), v: { lon: 75, lat: 8, radius: 620 } },
+  { f: cue("S31", "japan", 1, 0.0), v: { lon: 115, lat: 20, radius: 900 } },
+  { f: cue("S31", "philippines", 1, -0.3), v: { lon: 122, lat: 12, radius: 2300 } },
+  { f: lineEnd("S31") + s(0.2), v: { lon: 122.5, lat: 12, radius: 2450 } },
+  { f: S32 + s(0.6), v: { lon: -76, lat: 37.5, radius: 1500 } },
+  { f: cue("S32", "john", 1, -0.4), v: { lon: -71.5, lat: 42.2, radius: 4200 } },
+  { f: lineEnd("S32") + s(0.3), v: { lon: -71.2, lat: 42.3, radius: 4500 } },
+);
+tilts.push(
+  { from: cue("S26", "congo", 1, -0.6), to: cue("S26", "slaves", 1, -0.2), yaw: [-6, 5], zoom: [1.06, 1.1] },
+  { from: cue("S28", "aztec", 1, -0.5), to: cue("S28", "native", 1, -0.4), yaw: [5, -5], zoom: [1.06, 1.1] },
+  { from: cue("S28", "friar", 1, -0.5), to: lineEnd("S28") + s(0.2), yaw: [-4, 4], zoom: [1.04, 1.07], pitch: 34 },
+  { from: S30, to: lineEnd("S30") + s(0.2), yaw: [6, -5], zoom: [1.05, 1.09], pitch: 36 },
+  { from: cue("S31", "philippines", 1, -0.5), to: lineEnd("S31") + s(0.2), yaw: [-5, 5], zoom: [1.05, 1.08] },
+  { from: S32 + s(0.4), to: lineEnd("S32") + s(0.2), yaw: [5, -5], zoom: [1.05, 1.09], pitch: 36 },
+);
+LIFTS.push(
+  { region: "Kongo", color: "#ff8a00", from: cue("S26", "congo", 1, -0.2), to: cue("S26", "slaves", 1, 0.2), label: "KONGO", labelAt: [14.6, -7.6] },
+  { region: "Philippines", color: C.gold, from: cue("S31", "philippines", 1, -0.2), to: lineEnd("S31") + s(0.4), label: "THE PHILIPPINES", labelAt: [124.5, 8.0] },
+);
+OVERLAYS.push(
+  { region: "Protestant", color: "#22d3ff", stroke: "#c4f4ff", from: cue("S30", "northern", 1, -0.4), to: lineEnd("S30") + s(0.8), fill: 0.26, label: "PROTESTANT · c. 1600 · APPROXIMATE", labels: [{ at: [15, 62], from: cue("S30", "protestant", 1, -0.4), to: lineEnd("S30") + s(0.6) }] },
+);
+ROUTES.push(
+  { id: "to-kongo", pts: toPts(["lisbon", "canaries", [-17.5, 14.7], [-12, 4], [6, -2], [12.2, -6.0]], "sea"), color: C.gold, from: cue("S26", "portuguese", 1, -0.4), dur: s(1.8), to: cue("S26", "slaves", 1, 0.2) },
+  { id: "columbus", pts: toPts(["palos", "canaries", [-50, 26], "sansalvador"], "sea"), color: C.gold, from: cue("S27", "1492", 1, -0.2), dur: s(2.2), to: lineEnd("S27") + s(0.4) },
+  // the Tordesillas line (1494): the meridian 370 leagues west of the Cape Verde islands
+  { id: "tordesillas", pts: [[-46.6, 75, "sea"], [-46.6, 40, "sea"], [-46.6, 0, "sea"], [-46.6, -40, "sea"], [-46.6, -60, "sea"]], color: "#ffffff", from: cue("S27", "line", 1, -0.2), dur: s(1.4), to: lineEnd("S27") + s(0.8), width: 1.2 },
+  { id: "xavier", pts: toPts(["lisbon", [-17.5, 14.7], [5, -5], "capetown", [40, -20], [52, -2], "goa", [80, 6], "malacca", [114, 12], "kagoshima"], "sea"), color: C.gold, from: S31 - s(0.2), dur: s(3.6), to: cue("S31", "philippines", 1, 0.0) },
+);
+// the Atlantic slave trade: thin, sober lines from the African coast to the Americas (illustrative)
+const SLAVE_FROM: Stop[] = ["elmina", "ouidah", "bonny", "luanda", "kongo"];
+const SLAVE_TO: Stop[] = ["bahia", "recife", "rio", "jamaica", "havana", "barbados", "cartagena", "charleston"];
+ARCS.push(
+  ...SLAVE_FROM.flatMap((a, i) => SLAVE_TO.map((b, j) => ({ a: at(a), b: at(b), from: cue("S29", "slave", 1, -0.2) + Math.round((i * 8 + j) * 2.1), to: cue("S29", "many", 1, 0.4), color: "#d6dbe4", thin: true, dur: 40 }))),
+);
+PINS.push(
+  { name: "MBANZA KONGO · 1491", icon: "water", color: MARK.faith, at: at("kongo"), from: cue("S26", "1491", 1, -0.3), to: cue("S26", "wrote", 1, -0.4) },
+  { name: "KING AFONSO'S LETTERS", icon: "letter", color: MARK.writing, at: at("kongo"), from: cue("S26", "wrote", 1, -0.3), to: cue("S26", "slaves", 1, 0.2) },
+  { name: "SAN SALVADOR · 1492", icon: "ship", color: MARK.people, at: at("sansalvador"), from: cue("S27", "caribbean", 1, -0.3), to: lineEnd("S27") + s(0.4) },
+  { name: "TENOCHTITLAN · 1521", icon: "sword", color: MARK.persecution, at: at("tenochtitlan"), from: cue("S28", "aztec", 1, -0.2), to: cue("S28", "1532", 1, -0.4) },
+  { name: "CAJAMARCA · 1532", icon: "chain", color: MARK.persecution, at: at("cajamarca"), from: cue("S28", "1532", 1, -0.1), to: cue("S28", "native", 1, -0.2) },
+  { name: "BARTOLOMÉ DE LAS CASAS", icon: "scroll", color: MARK.writing, at: at("chiapas"), from: cue("S28", "friar", 1, -0.2), to: lineEnd("S28") + s(0.3) },
+  { name: "WITTENBERG · 1517", icon: "scroll", color: "#22d3ff", at: at("wittenberg"), from: cue("S30", "1517", 1, -0.3), to: cue("S30", "decades", 1, -0.2) },
+  { name: "KAGOSHIMA · 1549", icon: "cross", color: MARK.faith, at: at("kagoshima"), from: cue("S31", "japan", 1, -0.2), to: cue("S31", "philippines", 1, -0.2) },
+  { name: "CEBU · 1565", icon: "crown", color: MARK.ruler, at: at("cebu"), from: cue("S31", "1565", 1, -0.3), to: lineEnd("S31") + s(0.3) },
+  { name: "ST. AUGUSTINE · 1565", icon: "people", color: MARK.people, at: at("staugustine"), from: cue("S32", "spanish", 1, -0.2), to: cue("S32", "john", 1, -0.4) },
+  { name: "QUEBEC · 1608", icon: "people", color: MARK.people, at: at("quebec"), from: cue("S32", "french", 1, -0.2), to: cue("S32", "john", 1, -0.4) },
+  { name: "JAMESTOWN · 1607", icon: "people", color: MARK.people, at: at("jamestown"), from: cue("S32", "english", 1, -0.2), to: cue("S32", "john", 1, -0.4) },
+  { name: "JOHN ELIOT · 1663", icon: "book", color: MARK.writing, at: at("roxbury"), from: cue("S32", "john", 1, -0.2), to: lineEnd("S32") + s(0.4) },
+);
+PULSES.push(
+  { at: at("kongo"), from: cue("S26", "1491"), color: C.gold, rings: 2 },
+  { at: at("wittenberg"), from: cue("S30", "theses"), color: "#22d3ff", rings: 2 },
+  { at: at("wittenberg"), from: cue("S30", "spread"), color: "#22d3ff", rings: 3 },
+  { at: at("wittenberg"), from: cue("S30", "weeks"), color: "#22d3ff", rings: 3 },
+);
+MAP_PILLS.push(
+  { from: cue("S29", "12", 1, -0.2), to: cue("S29", "nearly", 1, -0.2), text: "12.5 MILLION", sub: "FORCED ONTO SHIPS", at: [-28, 8] },
+  { from: cue("S29", "nearly", 1, -0.1), to: cue("S29", "many", 1, 0.3), text: "NEARLY 2 MILLION", sub: "DID NOT SURVIVE THE CROSSING", at: [-28, 8] },
+  { from: cue("S31", "today", 1, -0.2), to: lineEnd("S31") + s(0.3), text: "TODAY", sub: "ASIA'S LARGEST CHRISTIAN-MAJORITY COUNTRY", at: [118.0, 15.4] },
+);
+PUNCHES.push(
+  {
+    from: cue("S26", "letters", 1, -0.3),
+    to: lineEnd("S26") + s(0.9),
+    y: 250,
+    size: 72,
+    dim: 0.3,
+    lines: [
+      [{ text: "THE LETTERS SURVIVE.", f: cue("S26", "letters", 1, -0.1) }],
+      [{ text: "THE TRADE DID NOT STOP.", f: cue("S26", "trade", 1, -0.1), color: RED }],
+    ],
+  },
+  {
+    from: cue("S32", "and", 1, -0.1),
+    to: cue("S32", "1663", 1, -0.2),
+    y: 250,
+    size: 60,
+    dim: 0.3,
+    lines: [
+      [{ text: "THE FIRST BIBLE PRINTED", f: cue("S32", "first", 1, -0.05) }, { text: "IN THE AMERICAS?", f: cue("S32", "americas", 1, -0.05), color: GOLD_HOOK }],
+      [{ text: "NOT ENGLISH.", f: cue("S32", "english", 2, -0.05), color: RED }, { text: "NOT SPANISH.", f: cue("S32", "spanish", 2, -0.05), color: RED }],
+    ],
+  },
+);
+CAPTIONS.push(
+  { from: cue("S26", "1480s", 1, 0.2), to: cue("S26", "wrote", 1, -0.4), tags: ["HISTORY"], title: "THE KINGDOM OF KONGO", source: "Portuguese ships from the early 1480s · its king baptised, 1491", icon: "water" },
+  { from: cue("S26", "wrote", 1, -0.2), to: cue("S26", "letters", 1, -0.4), tags: ["HISTORY"], title: "AFONSO I OF KONGO · 1526", source: "his letters to João III of Portugal (paraphrased, not quoted)", icon: "letter" },
+  { from: cue("S27", "line", 1, -0.3), to: lineEnd("S27") + s(0.6), tags: ["HISTORY"], title: "THE TREATY OF TORDESILLAS · 1494", source: "a line 370 leagues west of the Cape Verde islands", icon: "scroll" },
+  { from: cue("S28", "aztec", 1, -0.2), to: cue("S28", "some", 1, -0.3), tags: ["HISTORY"], title: "CONQUEST · 1521–1532", source: "Tenochtitlan falls, 1521 · Atahualpa taken at Cajamarca, 1532", icon: "flame" },
+  { from: cue("S28", "friar", 1, -0.2), to: lineEnd("S28") + s(0.4), tags: ["HISTORY"], title: "BARTOLOMÉ DE LAS CASAS (1484–1566)", source: "fifty years recording the cruelty, arguing the native peoples were free", icon: "letter" },
+  { from: cue("S29", "about", 1, -0.2), to: cue("S29", "many", 1, 0.2), tags: ["HISTORY"], title: "THE ATLANTIC SLAVE TRADE", source: "SlaveVoyages: about 12.5 million embarked, 10.7 million landed · lines illustrative", icon: "chain" },
+  { from: cue("S30", "luther", 1, -0.3), to: cue("S30", "decades", 1, -0.3), tags: ["HISTORY"], title: "LUTHER'S 95 THESES · 1517", source: "sent with his letter of 31 October 1517, then printed across Germany", icon: "scroll" },
+  { from: cue("S31", "francis", 1, -0.2), to: cue("S31", "philippines", 1, -0.3), tags: ["HISTORY"], title: "FRANCIS XAVIER IN JAPAN · 1549", source: "his letters from Kagoshima · route illustrative", icon: "cross" },
+  { from: cue("S32", "1663", 1, -0.2), to: lineEnd("S32") + s(0.4), tags: ["HISTORY", "ARCHAEOLOGY"], title: "THE ELIOT BIBLE · 1663", source: "the whole Bible in the Massachusett language, printed at Cambridge, Massachusetts", icon: "scroll" },
+);
+CLIPS.push(
+  // into the Atlantic (3D shot 10): after the card, a caravel on a long swell
+  { id: "atlantic", file: "footage/10-atlantic-3d.mp4", from: CHAPTERS[4].card + CARD_FRAMES - 8, to: cue("S26", "portuguese", 1, 0.4), srcStart: 0 },
+  // the crossing (3D shot 11): a night sea, a dark hull, held in silence after the line
+  { id: "crossing", file: "footage/11-crossing-3d.mp4", from: cue("S29", "many", 1, 0.2), to: S30 + s(0.2), srcStart: 0 },
+);
+YEARS.push(
+  { f: S26 - s(1.0), value: 1453, label: "1453" },
+  { f: S26 + s(0.6), value: 1482, label: "1480s", roll: true },
+  { f: cue("S26", "1491", 1, -0.6), value: 1482, label: "1480s" },
+  { f: cue("S26", "1491"), value: 1491, label: "1491", roll: true },
+  { f: cue("S26", "wrote", 1, -0.6), value: 1491, label: "1491" },
+  { f: cue("S26", "wrote"), value: 1526, label: "1526", roll: true },
+  { f: cue("S27", "1492", 1, -0.6), value: 1526, label: "1526" },
+  { f: cue("S27", "1492"), value: 1492, label: "1492", roll: true },
+  { f: cue("S27", "two", 1, -0.4), value: 1492, label: "1492" },
+  { f: cue("S27", "two", 1, 1.0), value: 1494, label: "1494", roll: true },
+  { f: cue("S28", "1521", 1, -0.6), value: 1494, label: "1494" },
+  { f: cue("S28", "1521"), value: 1521, label: "1521", roll: true },
+  { f: cue("S28", "1532", 1, -0.6), value: 1521, label: "1521" },
+  { f: cue("S28", "1532"), value: 1532, label: "1532", roll: true },
+  { f: cue("S29", "slave", 1, -0.6), value: 1532, label: "1532" },
+  { f: cue("S29", "slave"), value: 1700, label: "1500s–1860s", roll: true },
+  { f: cue("S30", "1517", 1, -0.6), value: 1700, label: "1500s–1860s" },
+  { f: cue("S30", "1517"), value: 1517, label: "1517", roll: true },
+  { f: cue("S31", "1549", 1, -0.6), value: 1517, label: "1517" },
+  { f: cue("S31", "1549"), value: 1549, label: "1549", roll: true },
+  { f: cue("S31", "1565", 1, -0.6), value: 1549, label: "1549" },
+  { f: cue("S31", "1565"), value: 1565, label: "1565", roll: true },
+  { f: cue("S32", "1620", 1, -0.6), value: 1565, label: "1565" },
+  { f: cue("S32", "1620"), value: 1620, label: "1620", roll: true },
+  { f: cue("S32", "1663", 1, -0.6), value: 1620, label: "1620" },
+  { f: cue("S32", "1663"), value: 1663, label: "1663", roll: true },
+);
+SFX.push(
+  { file: "sfx/surf", f: CHAPTERS[4].card + CARD_FRAMES - 10, volume: 0.22 },
+  { file: "sfx/flight-2", f: cue("S26", "congo", 1, -0.8), volume: 0.12 },
+  { file: "sfx/bloom-minor", f: cue("S26", "1491"), volume: 0.12 },
+  { file: "sfx/boom-1", f: cue("S26", "trade", 1, -0.1), volume: 0.13 },
+  { file: "sfx/flight-3", f: S27 - s(0.2), volume: 0.12 },
+  { file: "sfx/rise", f: cue("S27", "line", 1, -0.5), volume: 0.13 },
+  { file: "sfx/flight-1", f: cue("S28", "aztec", 1, -0.6), volume: 0.12 },
+  { file: "sfx/flight-4", f: cue("S28", "1532", 1, -0.5), volume: 0.12 },
+  { file: "sfx/surf", f: cue("S29", "many", 1, 0.1), volume: 0.2 },
+  { file: "sfx/flight-2", f: S30 - s(0.3), volume: 0.12 },
+  { file: "sfx/light-swell", f: cue("S30", "spread", 1, -0.4), volume: 0.12 },
+  { file: "sfx/flight-3", f: S31 - s(0.2), volume: 0.12 },
+  { file: "sfx/flight-1", f: S32 - s(0.2), volume: 0.12 },
+  { file: "sfx/boom-3", f: cue("S32", "english", 2, -0.1), volume: 0.12 },
+);
+
+// =====================================================================================================
+// ---------- VI · To the Ends of the Earth (1730s-today) and the outro ----------
+// =====================================================================================================
+const S33 = lineStart("S33");
+const S35 = lineStart("S35");
+const S36 = lineStart("S36");
+const S37 = lineStart("S37");
+const S38 = lineStart("S38");
+cams.push(
+  { f: S33 - s(1.6), v: { lon: -35, lat: 46, radius: 1050 } },
+  { f: cue("S33", "sent", 1, -0.2), v: { lon: 25, lat: 25, radius: 470 } },
+  { f: lineEnd("S33") + s(0.2), v: { lon: 40, lat: 20, radius: 460 } },
+  { f: cue("S34", "india", 1, 0.0), v: { lon: 50, lat: 5, radius: 600 } },
+  { f: cue("S34", "languages", 1, -0.2), v: { lon: 88.3, lat: 22.7, radius: 3000 } },
+  { f: cue("S34", "pacific", 1, -0.3), v: { lon: -175, lat: -22, radius: 850 } },
+  { f: cue("S34", "livingston", 1, -0.4), v: { lon: 24, lat: -13, radius: 1400 } },
+  { f: cue("S34", "falls", 1, -0.2), v: { lon: 25.9, lat: -17.9, radius: 3800 } },
+  { f: lineEnd("S34"), v: { lon: 25.9, lat: -17.9, radius: 4200 } },
+  { f: S35 + s(1.2), v: { lon: 122, lat: 38.5, radius: 3000 } },
+  { f: cue("S35", "today", 1, -0.2), v: { lon: 127.8, lat: 36.3, radius: 5200 } },
+  { f: lineEnd("S35"), v: { lon: 127.6, lat: 36.4, radius: 5400 } },
+  { f: S36 + s(0.8), v: { lon: 113, lat: 36, radius: 2600 } },
+  { f: cue("S36", "communist", 1, -0.4), v: { lon: 55, lat: 52, radius: 700 } },
+  { f: cue("S36", "europe", 1, -0.3), v: { lon: 22, lat: 50, radius: 1500 } },
+  { f: cue("S36", "china", 2, -0.4), v: { lon: 108, lat: 33, radius: 1700 } },
+  { f: lineEnd("S36"), v: { lon: 106, lat: 33, radius: 1650 } },
+  { f: S37 + s(0.4), v: { lon: 15, lat: 30, radius: 470 } },
+  { f: cue("S37", "1910", 1, -0.2), v: { lon: 15, lat: 42, radius: 520 } },
+  { f: cue("S37", "today", 2, -0.2), v: { lon: 18, lat: -5, radius: 520 } },
+  { f: lineEnd("S37") + s(0.6), v: { lon: 20, lat: -2, radius: 500 } },
+  { f: S38 + s(0.6), v: { lon: 32, lat: 22, radius: 440 } },
+  { f: cue("S38", "jerusalem", 1, -0.2), v: { lon: 35.2, lat: 31.5, radius: 470 } },
+  { f: lineEnd("S38") + s(5.0), v: { lon: 10, lat: 22, radius: 430 } },
+);
+tilts.push(
+  { from: cue("S34", "languages", 1, -0.4), to: cue("S34", "missionaries", 1, 0.0), yaw: [-5, 4], zoom: [1.06, 1.09] },
+  { from: cue("S34", "livingston", 1, -0.6), to: lineEnd("S34") - s(2.0), yaw: [5, -5], zoom: [1.05, 1.09], pitch: 36 },
+  { from: S35 + s(0.6), to: lineEnd("S35") + s(0.3), yaw: [-6, 5], zoom: [1.06, 1.1] },
+  { from: S36, to: cue("S36", "communist", 1, -0.6), yaw: [5, -4], zoom: [1.06, 1.09] },
+  { from: cue("S36", "europe", 1, -0.4), to: lineEnd("S36") + s(0.2), yaw: [-5, 5], zoom: [1.05, 1.08], pitch: 34 },
+);
+// the Great Awakening, then the new travellers: lines from Britain to the ends of the earth
+PULSES.push(
+  { at: at("london"), from: cue("S33", "revival"), color: C.gold, rings: 3 },
+  { at: at("northampton"), from: cue("S33", "american"), color: C.gold, rings: 3 },
+  { at: at("bayofislands"), from: cue("S34", "1814"), color: C.gold, rings: 2 },
+  { at: at("tahiti"), from: cue("S34", "1797"), color: C.gold, rings: 2 },
+  { at: at("beijing"), from: cue("S36", "1900"), color: "#9aa0a8", rings: 3 },
+);
+const TRAVEL: Stop[] = ["serampore", "tahiti", "bayofislands", "calabar", "rangoon", "canton", "victoriafalls", "kagoshima", "capetown", "seoul"];
+ARCS.push(
+  ...TRAVEL.map((stop, i) => ({ a: at("london"), b: at(stop), from: cue("S33", "traveller", 1, -0.4) + i * 3, to: lineEnd("S33") + s(0.6), color: C.gold, burst: true, dur: 36 })),
+);
+ROUTES.push(
+  { id: "carey", pts: toPts(["london", [-17.5, 14.7], [5, -5], "capetown", [55, -15], [80, 6], [88.0, 21.5], "serampore"], "sea"), color: C.gold, from: cue("S34", "sailed", 1, -0.3), dur: s(2.4), to: cue("S34", "missionaries", 1, 0.2) },
+  { id: "livingstone", pts: toPts(["luanda", [17.0, -9.5], [22.0, -12.5], [24.0, -15.5], "victoriafalls", [30.0, -15.8], [33.6, -16.2], [35.5, -17.0], "quelimane"]), color: C.gold, from: cue("S34", "crossed", 2, -0.2), dur: s(2.6), to: lineEnd("S34") + s(0.4), style: "approx" },
+  { id: "yi", pts: toPts(["beijing", [119.6, 39.9], [121.6, 41.0], [124.4, 40.1], [126.0, 39.0], "seoul"]), color: C.gold, from: cue("S35", "carried", 1, -0.3), dur: s(1.6), to: lineEnd("S35") + s(0.3) },
+);
+LIFTS.push(
+  { region: "SouthKorea", color: C.gold, from: cue("S35", "today", 1, -0.2), to: lineEnd("S35") + s(0.4), label: "SOUTH KOREA", labelAt: [128.3, 35.6] },
+);
+OVERLAYS.push(
+  { region: "Communist", color: "#9aa0a8", stroke: "#e2e5ea", from: cue("S36", "communist", 1, -0.3), to: cue("S36", "fell", 1, 0.9), fill: 0.32, label: "COMMUNIST STATES · 20TH CENTURY · APPROXIMATE", labels: [{ at: [60, 60], from: cue("S36", "communist", 1, 0.2), to: cue("S36", "europe", 1, -0.2) }] },
+  { region: "Europe", color: C.gold, stroke: "#ffe6a0", from: cue("S37", "1910", 1, -0.3), to: cue("S37", "today", 2, 0.0), fill: 0.32, label: "EUROPE", labels: [{ at: [25, 56], from: cue("S37", "1910", 1, 0.3), to: cue("S37", "today", 2, -0.2) }] },
+  { region: "SubSaharan", color: C.gold, stroke: "#ffe6a0", from: cue("S37", "today", 2, -0.2), to: lineEnd("S38") + s(1.0), fill: 0.36, label: "SUB-SAHARAN AFRICA", labels: [{ at: [22, 2], from: cue("S37", "africa", 1, 0.0), to: lineEnd("S37") + s(0.8) }] },
+);
+// churches reopen in the former Eastern bloc (illustrative)
+DOTS.push(...scatter("Communist", 400, 77).filter((p) => p[0] < 45 && p[1] < 62).slice(0, 60).map((p, i) => ({ at: p, from: cue("S36", "opened", 1, -0.4) + Math.round(i * 0.5), to: cue("S36", "china", 2, 0.2), size: 4 })));
+PINS.push(
+  { name: "SERAMPORE · 1793", icon: "book", color: MARK.writing, at: at("serampore"), from: cue("S34", "1793", 1, -0.2), to: cue("S34", "missionaries", 1, 0.0) },
+  { name: "TAHITI · 1797", icon: "ship", color: MARK.people, at: at("tahiti"), from: cue("S34", "tahiti", 1, -0.2), to: cue("S34", "livingston", 1, -0.4) },
+  { name: "NEW ZEALAND · 1814", icon: "cross", color: MARK.faith, at: at("bayofislands"), from: cue("S34", "zealand", 1, -0.2), to: cue("S34", "livingston", 1, -0.4) },
+  { name: "LUANDA", icon: "walk", color: MARK.people, at: at("luanda"), from: cue("S34", "crossed", 2, -0.2), to: lineEnd("S34") - s(1.6) },
+  { name: "QUELIMANE", icon: "walk", color: MARK.people, at: at("quelimane"), from: cue("S34", "coast", 2, -0.2), to: lineEnd("S34") - s(1.6) },
+  { name: "MOSI-OA-TUNYA", icon: "water", color: "#22d3ff", at: at("victoriafalls"), from: cue("S34", "falls", 1, -0.2), to: lineEnd("S34") },
+  { name: "BEIJING · 1784", icon: "water", color: MARK.faith, at: at("beijing"), from: cue("S35", "1784", 1, -0.2), to: cue("S35", "today", 1, -0.2) },
+  { name: "SEOUL", icon: "book", color: MARK.writing, at: at("seoul"), from: cue("S35", "home", 1, -0.2), to: cue("S35", "today", 1, -0.2) },
+  { name: "BOXER UPRISING · 1900", icon: "flame", color: MARK.persecution, at: at("beijing"), from: cue("S36", "1900", 1, -0.2), to: cue("S36", "communist", 1, -0.6) },
+  { name: "ALBANIA · 1967", icon: "chain", color: "#9aa0a8", at: at("tirana"), from: cue("S36", "albania", 1, -0.2), to: cue("S36", "europe", 1, 0.2) },
+  { name: "CHINA TODAY", icon: "people", color: MARK.people, at: [112, 32], from: cue("S36", "china", 2, -0.2), to: lineEnd("S36") + s(0.3) },
+);
+MAP_PILLS.push(
+  { from: cue("S34", "dozens", 1, -0.2), to: cue("S34", "missionaries", 1, 0.0), text: "DOZENS OF LANGUAGES", sub: "CAREY AND HIS COLLEAGUES", at: [86.5, 26.4] },
+  { from: cue("S35", "quarter", 1, -0.3), to: lineEnd("S35") + s(0.3), text: "27.6%", sub: "SOUTH KOREA · 2015 CENSUS", at: [129.8, 38.2] },
+  { from: cue("S36", "millions", 1, -0.4), to: lineEnd("S36") + s(0.3), text: "TENS OF MILLIONS", sub: "BY MOST ESTIMATES", at: [104, 37.5] },
+  { from: cue("S37", "1910", 1, 0.3), to: cue("S37", "today", 2, -0.2), text: "1910 · ABOUT 2 IN 3", sub: "OF ALL CHRISTIANS LIVED IN EUROPE · PEW", at: [15, 48] },
+  { from: cue("S37", "sahara", 1, -0.4), to: lineEnd("S37") + s(1.0), text: "2020 · 30.7%", sub: "THE LARGEST SHARE OF ANY REGION · PEW", at: [20, -10] },
+);
+GLOWS.push({ from: cue("S38", "almost", 1, -0.2), to: lineEnd("S38") + s(5.0), fadeIn: s(1.4), fadeOut: s(0.6) });
+// the outro: every journey of the film glows back at once, from Jerusalem
+const ALL_PLACES: Stop[] = [...BURST, "antioch", "nicaea", "carthage", "aksum", "armenia" as Stop, "canterbury", "iceland", "kagoshima", "manila", "seoul", "serampore", "bayofislands", "tahiti", "victoriafalls", "quebec", "staugustine", "kongo", "uppsala"].filter((p, i, a) => a.indexOf(p) === i && p in P) as Stop[];
+ARCS.push(...ALL_PLACES.map((stop, i) => ({ a: at("jerusalem"), b: at(stop), from: cue("S38", "one", 1, -0.2) + Math.round(i * 1.5), to: lineEnd("S38") + s(5.0), color: C.gold, burst: true, dur: 40 })));
+PULSES.push({ at: at("jerusalem"), from: cue("S38", "one", 1, -0.1), color: C.gold, rings: 3 }, { at: at("jerusalem"), from: cue("S38", "jerusalem"), color: C.gold, rings: 3 });
+SCRIPTURE_CARDS.push({ from: cue("S38", "jerusalem", 1, -0.5), to: cue("S38", "where", 1, -0.3), ref: "ACTS 1:8", text: "“You will be my witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.”" });
+PUNCHES.push(
+  {
+    from: cue("S33", "and", 1, -0.1),
+    to: lineEnd("S33") + s(1.0),
+    y: 250,
+    size: 64,
+    dim: 0.25,
+    lines: [[{ text: "A NEW KIND", f: cue("S33", "new", 1, -0.05) }, { text: "OF TRAVELLER", f: cue("S33", "traveller", 1, -0.1), color: GOLD_HOOK }]],
+  },
+  {
+    from: S35 - s(0.1),
+    to: cue("S35", "in", 1, 0.2),
+    y: 250,
+    size: 72,
+    dim: 0.3,
+    lines: [[{ text: "THE MOST", f: cue("S35", "most", 1, -0.05) }, { text: "SURPRISING STORY?", f: cue("S35", "surprising", 1, -0.05), color: GOLD_HOOK }]],
+  },
+  {
+    from: S37 - s(0.1),
+    to: cue("S37", "in", 1, 0.2),
+    y: 250,
+    size: 64,
+    dim: 0.25,
+    lines: [[{ text: "SO WHERE IS", f: cue("S37", "where", 1, -0.05) }, { text: "CHRISTIANITY TODAY?", f: cue("S37", "christianity", 1, -0.05), color: GOLD_HOOK }]],
+  },
+  {
+    from: cue("S38", "where", 1, -0.1),
+    to: lineEnd("S38") + s(4.6),
+    y: 540,
+    size: 64,
+    dim: 0.45,
+    lines: [
+      [{ text: "WHERE DID THE FAITH", f: cue("S38", "where", 1, -0.05) }],
+      [{ text: "FIRST REACH", f: cue("S38", "first", 1, -0.05) }, { text: "YOUR FAMILY?", f: cue("S38", "your", 1, -0.05), color: GOLD_HOOK }],
+      [{ text: "TELL US IN THE COMMENTS", f: cue("S38", "tell", 1, -0.05), color: "#c8d0e0" }],
+    ],
+  },
+);
+CAPTIONS.push(
+  { from: cue("S33", "revival", 1, -0.2), to: cue("S33", "and", 1, -0.3), tags: ["HISTORY"], title: "THE GREAT AWAKENING · 1730s–40s", source: "revival in Britain and its American colonies", icon: "flame" },
+  { from: cue("S34", "william", 1, -0.2), to: cue("S34", "missionaries", 1, -0.2), tags: ["HISTORY"], title: "WILLIAM CAREY · 1793", source: "a shoemaker; with his colleagues at Serampore, the Bible in dozens of languages", icon: "scroll" },
+  { from: cue("S34", "missionaries", 1, 0.0), to: cue("S34", "livingston", 1, -0.4), tags: ["HISTORY"], title: "ACROSS THE PACIFIC", source: "Tahiti, 1797 · New Zealand, Christmas Day 1814", icon: "cross" },
+  { from: cue("S34", "livingston", 1, -0.2), to: cue("S34", "mosey", 1, -0.5), tags: ["HISTORY"], title: "DAVID LIVINGSTONE · 1854–56", source: "Luanda to Quelimane, coast to coast · the falls, 1855 · route approximate", icon: "water" },
+  { from: cue("S35", "1784", 1, -0.2), to: lineEnd("S35") + s(0.4), tags: ["HISTORY"], title: "YI SEUNG-HUN · 1784", source: "baptised in Beijing, he carried the faith home to Korea himself", icon: "water" },
+  { from: cue("S36", "1900", 1, -0.2), to: cue("S36", "communist", 1, -0.4), tags: ["HISTORY"], title: "THE BOXER UPRISING · 1900", source: "tens of thousands of Chinese Christians killed", icon: "flame" },
+  { from: cue("S36", "communist", 1, -0.2), to: cue("S36", "china", 2, -0.4), tags: ["HISTORY"], title: "CLOSED, THEN OPENED", source: "churches closed from Russia to Albania (all of them, 1967) · reopened as the governments fell, 1989–91", icon: "cross" },
+  { from: cue("S37", "1910", 1, -0.2), to: lineEnd("S37") + s(0.8), tags: ["HISTORY"], title: "THE MAP TURNS SOUTH", source: "Pew Research Center (2011, 2025): 1910 and 2020", icon: "cross" },
+);
+CLIPS.push(
+  // Mosi-oa-Tunya (shot 12): "the smoke that thunders"
+  { id: "falls", file: "footage/12-victoria-falls.mp4", from: cue("S34", "mosey", 1, -0.5), to: lineEnd("S34") + s(0.9), srcStart: 0.4 },
+);
+YEARS.push(
+  { f: S33 - s(1.2), value: 1663, label: "1663" },
+  { f: S33 + s(0.6), value: 1735, label: "1730s", roll: true },
+  { f: cue("S34", "1793", 1, -0.6), value: 1735, label: "1730s" },
+  { f: cue("S34", "1793"), value: 1793, label: "1793", roll: true },
+  { f: cue("S34", "1797", 1, -0.6), value: 1793, label: "1793" },
+  { f: cue("S34", "1797"), value: 1797, label: "1797", roll: true },
+  { f: cue("S34", "1814", 1, -0.6), value: 1797, label: "1797" },
+  { f: cue("S34", "1814"), value: 1814, label: "1814", roll: true },
+  { f: cue("S34", "livingston", 1, -0.4), value: 1814, label: "1814" },
+  { f: cue("S34", "livingston", 1, 1.0), value: 1855, label: "1854–56", roll: true },
+  { f: cue("S35", "1784", 1, -0.6), value: 1855, label: "1854–56" },
+  { f: cue("S35", "1784"), value: 1784, label: "1784", roll: true },
+  { f: cue("S35", "today", 1, -0.6), value: 1784, label: "1784" },
+  { f: cue("S35", "today"), value: 2015, label: "TODAY", roll: true },
+  { f: cue("S36", "1900", 1, -0.6), value: 2015, label: "TODAY" },
+  { f: cue("S36", "1900"), value: 1900, label: "1900", roll: true },
+  { f: cue("S36", "communist", 1, -0.6), value: 1900, label: "1900" },
+  { f: cue("S36", "communist"), value: 1950, label: "20TH CENTURY", roll: true },
+  { f: cue("S36", "fell", 1, -0.6), value: 1950, label: "20TH CENTURY" },
+  { f: cue("S36", "fell"), value: 1991, label: "1989–91", roll: true },
+  { f: cue("S36", "today", 1, -0.6), value: 1991, label: "1989–91" },
+  { f: cue("S36", "today"), value: 2020, label: "TODAY", roll: true },
+  { f: cue("S37", "1910", 1, -0.6), value: 2020, label: "TODAY" },
+  { f: cue("S37", "1910"), value: 1910, label: "1910", roll: true },
+  { f: cue("S37", "today", 2, -0.6), value: 1910, label: "1910" },
+  { f: cue("S37", "today", 2), value: 2020, label: "TODAY", roll: true },
+);
+// "est. Christians" only where Pew gives a figure: 1910 and 2020
+EST.push(
+  { from: cue("S37", "1910"), to: cue("S37", "today", 2, -0.1), text: "est. ~600 million · Pew" },
+  { from: cue("S37", "today", 2, 0.1), to: lineEnd("S38") + s(5.0), text: "est. 2.3 billion · Pew" },
+);
+SFX.push(
+  { file: "sfx/light-swell", f: cue("S33", "revival", 1, -0.4), volume: 0.12 },
+  { file: "sfx/dive-whoosh", f: cue("S33", "sent", 1, -0.3), volume: 0.15 },
+  { file: "sfx/bloom-major", f: cue("S33", "traveller", 1, -0.2), volume: 0.12 },
+  { file: "sfx/flight-2", f: cue("S34", "sailed", 1, -0.3), volume: 0.12 },
+  { file: "sfx/flight-3", f: cue("S34", "pacific", 1, -0.7), volume: 0.12 },
+  { file: "sfx/flight-4", f: cue("S34", "livingston", 1, -0.8), volume: 0.12 },
+  { file: "sfx/surf", f: cue("S34", "mosey", 1, -0.5), volume: 0.2 },
+  { file: "sfx/boom-3", f: cue("S35", "surprising", 1, -0.1), volume: 0.12 },
+  { file: "sfx/flight-1", f: S35 + s(0.6), volume: 0.12 },
+  { file: "sfx/bloom-minor", f: cue("S35", "today", 1, -0.1), volume: 0.12 },
+  { file: "sfx/fire", f: cue("S36", "1900", 1, -0.3), volume: 0.08 },
+  { file: "sfx/flight-2", f: cue("S36", "communist", 1, -0.8), volume: 0.12 },
+  { file: "sfx/light-swell", f: cue("S36", "opened", 1, -0.5), volume: 0.13 },
+  { file: "sfx/boom-2", f: cue("S37", "christianity", 1, -0.1), volume: 0.12 },
+  { file: "sfx/dive-whoosh", f: cue("S37", "today", 2, -0.5), volume: 0.15 },
+  { file: "sfx/bloom-major", f: cue("S37", "africa", 1, -0.1), volume: 0.13 },
+  { file: "sfx/light-swell", f: cue("S38", "one", 1, -0.4), volume: 0.13 },
+  { file: "sfx/finale-hit", f: cue("S38", "ends", 1, -0.1), volume: 0.14 },
+);
+
 // ---------- Chapter openings: the first seconds after each card hit hard ----------
 // The chapter's first line lands as a headline (it is the chapter's hook), with an impact.
-const RED = "#ff6a55";
 PUNCHES.push(
   {
     from: S3 - s(0.1),
@@ -761,7 +1532,7 @@ PUNCHES.push(
   },
 );
 // Rome burns (AD 64; Tacitus, Annals 15.38-44)
-export const FIRES: Fire[] = [{ at: at("rome"), from: cue("S8", "great", 1, -0.3), to: cue("S8", "carthage", 1, -0.5) }];
+FIRES.push({ at: at("rome"), from: cue("S8", "great", 1, -0.3), to: cue("S8", "carthage", 1, -0.5) });
 SFX.push(
   { file: "sfx/boom-1", f: cue("S3", "execution", 1, -0.12), volume: 0.13 },
   { file: "sfx/boom-3", f: cue("S8", "life", 1, -0.1), volume: 0.13 },

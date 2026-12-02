@@ -32,14 +32,15 @@ export const Effects: React.FC = () => (
 // Each cue starts at its chapter card (the first at frame 0) and crossfades into the next over
 // 2.5 s (equal power) inside the next card, where the narration pauses. The finale is placed so its
 // own ending lands on the film's last frame. Levels (measured, EBU R128): the narration is -19.2 LUFS,
-// the cues -14.0 to -15.7 LUFS; each cue's gain puts it 13 dB under the voice while a line is spoken
-// (-32.2 LUFS), and it rises 11 dB in the pauses (the cards, the held shots).
+// the cues -14.0 to -15.7 LUFS. The balance is the Paul film's (its score sits ~9.5 dB under its
+// voice and ~3.5 dB over it in the pauses): each cue 9.5 dB under the voice while a line is spoken
+// (-28.7 LUFS), rising 13 dB in the pauses (the cards, the held shots), so the score is felt.
 const db = (d: number) => 10 ** (d / 20);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const XF = Math.round(2.5 * FPS);
 const VOICE_LUFS = -19.2;
-const UNDER = 13;
-const LIFT = 11;
+const UNDER = 9.5;
+const LIFT = 13;
 const CUES = [
   { file: "cue1", lufs: -15.4, seconds: 153.632 }, // Earth to Jerusalem Voyage
   { file: "cue2", lufs: -15.7, seconds: 174.933 }, // Endurance to Gathering
@@ -86,7 +87,7 @@ export const Score: React.FC = () => (
           volume={(f) => {
             const fin = sg.fadeIn ? Math.sin((Math.PI / 2) * Math.min(1, f / XF)) : 1;
             const fout = sg.fadeOut ? Math.cos((Math.PI / 2) * Math.min(1, Math.max(0, (f - (sg.len - XF)) / XF))) : interpolate(f, [sg.len - 45, sg.len], [1, 0], clamp);
-            const under = VOICE_LUFS - UNDER - sg.lufs; // dB: the cue 13 dB under the voice
+            const under = VOICE_LUFS - UNDER - sg.lufs; // dB: the cue UNDER dB under the voice
             const gain = under + LIFT * (1 - speaking(sg.from + f));
             return db(gain) * fin * fout;
           }}
