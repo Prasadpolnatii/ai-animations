@@ -1213,7 +1213,7 @@ PULSES.push(
 MAP_PILLS.push(
   { from: cue("S29", "12", 1, -0.2), to: cue("S29", "nearly", 1, -0.2), text: "12.5 MILLION", sub: "FORCED ONTO SHIPS", at: [-28, 8] },
   { from: cue("S29", "nearly", 1, -0.1), to: cue("S29", "many", 1, 0.3), text: "NEARLY 2 MILLION", sub: "DID NOT SURVIVE THE CROSSING", at: [-28, 8] },
-  { from: cue("S31", "today", 1, -0.2), to: lineEnd("S31") + s(0.3), text: "TODAY", sub: "ASIA'S LARGEST CHRISTIAN-MAJORITY COUNTRY", at: [118.0, 15.4] },
+  { from: cue("S31", "today", 1, -0.2), to: lineEnd("S31") + s(0.3), text: "TODAY", sub: "ASIA'S LARGEST CHRISTIAN-MAJORITY COUNTRY", at: [114.8, 13.2] },
 );
 PUNCHES.push(
   {

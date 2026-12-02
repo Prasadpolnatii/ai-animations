@@ -119,6 +119,11 @@ const tangent = (k: number, field: "lon" | "lat" | "logR") => {
   if (c[field] === a[field] || c[field] === b[field]) return 0;
   // a turning point (the value goes up then down) is a stop: no overshoot either
   if ((c[field] - a[field]) * (b[field] - c[field]) <= 0) return 0;
+  // a near-hold next to a much larger move (a slow drift, then a jump across the world) is a hold:
+  // a steep tangent there would swing the camera backwards during the drift
+  const inS = Math.abs(c[field] - a[field]) / (c.f - a.f);
+  const outS = Math.abs(b[field] - c[field]) / (b.f - c.f);
+  if (Math.min(inS, outS) < 0.2 * Math.max(inS, outS)) return 0;
   return (b[field] - a[field]) / (b.f - a.f);
 };
 export const viewAt = (frame: number): View => {

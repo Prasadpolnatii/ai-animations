@@ -14,10 +14,10 @@ cards, regions, icons per scene), and take scene numbers from SCRIPT.md.
 | --- | --- | --- |
 | Cold Open + I · Jerusalem | S1–S7 | ✅ built, previewed with music (`out/ete-ch1-v3-preview-960x540.mp4`) |
 | II · The Empire (AD 64–380) | S8–S14 | ✅ built, previewed (`out/ete-ch2-preview-960x540.mp4`); waiting for the user's notes |
-| III · Beyond the Frontiers (376–597) | S15–S18 | **next** |
-| IV · Crescent, Crown and Cross (635–1453) | S19–S25 | to build |
-| V · New Worlds (1480s–1663) | S26–S32 | to build |
-| VI · To the Ends of the Earth (1730s–today) + outro | S33–S38 | to build |
+| III · Beyond the Frontiers (376–597) | S15–S18 | ✅ built (stills checked) |
+| IV · Crescent, Crown and Cross (635–1453) | S19–S25 | ✅ built |
+| V · New Worlds (1480s–1663) | S26–S32 | ✅ built |
+| VI · To the Ends of the Earth (1730s–today) + outro | S33–S38 | ✅ built |
 
 `out/` is git-ignored: previews live only in the container (they were all sent to the user).
 
@@ -92,6 +92,20 @@ Use the API (`w/api.php`, `iiurlwidth=1280` thumbs), one request a minute, long 
 **Licences to confirm before publishing** (state them in PUBLISH.md credits): BM 1989,0518.41 photo
 (assumed CC BY-SA 4.0, same uploader as 1921,0316.1), CNG Ezana coin (assumed CC BY-SA 3.0), Yale
 Dura-Europos photos (CC0).
+
+## Dec 2 (third session): Chapters I-II approved; III-VI and the outro built
+
+- Music: the Paul film's balance (`UNDER` 9.5 dB under the voice, `LIFT` 13 dB in the pauses).
+- III-VI and the outro are built in the locked style (`src/scenes.ts`, the blocks after Chapter II):
+  new regions in `scripts/build-regions.mjs` (all approximate, labelled), new places in `src/data.ts`,
+  the 3D shots rendered to `public/footage/10-atlantic-3d.mp4` and `11-crossing-3d.mp4`.
+- The camera's Hermite tangents now treat a near-hold next to a much larger move as a hold (no
+  backward swing before a jump across the world).
+- Evidence plates still to add once the user uploads the images (Commons blocks this container):
+  the Codex Argenteus (S15), the Xi'an Stele detail (S19, Gary Todd, CC0), the Jelling runestone
+  (S22, Per Meistrup, CC BY-SA 4.0), the Eliot Bible title page (S32, public domain).
+- `PUBLISH.md` drafted (title, description with chapter times, sources, image credits, the AI note).
+- Next: one half-res preview of the whole film for the user's final review, then the 1080p final.
 
 ## Waiting on the user
 
