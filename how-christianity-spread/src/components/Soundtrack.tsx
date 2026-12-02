@@ -33,14 +33,14 @@ export const Effects: React.FC = () => (
 // 2.5 s (equal power) inside the next card, where the narration pauses. The finale is placed so its
 // own ending lands on the film's last frame. Levels (measured, EBU R128): the narration is -19.2 LUFS,
 // the cues -14.0 to -15.7 LUFS. The balance is the Paul film's (its score sits ~9.5 dB under its
-// voice and ~3.5 dB over it in the pauses): each cue 9.5 dB under the voice while a line is spoken
-// (-28.7 LUFS), rising 13 dB in the pauses (the cards, the held shots), so the score is felt.
+// voice and ~3.5 dB over it in the pauses): each cue 10.75 dB under the voice while a line is spoken
+// (-29.95 LUFS; 1.25 dB lower than the Paul balance, so the voice leads), rising 14.25 dB in the pauses (the cards, the held shots), so the score is felt.
 const db = (d: number) => 10 ** (d / 20);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const XF = Math.round(2.5 * FPS);
 const VOICE_LUFS = -19.2;
-const UNDER = 9.5;
-const LIFT = 13;
+const UNDER = 10.75;
+const LIFT = 14.25;
 const CUES = [
   { file: "cue1", lufs: -15.4, seconds: 153.632 }, // Earth to Jerusalem Voyage
   { file: "cue2", lufs: -15.7, seconds: 174.933 }, // Endurance to Gathering
