@@ -14,7 +14,13 @@ Read `BLUEPRINT.md` (approved plan, scene by scene) and `SCRIPT.md` (approved na
   each mystery is named). **BLUEPRINT.md still has v1 scene numbers: SHOTS.md + SCRIPT.md are current.**
 - 3D ocean shots built (`src/sea/`: Jonah's sea with sunrise/night moods, `Caravel.tsx` with caravel and
   square rigs): compositions `Shot-Atlantic`, `Shot-Crossing`. Preview `out/ete-ocean-shots-960x540.mp4`.
-- Next: the user's 10 Veo clips and 4 music cues; rebuild Chapter I preview on v2; Chapter II onward.
+- 10 Veo clips in `public/footage/` (review in SHOTS.md: 05 Nicaea and 09a Constantinople to regenerate).
+- Score: 6 Google Flow Music cues (`public/audio/music/cue1..6.flac`, one per chapter; cue 1 also covers the
+  cold open, cue 6 the outro, aligned so its ending lands on the last frame). `Score` in
+  `components/Soundtrack.tsx`: 2.5 s equal-power crossfades at each chapter card, 13 dB under the voice
+  (measured LUFS per cue), lifting 11 dB in the pauses.
+- Cold open: a far Earth pushes in onto Jerusalem on "one city", then pulls back for "Today, 2.3 billion".
+- Chapter I v3 preview sent (`out/ete-ch1-v3-preview-960x540.mp4`). Next: Chapter II (S8–S14).
 
 ## Rules (the user's)
 

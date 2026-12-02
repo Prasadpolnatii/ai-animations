@@ -6,7 +6,7 @@ import { Heroes } from "./components/Heroes";
 import { MapLayer } from "./components/MapLayer";
 import { Shots } from "./components/Shots";
 import { Captions, ChapterCards, Hud, ScriptureCards } from "./components/Overlays";
-import { Effects, Narration } from "./components/Soundtrack";
+import { Effects, Narration, Score } from "./components/Soundtrack";
 import { Watermark } from "./components/Watermark";
 
 // "To the Ends of the Earth: How Christianity Spread Across the World" (16:9). One continuous map;
@@ -21,6 +21,7 @@ export const Film: React.FC = () => (
     <ScriptureCards />
     <ChapterCards />
     <Watermark />
+    <Score />
     <Narration />
     <Effects />
   </AbsoluteFill>

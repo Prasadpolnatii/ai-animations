@@ -55,7 +55,13 @@ const S6 = lineStart("S6");
 const S7 = lineStart("S7");
 
 const cams: CamKey[] = [
-  { f: 0, v: SPACE },
+  // the opening: a small, far Earth turning; it pushes in onto Jerusalem as "one city" is spoken,
+  // then pulls back to the whole world for "Today, 2.3 billion"
+  { f: 0, v: { lon: -8, lat: 14, radius: 205 } },
+  { f: cue("S1", "one", 1, 0.4), v: { lon: 35.2, lat: 31.8, radius: 540 } },
+  { f: cue("S1", "impossible", 1, 1.2), v: { lon: 34.6, lat: 31.2, radius: 600 } },
+  { f: cue("S1", "today", 1, 0.4), v: SPACE },
+  { f: cue("S2", "world", 1, 0.2), v: { ...SPACE, lon: 23 } },
   { f: cue("S2", "former", 1, -0.6), v: SPACE_TURNED },
   { f: cue("S2", "former", 1, 0.3), v: TEASE(at("ireland")) },
   { f: cue("S2", "emperor", 1, 0.1), v: TEASE(at("rome")) },
