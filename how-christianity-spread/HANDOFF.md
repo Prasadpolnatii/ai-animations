@@ -1,7 +1,7 @@
 # Handoff: "To the Ends of the Earth: How Christianity Spread Across the World" (16:9)
 
-Channel **Called to Serve**. Repo `prasadpolnatii/ai-animations`, branch `ccr-becfc49e-6levas` (push only
-there; no PRs unless asked). Project folder: `how-christianity-spread/`.
+Channel **Called to Serve**. Repo `prasadpolnatii/ai-animations`, branch `ccr-6bc9822f-aheotw` (it carries
+all of `ccr-becfc49e-6levas`; push to the branch your session names; no PRs unless asked). Project folder: `how-christianity-spread/`.
 
 **Current docs:** `SCRIPT.md` (v2, approved: 38 scenes S1–S38, the narration with sources and hook map) and
 `SHOTS.md` (approved: 12 cinematic shots, the Veo prompts, the review of the delivered clips).
@@ -34,11 +34,50 @@ Done so far:
 - 10 Veo clips are in `public/footage/` (1920×1080, 24 fps, 7.85 s). Used so far: 02 Pentecost (S4),
   03 Paul's ship (after S6), 04 Perpetua (S8).
 
+## Dec 2 (second session): the user's notes on Chapters I–II, and what changed
+
+The user's notes: the first seconds of the film and of each chapter had "nothing, just narration and a
+slowly moving Earth", and the left-side hero cards looked like dashboard widgets. Done:
+
+- **Hook-first cold open (S1)**, every phrase a picture: opens tilted over Jerusalem on a low hit; the
+  words land as kinetic headlines on the spoken frame (`PUNCHES`, `src/components/Punch.tsx`); Rome's red
+  washes over the land on "Rome"; about 120 lights in Jerusalem (Acts 1:15) on "one city"; on "promise"
+  gold lines burst from Jerusalem to 18 places the film visits (`burst` arcs) while the camera rockets
+  out to space; the counter rolls to 2,300,000,000 with a 3-in-10 row (`STATS`). Stars behind the
+  whole-Earth views. The HUD comes in at "Today" (`HUD_IN`).
+- **Chapter openings**: each chapter's first line is a headline with an impact (I: "It begins with an
+  execution", II: "Being a Christian could cost your life"); Rome burns on "a great fire" (`FIRES`).
+  Do the same for III–VI.
+- **Chapter cards**: letters drop in, a light sweeps the title, a flare and rule draw out, on a hit
+  (rise + boom-2 SFX for every chapter).
+- **Hero cards are gone** (the user chose "real artifacts, full screen"). `src/components/Evidence.tsx`
+  shows the real object in a dark "evidence room": museum photos (PD/CC, in `public/evidence/`) with a
+  slow push-in, marks (rings, boxes) drawn on the spoken word, a lower-third title with a gold bar, and
+  the credit bottom right. Plates can move between screen boxes (a before/after pair). Coins are cut
+  out of their white grounds with `scripts/cutout-coins.py` (needs scipy). Pentecost and Paul have no
+  evidence: the map and the shots carry them.
+- **The globe is centred** (cx 960); it slides right only while the counter holds the left
+  (`GLOBE_SHIFTS`). Pins may now go left to x 120.
+- S13 Ezana: British Museum 1989,0518.41 (crescent and disc, c. 300–340) → a later coin of Ezana, both
+  faces (CNG, c. 330–360), eight legend crosses ringed.
+- S12: regenerated Nicaea clip (`05-nicaea-v2.mp4`) after the lines converge, `zoom: 1.6`,
+  `origin: "50% 100%"`: the skyline still has a tall thin tower and a dome; the bottom-anchored crop keeps
+  them out. A cleaner regeneration would allow the full frame.
+- `09a-constantinople-v2.mp4` is stored for Chapter IV: no minarets; the city behind reads a little
+  Italian (a small dome and a square tower), acceptable.
+- Nero's caption now leaves before the year rolls to 203.
+
+**Images from Wikimedia Commons**: the container is throttled unless the user agent names the channel
+(the user approved `CalledtoServe-film/1.0 (https://www.youtube.com/@CalledtoServe)`; never their email).
+Use the API (`w/api.php`, `iiurlwidth=1280` thumbs), one request a minute, long back-off on 429.
+**Licences to confirm before publishing** (state them in PUBLISH.md credits): BM 1989,0518.41 photo
+(assumed CC BY-SA 4.0, same uploader as 1921,0316.1), CNG Ezana coin (assumed CC BY-SA 3.0), Yale
+Dura-Europos photos (CC0).
+
 ## Waiting on the user
 
 - Notes on the Chapter I v3 and Chapter II previews.
-- Regenerated Veo **05 Nicaea** and **09a Constantinople** (stricter prompts at the end of SHOTS.md: both
-  had anachronistic minarets and domes). Until then Nicaea is map lines only. **09b Hagia Sophia** is usable
+- Optional: a cleaner Nicaea (05) without the skyline tower and dome. **09b Hagia Sophia** is usable
   with a 1.4× crop (`zoom: 1.4` on the clip).
 
 ## Next: what each remaining chapter uses (SHOTS.md and BLUEPRINT.md)
@@ -105,13 +144,14 @@ Done so far:
 - The camera: a `View` is `{lon, lat, radius}`, where radius is the globe radius in px (~1200 shows the whole Mediterranean; 3500+ is a region).
 - Arc options: `thin` (hairline crowd, used for Nicaea) and `dur`.
 - Overlay options: `stroke` and `labels` windows.
-- Hero ids: `pentecost | paul | dura | ezana`.
+- Evidence: `EVIDENCE` (plates, marks, credits); Ch III–V use it for the Codex Argenteus, Patrick's
+  Confessio, the Xi'an Stele, the Jelling stone, Afonso's letter, the Eliot Bible.
 - Icons: cross, water, letter, scroll, chain, flame, crown, house, coin.
 
 **Components**
-- `MapLayer.tsx`: the satellite globe and its layers (`GLOBE_CX` 1180, so the left side is free for hero cards).
+- `MapLayer.tsx`: the satellite globe and its layers (centred; `GLOBE_SHIFTS` slides it), stars, fires.
 - `Overlays.tsx`: HUD, captions, chips, icons, chapter and scripture cards.
-- `Heroes.tsx`: hero cards. Add art to `ART_FOR`. Each card is 420 px, at top-left.
+- `Evidence.tsx`: the real objects, full screen. `Punch.tsx`: headlines and the S1 counter.
 - `Shots.tsx`: the Veo / 3D clips.
 - `Soundtrack.tsx`: Narration, SFX, Score.
 
