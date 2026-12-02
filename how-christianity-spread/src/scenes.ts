@@ -12,7 +12,7 @@ export type IconName = "cross" | "water" | "letter" | "scroll" | "chain" | "flam
 export type Overlay = { region: string; color: string; from: number; to: number; fill?: number; stroke?: string; label?: string; labels?: { at: LonLat; from: number; to: number }[] };
 export type Lift = { region: string; from: number; to: number; color: string; strength?: number; warm?: boolean; label?: string; labelAt?: LonLat };
 export type Pt = [number, number, Mode];
-export type Route = { id: string; pts: Pt[]; color: string; from: number; dur: number; to: number; style?: "solid" | "approx"; width?: number };
+export type Route = { id: string; pts: Pt[]; color: string; from: number; dur: number; to: number; style?: "solid" | "approx"; width?: number; line?: boolean; vehicle?: "group" };
 // Map markers: a pin's label with an icon medallion in its theme's colour (MARK below)
 export type MarkerIcon = "church" | "flame" | "crown" | "cross" | "coin" | "scroll" | "ship" | "chain" | "people" | "temple" | "sword" | "dove" | "book" | "stele" | "letter" | "water" | "walk";
 export type Pin = { name: string; at: LonLat; from: number; to: number; icon?: MarkerIcon; color?: string };
@@ -20,7 +20,7 @@ export type Pin = { name: string; at: LonLat; from: number; to: number; icon?: M
 export const MARK = { faith: "#ffc93c", persecution: "#ff4a3d", ruler: "#a66bff", writing: "#22d3ff", archaeology: "#1fe39a", people: "#ff8a00" };
 export type Dot = { at: LonLat; from: number; to: number; size?: number };
 export type Pulse = { at: LonLat; from: number; color: string; rings?: number };
-export type Arc = { a: LonLat; b: LonLat; from: number; to: number; color: string; thin?: boolean; burst?: boolean; dur?: number };
+export type Arc = { a: LonLat; b: LonLat; from: number; to: number; color: string; thin?: boolean; burst?: boolean; dur?: number; vehicle?: "ship" | "walk" | "group" | "comet"; scale?: number };
 export type Caption = { from: number; to: number; tags: Tag[]; title: string; source: string; icon?: IconName };
 // An evidence moment (replaces the old hero cards): the real object, full screen, in one or more
 // plates (museum photos in public/evidence, public domain or CC, credited on screen). size: the
@@ -194,7 +194,7 @@ const ACTS2: [string, Stop][] = [
   ["rome", "rome"],
 ];
 const PEOPLE: Record<Stop, string> = { parthia: "PARTHIA", media: "MEDIA", elam: "ELAM", mesopotamia: "MESOPOTAMIA", egypt: "EGYPT", libya: "LIBYA", arabia: "ARABIA", rome: "ROME" } as Record<Stop, string>;
-export const ARCS: Arc[] = ACTS2.map(([word, stop]) => ({ a: at(stop), b: at("jerusalem"), from: cue("S4", word, 1, -0.1), to: lineEnd("S4") + s(0.3), color: C.gold }));
+export const ARCS: Arc[] = ACTS2.map(([word, stop]) => ({ a: at(stop), b: at("jerusalem"), from: cue("S4", word, 1, -0.1), to: lineEnd("S4") + s(0.3), color: C.gold, dur: 34, vehicle: stop === "rome" ? ("ship" as const) : ("walk" as const) }));
 
 export const PINS: Pin[] = [
   // the cold open's four mysteries
@@ -580,6 +580,7 @@ MAP_PILLS.push({ from: cue("S12", "300", 1, -0.1), to: NICAEA_TO, text: "250–3
 // 395 foreshadowed: a faint dashed seam where the empire will split (told in Chapter III)
 ROUTES.push({
   id: "seam",
+  line: true,
   pts: [[19.4, 45.1, "land"], [19.3, 44.0, "land"], [19.5, 42.6, "land"], [19.6, 41.8, "sea"], [18.8, 39.6, "sea"], [19.2, 33.5, "sea"], [19.2, 30.6, "land"]],
   color: "#ffffff",
   from: cue("S14", "stay", 1, -0.2),
@@ -594,7 +595,7 @@ CAPTIONS.push(
   { from: cue("S10", "armenia", 1, -0.1), to: lineEnd("S10") + s(0.2), tags: ["HISTORY"], title: "ARMENIA · c. 301–314", source: "King Tiridates III is baptised; the exact year is debated", icon: "crown" },
   { from: cue("S11", "312", 1, -0.1), to: cue("S11", "313", 1, -0.4), tags: ["HISTORY"], title: "THE MILVIAN BRIDGE · AD 312", source: "Lactantius, On the Deaths of the Persecutors 44", icon: "cross" },
   { from: cue("S11", "313", 1, -0.2), to: lineEnd("S11") + s(0.5), tags: ["HISTORY"], title: "MILAN · AD 313", source: "Lactantius, On the Deaths of the Persecutors 48: freedom of worship", icon: "scroll" },
-  { from: cue("S12", "nicaea", 1, -0.1), to: cue("S12", "creed", 1, -0.4), tags: ["HISTORY"], title: "THE COUNCIL OF NICAEA · AD 325", source: "Eusebius, Life of Constantine 3.7–8 · the lines' starting points are illustrative", icon: "scroll" },
+  { from: cue("S12", "nicaea", 1, -0.1), to: cue("S12", "creed", 1, -0.4), tags: ["HISTORY"], title: "THE COUNCIL OF NICAEA · AD 325", source: "Eusebius, Life of Constantine 3.7–8 · where each journey starts is illustrative", icon: "scroll" },
   { from: cue("S14", "380", 1, -0.2), to: lineEnd("S14") + s(0.6), tags: ["HISTORY"], title: "THEODOSIUS · AD 380", source: "Theodosian Code 16.1.2: the faith of Nicaea for all his peoples", icon: "scroll" },
 );
 YEARS.push(
@@ -793,6 +794,8 @@ ARCS.push(
     to: lineEnd("S15") - s(1.4),
     color: "#ffb020",
     dur: 30,
+    vehicle: "group" as const,
+    scale: 0.8,
   })),
 );
 // Augustine's mission, Rome to Kent (597), by land through Gaul
@@ -972,9 +975,9 @@ LIFTS.push(
 ROUTES.push(
   { id: "alopen", pts: toPts(["ctesiphon", [51.4, 35.7], "merv", "samarkand", [75.99, 39.47], [87.6, 43.8], [94.7, 40.1], [103.8, 36.06], "xian"]), color: C.gold, from: cue("S19", "alopin", 1, -0.1), dur: s(2.6), to: cue("S19", "christianity", 1, 0.6) },
   // the First Crusade (1096-1099): Clermont to Constantinople, Antioch and Jerusalem
-  { id: "crusade", pts: toPts(["clermont", [7.3, 47.6], [16.4, 48.2], [20.5, 44.8], "constantinople", [32.9, 39.9], "antioch", "jerusalem"]), color: "#ff8a6e", from: S24 - s(0.2), dur: s(2.6), to: lineEnd("S24") + s(0.4) },
+  { id: "crusade", vehicle: "group", pts: toPts(["clermont", [7.3, 47.6], [16.4, 48.2], [20.5, 44.8], "constantinople", [32.9, 39.9], "antioch", "jerusalem"]), color: "#ff8a6e", from: S24 - s(0.2), dur: s(2.6), to: lineEnd("S24") + s(0.4) },
   // 1054: the church breaks in two (a crack down the old seam)
-  { id: "schism", pts: [[19.4, 50.0, "land"], [19.4, 45.1, "land"], [19.3, 44.0, "land"], [19.5, 42.6, "land"], [19.6, 41.8, "sea"], [18.8, 39.6, "sea"], [19.2, 33.5, "sea"]], color: "#ffffff", from: cue("S23", "broke", 1, -0.2), dur: s(1.2), to: lineEnd("S23") + s(0.4), style: "approx" },
+  { id: "schism", line: true, pts: [[19.4, 50.0, "land"], [19.4, 45.1, "land"], [19.3, 44.0, "land"], [19.5, 42.6, "land"], [19.6, 41.8, "sea"], [18.8, 39.6, "sea"], [19.2, 33.5, "sea"]], color: "#ffffff", from: cue("S23", "broke", 1, -0.2), dur: s(1.2), to: lineEnd("S23") + s(0.4), style: "approx" },
 );
 // Church of the East: congregations along the road (illustrative)
 DOTS.push(...([[44.6, 33.1], [48.5, 34.8], [51.4, 35.7], [56.0, 36.4], [61.8, 37.7], [64.4, 39.8], [67.0, 39.6], [72.0, 40.6], [76.0, 39.5], [80.3, 41.2], [87.6, 43.8], [89.2, 42.9], [94.7, 40.1], [100.8, 37.0], [103.8, 36.1]] as LonLat[]).map((p, i) => ({ at: p, from: cue("S19", "scriptures", 1, -0.4) + i * 2, to: cue("S19", "christianity", 1, 0.6), size: 5 })));
@@ -1002,7 +1005,7 @@ PULSES.push(
   { at: at("jerusalem"), from: cue("S20", "surrendered"), color: "#2fd08a", rings: 1 },
   { at: at("constantinople"), from: cue("S25", "broke"), color: C.rome, rings: 3 },
 );
-ARCS.push({ a: at("xian"), b: at("birka"), from: cue("S19", "two", 1, -0.2), to: lineEnd("S19") + s(0.3), color: C.gold, dur: 34 });
+ARCS.push({ a: at("xian"), b: at("birka"), from: cue("S19", "two", 1, -0.2), to: lineEnd("S19") + s(0.3), color: C.gold, dur: 34, vehicle: "comet" });
 MAP_PILLS.push(
   { from: cue("S19", "centuries", 1, -0.1), to: lineEnd("S19") + s(0.3), text: "635 · 829", sub: "CHINA BEFORE SWEDEN", at: [62, 56] },
   { from: cue("S24", "200", 1, -0.3), to: lineEnd("S24") + s(0.3), text: "LESS THAN 200 YEARS", sub: "1099–1291", at: [38.8, 31.2] },
@@ -1180,14 +1183,14 @@ ROUTES.push(
   { id: "to-kongo", pts: toPts(["lisbon", "canaries", [-17.5, 14.7], [-12, 4], [6, -2], [12.2, -6.0]], "sea"), color: C.gold, from: cue("S26", "portuguese", 1, -0.4), dur: s(1.8), to: cue("S26", "slaves", 1, 0.2) },
   { id: "columbus", pts: toPts(["palos", "canaries", [-50, 26], "sansalvador"], "sea"), color: C.gold, from: cue("S27", "1492", 1, -0.2), dur: s(2.2), to: lineEnd("S27") + s(0.4) },
   // the Tordesillas line (1494): the meridian 370 leagues west of the Cape Verde islands
-  { id: "tordesillas", pts: [[-46.6, 75, "sea"], [-46.6, 40, "sea"], [-46.6, 0, "sea"], [-46.6, -40, "sea"], [-46.6, -60, "sea"]], color: "#ffffff", from: cue("S27", "line", 1, -0.2), dur: s(1.4), to: lineEnd("S27") + s(0.8), width: 1.2 },
+  { id: "tordesillas", line: true, pts: [[-46.6, 75, "sea"], [-46.6, 40, "sea"], [-46.6, 0, "sea"], [-46.6, -40, "sea"], [-46.6, -60, "sea"]], color: "#ffffff", from: cue("S27", "line", 1, -0.2), dur: s(1.4), to: lineEnd("S27") + s(0.8), width: 1.2 },
   { id: "xavier", pts: toPts(["lisbon", [-17.5, 14.7], [5, -5], "capetown", [40, -20], [52, -2], "goa", [80, 6], "malacca", [114, 12], "kagoshima"], "sea"), color: C.gold, from: S31 - s(0.2), dur: s(3.6), to: cue("S31", "philippines", 1, 0.0) },
 );
-// the Atlantic slave trade: thin, sober lines from the African coast to the Americas (illustrative)
+// the Atlantic slave trade: small grey ships, sober, from the African coast to the Americas (illustrative)
 const SLAVE_FROM: Stop[] = ["elmina", "ouidah", "bonny", "luanda", "kongo"];
 const SLAVE_TO: Stop[] = ["bahia", "recife", "rio", "jamaica", "havana", "barbados", "cartagena", "charleston"];
 ARCS.push(
-  ...SLAVE_FROM.flatMap((a, i) => SLAVE_TO.map((b, j) => ({ a: at(a), b: at(b), from: cue("S29", "slave", 1, -0.2) + Math.round((i * 8 + j) * 2.1), to: cue("S29", "many", 1, 0.4), color: "#d6dbe4", thin: true, dur: 40 }))),
+  ...SLAVE_FROM.flatMap((a, i) => SLAVE_TO.map((b, j) => ({ a: at(a), b: at(b), from: cue("S29", "slave", 1, -0.2) + Math.round((i * 8 + j) * 2.1), to: cue("S29", "many", 1, 0.4), color: "#d6dbe4", dur: 40, vehicle: "ship" as const, scale: 0.5 }))),
 );
 PINS.push(
   { name: "MBANZA KONGO · 1491", icon: "water", color: MARK.faith, at: at("kongo"), from: cue("S26", "1491", 1, -0.3), to: cue("S26", "wrote", 1, -0.4) },
@@ -1245,7 +1248,7 @@ CAPTIONS.push(
   { from: cue("S27", "line", 1, -0.3), to: lineEnd("S27") + s(0.6), tags: ["HISTORY"], title: "THE TREATY OF TORDESILLAS · 1494", source: "a line 370 leagues west of the Cape Verde islands", icon: "scroll" },
   { from: cue("S28", "aztec", 1, -0.2), to: cue("S28", "some", 1, -0.3), tags: ["HISTORY"], title: "CONQUEST · 1521–1532", source: "Tenochtitlan falls, 1521 · Atahualpa taken at Cajamarca, 1532", icon: "flame" },
   { from: cue("S28", "friar", 1, -0.2), to: lineEnd("S28") + s(0.4), tags: ["HISTORY"], title: "BARTOLOMÉ DE LAS CASAS (1484–1566)", source: "fifty years recording the cruelty, arguing the native peoples were free", icon: "letter" },
-  { from: cue("S29", "about", 1, -0.2), to: cue("S29", "many", 1, 0.2), tags: ["HISTORY"], title: "THE ATLANTIC SLAVE TRADE", source: "SlaveVoyages: about 12.5 million embarked, 10.7 million landed · lines illustrative", icon: "chain" },
+  { from: cue("S29", "about", 1, -0.2), to: cue("S29", "many", 1, 0.2), tags: ["HISTORY"], title: "THE ATLANTIC SLAVE TRADE", source: "SlaveVoyages: about 12.5 million embarked, 10.7 million landed · routes illustrative", icon: "chain" },
   { from: cue("S30", "luther", 1, -0.3), to: cue("S30", "decades", 1, -0.3), tags: ["HISTORY"], title: "LUTHER'S 95 THESES · 1517", source: "sent with his letter of 31 October 1517, then printed across Germany", icon: "scroll" },
   { from: cue("S31", "francis", 1, -0.2), to: cue("S31", "philippines", 1, -0.3), tags: ["HISTORY"], title: "FRANCIS XAVIER IN JAPAN · 1549", source: "his letters from Kagoshima · route illustrative", icon: "cross" },
   { from: cue("S32", "1663", 1, -0.2), to: lineEnd("S32") + s(0.4), tags: ["HISTORY", "ARCHAEOLOGY"], title: "THE ELIOT BIBLE · 1663", source: "the whole Bible in the Massachusett language, printed at Cambridge, Massachusetts", icon: "scroll" },

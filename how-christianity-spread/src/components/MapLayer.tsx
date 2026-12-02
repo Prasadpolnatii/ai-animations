@@ -13,6 +13,7 @@ import { FLAT, homography, stemFor, tiltAt, tiltProjection } from "../tilt";
 import shores from "../shores.json";
 import { Bird, BookOpen, Church, Coins, Crown, Cross, Droplets, Flame, Footprints, Landmark, Link, Mail, ScrollText, Ship, Sword, Users } from "lucide-react";
 import { SatelliteGlobe } from "./SatelliteGlobe";
+import { Journey, legsOf, MapCtx } from "./Travellers";
 
 // The film's map: the NASA Blue Marble satellite globe (SatelliteGlobe), tilted into 3D on a few
 // beats (tilt.ts), and the story drawn on it as data from src/scenes.ts. Draw order: the S1 glow,
@@ -51,7 +52,6 @@ const arcLine = (a: LonLat, b: LonLat, t: number) => {
   return { type: "LineString" as const, coordinates: Array.from({ length: n + 1 }, (_, i) => f((i / n) * t)) };
 };
 
-const arcPoint = (a: LonLat, b: LonLat, t: number) => geoInterpolate(a, b)(t) as LonLat;
 
 // A route's legs drawn up to a fraction t (by length on the globe)
 const routeLegs = (r: Route, t: number) => {
@@ -66,6 +66,14 @@ const routeLegs = (r: Route, t: number) => {
   }
   return out;
 };
+
+// a journey that runs straight on into another (Paul's legs): its traveller hands over on arrival
+const CHAINED = new Set(
+  ROUTES.filter((r) => {
+    const end = r.pts[r.pts.length - 1];
+    return ROUTES.some((o) => o !== r && Math.abs(o.from - (r.from + r.dur)) <= 2 && geoDistance([o.pts[0][0], o.pts[0][1]], [end[0], end[1]]) < 0.002);
+  }).map((r) => r.id),
+);
 
 // ---------- Stem pins (as before-he-was-two): each label rides a stem above its dot ----------
 type Label = { key: string; x: number; y: number; dotX: number; dotY: number; w: number; text: string; opacity: number; icon?: MarkerIcon; color?: string; from: number };
@@ -217,6 +225,7 @@ export const MapLayer: React.FC = () => {
     candidates.push({ key: `pin-${i}`, dotX: xy[0], dotY: xy[1], w: 0, text: p.name, opacity: fadeWin(frame, p.from, p.to, 8, 9), icon: p.icon, color: p.color, from: p.from });
   });
   const pins = layoutPins(candidates, stem, frame);
+  const ctx: MapCtx = { frame, radius: view.radius, projection: (p) => projection(p) as [number, number] | null, path: (g) => path(g), visible };
 
   return (
     <div style={{ position: "absolute", inset: 0 }}>
@@ -325,50 +334,47 @@ export const MapLayer: React.FC = () => {
           );
         })}
 
-        {/* thin arcs (the peoples of Acts 2 in Jerusalem) */}
+        {/* arcs: travellers between two places (a ship, a walker, a band), or light that spreads (a comet) */}
         {ARCS.map((a, i) => {
-          const t = interpolate(frame, [a.from, a.from + (a.dur ?? 22)], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
+          const dur = a.dur ?? 22;
+          const t = interpolate(frame, [a.from, a.from + dur], [0, 1], { ...clamp, easing: a.burst || a.thin ? (x) => 1 - Math.pow(1 - x, 3) : Easing.bezier(0.45, 0, 0.55, 1) });
           const op = fadeWin(frame, a.from, a.to, 6, 12);
           if (t <= 0 || op <= 0) return null;
-          const d = path(arcLine(a.a, a.b, t)) ?? "";
-          if (a.burst) {
-            // the cold open's burst: a bright line with a glow and a white-hot head
-            const head = t < 1 && visible(arcPoint(a.a, a.b, t)) ? projection(arcPoint(a.a, a.b, t)) : null;
-            const end = t >= 1 && visible(a.b) ? projection(a.b) : null;
-            const land = interpolate(frame, [a.from + (a.dur ?? 22), a.from + (a.dur ?? 22) + 14], [0, 1], clamp);
-            return (
-              <g key={`arc-${i}`} opacity={op}>
-                <path d={d} fill="none" stroke={a.color} strokeOpacity={0.35} strokeWidth={7} strokeLinecap="round" filter="url(#softGlow)" />
-                <path d={d} fill="none" stroke="#ffe6a0" strokeOpacity={0.95} strokeWidth={2.2} strokeLinecap="round" />
-                {head ? <circle cx={head[0]} cy={head[1]} r={4.5} fill="#ffffff" /> : null}
-                {head ? <circle cx={head[0]} cy={head[1]} r={12} fill={a.color} opacity={0.45} filter="url(#softGlow)" /> : null}
-                {end ? <circle cx={end[0]} cy={end[1]} r={3 + 9 * (1 - land)} fill="none" stroke="#fff6dc" strokeWidth={2} opacity={1 - land * 0.6} /> : null}
-                {end ? <circle cx={end[0]} cy={end[1]} r={3.2} fill={a.color} /> : null}
-              </g>
-            );
-          }
-          if (a.thin) {
-            // a crowd of lines (Nicaea): a hairline with a bright head, and a dot where it set out
-            const head = t < 1 && visible(arcPoint(a.a, a.b, t)) ? projection(arcPoint(a.a, a.b, t)) : null;
-            const tail = visible(a.a) ? projection(a.a) : null;
-            return (
-              <g key={`arc-${i}`} opacity={op}>
-                <path d={d} fill="none" stroke={a.color} strokeOpacity={0.5} strokeWidth={1.1} strokeLinecap="round" />
-                {tail ? <circle cx={tail[0]} cy={tail[1]} r={2.2} fill={a.color} fillOpacity={0.85} /> : null}
-                {head ? <circle cx={head[0]} cy={head[1]} r={2.6} fill="#fff6dc" /> : null}
-              </g>
-            );
-          }
+          const legs = legsOf([[a.a[0], a.a[1], "land"], [a.b[0], a.b[1], a.vehicle === "ship" ? "sea" : "land"]]);
+          const comet = a.burst || a.thin || a.vehicle === "comet";
+          const end = t >= 1 && visible(a.b) ? projection(a.b) : null;
+          const land = interpolate(frame, [a.from + dur, a.from + dur + 14], [0, 1], clamp);
+          const vOp = comet ? (t < 1 ? 1 : 0) : interpolate(frame, [a.from + dur + 4, a.from + dur + 16], [1, 0], clamp);
+          const tail = visible(a.a) && a.thin ? projection(a.a) : null;
           return (
             <g key={`arc-${i}`} opacity={op}>
-              <path d={d} fill="none" stroke={C.ink} strokeOpacity={0.45} strokeWidth={6} strokeLinecap="round" />
-              <path d={d} fill="none" stroke={a.color} strokeOpacity={0.9} strokeWidth={2.4} strokeDasharray="2 7" strokeLinecap="round" />
+              {tail ? <circle cx={tail[0]} cy={tail[1]} r={2.2} fill={a.color} fillOpacity={0.85} /> : null}
+              <Journey ctx={ctx} legs={legs} t={t} color={a.color} vehicle={comet ? "comet" : a.vehicle ?? "walk"} scale={a.thin ? 0.45 : a.scale ?? 1} vOp={vOp} crumbs={!comet && (a.scale ?? 1) >= 0.7} tailPx={a.thin ? 60 : a.burst ? 220 : 110} />
+              {end && (a.burst || a.vehicle === "comet") ? (
+                <>
+                  <circle cx={end[0]} cy={end[1]} r={3 + 12 * (1 - land)} fill="none" stroke="#fff6dc" strokeWidth={2} opacity={1 - land * 0.6} />
+                  <circle cx={end[0]} cy={end[1]} r={9} fill={a.color} opacity={0.45} filter="url(#softGlow)" />
+                  <circle cx={end[0]} cy={end[1]} r={3.4} fill={a.color} stroke="#fff6dc" strokeWidth={1} />
+                </>
+              ) : end && a.thin ? (
+                <circle cx={end[0]} cy={end[1]} r={2.6} fill="#fff6dc" opacity={1 - land} />
+              ) : null}
             </g>
           );
         })}
 
+        {/* routes: a journey is its traveller (ship at sea, walker on land) and a dotted trail; a
+            boundary (the 395 seam, the 1054 crack, the Tordesillas meridian) is still a line */}
+        {ROUTES.filter((r) => !r.line).map((r) => {
+          if (frame < r.from || frame > r.to + 16) return null;
+          const t = interpolate(frame, [r.from, r.from + r.dur], [0, 1], { ...clamp, easing: (x) => x });
+          const op = interpolate(frame, [r.to, r.to + 16], [1, 0], clamp);
+          const arrive = r.from + r.dur;
+          const vOp = CHAINED.has(r.id) ? (t < 1 ? 1 : 0) : interpolate(frame, [arrive + 8, arrive + 24], [1, 0], clamp);
+          return <Journey key={r.id} ctx={ctx} legs={legsOf(r.pts)} t={t} color={r.color} vehicle={r.vehicle ?? "auto"} op={op} vOp={vOp} scale={r.width && r.width > 1 ? 1.1 : 1} />;
+        })}
         {/* routes: walked legs as stitched dashes that advance a step at a time, sailed legs as a smooth line */}
-        {ROUTES.map((r) => {
+        {ROUTES.filter((r) => r.line).map((r) => {
           if (frame < r.from || frame > r.to + 16) return null;
           const t = interpolate(frame, [r.from, r.from + r.dur], [0, 1], { ...clamp, easing: (x) => x });
           const op = interpolate(frame, [r.to, r.to + 16], [1, 0], clamp);

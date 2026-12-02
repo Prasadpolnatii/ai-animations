@@ -41,7 +41,7 @@ A man executed by Rome. A small group of followers in one city. And a promise th
 👇 Where did the faith first reach your family? Tell us in the comments.
 🔔 Subscribe to @CalledtoServe for more history on the map.
 
-ℹ️ Every claim on screen is Scripture or documented history, tagged on screen with its source. No traditions or legends. Borders and territories are approximate and labelled so; routes drawn as straight lines between places are illustrative. Hard chapters (persecution, conquest, the slave trade) are shown symbolically. "est. Christians" figures appear only where Pew Research Center gives them (1910 and 2020).
+ℹ️ Every claim on screen is Scripture or documented history, tagged on screen with its source. No traditions or legends. Borders and territories are approximate and labelled so; journeys drawn between places (ships, travellers, routes) are illustrative. Hard chapters (persecution, conquest, the slave trade) are shown symbolically. "est. Christians" figures appear only where Pew Research Center gives them (1910 and 2020).
 
 📚 Main sources: the Bible (Acts 1–28); Tacitus, Annals 15.44; Pliny, Letters 10.96; The Passion of Perpetua and Felicity; the Dura-Europos excavation (Yale); Lactantius, On the Deaths of the Persecutors; Eusebius, Life of Constantine; Ezana's coins; the Theodosian Code 16.1.2; Ammianus Marcellinus 31; Philostorgius; the Codex Argenteus (Uppsala); Patrick, Confessio; Bede; the Xi'an Stele (781); the Jelling stone; Ari, Íslendingabók; Afonso I's letters (1526); the Treaty of Tordesillas (1494); Las Casas; SlaveVoyages (Trans-Atlantic Slave Trade Database); Luther's letter of 31 October 1517; Xavier's letters; the Eliot Bible (1663); Pew Research Center (2011, 2025).
 
