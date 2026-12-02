@@ -297,6 +297,22 @@ export const ChapterCards: React.FC = () => {
         const dim = interpolate(frame, [from, from + 6, to - 10, to], [0, 0.68, 0.68, 0], clamp);
         const num = interpolate(local, [0, 16], [0, 1], { ...clamp, easing: cardIn });
         const title = c.title.toUpperCase();
+        // a long title breaks into two balanced lines (at the space nearest the middle; on a tie, the
+        // later one: "CRESCENT, CROWN" / "AND CROSS"), never letting a single letter wrap on its own
+        const lines = (() => {
+          if (title.length <= 20) return [title];
+          let best = -1;
+          let score = Infinity;
+          for (let i = 0; i < title.length; i++) {
+            if (title[i] !== " ") continue;
+            const d = Math.abs(i - (title.length - i - 1));
+            if (d <= score) {
+              score = d;
+              best = i;
+            }
+          }
+          return best < 0 ? [title] : [title.slice(0, best).replace(/,$/, ","), title.slice(best + 1)];
+        })();
         const sweep = interpolate(local, [14, 44], [-30, 130], clamp);
         const rule = interpolate(local, [10, 30], [0, 1], { ...clamp, easing: cardIn });
         const sub = interpolate(local, [20, 32], [0, 1], clamp);
@@ -317,10 +333,13 @@ export const ChapterCards: React.FC = () => {
               }}
             />
             <div style={{ position: "absolute", left: "50%", top: 520, width: 1100 * rule, height: 2, transform: "translate(-50%, -50%)", background: "linear-gradient(90deg, rgba(255,230,160,0), rgba(255,240,200,0.9), rgba(255,230,160,0))", opacity: 0.55 * (1 - sub * 0.6) }} />
-            <div style={{ position: "absolute", left: 0, right: 0, top: 410, textAlign: "center" }}>
+            <div style={{ position: "absolute", left: 0, right: 0, top: lines.length > 1 ? 350 : 410, textAlign: "center" }}>
               <div style={{ fontFamily: ui, fontWeight: 800, fontSize: 24, letterSpacing: 14, color: GOLD, opacity: num }}>CHAPTER {c.n}</div>
               <div style={{ fontFamily: display, fontWeight: 800, fontSize: 104, letterSpacing: 6, lineHeight: 1.15, color: "#ffffff" }}>
-                {title.split("").map((ch, k) => {
+                {lines.map((line, li) => (
+                  <div key={li} style={{ whiteSpace: "nowrap" }}>
+                    {line.split("").map((ch, j) => {
+                  const k = lines.slice(0, li).reduce((n, l) => n + l.length + 1, 0) + j;
                   const t = interpolate(local, [4 + k * 1.2, 12 + k * 1.2], [0, 1], { ...clamp, easing: cardIn });
                   // the light sweeps across the letters left to right
                   const pos = ((k + 0.5) / title.length) * 100;
@@ -341,7 +360,9 @@ export const ChapterCards: React.FC = () => {
                       {ch}
                     </span>
                   );
-                })}
+                    })}
+                  </div>
+                ))}
               </div>
               <div style={{ width: 220 * rule, height: 3, background: GOLD, margin: "20px auto 18px", boxShadow: "0 0 18px rgba(255,201,60,0.8)" }} />
               <div style={{ fontFamily: body, fontWeight: 500, fontSize: 32, color: "rgba(255,255,255,0.85)", letterSpacing: 2, opacity: sub, transform: `translateY(${(1 - sub) * 12}px)` }}>{c.years}</div>
