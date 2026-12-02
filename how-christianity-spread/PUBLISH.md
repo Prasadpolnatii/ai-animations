@@ -49,9 +49,10 @@ A man executed by Rome. A small group of followers in one city. And a promise th
 Ezana's gold coins: British Museum 1989,0518.41 (photo CC BY-SA 4.0) · Classical Numismatic Group (CC BY-SA 3.0)
 The house church at Dura-Europos: Heretiq / Wikimedia Commons (CC BY-SA 2.5)
 The Dura-Europos baptistery and its painting: Yale University Art Gallery, Dura-Europos archive (CC0)
+The Codex Argenteus: Uppsala University Library (CC0)
 The Jelling runestone: Per Meistrup / Wikimedia Commons (CC BY-SA 4.0)
 The Xi'an Stele: Gary Todd / Wikimedia Commons (CC0)
-The Eliot Bible, 1663: public domain
+The Eliot Bible, 1663: Houghton Library, Harvard (public domain)
 Satellite map: NASA Blue Marble (public domain) · icons: Lucide (ISC)
 Music: Google Flow Music
 
