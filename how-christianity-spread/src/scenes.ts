@@ -18,7 +18,13 @@ export type Dot = { at: LonLat; from: number; to: number; size?: number };
 export type Pulse = { at: LonLat; from: number; color: string; rings?: number };
 export type Arc = { a: LonLat; b: LonLat; from: number; to: number; color: string; thin?: boolean; burst?: boolean; dur?: number };
 export type Caption = { from: number; to: number; tags: Tag[]; title: string; source: string; icon?: IconName };
-export type Hero = { id: "pentecost" | "paul" | "dura" | "ezana"; from: number; to: number; tags: Tag[]; title: string; source: string };
+// An evidence moment (replaces the old hero cards): the real object, full screen, in one or more
+// plates (museum photos in public/evidence, public domain or CC, credited on screen). size: the
+// image's pixel size; fit "object" = a lit object on black, "photo" = fills the frame. focus: where
+// the push-in heads (fractions of the image); marks draw on their spoken word.
+export type Mark = { kind: "ring" | "box"; f: number; at: [number, number]; r?: number; rect?: [number, number, number, number]; label?: string; labelAt?: [number, number] };
+export type Plate = { file: string; size: [number, number]; from: number; to: number; fit?: "object" | "photo"; boxes?: { f: number; rect: [number, number, number, number]; dur?: number }[]; focus?: [number, number]; zoom?: [number, number]; marks?: Mark[]; credit: string };
+export type Evidence = { id: string; from: number; to: number; plates: Plate[]; tags: Tag[]; title: string; source: string };
 export type YearKey = { f: number; value: number; label: string; roll?: boolean };
 export type Glow = { from: number; to: number; fadeIn: number; fadeOut: number };
 export type Pill = { from: number; to: number; text: string; sub?: string; at: LonLat };
@@ -240,10 +246,8 @@ export const CAPTIONS: Caption[] = [
   { from: cue("S7", "around"), to: lineEnd("S7") + s(0.5), tags: ["HISTORY"], title: "PLINY THE YOUNGER · c. AD 112", source: "Letters 10.96, to the emperor Trajan", icon: "letter" },
 ];
 
-export const HEROES: Hero[] = [
-  { id: "pentecost", from: cue("S4", "pentecost", 1, -0.3), to: cue("S4", "each", 1, -0.3), tags: ["SCRIPTURE"], title: "PENTECOST", source: "Acts 2:1–11 · the peoples named in Jerusalem" },
-  { id: "paul", from: S6 + s(0.1), to: lineEnd("S6") + s(0.2), tags: ["SCRIPTURE"], title: "PAUL OF TARSUS", source: "Acts 9, 13–28 · his letters" },
-];
+// The evidence moments (Pentecost and Paul have none: the map and the shots carry them)
+export const EVIDENCE: Evidence[] = [];
 
 // The Acts 1:8 card (S2), and the chapter cards (timeline.ts CHAPTERS)
 export const SCRIPTURE_CARDS = [{ from: cue("S2", "you", 1, -0.5), to: cue("S2", "took", 1, 0.2), ref: "ACTS 1:8", text: "“You will be my witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.”" }];
@@ -342,6 +346,8 @@ export const STATS: Stat[] = [
   },
 ];
 export const HUD_IN = cue("S1", "today", 1, -0.3);
+// the globe slides right while the counter holds the left of the frame
+export const GLOBE_SHIFTS = [{ from: cue("S1", "today", 1, -0.2), to: S2 + s(0.4), cx: 1200, ease: s(0.9) }];
 
 // About 120 believers in Jerusalem (Acts 1:15): lights within a few km of the city (illustrative)
 const SEED = (() => {
@@ -568,10 +574,6 @@ CAPTIONS.push(
   { from: cue("S11", "313", 1, -0.2), to: lineEnd("S11") + s(0.5), tags: ["HISTORY"], title: "MILAN · AD 313", source: "Lactantius, On the Deaths of the Persecutors 48: freedom of worship", icon: "scroll" },
   { from: cue("S12", "nicaea", 1, -0.1), to: NICAEA_TO, tags: ["HISTORY"], title: "THE COUNCIL OF NICAEA · AD 325", source: "Eusebius, Life of Constantine 3.7–8 · the lines' starting points are illustrative", icon: "scroll" },
   { from: cue("S14", "380", 1, -0.2), to: lineEnd("S14") + s(0.6), tags: ["HISTORY"], title: "THEODOSIUS · AD 380", source: "Theodosian Code 16.1.2: the faith of Nicaea for all his peoples", icon: "scroll" },
-);
-HEROES.push(
-  { id: "dura", from: cue("S9", "dura", 1, -0.2), to: lineEnd("S9") + s(0.4), tags: ["ARCHAEOLOGY"], title: "DURA-EUROPOS · c. 240", source: "A house turned into a church · excavated 1931–32" },
-  { id: "ezana", from: cue("S13", "coins", 1, -0.3), to: lineEnd("S13") + s(0.3), tags: ["ARCHAEOLOGY"], title: "EZANA'S COINS · c. 340", source: "King of Aksum · in museums today" },
 );
 YEARS.push(
   { f: S8, value: 112, label: "c. AD 112" },

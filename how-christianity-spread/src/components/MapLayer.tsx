@@ -1,13 +1,13 @@
 import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-50m.json";
 import { C, LonLat, REGION, View } from "../data";
 import { display } from "../fonts";
-import { ARCS, DOTS, FIRES, GLOWS, LIFTS, MAP_PILLS, OVERLAYS, PINS, PULSES, ROUTES, Route } from "../scenes";
+import { ARCS, DOTS, FIRES, GLOBE_SHIFTS, GLOWS, LIFTS, MAP_PILLS, OVERLAYS, PINS, PULSES, ROUTES, Route } from "../scenes";
 import { GOLD, HEIGHT, WIDE, WIDTH, viewAt } from "../timeline";
 import { FLAT, homography, stemFor, tiltAt, tiltProjection } from "../tilt";
 import shores from "../shores.json";
@@ -24,16 +24,25 @@ const COUNTRIES = (feature(topo, topo.objects.countries) as FeatureCollection<Ge
 >[];
 const GRATICULE = geoGraticule10();
 
-// 16:9: the globe sits right of centre, clear of the card column on the left
-export const GLOBE_CX = WIDE ? 1180 : WIDTH / 2;
+// 16:9: the globe is centred; it slides right of centre only where a block of text sits on the
+// left (the cold open's counter), as the scenes ask (GLOBE_SHIFTS)
+export const GLOBE_CX = WIDTH / 2;
+const cxAt = (frame: number) => {
+  let cx = GLOBE_CX;
+  for (const g of GLOBE_SHIFTS) {
+    const k = interpolate(frame, [g.from - g.ease, g.from, g.to, g.to + g.ease], [0, 1, 1, 0], { ...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1) });
+    cx += (g.cx - GLOBE_CX) * k;
+  }
+  return cx;
+};
 export const GLOBE_CY = WIDE ? 600 : 1210;
 const SAFE_X = 36;
-const SAFE_LEFT = WIDE ? 640 : 36; // pins stay clear of the card column
+const SAFE_LEFT = WIDE ? 120 : 36;
 const STEP_PX = 15; // one walked dash + gap, on screen
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-export const projectionForView = (view: View) =>
-  geoOrthographic().translate([GLOBE_CX, GLOBE_CY]).scale(view.radius).rotate([-view.lon, -view.lat]).clipAngle(90).precision(0.5);
+export const projectionForView = (view: View, cx = GLOBE_CX) =>
+  geoOrthographic().translate([cx, GLOBE_CY]).scale(view.radius).rotate([-view.lon, -view.lat]).clipAngle(90).precision(0.5);
 
 const arcLine = (a: LonLat, b: LonLat, t: number) => {
   const f = geoInterpolate(a, b);
@@ -144,8 +153,9 @@ export const MapLayer: React.FC = () => {
   const frame = useCurrentFrame();
   const view = viewAt(frame);
   const tilt = tiltAt(frame);
-  const H = homography(tilt, GLOBE_CX, GLOBE_CY);
-  const projection = tiltProjection(projectionForView(view), H);
+  const CX = cxAt(frame);
+  const H = homography(tilt, CX, GLOBE_CY);
+  const projection = tiltProjection(projectionForView(view, CX), H);
   const path = geoPath(projection);
   const center: LonLat = [view.lon, view.lat];
   const visible = (p: LonLat) => geoDistance(p, center) < Math.PI / 2 - 0.02;
@@ -176,10 +186,10 @@ export const MapLayer: React.FC = () => {
             <stop offset="100%" stopColor="#6f8dff" stopOpacity={0} />
           </radialGradient>
         </defs>
-        <circle cx={GLOBE_CX} cy={GLOBE_CY} r={view.radius * 1.12} fill="url(#halo)" />
+        <circle cx={CX} cy={GLOBE_CY} r={view.radius * 1.12} fill="url(#halo)" />
       </svg>
 
-      <SatelliteGlobe view={view} cx={GLOBE_CX} cy={GLOBE_CY} width={WIDTH} height={HEIGHT} tilt={tilt} />
+      <SatelliteGlobe view={view} cx={CX} cy={GLOBE_CY} width={WIDTH} height={HEIGHT} tilt={tilt} />
 
       <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
         <defs>
