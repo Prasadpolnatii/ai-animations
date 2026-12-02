@@ -78,7 +78,7 @@ export const C = {
   oriental: "#f3ead2",
   protestant: "#5ad1ff",
   islam: "#7fae8a",
-  rome: "#d0503f",
+  rome: "#ff3b30",
   communist: "#9aa0a8",
   scripture: "#ffc93c",
   history: "#f3ead2",

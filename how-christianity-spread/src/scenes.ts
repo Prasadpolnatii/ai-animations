@@ -13,7 +13,11 @@ export type Overlay = { region: string; color: string; from: number; to: number;
 export type Lift = { region: string; from: number; to: number; color: string; strength?: number; warm?: boolean; label?: string; labelAt?: LonLat };
 export type Pt = [number, number, Mode];
 export type Route = { id: string; pts: Pt[]; color: string; from: number; dur: number; to: number; style?: "solid" | "approx"; width?: number };
-export type Pin = { name: string; at: LonLat; from: number; to: number };
+// Map markers: a pin's label with an icon medallion in its theme's colour (MARK below)
+export type MarkerIcon = "church" | "flame" | "crown" | "cross" | "coin" | "scroll" | "ship" | "chain" | "people" | "temple" | "sword" | "dove" | "book" | "stele" | "letter" | "water" | "walk";
+export type Pin = { name: string; at: LonLat; from: number; to: number; icon?: MarkerIcon; color?: string };
+// the marker colours: faith gold, persecution red, rulers violet, writings cyan, archaeology emerald, people orange
+export const MARK = { faith: "#ffc93c", persecution: "#ff4a3d", ruler: "#a66bff", writing: "#22d3ff", archaeology: "#1fe39a", people: "#ff8a00" };
 export type Dot = { at: LonLat; from: number; to: number; size?: number };
 export type Pulse = { at: LonLat; from: number; color: string; rings?: number };
 export type Arc = { a: LonLat; b: LonLat; from: number; to: number; color: string; thin?: boolean; burst?: boolean; dur?: number };
@@ -137,9 +141,9 @@ export const OVERLAYS: Overlay[] = [
 ];
 
 export const LIFTS: Lift[] = [
-  { region: "Judea", color: "#d8b36a", from: cue("S3", "crucified", 1, -0.3), to: lineEnd("S3") + s(0.2), label: "JUDEA", labelAt: [34.95, 31.55] },
-  { region: "Kush", color: "#c98f5b", from: cue("S5", "cush", 1, -0.2), to: lineEnd("S5"), strength: 0.8, label: "KUSH", labelAt: [33.4, 14.7] },
-  { region: "Bithynia", color: "#8fb3a8", from: cue("S7", "governor", 1, 0.3), to: lineEnd("S7") + s(0.8), label: "BITHYNIA AND PONTUS", labelAt: [32.2, 40.35] },
+  { region: "Judea", color: "#ffb020", from: cue("S3", "crucified", 1, -0.3), to: lineEnd("S3") + s(0.2), label: "JUDEA", labelAt: [34.95, 31.55] },
+  { region: "Kush", color: "#ff6b3d", from: cue("S5", "cush", 1, -0.2), to: lineEnd("S5"), strength: 0.8, label: "KUSH", labelAt: [33.4, 14.7] },
+  { region: "Bithynia", color: "#22d3ff", from: cue("S7", "governor", 1, 0.3), to: lineEnd("S7") + s(0.8), label: "BITHYNIA AND PONTUS", labelAt: [32.2, 40.35] },
 ];
 
 // Paul's journeys, from the Paul film (src/paul-route.json): drawn leg by leg, at an even pace in km
@@ -192,20 +196,20 @@ export const ARCS: Arc[] = ACTS2.map(([word, stop]) => ({ a: at(stop), b: at("je
 
 export const PINS: Pin[] = [
   // the cold open's four mysteries
-  { name: "IRELAND", at: at("ireland"), from: cue("S2", "former", 1, 0.2), to: cue("S2", "emperor", 1, -0.1) },
-  { name: "ROME", at: at("rome"), from: cue("S2", "emperor", 1, 0.0), to: cue("S2", "stone", 1, -0.1) },
-  { name: "XI'AN", at: at("xian"), from: cue("S2", "stone", 1, 0.1), to: cue("S2", "king", 1, -0.1) },
-  { name: "KONGO", at: at("kongo"), from: cue("S2", "king", 1, 0.1), to: cue("S2", "and", 1, 0.2) },
-  { name: "JERUSALEM", at: at("jerusalem"), from: cue("S2", "jerusalem", 1, -0.2), to: cue("S2", "you", 1, -0.3) },
-  { name: "JERUSALEM", at: at("jerusalem"), from: S3 + s(0.5), to: lineEnd("S3") },
-  ...ACTS2.map(([word, stop]) => ({ name: PEOPLE[stop], at: at(stop), from: cue("S4", word, 1, -0.1), to: lineEnd("S4") })),
-  { name: "SAMARIA", at: at("sebaste"), from: cue("S5", "samaria"), to: lineEnd("S5") },
-  { name: "GAZA", at: at("gaza"), from: cue("S5", "gaza"), to: lineEnd("S5") },
-  { name: "MEROË", at: at("meroe"), from: cue("S5", "cush", 1, 0.5), to: lineEnd("S5") },
-  { name: "ANTIOCH", at: at("antioch"), from: cue("S5", "antioch", 1, 0.4), to: lineEnd("S5") },
-  { name: "TARSUS", at: [34.89, 36.92], from: cue("S6", "saul"), to: cue("S6", "rome", 1, -0.3) },
-  { name: "ROME", at: at("rome"), from: cue("S6", "rome"), to: S7 },
-  { name: "NICOMEDIA", at: at("nicomedia"), from: cue("S7", "wrote", 1, -0.2), to: lineEnd("S7") + s(0.4) },
+  { name: "IRELAND", icon: "chain", color: MARK.persecution, at: at("ireland"), from: cue("S2", "former", 1, 0.2), to: cue("S2", "emperor", 1, -0.1) },
+  { name: "ROME", icon: "crown", color: MARK.ruler, at: at("rome"), from: cue("S2", "emperor", 1, 0.0), to: cue("S2", "stone", 1, -0.1) },
+  { name: "XI'AN", icon: "stele", color: MARK.archaeology, at: at("xian"), from: cue("S2", "stone", 1, 0.1), to: cue("S2", "king", 1, -0.1) },
+  { name: "KONGO", icon: "letter", color: MARK.writing, at: at("kongo"), from: cue("S2", "king", 1, 0.1), to: cue("S2", "and", 1, 0.2) },
+  { name: "JERUSALEM", icon: "cross", color: MARK.faith, at: at("jerusalem"), from: cue("S2", "jerusalem", 1, -0.2), to: cue("S2", "you", 1, -0.3) },
+  { name: "JERUSALEM", icon: "cross", color: MARK.persecution, at: at("jerusalem"), from: S3 + s(0.5), to: lineEnd("S3") },
+  ...ACTS2.map(([word, stop]) => ({ name: PEOPLE[stop], icon: "people" as const, color: MARK.people, at: at(stop), from: cue("S4", word, 1, -0.1), to: lineEnd("S4") })),
+  { name: "SAMARIA", icon: "people", color: MARK.people, at: at("sebaste"), from: cue("S5", "samaria"), to: lineEnd("S5") },
+  { name: "GAZA", icon: "water", color: MARK.faith, at: at("gaza"), from: cue("S5", "gaza"), to: lineEnd("S5") },
+  { name: "MEROË", icon: "crown", color: MARK.ruler, at: at("meroe"), from: cue("S5", "cush", 1, 0.5), to: lineEnd("S5") },
+  { name: "ANTIOCH", icon: "church", color: MARK.faith, at: at("antioch"), from: cue("S5", "antioch", 1, 0.4), to: lineEnd("S5") },
+  { name: "TARSUS", icon: "scroll", color: MARK.writing, at: [34.89, 36.92], from: cue("S6", "saul"), to: cue("S6", "rome", 1, -0.3) },
+  { name: "ROME", icon: "chain", color: MARK.persecution, at: at("rome"), from: cue("S6", "rome"), to: S7 },
+  { name: "NICOMEDIA", icon: "letter", color: MARK.writing, at: at("nicomedia"), from: cue("S7", "wrote", 1, -0.2), to: lineEnd("S7") + s(0.4) },
 ];
 
 export const PULSES: Pulse[] = [
@@ -298,7 +302,7 @@ export const PUNCHES: Punch[] = [
   {
     from: cue("S1", "a", 1, -0.1),
     to: cue("S1", "small", 1, -0.35),
-    size: 150,
+    size: 108,
     dim: 0.5,
     lines: [
       [{ text: "A MAN", f: cue("S1", "man", 1, -0.05) }],
@@ -313,7 +317,7 @@ export const PUNCHES: Punch[] = [
     from: cue("S1", "small", 1, -0.1),
     to: cue("S1", "and", 1, -0.1),
     y: 860,
-    size: 92,
+    size: 68,
     dim: 0.2,
     lines: [
       [
@@ -327,7 +331,7 @@ export const PUNCHES: Punch[] = [
     from: cue("S1", "and", 1, -0.1),
     to: cue("S1", "today", 1, -0.5),
     y: 190,
-    size: 84,
+    size: 64,
     lines: [
       [
         { text: "A PROMISE", f: cue("S1", "promise", 1, -0.05) },
@@ -477,8 +481,8 @@ OVERLAYS.push(
   },
   {
     region: "RomanEmpire4c",
-    color: "#f3ead2",
-    stroke: "#fff3d0",
+    color: "#5cf0b0",
+    stroke: "#c8ffe6",
     from: cue("S11", "freedom", 1, -0.4),
     to: cue("S14", "empire", 1, 0.6),
     fill: 0.15,
@@ -497,8 +501,8 @@ OVERLAYS.push(
   },
 );
 LIFTS.push(
-  { region: "Armenia", color: "#d98c5f", from: cue("S10", "armenia", 1, -0.2), to: lineEnd("S10") + s(0.3), label: "ARMENIA", labelAt: [44.0, 39.0] },
-  { region: "Aksum", color: "#c9a35b", from: cue("S13", "aksum", 1, -0.1), to: lineEnd("S13") + s(0.2), label: "AKSUM", labelAt: [38.9, 15.3] },
+  { region: "Armenia", color: "#ff8a00", from: cue("S10", "armenia", 1, -0.2), to: lineEnd("S10") + s(0.3), label: "ARMENIA", labelAt: [44.0, 39.0] },
+  { region: "Aksum", color: "#1fe39a", from: cue("S13", "aksum", 1, -0.1), to: lineEnd("S13") + s(0.2), label: "AKSUM", labelAt: [38.3, 12.7] },
 );
 
 // Nicaea (325): Eusebius counts "more than 250" bishops, Athanasius about 300. One line per bishop
@@ -545,15 +549,19 @@ ARCS.push(
 );
 
 PINS.push(
-  { name: "ROME · AD 64", at: at("rome"), from: cue("S8", "64", 1, -0.1), to: cue("S8", "carthage", 1, -0.6) },
-  { name: "CARTHAGE · AD 203", at: at("carthage"), from: cue("S8", "203", 1, 0.3), to: cue("S8", "perpetua", 1, -0.2) },
-  { name: "DURA-EUROPOS", at: at("dura"), from: cue("S9", "dura", 1, -0.1), to: lineEnd("S9") + s(0.2) },
-  { name: "MILVIAN BRIDGE · 312", at: at("milvian"), from: cue("S11", "312", 1, 0.1), to: cue("S11", "313", 1, -0.1) },
-  { name: "MILAN · 313", at: at("milan"), from: cue("S11", "milan", 1, -0.2), to: lineEnd("S11") + s(0.3) },
-  { name: "SPAIN", at: at("cordoba"), from: cue("S12", "spain", 1, -0.1), to: cue("S12", "churches", 1, -0.3) },
-  { name: "PERSIA", at: at("ctesiphon"), from: cue("S12", "persia", 1, -0.2), to: cue("S12", "churches", 1, -0.3) },
-  { name: "NICAEA", at: at("nicaea"), from: cue("S12", "nicaea", 1, -0.1), to: NICAEA_TO },
-  { name: "THESSALONICA · 380", at: at("thessalonica"), from: cue("S14", "theodosius"), to: cue("S14", "christian", 1, -0.2) },
+  { name: "ROME · AD 64", icon: "flame", color: MARK.persecution, at: at("rome"), from: cue("S8", "64", 1, -0.1), to: cue("S8", "carthage", 1, -0.6) },
+  { name: "CARTHAGE · AD 203", icon: "book", color: MARK.persecution, at: at("carthage"), from: cue("S8", "203", 1, 0.3), to: cue("S8", "perpetua", 1, -0.2) },
+  { name: "DURA-EUROPOS", icon: "church", color: MARK.archaeology, at: at("dura"), from: cue("S9", "dura", 1, -0.1), to: lineEnd("S9") + s(0.2) },
+  { name: "MILVIAN BRIDGE · 312", icon: "sword", color: MARK.ruler, at: at("milvian"), from: cue("S11", "312", 1, 0.1), to: cue("S11", "313", 1, -0.1) },
+  { name: "MILAN · 313", icon: "scroll", color: MARK.faith, at: at("milan"), from: cue("S11", "milan", 1, -0.2), to: lineEnd("S11") + s(0.3) },
+  { name: "SPAIN", icon: "people", color: MARK.people, at: at("cordoba"), from: cue("S12", "spain", 1, -0.1), to: cue("S12", "churches", 1, -0.3) },
+  { name: "PERSIA", icon: "people", color: MARK.people, at: at("ctesiphon"), from: cue("S12", "persia", 1, -0.2), to: cue("S12", "churches", 1, -0.3) },
+  { name: "NICAEA", icon: "temple", color: MARK.faith, at: at("nicaea"), from: cue("S12", "nicaea", 1, -0.1), to: NICAEA_TO },
+  { name: "THESSALONICA · 380", icon: "crown", color: MARK.ruler, at: at("thessalonica"), from: cue("S14", "theodosius"), to: cue("S14", "christian", 1, -0.2) },
+);
+PINS.push(
+  { name: "TIRIDATES III", icon: "crown", color: MARK.ruler, at: at("vagharshapat"), from: cue("S10", "tiridates", 1, -0.2), to: lineEnd("S10") + s(0.2) },
+  { name: "KING EZANA", icon: "coin", color: MARK.archaeology, at: at("aksum"), from: cue("S13", "ezana", 1, -0.1), to: cue("S13", "coins", 1, -0.3) },
 );
 PULSES.push(
   { at: at("rome"), from: cue("S8", "fire"), color: C.rome, rings: 2 },
@@ -680,7 +688,7 @@ PUNCHES.push(
     from: S3 - s(0.1),
     to: cue("S3", "around", 1, 0.3),
     y: 250,
-    size: 104,
+    size: 78,
     dim: 0.3,
     lines: [
       [{ text: "IT BEGINS", f: cue("S3", "it", 1, -0.05) }, { text: "WITH", f: cue("S3", "with", 1, -0.05) }],
@@ -691,7 +699,7 @@ PUNCHES.push(
     from: S8 - s(0.1),
     to: cue("S8", "in", 1, 0.25),
     y: 250,
-    size: 104,
+    size: 78,
     dim: 0.35,
     lines: [
       [{ text: "BEING A CHRISTIAN", f: cue("S8", "being", 1, -0.05) }],

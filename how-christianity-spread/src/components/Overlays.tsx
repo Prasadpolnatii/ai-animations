@@ -1,9 +1,9 @@
 import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { C } from "../data";
-import { body, display } from "../fonts";
+import { body, display, ui } from "../fonts";
 import { CAPTIONS, Caption as CaptionT, EST, HUD_IN, IconName, SCRIPTURE_CARDS, Tag, YEARS } from "../scenes";
-import { CARD_FRAMES, CHAPTERS, GOLD, HEIGHT, WIDTH, chapterAt } from "../timeline";
+import { CARD_FRAMES, CHAPTERS, GOLD, HEIGHT, TOTAL_FRAMES, WIDTH, chapterAt } from "../timeline";
 
 // The film's 2D layer over the map: the HUD (chapter kicker, year counter, est. line, the 2,000-year
 // ruler), the caption pills with their SCRIPTURE / HISTORY chips, the chapter cards and the
@@ -76,10 +76,10 @@ export const Chip: React.FC<{ tag: Tag }> = ({ tag }) => {
   return (
     <span
       style={{
-        fontFamily: display,
-        fontWeight: 600,
-        fontSize: 15,
-        letterSpacing: 2.5,
+        fontFamily: ui,
+        fontWeight: 800,
+        fontSize: 14,
+        letterSpacing: 2,
         padding: "3px 10px 2px",
         borderRadius: 6,
         color: scripture ? C.navy : "#f6eed8",
@@ -102,29 +102,30 @@ const CaptionPill: React.FC<{ c: CaptionT; frame: number }> = ({ c, frame }) => 
       style={{
         position: "absolute",
         left: SIDE,
-        bottom: 92,
+        bottom: 132,
         transform: `translateY(${rise}px)`,
         opacity: op,
         display: "flex",
         alignItems: "center",
         gap: 18,
-        padding: "16px 26px 16px 16px",
-        borderRadius: 18,
-        background: "rgba(11,16,38,0.84)",
-        border: "1.5px solid rgba(255,201,60,0.5)",
-        boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
-        maxWidth: 820,
+        padding: "14px 26px 14px 14px",
+        borderRadius: 20,
+        background: "linear-gradient(135deg, rgba(14,18,40,0.82), rgba(8,10,22,0.7))",
+        border: "1px solid rgba(255,255,255,0.16)",
+        backdropFilter: "blur(12px)",
+        boxShadow: "0 12px 34px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08)",
+        maxWidth: 860,
       }}
     >
       {c.icon ? (
-        <div style={{ width: 64, height: 64, borderRadius: 32, border: "1.5px solid rgba(255,201,60,0.6)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
-          <Icon name={c.icon} />
+        <div style={{ width: 62, height: 62, borderRadius: 31, background: "radial-gradient(circle at 35% 30%, #ffe28a, #ffc93c 55%, #a87a10)", boxShadow: "0 0 18px rgba(255,201,60,0.45)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+          <Icon name={c.icon} color="#1a1406" size={40} />
         </div>
       ) : null}
       <div>
-        <div style={{ marginBottom: 8 }}>{c.tags.map((t) => <Chip key={t} tag={t} />)}</div>
-        <div style={{ fontFamily: display, fontWeight: 600, fontSize: 34, letterSpacing: 1.2, color: "#ffffff", lineHeight: 1.1 }}>{c.title}</div>
-        <div style={{ fontFamily: body, fontWeight: 400, fontSize: 19, color: "rgba(255,255,255,0.78)", marginTop: 6, lineHeight: 1.3 }}>{c.source}</div>
+        <div style={{ marginBottom: 6 }}>{c.tags.map((t) => <Chip key={t} tag={t} />)}</div>
+        <div style={{ fontFamily: display, fontWeight: 700, fontSize: 30, letterSpacing: 1.5, color: "#ffffff", lineHeight: 1.15 }}>{c.title}</div>
+        <div style={{ fontFamily: body, fontWeight: 500, fontSize: 18, color: "rgba(255,255,255,0.75)", marginTop: 5, lineHeight: 1.3 }}>{c.source}</div>
       </div>
     </div>
   );
@@ -158,14 +159,107 @@ const yearAt = (frame: number) => {
   }
   return { value: a.value, label: a.label };
 };
-const RULER_Y = HEIGHT - 26;
-const RULER_X0 = SIDE;
-const RULER_X1 = WIDTH - SIDE;
-const yearX = (y: number) => RULER_X0 + (Math.max(0, Math.min(2025, y)) / 2025) * (RULER_X1 - RULER_X0);
+// ---------- The timeline bar (bottom centre) ----------
+// A floating glass bar in six chapter segments, each in its chapter's colour with its years under it.
+// The fill advances with the film (by chapter, not by calendar: Chapter I's 80 years get as much room
+// as Chapter VI's 300), the current segment glows, and a bubble riding the playhead shows the year.
+export const CHAPTER_COLORS = ["#ffc93c", "#ff3b30", "#1fe39a", "#a66bff", "#22d3ff", "#ff8a00"];
+const BAR_W = 1060;
+const BAR_X = (WIDTH - BAR_W) / 2;
+const BAR_Y = HEIGHT - 58;
+const SEG_GAP = 8;
+const SEG_W = (BAR_W - SEG_GAP * 5) / 6;
+const progressAt = (frame: number) => {
+  for (let k = CHAPTERS.length - 1; k >= 0; k--) {
+    const from = CHAPTERS[k].card + CARD_FRAMES;
+    if (frame >= CHAPTERS[k].card) {
+      const to = k + 1 < CHAPTERS.length ? CHAPTERS[k + 1].card : TOTAL_FRAMES;
+      return { k, t: interpolate(frame, [from, to], [0, 1], clamp) };
+    }
+  }
+  return { k: -1, t: 0 };
+};
+
+const TimelineBar: React.FC<{ frame: number; label: string; est?: string; estOp: number }> = ({ frame, label, est, estOp }) => {
+  const { k, t } = progressAt(frame);
+  const headX = k < 0 ? BAR_X : BAR_X + k * (SEG_W + SEG_GAP) + t * SEG_W;
+  const col = k < 0 ? GOLD : CHAPTER_COLORS[k];
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      {/* the glass bar */}
+      <div
+        style={{
+          position: "absolute",
+          left: BAR_X - 14,
+          top: BAR_Y - 14,
+          width: BAR_W + 28,
+          height: 30,
+          borderRadius: 15,
+          background: "rgba(8,10,22,0.55)",
+          border: "1px solid rgba(255,255,255,0.14)",
+          backdropFilter: "blur(10px)",
+          boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
+        }}
+      />
+      {CHAPTERS.map((c, i) => {
+        const x = BAR_X + i * (SEG_W + SEG_GAP);
+        const fill = i < k ? 1 : i === k ? t : 0;
+        const on = i === k;
+        const cc = CHAPTER_COLORS[i];
+        return (
+          <div key={c.n}>
+            <div style={{ position: "absolute", left: x, top: BAR_Y - 3, width: SEG_W, height: 6, borderRadius: 3, background: cc, opacity: on ? 0.32 : 0.18 }} />
+            <div style={{ position: "absolute", left: x, top: BAR_Y - 3, width: SEG_W * fill, height: 6, borderRadius: 3, background: `linear-gradient(90deg, ${cc}cc, ${cc})`, boxShadow: on ? `0 0 14px ${cc}, 0 0 4px ${cc}` : "none", opacity: i < k ? 0.75 : 1 }} />
+            <div
+              style={{
+                position: "absolute",
+                left: x,
+                width: SEG_W,
+                top: BAR_Y + 18,
+                textAlign: "center",
+                fontFamily: ui,
+                fontWeight: 800,
+                fontSize: 14,
+                letterSpacing: 1.5,
+                color: on ? "#ffffff" : "rgba(255,255,255,0.6)",
+                textShadow: "0 1px 4px rgba(0,0,0,0.9)",
+              }}
+            >
+              <span style={{ color: on ? cc : "rgba(255,255,255,0.55)" }}>{c.n}</span>&nbsp;&nbsp;{c.years.toUpperCase()}
+            </div>
+          </div>
+        );
+      })}
+      {/* the playhead and its year bubble */}
+      <div style={{ position: "absolute", left: headX - 8, top: BAR_Y - 8, width: 16, height: 16, borderRadius: 8, background: "#ffffff", boxShadow: `0 0 0 4px ${col}88, 0 0 18px ${col}` }} />
+      <div style={{ position: "absolute", left: headX, top: BAR_Y - 62, transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div
+          style={{
+            padding: "5px 16px 4px",
+            borderRadius: 14,
+            background: "rgba(8,10,22,0.82)",
+            border: `1.5px solid ${col}`,
+            boxShadow: `0 0 18px ${col}55, 0 6px 16px rgba(0,0,0,0.5)`,
+            fontFamily: display,
+            fontWeight: 800,
+            fontSize: 24,
+            letterSpacing: 1.5,
+            color: "#ffffff",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {label}
+          {est ? <span style={{ fontFamily: ui, fontWeight: 700, fontSize: 15, letterSpacing: 0.5, color: "rgba(255,255,255,0.75)", marginLeft: 12, opacity: estOp }}>{est}</span> : null}
+        </div>
+        <div style={{ width: 0, height: 0, borderLeft: "7px solid transparent", borderRight: "7px solid transparent", borderTop: `8px solid ${col}` }} />
+      </div>
+    </div>
+  );
+};
 
 export const Hud: React.FC = () => {
   const frame = useCurrentFrame();
-  const { value, label } = yearAt(frame);
+  const { label } = yearAt(frame);
   const ch = chapterAt(frame);
   const chOp = ch ? interpolate(frame, [ch.card + CARD_FRAMES - 10, ch.card + CARD_FRAMES + 8], [0, 1], clamp) : 0;
   const est = EST.find((e) => frame >= e.from && frame < e.to);
@@ -173,34 +267,16 @@ export const Hud: React.FC = () => {
   const show = interpolate(frame, [HUD_IN, HUD_IN + 24], [0, 1], clamp);
   return (
     <div style={{ position: "absolute", inset: 0, opacity: show, pointerEvents: "none" }}>
-      {/* a light veil under the top of the HUD */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 220, background: "linear-gradient(to bottom, rgba(5,7,14,0.55), rgba(5,7,14,0))" }} />
+      {/* a light veil under the top of the HUD, and one under the timeline */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 200, background: "linear-gradient(to bottom, rgba(5,7,14,0.5), rgba(5,7,14,0))" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 170, background: "linear-gradient(to top, rgba(5,7,14,0.55), rgba(5,7,14,0))" }} />
       {ch ? (
-        <div style={{ position: "absolute", left: SIDE, top: 52, opacity: chOp, fontFamily: display, fontWeight: 500, fontSize: 26, letterSpacing: 4, color: "#ffffff" }}>
-          <span style={{ color: GOLD, marginRight: 12 }}>{ch.n}</span>
+        <div style={{ position: "absolute", left: SIDE, top: 50, opacity: chOp, fontFamily: display, fontWeight: 700, fontSize: 24, letterSpacing: 4, color: "#ffffff", textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}>
+          <span style={{ color: CHAPTER_COLORS[CHAPTERS.indexOf(ch)], marginRight: 12 }}>{ch.n}</span>
           {ch.title.toUpperCase()}
         </div>
       ) : null}
-      <div style={{ position: "absolute", right: SIDE, top: 40, textAlign: "right" }}>
-        <div style={{ fontFamily: display, fontWeight: 500, fontSize: 16, letterSpacing: 5, color: "rgba(255,255,255,0.55)" }}>YEAR</div>
-        <div style={{ fontFamily: display, fontWeight: 600, fontSize: 58, lineHeight: 1.05, color: "#ffffff", textShadow: "0 2px 10px rgba(0,0,0,0.6)" }}>{label}</div>
-        <div style={{ fontFamily: body, fontWeight: 400, fontSize: 19, color: "rgba(255,255,255,0.62)", opacity: estOp, height: 24, marginTop: 4 }}>{est?.text ?? ""}</div>
-      </div>
-      {/* the 2,000-year ruler: a hairline, chapter ticks, a small gold playhead */}
-      <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
-        <line x1={RULER_X0} x2={RULER_X1} y1={RULER_Y} y2={RULER_Y} stroke="#ffffff" strokeOpacity={0.28} strokeWidth={2} />
-        <line x1={RULER_X0} x2={yearX(value)} y1={RULER_Y} y2={RULER_Y} stroke={GOLD} strokeOpacity={0.75} strokeWidth={2} />
-        {[30, 64, 376, 635, 1482, 1730, 2025].map((y) => (
-          <line key={y} x1={yearX(y)} x2={yearX(y)} y1={RULER_Y - 4} y2={RULER_Y + 4} stroke="#ffffff" strokeOpacity={0.35} strokeWidth={1.5} />
-        ))}
-        <circle cx={yearX(value)} cy={RULER_Y} r={5} fill={GOLD} stroke="#fff6dc" strokeWidth={1.5} />
-        <text x={RULER_X0} y={RULER_Y - 10} fill="#ffffff" fillOpacity={0.4} fontFamily={display} fontSize={13} letterSpacing={2}>
-          AD 1
-        </text>
-        <text x={RULER_X1} y={RULER_Y - 10} textAnchor="end" fill="#ffffff" fillOpacity={0.4} fontFamily={display} fontSize={13} letterSpacing={2}>
-          TODAY
-        </text>
-      </svg>
+      <TimelineBar frame={frame} label={label} est={est?.text} estOp={estOp} />
     </div>
   );
 };
@@ -242,8 +318,8 @@ export const ChapterCards: React.FC = () => {
             />
             <div style={{ position: "absolute", left: "50%", top: 520, width: 1100 * rule, height: 2, transform: "translate(-50%, -50%)", background: "linear-gradient(90deg, rgba(255,230,160,0), rgba(255,240,200,0.9), rgba(255,230,160,0))", opacity: 0.55 * (1 - sub * 0.6) }} />
             <div style={{ position: "absolute", left: 0, right: 0, top: 410, textAlign: "center" }}>
-              <div style={{ fontFamily: display, fontWeight: 500, fontSize: 30, letterSpacing: 16, color: GOLD, opacity: num }}>CHAPTER {c.n}</div>
-              <div style={{ fontFamily: display, fontWeight: 700, fontSize: 124, letterSpacing: 5, lineHeight: 1.1, color: "#ffffff" }}>
+              <div style={{ fontFamily: ui, fontWeight: 800, fontSize: 24, letterSpacing: 14, color: GOLD, opacity: num }}>CHAPTER {c.n}</div>
+              <div style={{ fontFamily: display, fontWeight: 800, fontSize: 104, letterSpacing: 6, lineHeight: 1.15, color: "#ffffff" }}>
                 {title.split("").map((ch, k) => {
                   const t = interpolate(local, [4 + k * 1.2, 12 + k * 1.2], [0, 1], { ...clamp, easing: cardIn });
                   // the light sweeps across the letters left to right
@@ -292,7 +368,7 @@ export const ScriptureCards: React.FC = () => {
             <div style={{ position: "absolute", left: 260, right: 260, top: 330, textAlign: "center", opacity: op, transform: `translateY(${rise}px)` }}>
               <div style={{ marginBottom: 26 }}>
                 <Chip tag="SCRIPTURE" />
-                <span style={{ fontFamily: display, fontWeight: 600, fontSize: 22, letterSpacing: 4, color: GOLD }}>{s.ref}</span>
+                <span style={{ fontFamily: ui, fontWeight: 800, fontSize: 20, letterSpacing: 4, color: GOLD }}>{s.ref}</span>
               </div>
               <div style={{ fontFamily: body, fontWeight: 500, fontSize: 54, lineHeight: 1.3, color: "#ffffff", textShadow: "0 3px 18px rgba(0,0,0,0.8)" }}>{s.text}</div>
             </div>

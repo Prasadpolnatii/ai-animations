@@ -6,11 +6,12 @@ import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-50m.json";
 import { C, LonLat, REGION, View } from "../data";
-import { display } from "../fonts";
-import { ARCS, DOTS, FIRES, GLOBE_SHIFTS, GLOWS, LIFTS, MAP_PILLS, OVERLAYS, PINS, PULSES, ROUTES, Route } from "../scenes";
+import { display, ui } from "../fonts";
+import { ARCS, DOTS, FIRES, GLOBE_SHIFTS, GLOWS, MarkerIcon, LIFTS, MAP_PILLS, OVERLAYS, PINS, PULSES, ROUTES, Route } from "../scenes";
 import { GOLD, HEIGHT, WIDE, WIDTH, viewAt } from "../timeline";
 import { FLAT, homography, stemFor, tiltAt, tiltProjection } from "../tilt";
 import shores from "../shores.json";
+import { Bird, BookOpen, Church, Coins, Crown, Cross, Droplets, Flame, Footprints, Landmark, Link, Mail, ScrollText, Ship, Sword, Users } from "lucide-react";
 import { SatelliteGlobe } from "./SatelliteGlobe";
 
 // The film's map: the NASA Blue Marble satellite globe (SatelliteGlobe), tilted into 3D on a few
@@ -67,16 +68,18 @@ const routeLegs = (r: Route, t: number) => {
 };
 
 // ---------- Stem pins (as before-he-was-two): each label rides a stem above its dot ----------
-type Label = { key: string; x: number; y: number; dotX: number; dotY: number; w: number; text: string; opacity: number };
-const PIN_H = 38;
-const PIN_SIZE = 25;
-const pinWidth = (text: string) => text.length * PIN_SIZE * 0.53 + text.length + 26;
+type Label = { key: string; x: number; y: number; dotX: number; dotY: number; w: number; text: string; opacity: number; icon?: MarkerIcon; color?: string; from: number };
+const PIN_H = 44;
+const PIN_SIZE = 21;
+const MEDAL = PIN_H; // the icon medallion at the pill's left end
+const pinText = (text: string) => text.length * PIN_SIZE * 0.72 + text.length * 0.8;
+const pinWidth = (text: string, icon?: MarkerIcon) => pinText(text) + (icon ? MEDAL + 18 : 30);
 const overlaps = (a: { x: number; y: number; w: number }, b: { x: number; y: number; w: number }, gap = 6) =>
   a.x < b.x + b.w + gap && b.x < a.x + a.w + gap && a.y < b.y + PIN_H + gap && b.y < a.y + PIN_H + gap;
 const layoutPins = (labels: Omit<Label, "x" | "y">[], stem: number, frame: number): Label[] => {
   const placed: Label[] = [];
   for (const l of [...labels].sort((a, b) => b.dotY - a.dotY)) {
-    const w = pinWidth(l.text);
+    const w = pinWidth(l.text, l.icon);
     const x = Math.min(Math.max(l.dotX - w / 2, SAFE_LEFT), WIDTH - SAFE_X - w);
     let y = l.dotY - stem - PIN_H;
     for (let k = 0; k < 6; k++) {
@@ -93,6 +96,40 @@ const layoutPins = (labels: Omit<Label, "x" | "y">[], stem: number, frame: numbe
   );
   return placed;
 };
+
+// ---------- Marker glyphs (Lucide icons, ISC licence; the stele is ours) ----------
+const Stele: React.FC<{ x: number; y: number; size: number; color: string }> = ({ x, y, size, color }) => (
+  <svg x={x} y={y} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M6 22 V7 Q6 2 12 2 Q18 2 18 7 V22 Z" />
+    <path d="M12 5 V10 M9.5 7.5 H14.5" />
+    <path d="M9 13 H15 M9 16 H15 M9 19 H15" strokeOpacity={0.7} />
+  </svg>
+);
+const GLYPH: Record<MarkerIcon, React.FC<{ x: number; y: number; width: number; height: number; color: string; strokeWidth: number }>> = {
+  church: Church,
+  flame: Flame,
+  crown: Crown,
+  cross: Cross,
+  coin: Coins,
+  scroll: ScrollText,
+  ship: Ship,
+  chain: Link,
+  people: Users,
+  temple: Landmark,
+  sword: Sword,
+  dove: Bird,
+  walk: Footprints,
+  book: BookOpen,
+  stele: ({ x, y, width, color }) => <Stele x={x} y={y} size={width} color={color} />,
+  letter: Mail,
+  water: Droplets,
+};
+const Glyph: React.FC<{ icon: MarkerIcon; cx: number; cy: number; size: number; color?: string }> = ({ icon, cx, cy, size, color = "#ffffff" }) => {
+  const G = GLYPH[icon];
+  return <G x={cx - size / 2} y={cy - size / 2} width={size} height={size} color={color} strokeWidth={2.3} />;
+};
+// a marker pops in (10 frames, overshoot under 10%) and settles
+const popAt = (frame: number, from: number) => interpolate(frame, [from, from + 7, from + 11], [0.55, 1.08, 1], clamp);
 
 // Space: a fixed starfield (deterministic), seen only when the whole Earth is in view; it drifts
 // a little against the globe's turn so space has depth
@@ -172,7 +209,7 @@ export const MapLayer: React.FC = () => {
     if (frame < p.from || frame > p.to || !visible(p.at)) return;
     const xy = projection(p.at);
     if (!xy) return;
-    candidates.push({ key: `pin-${i}`, dotX: xy[0], dotY: xy[1], w: 0, text: p.name, opacity: fadeWin(frame, p.from, p.to, 8, 9) });
+    candidates.push({ key: `pin-${i}`, dotX: xy[0], dotY: xy[1], w: 0, text: p.name, opacity: fadeWin(frame, p.from, p.to, 8, 9), icon: p.icon, color: p.color, from: p.from });
   });
   const pins = layoutPins(candidates, stem, frame);
 
@@ -199,6 +236,10 @@ export const MapLayer: React.FC = () => {
           <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation={6} />
           </filter>
+          <radialGradient id="mg-head" cx="0.35" cy="0.3" r="0.85">
+            <stop offset="0" stopColor="#7fe9ff" />
+            <stop offset="1" stopColor="#0d7fb0" />
+          </radialGradient>
         </defs>
         <path d={path(GRATICULE) ?? ""} fill="none" stroke="#ffffff" strokeOpacity={0.05} strokeWidth={1} />
 
@@ -227,7 +268,7 @@ export const MapLayer: React.FC = () => {
                 const lo = fadeWin(frame, l.from, l.to, 10, 9);
                 const lxy = lo > 0 && visible(l.at) ? projection(l.at) : null;
                 return lxy ? (
-                  <text key={k} x={lxy[0]} y={lxy[1]} textAnchor="middle" fill="#ffffff" fillOpacity={0.85 * lo} stroke={C.ink} strokeOpacity={0.6 * lo} strokeWidth={5} paintOrder="stroke" fontFamily={display} fontWeight={500} fontSize={22} letterSpacing={4}>
+                  <text key={k} x={lxy[0]} y={lxy[1]} textAnchor="middle" fill="#ffffff" fillOpacity={0.85 * lo} stroke={C.ink} strokeOpacity={0.6 * lo} strokeWidth={5} paintOrder="stroke" fontFamily={display} fontWeight={700} fontSize={22} letterSpacing={4}>
                     {o.label}
                   </text>
                 ) : null;
@@ -271,7 +312,7 @@ export const MapLayer: React.FC = () => {
             <g key={`lift-${i}`}>
               <LiftedRegion id={`${l.region}-${i}`} d={d} cx={cx} cy={cy} color={l.color} lift={lift} warm={!!l.warm} show={1} />
               {lxy ? (
-                <text x={lxy[0]} y={lxy[1] - REGION_RISE * lift} textAnchor="middle" fill="#ffffff" fillOpacity={0.9 * Math.min(1, lift * 1.5)} stroke={C.ink} strokeOpacity={0.6} strokeWidth={5} paintOrder="stroke" fontFamily={display} fontWeight={500} fontSize={28} letterSpacing={6}>
+                <text x={lxy[0]} y={lxy[1] - REGION_RISE * lift} textAnchor="middle" fill="#ffffff" fillOpacity={0.9 * Math.min(1, lift * 1.5)} stroke={C.ink} strokeOpacity={0.6} strokeWidth={5} paintOrder="stroke" fontFamily={display} fontWeight={800} fontSize={28} letterSpacing={5}>
                   {l.label}
                 </text>
               ) : null}
@@ -327,7 +368,19 @@ export const MapLayer: React.FC = () => {
           const t = interpolate(frame, [r.from, r.from + r.dur], [0, 1], { ...clamp, easing: (x) => x });
           const op = interpolate(frame, [r.to, r.to + 16], [1, 0], clamp);
           const current = frame < r.from + r.dur + 20;
-          return routeLegs(r, t).map((leg, k) => {
+          const legs = routeLegs(r, t);
+          const lastLeg = legs[legs.length - 1];
+          const drawing = t > 0 && t < 1 && lastLeg;
+          const headAt = drawing ? (geoInterpolate(lastLeg.a, lastLeg.b)(lastLeg.u) as LonLat) : null;
+          const headXY = headAt && visible(headAt) ? projection(headAt) : null;
+          const head = headXY ? (
+            <g key={`${r.id}-head`}>
+              <circle cx={headXY[0]} cy={headXY[1] - 26} r={17} fill={`url(#mg-head)`} stroke="#ffffff" strokeWidth={2} />
+              <Glyph icon={lastLeg.mode === "sea" ? "ship" : "walk"} cx={headXY[0]} cy={headXY[1] - 26} size={18} />
+              <line x1={headXY[0]} y1={headXY[1] - 9} x2={headXY[0]} y2={headXY[1]} stroke="#ffffff" strokeWidth={1.5} />
+            </g>
+          ) : null;
+          return [...legs.map((leg, k) => {
             const walk = leg.mode === "land";
             let u = leg.u;
             if (walk && u < 1) {
@@ -346,7 +399,7 @@ export const MapLayer: React.FC = () => {
                 <path d={d} fill="none" stroke={r.color} strokeOpacity={approx ? 0.85 : 1} strokeWidth={(approx ? 3.4 : current ? 4.2 : 3.4) * w} strokeLinecap="round" strokeDasharray={dash} />
               </g>
             );
-          });
+          }), head];
         })}
 
         {/* church dots (Pliny's towns, villages and farms) */}
@@ -385,18 +438,42 @@ export const MapLayer: React.FC = () => {
           return xy ? <Fire key={`fire-${i}`} x={xy[0]} y={xy[1]} frame={frame} from={f.from} to={f.to} /> : null;
         })}
 
-        {/* pins: a gold dot on the ground and a stem up to a compact pill */}
-        {pins.map((l) => (
-          <g key={l.key} opacity={l.opacity}>
-            <ellipse cx={l.dotX} cy={l.dotY} rx={7} ry={7 * squash} fill={GOLD} stroke="#fff6dc" strokeWidth={2.2} />
-            <line x1={l.dotX} y1={l.dotY - 4} x2={l.dotX} y2={l.y + PIN_H} stroke={C.ink} strokeOpacity={0.35} strokeWidth={3.5} />
-            <line x1={l.dotX} y1={l.dotY - 4} x2={l.dotX} y2={l.y + PIN_H} stroke="#ffe7ad" strokeWidth={1.5} />
-            <rect x={l.x} y={l.y} width={l.w} height={PIN_H} rx={PIN_H / 2} fill={C.navy} fillOpacity={0.78} stroke={GOLD} strokeOpacity={0.55} strokeWidth={1.2} />
-            <text x={l.x + l.w / 2} y={l.y + PIN_H / 2 + 8.8} textAnchor="middle" fill="#ffffff" fontFamily={display} fontWeight={600} fontSize={PIN_SIZE} letterSpacing={1}>
-              {l.text}
-            </text>
-          </g>
-        ))}
+        {/* markers: a glowing dot on the ground, a stem, and a pill with the icon medallion at its left */}
+        <defs>
+          {[...new Set(pins.map((l) => l.color ?? GOLD))].map((c) => (
+            <radialGradient key={c} id={`mg-${c.slice(1)}`} cx="0.35" cy="0.3" r="0.85">
+              <stop offset="0" stopColor={tint(c, 0.45)} />
+              <stop offset="0.6" stopColor={c} />
+              <stop offset="1" stopColor={shade(c, 0.6)} />
+            </radialGradient>
+          ))}
+        </defs>
+        {pins.map((l) => {
+          const c = l.color ?? GOLD;
+          const pop = popAt(frame, l.from);
+          const mx = l.x + MEDAL / 2;
+          const my = l.y + PIN_H / 2;
+          const textX = l.icon ? l.x + MEDAL + (l.w - MEDAL) / 2 - 2 : l.x + l.w / 2;
+          return (
+            <g key={l.key} opacity={l.opacity} transform={`translate(${l.dotX} ${l.dotY}) scale(${pop}) translate(${-l.dotX} ${-l.dotY})`}>
+              <ellipse cx={l.dotX} cy={l.dotY} rx={16} ry={16 * squash} fill={c} opacity={0.35} filter="url(#softGlow)" />
+              <ellipse cx={l.dotX} cy={l.dotY} rx={7} ry={7 * squash} fill={c} stroke="#ffffff" strokeWidth={2.2} />
+              <line x1={l.dotX} y1={l.dotY - 4} x2={l.dotX} y2={l.y + PIN_H} stroke={C.ink} strokeOpacity={0.35} strokeWidth={3.5} />
+              <line x1={l.dotX} y1={l.dotY - 4} x2={l.dotX} y2={l.y + PIN_H} stroke={tint(c, 0.5)} strokeWidth={1.6} />
+              <rect x={l.x} y={l.y + 4} width={l.w} height={PIN_H} rx={PIN_H / 2} fill="#000" opacity={0.35} filter="url(#softGlow)" />
+              <rect x={l.x} y={l.y} width={l.w} height={PIN_H} rx={PIN_H / 2} fill={C.navy} fillOpacity={0.88} stroke={c} strokeOpacity={0.85} strokeWidth={1.6} />
+              {l.icon ? (
+                <>
+                  <circle cx={mx} cy={my} r={MEDAL / 2 + 1} fill={`url(#mg-${c.slice(1)})`} stroke="#ffffff" strokeOpacity={0.9} strokeWidth={2} />
+                  <Glyph icon={l.icon} cx={mx} cy={my} size={24} />
+                </>
+              ) : null}
+              <text x={textX} y={l.y + PIN_H / 2 + 7.5} textAnchor="middle" fill="#ffffff" fontFamily={ui} fontWeight={800} fontSize={PIN_SIZE} letterSpacing={0.8}>
+                {l.text}
+              </text>
+            </g>
+          );
+        })}
 
         {/* pills placed on the map (a measured distance) */}
         {MAP_PILLS.map((p, i) => {
@@ -409,11 +486,11 @@ export const MapLayer: React.FC = () => {
           return (
             <g key={`mp-${i}`} opacity={op} transform={`translate(${xy[0] - w / 2} ${xy[1] - 40 + rise})`}>
               <rect width={w} height={p.sub ? 80 : 56} rx={14} fill={C.navy} fillOpacity={0.88} stroke={GOLD} strokeOpacity={0.7} strokeWidth={1.5} />
-              <text x={w / 2} y={42} textAnchor="middle" fill={GOLD} fontFamily={display} fontWeight={600} fontSize={38} letterSpacing={1}>
+              <text x={w / 2} y={42} textAnchor="middle" fill={GOLD} fontFamily={ui} fontWeight={800} fontSize={36} letterSpacing={0.5}>
                 {p.text}
               </text>
               {p.sub ? (
-                <text x={w / 2} y={66} textAnchor="middle" fill="#ffffff" fillOpacity={0.75} fontFamily={display} fontWeight={500} fontSize={17} letterSpacing={3}>
+                <text x={w / 2} y={66} textAnchor="middle" fill="#ffffff" fillOpacity={0.8} fontFamily={ui} fontWeight={700} fontSize={15} letterSpacing={2.5}>
                   {p.sub}
                 </text>
               ) : null}
@@ -487,11 +564,13 @@ const LiftedRegion: React.FC<{ id: string; d: string; cx: number; cy: number; co
             <path key={k} d={d} transform={`translate(0 ${k * lift})`} fill={shade(color, k === 1 ? 0.62 : 0.34)} fillOpacity={0.92} />
           ))}
         </g>
-        <path d={d} fill={shade(color, 0.6)} fillOpacity={0.55} style={{ mixBlendMode: "multiply" }} />
-        <path d={d} fill={color} fillOpacity={0.5} />
+        {/* a bright, luminous face: the colour itself, lit from above */}
+        <path d={d} fill={color} fillOpacity={0.62} />
+        <path d={d} fill={tint(color, 0.45)} fillOpacity={0.18} style={{ mixBlendMode: "screen" }} />
         <path d={d} fill={`url(#rl-sheen-${key})`} />
         {warm ? <path d={d} fill="none" stroke="#ffc93c" strokeWidth={12} strokeOpacity={0.55} strokeLinejoin="round" filter={`url(#rl-glow-${key})`} /> : null}
-        <path d={d} fill="none" stroke={tint(color, 0.35)} strokeWidth={7} strokeOpacity={0.7} strokeLinejoin="round" filter={`url(#rl-glow-${key})`} />
+        <path d={d} fill="none" stroke={color} strokeWidth={14} strokeOpacity={0.55} strokeLinejoin="round" filter={`url(#rl-glow-${key})`} />
+        <path d={d} fill="none" stroke={tint(color, 0.35)} strokeWidth={7} strokeOpacity={0.8} strokeLinejoin="round" filter={`url(#rl-glow-${key})`} />
         <path d={d} fill="none" stroke={tint(color, 0.7)} strokeWidth={2.2} strokeOpacity={0.95} strokeLinejoin="round" />
       </g>
     </g>

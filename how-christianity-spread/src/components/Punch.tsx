@@ -1,6 +1,6 @@
 import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
-import { body, display } from "../fonts";
+import { body, display, ui } from "../fonts";
 import { PUNCHES, Punch, STATS, Stat } from "../scenes";
 import { GOLD } from "../timeline";
 
@@ -35,7 +35,7 @@ const PunchBlock: React.FC<{ p: Punch; frame: number }> = ({ p, frame }) => {
           <div key={li} style={{ display: "flex", justifyContent: "center", gap: size * 0.28, lineHeight: 1.02 }}>
             {line.map((w, wi) => {
               const t = interpolate(frame, [w.f, w.f + 7], [0, 1], { ...clamp, easing: land });
-              if (t <= 0) return <span key={wi} style={{ visibility: "hidden", fontFamily: display, fontWeight: 700, fontSize: size }}>{w.text}</span>;
+              if (t <= 0) return <span key={wi} style={{ visibility: "hidden", fontFamily: display, fontWeight: 800, fontSize: size, letterSpacing: size * 0.02 }}>{w.text}</span>;
               const flash = interpolate(frame, [w.f + 2, w.f + 12], [1, 0], clamp);
               const color = w.color ?? "#ffffff";
               return (
@@ -44,7 +44,7 @@ const PunchBlock: React.FC<{ p: Punch; frame: number }> = ({ p, frame }) => {
                   style={{
                     display: "inline-block",
                     fontFamily: display,
-                    fontWeight: 700,
+                    fontWeight: 800,
                     fontSize: size,
                     letterSpacing: size * 0.02,
                     color,
@@ -81,12 +81,13 @@ const StatBlock: React.FC<{ st: Stat; frame: number }> = ({ st, frame }) => {
   const pop = 1 + 0.06 * Math.sin(Math.PI * done);
   return (
     <div style={{ position: "absolute", left: 72, top: 300, width: 760, opacity: op }}>
-      <div style={{ fontFamily: display, fontWeight: 500, fontSize: 30, letterSpacing: 9, color: "rgba(255,255,255,0.8)" }}>{st.label}</div>
+      <div style={{ fontFamily: display, fontWeight: 700, fontSize: 30, letterSpacing: 8, color: "rgba(255,255,255,0.85)" }}>{st.label}</div>
       <div
         style={{
-          fontFamily: display,
-          fontWeight: 700,
-          fontSize: 132,
+          fontFamily: ui,
+          fontWeight: 800,
+          fontSize: 124,
+          letterSpacing: -2,
           lineHeight: 1.05,
           color: GOLD,
           fontVariantNumeric: "tabular-nums",
@@ -103,7 +104,7 @@ const StatBlock: React.FC<{ st: Stat; frame: number }> = ({ st, frame }) => {
           <Person key={k} lit={k < st.ratio ? 1 : 0} on={interpolate(frame, [st.ratioAt + k * 2, st.ratioAt + k * 2 + 8], [0, 1], clamp)} />
         ))}
       </div>
-      <div style={{ fontFamily: display, fontWeight: 500, fontSize: 28, letterSpacing: 4, color: "#ffffff", marginTop: 16, opacity: interpolate(frame, [st.ratioAt + 14, st.ratioAt + 26], [0, 1], clamp) }}>
+      <div style={{ fontFamily: ui, fontWeight: 800, fontSize: 26, letterSpacing: 3, color: "#ffffff", marginTop: 16, opacity: interpolate(frame, [st.ratioAt + 14, st.ratioAt + 26], [0, 1], clamp) }}>
         {st.ratioText}
       </div>
     </div>

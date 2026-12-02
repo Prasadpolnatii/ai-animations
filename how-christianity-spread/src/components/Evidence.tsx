@@ -1,6 +1,6 @@
 import React from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { body, display } from "../fonts";
+import { body, display, ui } from "../fonts";
 import { EVIDENCE, Evidence as EvidenceT, Mark, Plate } from "../scenes";
 import { GOLD, HEIGHT, WIDTH } from "../timeline";
 import { Chip } from "./Overlays";
@@ -52,7 +52,7 @@ const MarkView: React.FC<{ m: Mark; frame: number; x: number; y: number; W: numb
   const Y = (v: number) => y + v * H;
   const la = m.labelAt ?? m.at;
   const label = m.label ? (
-    <text x={X(la[0])} y={Y(la[1])} textAnchor="middle" fill="#ffffff" fillOpacity={lab} stroke="#05060b" strokeOpacity={0.75 * lab} strokeWidth={7} paintOrder="stroke" fontFamily={display} fontWeight={600} fontSize={32} letterSpacing={4}>
+    <text x={X(la[0])} y={Y(la[1])} textAnchor="middle" fill="#ffffff" fillOpacity={lab} stroke="#05060b" strokeOpacity={0.75 * lab} strokeWidth={7} paintOrder="stroke" fontFamily={ui} fontWeight={800} fontSize={26} letterSpacing={3}>
       {m.label}
     </text>
   ) : null;
@@ -117,7 +117,7 @@ const EvidenceView: React.FC<{ e: EvidenceT; frame: number }> = ({ e, frame }) =
       {/* vignette and a floor shade for the lower third */}
       <div style={{ position: "absolute", inset: 0, opacity: bg, background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)" }} />
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 340, opacity: bg, background: "linear-gradient(to top, rgba(4,5,9,0.92), rgba(4,5,9,0))" }} />
-      <div style={{ position: "absolute", left: 64, bottom: 96, opacity: ltOp, transform: `translateY(${(1 - lt) * 40}px)`, display: "flex", gap: 22 }}>
+      <div style={{ position: "absolute", left: 64, bottom: 132, opacity: ltOp, transform: `translateY(${(1 - lt) * 40}px)`, display: "flex", gap: 22 }}>
         <div style={{ width: 5, background: GOLD, borderRadius: 3 }} />
         <div>
           <div style={{ marginBottom: 10 }}>
@@ -125,11 +125,11 @@ const EvidenceView: React.FC<{ e: EvidenceT; frame: number }> = ({ e, frame }) =
               <Chip key={t} tag={t} />
             ))}
           </div>
-          <div style={{ fontFamily: display, fontWeight: 600, fontSize: 64, letterSpacing: 2, color: "#ffffff", lineHeight: 1.05, textShadow: "0 4px 18px rgba(0,0,0,0.8)" }}>{e.title}</div>
+          <div style={{ fontFamily: display, fontWeight: 700, fontSize: 56, letterSpacing: 2, color: "#ffffff", lineHeight: 1.05, textShadow: "0 4px 18px rgba(0,0,0,0.8)" }}>{e.title}</div>
           <div style={{ fontFamily: body, fontSize: 24, color: "rgba(255,255,255,0.8)", marginTop: 8 }}>{e.source}</div>
         </div>
       </div>
-      <div style={{ position: "absolute", right: 64, bottom: 92, opacity: 0.7 * ltOp, fontFamily: body, fontSize: 15, color: "#ffffff", textAlign: "right", textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}>{credit}</div>
+      <div style={{ position: "absolute", right: 64, bottom: 100, opacity: 0.7 * ltOp, fontFamily: body, fontSize: 15, color: "#ffffff", textAlign: "right", textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}>{credit}</div>
     </div>
   );
 };

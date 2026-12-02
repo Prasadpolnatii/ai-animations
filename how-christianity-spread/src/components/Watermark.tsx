@@ -1,5 +1,5 @@
 import React from "react";
-import { display } from "../fonts";
+import { ui } from "../fonts";
 
 // Channel watermark, bottom right, for the whole video: in the clear dark band below the globe
 // (the globe fades out by y = 1780), so it never sits on the map.
@@ -13,9 +13,9 @@ export const Watermark: React.FC = () => (
       position: "absolute",
       right: RIGHT,
       bottom: BOTTOM,
-      fontFamily: display,
-      fontWeight: 500,
-      fontSize: 28,
+      fontFamily: ui,
+      fontWeight: 700,
+      fontSize: 26,
       letterSpacing: 1.5,
       color: "#fff6e4",
       opacity: 0.6,
