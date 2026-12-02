@@ -51,6 +51,20 @@ export const P = {
   amastris: [32.38, 41.75],
   sinope: [35.15, 42.03],
   amisus: [36.33, 41.29],
+  // the cold open's burst: where the film's journey goes (each is a place the film visits)
+  canterbury: [1.08, 51.28],
+  iceland: [-21.13, 64.26], // Thingvellir, the Althing
+  kyiv: [30.52, 50.45],
+  serampore: [88.34, 22.75],
+  kagoshima: [130.56, 31.6],
+  manila: [120.98, 14.6],
+  seoul: [126.98, 37.57],
+  tenochtitlan: [-99.13, 19.43],
+  cajamarca: [-78.5, -7.16],
+  roxbury: [-71.09, 42.33], // John Eliot's Massachusett Bible
+  tahiti: [-149.57, -17.53],
+  bayofislands: [174.1, -35.25], // New Zealand, 1814
+  victoriafalls: [25.86, -17.92],
 } satisfies Record<string, LonLat>;
 export type Stop = keyof typeof P;
 export const at = (s: Stop) => P[s] as LonLat;

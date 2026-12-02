@@ -3,7 +3,7 @@
 import { geoBounds, geoContains, geoDistance } from "d3-geo";
 import paulRoute from "./paul-route.json";
 import { C, LonLat, Mode, PAUL_COLORS, REGION, Stop, View, at } from "./data";
-import { FPS, cue, lineEnd, lineStart, setCameraKeys, CamKey } from "./timeline";
+import { CHAPTERS, FPS, cue, lineEnd, lineStart, setCameraKeys, CamKey } from "./timeline";
 import { TiltWindow, setTiltWindows } from "./tilt";
 
 export type Tag = "SCRIPTURE" | "HISTORY" | "ARCHAEOLOGY";
@@ -16,13 +16,21 @@ export type Route = { id: string; pts: Pt[]; color: string; from: number; dur: n
 export type Pin = { name: string; at: LonLat; from: number; to: number };
 export type Dot = { at: LonLat; from: number; to: number; size?: number };
 export type Pulse = { at: LonLat; from: number; color: string; rings?: number };
-export type Arc = { a: LonLat; b: LonLat; from: number; to: number; color: string; thin?: boolean; dur?: number };
+export type Arc = { a: LonLat; b: LonLat; from: number; to: number; color: string; thin?: boolean; burst?: boolean; dur?: number };
 export type Caption = { from: number; to: number; tags: Tag[]; title: string; source: string; icon?: IconName };
 export type Hero = { id: "pentecost" | "paul" | "dura" | "ezana"; from: number; to: number; tags: Tag[]; title: string; source: string };
 export type YearKey = { f: number; value: number; label: string; roll?: boolean };
 export type Glow = { from: number; to: number; fadeIn: number; fadeOut: number };
 export type Pill = { from: number; to: number; text: string; sub?: string; at: LonLat };
 export type Sfx = { file: string; f: number; volume: number };
+// Kinetic headline words (the hook lines): each word slams in on the frame it is spoken.
+// y: the block's vertical centre (px); size: font size; dim: how much the map darkens behind it.
+export type PunchWord = { text: string; f: number; color?: string };
+export type Punch = { from: number; to: number; lines: PunchWord[][]; y?: number; size?: number; dim?: number };
+// A city on fire (Rome, AD 64): a flickering glow and embers rising off the map
+export type Fire = { at: LonLat; from: number; to: number };
+// The big number of the cold open: a counter that rolls up, then the "3 in 10" row
+export type Stat = { from: number; to: number; rollFrom: number; rollTo: number; value: number; label: string; source: string; ratioAt: number; ratio: number; ratioText: string };
 // A cinematic shot (SHOTS.md): a Veo clip (public/footage, muted, cropped 1.07x to remove the Veo mark)
 // or one of our 3D renders, over the map. srcStart: seconds into the source; rate: playback speed.
 export type Clip = { id: string; file: string; from: number; to: number; srcStart: number; rate?: number; zoom?: number };
@@ -35,8 +43,8 @@ const toPts = (stops: (Stop | LonLat)[], mode: Mode = "land"): Pt[] =>
   });
 
 // ---------- Views ----------
-const SPACE: View = { lon: 18, lat: 24, radius: 300 };
-const SPACE_TURNED: View = { lon: 28, lat: 27, radius: 315 };
+const SPACE: View = { lon: 18, lat: 24, radius: 400 };
+const SPACE_TURNED: View = { lon: 28, lat: 27, radius: 410 };
 // the four mysteries of the cold open, each a quick whip of the globe
 const TEASE = (p: LonLat): View => ({ lon: p[0], lat: p[1], radius: 950 });
 const LEVANT_WIDE: View = { lon: 35.0, lat: 31.9, radius: 2600 };
@@ -55,12 +63,15 @@ const S6 = lineStart("S6");
 const S7 = lineStart("S7");
 
 const cams: CamKey[] = [
-  // the opening: a small, far Earth turning; it pushes in onto Jerusalem as "one city" is spoken,
-  // then pulls back to the whole world for "Today, 2.3 billion"
-  { f: 0, v: { lon: -8, lat: 14, radius: 205 } },
-  { f: cue("S1", "one", 1, 0.4), v: { lon: 35.2, lat: 31.8, radius: 540 } },
-  { f: cue("S1", "impossible", 1, 1.2), v: { lon: 34.6, lat: 31.2, radius: 600 } },
-  { f: cue("S1", "today", 1, 0.4), v: SPACE },
+  // the hook: we open already on the ground, tilted over Jerusalem in the dark ("A man executed by
+  // Rome"), push in to the one city, then rocket out to space as the promise's routes burst across
+  // the world, and land on the whole Earth for "Today, 2.3 billion"
+  { f: 0, v: { lon: 35.0, lat: 31.2, radius: 7200 } },
+  { f: cue("S1", "one", 1, 0.1), v: { lon: 35.22, lat: 31.74, radius: 12500 } },
+  { f: cue("S1", "promise", 1, -0.1), v: { lon: 35.22, lat: 31.77, radius: 13200 } },
+  { f: cue("S1", "impossible", 1, 0.8), v: { lon: 31, lat: 29, radius: 470 } },
+  { f: cue("S1", "today", 1, 0.2), v: { lon: 27, lat: 26, radius: 440 } },
+  { f: lineEnd("S1"), v: { lon: 21, lat: 24, radius: 420 } },
   { f: cue("S2", "world", 1, 0.2), v: { ...SPACE, lon: 23 } },
   { f: cue("S2", "former", 1, -0.6), v: SPACE_TURNED },
   { f: cue("S2", "former", 1, 0.3), v: TEASE(at("ireland")) },
@@ -86,6 +97,8 @@ const cams: CamKey[] = [
 ];
 
 const tilts: TiltWindow[] = [
+  // already tilted on the first frame (the window starts a ramp earlier), out as the camera rockets up
+  { from: -48, to: cue("S1", "promise", 1, -0.3), yaw: [-9, 3], zoom: [1.14, 1.2] },
   { from: S3 - s(0.6), to: lineEnd("S3") - s(1.2), yaw: [-6, 5], zoom: [1.12, 1.16] },
   { from: cue("S7", "governor"), to: lineEnd("S7") + s(1.0), yaw: [5, -4], zoom: [1.08, 1.12] },
 ];
@@ -94,6 +107,8 @@ const tilts: TiltWindow[] = [
 export const GLOWS: Glow[] = [{ from: cue("S1", "today", 1, -0.3), to: cue("S2", "former", 1, 0.2), fadeIn: s(1.2), fadeOut: s(0.8) }];
 
 export const OVERLAYS: Overlay[] = [
+  // the hook: "executed by Rome": the empire's red washes over the land
+  { region: "RomanEmpire", color: C.rome, from: cue("S1", "rome", 1, -0.25), to: cue("S1", "small", 1, 0.3), fill: 0.34 },
   {
     region: "RomanEmpire",
     color: C.rome,
@@ -220,8 +235,7 @@ export const MAP_PILLS: Pill[] = [
 ];
 
 export const CAPTIONS: Caption[] = [
-  { from: cue("S1", "today", 1, 0.2), to: S2 + s(0.2), tags: ["HISTORY"], title: "2.3 BILLION CHRISTIANS · 2020", source: "Pew Research Center (2025): 28.8% of the world", icon: "cross" },
-  { from: S3 + s(0.2), to: lineEnd("S3") + s(0.1), tags: ["SCRIPTURE", "HISTORY"], title: "THE CRUCIFIXION · c. AD 30", source: "The Gospels · Tacitus, Annals 15.44", icon: "cross" },
+  { from: cue("S3", "around", 1, 0.2), to: lineEnd("S3") + s(0.1), tags: ["SCRIPTURE", "HISTORY"], title: "THE CRUCIFIXION · c. AD 30", source: "The Gospels · Tacitus, Annals 15.44", icon: "cross" },
   { from: S5 + s(0.2), to: lineEnd("S5") + s(0.2), tags: ["SCRIPTURE"], title: "THE CIRCLE WIDENS", source: "Acts 8:5–8, 8:26–39, 11:26 · the queen of Kush (Meroë)", icon: "water" },
   { from: cue("S7", "around"), to: lineEnd("S7") + s(0.5), tags: ["HISTORY"], title: "PLINY THE YOUNGER · c. AD 112", source: "Letters 10.96, to the emperor Trajan", icon: "letter" },
 ];
@@ -247,7 +261,7 @@ export const YEARS: YearKey[] = [
   { f: cue("S7", "112"), value: 112, label: "c. AD 112", roll: true },
 ];
 // "est. Christians" is shown only where Pew gives a figure (1910 and 2020): here, today
-export const EST = [{ from: cue("S1", "today", 1, -0.2), to: cue("S2", "took", 1, -0.4), text: "est. 2.3 billion · Pew" }];
+export const EST = [{ from: S2 + s(0.4), to: cue("S2", "took", 1, -0.4), text: "est. 2.3 billion · Pew" }];
 
 export const SFX: Sfx[] = [
   { file: "sfx/flight-1", f: cue("S2", "former", 1, -0.5), volume: 0.12 },
@@ -264,6 +278,108 @@ export const SFX: Sfx[] = [
   { file: "sfx/flight-2", f: cue("S7", "governor", 1, -1.4), volume: 0.13 },
   { file: "sfx/bloom-minor", f: cue("S7", "towns", 1, -0.3), volume: 0.12 },
 ];
+
+// ---------- The hook (S1): the first 17 seconds ----------
+// No slow globe: every phrase gets a picture. "A man executed by Rome" over a dark, tilted Jerusalem
+// as Rome's red washes over it; "a small group of followers in one city": about 120 lights (Acts
+// 1:15) in Jerusalem; "a promise that sounded impossible": the camera rockets out to space as gold
+// lines burst from Jerusalem to the places this film will go; "Today, 2.3 billion": the counter.
+export const PUNCHES: Punch[] = [
+  {
+    from: cue("S1", "a", 1, -0.1),
+    to: cue("S1", "small", 1, -0.35),
+    size: 150,
+    dim: 0.5,
+    lines: [
+      [{ text: "A MAN", f: cue("S1", "man", 1, -0.05) }],
+      [
+        { text: "EXECUTED", f: cue("S1", "executed", 1, -0.05) },
+        { text: "BY", f: cue("S1", "by", 1, -0.05) },
+        { text: "ROME", f: cue("S1", "rome", 1, -0.05), color: "#ff6a55" },
+      ],
+    ],
+  },
+  {
+    from: cue("S1", "small", 1, -0.1),
+    to: cue("S1", "and", 1, -0.1),
+    y: 860,
+    size: 92,
+    dim: 0.2,
+    lines: [
+      [
+        { text: "A SMALL GROUP", f: cue("S1", "small", 1, -0.05) },
+        { text: "·", f: cue("S1", "one", 1, -0.1), color: "#ffc93c" },
+        { text: "ONE CITY", f: cue("S1", "one", 1, -0.05), color: "#ffc93c" },
+      ],
+    ],
+  },
+  {
+    from: cue("S1", "and", 1, -0.1),
+    to: cue("S1", "today", 1, -0.5),
+    y: 190,
+    size: 84,
+    lines: [
+      [
+        { text: "A PROMISE", f: cue("S1", "promise", 1, -0.05) },
+        { text: "THAT SOUNDED", f: cue("S1", "sounded", 1, -0.05) },
+      ],
+      [{ text: "IMPOSSIBLE", f: cue("S1", "impossible", 1, -0.05), color: "#ffc93c" }],
+    ],
+  },
+];
+export const STATS: Stat[] = [
+  {
+    from: cue("S1", "today", 1, -0.1),
+    to: S2 + s(0.5),
+    rollFrom: cue("S1", "today", 1, 0.1),
+    rollTo: cue("S1", "billion", 1, 0.2),
+    value: 2_300_000_000,
+    label: "CHRISTIANS TODAY",
+    source: "Pew Research Center (2025) · figures for 2020",
+    ratioAt: cue("S1", "three", 1, -0.1),
+    ratio: 3,
+    ratioText: "NEARLY 3 IN EVERY 10 PEOPLE · 28.8%",
+  },
+];
+export const HUD_IN = cue("S1", "today", 1, -0.3);
+
+// About 120 believers in Jerusalem (Acts 1:15): lights within a few km of the city (illustrative)
+const SEED = (() => {
+  const r = rng(120);
+  return Array.from({ length: 120 }, () => {
+    const a = r() * Math.PI * 2;
+    const d = Math.sqrt(r()) * 0.07;
+    return [at("jerusalem")[0] + Math.cos(a) * d * 1.18, at("jerusalem")[1] + Math.sin(a) * d] as LonLat;
+  });
+})();
+DOTS.push(...SEED.map((p, i) => ({ at: p, from: cue("S1", "small", 1, -0.1) + Math.round(i * 0.42), to: cue("S1", "impossible", 1, 0.2), size: 1.9 })));
+MAP_PILLS.push({ from: cue("S1", "followers", 1, -0.1), to: cue("S1", "promise", 1, 0.1), text: "ABOUT 120", sub: "ACTS 1:15", at: [35.23, 31.93] });
+
+// The promise: gold lines burst from Jerusalem to the places the film will go (the routes are
+// illustrative: straight great-circle lines, not the journeys)
+const BURST: Stop[] = ["rome", "ireland", "canterbury", "iceland", "kyiv", "aksum", "kongo", "victoriafalls", "serampore", "xian", "seoul", "kagoshima", "manila", "tenochtitlan", "cajamarca", "roxbury", "tahiti", "bayofislands"];
+const BURST_FROM = cue("S1", "promise", 1, -0.1);
+ARCS.push(
+  ...BURST.map((stop, i) => ({
+    a: at("jerusalem"),
+    b: at(stop),
+    from: BURST_FROM + Math.round(i * 2.2),
+    to: cue("S1", "today", 1, 1.4),
+    color: C.gold,
+    burst: true,
+    dur: 34 + (i % 4) * 6,
+  })),
+);
+PULSES.push({ at: at("jerusalem"), from: BURST_FROM, color: C.gold, rings: 3 });
+SFX.push(
+  { file: "sfx/boom-2", f: 0, volume: 0.16 },
+  { file: "sfx/boom-3", f: cue("S1", "rome", 1, -0.08), volume: 0.13 },
+  { file: "sfx/bloom-minor", f: cue("S1", "one", 1, -0.1), volume: 0.12 },
+  { file: "sfx/rise", f: cue("S1", "and", 1, -0.5), volume: 0.16 },
+  { file: "sfx/dive-whoosh", f: BURST_FROM - 2, volume: 0.2 },
+  { file: "sfx/bloom-major", f: cue("S1", "today", 1, -0.2), volume: 0.15 },
+  { file: "sfx/light-gong", f: cue("S1", "billion", 1, 0.1), volume: 0.08 },
+);
 
 // ---------- The cinematic shots ----------
 export const CLIPS: Clip[] = [
@@ -496,6 +612,48 @@ SFX.push(
 // Perpetua's cell (shot 4): a lamp and a hand writing, held through "You can still read it"
 CLIPS.push({ id: "perpetua", file: "footage/04-perpetua.mp4", from: cue("S8", "perpetua", 1, -0.3), to: lineEnd("S8") + s(0.5), srcStart: 0.3 });
 SFX.push({ file: "sfx/fire", f: cue("S8", "perpetua", 1, -0.2), volume: 0.06 });
+
+// ---------- Chapter openings: the first seconds after each card hit hard ----------
+// The chapter's first line lands as a headline (it is the chapter's hook), with an impact.
+const RED = "#ff6a55";
+PUNCHES.push(
+  {
+    from: S3 - s(0.1),
+    to: cue("S3", "around", 1, 0.3),
+    y: 250,
+    size: 104,
+    dim: 0.3,
+    lines: [
+      [{ text: "IT BEGINS", f: cue("S3", "it", 1, -0.05) }, { text: "WITH", f: cue("S3", "with", 1, -0.05) }],
+      [{ text: "AN EXECUTION", f: cue("S3", "execution", 1, -0.1), color: RED }],
+    ],
+  },
+  {
+    from: S8 - s(0.1),
+    to: cue("S8", "in", 1, 0.25),
+    y: 250,
+    size: 104,
+    dim: 0.35,
+    lines: [
+      [{ text: "BEING A CHRISTIAN", f: cue("S8", "being", 1, -0.05) }],
+      [
+        { text: "COULD COST", f: cue("S8", "could", 1, -0.05) },
+        { text: "YOUR", f: cue("S8", "your", 1, -0.05) },
+        { text: "LIFE", f: cue("S8", "life", 1, -0.05), color: RED },
+      ],
+    ],
+  },
+);
+// Rome burns (AD 64; Tacitus, Annals 15.38-44)
+export const FIRES: Fire[] = [{ at: at("rome"), from: cue("S8", "great", 1, -0.3), to: cue("S8", "carthage", 1, -0.5) }];
+SFX.push(
+  { file: "sfx/boom-1", f: cue("S3", "execution", 1, -0.12), volume: 0.13 },
+  { file: "sfx/boom-3", f: cue("S8", "life", 1, -0.1), volume: 0.13 },
+);
+// every chapter card lands on a hit
+for (const ch of CHAPTERS) {
+  SFX.push({ file: "sfx/rise", f: ch.card - s(0.9), volume: 0.1 }, { file: "sfx/boom-2", f: ch.card + 3, volume: 0.15 });
+}
 
 setCameraKeys(cams);
 setTiltWindows(tilts);

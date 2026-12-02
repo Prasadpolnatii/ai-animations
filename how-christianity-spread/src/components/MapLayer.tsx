@@ -7,7 +7,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-50m.json";
 import { C, LonLat, REGION, View } from "../data";
 import { display } from "../fonts";
-import { ARCS, DOTS, GLOWS, LIFTS, MAP_PILLS, OVERLAYS, PINS, PULSES, ROUTES, Route } from "../scenes";
+import { ARCS, DOTS, FIRES, GLOWS, LIFTS, MAP_PILLS, OVERLAYS, PINS, PULSES, ROUTES, Route } from "../scenes";
 import { GOLD, HEIGHT, WIDE, WIDTH, viewAt } from "../timeline";
 import { FLAT, homography, stemFor, tiltAt, tiltProjection } from "../tilt";
 import shores from "../shores.json";
@@ -85,6 +85,58 @@ const layoutPins = (labels: Omit<Label, "x" | "y">[], stem: number, frame: numbe
   return placed;
 };
 
+// Space: a fixed starfield (deterministic), seen only when the whole Earth is in view; it drifts
+// a little against the globe's turn so space has depth
+const STARS = (() => {
+  let x = 7;
+  const r = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296);
+  return Array.from({ length: 340 }, () => ({ x: r() * 2400 - 240, y: r() * HEIGHT, s: 0.5 + r() * r() * 2.2, a: 0.25 + r() * 0.75, tw: r() * 6.28 }));
+})();
+const Stars: React.FC<{ frame: number; view: View }> = ({ frame, view }) => {
+  const show = interpolate(view.radius, [650, 1300], [1, 0], clamp);
+  if (show <= 0) return null;
+  const dx = -view.lon * 1.6;
+  return (
+    <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0, opacity: show }}>
+      {STARS.map((st, i) => (
+        <circle key={i} cx={(((st.x + dx) % 2400) + 2400) % 2400 - 240} cy={st.y} r={st.s} fill="#ffffff" opacity={st.a * (0.75 + 0.25 * Math.sin(frame / 14 + st.tw))} />
+      ))}
+    </svg>
+  );
+};
+
+// A city on fire: a flickering orange glow and embers that rise and fade
+const Fire: React.FC<{ x: number; y: number; frame: number; from: number; to: number }> = ({ x, y, frame, from, to }) => {
+  const op = interpolate(frame, [from, from + 18, to - 14, to], [0, 1, 1, 0], clamp);
+  if (op <= 0) return null;
+  const grow = interpolate(frame, [from, from + 40], [0.4, 1], clamp);
+  const flick = 0.85 + 0.15 * Math.sin(frame * 0.9) * Math.sin(frame * 0.37 + 1);
+  const R = 150 * grow;
+  return (
+    <g opacity={op}>
+      <defs>
+        <radialGradient id="fire-g">
+          <stop offset="0" stopColor="#fff1b0" stopOpacity={0.95} />
+          <stop offset="0.25" stopColor="#ffb13b" stopOpacity={0.8} />
+          <stop offset="0.6" stopColor="#ff5a1f" stopOpacity={0.35} />
+          <stop offset="1" stopColor="#ff3a10" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <circle cx={x} cy={y} r={R * 1.9 * flick} fill="url(#fire-g)" opacity={0.45} style={{ mixBlendMode: "screen" }} />
+      <circle cx={x} cy={y} r={R * 0.7 * flick} fill="url(#fire-g)" style={{ mixBlendMode: "screen" }} />
+      {Array.from({ length: 46 }, (_, k) => {
+        const seed = (k * 9301 + 49297) % 233280;
+        const life = 40 + (seed % 30);
+        const t = ((frame - from + (seed % life)) % life) / life;
+        const ang = ((seed % 360) * Math.PI) / 180;
+        const ex = x + Math.cos(ang) * R * 0.55 * ((seed % 100) / 100) + Math.sin(frame / 9 + k) * 6;
+        const ey = y + Math.sin(ang) * R * 0.25 - t * 150 * grow;
+        return <circle key={k} cx={ex} cy={ey} r={1.4 + ((seed >> 3) % 3) * 0.8} fill={t < 0.4 ? "#ffe08a" : "#ff7a2a"} opacity={(1 - t) * 0.9} />;
+      })}
+    </g>
+  );
+};
+
 const fadeWin = (frame: number, from: number, to: number, inF = 12, outF = 12) =>
   interpolate(frame, [from, from + inF, to - outF, to], [0, 1, 1, 0], clamp);
 
@@ -116,6 +168,7 @@ export const MapLayer: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", inset: 0 }}>
+      <Stars frame={frame} view={view} />
       <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
         <defs>
           <radialGradient id="halo">
@@ -218,6 +271,22 @@ export const MapLayer: React.FC = () => {
           const op = fadeWin(frame, a.from, a.to, 6, 12);
           if (t <= 0 || op <= 0) return null;
           const d = path(arcLine(a.a, a.b, t)) ?? "";
+          if (a.burst) {
+            // the cold open's burst: a bright line with a glow and a white-hot head
+            const head = t < 1 && visible(arcPoint(a.a, a.b, t)) ? projection(arcPoint(a.a, a.b, t)) : null;
+            const end = t >= 1 && visible(a.b) ? projection(a.b) : null;
+            const land = interpolate(frame, [a.from + (a.dur ?? 22), a.from + (a.dur ?? 22) + 14], [0, 1], clamp);
+            return (
+              <g key={`arc-${i}`} opacity={op}>
+                <path d={d} fill="none" stroke={a.color} strokeOpacity={0.35} strokeWidth={7} strokeLinecap="round" filter="url(#softGlow)" />
+                <path d={d} fill="none" stroke="#ffe6a0" strokeOpacity={0.95} strokeWidth={2.2} strokeLinecap="round" />
+                {head ? <circle cx={head[0]} cy={head[1]} r={4.5} fill="#ffffff" /> : null}
+                {head ? <circle cx={head[0]} cy={head[1]} r={12} fill={a.color} opacity={0.45} filter="url(#softGlow)" /> : null}
+                {end ? <circle cx={end[0]} cy={end[1]} r={3 + 9 * (1 - land)} fill="none" stroke="#fff6dc" strokeWidth={2} opacity={1 - land * 0.6} /> : null}
+                {end ? <circle cx={end[0]} cy={end[1]} r={3.2} fill={a.color} /> : null}
+              </g>
+            );
+          }
           if (a.thin) {
             // a crowd of lines (Nicaea): a hairline with a bright head, and a dot where it set out
             const head = t < 1 && visible(arcPoint(a.a, a.b, t)) ? projection(arcPoint(a.a, a.b, t)) : null;
@@ -293,6 +362,13 @@ export const MapLayer: React.FC = () => {
             const r = 12 + t * 220;
             return <ellipse key={`pulse-${i}-${k}`} cx={xy[0]} cy={xy[1]} rx={r} ry={r * squash} fill="none" stroke={p.color} strokeWidth={3 * (1 - t) + 0.5} opacity={(1 - t) * 0.9} />;
           });
+        })}
+
+        {/* fires (Rome, AD 64) */}
+        {FIRES.map((f, i) => {
+          if (frame < f.from || frame > f.to || !visible(f.at)) return null;
+          const xy = projection(f.at);
+          return xy ? <Fire key={`fire-${i}`} x={xy[0]} y={xy[1]} frame={frame} from={f.from} to={f.to} /> : null;
         })}
 
         {/* pins: a gold dot on the ground and a stem up to a compact pill */}

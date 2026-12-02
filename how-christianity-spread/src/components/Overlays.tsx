@@ -2,7 +2,7 @@ import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { C } from "../data";
 import { body, display } from "../fonts";
-import { CAPTIONS, Caption as CaptionT, EST, IconName, SCRIPTURE_CARDS, Tag, YEARS } from "../scenes";
+import { CAPTIONS, Caption as CaptionT, EST, HUD_IN, IconName, SCRIPTURE_CARDS, Tag, YEARS } from "../scenes";
 import { CARD_FRAMES, CHAPTERS, GOLD, HEIGHT, WIDTH, chapterAt } from "../timeline";
 
 // The film's 2D layer over the map: the HUD (chapter kicker, year counter, est. line, the 2,000-year
@@ -170,7 +170,7 @@ export const Hud: React.FC = () => {
   const chOp = ch ? interpolate(frame, [ch.card + CARD_FRAMES - 10, ch.card + CARD_FRAMES + 8], [0, 1], clamp) : 0;
   const est = EST.find((e) => frame >= e.from && frame < e.to);
   const estOp = est ? interpolate(frame, [est.from, est.from + 12, est.to - 12, est.to], [0, 1, 1, 0], clamp) : 0;
-  const show = interpolate(frame, [12, 36], [0, 1], clamp);
+  const show = interpolate(frame, [HUD_IN, HUD_IN + 24], [0, 1], clamp);
   return (
     <div style={{ position: "absolute", inset: 0, opacity: show, pointerEvents: "none" }}>
       {/* a light veil under the top of the HUD */}
@@ -214,18 +214,61 @@ export const ChapterCards: React.FC = () => {
         const from = c.card;
         const to = c.card + CARD_FRAMES;
         if (frame < from || frame > to) return null;
-        const { op, rise } = inOut(frame, from, to);
-        const dim = interpolate(frame, [from, from + 10, to - 10, to], [0, 0.6, 0.6, 0], clamp);
+        // the card lands on a hit (SFX in scenes.ts): a giant numeral settles behind, the title's
+        // letters drop in one by one, a light sweeps across it, the gold rule draws out
+        const local = frame - from;
+        const out = interpolate(frame, [to - 10, to], [1, 0], clamp);
+        const dim = interpolate(frame, [from, from + 6, to - 10, to], [0, 0.68, 0.68, 0], clamp);
+        const num = interpolate(local, [0, 16], [0, 1], { ...clamp, easing: cardIn });
+        const title = c.title.toUpperCase();
+        const sweep = interpolate(local, [14, 44], [-30, 130], clamp);
+        const rule = interpolate(local, [10, 30], [0, 1], { ...clamp, easing: cardIn });
+        const sub = interpolate(local, [20, 32], [0, 1], clamp);
         return (
-          <div key={c.n} style={{ position: "absolute", inset: 0 }}>
-            <div style={{ position: "absolute", inset: 0, background: `rgba(5,7,14,${dim})` }} />
-            <div style={{ position: "absolute", left: 0, right: 0, top: 380, textAlign: "center", opacity: op, transform: `translateY(${rise}px)` }}>
-              <div style={{ fontFamily: display, fontWeight: 500, fontSize: 40, letterSpacing: 14, color: GOLD }}>{c.n}</div>
-              <div style={{ fontFamily: display, fontWeight: 600, fontSize: 108, letterSpacing: 4, color: "#ffffff", lineHeight: 1.1, textShadow: "0 4px 24px rgba(0,0,0,0.7)" }}>
-                {c.title.toUpperCase()}
+          <div key={c.n} style={{ position: "absolute", inset: 0, opacity: out }}>
+            <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 50% 50%, rgba(5,7,14,${dim * 0.75}) 0%, rgba(5,7,14,${dim}) 70%)` }} />
+            {/* a horizontal flare of light opens behind the title */}
+            <div
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: 520,
+                width: 1500 * num,
+                height: 260,
+                transform: "translate(-50%, -50%)",
+                background: "radial-gradient(ellipse at 50% 50%, rgba(255,214,120,0.32) 0%, rgba(255,201,60,0.12) 35%, rgba(255,201,60,0) 70%)",
+                opacity: num,
+              }}
+            />
+            <div style={{ position: "absolute", left: "50%", top: 520, width: 1100 * rule, height: 2, transform: "translate(-50%, -50%)", background: "linear-gradient(90deg, rgba(255,230,160,0), rgba(255,240,200,0.9), rgba(255,230,160,0))", opacity: 0.55 * (1 - sub * 0.6) }} />
+            <div style={{ position: "absolute", left: 0, right: 0, top: 410, textAlign: "center" }}>
+              <div style={{ fontFamily: display, fontWeight: 500, fontSize: 30, letterSpacing: 16, color: GOLD, opacity: num }}>CHAPTER {c.n}</div>
+              <div style={{ fontFamily: display, fontWeight: 700, fontSize: 124, letterSpacing: 5, lineHeight: 1.1, color: "#ffffff" }}>
+                {title.split("").map((ch, k) => {
+                  const t = interpolate(local, [4 + k * 1.2, 12 + k * 1.2], [0, 1], { ...clamp, easing: cardIn });
+                  // the light sweeps across the letters left to right
+                  const pos = ((k + 0.5) / title.length) * 100;
+                  const shine = Math.max(0, 1 - Math.abs(sweep - pos) / 14);
+                  return (
+                    <span
+                      key={k}
+                      style={{
+                        display: "inline-block",
+                        opacity: t,
+                        transform: `translateY(${(1 - t) * -46}px)`,
+                        filter: `blur(${(1 - t) * 8}px)`,
+                        whiteSpace: "pre",
+                        color: shine > 0 ? `rgb(255, ${255 - 12 * shine}, ${255 - 70 * shine})` : "#ffffff",
+                        textShadow: `0 4px 22px rgba(0,0,0,0.75), 0 0 ${30 * shine}px rgba(255,220,140,${0.9 * shine})`,
+                      }}
+                    >
+                      {ch}
+                    </span>
+                  );
+                })}
               </div>
-              <div style={{ width: 140, height: 2, background: GOLD, opacity: 0.8, margin: "22px auto 18px" }} />
-              <div style={{ fontFamily: body, fontWeight: 400, fontSize: 30, color: "rgba(255,255,255,0.78)", letterSpacing: 1 }}>{c.years}</div>
+              <div style={{ width: 220 * rule, height: 3, background: GOLD, margin: "20px auto 18px", boxShadow: "0 0 18px rgba(255,201,60,0.8)" }} />
+              <div style={{ fontFamily: body, fontWeight: 500, fontSize: 32, color: "rgba(255,255,255,0.85)", letterSpacing: 2, opacity: sub, transform: `translateY(${(1 - sub) * 12}px)` }}>{c.years}</div>
             </div>
           </div>
         );

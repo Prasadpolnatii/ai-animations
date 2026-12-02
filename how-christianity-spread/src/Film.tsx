@@ -4,6 +4,7 @@ import "./fonts";
 import "./scenes";
 import { Heroes } from "./components/Heroes";
 import { MapLayer } from "./components/MapLayer";
+import { Punches } from "./components/Punch";
 import { Shots } from "./components/Shots";
 import { Captions, ChapterCards, Hud, ScriptureCards } from "./components/Overlays";
 import { Effects, Narration, Score } from "./components/Soundtrack";
@@ -17,6 +18,7 @@ export const Film: React.FC = () => (
     <Shots />
     <Captions />
     <Heroes />
+    <Punches />
     <Hud />
     <ScriptureCards />
     <ChapterCards />
