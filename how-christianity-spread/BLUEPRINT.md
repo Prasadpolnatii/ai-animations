@@ -3,8 +3,8 @@
 Called to Serve · 16:9 1920×1080 (4K upscale for YouTube) · **about 13:20** · NASA Blue Marble satellite map,
 3D tilt, region lift · narration in `SCRIPT.md` (1,916 words, 4 ElevenLabs takes).
 
-Status: **v2, decisions approved (Dec 2 2026); narration script written, waiting for your review.**
-No animation code until the script is approved.
+Status: **v3, blueprint and script approved (Dec 2 2026).** Waiting for the 4 ElevenLabs takes; the build starts
+from the recorded timing. Every hero visual is built in Remotion: no Google Flow images in this film.
 
 The reference video (Epic History, "How did Christianity become the most popular religion on Earth?")
 was used only to study structure and pacing. Nothing from it is reused: no footage, frames, narration,
@@ -183,7 +183,7 @@ Scene numbers match `SCRIPT.md`. Times are cues for where each line starts.
 ## 4. HUD (kept clean)
 
 - **Year counter, top right:** Oswald, "AD 313". A "c." prefix when approximate, a range when debated ("c. 301–314"). The digits tween while the camera moves.
-- **"est. Christians" line under it:** small Inter, 60% opacity, always labelled "est.". **Your call (see 7):** published estimates exist only for a few years, so it should not tween through centuries with no data.
+- **"est. Christians" line under it, from 1910 only:** small Inter, 60% opacity: "est. ~600 million · Pew" at 1910 (S43), "2.3 billion · Pew" at 2020 (S43, S1, S44). It is hidden before 1910, so no contested early-growth models go on screen. It doesn't tween between the two anchors: it switches with a soft cross-fade as the year passes 2020.
 - **Chapter kicker, top left:** small caps, "IV · CRESCENT, CROWN AND CROSS".
 - **Timeline ruler, bottom:** a hairline, 2 px, AD 0 → 2025, a small gold playhead, chapter ticks only.
 - **Evidence tag:** a small SCRIPTURE (gold) or HISTORY (ivory) chip on every sticker caption.
@@ -219,22 +219,34 @@ Scene numbers match `SCRIPT.md`. Times are cues for where each line starts.
 - Age of exploration: Lisbon → Kongo, Columbus, the Tordesillas line, the slave-trade arcs, Xavier.
 - Modern missions: Carey, the Pacific hops, Livingstone, Yi Seung-hun.
 
-**Hero stickers: 15 for you to generate in Google Flow.** One consistent style: painterly, warm light, die-cut white edge, plain background, square, 2048 px. No faces in close-up and nothing violent.
-1. Pentecost
-2. Paul (chain and letter)
-3. Perpetua's diary (lamp and papyrus)
-4. the Dura-Europos house church
-5. the Council of Nicaea
-6. Ezana's coin
-7. the Codex Argenteus
-8. Jerome's desk
-9. Patrick's Confessio
-10. the Xi'an Stele
-11. the Jelling stone
-12. Hagia Sophia, 1453
-13. Afonso's letter
-14. the Eliot Bible
-15. Mosi-oa-Tunya (or the Serampore press; pick one, and the other becomes an icon)
+**Hero cards: 15, all built in Remotion.** No generated images.
+
+Each is an animated SVG motion-graphics card in our pill system:
+- a navy `#0b1026` panel with a thin gold edge and a soft drop shadow;
+- a caption pill (Oswald caps, event and year) and a SCRIPTURE / HISTORY chip;
+- it rises in over 14 frames with the house card curve `(0.16, 1, 0.3, 1)`, holds about 4–6 s while its own animation plays, then leaves in 9 frames.
+
+Line work is gold `#ffc93c` and ivory `#f3ead2` on navy, with one accent colour where the subject needs it. No human faces; people appear only as distant vector silhouettes, as in our other films.
+
+| # | Scene | Hero card | Animation |
+| --- | --- | --- | --- |
+| 1 | S4 | Pentecost | a ring of 14 small flame glyphs lights one by one around a central dot, each with the name of a place from Acts 2:9–11 |
+| 2 | S6 | Paul's letters | a papyrus sheet unrolls; a line of Greek-like script writes on; a chain link draws across the corner ("a prisoner in Rome") |
+| 3 | S8 | Perpetua's diary | an oil lamp flickers beside a papyrus page that writes itself; no figures |
+| 4 | S9 | Dura-Europos house church | the excavated floor plan draws itself; the room with the baptistery fills with a soft blue; "c. 240" |
+| 5 | S12 | Council of Nicaea | a domed hall in line art; ~250–300 small dots stream in from the card's edges and settle in rows |
+| 6 | S13 | Ezana's coin | a gold coin turns in 3D: the crescent-and-disc face flips to the cross face; a soft glint |
+| 7 | S15 | Codex Argenteus | a deep purple page; Gothic letters appear in silver ink with a slow shimmer |
+| 8 | S16 | Jerome's Vulgate | two open book pages: Hebrew-style lines on the left turn into Latin-style lines on the right |
+| 9 | S18 | Patrick's Confessio | a manuscript page with an illuminated initial drawing itself; a small boat crosses a sea line below |
+| 10 | S21 | Xi'an Stele | a tall stone tablet: the cross-on-lotus-and-clouds emblem draws at the top, then columns of characters fill down |
+| 11 | S24 | Jelling stone | a runestone outline; the runic band traces along its edge; an interlace beast draws on the face |
+| 12 | S28 | Hagia Sophia, 1453 | the dome and walls in gold line art at dusk; the cross on the dome fades and the silhouettes of minarets rise (the later minarets, labelled "later"); held for the 1453 pause |
+| 13 | S29 | Afonso's letter | a folded letter opens; lines of script write; a red wax seal presses; "1526" |
+| 14 | S35 | Eliot Bible | an open book with "Mamusse Wunneetupanatamwe Up-Biblum God" (the real 1663 title-page wording) typesetting letter by letter |
+| 15 | S39 | Mosi-oa-Tunya | layered vector cliffs; falling-water lines animate; a rising mist column; "the smoke that thunders" |
+
+The Serampore press (S37) becomes one of the code-drawn icons.
 
 **Code-drawn icons (~30)**, in the same caption-pill system: navy `#0b1026` with a thin gold edge, Oswald caps, the evidence chip.
 
@@ -255,17 +267,3 @@ Scene numbers match `SCRIPT.md`. Times are cues for where each line starts.
 - **Full half-res preview:** about 50 min of render.
 - **1080p final:** about 1.5–2 h of render. 4K upscale: about 1 h.
 - **Delivery:** a 13-minute 4K file at 18 Mb/s is about 1.7 GB, so it would be uploaded to your Google Drive instead of being sent here. That needs the Drive connection to allow uploads, which I'll check when we get there.
-
-## 7. One open decision: the "est. Christians" line
-
-Published estimates exist only at a few points:
-- **AD 100:** about 7,500, and **AD 350:** about 34 million. Both are Rodney Stark's growth model, not counts, and contested by historians.
-- **1910:** about 600 million (Pew 2011).
-- **2020:** 2.3 billion (Pew 2025).
-
-I found no reliable published figures for AD 400–1900 that I could check.
-
-Options:
-- **(a) Recommended.** The line shows a figure only at those anchors ("est. ~7,500 · model", "est. ~34 million · model", "~600 million", "2.3 billion"), and fades out in between. It never invents a number.
-- **(b)** Show it only from 1910 onward.
-- **(c)** Leave it out.

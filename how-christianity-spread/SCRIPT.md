@@ -214,7 +214,60 @@ Paste as one take:
 - **"Tens of thousands of Chinese Christians"**: the usual estimate is about 30,000 (plus about 200 foreign missionaries).
 - **"In nineteen ten, about two in every three Christians lived in Europe"** and **"the region with the most Christians … Africa, south of the Sahara"**: Pew (2011) and Pew (2025).
 
+## Google Flow Music prompts
+
+Four cues, one per take, so each track lines up with its chapters. The times inside each prompt are
+from the start of that cue; the film times are in brackets. Generate each a little long (the length
+shown); we trim and crossfade (2–3 s, equal-power) at the chapter cards, where the voice is silent.
+
+For every cue:
+- Instrumental only: no vocals, no lyrics, no spoken word.
+- Mixed to sit under narration: no busy melody in the 200 Hz–4 kHz voice range while the narrator speaks; we duck it 12–14 dB under the voice.
+- Moments marked "lift" or "swell" are where the picture has a showpiece. The rest should stay steady and unobtrusive.
+- If Flow caps the length below what a cue needs, generate it in two halves with the same prompt and seed, and we'll join them at a chapter card.
+
+**Cue 1, "From Jerusalem" (film 0:00–4:06, generate ~4:20) · Take A: cold open, I, II**
+> Reverent, cinematic documentary score with an ancient Mediterranean and Near Eastern colour, 72 BPM,
+> D minor. 0:00–0:30: a single sustained low drone and soft glass bells, like seeing the Earth from
+> space, opening into warm strings as the camera dives toward Jerusalem. 0:30–2:00: a gentle oud and
+> kanun motif over a soft frame-drum heartbeat, hopeful and moving outward, with a light lift at
+> 0:50 for a crowd of many peoples. 2:00–2:40: darker and quieter, low cellos and a slow pulse, a
+> sense of danger and endurance. 2:40–3:20: a steady build, warm strings and a low wordless choir pad,
+> with a clear lift at about 2:58 as relief arrives. 3:15–3:35: broad and stately, held brass chords,
+> a gathering of many. 3:35–4:15: a calm, warm resolution to D major, a held chord to end.
+> Instrumental only, no vocals, no lyrics.
+
+**Cue 2, "Frontiers and Empires" (film 4:06–8:36, generate ~4:45) · Take B: III, IV**
+> Cinematic medieval documentary score, 76 BPM, E minor. 0:00–0:50: misty and northern, low whistle
+> and soft bodhrán, a drone, the feel of sea crossings to distant islands, with a sombre dip at
+> 0:40 for the fall of an empire. 0:50–1:50: a quiet, steady monastic feel, organ-like pads and plucked
+> harp, journeys by boat, ending on a warm cadence. 1:50–2:15: the music travels east along the Silk
+> Road: a duduk melody over soft hand drums and a long, open drone, wondering and spacious. 2:15–3:40:
+> tension builds in waves, deeper drums and low strings with Middle Eastern modal colour, serious but
+> not triumphant. 3:40–4:05: a sharp, restrained low-brass hit, then darker. 4:05–4:30: a grave, slow
+> lament for a great city falling: solo cello and a low wordless choir pad, a long held chord, then
+> silence. Instrumental only, no vocals, no lyrics.
+
+**Cue 3, "New Worlds" (film 8:36–11:04, generate ~2:40) · Take C: V**
+> Expansive cinematic score, 84 BPM, A minor moving to C major. 0:00–0:40: an open ocean feel, rolling
+> low strings and soft timpani, sails and wide horizons, with a hopeful lift at 0:25. 0:40–1:30: grave
+> and restrained, slow low strings and a single sustained tone, a long sombre passage for conquest and
+> suffering, no heroics, very quiet at 1:05–1:25. 1:30–1:50: a firmer pulse, chamber organ and
+> pizzicato strings, the energy of new ideas and printing presses. 1:50–2:30: warmer and wider, an
+> eastward voyage then a new continent, ending on a calm, hopeful major chord. Instrumental only, no
+> vocals, no lyrics.
+
+**Cue 4, "To the Ends of the Earth" (film 11:04–13:23, generate ~2:35) · Take D: VI, outro**
+> Warm, rising cinematic finale score, 80 BPM, D major. 0:00–1:15: a gentle global build, layered
+> strings and soft percussion from many places (frame drum, kalimba, soft hand drums), each region
+> adding a colour, hopeful and steady, with a moment of wonder at 0:45 (a great waterfall). 1:15–1:45:
+> it thins and darkens briefly, low strings only, a sombre pause for persecution and closed churches,
+> then a slow re-opening. 1:45–2:00: a broad swell as the whole world comes into view. 2:00–2:35: a
+> calm, radiant resolution with a soft wordless choir pad and a solo violin, ending on a long, soft D
+> major chord. Instrumental only, no vocals, no lyrics.
+
 ## Next
 
-After you approve this script: Google Flow Music prompts (3–4 cues), the 15 hero-sticker prompts for
-Google Flow, and then the build, chapter by chapter, starting from the recorded takes.
+Record the 4 takes from this script. Then: split them by Whisper word timings (as for Paul and Before
+He Was Two), re-cut the cues in `BLUEPRINT.md` to the real timing, and build chapter by chapter with a
+half-res preview of each.
