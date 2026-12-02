@@ -67,6 +67,21 @@ slowly moving Earth", and the left-side hero cards looked like dashboard widgets
   Italian (a small dome and a square tower), acceptable.
 - Nero's caption now leaves before the year rolls to 203.
 
+**The user's design notes (same day), now the film's style:**
+- Fonts: **Cinzel** (titles, headlines, chapter cards, region names) + **Manrope** (pins, chips, numbers,
+  sources, the watermark); `src/fonts.ts` exports `display`, `ui`, `body`. Oswald/Inter are retired.
+- Bright colours: lifted regions get vivid colours (Judea `#ffb020`, Kush `#ff6b3d`, Bithynia
+  `#22d3ff`, Armenia `#ff8a00`, Aksum `#1fe39a`) with a luminous face; territories are deep tints
+  (Rome `#ff3b30`; 313 freedom mint `#5cf0b0`; 380 gold).
+- The camera is tilted (3D) on almost every map beat: add a `tilts` window for every new scene;
+  windows blend, so they may touch or overlap.
+- Pictures, not only words: every pin has an `icon` and a `color` from `MARK` (faith, persecution,
+  ruler, writing, archaeology, people). Icons are Lucide (`lucide-react`, pinned) plus our own stele.
+  Routes show a ship (sea) or footsteps (land) at their drawing head.
+- The bottom of the frame is the glass **timeline bar** (`TimelineBar` in Overlays.tsx): six chapter
+  segments in `CHAPTER_COLORS`, the year bubble on the playhead. There is no corner year any more.
+- Captions are glass cards at bottom 132 (clear of the bar).
+
 **Images from Wikimedia Commons**: the container is throttled unless the user agent names the channel
 (the user approved `CalledtoServe-film/1.0 (https://www.youtube.com/@CalledtoServe)`; never their email).
 Use the API (`w/api.php`, `iiurlwidth=1280` thumbs), one request a minute, long back-off on 429.
