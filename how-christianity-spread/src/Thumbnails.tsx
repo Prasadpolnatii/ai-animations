@@ -123,72 +123,112 @@ const T: React.FC<{ children: React.ReactNode; size: number; color?: string; sty
   </div>
 );
 
-// A · the before and after: a dark Earth with one point of light (AD 30, 120 people) -> the whole
-// Earth glowing gold (today, 2.3 billion). The jump itself is the curiosity gap.
+
+// The "4K" corner badge as YouTubers use it: a white rounded block, heavy black "4K", a black
+// keyline so it holds on any background. Top corner only: YouTube puts the duration bottom-right.
+const Badge4K: React.FC<{ left?: number; right?: number; top?: number }> = ({ left, right = 36, top = 34 }) => (
+  <div
+    style={{
+      position: "absolute",
+      top,
+      ...(left !== undefined ? { left } : { right }),
+      background: "#ffffff",
+      color: "#000000",
+      fontFamily: heavy,
+      fontWeight: 900,
+      fontSize: 88,
+      lineHeight: 1,
+      letterSpacing: -3,
+      padding: "8px 22px 6px 18px",
+      borderRadius: 18,
+      boxShadow: "0 0 0 5px #000, 0 10px 30px rgba(0,0,0,0.8)",
+    }}
+  >
+    4K
+  </div>
+);
+
+// the arrow between the two Earths
+const Arrow: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 260 }) => (
+  <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+    <path d={`M${x} ${y + 15} C ${x + w * 0.45} ${y - 25}, ${x + w * 0.7} ${y - 25}, ${x + w - 35} ${y}`} fill="none" stroke="#000" strokeOpacity={0.7} strokeWidth={30} strokeLinecap="round" />
+    <path d={`M${x} ${y + 15} C ${x + w * 0.45} ${y - 25}, ${x + w * 0.7} ${y - 25}, ${x + w - 35} ${y}`} fill="none" stroke="#fff" strokeWidth={16} strokeLinecap="round" />
+    <path d={`M${x + w - 63} ${y - 37} L ${x + w} ${y + 7} L ${x + w - 69} ${y + 43} Z`} fill="#fff" stroke="#000" strokeOpacity={0.7} strokeWidth={5} strokeLinejoin="round" />
+  </svg>
+);
+
+const BG = "radial-gradient(circle at 70% 50%, #1a1206 0%, #050403 50%, #000 100%)";
+
+// A · the one the channel liked: a dark Earth (AD 30, 120 people) -> the whole Earth glowing gold
+// (today, 2.3 billion), "HOW?" asked over it. 2.3 BILLION sits clear of the duration stamp.
 export const ThumbA: React.FC = () => (
-  <AbsoluteFill style={{ background: "radial-gradient(circle at 70% 50%, #1a1206 0%, #050403 50%, #000 100%)" }}>
+  <AbsoluteFill style={{ background: BG }}>
     <Globe id="a1" view={{ lon: 35, lat: 28, radius: 250 }} cx={330} cy={560} dark />
-    <Globe id="a2" view={{ lon: 30, lat: 18, radius: 455 }} cx={1420} cy={575} lit={1} />
-    {/* the arrow between them */}
-    <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-      <path d="M640 600 C 760 560, 820 560, 900 585" fill="none" stroke="#fff" strokeWidth={16} strokeLinecap="round" />
-      <path d="M872 548 L 935 592 L 866 628 Z" fill="#fff" />
-    </svg>
+    <Globe id="a2" view={{ lon: 30, lat: 18, radius: 455 }} cx={1400} cy={560} lit={1} />
+    <Arrow x={640} y={585} w={300} />
     <div style={{ position: "absolute", left: 30, top: 850, textAlign: "center", width: 600, whiteSpace: "nowrap" }}>
       <T size={44} color="rgba(255,255,255,0.9)">AD 30</T>
       <T size={96} color="#fff">120 people</T>
     </div>
-    <div style={{ position: "absolute", left: 1060, top: 34, width: 720, textAlign: "center" }}>
+    <div style={{ position: "absolute", left: 1040, top: 40, width: 720, textAlign: "center" }}>
       <T size={60} color="#fff">Today</T>
     </div>
-    <div style={{ position: "absolute", left: 960, top: 905, width: 920, textAlign: "center" }}>
+    <div style={{ position: "absolute", left: 920, top: 862, width: 920, textAlign: "center", whiteSpace: "nowrap" }}>
       <T size={150} color={GOLD}>2.3 Billion</T>
     </div>
     <div style={{ position: "absolute", left: 80, top: 70 }}>
       <T size={150} color="#fff">How?</T>
     </div>
+    <Badge4K />
     <Mark />
   </AbsoluteFill>
 );
 
-// B · the red circle: Jerusalem ringed on a huge globe, light pouring out of it
-export const ThumbB: React.FC = () => {
-  const view: View = { lon: 40, lat: 26, radius: 620 };
-  const cx = 1340;
-  const cy = 600;
-  const J = projFor(view, cx, cy)(at("jerusalem")) ?? [cx, cy];
-  return (
-    <AbsoluteFill style={{ background: "#000" }}>
-      <Globe id="b" view={view} cx={cx} cy={cy} burst />
-      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <circle cx={J[0]} cy={J[1]} r={62} fill="none" stroke="#000" strokeOpacity={0.6} strokeWidth={18} />
-        <circle cx={J[0]} cy={J[1]} r={62} fill="none" stroke={RED} strokeWidth={10} />
-        <path d={`M ${J[0] - 330} ${J[1] - 210} Q ${J[0] - 200} ${J[1] - 160} ${J[0] - 82} ${J[1] - 50}`} fill="none" stroke="#000" strokeOpacity={0.6} strokeWidth={22} strokeLinecap="round" />
-        <path d={`M ${J[0] - 330} ${J[1] - 210} Q ${J[0] - 200} ${J[1] - 160} ${J[0] - 82} ${J[1] - 50}`} fill="none" stroke={RED} strokeWidth={13} strokeLinecap="round" />
-        <path d={`M ${J[0] - 62} ${J[1] - 32} L ${J[0] - 128} ${J[1] - 48} L ${J[0] - 82} ${J[1] - 98} Z`} fill={RED} />
-      </svg>
-      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.7) 34%, rgba(0,0,0,0) 56%)" }} />
-      <div style={{ position: "absolute", left: 90, top: 250 }}>
-        <T size={128} color="#fff">It started</T>
-        <T size={128} color="#fff">with 120</T>
-        <T size={128} color={GOLD} style={{ marginTop: 24 }}>Now 2.3</T>
-        <T size={128} color={GOLD}>billion</T>
+// B · the number: the same jump said as digits. "120" against "2,300,000,000" (nine zeros read
+// before the brain counts them), a rising gold Earth below, one question.
+export const ThumbB: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 100%, #2a1a04 0%, #0a0703 45%, #000 80%)" }}>
+    <Globe id="b" view={{ lon: 30, lat: -4, radius: 760 }} cx={960} cy={1300} lit={1} burst />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 150, display: "flex", justifyContent: "center", alignItems: "center", gap: 34, whiteSpace: "nowrap" }}>
+      <div style={{ textAlign: "center" }}>
+        <T size={46} color="rgba(255,255,255,0.9)">AD 30</T>
+        <T size={170} color="#fff">120</T>
       </div>
-      <Mark />
-    </AbsoluteFill>
-  );
-};
-
-// C · the blaze: the whole Earth lit gold, light bursting from one bright point, three words
-export const ThumbC: React.FC = () => (
-  <AbsoluteFill style={{ background: "radial-gradient(circle at 62% 52%, #241605 0%, #070502 45%, #000 100%)" }}>
-    <Globe id="c" view={{ lon: 34, lat: 20, radius: 560 }} cx={1250} cy={560} lit={0.75} burst />
-    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 26%, rgba(0,0,0,0) 44%)" }} />
-    <div style={{ position: "absolute", left: 80, top: 300 }}>
-      <T size={150} color="#fff">One city</T>
-      <T size={60} color="#fff" style={{ margin: "18px 0 18px 6px", letterSpacing: 2 }}>to the</T>
-      <T size={150} color={GOLD}>Whole world</T>
+      <svg width={130} height={90} style={{ marginTop: 60, overflow: "visible" }}>
+        <path d="M8 45 H 80" stroke="#000" strokeOpacity={0.75} strokeWidth={34} strokeLinecap="round" />
+        <path d="M8 45 H 80" stroke="#fff" strokeWidth={20} strokeLinecap="round" />
+        <path d="M70 8 L 126 45 L 70 82 Z" fill="#fff" stroke="#000" strokeOpacity={0.75} strokeWidth={6} strokeLinejoin="round" />
+      </svg>
+      <div style={{ textAlign: "center" }}>
+        <T size={46} color="rgba(255,255,255,0.9)">Today</T>
+        <T size={170} color={GOLD}>2,300,000,000</T>
+      </div>
     </div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 425, textAlign: "center" }}>
+      <T size={120} color="#fff">What happened?</T>
+    </div>
+    <Badge4K />
+    <Mark />
+  </AbsoluteFill>
+);
+
+// C · the impossible odds: 120 people with no army -> 2.3 billion. The missing step is the hook.
+export const ThumbC: React.FC = () => (
+  <AbsoluteFill style={{ background: BG }}>
+    <Globe id="c1" view={{ lon: 35, lat: 28, radius: 230 }} cx={330} cy={610} dark />
+    <Globe id="c2" view={{ lon: 30, lat: 18, radius: 455 }} cx={1400} cy={560} lit={1} burst />
+    <Arrow x={620} y={625} w={300} />
+    <div style={{ position: "absolute", left: 30, top: 870, textAlign: "center", width: 600, whiteSpace: "nowrap" }}>
+      <T size={96} color="#fff">120 people</T>
+    </div>
+    <div style={{ position: "absolute", left: 70, top: 64, whiteSpace: "nowrap" }}>
+      <T size={150} color="#fff">No army.</T>
+      <T size={150} color={RED} style={{ marginTop: 6 }}>No money.</T>
+    </div>
+    <div style={{ position: "absolute", left: 920, top: 862, width: 920, textAlign: "center", whiteSpace: "nowrap" }}>
+      <T size={150} color={GOLD}>2.3 Billion</T>
+    </div>
+    <Badge4K />
     <Mark />
   </AbsoluteFill>
 );
