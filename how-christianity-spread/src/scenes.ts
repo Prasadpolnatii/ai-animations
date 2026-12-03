@@ -12,7 +12,7 @@ export type IconName = "cross" | "water" | "letter" | "scroll" | "chain" | "flam
 export type Overlay = { region: string; color: string; from: number; to: number; fill?: number; stroke?: string; label?: string; labels?: { at: LonLat; from: number; to: number }[] };
 export type Lift = { region: string; from: number; to: number; color: string; strength?: number; warm?: boolean; label?: string; labelAt?: LonLat };
 export type Pt = [number, number, Mode];
-export type Route = { id: string; pts: Pt[]; color: string; from: number; dur: number; to: number; style?: "solid" | "approx"; width?: number; line?: boolean; vehicle?: "group" };
+export type Route = { id: string; pts: Pt[]; color: string; from: number; dur: number; to: number; style?: "solid" | "approx"; width?: number; line?: boolean; vehicle?: "group"; crack?: number[] };
 // Map markers: a pin's label with an icon medallion in its theme's colour (MARK below)
 export type MarkerIcon = "church" | "flame" | "crown" | "cross" | "coin" | "scroll" | "ship" | "chain" | "people" | "temple" | "sword" | "dove" | "book" | "stele" | "letter" | "water" | "walk";
 export type Pin = { name: string; at: LonLat; from: number; to: number; icon?: MarkerIcon; color?: string };
@@ -53,6 +53,11 @@ const toPts = (stops: (Stop | LonLat)[], mode: Mode = "land"): Pt[] =>
     const p = typeof x === "string" ? at(x) : x;
     return [p[0], p[1], mode];
   });
+
+// A king or an emperor named in the narration: a gold crown drops onto his city on the word and
+// stays a few seconds; fall: a ruler deposed or captured (the crown tips over and greys)
+export type Crown = { at: LonLat; f: number; to: number; fall?: boolean };
+export const CROWNS: Crown[] = [];
 
 // ---------- Views ----------
 const SPACE: View = { lon: 18, lat: 24, radius: 400 };
@@ -977,7 +982,7 @@ ROUTES.push(
   // the First Crusade (1096-1099): Clermont to Constantinople, Antioch and Jerusalem
   { id: "crusade", vehicle: "group", pts: toPts(["clermont", [7.3, 47.6], [16.4, 48.2], [20.5, 44.8], "constantinople", [32.9, 39.9], "antioch", "jerusalem"]), color: "#ff8a6e", from: S24 - s(0.2), dur: s(2.6), to: lineEnd("S24") + s(0.4) },
   // 1054: the church breaks in two (a crack down the old seam)
-  { id: "schism", line: true, pts: [[19.4, 50.0, "land"], [19.4, 45.1, "land"], [19.3, 44.0, "land"], [19.5, 42.6, "land"], [19.6, 41.8, "sea"], [18.8, 39.6, "sea"], [19.2, 33.5, "sea"]], color: "#ffffff", from: cue("S23", "broke", 1, -0.2), dur: s(1.2), to: lineEnd("S23") + s(0.4), style: "approx" },
+  { id: "schism", line: true, crack: [cue("S23", "excommunicated", 1, -0.05)], pts: [[19.4, 50.0, "land"], [19.4, 45.1, "land"], [19.3, 44.0, "land"], [19.5, 42.6, "land"], [19.6, 41.8, "sea"], [18.8, 39.6, "sea"], [19.2, 33.5, "sea"]], color: "#ffffff", from: cue("S23", "broke", 1, -0.2), dur: s(1.2), to: lineEnd("S23") + s(0.4), style: "approx" },
 );
 // Church of the East: congregations along the road (illustrative)
 DOTS.push(...([[44.6, 33.1], [48.5, 34.8], [51.4, 35.7], [56.0, 36.4], [61.8, 37.7], [64.4, 39.8], [67.0, 39.6], [72.0, 40.6], [76.0, 39.5], [80.3, 41.2], [87.6, 43.8], [89.2, 42.9], [94.7, 40.1], [100.8, 37.0], [103.8, 36.1]] as LonLat[]).map((p, i) => ({ at: p, from: cue("S19", "scriptures", 1, -0.4) + i * 2, to: cue("S19", "christianity", 1, 0.6), size: 5 })));
@@ -1179,6 +1184,14 @@ LIFTS.push(
 OVERLAYS.push(
   { region: "Protestant", color: "#22d3ff", stroke: "#c4f4ff", from: cue("S30", "northern", 1, -0.4), to: lineEnd("S30") + s(0.8), fill: 0.26, label: "PROTESTANT · c. 1600 · APPROXIMATE", labels: [{ at: [15, 62], from: cue("S30", "protestant", 1, -0.4), to: lineEnd("S30") + s(0.6) }] },
 );
+// the frame Xavier's ship passes Goa (routes advance at an even speed along their length)
+const XAVIER_GOA = (() => {
+  const pts: LonLat[] = [at("lisbon"), [-17.5, 14.7], [5, -5], at("capetown"), [40, -20], [52, -2], at("goa"), [80, 6], at("malacca"), [114, 12], at("kagoshima")];
+  const legs = pts.slice(1).map((p, k) => geoDistance(pts[k], p));
+  const total = legs.reduce((a, b) => a + b, 0);
+  const toGoa = legs.slice(0, 6).reduce((a, b) => a + b, 0);
+  return S31 - s(0.2) + Math.round((toGoa / total) * s(3.6));
+})();
 ROUTES.push(
   { id: "to-kongo", pts: toPts(["lisbon", "canaries", [-17.5, 14.7], [-12, 4], [6, -2], [12.2, -6.0]], "sea"), color: C.gold, from: cue("S26", "portuguese", 1, -0.4), dur: s(1.8), to: cue("S26", "slaves", 1, 0.2) },
   { id: "columbus", pts: toPts(["palos", "canaries", [-50, 26], "sansalvador"], "sea"), color: C.gold, from: cue("S27", "1492", 1, -0.2), dur: s(2.2), to: lineEnd("S27") + s(0.4) },
@@ -1200,6 +1213,7 @@ PINS.push(
   { name: "CAJAMARCA · 1532", icon: "chain", color: MARK.persecution, at: at("cajamarca"), from: cue("S28", "1532", 1, -0.1), to: cue("S28", "native", 1, -0.2) },
   { name: "BARTOLOMÉ DE LAS CASAS", icon: "scroll", color: MARK.writing, at: at("chiapas"), from: cue("S28", "friar", 1, -0.2), to: lineEnd("S28") + s(0.3) },
   { name: "WITTENBERG · 1517", icon: "scroll", color: "#22d3ff", at: at("wittenberg"), from: cue("S30", "1517", 1, -0.3), to: cue("S30", "decades", 1, -0.2) },
+  { name: "GOA · 1542", icon: "cross", color: MARK.faith, at: at("goa"), from: XAVIER_GOA, to: Math.min(XAVIER_GOA + s(1.8), cue("S31", "japan", 1, -0.3)) },
   { name: "KAGOSHIMA · 1549", icon: "cross", color: MARK.faith, at: at("kagoshima"), from: cue("S31", "japan", 1, -0.2), to: cue("S31", "philippines", 1, -0.2) },
   { name: "CEBU · 1565", icon: "crown", color: MARK.ruler, at: at("cebu"), from: cue("S31", "1565", 1, -0.3), to: lineEnd("S31") + s(0.3) },
   { name: "ST. AUGUSTINE · 1565", icon: "people", color: MARK.people, at: at("staugustine"), from: cue("S32", "spanish", 1, -0.2), to: cue("S32", "john", 1, -0.4) },
@@ -1353,12 +1367,15 @@ PULSES.push(
   { at: at("tahiti"), from: cue("S34", "1797"), color: C.gold, rings: 2 },
   { at: at("beijing"), from: cue("S36", "1900"), color: "#9aa0a8", rings: 3 },
 );
-const TRAVEL: Stop[] = ["serampore", "tahiti", "bayofislands", "calabar", "rangoon", "canton", "victoriafalls", "kagoshima", "capetown", "seoul"];
+// from Britain: Calcutta (Carey), Tahiti (LMS), New Zealand (CMS), Calabar (Slessor), Canton (Morrison),
+// the Zambezi (Livingstone), the Cape (LMS); from New England: Rangoon (Judson, an American, 1813)
+const TRAVEL: Stop[] = ["calcutta", "tahiti", "bayofislands", "calabar", "canton", "victoriafalls", "capetown"];
 ARCS.push(
   ...TRAVEL.map((stop, i) => ({ a: at("london"), b: at(stop), from: cue("S33", "traveller", 1, -0.4) + i * 3, to: lineEnd("S33") + s(0.6), color: C.gold, burst: true, dur: 36 })),
+  { a: at("salem"), b: at("rangoon"), from: cue("S33", "traveller", 1, -0.4) + TRAVEL.length * 3, to: lineEnd("S33") + s(0.6), color: C.gold, burst: true, dur: 44 },
 );
 ROUTES.push(
-  { id: "carey", pts: toPts(["london", [-17.5, 14.7], [5, -5], "capetown", [55, -15], [80, 6], [88.0, 21.5], "serampore"], "sea"), color: C.gold, from: cue("S34", "sailed", 1, -0.3), dur: s(2.4), to: cue("S34", "missionaries", 1, 0.2) },
+  { id: "carey", pts: toPts(["london", [-17.5, 14.7], [5, -5], "capetown", [55, -15], [80, 6], [88.0, 21.5], "calcutta"], "sea"), color: C.gold, from: cue("S34", "sailed", 1, -0.3), dur: s(2.4), to: cue("S34", "missionaries", 1, 0.2) },
   { id: "livingstone", pts: toPts(["luanda", [17.0, -9.5], [22.0, -12.5], [24.0, -15.5], "victoriafalls", [30.0, -15.8], [33.6, -16.2], [35.5, -17.0], "quelimane"]), color: C.gold, from: cue("S34", "crossed", 2, -0.2), dur: s(2.6), to: lineEnd("S34") + s(0.4), style: "approx" },
   { id: "yi", pts: toPts(["beijing", [119.6, 39.9], [121.6, 41.0], [124.4, 40.1], [126.0, 39.0], "seoul"]), color: C.gold, from: cue("S35", "carried", 1, -0.3), dur: s(1.6), to: lineEnd("S35") + s(0.3) },
 );
@@ -1373,7 +1390,8 @@ OVERLAYS.push(
 // churches reopen in the former Eastern bloc (illustrative)
 DOTS.push(...scatter("Communist", 400, 77).filter((p) => p[0] < 45 && p[1] < 62).slice(0, 60).map((p, i) => ({ at: p, from: cue("S36", "opened", 1, -0.4) + Math.round(i * 0.5), to: cue("S36", "china", 2, 0.2), size: 4 })));
 PINS.push(
-  { name: "SERAMPORE · 1793", icon: "book", color: MARK.writing, at: at("serampore"), from: cue("S34", "1793", 1, -0.2), to: cue("S34", "missionaries", 1, 0.0) },
+  { name: "CALCUTTA · 1793", icon: "ship", color: MARK.people, at: at("calcutta"), from: cue("S34", "1793", 1, -0.2), to: cue("S34", "translated", 1, -0.3) },
+  { name: "SERAMPORE · 1800", icon: "book", color: MARK.writing, at: at("serampore"), from: cue("S34", "translated", 1, -0.1), to: cue("S34", "missionaries", 1, 0.0) },
   { name: "TAHITI · 1797", icon: "ship", color: MARK.people, at: at("tahiti"), from: cue("S34", "tahiti", 1, -0.2), to: cue("S34", "livingston", 1, -0.4) },
   { name: "NEW ZEALAND · 1814", icon: "cross", color: MARK.faith, at: at("bayofislands"), from: cue("S34", "zealand", 1, -0.2), to: cue("S34", "livingston", 1, -0.4) },
   { name: "LUANDA", icon: "walk", color: MARK.people, at: at("luanda"), from: cue("S34", "crossed", 2, -0.2), to: lineEnd("S34") - s(1.6) },
@@ -1640,6 +1658,23 @@ SFX.push(
 for (const ch of CHAPTERS) {
   SFX.push({ file: "sfx/rise", f: ch.card - s(0.9), volume: 0.1 }, { file: "sfx/boom-2", f: ch.card + 3, volume: 0.15 });
 }
+
+// Crowns on the words (see Crown above)
+CROWNS.push(
+  { at: at("rome"), f: cue("S2", "emperor"), to: cue("S2", "stone", 1, -0.1) },
+  { at: at("kongo"), f: cue("S2", "king"), to: cue("S2", "and", 1, 0.2) },
+  { at: at("vagharshapat"), f: cue("S10", "king"), to: lineEnd("S10") + s(0.2) },
+  { at: at("aksum"), f: cue("S13", "king"), to: cue("S13", "coins", 1, -0.3) },
+  { at: at("thessalonica"), f: cue("S14", "emperor"), to: cue("S14", "christian", 1, -0.2) },
+  { at: at("ravenna"), f: cue("S16", "emperor"), to: lineEnd("S16") - s(1.0), fall: true },
+  { at: at("reims"), f: cue("S18", "kings"), to: cue("S18", "visigoths", 1, -0.2) },
+  { at: at("canterbury"), f: cue("S18", "king"), to: cue("S18", "but", 1, 0.6) },
+  { at: at("xian"), f: cue("S19", "emperor"), to: lineEnd("S19") + s(0.3) },
+  { at: at("rome"), f: cue("S21", "crowned"), to: cue("S21", "sword", 1, -0.4) },
+  { at: at("kongo"), f: cue("S26", "king"), to: cue("S26", "slaves", 1, 0.2) },
+  { at: at("lisbon"), f: cue("S26", "king", 3), to: cue("S26", "slaves", 1, 0.2) },
+  { at: at("cajamarca"), f: cue("S28", "emperor"), to: cue("S28", "native", 1, -0.2), fall: true },
+);
 
 setCameraKeys(cams);
 setTiltWindows(tilts);

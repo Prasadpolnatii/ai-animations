@@ -7,13 +7,15 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-50m.json";
 import { C, LonLat, REGION, View } from "../data";
 import { display, ui } from "../fonts";
-import { ARCS, DOTS, FIRES, GLOBE_SHIFTS, GLOWS, MarkerIcon, LIFTS, MAP_PILLS, OVERLAYS, PINS, PULSES, ROUTES, Route } from "../scenes";
+import { ARCS, CROWNS, DOTS, FIRES, GLOBE_SHIFTS, GLOWS, MarkerIcon, LIFTS, MAP_PILLS, OVERLAYS, PINS, PULSES, ROUTES, Route } from "../scenes";
 import { GOLD, HEIGHT, WIDE, WIDTH, viewAt } from "../timeline";
 import { FLAT, homography, stemFor, tiltAt, tiltProjection } from "../tilt";
 import shores from "../shores.json";
 import { Bird, BookOpen, Church, Coins, Crown, Cross, Droplets, Flame, Footprints, Landmark, Link, Mail, ScrollText, Ship, Sword, Users } from "lucide-react";
 import { SatelliteGlobe } from "./SatelliteGlobe";
 import { Journey, legsOf, MapCtx } from "./Travellers";
+import { CrownMark } from "./Crowns";
+import { Crack } from "./Crack";
 
 // The film's map: the NASA Blue Marble satellite globe (SatelliteGlobe), tilted into 3D on a few
 // beats (tilt.ts), and the story drawn on it as data from src/scenes.ts. Draw order: the S1 glow,
@@ -374,7 +376,10 @@ export const MapLayer: React.FC = () => {
           return <Journey key={r.id} ctx={ctx} legs={legsOf(r.pts)} t={t} color={r.color} vehicle={r.vehicle ?? "auto"} op={op} vOp={vOp} scale={r.width && r.width > 1 ? 1.1 : 1} />;
         })}
         {/* routes: walked legs as stitched dashes that advance a step at a time, sailed legs as a smooth line */}
-        {ROUTES.filter((r) => r.line).map((r) => {
+        {ROUTES.filter((r) => r.crack).map((r) => (
+          <Crack key={r.id} pts={r.pts.map((p) => [p[0], p[1]] as LonLat)} from={r.from} to={r.to} frame={frame} proj={(p) => (visible(p) ? (projection(p) as [number, number] | null) : null)} restrikes={r.crack} />
+        ))}
+        {ROUTES.filter((r) => r.line && !r.crack).map((r) => {
           if (frame < r.from || frame > r.to + 16) return null;
           const t = interpolate(frame, [r.from, r.from + r.dur], [0, 1], { ...clamp, easing: (x) => x });
           const op = interpolate(frame, [r.to, r.to + 16], [1, 0], clamp);
@@ -447,6 +452,13 @@ export const MapLayer: React.FC = () => {
           if (frame < f.from || frame > f.to || !visible(f.at)) return null;
           const xy = projection(f.at);
           return xy ? <Fire key={`fire-${i}`} x={xy[0]} y={xy[1]} frame={frame} from={f.from} to={f.to} /> : null;
+        })}
+
+        {/* crowns: a king or an emperor named on the word */}
+        {CROWNS.map((c, i) => {
+          if (frame < c.f || frame > c.to + 2 || !visible(c.at)) return null;
+          const xy = projection(c.at);
+          return xy ? <CrownMark key={`crown-${i}`} c={c} i={i} frame={frame} xy={xy as [number, number]} /> : null;
         })}
 
         {/* markers: a glowing dot on the ground, a stem, and a pill with the icon medallion at its left */}

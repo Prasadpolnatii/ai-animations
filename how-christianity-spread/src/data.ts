@@ -56,6 +56,8 @@ export const P = {
   iceland: [-21.13, 64.26], // Thingvellir, the Althing
   kyiv: [30.52, 50.45],
   serampore: [88.34, 22.75],
+  calcutta: [88.36, 22.57], // Carey landed here, November 1793
+  salem: [-70.9, 42.52], // Judson sailed from here, February 1812
   kagoshima: [130.56, 31.6],
   manila: [120.98, 14.6],
   seoul: [126.98, 37.57],
