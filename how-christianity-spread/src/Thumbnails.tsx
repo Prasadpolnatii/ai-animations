@@ -24,7 +24,7 @@ const projFor = (view: View, cx: number, cy: number) => geoOrthographic().transl
 
 // a satellite globe with its blue rim; options: dark (a night Earth), lit (every country glowing
 // gold), burst (gold light from Jerusalem to the film's places)
-const Globe: React.FC<{ view: View; cx: number; cy: number; dark?: boolean; lit?: number; burst?: boolean; id: string }> = ({ view, cx, cy, dark, lit = 0, burst, id }) => {
+const Globe: React.FC<{ view: View; cx: number; cy: number; dark?: boolean; lit?: number; burst?: boolean; id: string; W?: number; H?: number }> = ({ view, cx, cy, dark, lit = 0, burst, id, W = 1920, H = 1080 }) => {
   const R = view.radius;
   const proj = projFor(view, cx, cy);
   const path = geoPath(proj);
@@ -38,7 +38,7 @@ const Globe: React.FC<{ view: View; cx: number; cy: number; dark?: boolean; lit?
   };
   return (
     <>
-      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         <defs>
           <radialGradient id={`atmo-${id}`} cx={cx} cy={cy} r={R * 1.25} gradientUnits="userSpaceOnUse">
             <stop offset={0.76} stopColor={lit ? "#ffb52e" : "#3f86ff"} stopOpacity={lit ? 0.5 : 0.6} />
@@ -49,9 +49,9 @@ const Globe: React.FC<{ view: View; cx: number; cy: number; dark?: boolean; lit?
         <circle cx={cx} cy={cy} r={R * 1.25} fill={`url(#atmo-${id})`} />
       </svg>
       <div style={{ position: "absolute", inset: 0, filter: dark ? "brightness(0.28) saturate(0.6)" : "saturate(1.15) contrast(1.08)" }}>
-        <SatelliteGlobe view={view} cx={cx} cy={cy} width={1920} height={1080} />
+        <SatelliteGlobe view={view} cx={cx} cy={cy} width={W} height={H} />
       </div>
-      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         <defs>
           <filter id={`glow-${id}`} x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation={6} />
@@ -229,6 +229,35 @@ export const ThumbC: React.FC = () => (
       <T size={150} color={GOLD}>2.3 Billion</T>
     </div>
     <Badge4K />
+    <Mark />
+  </AbsoluteFill>
+);
+
+// The 9:16 cover for the Short / Reel: the same before-and-after as A, stacked. Everything sits in
+// the middle 3:4 band (y 240-1680), so Instagram's grid crop keeps it whole.
+const VW = 1080;
+const VH = 1920;
+export const ShortCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 66%, #1f1506 0%, #070503 45%, #000 100%)" }}>
+    <Globe id="s1" view={{ lon: 35, lat: 28, radius: 150 }} cx={270} cy={640} dark W={VW} H={VH} />
+    <Globe id="s2" view={{ lon: 30, lat: 16, radius: 385 }} cx={540} cy={1245} lit={1} burst W={VW} H={VH} />
+    <svg width={VW} height={VH} style={{ position: "absolute", inset: 0 }}>
+      <path d="M330 815 C 360 880, 380 900, 420 930" fill="none" stroke="#000" strokeOpacity={0.7} strokeWidth={30} strokeLinecap="round" />
+      <path d="M330 815 C 360 880, 380 900, 420 930" fill="none" stroke="#fff" strokeWidth={16} strokeLinecap="round" />
+      <path d="M392 900 L 462 958 L 378 966 Z" fill="#fff" stroke="#000" strokeOpacity={0.7} strokeWidth={5} strokeLinejoin="round" />
+    </svg>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 250, textAlign: "center" }}>
+      <T size={200} color="#fff">How?</T>
+    </div>
+    <div style={{ position: "absolute", left: 470, top: 560, whiteSpace: "nowrap" }}>
+      <T size={56} color="rgba(255,255,255,0.9)">AD 30</T>
+      <T size={104} color="#fff">120</T>
+      <T size={70} color="#fff">people</T>
+    </div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1450, textAlign: "center", whiteSpace: "nowrap" }}>
+      <T size={64} color="#fff">Today</T>
+      <T size={142} color={GOLD} style={{ letterSpacing: -3 }}>2.3 Billion</T>
+    </div>
     <Mark />
   </AbsoluteFill>
 );
