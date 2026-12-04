@@ -6,3 +6,7 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 .venv/
+
+# trailer build products (scripts/trailer.py)
+public/trailer/base.mp4
+public/trailer/vo-*.wav
