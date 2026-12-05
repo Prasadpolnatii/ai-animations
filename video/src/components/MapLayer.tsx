@@ -8,39 +8,18 @@ const K = 8;
 const REGION = {lon0: -12, lon1: 52, lat0: 18, lat1: 48};
 
 /**
- * Satellite map. `parchment` (0..1) turns it into an aged, ink-on-paper Bible-era map:
- * sepia-toned imagery multiplied onto a parchment texture, with a faint graticule and burnt edges.
+ * Satellite map (graded NASA Blue Marble, see tools/grade.py). `parchment` (0..1) cross-fades to the baked
+ * engraved Bible-era version of the same mosaics: sandy-tan land, muted teal sea, inked coasts and rivers.
  */
-export const MapLayer: React.FC<{cam: Cam; dim?: number; blur?: number; saturate?: number; parchment?: number}> = ({
-	cam,
-	dim = 0,
-	blur = 0,
-	saturate = 1.1,
-	parchment = 0,
-}) => {
+export const MapLayer: React.FC<{cam: Cam; dim?: number; blur?: number; parchment?: number}> = ({cam, dim = 0, blur = 0, parchment = 0}) => {
 	const s = cam.z / K;
 	const p = parchment;
-	const sat = saturate * (1 - p) + 0.45 * p;
-	return (
-		<div style={{position: 'absolute', inset: 0, overflow: 'hidden', backgroundColor: '#0b2741'}}>
-			<div
-				style={{
-					position: 'absolute',
-					left: 0,
-					top: 0,
-					width: 360 * K,
-					height: 180 * K,
-					transformOrigin: '0 0',
-					transform: `translate(${W / 2 - (cam.lon + 180) * cam.z}px, ${H / 2 - (90 - cam.lat) * cam.z}px) scale(${s})`,
-					filter: `sepia(${0.85 * p}) saturate(${sat}) contrast(${1.05 + 0.2 * p}) brightness(${1 + 0.12 * p}) blur(${blur / s}px)`,
-				}}
-			>
+	const layer = (suffix: string, opacity: number) =>
+		opacity <= 0 ? null : (
+			<div style={{position: 'absolute', inset: 0, opacity}}>
+				<Img src={staticFile(`world${suffix}.jpg`)} style={{position: 'absolute', left: 0, top: 0, width: 360 * K, height: 180 * K}} />
 				<Img
-					src={staticFile('world.jpg')}
-					style={{position: 'absolute', left: 0, top: 0, width: 360 * K, height: 180 * K}}
-				/>
-				<Img
-					src={staticFile('region.jpg')}
+					src={staticFile(`region${suffix}.jpg`)}
 					style={{
 						position: 'absolute',
 						left: (REGION.lon0 + 180) * K,
@@ -54,6 +33,24 @@ export const MapLayer: React.FC<{cam: Cam; dim?: number; blur?: number; saturate
 						WebkitMaskComposite: 'source-in',
 					}}
 				/>
+			</div>
+		);
+	return (
+		<div style={{position: 'absolute', inset: 0, overflow: 'hidden', backgroundColor: p > 0.5 ? '#6f9aa0' : '#04202c'}}>
+			<div
+				style={{
+					position: 'absolute',
+					left: 0,
+					top: 0,
+					width: 360 * K,
+					height: 180 * K,
+					transformOrigin: '0 0',
+					transform: `translate(${W / 2 - (cam.lon + 180) * cam.z}px, ${H / 2 - (90 - cam.lat) * cam.z}px) scale(${s})`,
+					filter: blur > 0 ? `blur(${blur / s}px)` : undefined,
+				}}
+			>
+				{layer('', p < 1 ? 1 : 0)}
+				{layer('_parch', p)}
 			</div>
 			{p > 0 ? <Parchment cam={cam} p={p} /> : null}
 			{/* vignette like the references */}
@@ -87,13 +84,11 @@ const Parchment: React.FC<{cam: Cam; p: number}> = ({cam, p}) => {
 	}
 	return (
 		<>
-			{/* lift the dark seas to a faded ink-wash so it reads as an old paper map, not night */}
-			<div style={{position: 'absolute', inset: 0, backgroundColor: `rgba(150,118,72,${0.42 * p})`, mixBlendMode: 'screen'}} />
 			<Img
 				src={staticFile('paper.jpg')}
-				style={{position: 'absolute', inset: 0, width: W, height: H, mixBlendMode: 'multiply', opacity: 0.85 * p}}
+				style={{position: 'absolute', inset: 0, width: W, height: H, mixBlendMode: 'multiply', opacity: 0.45 * p}}
 			/>
-			<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: 0.28 * p}}>
+			<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: 0.22 * p}}>
 				<g stroke="#5a3a1a" strokeWidth={2} strokeDasharray="10 8">
 					{lines}
 				</g>
@@ -103,7 +98,7 @@ const Parchment: React.FC<{cam: Cam; p: number}> = ({cam, p}) => {
 					position: 'absolute',
 					inset: 0,
 					opacity: p,
-					boxShadow: 'inset 0 0 140px 30px rgba(70,38,12,.65)',
+					boxShadow: 'inset 0 0 120px 20px rgba(70,38,12,.5)',
 				}}
 			/>
 		</>

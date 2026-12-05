@@ -106,6 +106,10 @@ export const Steam: React.FC<{frame: number; start: number; x: number; y: number
  * Cloud fly-through wipe (reference transition). Peaks at frame `at`, fully covering the
  * frame for a few frames so a map-style switch can happen underneath it.
  */
+/** How much a cloud wipe centred on `at` covers the frame (0..1). */
+export const wipeCover = (frame: number, at: number, half = 9) =>
+	interpolate(frame, [at - half, at - 2, at + 2, at + half], [0, 1, 1, 0], clamp);
+
 export const CloudWipe: React.FC<{frame: number; at: number; half?: number}> = ({frame, at, half = 9}) => {
 	if (frame < at - half || frame > at + half) return null;
 	const t = (frame - (at - half)) / (2 * half); // 0..1 across the wipe

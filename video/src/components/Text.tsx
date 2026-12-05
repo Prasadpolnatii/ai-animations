@@ -93,7 +93,8 @@ export const GlowSlam: React.FC<{
 };
 
 /** Small white 1–3 word captions at ~70 % frame height (reference spec). */
-export const Captions: React.FC<{chunks: CaptionChunk[]; frame: number}> = ({chunks, frame}) => {
+/** `scrim` (0..1) adds a soft dark band behind the words, e.g. while a bright cloud wipe passes. */
+export const Captions: React.FC<{chunks: CaptionChunk[]; frame: number; scrim?: number}> = ({chunks, frame, scrim = 0}) => {
 	const c = chunks.find((x) => frame >= fr(x.s) && frame < fr(x.e));
 	if (!c) return null;
 	const local = frame - fr(c.s);
@@ -104,6 +105,7 @@ export const Captions: React.FC<{chunks: CaptionChunk[]; frame: number}> = ({chu
 				left: 80,
 				right: 80,
 				top: 1330,
+				isolation: 'isolate',
 				textAlign: 'center',
 				fontFamily: sans,
 				fontWeight: 700,
@@ -111,9 +113,28 @@ export const Captions: React.FC<{chunks: CaptionChunk[]; frame: number}> = ({chu
 				color: 'white',
 				opacity: interpolate(local, [0, 2], [0, 1], clamp),
 				translate: `0 ${interpolate(local, [0, 3], [8, 0], clamp)}px`,
-				textShadow: '0 2px 8px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)',
+				// thin dark outline (8 offsets) + soft drop shadow: readable on bright clouds and desert alike
+				textShadow: [
+					...[[2, 0], [-2, 0], [0, 2], [0, -2], [1.5, 1.5], [-1.5, 1.5], [1.5, -1.5], [-1.5, -1.5]].map(([x, y]) => `${x}px ${y}px 0 rgba(0,0,0,.85)`),
+					'0 3px 10px rgba(0,0,0,.9)',
+					'0 0 22px rgba(0,0,0,.55)',
+				].join(', '),
 			}}
 		>
+			{scrim > 0 ? (
+				<div
+					style={{
+						position: 'absolute',
+						left: -60,
+						right: -60,
+						top: -40,
+						bottom: -40,
+						zIndex: -1,
+						opacity: scrim,
+						background: 'radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0))',
+					}}
+				/>
+			) : null}
 			{c.text}
 		</div>
 	);

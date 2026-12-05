@@ -5,11 +5,12 @@ import {MapLayer} from '../components/MapLayer';
 import {Counter, Pin, Region, Route} from '../components/MapOverlays';
 import {Captions, GlowSlam, SerifSlam, SpeechBubble, VerseBadge, Watermark} from '../components/Text';
 import {Citizen, City, Fish, Jonah, King, Sailor, Ship, Soldier, Ticket} from '../components/Characters';
-import {CloudWipe, LightRays, Ripples, Steam, Storm, Wake} from '../components/Effects';
+import {CloudWipe, LightRays, Ripples, Steam, Storm, Wake, wipeCover} from '../components/Effects';
 import {cameraAt, Cam, Move, toScreen} from '../lib/camera';
 import {pop, ramp, wobble} from '../lib/anim';
 import {buildCaptions, fr, makeAt, Word} from '../lib/timing';
 import wordsJson from './words.json';
+import geo from './geo.json';
 
 const words = wordsJson as Word[];
 const at = makeAt(words);
@@ -24,13 +25,9 @@ const NINEVEH: LL = [43.15, 36.36];
 const JOPPA: LL = [34.75, 32.05];
 const GATH_HEPHER: LL = [35.33, 32.74];
 const TARSHISH: LL = [-6.95, 37.26]; // Tartessos region, SW Spain (commonly proposed location)
-const ASSYRIA: LL[] = [
-	[38.2, 37.2], [40.5, 37.9], [43.0, 38.0], [45.4, 36.9], [46.1, 35.3], [44.9, 33.7],
-	[43.4, 33.3], [41.9, 34.2], [39.9, 35.0], [38.3, 35.9],
-];
-const ISRAEL: LL[] = [
-	[34.86, 33.1], [35.65, 33.35], [36.1, 32.9], [36.0, 32.0], [35.45, 31.75], [34.85, 32.0], [34.75, 32.5],
-];
+// Real borders: ancient frontiers cut by Natural Earth 10m coastline, lakes and the Euphrates (tools/geo.py)
+const ASSYRIA = geo.assyria as LL[][];
+const ISRAEL = geo.israel as LL[][];
 const SEA_WEST: LL[] = [
 	JOPPA, [32.2, 33.1], [28.0, 34.0], [23.0, 34.6], [18.0, 36.0], [12.6, 37.0], [10.0, 37.8],
 	[5.0, 37.6], [0.0, 36.8], [-4.0, 36.2], [-5.6, 35.95], [-6.6, 36.6], TARSHISH,
@@ -58,7 +55,7 @@ const MOVES: Move[] = [
 // ---------- sound effects (ms) ----------
 const SFX: [string, number, number][] = [
 	['whoosh', 0, 0.6],
-	['whoosh', at('One') - 550, 0.55], // cloud wipe into the parchment era
+	['whoosh', at('One') - 150, 0.55], // cloud wipe → parchment (God's call)
 	['pop', at('Nineveh', 1) + 100, 0.5],
 	['whoosh', at('Assyria') - 150, 0.35],
 	['boom', at('feared'), 0.6],
@@ -66,7 +63,7 @@ const SFX: [string, number, number][] = [
 	['pop', at('Jonah', 1) + 80, 0.5],
 	['pop', at('Israel'), 0.4],
 	['swell', at('God', 1), 0.35],
-	['whoosh', at('So', 1), 0.4],
+	['whoosh', at('So', 1) - 400, 0.5], // cloud wipe → satellite (Joppa)
 	['pop', at('Joppa') + 50, 0.5],
 	['pop', at('ticket'), 0.5],
 	['boom', at('Tarshish', 1), 0.45],
@@ -84,14 +81,15 @@ const SFX: [string, number, number][] = [
 	['boom', at('three', 1), 0.5],
 	['splash', at('spits'), 0.6],
 	['swell', at('God', 3), 0.35],
-	['whoosh', at('walks') - 150, 0.45],
+	['whoosh', at('walks') - 550, 0.55], // cloud wipe → parchment (Nineveh)
 	['boom', at('overthrown'), 0.7],
 	['pop', at('city', 2), 0.4],
 	['pop', at('King'), 0.5],
 	['swell', at('spares'), 0.45],
+	['whoosh', at('Jonah', 4) - 530, 0.5], // cloud wipe → satellite (close-up)
 	['boom', at('furious'), 0.6],
 	['swell', at('forgive'), 0.45],
-	['whoosh', at('The', 8) - 400, 0.55], // cloud wipe back to the satellite
+	['whoosh', at('book') + 200, 0.5],
 	['swell', at('question'), 0.4],
 ];
 
@@ -101,9 +99,15 @@ const STORM_VOL = 0.16;
 const STORM_DUCK = 0.05;
 const DUCK = {from: fr(27198 - 150), to: fr(30377 + 200)};
 
-// era switch: satellite (today) → parchment (Bible times) → satellite, each hidden under a cloud wipe
-const WIPE_IN = F('One', 1, -150);
-const WIPE_OUT = F('The', 8);
+// era switch: full-colour satellite most of the time; the engraved parchment map only for God's call
+// (~0:07–0:09) and Nineveh's warning & repentance (~0:41–0:48). Every switch hides under a cloud wipe.
+const CLOSE_UP = {start: F('Jonah', 4) - 4, end: F('The', 8)};
+const ERAS: [number, number][] = [
+	[F('One', 1, 250), F('So', 1)],
+	[F('walks', 1, -150), CLOSE_UP.start],
+];
+const WIPES = ERAS.flat();
+const parchmentAt = (f: number) => (ERAS.some(([a, b]) => f >= a && f < b) ? 1 : 0);
 
 // storm scene layout (screen px, camera {32.2, 32.9, z150})
 const SHIP = {x: 480, y: 1000};
@@ -135,7 +139,9 @@ export const JonahReel: React.FC = () => {
 		return {x: acc.x + wobble(frame, 2.1, 1) * amp * k, y: acc.y + wobble(frame, 2.7, 5) * amp * k};
 	}, {x: 0, y: 0});
 
-	const closeUp = frame >= F('Jonah', 4) - 4 && frame < F('The', 8);
+	const closeUp = frame >= CLOSE_UP.start && frame < CLOSE_UP.end;
+	// the close-up dissolves back into the (sharp) world map instead of cutting
+	const closeK = interpolate(frame, [CLOSE_UP.end - 8, CLOSE_UP.end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	const whyDim = interpolate(frame, [F('So', 2), F('why'), F('Well') - 4, F('Well') + 6], [0, 0.45, 0.45, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
 	// --- storm/fish scene positions (screen space) ---
@@ -165,13 +171,13 @@ export const JonahReel: React.FC = () => {
 	return (
 		<AbsoluteFill style={{backgroundColor: '#0b2741', overflow: 'hidden'}}>
 			<AbsoluteFill style={{translate: `${shake.x}px ${shake.y}px`}}>
-				<MapLayer cam={cam} dim={closeUp ? 0.35 : whyDim} blur={closeUp ? 14 : 0} parchment={frame >= WIPE_IN && frame < WIPE_OUT ? 1 : 0} />
+				<MapLayer cam={cam} dim={closeUp ? 0.35 * closeK : whyDim} blur={closeUp ? 14 * closeK : 0} parchment={parchmentAt(frame)} />
 
 				{!closeUp ? (
 					<>
 						{/* HOOK: Nineveh + Assyria */}
 						<SerifSlam text="Nineveh" frame={frame} start={F('Nineveh', 1, -150)} end={F('Assyria', 1, -100)} y={520} size={200} />
-						<Region cam={cam} poly={ASSYRIA} color="#c0392b" frame={frame} start={F('Assyria', 1, 100)} end={F('And', 1, 400)} />
+						<Region cam={cam} rings={ASSYRIA} rivers={geo.assyriaRivers as LL[][]} color="#d63a2c" frame={frame} start={F('Assyria', 1, 100)} end={F('And', 1, 400)} />
 						<Pin cam={cam} at={NINEVEH} frame={frame} start={F('Nineveh', 1, 100)} end={F('Assyria', 1, -100)} />
 						<Pin cam={cam} at={NINEVEH} label="NINEVEH" frame={frame} start={F('Assyria', 1, -100)} end={F('And', 1, 300)} />
 						{[0, 1, 2].map((i) => (
@@ -185,7 +191,7 @@ export const JonahReel: React.FC = () => {
 						))}
 
 						{/* JONAH + ISRAEL */}
-						<Region cam={cam} poly={ISRAEL} color="#2f7de1" frame={frame} start={F('Israel', 1, 60)} end={F('So', 1, 200)} />
+						<Region cam={cam} rings={ISRAEL} rivers={geo.israelRivers as LL[][]} color="#2f7de1" frame={frame} start={F('Israel', 1, 60)} end={F('So', 1, 200)} />
 						{frame >= F('Jonah', 1, 60) && frame < F('Joppa', 1, 1200) ? (
 							<Place
 								cam={cam}
@@ -352,7 +358,7 @@ export const JonahReel: React.FC = () => {
 					</>
 				) : (
 					// CLOSE-UP: Jonah is furious
-					<>
+					<div style={{position: 'absolute', inset: 0, opacity: closeK}}>
 						<div style={{position: 'absolute', left: 540, top: 1290, translate: '-50% -100%', scale: String(pop(frame, F('Jonah', 4) - 4, 8)), rotate: `${wobble(frame, 0.5) * (frame >= F('furious') && frame < F('because') ? 3 : 0.6)}deg`}}>
 							<Jonah width={560} mood={frame >= F('scared', 2) ? 'sad' : 'angry'} />
 						</div>
@@ -369,7 +375,7 @@ export const JonahReel: React.FC = () => {
 							</div>
 						) : null}
 						<GlowSlam text="Forgive" frame={frame} start={F('forgive')} end={F('The', 8)} y={300} size={160} color="#ffc93c" rotate={-3} />
-					</>
+					</div>
 				)}
 
 				{/* scripture references */}
@@ -383,9 +389,10 @@ export const JonahReel: React.FC = () => {
 				<VerseBadge text="Jonah 4:2" frame={frame} start={F('He', 4)} end={F('The', 8)} />
 				<VerseBadge text="Jonah 4:11" frame={frame} start={F('asking')} end={fr(DURATION_MS)} />
 
-				<CloudWipe frame={frame} at={WIPE_IN} />
-				<CloudWipe frame={frame} at={WIPE_OUT} />
-				<Captions chunks={captions} frame={frame} />
+				{WIPES.map((w) => (
+					<CloudWipe key={w} frame={frame} at={w} />
+				))}
+				<Captions chunks={captions} frame={frame} scrim={Math.max(...WIPES.map((w) => wipeCover(frame, w)))} />
 			</AbsoluteFill>
 			<Watermark />
 

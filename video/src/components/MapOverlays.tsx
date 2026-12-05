@@ -6,34 +6,48 @@ import {sans} from '../lib/fonts';
 
 type LonLat = [number, number];
 
-/** Flat-colour region fill with white stroke and drop shadow (grows in). */
+/**
+ * Territory highlight (reference style): clean colour fill, crisp thin white border, a darker extruded
+ * "slab" underneath for a subtle 3D lift, a soft outer glow, and optional rivers drawn on top.
+ * `rings` are [lon,lat] rings (outer + holes such as lakes), filled even-odd.
+ */
 export const Region: React.FC<{
 	cam: Cam;
-	poly: LonLat[];
+	rings: LonLat[][];
+	rivers?: LonLat[][];
 	color: string;
 	frame: number;
 	start: number;
 	end?: number;
 	opacity?: number;
-}> = ({cam, poly, color, frame, start, end = 1e9, opacity = 0.78}) => {
+}> = ({cam, rings, rivers = [], color, frame, start, end = 1e9, opacity = 0.62}) => {
+	if (frame < start || frame > end) return null;
 	const p = pop(frame, start, 9);
 	const out = interpolate(frame, [end - 6, end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-	if (frame < start || frame > end) return null;
-	const pts = poly.map(([lo, la]) => toScreen(lo, la, cam));
-	const cx = pts.reduce((a, b) => a + b.x, 0) / pts.length;
-	const cy = pts.reduce((a, b) => a + b.y, 0) / pts.length;
-	const d = pts.map((q, i) => `${i ? 'L' : 'M'}${q.x},${q.y}`).join(' ') + 'Z';
+	const scr = rings.map((r) => r.map(([lo, la]) => toScreen(lo, la, cam)));
+	const outer = scr.reduce((a, r) => (r.length > a.length ? r : a), scr[0]);
+	const cx = outer.reduce((a, b) => a + b.x, 0) / outer.length;
+	const cy = outer.reduce((a, b) => a + b.y, 0) / outer.length;
+	const d = scr.map((r) => r.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' ') + 'Z').join(' ');
+	const rv = rivers.map((r) => r.map(([lo, la], i) => {
+		const q = toScreen(lo, la, cam);
+		return `${i ? 'L' : 'M'}${q.x.toFixed(1)},${q.y.toFixed(1)}`;
+	}).join(' '));
+	const lift = 7 * Math.min(1, p);
 	return (
 		<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-			<g
-				style={{
-					transformOrigin: `${cx}px ${cy}px`,
-					scale: String(p),
-					opacity: Math.min(1, p) * out,
-					filter: 'drop-shadow(0 10px 10px rgba(0,0,0,0.45))',
-				}}
-			>
-				<path d={d} fill={color} fillOpacity={opacity} stroke="white" strokeWidth={4} strokeLinejoin="round" />
+			<g style={{transformOrigin: `${cx}px ${cy}px`, scale: String(p), opacity: Math.min(1, p) * out}}>
+				{/* soft cast shadow + extruded slab */}
+				<path d={d} fillRule="evenodd" fill="rgba(0,0,0,.55)" transform={`translate(0 ${lift + 6})`} style={{filter: 'blur(10px)'}} />
+				<path d={d} fillRule="evenodd" fill={color} transform={`translate(0 ${lift})`} style={{filter: 'brightness(.45)'}} />
+				{/* glow + fill + crisp border, lifted */}
+				<g style={{filter: `drop-shadow(0 0 16px ${color})`}}>
+					<path d={d} fillRule="evenodd" fill={color} fillOpacity={opacity} />
+				</g>
+				<path d={d} fillRule="evenodd" fill="none" stroke="white" strokeWidth={3} strokeLinejoin="round" />
+				{rv.map((r, i) => (
+					<path key={i} d={r} fill="none" stroke="#bfe8ff" strokeOpacity={0.9} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+				))}
 			</g>
 		</svg>
 	);

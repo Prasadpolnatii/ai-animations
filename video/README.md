@@ -36,9 +36,9 @@ npx remotion render JonahReel out/jonah-reel.mp4 \
 
 | Component | Use |
 |---|---|
-| `MapLayer` | NASA Blue Marble satellite map (public domain, via NASA GIBS); world + high-res Mediterranean/Mesopotamia mosaic; `parchment` turns it into an aged paper map (texture from `tools/paper.py`) |
+| `MapLayer` | graded NASA Blue Marble satellite map (world + high-res Mediterranean/Mesopotamia mosaic); `parchment` cross-fades to the baked engraved Bible-era version |
 | `cameraAt` (`lib/camera.ts`) | eased zoom/pan keyframes; zoom keeps its target steady |
-| `Pin`, `Region`, `Route`, `Counter` | map pins with labels, coloured regions, self-drawing dashed routes (optionally with a moving icon), counting numbers |
+| `Pin`, `Region`, `Route`, `Counter` | map pins with labels, territory fills (real borders, white edge, 3D lift, glow, rivers), self-drawing dashed routes (optionally with a moving icon), counting numbers |
 | `SerifSlam`, `GlowSlam` | big serif 3D swoop titles / bold glowing word slams (auto-fit so long words never clip) |
 | `Watermark` | subtle `@calledtoserve` handle, bottom-right |
 | `Captions` | 1–3 word captions at 70 % height built from word timestamps |
@@ -47,8 +47,27 @@ npx remotion render JonahReel out/jonah-reel.mp4 \
 | `Chibi` (+ `Jonah`, `Soldier`, `King`, `Sailor`, `Citizen`), `Ship`, `Fish`, `City`, `Ticket` | our own original SVG cast and props |
 | `Storm`, `LightRays`, `Steam`, `Wake`, `Ripples`, `CloudWipe` | effects; `CloudWipe` hides an era switch (satellite ↔ parchment) under a cloud fly-through |
 
+## Map data and looks
+
+* `tools/geo.py`: territory shapes. Ancient frontiers are drawn by hand only inland; everywhere else they are cut by
+  **Natural Earth 10m** coastline, lakes and rivers (public domain), so fills hug the real shoreline, the Sea of Galilee,
+  the Dead Sea and the Euphrates. Output: `src/<episode>/geo.json`.
+* `tools/grade.py`: bakes the two map looks from the original NASA mosaics in `assets/`:
+  `public/world.jpg` and `region.jpg` (deep teal bathymetry, shelf glow, CLAHE terrain contrast, sharpening) and
+  `public/*_parch.jpg` (sandy-tan land, muted teal sea, inked coast with engraved offshore lines, rivers; modern
+  reservoirs removed). The region mosaic is blended into the world one so the seam is invisible.
+* `tools/paper.py`: screen-space paper grain used on top of the parchment look.
+
+```bash
+# Natural Earth geojson: https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+#   ne_10m_land, ne_10m_lakes, ne_10m_rivers_lake_centerlines
+pip install shapely opencv-python
+python tools/geo.py <ne_dir> src/jonah/geo.json
+python tools/grade.py <ne_dir> assets public
+```
+
 ## Map imagery for other regions
 
-`public/region.jpg` covers lon −12…52, lat 18…48 (Spain → Persia, Turkey → Egypt), which is enough for most
+`assets/region_src.jpg` covers lon −12…52, lat 18…48 (Spain → Persia, Turkey → Egypt), which is enough for most
 Old and New Testament stories. For other areas, fetch NASA GIBS `BlueMarble_ShadedRelief_Bathymetry`
 tiles (EPSG:4326, level 6) for the new bounds and update `REGION` in `MapLayer.tsx`.
