@@ -3,9 +3,9 @@ import {Audio} from '@remotion/media';
 import {AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {MapLayer} from '../components/MapLayer';
 import {Counter, Pin, Region, Route} from '../components/MapOverlays';
-import {Captions, GlowSlam, SerifSlam, SpeechBubble, VerseBadge} from '../components/Text';
+import {Captions, GlowSlam, SerifSlam, SpeechBubble, VerseBadge, Watermark} from '../components/Text';
 import {Citizen, City, Fish, Jonah, King, Sailor, Ship, Soldier, Ticket} from '../components/Characters';
-import {LightRays, Steam, Storm, Waves} from '../components/Effects';
+import {CloudWipe, LightRays, Ripples, Steam, Storm, Wake} from '../components/Effects';
 import {cameraAt, Cam, Move, toScreen} from '../lib/camera';
 import {pop, ramp, wobble} from '../lib/anim';
 import {buildCaptions, fr, makeAt, Word} from '../lib/timing';
@@ -49,7 +49,7 @@ const MOVES: Move[] = [
 	{t0: at('So', 1), t1: at('Joppa') - 50, lon: 34.9, lat: 32.2, z: 150},
 	{t0: at('probably') - 120, t1: at('probably') + 700, lon: 18, lat: 35, z: 17.5},
 	{t0: at('exact'), t1: at('direction') + 400, lon: 18, lat: 35, z: 19},
-	{t0: at('Well'), t1: at('ship') + 400, lon: 32.7, lat: 32.4, z: 170},
+	{t0: at('Well'), t1: at('ship') + 400, lon: 32.2, lat: 32.9, z: 150},
 	{t0: at('And', 5) - 100, t1: at('go', 2) - 150, ...BOTH},
 	{t0: at('walks') - 150, t1: at('walks') + 650, ...NINEVEH_CLOSE},
 	{t0: at('book') + 200, t1: DURATION_MS - 900, ...START},
@@ -58,6 +58,7 @@ const MOVES: Move[] = [
 // ---------- sound effects (ms) ----------
 const SFX: [string, number, number][] = [
 	['whoosh', 0, 0.6],
+	['whoosh', at('One') - 550, 0.55], // cloud wipe into the parchment era
 	['pop', at('Nineveh', 1) + 100, 0.5],
 	['whoosh', at('Assyria') - 150, 0.35],
 	['boom', at('feared'), 0.6],
@@ -76,9 +77,9 @@ const SFX: [string, number, number][] = [
 	['boom', at('opposite'), 0.5],
 	['swell', at('why'), 0.4],
 	['whoosh', at('Well'), 0.5],
-	['thunder', at('hits'), 0.8],
-	['thunder', at('Who') - 150, 0.5],
-	['splash', at('do') + 60, 0.7],
+	['thunder', at('hits'), 0.6],
+	['thunder', at('panic') - 300, 0.35], // lands before the sailor speaks, not on top of him
+	['splash', at('do') + 330, 0.7],
 	['gulp', at('swallows') + 20, 0.8],
 	['boom', at('three', 1), 0.5],
 	['splash', at('spits'), 0.6],
@@ -90,11 +91,26 @@ const SFX: [string, number, number][] = [
 	['swell', at('spares'), 0.45],
 	['boom', at('furious'), 0.6],
 	['swell', at('forgive'), 0.45],
-	['whoosh', at('book') + 200, 0.5],
+	['whoosh', at('The', 8) - 400, 0.55], // cloud wipe back to the satellite
 	['swell', at('question'), 0.4],
 ];
 
 const STORM = {start: F('storm'), end: F('do', 1, 600)};
+// storm bed level, ducked under the sailors' / Jonah's dialogue (lines 12–14 of the script)
+const STORM_VOL = 0.16;
+const STORM_DUCK = 0.05;
+const DUCK = {from: fr(27198 - 150), to: fr(30377 + 200)};
+
+// era switch: satellite (today) → parchment (Bible times) → satellite, each hidden under a cloud wipe
+const WIPE_IN = F('One', 1, -150);
+const WIPE_OUT = F('The', 8);
+
+// storm scene layout (screen px, camera {32.2, 32.9, z150})
+const SHIP = {x: 480, y: 1000};
+const SPLASH = {x: 650, y: 1050};
+const FISH = {x: 360, y: 1060};
+const MOUTH = {x: 640, y: 1070};
+const SHORE: LL = [35.0, 32.1]; // spat out on the coast by Joppa; the road east starts here
 const SHAKES: [number, number, number][] = [
 	[F('hits'), 10, 14],
 	[F('overthrown'), 12, 18],
@@ -132,7 +148,8 @@ export const JonahReel: React.FC = () => {
 	const spit = F('spits');
 	const spitT = interpolate(frame, [spit, spit + 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	const fishIn = F('fish', 1, -150);
-	const fishY = interpolate(frame, [fishIn, fishIn + 8, F('land') + 10, F('land') + 30], [2100, 1080, 1080, 2200], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	const fishK = interpolate(frame, [fishIn, fishIn + 8, F('land') + 10, F('land') + 26], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	const shore = toScreen(SHORE[0], SHORE[1], cam);
 	const fishOpen = Math.max(
 		interpolate(frame, [fishIn + 4, swallowed - 4, swallowed + 2], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
 		interpolate(frame, [spit - 6, spit, spit + 8], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
@@ -148,7 +165,7 @@ export const JonahReel: React.FC = () => {
 	return (
 		<AbsoluteFill style={{backgroundColor: '#0b2741', overflow: 'hidden'}}>
 			<AbsoluteFill style={{translate: `${shake.x}px ${shake.y}px`}}>
-				<MapLayer cam={cam} dim={closeUp ? 0.35 : whyDim} blur={closeUp ? 14 : 0} />
+				<MapLayer cam={cam} dim={closeUp ? 0.35 : whyDim} blur={closeUp ? 14 : 0} parchment={frame >= WIPE_IN && frame < WIPE_OUT ? 1 : 0} />
 
 				{!closeUp ? (
 					<>
@@ -217,14 +234,14 @@ export const JonahReel: React.FC = () => {
 							</div>
 						) : null}
 
-						{/* SHIP + STORM */}
-						{frame >= F('ship') && frame < F('land', 1, 1000) ? <Waves frame={frame} y={1180 - stormK * 40} amp={14 + stormK * 30} speed={3 + stormK * 6} color="rgba(24,74,120,.92)" /> : null}
+						{/* SHIP + STORM: open sea west of Joppa (coast on the right, Sinai below), so nothing covers land */}
+						{shipVisible ? <Wake frame={frame} x={SHIP.x + 250} y={SHIP.y - 55} strength={0.5 + stormK} length={280} /> : null}
 						{shipVisible ? (
 							<div
 								style={{
 									position: 'absolute',
-									left: 540,
-									top: 1215 + wobble(frame, 0.12 + stormK * 0.2, 2) * (8 + stormK * 26),
+									left: SHIP.x,
+									top: SHIP.y + wobble(frame, 0.12 + stormK * 0.2, 2) * (6 + stormK * 22),
 									translate: '-50% -100%',
 									rotate: `${wobble(frame, 0.1 + stormK * 0.18, 4) * (3 + stormK * 12)}deg`,
 									scale: String(pop(frame, F('ship'), 8)),
@@ -238,36 +255,49 @@ export const JonahReel: React.FC = () => {
 								</Ship>
 							</div>
 						) : null}
-						<Storm frame={frame} start={STORM.start} end={STORM.end} flashes={[F('hits'), F('Who', 1, -150), F('Throw', 1, 200)]} />
-						<SpeechBubble text="Who are you?! What have you done?!" x={430} y={700} frame={frame} start={F('Who')} end={F('Jonah', 3)} width={600} />
-						<SpeechBubble text="Throw me into the sea." x={640} y={700} frame={frame} start={F('Throw')} end={F('do', 1, 200)} tail="right" width={540} />
+						<Storm frame={frame} start={STORM.start} end={STORM.end} flashes={[F('hits'), F('panic', 1, -300), F('Throw', 1, 200)]} />
+						<SpeechBubble text="Who are you?! What have you done?!" x={400} y={560} frame={frame} start={F('Who')} end={F('Jonah', 3)} width={600} />
+						<SpeechBubble text="Throw me into the sea." x={600} y={560} frame={frame} start={F('Throw')} end={F('do', 1, 200)} tail="right" width={540} />
 						{!jonahOnShip && frame < swallowed ? (
 							<div
 								style={{
 									position: 'absolute',
-									left: interpolate(throwT, [0, 1], [540, 760]),
-									top: interpolate(throwT, [0, 0.4, 1], [1020, 860, 1250]),
+									left: interpolate(throwT, [0, 1], [SHIP.x, SPLASH.x]),
+									top: interpolate(throwT, [0, 0.4, 1], [SHIP.y - 195, SHIP.y - 360, SPLASH.y + 30]),
 									translate: '-50% -100%',
 									rotate: `${throwT * 300}deg`,
+									opacity: interpolate(frame, [thrown + 9, thrown + 12], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
 								}}
 							>
 								<Jonah width={110} mood="worried" />
 							</div>
 						) : null}
+						<Ripples frame={frame} start={thrown + 10} x={SPLASH.x} y={SPLASH.y} />
 
-						{/* GREAT FISH */}
-						{frame >= fishIn && frame < F('land', 1, 1000) ? (
-							<div style={{position: 'absolute', left: 420, top: fishY, translate: '-50% -50%', rotate: `${wobble(frame, 0.08) * 3}deg`}}>
-								<Fish width={700} open={fishOpen} style={{transform: 'scaleX(-1)'}} />
-							</div>
-						) : null}
-						<GlowSlam text="3 days" sub="& 3 nights" frame={frame} start={F('three', 1)} end={F('Then', 2)} y={330} size={150} color="#3fa9ff" rotate={3} />
-						{frame >= spit && frame < F('God', 3, 300) ? (
+						{/* GREAT FISH: surfaces in place (rings + fade/scale), sinks the same way */}
+						<Ripples frame={frame} start={fishIn} x={FISH.x} y={FISH.y + 60} size={1.8} />
+						{fishK > 0 ? (
 							<div
 								style={{
 									position: 'absolute',
-									left: interpolate(spitT, [0, 1], [760, 930]),
-									top: interpolate(spitT, [0, 0.45, 1], [1150, 760, 990]),
+									left: FISH.x,
+									top: FISH.y + (1 - fishK) * 70,
+									translate: '-50% -50%',
+									opacity: fishK,
+									scale: String(0.55 + 0.45 * fishK),
+									rotate: `${wobble(frame, 0.08) * 3}deg`,
+								}}
+							>
+								<Fish width={600} open={fishOpen} style={{transform: 'scaleX(-1)'}} />
+							</div>
+						) : null}
+						<GlowSlam text="3 days" sub="& 3 nights" frame={frame} start={F('three', 1)} end={F('Then', 2)} y={330} size={150} color="#3fa9ff" rotate={3} />
+						{frame >= spit && frame < F('go', 2) ? (
+							<div
+								style={{
+									position: 'absolute',
+									left: interpolate(spitT, [0, 1], [MOUTH.x, shore.x]),
+									top: interpolate(spitT, [0, 0.45, 1], [MOUTH.y, MOUTH.y - 300, shore.y]),
 									translate: '-50% -100%',
 									rotate: `${(1 - spitT) * 400}deg`,
 								}}
@@ -323,10 +353,10 @@ export const JonahReel: React.FC = () => {
 				) : (
 					// CLOSE-UP: Jonah is furious
 					<>
-						<div style={{position: 'absolute', left: 540, top: 1560, translate: '-50% -100%', scale: String(pop(frame, F('Jonah', 4) - 4, 8)), rotate: `${wobble(frame, 0.5) * (frame >= F('furious') && frame < F('because') ? 3 : 0.6)}deg`}}>
-							<Jonah width={640} mood={frame >= F('scared', 2) ? 'sad' : 'angry'} />
+						<div style={{position: 'absolute', left: 540, top: 1290, translate: '-50% -100%', scale: String(pop(frame, F('Jonah', 4) - 4, 8)), rotate: `${wobble(frame, 0.5) * (frame >= F('furious') && frame < F('because') ? 3 : 0.6)}deg`}}>
+							<Jonah width={560} mood={frame >= F('scared', 2) ? 'sad' : 'angry'} />
 						</div>
-						<Steam frame={frame} start={F('furious')} x={540} y={820} />
+						<Steam frame={frame} start={F('furious')} x={540} y={600} />
 						<GlowSlam text="Furious" frame={frame} start={F('furious')} end={F('never', 1)} y={280} size={160} color="#ff3b30" />
 						{frame >= F('scared', 1) && frame < F('He', 4) ? (
 							<div style={{position: 'absolute', left: 760, top: 420, translate: '-50% -50%', scale: String(pop(frame, F('scared', 1), 8))}}>
@@ -353,14 +383,26 @@ export const JonahReel: React.FC = () => {
 				<VerseBadge text="Jonah 4:2" frame={frame} start={F('He', 4)} end={F('The', 8)} />
 				<VerseBadge text="Jonah 4:11" frame={frame} start={F('asking')} end={fr(DURATION_MS)} />
 
+				<CloudWipe frame={frame} at={WIPE_IN} />
+				<CloudWipe frame={frame} at={WIPE_OUT} />
 				<Captions chunks={captions} frame={frame} />
 			</AbsoluteFill>
+			<Watermark />
 
 			{/* AUDIO: voice, music bed ~−18 dB under the voice, SFX accents */}
 			<Audio src={staticFile('jonah/vo.wav')} />
 			<Audio src={staticFile('sfx/music.wav')} volume={0.13} />
 			<Sequence from={STORM.start} durationInFrames={STORM.end - STORM.start} layout="none">
-				<Audio src={staticFile('sfx/storm.wav')} volume={(f) => interpolate(f, [0, 10, STORM.end - STORM.start - 15, STORM.end - STORM.start], [0, 0.35, 0.35, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} loop />
+				<Audio
+						src={staticFile('sfx/storm.wav')}
+						loop
+						volume={(f) => {
+							const g = f + STORM.start; // global frame
+							const env = interpolate(g, [STORM.start, STORM.start + 10, STORM.end - 15, STORM.end], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+							const duck = interpolate(g, [DUCK.from - 6, DUCK.from, DUCK.to, DUCK.to + 6], [STORM_VOL, STORM_DUCK, STORM_DUCK, STORM_VOL], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+							return env * duck;
+						}}
+					/>
 			</Sequence>
 			{SFX.map(([name, t, vol], i) => (
 				<Sequence key={i} from={Math.max(0, fr(t))} layout="none">

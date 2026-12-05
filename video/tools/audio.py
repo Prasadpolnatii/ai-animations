@@ -73,9 +73,10 @@ th *= (np.exp(-tt * 1.4) + 0.6 * np.exp(-((tt - 0.35) ** 2) / 0.01))
 save("thunder", norm(th, 0.9))
 
 tt = t(10.0)
-rain = lowpass(rng.standard_normal(len(tt)), 6000) - lowpass(rng.standard_normal(len(tt)), 900)
+# soft rain (no harsh hiss above ~3.5 kHz) under a rolling wind; loops cleanly with 10 s fades in the reel
+rain = lowpass(rng.standard_normal(len(tt)), 3500) - lowpass(rng.standard_normal(len(tt)), 900)
 wind = lowpass(rng.standard_normal(len(tt)), 300 + 200 * np.sin(2 * np.pi * 0.17 * tt) ** 2)
-save("storm", norm(rain * 0.6 + wind * 2.5, 0.8))
+save("storm", norm(rain * 0.25 + wind * 3.0, 0.7))
 
 tt = t(1.2)
 spl = lowpass(rng.standard_normal(len(tt)), np.geomspace(5000, 400, len(tt))) * np.exp(-tt * 4)

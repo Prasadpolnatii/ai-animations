@@ -101,3 +101,84 @@ export const Steam: React.FC<{frame: number; start: number; x: number; y: number
 		</>
 	);
 };
+
+/**
+ * Cloud fly-through wipe (reference transition). Peaks at frame `at`, fully covering the
+ * frame for a few frames so a map-style switch can happen underneath it.
+ */
+export const CloudWipe: React.FC<{frame: number; at: number; half?: number}> = ({frame, at, half = 9}) => {
+	if (frame < at - half || frame > at + half) return null;
+	const t = (frame - (at - half)) / (2 * half); // 0..1 across the wipe
+	const cover = interpolate(frame, [at - half, at - 2, at + 2, at + half], [0, 1, 1, 0], clamp);
+	return (
+		<div style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+			{Array.from({length: 14}, (_, i) => {
+				const size = 700 + rand(i + 3) * 900;
+				const y = rand(i + 11) * (H + 400) - 200;
+				const speed = 0.8 + rand(i + 21) * 0.6;
+				const x = W + 600 - t * (W + 1400) * speed + (rand(i + 31) - 0.5) * 600;
+				return (
+					<div
+						key={i}
+						style={{
+							position: 'absolute',
+							left: x,
+							top: y,
+							width: size,
+							height: size * 0.7,
+							translate: '-50% -50%',
+							borderRadius: '50%',
+							background: 'radial-gradient(closest-side, rgba(255,255,255,.95), rgba(240,244,250,.75) 55%, rgba(255,255,255,0))',
+							opacity: cover,
+						}}
+					/>
+				);
+			})}
+			<div style={{position: 'absolute', inset: 0, backgroundColor: `rgba(246,248,252,${Math.max(0, cover - 0.15)})`}} />
+		</div>
+	);
+};
+
+/** Foamy wake trailing a ship along the waterline (to the right = behind a west-bound ship). */
+export const Wake: React.FC<{frame: number; x: number; y: number; strength?: number; length?: number}> = ({frame, x, y, strength = 1, length = 430}) => (
+	<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+		{Array.from({length: 9}, (_, i) => {
+			const d = ((i * (length / 9) + frame * (3 + strength * 3)) % length) / length; // 0 near ship → 1 far behind
+			return (
+				<ellipse
+					key={i}
+					cx={x + d * length}
+					cy={y + Math.sin(i * 1.7 + frame * 0.2) * 6 * strength + d * 10}
+					rx={(26 + d * 50) * (0.8 + strength * 0.4)}
+					ry={(7 + d * 9) * (0.8 + strength * 0.4)}
+					fill="white"
+					opacity={(1 - d) * 0.75}
+				/>
+			);
+		})}
+		{/* bow spray */}
+		<ellipse cx={x - 520 + 40} cy={y + 2} rx={30 + strength * 25} ry={8 + strength * 6} fill="white" opacity={0.55 + Math.sin(frame * 0.5) * 0.15} />
+	</svg>
+);
+
+/** Expanding white rings on water (splash / surfacing). */
+export const Ripples: React.FC<{frame: number; start: number; x: number; y: number; size?: number}> = ({frame, start, x, y, size = 1}) => {
+	if (frame < start || frame > start + 30) return null;
+	return (
+		<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+			{[0, 6, 12].map((d) => {
+				const t = interpolate(frame, [start + d, start + d + 18], [0, 1], clamp);
+				return t > 0 ? (
+					<ellipse key={d} cx={x} cy={y} rx={(20 + t * 160) * size} ry={(6 + t * 45) * size} fill="none" stroke="white" strokeWidth={8 * (1 - t) + 1} opacity={1 - t} />
+				) : null;
+			})}
+			{interpolate(frame, [start, start + 3, start + 12], [0, 1, 0], clamp) > 0 ? (
+				<g opacity={interpolate(frame, [start, start + 3, start + 12], [0, 1, 0], clamp)}>
+					{[-60, -25, 0, 25, 60].map((dx, i) => (
+						<ellipse key={i} cx={x + dx * size} cy={y - (30 + (i % 2) * 30) * size * interpolate(frame, [start, start + 10], [0.3, 1.2], clamp)} rx={10 * size} ry={22 * size} fill="white" />
+					))}
+				</g>
+			) : null}
+		</svg>
+	);
+};

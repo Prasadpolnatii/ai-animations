@@ -18,20 +18,24 @@ export const SerifSlam: React.FC<{text: string; frame: number; start: number; en
 	if (frame < start || frame > end) return null;
 	const k = interpolate(frame, [start, start + 12], [0, 1], {...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1)});
 	const o = interpolate(frame, [start, start + 3, end - 6, end], [0, 1, 1, 0], clamp);
+	// Never let the swoop grow wider than the frame: cap the starting magnification so the
+	// whole word stays readable from its first frame (perspective 900 → z gives 900/(900-z)).
+	const fit = Math.min(1, 1000 / (text.length * size * 0.55));
+	const mag = Math.max(1.05, Math.min(2.25, 1000 / (text.length * size * 0.55)));
+	const z0 = 900 * (1 - 1 / mag);
 	return (
 		<div style={{position: 'absolute', left: 0, right: 0, top: y, perspective: 900, display: 'flex', justifyContent: 'center'}}>
 			<div
 				style={{
 					fontFamily: serif,
 					fontWeight: 900,
-					fontSize: size,
+					fontSize: size * fit,
 					color: '#fff8ec',
 					opacity: o,
 					whiteSpace: 'nowrap',
 					letterSpacing: -2,
 					textShadow: '0 10px 30px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.35)',
-					transform: `translateZ(${(1 - k) * 500}px) rotateX(${(1 - k) * 55}deg) rotateY(${(1 - k) * -25}deg)`,
-					scale: String(1 + (1 - k) * 0.9),
+					transform: `translateZ(${(1 - k) * z0}px) rotateX(${(1 - k) * 50}deg) rotateY(${(1 - k) * -12}deg)`,
 				}}
 			>
 				{text}
@@ -53,7 +57,11 @@ export const GlowSlam: React.FC<{
 	rotate?: number;
 }> = ({text, sub, frame, start, end, color = '#ff3b30', y = 820, size = 150, rotate = -4}) => {
 	if (frame < start || frame > end) return null;
-	const s = interpolate(frame, [start, start + 4, start + 7], [2.4, 0.92, 1], clamp);
+	// fit the settled word inside the frame, and cap the slam-in so it never overflows
+	const w = text.length * size * 0.68;
+	const fit = Math.min(1, 980 / w);
+	const s0 = Math.max(1.15, Math.min(2.4, 1000 / (w * fit)));
+	const s = fit * interpolate(frame, [start, start + 4, start + 7], [s0, 0.92, 1], clamp);
 	const o = interpolate(frame, [start, start + 2, end - 5, end], [0, 1, 1, 0], clamp);
 	return (
 		<div
@@ -110,6 +118,25 @@ export const Captions: React.FC<{chunks: CaptionChunk[]; frame: number}> = ({chu
 		</div>
 	);
 };
+
+/** Subtle channel handle, bottom-right, on every frame. */
+export const Watermark: React.FC<{text?: string}> = ({text = '@calledtoserve'}) => (
+	<div
+		style={{
+			position: 'absolute',
+			right: 40,
+			bottom: 64,
+			fontFamily: sans,
+			fontWeight: 800,
+			fontSize: 34,
+			letterSpacing: 0.5,
+			color: 'rgba(255,255,255,.62)',
+			textShadow: '0 2px 6px rgba(0,0,0,.6)',
+		}}
+	>
+		{text}
+	</div>
+);
 
 /** Gold scripture-reference pill (our own trust element). */
 export const VerseBadge: React.FC<{text: string; frame: number; start: number; end: number}> = ({text, frame, start, end}) => {

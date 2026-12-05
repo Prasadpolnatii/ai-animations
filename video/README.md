@@ -36,15 +36,16 @@ npx remotion render JonahReel out/jonah-reel.mp4 \
 
 | Component | Use |
 |---|---|
-| `MapLayer` | NASA Blue Marble satellite map (public domain, via NASA GIBS); world + high-res Mediterranean/Mesopotamia mosaic |
+| `MapLayer` | NASA Blue Marble satellite map (public domain, via NASA GIBS); world + high-res Mediterranean/Mesopotamia mosaic; `parchment` turns it into an aged paper map (texture from `tools/paper.py`) |
 | `cameraAt` (`lib/camera.ts`) | eased zoom/pan keyframes; zoom keeps its target steady |
 | `Pin`, `Region`, `Route`, `Counter` | map pins with labels, coloured regions, self-drawing dashed routes (optionally with a moving icon), counting numbers |
-| `SerifSlam`, `GlowSlam` | big serif 3D swoop titles / bold glowing word slams |
+| `SerifSlam`, `GlowSlam` | big serif 3D swoop titles / bold glowing word slams (auto-fit so long words never clip) |
+| `Watermark` | subtle `@calledtoserve` handle, bottom-right |
 | `Captions` | 1–3 word captions at 70 % height built from word timestamps |
 | `VerseBadge` | gold scripture-reference pill |
 | `SpeechBubble` | comic dialogue bubbles |
 | `Chibi` (+ `Jonah`, `Soldier`, `King`, `Sailor`, `Citizen`), `Ship`, `Fish`, `City`, `Ticket` | our own original SVG cast and props |
-| `Storm`, `LightRays`, `Waves`, `Steam` | effects |
+| `Storm`, `LightRays`, `Steam`, `Wake`, `Ripples`, `CloudWipe` | effects; `CloudWipe` hides an era switch (satellite ↔ parchment) under a cloud fly-through |
 
 ## Map imagery for other regions
 
