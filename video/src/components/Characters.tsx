@@ -1,0 +1,207 @@
+import React from 'react';
+import {sans} from '../lib/fonts';
+
+const INK = '#2a1c12';
+
+export type Mood = 'neutral' | 'happy' | 'worried' | 'angry' | 'shout' | 'sad';
+
+export type ChibiProps = {
+	width?: number;
+	robe: string;
+	skin?: string;
+	wrap?: string; // head cloth colour
+	beard?: string;
+	helmet?: boolean;
+	crown?: boolean;
+	spear?: boolean;
+	mood?: Mood;
+	blush?: boolean;
+	flip?: boolean;
+	style?: React.CSSProperties;
+};
+
+/** Original round-headed chibi character (our own cast, not the reference creator's). */
+export const Chibi: React.FC<ChibiProps> = ({
+	width = 160,
+	robe,
+	skin = '#e6b48a',
+	wrap,
+	beard,
+	helmet,
+	crown,
+	spear,
+	mood = 'neutral',
+	blush = true,
+	flip,
+	style,
+}) => {
+	const brows: Record<Mood, string> = {
+		neutral: 'M62 78 L88 76 M112 76 L138 78',
+		happy: 'M62 76 Q75 68 88 74 M112 74 Q125 68 138 76',
+		worried: 'M62 84 L88 72 M112 72 L138 84',
+		angry: 'M60 70 L90 86 M110 86 L140 70',
+		shout: 'M60 70 L90 84 M110 84 L140 70',
+		sad: 'M62 82 L88 74 M112 74 L138 82',
+	};
+	return (
+		<svg width={width} height={width * 1.25} viewBox="0 0 200 250" style={{overflow: 'visible', transform: flip ? 'scaleX(-1)' : undefined, ...style}}>
+			<ellipse cx={100} cy={240} rx={52} ry={9} fill="rgba(0,0,0,.28)" />
+			{spear ? (
+				<g>
+					<line x1={168} y1={40} x2={168} y2={238} stroke="#6b4a2b" strokeWidth={8} strokeLinecap="round" />
+					<path d="M158 48 L168 10 L178 48 Z" fill="#c9d1d9" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+				</g>
+			) : null}
+			{/* body */}
+			<path d="M58 152 Q100 136 142 152 L152 228 Q100 242 48 228 Z" fill={robe} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+			<path d="M100 150 L100 236" stroke="rgba(0,0,0,.15)" strokeWidth={5} />
+			<ellipse cx={50} cy={182} rx={14} ry={24} fill={robe} stroke={INK} strokeWidth={5} />
+			<ellipse cx={150} cy={182} rx={14} ry={24} fill={robe} stroke={INK} strokeWidth={5} />
+			<circle cx={50} cy={204} r={11} fill={skin} stroke={INK} strokeWidth={4} />
+			<circle cx={150} cy={204} r={11} fill={skin} stroke={INK} strokeWidth={4} />
+			{/* head */}
+			<circle cx={100} cy={95} r={68} fill={skin} stroke={INK} strokeWidth={5} />
+			{beard ? (
+				<path d="M40 104 Q44 172 100 178 Q156 172 160 104 Q146 136 100 136 Q54 136 40 104 Z" fill={beard} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+			) : null}
+			{wrap ? (
+				<g>
+					<path d="M30 96 Q28 22 100 20 Q172 22 170 96 Q154 58 100 56 Q46 58 30 96 Z" fill={wrap} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+					<path d="M36 74 Q100 44 164 74" fill="none" stroke="rgba(0,0,0,.25)" strokeWidth={7} />
+				</g>
+			) : null}
+			{helmet ? (
+				<g>
+					<path d="M34 80 Q100 -24 166 80 Z" fill="#9aa4ae" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+					<rect x={30} y={72} width={140} height={16} rx={6} fill="#7d8791" stroke={INK} strokeWidth={4} />
+				</g>
+			) : null}
+			{crown ? (
+				<path d="M52 44 L60 2 L80 28 L100 -6 L120 28 L140 2 L148 44 Z" fill="#f2c14e" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+			) : null}
+			{/* face */}
+			<path d={brows[mood]} stroke={INK} strokeWidth={6} strokeLinecap="round" fill="none" />
+			<ellipse cx={75} cy={100} rx={9} ry={mood === 'shout' ? 13 : 12} fill={INK} />
+			<ellipse cx={125} cy={100} rx={9} ry={mood === 'shout' ? 13 : 12} fill={INK} />
+			<circle cx={78} cy={95} r={3.2} fill="white" />
+			<circle cx={128} cy={95} r={3.2} fill="white" />
+			{blush ? (
+				<g fill="#ff7a7a" opacity={0.35}>
+					<circle cx={58} cy={120} r={10} />
+					<circle cx={142} cy={120} r={10} />
+				</g>
+			) : null}
+			{mood === 'happy' || mood === 'neutral' ? (
+				<path d={mood === 'happy' ? 'M84 126 Q100 142 116 126' : 'M88 130 Q100 136 112 130'} stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+			) : null}
+			{mood === 'shout' ? <ellipse cx={100} cy={132} rx={15} ry={17} fill="#5b1a1a" stroke={INK} strokeWidth={4} /> : null}
+			{mood === 'worried' ? <path d="M86 134 Q93 128 100 134 Q107 140 114 134" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" /> : null}
+			{mood === 'angry' || mood === 'sad' ? <path d="M86 138 Q100 124 114 138" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" /> : null}
+		</svg>
+	);
+};
+
+export const Jonah: React.FC<{width?: number; mood?: Mood; flip?: boolean; style?: React.CSSProperties}> = (p) => (
+	<Chibi robe="#3f7ec4" wrap="#d9c39a" beard="#6b4423" {...p} />
+);
+export const Soldier: React.FC<{width?: number; flip?: boolean; mood?: Mood}> = (p) => (
+	<Chibi robe="#b23a2e" beard="#2e2016" helmet spear mood="angry" {...p} />
+);
+export const King: React.FC<{width?: number; mood?: Mood}> = (p) => <Chibi robe="#6a3fa0" beard="#3a2a1e" crown {...p} />;
+export const Sailor: React.FC<{width?: number; mood?: Mood; flip?: boolean; color?: string}> = ({color = '#d94f3d', ...p}) => (
+	<Chibi robe="#3b5b7a" wrap={color} {...p} />
+);
+const CITIZEN_COLORS = ['#8c6b4a', '#7a8c4a', '#a0704a', '#5e6e8c', '#946a8c', '#8c5a4a'];
+export const Citizen: React.FC<{i: number; width?: number; mood?: Mood}> = ({i, ...p}) => (
+	<Chibi robe={CITIZEN_COLORS[i % CITIZEN_COLORS.length]} wrap={i % 2 ? '#cbb994' : undefined} beard={i % 3 === 0 ? '#3a2a1e' : undefined} {...p} />
+);
+
+/** Wooden ship with sail; children (sailors) are placed on deck by the parent. */
+export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({width = 420, children, style}) => (
+	<div style={{position: 'relative', width, height: width * 0.8, ...style}}>
+		<svg width={width} height={width * 0.8} viewBox="0 0 300 240" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+			<rect x={146} y={10} width={10} height={150} fill="#6b4a2b" stroke={INK} strokeWidth={4} />
+			<path d="M156 22 Q246 76 156 136 Z" fill="#f4ead7" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+			<path d="M160 58 Q205 80 160 100" fill="none" stroke="#c0392b" strokeWidth={10} />
+			<path d="M146 22 Q70 74 146 128 Z" fill="#efe2c8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+			<path d="M151 10 L182 18 L151 26 Z" fill="#c0392b" stroke={INK} strokeWidth={3} />
+		</svg>
+		<div style={{position: 'absolute', left: 0, right: 0, bottom: width * 0.24, display: 'flex', justifyContent: 'center', gap: 4}}>{children}</div>
+		<svg width={width} height={width * 0.8} viewBox="0 0 300 240" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+			<path d="M14 150 L286 150 L252 208 Q150 226 48 208 Z" fill="#8a5a2b" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+			<path d="M26 170 L274 170 M38 190 L262 190" stroke="rgba(0,0,0,.25)" strokeWidth={5} />
+			{[70, 110, 150, 190, 230].map((x) => (
+				<circle key={x} cx={x} cy={160} r={5} fill="#5a3a1b" />
+			))}
+		</svg>
+	</div>
+);
+
+/** The great fish. `open` 0..1 controls the mouth. Faces left. */
+export const Fish: React.FC<{width?: number; open?: number; style?: React.CSSProperties}> = ({width = 700, open = 0, style}) => {
+	const m = 8 + open * 70;
+	return (
+		<svg width={width} height={width * 0.65} viewBox="0 0 400 260" style={{overflow: 'visible', ...style}}>
+			<path d="M350 130 L398 66 Q404 130 398 194 Z" fill="#3c6d93" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+			<path d="M24 130 Q110 18 270 62 Q352 88 362 130 Q352 172 270 198 Q110 242 24 130 Z" fill="#4f86b0" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+			<path d="M60 150 Q150 220 280 186 Q200 196 120 178 Z" fill="#cfe3ef" opacity={0.85} />
+			<path d="M190 60 Q215 20 250 64" fill="#3c6d93" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+			<path d="M170 170 Q190 210 225 182" fill="#3c6d93" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+			{[0, 1, 2].map((i) => (
+				<path key={i} d={`M${130 + i * 16} ${108 + i * 2} Q${138 + i * 16} 130 ${130 + i * 16} ${152 - i * 2}`} fill="none" stroke="rgba(0,0,0,.3)" strokeWidth={4} />
+			))}
+			<circle cx={86} cy={100} r={19} fill="white" stroke={INK} strokeWidth={4} />
+			<circle cx={80} cy={102} r={9} fill={INK} />
+			<path d="M64 82 L104 88" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+			<path d={`M18 130 L104 ${130 - m * 0.55} Q112 130 104 ${130 + m * 0.55} Z`} fill="#3a1320" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+		</svg>
+	);
+};
+
+/** Walled city icon (Nineveh). */
+export const City: React.FC<{width?: number; glow?: number}> = ({width = 360, glow = 0}) => (
+	<svg width={width} height={width * 0.6} viewBox="0 0 300 180" style={{overflow: 'visible', filter: glow ? `drop-shadow(0 0 ${30 * glow}px rgba(255,215,100,${glow}))` : 'drop-shadow(0 10px 10px rgba(0,0,0,.5))'}}>
+		<rect x={20} y={70} width={260} height={100} fill="#c9a26b" stroke={INK} strokeWidth={6} />
+		{[20, 70, 120, 170, 220, 260].map((x) => (
+			<rect key={x} x={x} y={58} width={20} height={16} fill="#c9a26b" stroke={INK} strokeWidth={5} />
+		))}
+		<rect x={0} y={40} width={50} height={130} fill="#b8915c" stroke={INK} strokeWidth={6} />
+		<rect x={250} y={40} width={50} height={130} fill="#b8915c" stroke={INK} strokeWidth={6} />
+		<path d="M120 170 L120 120 Q150 90 180 120 L180 170 Z" fill="#5a3a1b" stroke={INK} strokeWidth={6} />
+		<path d="M30 110 L60 110 M240 110 L270 110 M80 100 L110 100 M190 100 L220 100" stroke="rgba(0,0,0,.25)" strokeWidth={6} />
+	</svg>
+);
+
+/** One-way ticket. `stamp` 0..1 shows the destination stamp. */
+export const Ticket: React.FC<{stamp: number; dest: string}> = ({stamp, dest}) => (
+	<div style={{position: 'relative', width: 520, height: 230}}>
+		<svg width={520} height={230} viewBox="0 0 520 230" style={{position: 'absolute', inset: 0}}>
+			<path d="M10 10 H510 V90 A25 25 0 0 0 510 140 V220 H10 V140 A25 25 0 0 0 10 90 Z" fill="#f3e3c3" stroke={INK} strokeWidth={6} />
+			<path d="M380 20 V210" stroke={INK} strokeWidth={4} strokeDasharray="10 10" />
+		</svg>
+		<div style={{position: 'absolute', left: 40, top: 30, fontFamily: sans, fontWeight: 900, fontSize: 38, color: INK, letterSpacing: 3}}>
+			ONE WAY
+			<div style={{fontSize: 28, fontWeight: 700, opacity: 0.7, letterSpacing: 1}}>JOPPA PORT</div>
+		</div>
+		<div
+			style={{
+				position: 'absolute',
+				left: 36,
+				top: 118,
+				padding: '4px 16px',
+				border: '6px solid #c0392b',
+				borderRadius: 10,
+				color: '#c0392b',
+				fontFamily: sans,
+				fontWeight: 900,
+				fontSize: 56,
+				letterSpacing: 4,
+				rotate: '-8deg',
+				opacity: stamp > 0 ? 1 : 0,
+				scale: String(1 + (1 - stamp) * 1.5),
+			}}
+		>
+			{dest}
+		</div>
+	</div>
+);

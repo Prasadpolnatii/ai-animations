@@ -1,0 +1,177 @@
+[
+ {
+  "i": 0,
+  "who": "N",
+  "text": "This is Nineveh.",
+  "start_ms": 0,
+  "end_ms": 822
+ },
+ {
+  "i": 1,
+  "who": "N",
+  "text": "A great city of Assyria, the most feared empire of its day.",
+  "start_ms": 972,
+  "end_ms": 3956
+ },
+ {
+  "i": 2,
+  "who": "N",
+  "text": "And this is Jonah, a prophet from Israel.",
+  "start_ms": 4206,
+  "end_ms": 6394
+ },
+ {
+  "i": 3,
+  "who": "N",
+  "text": "One day, God tells him: go to Nineveh.",
+  "start_ms": 6644,
+  "end_ms": 8819
+ },
+ {
+  "i": 4,
+  "who": "N",
+  "text": "So Jonah goes down to Joppa, and buys a ticket to Tarshish.",
+  "start_ms": 9119,
+  "end_ms": 12360
+ },
+ {
+  "i": 5,
+  "who": "N",
+  "text": "Probably in Spain.",
+  "start_ms": 12560,
+  "end_ms": 13617
+ },
+ {
+  "i": 6,
+  "who": "N",
+  "text": "Nineveh is about nine hundred kilometers east.",
+  "start_ms": 13867,
+  "end_ms": 16333
+ },
+ {
+  "i": 7,
+  "who": "N",
+  "text": "Tarshish? Almost four thousand kilometers west.",
+  "start_ms": 16483,
+  "end_ms": 19029
+ },
+ {
+  "i": 8,
+  "who": "N",
+  "text": "The exact opposite direction.",
+  "start_ms": 19179,
+  "end_ms": 20762
+ },
+ {
+  "i": 9,
+  "who": "N",
+  "text": "So why would a prophet run from God?",
+  "start_ms": 21062,
+  "end_ms": 22813
+ },
+ {
+  "i": 10,
+  "who": "N",
+  "text": "Well, the ship barely leaves port when a massive storm hits.",
+  "start_ms": 23163,
+  "end_ms": 25988
+ },
+ {
+  "i": 11,
+  "who": "N",
+  "text": "The sailors panic.",
+  "start_ms": 26138,
+  "end_ms": 27078
+ },
+ {
+  "i": 12,
+  "who": "SAILOR",
+  "text": "Who are you? What have you done?",
+  "start_ms": 27198,
+  "end_ms": 28289
+ },
+ {
+  "i": 13,
+  "who": "N",
+  "text": "Jonah says,",
+  "start_ms": 28439,
+  "end_ms": 29111
+ },
+ {
+  "i": 14,
+  "who": "JONAH",
+  "text": "Throw me into the sea.",
+  "start_ms": 29191,
+  "end_ms": 30377
+ },
+ {
+  "i": 15,
+  "who": "N",
+  "text": "So they do.",
+  "start_ms": 30577,
+  "end_ms": 31213
+ },
+ {
+  "i": 16,
+  "who": "N",
+  "text": "And then, a great fish swallows him. Three days and three nights.",
+  "start_ms": 31463,
+  "end_ms": 34655
+ },
+ {
+  "i": 17,
+  "who": "N",
+  "text": "Then it spits him out, right back on dry land.",
+  "start_ms": 34855,
+  "end_ms": 37143
+ },
+ {
+  "i": 18,
+  "who": "N",
+  "text": "And God says it again: go to Nineveh. This time, he goes.",
+  "start_ms": 37393,
+  "end_ms": 40504
+ },
+ {
+  "i": 19,
+  "who": "N",
+  "text": "He walks in and shouts,",
+  "start_ms": 40704,
+  "end_ms": 41818
+ },
+ {
+  "i": 20,
+  "who": "JONAH",
+  "text": "Forty days, and Nineveh will be overthrown!",
+  "start_ms": 41898,
+  "end_ms": 44270
+ },
+ {
+  "i": 21,
+  "who": "N",
+  "text": "And the whole city, from the king down, repents. So God spares them.",
+  "start_ms": 44470,
+  "end_ms": 47987
+ },
+ {
+  "i": 22,
+  "who": "N",
+  "text": "And Jonah? He's furious.",
+  "start_ms": 48287,
+  "end_ms": 49637
+ },
+ {
+  "i": 23,
+  "who": "N",
+  "text": "Because he was never scared of Nineveh. He was scared God would forgive them.",
+  "start_ms": 49837,
+  "end_ms": 53509
+ },
+ {
+  "i": 24,
+  "who": "N",
+  "text": "The book ends with God asking Jonah a question, and we never hear his answer.",
+  "start_ms": 53859,
+  "end_ms": 58025
+ }
+]

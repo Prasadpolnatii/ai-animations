@@ -1,0 +1,53 @@
+# calledtoserve map reels (Remotion)
+
+Vertical 1080×1920 / 30 fps "story on a map" reels in the style measured in `../analysis/`:
+voice from frame 1, a moving satellite map, every place/person popping in ~100 ms after it is named,
+cartoon characters, title slams, small 1–3-word captions, a music bed under the voice, and an ending
+that returns to the opening frame so the reel loops.
+
+First episode: **`JonahReel`**, "Why did Jonah run the wrong way?" (59 s).
+
+## Run
+
+```bash
+npm i
+npx remotion studio                       # preview / scrub
+npx remotion render JonahReel out/jonah-reel.mp4 \
+  --browser-executable=/opt/pw-browsers/chromium   # only needed in the cloud container
+```
+
+## How an episode is made
+
+1. **Script**: `src/<episode>/script.json`, a list of lines `{who, text, gap}`; `who` maps to a voice.
+   Keep it ~170–200 words per minute and 60–90 s, with the beat structure from `../analysis/README.md`.
+2. **Voice-over**: `tools/tts.py` uses Kokoro (open-weight, Apache-2.0, free, runs locally):
+   ```bash
+   pip install kokoro soundfile          # needs PyTorch
+   python tools/tts.py src/jonah/script.json public/jonah
+   ```
+   You can swap in your own recorded voice or ElevenLabs: just drop the file at `public/<episode>/vo.wav`.
+3. **Word timings**: `whisper public/jonah/vo.wav --model small --language en --word_timestamps True --output_format json`,
+   then save `[{w, s, e}]` (ms) as `src/<episode>/words.json`.
+4. **Animate by word**: in the episode component, every graphic is keyed with `F('word', nth, offsetMs)`,
+   the frame when that word is spoken. Change the voice-over → regenerate `words.json` → everything re-syncs.
+5. **Music & SFX**: `tools/audio.py` synthesizes a royalty-free bed + whoosh/pop/boom/thunder/splash/gulp kit.
+
+## Building blocks (`src/components`)
+
+| Component | Use |
+|---|---|
+| `MapLayer` | NASA Blue Marble satellite map (public domain, via NASA GIBS); world + high-res Mediterranean/Mesopotamia mosaic |
+| `cameraAt` (`lib/camera.ts`) | eased zoom/pan keyframes; zoom keeps its target steady |
+| `Pin`, `Region`, `Route`, `Counter` | map pins with labels, coloured regions, self-drawing dashed routes (optionally with a moving icon), counting numbers |
+| `SerifSlam`, `GlowSlam` | big serif 3D swoop titles / bold glowing word slams |
+| `Captions` | 1–3 word captions at 70 % height built from word timestamps |
+| `VerseBadge` | gold scripture-reference pill |
+| `SpeechBubble` | comic dialogue bubbles |
+| `Chibi` (+ `Jonah`, `Soldier`, `King`, `Sailor`, `Citizen`), `Ship`, `Fish`, `City`, `Ticket` | our own original SVG cast and props |
+| `Storm`, `LightRays`, `Waves`, `Steam` | effects |
+
+## Map imagery for other regions
+
+`public/region.jpg` covers lon −12…52, lat 18…48 (Spain → Persia, Turkey → Egypt), which is enough for most
+Old and New Testament stories. For other areas, fetch NASA GIBS `BlueMarble_ShadedRelief_Bathymetry`
+tiles (EPSG:4326, level 6) for the new bounds and update `REGION` in `MapLayer.tsx`.

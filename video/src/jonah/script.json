@@ -1,0 +1,32 @@
+{
+ "title": "Why did Jonah run the wrong way?",
+ "voices": {"N": "af_heart", "SAILOR": "am_fenrir", "JONAH": "am_michael"},
+ "speed": {"N": 1.08, "SAILOR": 1.15, "JONAH": 1.0},
+ "lines": [
+  {"who": "N", "text": "This is Nineveh.", "gap": 150},
+  {"who": "N", "text": "A great city of Assyria, the most feared empire of its day.", "gap": 250},
+  {"who": "N", "text": "And this is Jonah, a prophet from Israel.", "gap": 250},
+  {"who": "N", "text": "One day, God tells him: go to Nineveh.", "gap": 300},
+  {"who": "N", "text": "So Jonah goes down to Joppa, and buys a ticket to Tarshish.", "gap": 200},
+  {"who": "N", "text": "Probably in Spain.", "gap": 250},
+  {"who": "N", "text": "Nineveh is about nine hundred kilometers east.", "gap": 150},
+  {"who": "N", "text": "Tarshish? Almost four thousand kilometers west.", "gap": 150},
+  {"who": "N", "text": "The exact opposite direction.", "gap": 300},
+  {"who": "N", "text": "So why would a prophet run from God?", "gap": 350},
+  {"who": "N", "text": "Well, the ship barely leaves port when a massive storm hits.", "gap": 150},
+  {"who": "N", "text": "The sailors panic.", "gap": 120},
+  {"who": "SAILOR", "text": "Who are you? What have you done?", "gap": 150},
+  {"who": "N", "text": "Jonah says,", "gap": 80},
+  {"who": "JONAH", "text": "Throw me into the sea.", "gap": 200},
+  {"who": "N", "text": "So they do.", "gap": 250},
+  {"who": "N", "text": "And then, a great fish swallows him. Three days and three nights.", "gap": 200},
+  {"who": "N", "text": "Then it spits him out, right back on dry land.", "gap": 250},
+  {"who": "N", "text": "And God says it again: go to Nineveh. This time, he goes.", "gap": 200},
+  {"who": "N", "text": "He walks in and shouts,", "gap": 80},
+  {"who": "JONAH", "text": "Forty days, and Nineveh will be overthrown!", "gap": 200},
+  {"who": "N", "text": "And the whole city, from the king down, repents. So God spares them.", "gap": 300},
+  {"who": "N", "text": "And Jonah? He's furious.", "gap": 200},
+  {"who": "N", "text": "Because he was never scared of Nineveh. He was scared God would forgive them.", "gap": 350},
+  {"who": "N", "text": "The book ends with God asking Jonah a question, and we never hear his answer.", "gap": 600}
+ ]
+}
