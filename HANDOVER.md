@@ -68,6 +68,14 @@ The owner is a React engineer. Keep chat replies short and practical.
   `king_worried` and `king_sad` as separate images; optional `citizen3–6`; optional Nineveh on a plain
   background (now shown as a rounded scene card).
 
+## Audio tools (set up 2026-12-05)
+* ACE-Step 1.5 music (`video/tools/music_ace.py`) and Chatterbox voice-over (`video/tools/tts_chatterbox.py`,
+  drop-in for Kokoro's `tools/tts.py`). Engines, venvs and models live in `/home/user/tools/` (not in git):
+  rebuild them with "Setup" in `video/README.md` → "Audio tools".
+* CPU only here. Music: 60 s in ~2 min, ~12 GB RAM, so run one job at a time. Voice: ~8 s per second of speech.
+* ACE-Step's own CLI, Gradio UI and API server clear `HTTPS_PROXY` on start-up, so use the wrapper.
+* Remotion skills: `video/.claude/skills/` (14, incl. `remotion-maps`), `video/skills-lock.json`.
+
 ## Environment notes
 * Chromium for Remotion: `--browser-executable=/opt/pw-browsers/chromium`.
 * Natural Earth geojson from `raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/`.
