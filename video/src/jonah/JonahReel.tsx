@@ -17,7 +17,8 @@ const at = makeAt(words);
 const F = (word: string, nth = 1, offsetMs = 0) => fr(at(word, nth) + offsetMs);
 const captions = buildCaptions(words);
 
-export const DURATION_MS = 59400;
+// the reel ends 1.5 s after the last spoken word (follows the voice-over when it is re-recorded)
+export const DURATION_MS = words[words.length - 1].e + 1520;
 
 // ---------- geography ----------
 type LL = [number, number];
@@ -53,51 +54,86 @@ const MOVES: Move[] = [
 ];
 
 // ---------- sound effects (ms) ----------
+// Sound effects: earshot kit + the older Jonah film's underwater set (public/sfx/earshot), plus the small
+// synthesized pin pops / counter ticks. [file, ms the sound should PEAK at, volume]. PEAK_MS shifts each file so
+// its loudest moment lands on the cue (whooshes and thunder build up first). Volumes are set against the voice
+// (−15.8 LUFS in the stereo mix; the mono file reads −18.8): whooshes ≈ −8 dB, booms ≈ −7 dB, thunder ≈ −6 dB,
+// blooms ≈ −8 dB under it.
+const PEAK_MS: Record<string, number> = {
+	'earshot/flight-1': 1050, 'earshot/flight-2': 535, 'earshot/flight-3': 895, 'earshot/flight-4': 611,
+	'earshot/thunder-1': 442, 'earshot/thunder-2': 424, 'earshot/bloom-major': 290, 'earshot/bloom-minor': 290,
+	'earshot/deep-bubbles': 341, 'earshot/deep-gulp': 89,
+};
+let flightN = 0;
+const flight = (peakMs: number, vol: number): [string, number, number] => {
+	const n = (flightN++ % 4) + 1;
+	return [`earshot/flight-${n}`, peakMs, Math.min(1, (vol * [0.47, 0.44, 0.52, 0.44][n - 1]) / 0.5)];
+};
+let boomN = 0;
+const boom = (ms: number, vol: number): [string, number, number] => [`earshot/boom-${(boomN++ % 3) + 1}`, ms, Math.min(1, (vol / 0.6) * 1.41)];
+const bloom = (kind: 'major' | 'minor', ms: number, vol: number): [string, number, number] => [`earshot/bloom-${kind}`, ms + 150, Math.min(1, (0.65 * vol) / 0.4)];
 const SFX: [string, number, number][] = [
-	['whoosh', 0, 0.6],
-	['whoosh', at('One') - 150, 0.55], // cloud wipe → parchment (God's call)
+	flight(275, 0.6),
+	flight(at('One') - 150 + 275, 0.55), // cloud wipe → parchment (God's call)
 	['pop', at('Nineveh', 1) + 100, 0.5],
-	['whoosh', at('Assyria') - 150, 0.35],
-	['boom', at('feared'), 0.6],
-	['whoosh', at('And', 1), 0.4],
+	flight(at('Assyria') - 150 + 275, 0.35),
+	boom(at('feared'), 0.6),
+	flight(at('And', 1) + 275, 0.4),
 	['pop', at('Jonah', 1) + 80, 0.5],
 	['pop', at('Israel'), 0.4],
-	['swell', at('God', 1), 0.35],
-	['whoosh', at('So', 1) - 400, 0.5], // cloud wipe → satellite (Joppa)
+	bloom('minor', at('God', 1), 0.35),
+	flight(at('So', 1) - 400 + 275, 0.5), // cloud wipe → satellite (Joppa)
 	['pop', at('Joppa') + 50, 0.5],
 	['pop', at('ticket'), 0.5],
-	['boom', at('Tarshish', 1), 0.45],
-	['whoosh', at('probably') - 150, 0.7],
+	boom(at('Tarshish', 1), 0.45),
+	flight(at('probably') - 150 + 275, 0.7),
 	['pop', at('Spain') + 50, 0.5],
 	['tick', at('900'), 0.5],
 	['tick', at('4'), 0.5],
-	['boom', at('opposite'), 0.5],
-	['swell', at('why'), 0.4],
-	['whoosh', at('Well'), 0.5],
-	['thunder', at('hits'), 0.6],
-	['thunder', at('panic') - 300, 0.35], // lands before the sailor speaks, not on top of him
-	['splash', at('do') + 330, 0.7],
-	['gulp', at('swallows') + 20, 0.8],
-	['boom', at('three', 1), 0.5],
-	['splash', at('spits'), 0.6],
-	['swell', at('God', 3), 0.35],
-	['whoosh', at('walks') - 550, 0.55], // cloud wipe → parchment (Nineveh)
-	['boom', at('overthrown'), 0.7],
+	boom(at('opposite'), 0.5),
+	bloom('minor', at('why'), 0.4),
+	flight(at('Well') + 275, 0.5),
+	['earshot/thunder-1', at('hits') + 352, 0.87],
+	['earshot/thunder-2', at('panic') - 300 + 352, 0.51], // lands before the sailor speaks, not on top of him
+	['earshot/deep-plunge', at('do') + 330, 0.93], // thrown overboard
+	['earshot/deep-bubbles', at('do') + 330 + 450, 0.48],
+	['earshot/deep-gulp', at('swallows') + 20 + 89, 0.35],
+	boom(at('three', 1), 0.5),
+	['earshot/deep-bubbles', at('spits') - 150, 0.42],
+	['earshot/deep-plunge', at('spits') + 60, 0.64], // spat out onto the shore
+	bloom('major', at('God', 3), 0.35),
+	flight(at('walks') - 550 + 275, 0.55), // cloud wipe → parchment (Nineveh)
+	boom(at('overthrown'), 0.7),
 	['pop', at('city', 2), 0.4],
 	['pop', at('King'), 0.5],
-	['swell', at('spares'), 0.45],
-	['whoosh', at('Jonah', 4) - 530, 0.5], // cloud wipe → satellite (close-up)
-	['boom', at('furious'), 0.6],
-	['swell', at('forgive'), 0.45],
-	['whoosh', at('book') + 200, 0.5],
-	['swell', at('question'), 0.4],
+	bloom('major', at('spares'), 0.45),
+	flight(at('Jonah', 4) - 530 + 275, 0.5), // cloud wipe → satellite (close-up)
+	boom(at('furious'), 0.6),
+	bloom('major', at('forgive'), 0.45),
+	flight(at('book') + 200 + 275, 0.5),
+	bloom('minor', at('question'), 0.4),
 ];
 
 const STORM = {start: F('storm'), end: F('do', 1, 600)};
-// storm bed level, ducked under the sailors' / Jonah's dialogue (lines 12–14 of the script)
-const STORM_VOL = 0.16;
-const STORM_DUCK = 0.05;
-const DUCK = {from: fr(27198 - 150), to: fr(30377 + 200)};
+// storm bed (earshot rain + wind + waves loops) ≈ 8 dB under the voice, ducked a further 10 dB (×0.316) whenever
+// someone is speaking; it swells back in the pauses. SPEAKING[f] = 0..1 per frame, smoothed over ±4 frames.
+const STORM_BED: [string, number][] = [['earshot/rain', 0.62], ['earshot/wind', 0.56], ['earshot/waves', 0.62]];
+const STORM_DUCK = 0.316;
+const SPEAKING = (() => {
+	const n = fr(DURATION_MS) + 1;
+	const raw = new Float32Array(n);
+	for (const w of words) for (let f = Math.max(0, fr(w.s - 200)); f <= Math.min(n - 1, fr(w.e + 250)); f++) raw[f] = 1;
+	return Array.from(raw, (_, f) => {
+		let sum = 0;
+		for (let k = -4; k <= 4; k++) sum += raw[Math.min(n - 1, Math.max(0, f + k))];
+		return sum / 9;
+	});
+})();
+
+// music bed: tools/music_cut.py cuts "Ancient Map and Sea Storm II" into three sections (oud → strings on the
+// storm → piano on the repentance) crossfaded on cue words; −16.6 LUFS → ×0.138 (−33.8) sits it 18 dB under the
+// voice as it plays in the stereo mix (−15.8 LUFS).
+const MUSIC_VOL = 0.138;
 
 // era switch: full-colour satellite most of the time; the engraved parchment map only for God's call
 // (~0:07–0:09) and Nineveh's warning & repentance (~0:41–0:48). Every switch hides under a cloud wipe.
@@ -402,26 +438,30 @@ export const JonahReel: React.FC = () => {
 			</AbsoluteFill>
 			<Watermark />
 
-			{/* AUDIO: voice, music bed ~−18 dB under the voice, SFX accents */}
+			{/* AUDIO: voice, music bed 18 dB under the voice, storm bed, SFX accents */}
 			<Audio src={staticFile('jonah/vo.wav')} />
-			<Audio src={staticFile('sfx/music.wav')} volume={0.13} />
-			<Sequence from={STORM.start} durationInFrames={STORM.end - STORM.start} layout="none">
-				<Audio
-						src={staticFile('sfx/storm.wav')}
+			<Audio src={staticFile('music/jonah-bed.wav')} volume={MUSIC_VOL} />
+			{STORM_BED.map(([file, vol]) => (
+				<Sequence key={file} from={STORM.start} durationInFrames={STORM.end - STORM.start} layout="none">
+					<Audio
+						src={staticFile(`sfx/${file}.wav`)}
 						loop
 						volume={(f) => {
 							const g = f + STORM.start; // global frame
 							const env = interpolate(g, [STORM.start, STORM.start + 10, STORM.end - 15, STORM.end], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-							const duck = interpolate(g, [DUCK.from - 6, DUCK.from, DUCK.to, DUCK.to + 6], [STORM_VOL, STORM_DUCK, STORM_DUCK, STORM_VOL], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-							return env * duck;
+							return vol * env * (1 - (1 - STORM_DUCK) * (SPEAKING[g] ?? 0));
 						}}
 					/>
-			</Sequence>
-			{SFX.map(([name, t, vol], i) => (
-				<Sequence key={i} from={Math.max(0, fr(t))} layout="none">
-					<Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
 				</Sequence>
 			))}
+			{SFX.map(([name, t, vol], i) => {
+				const start = fr(t - (PEAK_MS[name] ?? 0)); // negative = would start before the reel: trim its head
+				return (
+					<Sequence key={i} from={Math.max(0, start)} layout="none">
+						<Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} trimBefore={start < 0 ? -start : undefined} />
+					</Sequence>
+				);
+			})}
 		</AbsoluteFill>
 	);
 };

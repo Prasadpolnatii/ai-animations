@@ -68,6 +68,22 @@ The owner is a React engineer. Keep chat replies short and practical.
   `king_worried` and `king_sad` as separate images; optional `citizen3–6`; optional Nineveh on a plain
   background (now shown as a rounded scene card).
 
+## Jonah reel v3 audio (rendered 2026-12-05)
+* Voice: Chatterbox built-in male voice (`chatterbox` block in `src/jonah/script.json`: narrator 0.55, the
+  shouted lines 0.8 / cfg 0.3) → `public/jonah/vo.wav`. Whisper word timestamps go to `src/jonah/words.json`.
+  The transcript matched the old one word for word, so all cues carried over. `DURATION_MS` = last word + 1.52 s
+  (62.56 s).
+* Music: owner's "Ancient Map and Sea Storm II" (`assets/music_src/`). `tools/music_cut.py` cuts it to
+  `public/music/jonah-bed.wav`, with plan `0@start,95@Well-500,151@And#8-300` (oud → strings at the storm →
+  piano at "And the whole city…") and 1.5 s equal-power crossfades. `MUSIC_VOL` 0.138 puts it 18 dB under the
+  voice. Note: the mono voice plays at full level on both channels (−15.8 LUFS in the mix; the file reads
+  −18.8).
+* SFX: earshot kit + the older film's underwater set in `public/sfx/earshot/`. `PEAK_MS` aligns each file's
+  loudest point to its cue. The storm bed (rain + wind + waves) is ducked ×0.316 (−10 dB) whenever a word is
+  being spoken (`SPEAKING`). The synth `pop` / `tick` stay.
+* Master: `volume=0.9dB,alimiter=limit=0.75:level=disabled` → −14.5 LUFS, −1.6 dBTP. Stills:
+  `FRAMES="label:frame …" bash video/tools/stills.sh <dir>`.
+
 ## Audio tools (set up 2026-12-05)
 * ACE-Step 1.5 music (`video/tools/music_ace.py`) and Chatterbox voice-over (`video/tools/tts_chatterbox.py`,
   drop-in for Kokoro's `tools/tts.py`). Engines, venvs and models live in `/home/user/tools/` (not in git):
