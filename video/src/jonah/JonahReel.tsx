@@ -4,7 +4,7 @@ import {AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame} from '
 import {MapLayer} from '../components/MapLayer';
 import {Counter, Pin, Region, Route} from '../components/MapOverlays';
 import {Captions, GlowSlam, SerifSlam, SpeechBubble, VerseBadge, Watermark} from '../components/Text';
-import {Citizen, City, Fish, Jonah, King, Sailor, Ship, Soldier, Ticket} from '../components/Characters';
+import {castPick, Citizen, citizenKeys, City, Fish, Jonah, King, Sailor, Ship, Soldier, Ticket} from '../components/Characters';
 import {CloudWipe, LightRays, Ripples, Steam, Storm, Wake, wipeCover} from '../components/Effects';
 import {cameraAt, Cam, Move, toScreen} from '../lib/camera';
 import {pop, ramp, wobble} from '../lib/anim';
@@ -167,6 +167,9 @@ export const JonahReel: React.FC = () => {
 	const kneel = ramp(frame, repent, repent + 8);
 	const spared = F('spares');
 	const crowdMood = frame >= spared ? 'happy' : frame >= repent ? 'sad' : 'worried';
+	// the cartoon "kneel" (tilt + squash) is only for the SVG chibis: the PNG cast's sad poses already kneel
+	const kingKneel = castPick(['king'], crowdMood) ? 0 : kneel;
+	const citizenKneel = (i: number) => (castPick(citizenKeys(i), crowdMood) ? 0 : kneel);
 
 	return (
 		<AbsoluteFill style={{backgroundColor: '#0b2741', overflow: 'hidden'}}>
@@ -326,17 +329,19 @@ export const JonahReel: React.FC = () => {
 									</div>
 								</Place>
 								{frame >= F('King') ? (
-									<div style={{position: 'absolute', left: 540, top: 1150, translate: '-50% -100%', scale: String(pop(frame, F('King'), 8)), rotate: `${kneel * -8}deg`}}>
+									<div style={{position: 'absolute', left: 540, top: 1150, translate: '-50% -100%', scale: String(pop(frame, F('King'), 8)), rotate: `${kingKneel * -8}deg`}}>
 										<King width={190} mood={crowdMood} />
 									</div>
 								) : null}
-								{Array.from({length: 6}, (_, i) => {
+								{[4, 5, 0, 1, 2, 3].map((i) => {
+									// back row (4, 5) first so the front row overlaps it
 									const s = F('city', 2, 30 + i * 70);
 									if (frame < s) return null;
 									const x = [130, 290, 790, 950, 210, 870][i];
 									const y = i < 4 ? 1260 : 1180;
+									const k = citizenKneel(i);
 									return (
-										<div key={i} style={{position: 'absolute', left: x, top: y + kneel * 22, translate: '-50% -100%', scale: `${pop(frame, s, 7)} ${pop(frame, s, 7) * (1 - kneel * 0.08)}`, rotate: `${kneel * (i % 2 ? 9 : -9)}deg`}}>
+										<div key={i} style={{position: 'absolute', left: x, top: y + k * 22, translate: '-50% -100%', scale: `${pop(frame, s, 7)} ${pop(frame, s, 7) * (1 - k * 0.08)}`, rotate: `${k * (i % 2 ? 9 : -9)}deg`}}>
 											<Citizen i={i} width={140} mood={crowdMood} />
 										</div>
 									);

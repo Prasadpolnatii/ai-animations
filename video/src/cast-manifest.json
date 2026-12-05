@@ -1,4 +1,8 @@
 {
+ "jonah_angry": [
+  531,
+  980
+ ],
  "jonah_happy": [
   480,
   1000
@@ -11,8 +15,16 @@
   409,
   980
  ],
+ "jonah_shout": [
+  651,
+  1042
+ ],
  "jonah_worried": [
   418,
+  1000
+ ],
+ "sailor_neutral": [
+  402,
   1000
  ]
 }

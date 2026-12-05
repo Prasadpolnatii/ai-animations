@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {castFile, Citizen, City, Fish, Jonah, King, Mood, Sailor, Ship, Soldier, Ticket} from './components/Characters';
+import {castFile, castPick, Citizen, citizenKeys, City, Fish, Jonah, King, Mood, Sailor, Ship, Soldier, Ticket} from './components/Characters';
 import {sans} from './lib/fonts';
 
 /** Contact sheet of every artwork slot: shows your PNG where present, otherwise the built-in SVG. */
@@ -23,7 +23,7 @@ const Row: React.FC<{title: string; children: React.ReactNode}> = ({title, child
 	</div>
 );
 
-const pick = (keys: string[], mood: Mood) => castFile(...keys.map((k) => `${k}_${mood}`), ...keys);
+const pick = (keys: string[], mood: Mood) => castPick(keys, mood)?.file ?? null;
 
 export const CastSheet: React.FC = () => (
 	<AbsoluteFill style={{background: '#16222e', padding: 36}}>
@@ -33,31 +33,31 @@ export const CastSheet: React.FC = () => (
 		<Row title="Jonah">
 			{MOODS.map((m) => (
 				<Cell key={m} label={m} png={pick(['jonah'], m)}>
-					<Jonah width={120} mood={m} />
+					<Jonah width={98} mood={m} />
 				</Cell>
 			))}
 		</Row>
 		<Row title="Sailors · Soldier · King">
 			{(['neutral', 'worried', 'shout'] as Mood[]).map((m) => (
 				<Cell key={m} label={`sailor ${m}`} png={pick(['sailor'], m)}>
-					<Sailor width={110} mood={m} />
+					<Sailor width={98} mood={m} />
 				</Cell>
 			))}
 			<Cell label="sailor2 worried" png={pick(['sailor2', 'sailor'], 'worried')}>
-				<Sailor width={110} mood="worried" second color="#e0a43a" />
+				<Sailor width={98} mood="worried" second color="#e0a43a" />
 			</Cell>
 			<Cell label="soldier" png={pick(['soldier'], 'angry')}>
-				<Soldier width={110} />
+				<Soldier width={98} />
 			</Cell>
 			{(['worried', 'sad', 'happy'] as Mood[]).map((m) => (
 				<Cell key={m} label={`king ${m}`} png={pick(['king'], m)}>
-					<King width={120} mood={m} />
+					<King width={98} mood={m} />
 				</Cell>
 			))}
 		</Row>
 		<Row title="Townspeople (worried · sad · happy)">
 			{[0, 1, 2, 3, 4, 5].map((i) => (
-				<Cell key={i} label={`citizen${i + 1}`} png={pick([`citizen${i + 1}`, 'citizen'], 'worried')}>
+				<Cell key={i} label={`citizen${i + 1}`} png={pick(citizenKeys(i), 'worried')}>
 					<div style={{display: 'flex', alignItems: 'flex-end'}}>
 						{(['worried', 'sad', 'happy'] as Mood[]).map((m) => (
 							<Citizen key={m} i={i} width={56} mood={m} />

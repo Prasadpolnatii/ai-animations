@@ -1,6 +1,7 @@
 import React from 'react';
 import {getStaticFiles, Img, staticFile} from 'remotion';
 import {sans} from '../lib/fonts';
+import manifest from '../cast-manifest.json';
 
 // ---------------------------------------------------------------------------------------------
 // Drop-in artwork: put transparent PNGs in public/cast/ (names in CAST.md) and they replace the
@@ -17,22 +18,56 @@ export const castFile = (...keys: (string | undefined)[]) => {
 	return null;
 };
 
-/** A cut-out PNG, bottom-anchored like the SVG cast (feet on the bottom edge), with a soft contact shadow. */
-const Cutout: React.FC<{file: string; width: number; flip?: boolean; style?: React.CSSProperties}> = ({file, width, flip, style}) => (
-	<Img
-		src={staticFile(file)}
-		style={{
-			display: 'block',
-			width,
-			height: 'auto',
-			transform: flip ? 'scaleX(-1)' : undefined,
-			filter: 'drop-shadow(0 8px 8px rgba(0,0,0,.35))',
-			...style,
-		}}
-	/>
-);
+// tools/cast_prep.py normalises every cut-out so a STANDING adult is 1000 px tall and records each file's
+// size here. Sizing from it (instead of the file's own width) keeps every character and pose at one scale:
+// a kneeling figure is simply shorter, a waist-up crop shorter still.
+const MANIFEST: Record<string, number[]> = manifest;
+/** A standing adult is this many × the `width` prop tall on screen. */
+const STANDING_PER_WIDTH = 1.7;
 
-/** PNG for a character (by mood, then any), else the SVG chibi. */
+/** Nearest moods to fall back to when a person has no PNG for the requested one. */
+const MOOD_ORDER: Record<Mood, Mood[]> = {
+	neutral: ['neutral', 'happy', 'worried', 'sad', 'angry', 'shout'],
+	happy: ['happy', 'neutral', 'worried', 'sad', 'shout', 'angry'],
+	worried: ['worried', 'sad', 'neutral', 'shout', 'angry', 'happy'],
+	sad: ['sad', 'worried', 'neutral', 'angry', 'shout', 'happy'],
+	angry: ['angry', 'shout', 'worried', 'sad', 'neutral', 'happy'],
+	shout: ['shout', 'angry', 'worried', 'neutral', 'sad', 'happy'],
+};
+
+/**
+ * PNG for the first person in `people` that has any artwork: the mood asked for, then `<person>.png`, then
+ * that person's nearest other mood. Returns the file and which person it came from, or null (→ SVG).
+ */
+export const castPick = (people: string[], mood: Mood = 'neutral') => {
+	for (const [i, p] of people.entries()) {
+		const order = MOOD_ORDER[mood];
+		const file = castFile(`${p}_${order[0]}`, p, ...order.slice(1).map((m) => `${p}_${m}`));
+		if (file) return {file, person: i};
+	}
+	return null;
+};
+
+/** A cut-out PNG, bottom-anchored like the SVG cast (feet on the bottom edge), with a soft contact shadow. */
+const Cutout: React.FC<{file: string; width: number; flip?: boolean; style?: React.CSSProperties}> = ({file, width, flip, style}) => {
+	const dims = MANIFEST[file.replace(/^cast\/|\.png$/g, '')];
+	const s = (STANDING_PER_WIDTH * width) / 1000;
+	return (
+		<Img
+			src={staticFile(file)}
+			style={{
+				display: 'block',
+				width: dims ? dims[0] * s : width,
+				height: dims ? dims[1] * s : 'auto',
+				transform: flip ? 'scaleX(-1)' : undefined,
+				filter: 'drop-shadow(0 8px 8px rgba(0,0,0,.35))',
+				...style,
+			}}
+		/>
+	);
+};
+
+/** PNG for a character (see castPick), else the SVG chibi. */
 const Character: React.FC<{keys: string[]; mood?: Mood; width?: number; flip?: boolean; style?: React.CSSProperties; svg: React.ReactNode}> = ({
 	keys,
 	mood = 'neutral',
@@ -41,8 +76,8 @@ const Character: React.FC<{keys: string[]; mood?: Mood; width?: number; flip?: b
 	style,
 	svg,
 }) => {
-	const file = castFile(...keys.map((k) => `${k}_${mood}`), ...keys);
-	return file ? <Cutout file={file} width={width} flip={flip} style={style} /> : <>{svg}</>;
+	const pick = castPick(keys, mood);
+	return pick ? <Cutout file={pick.file} width={width} flip={flip} style={style} /> : <>{svg}</>;
 };
 
 const INK = '#2a1c12';
@@ -159,14 +194,26 @@ export const Sailor: React.FC<{width?: number; mood?: Mood; flip?: boolean; colo
 	<Character keys={second ? ['sailor2', 'sailor'] : ['sailor']} {...p} svg={<Chibi robe="#3b5b7a" wrap={color} {...p} />} />
 );
 const CITIZEN_COLORS = ['#8c6b4a', '#7a8c4a', '#a0704a', '#5e6e8c', '#946a8c', '#8c5a4a'];
-/** Six townspeople: citizen1…citizen6 (each falls back to citizen_*.png). */
-export const Citizen: React.FC<{i: number; width?: number; mood?: Mood}> = ({i, ...p}) => (
-	<Character
-		keys={[`citizen${i + 1}`, 'citizen']}
-		{...p}
-		svg={<Chibi robe={CITIZEN_COLORS[i % CITIZEN_COLORS.length]} wrap={i % 2 ? '#cbb994' : undefined} beard={i % 3 === 0 ? '#3a2a1e' : undefined} {...p} />}
-	/>
-);
+/**
+ * Townspeople keys for slot i (0–5): own art first (citizen<i+1>_*), then citizen_*, then a stand-in.
+ * Slots 3–6 reuse citizen1/citizen2; `CITIZEN_FLIP` mirrors the stand-ins so no two neighbours are clones.
+ */
+const CITIZEN_STANDIN = ['', '', 'citizen1', 'citizen2', 'citizen2', 'citizen1'];
+const CITIZEN_FLIP = [false, false, true, true, true, false];
+export const citizenKeys = (i: number) => [`citizen${i + 1}`, 'citizen', ...(CITIZEN_STANDIN[i] ? [CITIZEN_STANDIN[i]] : [])];
+/** Six townspeople: citizen1…citizen6. */
+export const Citizen: React.FC<{i: number; width?: number; mood?: Mood}> = ({i, ...p}) => {
+	const keys = citizenKeys(i);
+	const standin = castPick(keys, p.mood)?.person === keys.length - 1 && CITIZEN_STANDIN[i] !== '';
+	return (
+		<Character
+			keys={keys}
+			flip={standin && CITIZEN_FLIP[i]}
+			{...p}
+			svg={<Chibi robe={CITIZEN_COLORS[i % CITIZEN_COLORS.length]} wrap={i % 2 ? '#cbb994' : undefined} beard={i % 3 === 0 ? '#3a2a1e' : undefined} {...p} />}
+		/>
+	);
+};
 
 /** Wooden ship with sail; children (sailors) are placed on deck by the parent. */
 export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({width = 420, children, style}) => {
