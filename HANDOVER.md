@@ -28,49 +28,40 @@ The owner is a React engineer. Keep chat replies short and practical.
     * `public/jonah/vo.wav`: Kokoro voice.
     * `tools/audio.py`: SFX and music.
     * The storm is ducked under the sailors' dialogue.
-  * Latest render: `video/renders/jonah-reel.mp4`, 1080×1920, 30 fps, −14.5 LUFS. It still uses the built-in
-    SVG chibi cast.
+  * Latest render: `video/renders/jonah-reel.mp4`, 1080×1920, 30 fps, −14.5 LUFS, with the owner's 3D cast.
 * Parchment (old map) look only at about 0:07–0:09 and 0:41–0:48. Full-colour satellite everywhere else.
 
-## Current task: swap in the owner's 3D cast (in progress)
-* Slots: `src/components/Characters.tsx` looks for `public/cast/<name>_<mood>.png`, then `<name>.png`, and
-  falls back to the SVG. Spec in `video/CAST.md`; ChatGPT prompts in `video/CAST_PROMPTS.md`.
-  `CastSheet` composition = contact sheet (green = PNG in use).
-* Originals: `video/assets/cast_src/` (19 files).
-* `tools/cast_prep.py`:
-  * Cuts each image out with BiRefNet, removing both the baked glow and the fake checkerboard.
-  * Trims to the figure.
-  * Scales every pose so a standing adult = 1000 px; the per-file factor handles kneeling, crouching and waist-up crops.
-  * Writes `public/cast/*.png` and `src/cast-manifest.json`.
-  * **Done: 4 of 20 (jonah neutral/happy/worried/sad). Remaining 16 not processed.**
-* Run it (BiRefNet peaks around 9 GB RAM and doesn't free it: **one image per process**, or it gets OOM-killed):
+## 3D cast: done (rendered 2026-12-05)
+* All 20 character PNGs + props (`ship_front` hull, `fish_closed`/`fish_open`, `city`, `ticket`) are in
+  `public/cast/`; originals in `video/assets/cast_src/`. CastSheet is all green.
+* `tools/cast_prep.py` (BiRefNet, **one name per process**, ~9 GB RAM each):
   ```bash
   python3 -m venv /tmp/bgenv && /tmp/bgenv/bin/pip install "rembg[cpu]" opencv-python-headless
   cd video && for n in $(/tmp/bgenv/bin/python tools/cast_prep.py . --list); do
     OMP_NUM_THREADS=4 /tmp/bgenv/bin/python tools/cast_prep.py . $n; done
   ```
-  (The script may still need the small edit that adds `--list` and per-name args. If it doesn't have them, add
-  them: load and merge the existing manifest, process only the names given.)
-* Still to do in code after prep:
-  1. **Size cut-outs from `src/cast-manifest.json`** instead of `width`: a standing adult should be about
-     `1.7 × width` px tall on screen (display scale `s = 1.7·width/1000`; image = `[w,h]·s`). That keeps every
-     pose and character at one consistent scale.
-  2. Citizen fallback: `citizen3–6` → reuse `citizen1/2` (flipped for variety). Missing moods → another mood of
-     the same person rather than the SVG.
-  3. Turn off the chibi "kneel" rotate/squash in the Nineveh scene when PNG citizens/king are in use (the
-     sad PNGs already kneel).
-  4. Render `CastSheet` and stills (Jonah on map ~f185, ship f820, fish f1000, Nineveh f1350, close-up f1520),
-     check the close-up head against the "FURIOUS" slam, then full render + Instagram encode:
-     `npx remotion render JonahReel out/jonah-reel.mp4 --browser-executable=/opt/pw-browsers/chromium --concurrency=4 --codec=h264 --crf=20`
-     then ffmpeg `libx264 -crf 23 -preset slow`, audio gain to −14.5 LUFS with a −1.5 dBTP limiter
-     (`volume=5.0dB,alimiter=limit=0.841`), `+faststart`. Verify with `ebur128`.
+  Characters are normalised to standing adult = 1000 px; props are trimmed (`trim`), keep a shared canvas
+  (`canvas`, the fish pair) or are a cropped scene with rounded corners (`frame`, the city). All sizes go to
+  `src/cast-manifest.json`.
+* Code (`src/components/Characters.tsx`):
+  * Cut-outs are sized from the manifest: standing adult = `1.7 × width` px on screen.
+  * `castPick`: mood → `<name>.png` → nearest other mood of the same person → SVG.
+  * citizen3–6 reuse citizen1/2, mirrored (`CITIZEN_STANDIN` / `CITIZEN_FLIP`).
+  * Chibi kneel tilt/squash is off when the PNG is used.
+  * Bare hull (not 5:4): crew feet at 30 % of the hull height, behind the rail.
+  * PNG ticket: stamp moves below the printed title.
+* Render: `npx remotion render JonahReel out/jonah-reel.mp4 --browser-executable=/opt/pw-browsers/chromium --concurrency=4 --codec=h264 --crf=20`
+  (5 min 18 s). Instagram encode: `libx264 -crf 23 -preset slow`, audio
+  `volume=5.2dB,alimiter=limit=0.71:level=disabled`, AAC 192k, `+faststart` → −14.5 LUFS, −1.7 dBTP.
+  **Keep `level=disabled`:** alimiter's default auto-level pushes it to −13 LUFS / +0.6 dBTP. Re-measure the
+  gain with `ebur128` if the mix changes.
+* Latest: `video/renders/jonah-reel.mp4`.
 
-### Art feedback to give the owner (not yet sent)
-* Still needed: `citizen2_happy`; more townspeople (citizen3–6, optional); **props**: `ship_back` + `ship_front`,
-  `fish_closed` + `fish_open`, `city`, `ticket`.
-* Should regenerate as **full body**: `king_happy` and `citizen1_*` are waist-up (prep fades the cut as a stopgap).
-  `king_worried` + `king_sad` came as one image (prep splits it at x=760).
-* No need to fix backgrounds: the glow and checkerboard are removed in prep.
+### Art still wanted from the owner
+* `ship_back` (mast + sail, same canvas as the hull): the boat is a bare hull now.
+* `citizen2_happy`; full-body `king_happy` and `citizen1_*` (currently waist/thigh crops, faded);
+  `king_worried` and `king_sad` as separate images; optional `citizen3–6`; optional Nineveh on a plain
+  background (now shown as a rounded scene card).
 
 ## Environment notes
 * Chromium for Remotion: `--browser-executable=/opt/pw-browsers/chromium`.
