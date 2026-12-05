@@ -1,4 +1,24 @@
 {
+ "citizen1_happy": [
+  599,
+  556
+ ],
+ "citizen1_sad": [
+  506,
+  556
+ ],
+ "citizen1_worried": [
+  559,
+  556
+ ],
+ "citizen2_sad": [
+  484,
+  741
+ ],
+ "citizen2_worried": [
+  401,
+  1000
+ ],
  "jonah_angry": [
   531,
   980
@@ -23,8 +43,40 @@
   418,
   1000
  ],
+ "king_happy": [
+  680,
+  625
+ ],
+ "king_sad": [
+  542,
+  725
+ ],
+ "king_worried": [
+  549,
+  725
+ ],
+ "sailor2_neutral": [
+  380,
+  1000
+ ],
+ "sailor2_worried": [
+  438,
+  877
+ ],
  "sailor_neutral": [
   402,
   1000
+ ],
+ "sailor_shout": [
+  609,
+  943
+ ],
+ "sailor_worried": [
+  524,
+  893
+ ],
+ "soldier": [
+  617,
+  1031
  ]
 }

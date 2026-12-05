@@ -330,7 +330,7 @@ export const JonahReel: React.FC = () => {
 								</Place>
 								{frame >= F('King') ? (
 									<div style={{position: 'absolute', left: 540, top: 1150, translate: '-50% -100%', scale: String(pop(frame, F('King'), 8)), rotate: `${kingKneel * -8}deg`}}>
-										<King width={190} mood={crowdMood} />
+										<King width={150} mood={crowdMood} />
 									</div>
 								) : null}
 								{[4, 5, 0, 1, 2, 3].map((i) => {
@@ -365,7 +365,7 @@ export const JonahReel: React.FC = () => {
 					// CLOSE-UP: Jonah is furious
 					<div style={{position: 'absolute', inset: 0, opacity: closeK}}>
 						<div style={{position: 'absolute', left: 540, top: 1290, translate: '-50% -100%', scale: String(pop(frame, F('Jonah', 4) - 4, 8)), rotate: `${wobble(frame, 0.5) * (frame >= F('furious') && frame < F('because') ? 3 : 0.6)}deg`}}>
-							<Jonah width={560} mood={frame >= F('scared', 2) ? 'sad' : 'angry'} />
+							<Jonah width={480} mood={frame >= F('scared', 2) ? 'sad' : 'angry'} />
 						</div>
 						<Steam frame={frame} start={F('furious')} x={540} y={600} />
 						<GlowSlam text="Furious" frame={frame} start={F('furious')} end={F('never', 1)} y={280} size={160} color="#ff3b30" />
