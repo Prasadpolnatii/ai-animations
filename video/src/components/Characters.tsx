@@ -230,13 +230,68 @@ export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?:
 		const fit: React.CSSProperties = {position: 'absolute', left: 0, bottom: 0, width, height: width * 0.8, objectFit: 'contain', objectPosition: '50% 100%'};
 		return (
 			<div style={{position: 'relative', width, height: width * 0.8, ...style}}>
-				{back ? <Img src={staticFile(back)} style={fit} /> : null}
+				{back ? <Img src={staticFile(back)} style={fit} /> : spec ? null : <MastAndSail width={width} hullH={hullH} />}
 				<div style={{position: 'absolute', left: 0, right: 0, bottom: deck, display: 'flex', justifyContent: 'center', gap: 4}}>{children}</div>
 				<Img src={staticFile(front)} style={{...fit, filter: 'drop-shadow(0 8px 8px rgba(0,0,0,.35))'}} />
 			</div>
 		);
 	}
 	return <ShipSvg width={width} style={style}>{children}</ShipSvg>;
+};
+
+/**
+ * Mast, yard and square sail drawn behind the crew when the ship is a bare PNG hull and no ship_back.png
+ * exists (ship_back.png replaces it). Shaded to sit with the 3D hull; geometry in px of the w × 0.8·w box.
+ */
+const MastAndSail: React.FC<{width: number; hullH: number}> = ({width: w, hullH}) => {
+	const id = React.useId().replace(/:/g, '');
+	const H = w * 0.8;
+	const rail = H - hullH * 0.52; // top of the rail, mid-ship
+	const top = -w * 0.06; // masthead (slightly above the box)
+	const yard = w * 0.02;
+	const foot = rail - w * 0.04; // sail foot, just above the rail
+	const [l, r] = [w * 0.27, w * 0.73];
+	const belly = w * 0.05; // how far the sail billows
+	const sail = `M${l} ${yard} L${r} ${yard} Q${r + belly * 0.5} ${(yard + foot) / 2} ${r + belly * 0.2} ${foot} Q${w * 0.5} ${foot + belly} ${l - belly * 0.2} ${foot} Q${l - belly * 0.5} ${(yard + foot) / 2} ${l} ${yard} Z`;
+	const line = Math.max(1, w * 0.004);
+	return (
+		<svg width={w} height={H} viewBox={`0 0 ${w} ${H}`} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+			<defs>
+				<linearGradient id={`${id}m`} x1="0" x2="1">
+					<stop offset="0" stopColor="#5a3418" />
+					<stop offset="0.45" stopColor="#a8682f" />
+					<stop offset="1" stopColor="#4a2a12" />
+				</linearGradient>
+				<linearGradient id={`${id}c`} x1="0" x2="1">
+					<stop offset="0" stopColor="#cdb48a" />
+					<stop offset="0.3" stopColor="#f3e6c8" />
+					<stop offset="0.6" stopColor="#efe0bf" />
+					<stop offset="1" stopColor="#b89c70" />
+				</linearGradient>
+				<linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" stopColor="rgba(0,0,0,0)" />
+					<stop offset="1" stopColor="rgba(60,30,10,.28)" />
+				</linearGradient>
+				<clipPath id={`${id}k`}>
+					<path d={sail} />
+				</clipPath>
+			</defs>
+			{/* rigging: masthead to bow and stern */}
+			<path d={`M${w * 0.5} ${top + w * 0.01} L${w * 0.06} ${H - hullH * 0.9} M${w * 0.5} ${top + w * 0.01} L${w * 0.96} ${H - hullH * 0.75}`} stroke="#3a2412" strokeWidth={line} fill="none" />
+			<rect x={w * 0.488} y={top} width={w * 0.024} height={H - top - hullH * 0.3} rx={w * 0.006} fill={`url(#${id}m)`} />
+			{/* sail: billows forward at the foot; two red stripes, shaded towards the foot */}
+			<path d={sail} fill={`url(#${id}c)`} />
+			<g clipPath={`url(#${id}k)`}>
+				{[0.42, 0.58].map((k) => (
+					<path key={k} d={`M${w * k} ${yard} Q${w * (k + (k - 0.5) * 0.2)} ${(yard + foot) / 2} ${w * (k + (k - 0.5) * 0.08)} ${foot + belly}`} stroke="#b8322a" strokeWidth={w * 0.045} fill="none" opacity={0.9} />
+				))}
+				<path d={sail} fill={`url(#${id}s)`} />
+			</g>
+			<path d={sail} fill="none" stroke="#6b4a2b" strokeWidth={line} />
+			{/* yard */}
+			<rect x={l - w * 0.03} y={yard - w * 0.012} width={r - l + w * 0.06} height={w * 0.022} rx={w * 0.011} fill={`url(#${id}m)`} />
+		</svg>
+	);
 };
 
 const ShipSvg: React.FC<{width: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({width, children, style}) => (

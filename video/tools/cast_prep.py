@@ -55,16 +55,48 @@ ITEMS = {
     "citizen2_sad": ("citizen2_sad", None, 1.35, False),  # kneeling
 }
 
-# name: (source file, mode, crop box). Modes: "trim" = cut out and trim; "canvas" = cut out, keep the canvas;
-# "frame" = a full scene, not one object: crop inside its ragged edge and round the corners (no model).
+# name: (source file, mode, crop box[, sky sample boxes]). Modes: "trim" = cut out and trim; "canvas" = cut out,
+# keep the canvas; "frame" = a full scene, not one object: crop inside its ragged edge and round the corners;
+# "scene" = crop, remove the sky (GrabCut seeded from sky sample boxes, in crop coordinates) and fade the
+# left/right/bottom edges so the scene sits on the map. BiRefNet can't do a whole scene: it keeps one object.
 PROPS = {
     "ship_front": ("ship_hull", "trim", None),  # hull only (no mast/sail layer yet), bow left
     "fish_closed": ("fish_closed", "canvas", None),  # same canvas as fish_open
     "fish_open": ("fish_open", "canvas", None),
-    "city": ("city", "frame", (140, 70, 1540, 860)),
+    "city": ("city", "scene", (140, 70, 1540, 860), [(560, 0, 730, 95), (1080, 0, 1400, 50), (60, 0, 190, 40), (1330, 80, 1400, 135)]),
     "ticket": ("ticket", "trim", None),
 }
 PROP_MAX = 1400
+
+
+def remove_sky(bgr, sky_boxes):
+    """Alpha 0..1 with the sky removed: sky colours sampled from `sky_boxes`, seeds for GrabCut, then only the
+    background connected to the top edge is dropped (sky seen through the gate stays)."""
+    h, w = bgr.shape[:2]
+    lab = cv2.cvtColor(cv2.GaussianBlur(bgr, (0, 0), 1.5), cv2.COLOR_BGR2LAB).astype(np.float32)
+    samples = np.concatenate([lab[y0:y1, x0:x1].reshape(-1, 3) for x0, y0, x1, y1 in sky_boxes])
+    crit = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 20, 1)
+    _, _, centres = cv2.kmeans(samples, 8, None, crit, 3, cv2.KMEANS_PP_CENTERS)
+    dist = np.min(np.linalg.norm(lab[:, :, None, :] - centres[None, None], axis=3), axis=2)
+    L = lab[..., 0]
+    mu = cv2.blur(L, (7, 7))
+    texture = np.sqrt(np.maximum(cv2.blur(L * L, (7, 7)) - mu * mu, 0))
+
+    def from_top(m):
+        _, lbl = cv2.connectedComponents(m.astype(np.uint8), connectivity=4)
+        return np.isin(lbl, list(set(np.unique(lbl[0])) - {0}))
+
+    mask = np.full((h, w), cv2.GC_PR_FGD, np.uint8)
+    mask[from_top((dist < 16) & (texture < 9))] = cv2.GC_PR_BGD
+    mask[from_top((dist < 9) & (texture < 5))] = cv2.GC_BGD
+    for x0, y0, x1, y1 in sky_boxes:
+        mask[y0:y1, x0:x1] = cv2.GC_BGD
+    mask[int(0.38 * h):] = cv2.GC_FGD  # everything below the wall tops is city
+    cv2.grabCut(bgr, mask, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK)
+    sky = from_top((mask == cv2.GC_BGD) | (mask == cv2.GC_PR_BGD))
+    alpha = cv2.GaussianBlur((~sky).astype(np.float32), (0, 0), 0.8)  # soft 1-px edge
+    return alpha
+
 
 if sys.argv[2:3] == ["--list"]:
     print(" ".join([*ITEMS, *PROPS]))
@@ -77,6 +109,7 @@ manifest = json.load(open(mpath)) if mpath.exists() else {}
 for name in names:
     prop = name in PROPS
     src, box, factor, half = (PROPS[name][0], PROPS[name][2], 1.0, False) if prop else ITEMS[name]
+    mode = PROPS[name][1] if prop else None
     im = cv2.imread(str(SRC / f"{src}.png"), cv2.IMREAD_UNCHANGED)
     if box:
         x0, y0, x1, y1 = box
@@ -86,7 +119,19 @@ for name in names:
         rgb = (im[..., :3].astype(np.float32) * a).astype(np.uint8)
     else:
         rgb = im[..., :3]
-    if prop and PROPS[name][1] == "frame":
+    if mode == "scene":
+        rgb = im[..., :3].copy()
+        alpha = remove_sky(rgb, PROPS[name][3])
+        h, w = alpha.shape
+        fade = lambda n, k: np.clip(np.arange(n) / (k * n), 0, 1) ** 1.5  # noqa: E731
+        alpha *= np.minimum(fade(w, 0.05), fade(w, 0.05)[::-1])[None, :] * fade(h, 0.12)[::-1][:, None]
+        scale = min(1.0, PROP_MAX / w)
+        rgba = cv2.resize(np.dstack([rgb, (alpha * 255).astype(np.uint8)]), (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(str(OUT / f"{name}.png"), rgba)
+        manifest[name] = [rgba.shape[1], rgba.shape[0]]
+        print(f"{name:18s} {rgba.shape[1]}x{rgba.shape[0]}")
+        continue
+    if mode == "frame":
         rgb = im[..., :3]  # the scene's own alpha is a noisy vignette: ignore it
         h, w = rgb.shape[:2]
         r = round(0.06 * h)
@@ -109,7 +154,7 @@ for name in names:
     alpha[alpha < 0.04] = 0
     ys, xs = np.where(alpha > 0.1)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-    if prop and PROPS[name][1] == "canvas":
+    if mode == "canvas":
         y0, y1, x0, x1 = 0, alpha.shape[0], 0, alpha.shape[1]
     rgb, alpha = rgb[y0:y1, x0:x1], alpha[y0:y1, x0:x1]
     h = y1 - y0

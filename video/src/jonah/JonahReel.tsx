@@ -182,7 +182,7 @@ export const JonahReel: React.FC = () => {
 						<SerifSlam text="Nineveh" frame={frame} start={F('Nineveh', 1, -150)} end={F('Assyria', 1, -100)} y={520} size={200} />
 						<Region cam={cam} rings={ASSYRIA} rivers={geo.assyriaRivers as LL[][]} color="#d63a2c" frame={frame} start={F('Assyria', 1, 100)} end={F('And', 1, 400)} />
 						<Pin cam={cam} at={NINEVEH} frame={frame} start={F('Nineveh', 1, 100)} end={F('Assyria', 1, -100)} />
-						<Pin cam={cam} at={NINEVEH} label="NINEVEH" frame={frame} start={F('Assyria', 1, -100)} end={F('And', 1, 300)} />
+						<Pin cam={cam} at={NINEVEH} label="NINEVEH" labelLift={64} frame={frame} start={F('Assyria', 1, -100)} end={F('And', 1, 300)} />
 						{[0, 1, 2].map((i) => (
 							<Sequence key={i} from={F('feared', 1, 80 + i * 90)} durationInFrames={F('And', 1, 300) - F('feared', 1, 80 + i * 90)} layout="none">
 								<Place cam={cam} at={[NINEVEH[0] - 1.6 + i * 1.6, NINEVEH[1] - 1.1]}>
@@ -367,7 +367,8 @@ export const JonahReel: React.FC = () => {
 						<div style={{position: 'absolute', left: 540, top: 1290, translate: '-50% -100%', scale: String(pop(frame, F('Jonah', 4) - 4, 8)), rotate: `${wobble(frame, 0.5) * (frame >= F('furious') && frame < F('because') ? 3 : 0.6)}deg`}}>
 							<Jonah width={480} mood={frame >= F('scared', 2) ? 'sad' : 'angry'} />
 						</div>
-						<Steam frame={frame} start={F('furious')} x={540} y={600} />
+						{/* steam only while "FURIOUS" lands: fades out right after the word, before the scared bubble */}
+						<Steam frame={frame} start={F('furious')} end={F('because', 1, 300)} x={540} y={600} />
 						<GlowSlam text="Furious" frame={frame} start={F('furious')} end={F('never', 1)} y={280} size={160} color="#ff3b30" />
 						{frame >= F('scared', 1) && frame < F('He', 4) ? (
 							<div style={{position: 'absolute', left: 760, top: 420, translate: '-50% -50%', scale: String(pop(frame, F('scared', 1), 8))}}>

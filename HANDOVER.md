@@ -41,15 +41,20 @@ The owner is a React engineer. Keep chat replies short and practical.
     OMP_NUM_THREADS=4 /tmp/bgenv/bin/python tools/cast_prep.py . $n; done
   ```
   Characters are normalised to standing adult = 1000 px; props are trimmed (`trim`), keep a shared canvas
-  (`canvas`, the fish pair) or are a cropped scene with rounded corners (`frame`, the city). All sizes go to
-  `src/cast-manifest.json`.
+  (`canvas`, the fish pair), a cropped scene with rounded corners (`frame`), or a cropped scene with the sky
+  removed by GrabCut and soft left/right/bottom edges (`scene`, the city; BiRefNet can't cut a whole scene).
+  All sizes go to `src/cast-manifest.json`.
 * Code (`src/components/Characters.tsx`):
   * Cut-outs are sized from the manifest: standing adult = `1.7 × width` px on screen.
   * `castPick`: mood → `<name>.png` → nearest other mood of the same person → SVG.
   * citizen3–6 reuse citizen1/2, mirrored (`CITIZEN_STANDIN` / `CITIZEN_FLIP`).
   * Chibi kneel tilt/squash is off when the PNG is used.
-  * Bare hull (not 5:4): crew feet at 30 % of the hull height, behind the rail.
+  * Bare hull (not 5:4): crew feet at 30 % of the hull height, behind the rail; with no `ship_back.png`
+    a shaded SVG mast + square sail (`MastAndSail`) is drawn behind the crew.
   * PNG ticket: stamp moves below the printed title.
+  * Close-up steam fades out right after "FURIOUS" (`Steam` `end`); hook NINEVEH pin label lifted 64 px
+    (`Pin` `labelLift`) to clear the soldiers.
+* **Next:** owner swaps in the final voice and music, then re-render and re-measure loudness.
 * Render: `npx remotion render JonahReel out/jonah-reel.mp4 --browser-executable=/opt/pw-browsers/chromium --concurrency=4 --codec=h264 --crf=20`
   (5 min 18 s). Instagram encode: `libx264 -crf 23 -preset slow`, audio
   `volume=5.2dB,alimiter=limit=0.71:level=disabled`, AAC 192k, `+faststart` → −14.5 LUFS, −1.7 dBTP.

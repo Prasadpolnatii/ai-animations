@@ -74,8 +74,10 @@ export const Waves: React.FC<{frame: number; y: number; color?: string; amp?: nu
 };
 
 /** Rising steam puffs (anger). */
-export const Steam: React.FC<{frame: number; start: number; x: number; y: number}> = ({frame, start, x, y}) => {
-	if (frame < start) return null;
+/** Steam puffs from `start`; with `end` they fade out over 8 frames and stop. */
+export const Steam: React.FC<{frame: number; start: number; end?: number; x: number; y: number}> = ({frame, start, end = 1e9, x, y}) => {
+	if (frame < start || frame >= end) return null;
+	const fadeOut = Math.min(1, (end - frame) / 8);
 	return (
 		<>
 			{Array.from({length: 6}, (_, i) => {
@@ -92,7 +94,7 @@ export const Steam: React.FC<{frame: number; start: number; x: number; y: number
 							height: 50 + t * 50,
 							borderRadius: '50%',
 							background: 'rgba(255,255,255,.85)',
-							opacity: 1 - t,
+							opacity: (1 - t) * fadeOut,
 							translate: '-50% -50%',
 						}}
 					/>

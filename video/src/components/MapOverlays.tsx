@@ -63,7 +63,9 @@ export const Pin: React.FC<{
 	start: number;
 	end?: number;
 	color?: string;
-}> = ({cam, at, label, sub, frame, start, end = 1e9, color = '#e63b2e'}) => {
+	/** raise the label this many px (e.g. to clear characters standing below the pin) */
+	labelLift?: number;
+}> = ({cam, at, label, sub, frame, start, end = 1e9, color = '#e63b2e', labelLift = 0}) => {
 	if (frame < start || frame > end) return null;
 	const {x, y} = toScreen(at[0], at[1], cam);
 	const drop = interpolate(frame, [start, start + 5, start + 8, start + 10], [-80, 0, -14, 0], {
@@ -87,7 +89,7 @@ export const Pin: React.FC<{
 					style={{
 						position: 'absolute',
 						left: labelShift,
-						top: -150,
+						top: -150 - labelLift,
 						translate: '-50% 0',
 						scale: String(lp),
 						fontFamily: sans,
