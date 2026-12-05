@@ -44,7 +44,7 @@ npx remotion render JonahReel out/jonah-reel.mp4 \
 | `Captions` | 1–3 word captions at 70 % height built from word timestamps |
 | `VerseBadge` | gold scripture-reference pill |
 | `SpeechBubble` | comic dialogue bubbles |
-| `Chibi` (+ `Jonah`, `Soldier`, `King`, `Sailor`, `Citizen`), `Ship`, `Fish`, `City`, `Ticket` | our own original SVG cast and props |
+| `Chibi` (+ `Jonah`, `Soldier`, `King`, `Sailor`, `Citizen`), `Ship`, `Fish`, `City`, `Ticket` | cast and props: your PNGs from `public/cast/` (see [CAST.md](CAST.md)), else the built-in SVG drawings |
 | `Storm`, `LightRays`, `Steam`, `Wake`, `Ripples`, `CloudWipe` | effects; `CloudWipe` hides an era switch (satellite ↔ parchment) under a cloud fly-through |
 
 ## Map data and looks

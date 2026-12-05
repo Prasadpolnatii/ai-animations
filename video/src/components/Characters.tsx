@@ -1,5 +1,49 @@
 import React from 'react';
+import {getStaticFiles, Img, staticFile} from 'remotion';
 import {sans} from '../lib/fonts';
+
+// ---------------------------------------------------------------------------------------------
+// Drop-in artwork: put transparent PNGs in public/cast/ (names in CAST.md) and they replace the
+// built-in SVG drawings automatically. Lookup order: <key>_<mood>.png → <key>.png → SVG fallback.
+// ---------------------------------------------------------------------------------------------
+let FILES: Set<string> | null = null;
+const has = (name: string) => {
+	if (!FILES) FILES = new Set(getStaticFiles().map((f) => f.name));
+	return FILES.has(name);
+};
+/** First existing `cast/<key>.png` among the candidates, else null. */
+export const castFile = (...keys: (string | undefined)[]) => {
+	for (const k of keys) if (k && has(`cast/${k}.png`)) return `cast/${k}.png`;
+	return null;
+};
+
+/** A cut-out PNG, bottom-anchored like the SVG cast (feet on the bottom edge), with a soft contact shadow. */
+const Cutout: React.FC<{file: string; width: number; flip?: boolean; style?: React.CSSProperties}> = ({file, width, flip, style}) => (
+	<Img
+		src={staticFile(file)}
+		style={{
+			display: 'block',
+			width,
+			height: 'auto',
+			transform: flip ? 'scaleX(-1)' : undefined,
+			filter: 'drop-shadow(0 8px 8px rgba(0,0,0,.35))',
+			...style,
+		}}
+	/>
+);
+
+/** PNG for a character (by mood, then any), else the SVG chibi. */
+const Character: React.FC<{keys: string[]; mood?: Mood; width?: number; flip?: boolean; style?: React.CSSProperties; svg: React.ReactNode}> = ({
+	keys,
+	mood = 'neutral',
+	width = 160,
+	flip,
+	style,
+	svg,
+}) => {
+	const file = castFile(...keys.map((k) => `${k}_${mood}`), ...keys);
+	return file ? <Cutout file={file} width={width} flip={flip} style={style} /> : <>{svg}</>;
+};
 
 const INK = '#2a1c12';
 
@@ -102,22 +146,47 @@ export const Chibi: React.FC<ChibiProps> = ({
 };
 
 export const Jonah: React.FC<{width?: number; mood?: Mood; flip?: boolean; style?: React.CSSProperties}> = (p) => (
-	<Chibi robe="#3f7ec4" wrap="#d9c39a" beard="#6b4423" {...p} />
+	<Character keys={['jonah']} {...p} svg={<Chibi robe="#3f7ec4" wrap="#d9c39a" beard="#6b4423" {...p} />} />
 );
-export const Soldier: React.FC<{width?: number; flip?: boolean; mood?: Mood}> = (p) => (
-	<Chibi robe="#b23a2e" beard="#2e2016" helmet spear mood="angry" {...p} />
+export const Soldier: React.FC<{width?: number; flip?: boolean; mood?: Mood}> = ({mood = 'angry', ...p}) => (
+	<Character keys={['soldier']} mood={mood} {...p} svg={<Chibi robe="#b23a2e" beard="#2e2016" helmet spear mood={mood} {...p} />} />
 );
-export const King: React.FC<{width?: number; mood?: Mood}> = (p) => <Chibi robe="#6a3fa0" beard="#3a2a1e" crown {...p} />;
-export const Sailor: React.FC<{width?: number; mood?: Mood; flip?: boolean; color?: string}> = ({color = '#d94f3d', ...p}) => (
-	<Chibi robe="#3b5b7a" wrap={color} {...p} />
+export const King: React.FC<{width?: number; mood?: Mood}> = (p) => (
+	<Character keys={['king']} {...p} svg={<Chibi robe="#6a3fa0" beard="#3a2a1e" crown {...p} />} />
+);
+/** `second` = the other sailor on deck (sailor2_*.png, falls back to sailor_*.png). */
+export const Sailor: React.FC<{width?: number; mood?: Mood; flip?: boolean; color?: string; second?: boolean}> = ({color = '#d94f3d', second, ...p}) => (
+	<Character keys={second ? ['sailor2', 'sailor'] : ['sailor']} {...p} svg={<Chibi robe="#3b5b7a" wrap={color} {...p} />} />
 );
 const CITIZEN_COLORS = ['#8c6b4a', '#7a8c4a', '#a0704a', '#5e6e8c', '#946a8c', '#8c5a4a'];
+/** Six townspeople: citizen1…citizen6 (each falls back to citizen_*.png). */
 export const Citizen: React.FC<{i: number; width?: number; mood?: Mood}> = ({i, ...p}) => (
-	<Chibi robe={CITIZEN_COLORS[i % CITIZEN_COLORS.length]} wrap={i % 2 ? '#cbb994' : undefined} beard={i % 3 === 0 ? '#3a2a1e' : undefined} {...p} />
+	<Character
+		keys={[`citizen${i + 1}`, 'citizen']}
+		{...p}
+		svg={<Chibi robe={CITIZEN_COLORS[i % CITIZEN_COLORS.length]} wrap={i % 2 ? '#cbb994' : undefined} beard={i % 3 === 0 ? '#3a2a1e' : undefined} {...p} />}
+	/>
 );
 
 /** Wooden ship with sail; children (sailors) are placed on deck by the parent. */
-export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({width = 420, children, style}) => (
+export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({width = 420, children, style}) => {
+	const back = castFile('ship_back');
+	const front = castFile('ship_front', 'ship');
+	if (front) {
+		// PNG ship: canvas is width × 0.8·width, waterline/keel at the bottom edge, deck at 24 % of the width from the bottom
+		const fit: React.CSSProperties = {position: 'absolute', left: 0, bottom: 0, width, height: width * 0.8, objectFit: 'contain', objectPosition: '50% 100%'};
+		return (
+			<div style={{position: 'relative', width, height: width * 0.8, ...style}}>
+				{back ? <Img src={staticFile(back)} style={fit} /> : null}
+				<div style={{position: 'absolute', left: 0, right: 0, bottom: width * 0.24, display: 'flex', justifyContent: 'center', gap: 4}}>{children}</div>
+				<Img src={staticFile(front)} style={{...fit, filter: 'drop-shadow(0 8px 8px rgba(0,0,0,.35))'}} />
+			</div>
+		);
+	}
+	return <ShipSvg width={width} style={style}>{children}</ShipSvg>;
+};
+
+const ShipSvg: React.FC<{width: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({width, children, style}) => (
 	<div style={{position: 'relative', width, height: width * 0.8, ...style}}>
 		<svg width={width} height={width * 0.8} viewBox="0 0 300 240" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
 			<rect x={146} y={10} width={10} height={150} fill="#6b4a2b" stroke={INK} strokeWidth={4} />
@@ -139,6 +208,19 @@ export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?:
 
 /** The great fish. `open` 0..1 controls the mouth. Faces left. */
 export const Fish: React.FC<{width?: number; open?: number; style?: React.CSSProperties}> = ({width = 700, open = 0, style}) => {
+	const closed = castFile('fish_closed', 'fish');
+	const opened = castFile('fish_open');
+	if (closed) {
+		// PNG fish faces LEFT, mouth at the left-middle; canvas width × 0.65·width, art centred
+		const fit: React.CSSProperties = {position: 'absolute', inset: 0, width, height: width * 0.65, objectFit: 'contain'};
+		const k = opened ? Math.min(1, Math.max(0, (open - 0.25) / 0.35)) : 0;
+		return (
+			<div style={{position: 'relative', width, height: width * 0.65, filter: 'drop-shadow(0 10px 10px rgba(0,0,0,.35))', ...style}}>
+				<Img src={staticFile(closed)} style={{...fit, opacity: 1 - k}} />
+				{opened ? <Img src={staticFile(opened)} style={{...fit, opacity: k}} /> : null}
+			</div>
+		);
+	}
 	const m = 8 + open * 70;
 	return (
 		<svg width={width} height={width * 0.65} viewBox="0 0 400 260" style={{overflow: 'visible', ...style}}>
@@ -159,7 +241,14 @@ export const Fish: React.FC<{width?: number; open?: number; style?: React.CSSPro
 };
 
 /** Walled city icon (Nineveh). */
-export const City: React.FC<{width?: number; glow?: number}> = ({width = 360, glow = 0}) => (
+export const City: React.FC<{width?: number; glow?: number}> = ({width = 360, glow = 0}) => {
+	const file = castFile('city');
+	const filter = glow ? `drop-shadow(0 0 ${30 * glow}px rgba(255,215,100,${glow}))` : 'drop-shadow(0 10px 10px rgba(0,0,0,.5))';
+	if (file) return <Img src={staticFile(file)} style={{display: 'block', width, height: 'auto', filter}} />;
+	return <CitySvg width={width} glow={glow} />;
+};
+
+const CitySvg: React.FC<{width: number; glow: number}> = ({width, glow}) => (
 	<svg width={width} height={width * 0.6} viewBox="0 0 300 180" style={{overflow: 'visible', filter: glow ? `drop-shadow(0 0 ${30 * glow}px rgba(255,215,100,${glow}))` : 'drop-shadow(0 10px 10px rgba(0,0,0,.5))'}}>
 		<rect x={20} y={70} width={260} height={100} fill="#c9a26b" stroke={INK} strokeWidth={6} />
 		{[20, 70, 120, 170, 220, 260].map((x) => (
@@ -173,16 +262,26 @@ export const City: React.FC<{width?: number; glow?: number}> = ({width = 360, gl
 );
 
 /** One-way ticket. `stamp` 0..1 shows the destination stamp. */
-export const Ticket: React.FC<{stamp: number; dest: string}> = ({stamp, dest}) => (
+/** One-way ticket. `stamp` 0..1 shows the destination stamp. With cast/ticket.png (520×230 design, any scale)
+ * your artwork replaces the paper and its printed text; the animated red stamp stays on top. */
+export const Ticket: React.FC<{stamp: number; dest: string}> = ({stamp, dest}) => {
+	const file = castFile('ticket');
+	return (
 	<div style={{position: 'relative', width: 520, height: 230}}>
-		<svg width={520} height={230} viewBox="0 0 520 230" style={{position: 'absolute', inset: 0}}>
-			<path d="M10 10 H510 V90 A25 25 0 0 0 510 140 V220 H10 V140 A25 25 0 0 0 10 90 Z" fill="#f3e3c3" stroke={INK} strokeWidth={6} />
-			<path d="M380 20 V210" stroke={INK} strokeWidth={4} strokeDasharray="10 10" />
-		</svg>
-		<div style={{position: 'absolute', left: 40, top: 30, fontFamily: sans, fontWeight: 900, fontSize: 38, color: INK, letterSpacing: 3}}>
-			ONE WAY
-			<div style={{fontSize: 28, fontWeight: 700, opacity: 0.7, letterSpacing: 1}}>JOPPA PORT</div>
-		</div>
+		{file ? (
+			<Img src={staticFile(file)} style={{position: 'absolute', inset: 0, width: 520, height: 230, objectFit: 'contain'}} />
+		) : (
+			<>
+				<svg width={520} height={230} viewBox="0 0 520 230" style={{position: 'absolute', inset: 0}}>
+					<path d="M10 10 H510 V90 A25 25 0 0 0 510 140 V220 H10 V140 A25 25 0 0 0 10 90 Z" fill="#f3e3c3" stroke={INK} strokeWidth={6} />
+					<path d="M380 20 V210" stroke={INK} strokeWidth={4} strokeDasharray="10 10" />
+				</svg>
+				<div style={{position: 'absolute', left: 40, top: 30, fontFamily: sans, fontWeight: 900, fontSize: 38, color: INK, letterSpacing: 3}}>
+					ONE WAY
+					<div style={{fontSize: 28, fontWeight: 700, opacity: 0.7, letterSpacing: 1}}>JOPPA PORT</div>
+				</div>
+			</>
+		)}
 		<div
 			style={{
 				position: 'absolute',
@@ -205,3 +304,4 @@ export const Ticket: React.FC<{stamp: number; dest: string}> = ({stamp, dest}) =
 		</div>
 	</div>
 );
+};

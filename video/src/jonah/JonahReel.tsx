@@ -257,7 +257,7 @@ export const JonahReel: React.FC = () => {
 								<Ship width={520}>
 									<Sailor width={110} mood={frame >= F('panic') ? 'shout' : 'neutral'} />
 									{jonahOnShip ? <Jonah width={110} mood={frame >= F('Throw') ? 'sad' : 'worried'} /> : <div style={{width: 110}} />}
-									<Sailor width={110} color="#e0a43a" flip mood={frame >= F('panic') ? 'worried' : 'neutral'} />
+									<Sailor width={110} color="#e0a43a" second flip mood={frame >= F('panic') ? 'worried' : 'neutral'} />
 								</Ship>
 							</div>
 						) : null}
