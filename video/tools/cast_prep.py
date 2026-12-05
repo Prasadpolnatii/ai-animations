@@ -1,0 +1,93 @@
+"""Turn raw generated character art (assets/cast_src/*.png) into clean, consistently scaled cut-outs.
+
+For every source image:
+  1. flatten it (some come with a baked glow in the alpha, some with a fake painted checkerboard),
+  2. cut the figure out with BiRefNet (rembg; open model, runs locally, free),
+  3. trim to the figure, soften the cut edge on half-body crops,
+  4. rescale so that a STANDING adult is 1000 px tall in every file. Generators fill the frame whatever
+     the pose, so each file has a factor: how tall the person would be standing / height of the figure
+     as drawn (kneeling ≈ 1.35, crouching ≈ 1.15, waist-up crop ≈ 1.8).
+
+Writes public/cast/<name>.png and src/cast-manifest.json ({name: [w, h]}); the reel sizes cut-outs from it.
+
+Usage (venv with `rembg[cpu]` and opencv):  python cast_prep.py <video_dir> [name ...]
+BiRefNet peaks at ~9 GB RAM per image and does not release it, so run one name per process:
+  for n in $(python cast_prep.py . --list); do python cast_prep.py . $n; done
+"""
+import json
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+from rembg import new_session, remove
+
+root = Path(sys.argv[1])
+SRC, OUT = root / "assets/cast_src", root / "public/cast"
+STANDING = 1000
+
+# name: (source file, crop box x0,y0,x1,y1 or None, standing-height factor, half-body crop?)
+ITEMS = {
+    "jonah_neutral": ("jonah_neutral", None, 1.0, False),
+    "jonah_happy": ("jonah_happy", None, 1.0, False),
+    "jonah_worried": ("jonah_worried", None, 1.0, False),
+    "jonah_sad": ("jonah_sad", None, 1.02, False),
+    "jonah_angry": ("jonah_angry", None, 1.02, False),
+    "jonah_shout": ("jonah_shout", None, 0.96, False),  # raised hand is above the head
+    "sailor_neutral": ("sailor_neutral", None, 1.0, False),
+    "sailor_worried": ("sailor_worried", None, 1.12, False),  # crouching
+    "sailor_shout": ("sailor_shout", None, 1.06, False),  # wide stance
+    "sailor2_neutral": ("sailor2_neutral", None, 1.0, False),
+    "sailor2_worried": ("sailor2_worried", None, 1.14, False),  # crouching
+    "soldier": ("soldier", None, 0.97, False),  # spear tip above the helmet
+    "king_worried": ("king_worried_sad", (0, 0, 760, 1024), 1.38, False),  # seated on the throne
+    "king_sad": ("king_worried_sad", (760, 0, 1536, 1024), 1.38, False),  # kneeling in sackcloth
+    "king_happy": ("king_happy", None, 1.6, True),  # cut at the thighs
+    "citizen1_worried": ("citizen1_worried", None, 1.8, True),  # waist-up
+    "citizen1_sad": ("citizen1_sad", None, 1.8, True),
+    "citizen1_happy": ("citizen1_happy", None, 1.8, True),
+    "citizen2_worried": ("citizen2_worried", None, 1.0, False),
+    "citizen2_sad": ("citizen2_sad", None, 1.35, False),  # kneeling
+}
+
+if sys.argv[2:3] == ["--list"]:
+    print(" ".join(ITEMS))
+    sys.exit()
+names = sys.argv[2:] or list(ITEMS)
+session = new_session("birefnet-general")
+OUT.mkdir(parents=True, exist_ok=True)
+mpath = root / "src/cast-manifest.json"
+manifest = json.load(open(mpath)) if mpath.exists() else {}
+for name in names:
+    src, box, factor, half = ITEMS[name]
+    im = cv2.imread(str(SRC / f"{src}.png"), cv2.IMREAD_UNCHANGED)
+    if box:
+        x0, y0, x1, y1 = box
+        im = im[y0:y1, x0:x1]
+    if im.shape[2] == 4:  # flatten baked glow onto black (as the generator showed it)
+        a = im[..., 3:4].astype(np.float32) / 255
+        rgb = (im[..., :3].astype(np.float32) * a).astype(np.uint8)
+    else:
+        rgb = im[..., :3]
+    cut = np.array(remove(Image.fromarray(cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB)), session=session, post_process_mask=True))
+    alpha = cut[..., 3].astype(np.float32) / 255
+    # tighten the matte by ~1 px so no checkerboard/glow fringe survives, keep it soft
+    alpha = cv2.GaussianBlur(cv2.erode(alpha, np.ones((3, 3), np.uint8)), (0, 0), 0.7)
+    alpha[alpha < 0.04] = 0
+    ys, xs = np.where(alpha > 0.1)
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    rgb, alpha = rgb[y0:y1, x0:x1], alpha[y0:y1, x0:x1]
+    h = y1 - y0
+    if half:  # fade out the bottom of waist-up crops instead of a hard cut
+        ramp = np.clip((h - np.arange(h)) / (0.14 * h), 0, 1) ** 1.5
+        alpha = alpha * ramp[:, None]
+    scale = STANDING / (h * factor)
+    size = (max(1, round((x1 - x0) * scale)), max(1, round(h * scale)))
+    rgba = np.dstack([rgb, (alpha * 255).astype(np.uint8)])
+    rgba = cv2.resize(rgba, size, interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC)
+    cv2.imwrite(str(OUT / f"{name}.png"), rgba)
+    manifest[name] = list(size)
+    print(f"{name:18s} {size[0]}x{size[1]}")
+
+json.dump(dict(sorted(manifest.items())), open(mpath, "w"), indent=1)

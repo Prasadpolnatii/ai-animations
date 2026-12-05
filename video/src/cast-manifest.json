@@ -1,0 +1,18 @@
+{
+ "jonah_happy": [
+  480,
+  1000
+ ],
+ "jonah_neutral": [
+  428,
+  1000
+ ],
+ "jonah_sad": [
+  409,
+  980
+ ],
+ "jonah_worried": [
+  418,
+  1000
+ ]
+}
