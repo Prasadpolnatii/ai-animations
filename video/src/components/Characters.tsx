@@ -220,12 +220,18 @@ export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?:
 	const back = castFile('ship_back');
 	const front = castFile('ship_front', 'ship');
 	if (front) {
-		// PNG ship: canvas is width × 0.8·width, waterline/keel at the bottom edge, deck at 24 % of the width from the bottom
+		// PNG ship, bottom-anchored in a width × 0.8·width box. The spec'd 5:4 canvas (ship_back + ship_front)
+		// has the deck at 24 % of the width; a trimmed bare hull (any other shape) puts the crew's feet at
+		// 30 % of the hull's height (the lower rail), so they stand behind the railing (top rail ≈ 52 %).
+		const dims = MANIFEST[front.replace(/^cast\/|\.png$/g, '')];
+		const hullH = dims ? Math.min(0.8, dims[1] / dims[0]) * width : width * 0.8;
+		const spec = !dims || Math.abs(dims[1] / dims[0] - 0.8) < 0.02;
+		const deck = spec ? width * 0.24 : hullH * 0.3;
 		const fit: React.CSSProperties = {position: 'absolute', left: 0, bottom: 0, width, height: width * 0.8, objectFit: 'contain', objectPosition: '50% 100%'};
 		return (
 			<div style={{position: 'relative', width, height: width * 0.8, ...style}}>
 				{back ? <Img src={staticFile(back)} style={fit} /> : null}
-				<div style={{position: 'absolute', left: 0, right: 0, bottom: width * 0.24, display: 'flex', justifyContent: 'center', gap: 4}}>{children}</div>
+				<div style={{position: 'absolute', left: 0, right: 0, bottom: deck, display: 'flex', justifyContent: 'center', gap: 4}}>{children}</div>
 				<Img src={staticFile(front)} style={{...fit, filter: 'drop-shadow(0 8px 8px rgba(0,0,0,.35))'}} />
 			</div>
 		);
@@ -332,15 +338,16 @@ export const Ticket: React.FC<{stamp: number; dest: string}> = ({stamp, dest}) =
 		<div
 			style={{
 				position: 'absolute',
-				left: 36,
-				top: 118,
+				// on the PNG ticket the printed title sits mid-left: stamp the drawing below it instead
+				left: file ? 60 : 36,
+				top: file ? 146 : 118,
 				padding: '4px 16px',
 				border: '6px solid #c0392b',
 				borderRadius: 10,
 				color: '#c0392b',
 				fontFamily: sans,
 				fontWeight: 900,
-				fontSize: 56,
+				fontSize: file ? 48 : 56,
 				letterSpacing: 4,
 				rotate: '-8deg',
 				opacity: stamp > 0 ? 1 : 0,

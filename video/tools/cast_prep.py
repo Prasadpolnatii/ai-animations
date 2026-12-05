@@ -8,7 +8,11 @@ For every source image:
      the pose, so each file has a factor: how tall the person would be standing / height of the figure
      as drawn (kneeling ≈ 1.35, crouching ≈ 1.15, waist-up crop ≈ 1.8).
 
-Writes public/cast/<name>.png and src/cast-manifest.json ({name: [w, h]}); the reel sizes cut-outs from it.
+Writes public/cast/<name>.png and src/cast-manifest.json ({name: [w, h]}, props too); the reel sizes cut-outs from it.
+
+Props (PROPS below) get the same cut-out but no standing-height scaling: they are trimmed and fitted to
+PROP_MAX px wide. Pairs that crossfade (fish_closed / fish_open) are NOT trimmed, so both keep the same canvas
+and line up exactly.
 
 Usage (venv with `rembg[cpu]` and opencv):  python cast_prep.py <video_dir> [name ...]
 BiRefNet peaks at ~9 GB RAM per image and does not release it, so run one name per process:
@@ -51,16 +55,28 @@ ITEMS = {
     "citizen2_sad": ("citizen2_sad", None, 1.35, False),  # kneeling
 }
 
+# name: (source file, mode, crop box). Modes: "trim" = cut out and trim; "canvas" = cut out, keep the canvas;
+# "frame" = a full scene, not one object: crop inside its ragged edge and round the corners (no model).
+PROPS = {
+    "ship_front": ("ship_hull", "trim", None),  # hull only (no mast/sail layer yet), bow left
+    "fish_closed": ("fish_closed", "canvas", None),  # same canvas as fish_open
+    "fish_open": ("fish_open", "canvas", None),
+    "city": ("city", "frame", (140, 70, 1540, 860)),
+    "ticket": ("ticket", "trim", None),
+}
+PROP_MAX = 1400
+
 if sys.argv[2:3] == ["--list"]:
-    print(" ".join(ITEMS))
+    print(" ".join([*ITEMS, *PROPS]))
     sys.exit()
-names = sys.argv[2:] or list(ITEMS)
+names = sys.argv[2:] or [*ITEMS, *PROPS]
 session = new_session("birefnet-general")
 OUT.mkdir(parents=True, exist_ok=True)
 mpath = root / "src/cast-manifest.json"
 manifest = json.load(open(mpath)) if mpath.exists() else {}
 for name in names:
-    src, box, factor, half = ITEMS[name]
+    prop = name in PROPS
+    src, box, factor, half = (PROPS[name][0], PROPS[name][2], 1.0, False) if prop else ITEMS[name]
     im = cv2.imread(str(SRC / f"{src}.png"), cv2.IMREAD_UNCHANGED)
     if box:
         x0, y0, x1, y1 = box
@@ -70,6 +86,22 @@ for name in names:
         rgb = (im[..., :3].astype(np.float32) * a).astype(np.uint8)
     else:
         rgb = im[..., :3]
+    if prop and PROPS[name][1] == "frame":
+        rgb = im[..., :3]  # the scene's own alpha is a noisy vignette: ignore it
+        h, w = rgb.shape[:2]
+        r = round(0.06 * h)
+        mask = np.zeros((h * 4, w * 4), np.uint8)  # 4× supersampled rounded rectangle
+        cv2.rectangle(mask, (4 * r, 0), (4 * (w - r), 4 * h), 255, -1)
+        cv2.rectangle(mask, (0, 4 * r), (4 * w, 4 * (h - r)), 255, -1)
+        for cx, cy in [(r, r), (w - r, r), (r, h - r), (w - r, h - r)]:
+            cv2.circle(mask, (4 * cx, 4 * cy), 4 * r, 255, -1)
+        mask = cv2.resize(mask, (w, h), interpolation=cv2.INTER_AREA)
+        scale = min(1.0, PROP_MAX / w)
+        rgba = cv2.resize(np.dstack([rgb, mask]), (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(str(OUT / f"{name}.png"), rgba)
+        manifest[name] = [rgba.shape[1], rgba.shape[0]]
+        print(f"{name:18s} {rgba.shape[1]}x{rgba.shape[0]}")
+        continue
     cut = np.array(remove(Image.fromarray(cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB)), session=session, post_process_mask=True))
     alpha = cut[..., 3].astype(np.float32) / 255
     # tighten the matte by ~1 px so no checkerboard/glow fringe survives, keep it soft
@@ -77,12 +109,14 @@ for name in names:
     alpha[alpha < 0.04] = 0
     ys, xs = np.where(alpha > 0.1)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    if prop and PROPS[name][1] == "canvas":
+        y0, y1, x0, x1 = 0, alpha.shape[0], 0, alpha.shape[1]
     rgb, alpha = rgb[y0:y1, x0:x1], alpha[y0:y1, x0:x1]
     h = y1 - y0
     if half:  # fade out the bottom of waist-up crops instead of a hard cut
         ramp = np.clip((h - np.arange(h)) / (0.14 * h), 0, 1) ** 1.5
         alpha = alpha * ramp[:, None]
-    scale = STANDING / (h * factor)
+    scale = min(1.0, PROP_MAX / (x1 - x0)) if prop else STANDING / (h * factor)
     size = (max(1, round((x1 - x0) * scale)), max(1, round(h * scale)))
     rgba = np.dstack([rgb, (alpha * 255).astype(np.uint8)])
     rgba = cv2.resize(rgba, size, interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC)
