@@ -1,6 +1,7 @@
 import {Composition} from 'remotion';
 import {DURATION_MS, JonahReel} from './jonah/JonahReel';
 import {CastSheet} from './CastSheet';
+import {Cover} from './Cover';
 
 export const RemotionRoot: React.FC = () => {
 	return (
@@ -15,6 +16,10 @@ export const RemotionRoot: React.FC = () => {
 			/>
 			{/* npx remotion still CastSheet out/cast-sheet.png — check your artwork slots */}
 			<Composition id="CastSheet" component={CastSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
+			{/* Instagram covers: npx remotion still Cover-run out/cover-run.png */}
+			{(['run', 'fish', 'furious'] as const).map((v) => (
+				<Composition key={v} id={`Cover-${v}`} component={Cover} defaultProps={{variant: v}} durationInFrames={1} fps={30} width={1080} height={1920} />
+			))}
 		</>
 	);
 };
