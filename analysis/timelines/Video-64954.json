@@ -1,0 +1,2229 @@
+{
+ "meta": {
+  "name": "Video-64954",
+  "duration_s": 64.13,
+  "language": "en",
+  "words": 199,
+  "wpm": 186.2,
+  "speech_ratio": 0.79,
+  "first_word_ms": 0,
+  "pauses_300ms": 23,
+  "hook_0_3s": "Why is the weather in Britain so famously unpredictable?",
+  "ending_last_6s": "east comes drier air from mainland Europe. So, who's winning at that moment? That's the weather you get.",
+  "questions": 2,
+  "hard_cuts": 15,
+  "cuts_per_min": 14.0,
+  "camera_moves_per_min": 59.9,
+  "camera_share": {
+   "zoom_in": 0.23,
+   "zoom_out": 0.26,
+   "pan": 0.05,
+   "hold": 0.46
+  },
+  "hook_zoom_0_3s": 0.73,
+  "popins": 22,
+  "popins_per_min": 20.6,
+  "popins_on_sfx": 0.0,
+  "visual_events": 94,
+  "visual_event_gap_ms_median": 567,
+  "visual_event_gap_ms_p90": 1653,
+  "visual_events_on_word_150ms": 0.79,
+  "audio": {
+   "tempo": 122.4,
+   "onsets_per_s": 3.4,
+   "sfx_hits": 37,
+   "silence_gaps": 1,
+   "loud_first3s_db": -8.3,
+   "loud_mean_db": -10.6,
+   "centroid_hz": 1807
+  },
+  "visual": {
+   "luma_mean": 118.7,
+   "sat_mean": 149.1,
+   "motion_mean": 7.14,
+   "motion_first3s": 6.93,
+   "caption_band_mean": 0.131
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.4,
+   "cuts_on_beat_70ms": 0.33,
+   "cuts_on_hit_100ms": 0.0
+  }
+ },
+ "words": [
+  {
+   "w": "Why",
+   "s": 0,
+   "e": 160
+  },
+  {
+   "w": "is",
+   "s": 160,
+   "e": 360
+  },
+  {
+   "w": "the",
+   "s": 360,
+   "e": 480
+  },
+  {
+   "w": "weather",
+   "s": 480,
+   "e": 680
+  },
+  {
+   "w": "in",
+   "s": 680,
+   "e": 860
+  },
+  {
+   "w": "Britain",
+   "s": 860,
+   "e": 1060
+  },
+  {
+   "w": "so",
+   "s": 1060,
+   "e": 1480
+  },
+  {
+   "w": "famously",
+   "s": 1480,
+   "e": 2140
+  },
+  {
+   "w": "unpredictable?",
+   "s": 2140,
+   "e": 2800
+  },
+  {
+   "w": "Look,",
+   "s": 3380,
+   "e": 3500
+  },
+  {
+   "w": "in",
+   "s": 3780,
+   "e": 3860
+  },
+  {
+   "w": "a",
+   "s": 3860,
+   "e": 3940
+  },
+  {
+   "w": "single",
+   "s": 3940,
+   "e": 4180
+  },
+  {
+   "w": "day,",
+   "s": 4180,
+   "e": 4420
+  },
+  {
+   "w": "it",
+   "s": 4580,
+   "e": 4660
+  },
+  {
+   "w": "can",
+   "s": 4660,
+   "e": 4780
+  },
+  {
+   "w": "rain,",
+   "s": 4780,
+   "e": 5020
+  },
+  {
+   "w": "then",
+   "s": 5480,
+   "e": 5840
+  },
+  {
+   "w": "fog,",
+   "s": 5840,
+   "e": 6140
+  },
+  {
+   "w": "suddenly",
+   "s": 6660,
+   "e": 7020
+  },
+  {
+   "w": "sunshine,",
+   "s": 7020,
+   "e": 7340
+  },
+  {
+   "w": "and",
+   "s": 7820,
+   "e": 7920
+  },
+  {
+   "w": "right",
+   "s": 7920,
+   "e": 8100
+  },
+  {
+   "w": "after",
+   "s": 8100,
+   "e": 8340
+  },
+  {
+   "w": "that",
+   "s": 8340,
+   "e": 8540
+  },
+  {
+   "w": "hail.",
+   "s": 8540,
+   "e": 9040
+  },
+  {
+   "w": "Oh",
+   "s": 9640,
+   "e": 9800
+  },
+  {
+   "w": "yeah,",
+   "s": 9800,
+   "e": 9920
+  },
+  {
+   "w": "and",
+   "s": 10260,
+   "e": 10400
+  },
+  {
+   "w": "of",
+   "s": 10400,
+   "e": 10500
+  },
+  {
+   "w": "course,",
+   "s": 10500,
+   "e": 10700
+  },
+  {
+   "w": "the",
+   "s": 11160,
+   "e": 11260
+  },
+  {
+   "w": "wind.",
+   "s": 11260,
+   "e": 11480
+  },
+  {
+   "w": "In",
+   "s": 12100,
+   "e": 12220
+  },
+  {
+   "w": "some",
+   "s": 12220,
+   "e": 12460
+  },
+  {
+   "w": "parts",
+   "s": 12460,
+   "e": 12720
+  },
+  {
+   "w": "of",
+   "s": 12720,
+   "e": 12920
+  },
+  {
+   "w": "the",
+   "s": 12920,
+   "e": 13040
+  },
+  {
+   "w": "UK",
+   "s": 13040,
+   "e": 13260
+  },
+  {
+   "w": "and",
+   "s": 13260,
+   "e": 13540
+  },
+  {
+   "w": "Ireland,",
+   "s": 13540,
+   "e": 13880
+  },
+  {
+   "w": "there",
+   "s": 14120,
+   "e": 14180
+  },
+  {
+   "w": "can",
+   "s": 14180,
+   "e": 14300
+  },
+  {
+   "w": "be",
+   "s": 14300,
+   "e": 14420
+  },
+  {
+   "w": "up",
+   "s": 14420,
+   "e": 14500
+  },
+  {
+   "w": "to",
+   "s": 14500,
+   "e": 14600
+  },
+  {
+   "w": "250",
+   "s": 14600,
+   "e": 15480
+  },
+  {
+   "w": "rainy",
+   "s": 15480,
+   "e": 15980
+  },
+  {
+   "w": "days",
+   "s": 15980,
+   "e": 16300
+  },
+  {
+   "w": "a",
+   "s": 16300,
+   "e": 16480
+  },
+  {
+   "w": "year.",
+   "s": 16480,
+   "e": 16740
+  },
+  {
+   "w": "So",
+   "s": 17020,
+   "e": 17240
+  },
+  {
+   "w": "it",
+   "s": 17240,
+   "e": 17560
+  },
+  {
+   "w": "might",
+   "s": 17560,
+   "e": 17740
+  },
+  {
+   "w": "seem",
+   "s": 17740,
+   "e": 18060
+  },
+  {
+   "w": "like",
+   "s": 18060,
+   "e": 18280
+  },
+  {
+   "w": "this",
+   "s": 18280,
+   "e": 18460
+  },
+  {
+   "w": "is",
+   "s": 18460,
+   "e": 18580
+  },
+  {
+   "w": "the",
+   "s": 18580,
+   "e": 18720
+  },
+  {
+   "w": "rainiest",
+   "s": 18720,
+   "e": 19260
+  },
+  {
+   "w": "place",
+   "s": 19260,
+   "e": 19500
+  },
+  {
+   "w": "on",
+   "s": 19500,
+   "e": 19720
+  },
+  {
+   "w": "earth.",
+   "s": 19720,
+   "e": 19920
+  },
+  {
+   "w": "I",
+   "s": 20500,
+   "e": 20640
+  },
+  {
+   "w": "swear,",
+   "s": 20640,
+   "e": 21020
+  },
+  {
+   "w": "it",
+   "s": 21300,
+   "e": 21400
+  },
+  {
+   "w": "is!",
+   "s": 21400,
+   "e": 21760
+  },
+  {
+   "w": "Actually,",
+   "s": 22300,
+   "e": 22780
+  },
+  {
+   "w": "it's",
+   "s": 23220,
+   "e": 23460
+  },
+  {
+   "w": "not.",
+   "s": 23460,
+   "e": 23600
+  },
+  {
+   "w": "In",
+   "s": 24120,
+   "e": 24280
+  },
+  {
+   "w": "fact,",
+   "s": 24280,
+   "e": 24480
+  },
+  {
+   "w": "more",
+   "s": 24500,
+   "e": 24780
+  },
+  {
+   "w": "than",
+   "s": 24780,
+   "e": 24900
+  },
+  {
+   "w": "70",
+   "s": 24900,
+   "e": 25340
+  },
+  {
+   "w": "countries",
+   "s": 25340,
+   "e": 25800
+  },
+  {
+   "w": "receive",
+   "s": 25800,
+   "e": 26100
+  },
+  {
+   "w": "more",
+   "s": 26100,
+   "e": 26540
+  },
+  {
+   "w": "annual",
+   "s": 26540,
+   "e": 26900
+  },
+  {
+   "w": "precipitation",
+   "s": 26900,
+   "e": 27200
+  },
+  {
+   "w": "than",
+   "s": 27200,
+   "e": 27700
+  },
+  {
+   "w": "the",
+   "s": 27700,
+   "e": 27800
+  },
+  {
+   "w": "UK.",
+   "s": 27800,
+   "e": 28080
+  },
+  {
+   "w": "And",
+   "s": 28080,
+   "e": 28540
+  },
+  {
+   "w": "first",
+   "s": 28540,
+   "e": 28780
+  },
+  {
+   "w": "place",
+   "s": 28780,
+   "e": 29080
+  },
+  {
+   "w": "usually",
+   "s": 29080,
+   "e": 29440
+  },
+  {
+   "w": "goes",
+   "s": 29440,
+   "e": 29700
+  },
+  {
+   "w": "to",
+   "s": 29700,
+   "e": 29980
+  },
+  {
+   "w": "Colombia,",
+   "s": 29980,
+   "e": 30360
+  },
+  {
+   "w": "due",
+   "s": 30700,
+   "e": 30780
+  },
+  {
+   "w": "to",
+   "s": 30780,
+   "e": 30900
+  },
+  {
+   "w": "its",
+   "s": 30900,
+   "e": 31080
+  },
+  {
+   "w": "tropical",
+   "s": 31080,
+   "e": 31360
+  },
+  {
+   "w": "climate,",
+   "s": 31360,
+   "e": 31800
+  },
+  {
+   "w": "proximity",
+   "s": 32040,
+   "e": 32320
+  },
+  {
+   "w": "to",
+   "s": 32320,
+   "e": 32580
+  },
+  {
+   "w": "the",
+   "s": 32580,
+   "e": 32660
+  },
+  {
+   "w": "Pacific",
+   "s": 32660,
+   "e": 32920
+  },
+  {
+   "w": "Ocean,",
+   "s": 32920,
+   "e": 33260
+  },
+  {
+   "w": "and",
+   "s": 33520,
+   "e": 33620
+  },
+  {
+   "w": "mountainous",
+   "s": 33620,
+   "e": 34100
+  },
+  {
+   "w": "terrain.",
+   "s": 34100,
+   "e": 34360
+  },
+  {
+   "w": "But",
+   "s": 34820,
+   "e": 34920
+  },
+  {
+   "w": "Britain's",
+   "s": 34920,
+   "e": 35340
+  },
+  {
+   "w": "weather",
+   "s": 35340,
+   "e": 35520
+  },
+  {
+   "w": "is",
+   "s": 35520,
+   "e": 35760
+  },
+  {
+   "w": "something",
+   "s": 35760,
+   "e": 36080
+  },
+  {
+   "w": "else.",
+   "s": 36080,
+   "e": 36380
+  },
+  {
+   "w": "That's",
+   "s": 36800,
+   "e": 37060
+  },
+  {
+   "w": "because",
+   "s": 37060,
+   "e": 37260
+  },
+  {
+   "w": "this",
+   "s": 37260,
+   "e": 37500
+  },
+  {
+   "w": "place",
+   "s": 37500,
+   "e": 37760
+  },
+  {
+   "w": "is",
+   "s": 37760,
+   "e": 38000
+  },
+  {
+   "w": "literally",
+   "s": 38000,
+   "e": 38380
+  },
+  {
+   "w": "a",
+   "s": 38380,
+   "e": 38680
+  },
+  {
+   "w": "battlefield",
+   "s": 38680,
+   "e": 39100
+  },
+  {
+   "w": "of",
+   "s": 39100,
+   "e": 39520
+  },
+  {
+   "w": "weather,",
+   "s": 39520,
+   "e": 39800
+  },
+  {
+   "w": "where",
+   "s": 40040,
+   "e": 40140
+  },
+  {
+   "w": "several",
+   "s": 40140,
+   "e": 40500
+  },
+  {
+   "w": "air",
+   "s": 40500,
+   "e": 40720
+  },
+  {
+   "w": "masses",
+   "s": 40720,
+   "e": 40980
+  },
+  {
+   "w": "collide",
+   "s": 40980,
+   "e": 41420
+  },
+  {
+   "w": "at",
+   "s": 41420,
+   "e": 41640
+  },
+  {
+   "w": "once.",
+   "s": 41640,
+   "e": 41900
+  },
+  {
+   "w": "From",
+   "s": 42240,
+   "e": 42340
+  },
+  {
+   "w": "the",
+   "s": 42340,
+   "e": 42480
+  },
+  {
+   "w": "west",
+   "s": 42480,
+   "e": 42740
+  },
+  {
+   "w": "comes",
+   "s": 42740,
+   "e": 42960
+  },
+  {
+   "w": "the",
+   "s": 42960,
+   "e": 43180
+  },
+  {
+   "w": "official",
+   "s": 43180,
+   "e": 43640
+  },
+  {
+   "w": "sponsor",
+   "s": 43640,
+   "e": 44100
+  },
+  {
+   "w": "of",
+   "s": 44100,
+   "e": 44360
+  },
+  {
+   "w": "rain,",
+   "s": 44360,
+   "e": 44540
+  },
+  {
+   "w": "the",
+   "s": 44900,
+   "e": 45000
+  },
+  {
+   "w": "Gulf",
+   "s": 45000,
+   "e": 45160
+  },
+  {
+   "w": "Stream.",
+   "s": 45160,
+   "e": 45460
+  },
+  {
+   "w": "A",
+   "s": 45860,
+   "e": 45980
+  },
+  {
+   "w": "warm",
+   "s": 45980,
+   "e": 46340
+  },
+  {
+   "w": "ocean",
+   "s": 46340,
+   "e": 46620
+  },
+  {
+   "w": "current",
+   "s": 46620,
+   "e": 46980
+  },
+  {
+   "w": "fills",
+   "s": 46980,
+   "e": 47280
+  },
+  {
+   "w": "the",
+   "s": 47280,
+   "e": 47560
+  },
+  {
+   "w": "air",
+   "s": 47560,
+   "e": 47700
+  },
+  {
+   "w": "with",
+   "s": 47700,
+   "e": 47900
+  },
+  {
+   "w": "moisture,",
+   "s": 47900,
+   "e": 48200
+  },
+  {
+   "w": "while",
+   "s": 48500,
+   "e": 48620
+  },
+  {
+   "w": "westerly",
+   "s": 48620,
+   "e": 49120
+  },
+  {
+   "w": "winds",
+   "s": 49120,
+   "e": 49440
+  },
+  {
+   "w": "carry",
+   "s": 49440,
+   "e": 49720
+  },
+  {
+   "w": "it",
+   "s": 49720,
+   "e": 49860
+  },
+  {
+   "w": "straight",
+   "s": 49860,
+   "e": 50200
+  },
+  {
+   "w": "toward",
+   "s": 50200,
+   "e": 50500
+  },
+  {
+   "w": "the",
+   "s": 50500,
+   "e": 50620
+  },
+  {
+   "w": "British",
+   "s": 50620,
+   "e": 50820
+  },
+  {
+   "w": "Isles.",
+   "s": 50820,
+   "e": 51260
+  },
+  {
+   "w": "Because",
+   "s": 51500,
+   "e": 51740
+  },
+  {
+   "w": "they",
+   "s": 51740,
+   "e": 51960
+  },
+  {
+   "w": "sit",
+   "s": 51960,
+   "e": 52140
+  },
+  {
+   "w": "so",
+   "s": 52140,
+   "e": 52400
+  },
+  {
+   "w": "far",
+   "s": 52400,
+   "e": 52620
+  },
+  {
+   "w": "north,",
+   "s": 52620,
+   "e": 52900
+  },
+  {
+   "w": "cold",
+   "s": 53300,
+   "e": 53500
+  },
+  {
+   "w": "Arctic",
+   "s": 53500,
+   "e": 53880
+  },
+  {
+   "w": "air",
+   "s": 53880,
+   "e": 54120
+  },
+  {
+   "w": "moves",
+   "s": 54120,
+   "e": 54360
+  },
+  {
+   "w": "straight",
+   "s": 54360,
+   "e": 54740
+  },
+  {
+   "w": "in",
+   "s": 54740,
+   "e": 55000
+  },
+  {
+   "w": "from",
+   "s": 55000,
+   "e": 55180
+  },
+  {
+   "w": "the",
+   "s": 55180,
+   "e": 55320
+  },
+  {
+   "w": "north.",
+   "s": 55320,
+   "e": 55520
+  },
+  {
+   "w": "From",
+   "s": 55860,
+   "e": 56060
+  },
+  {
+   "w": "the",
+   "s": 56060,
+   "e": 56180
+  },
+  {
+   "w": "south",
+   "s": 56180,
+   "e": 56520
+  },
+  {
+   "w": "rises",
+   "s": 56520,
+   "e": 56840
+  },
+  {
+   "w": "warm",
+   "s": 56840,
+   "e": 57200
+  },
+  {
+   "w": "air,",
+   "s": 57200,
+   "e": 57560
+  },
+  {
+   "w": "and",
+   "s": 57560,
+   "e": 57960
+  },
+  {
+   "w": "from",
+   "s": 57960,
+   "e": 58080
+  },
+  {
+   "w": "the",
+   "s": 58080,
+   "e": 58240
+  },
+  {
+   "w": "east",
+   "s": 58240,
+   "e": 58580
+  },
+  {
+   "w": "comes",
+   "s": 58580,
+   "e": 58840
+  },
+  {
+   "w": "drier",
+   "s": 58840,
+   "e": 59340
+  },
+  {
+   "w": "air",
+   "s": 59340,
+   "e": 59520
+  },
+  {
+   "w": "from",
+   "s": 59520,
+   "e": 59760
+  },
+  {
+   "w": "mainland",
+   "s": 59760,
+   "e": 60040
+  },
+  {
+   "w": "Europe.",
+   "s": 60040,
+   "e": 60440
+  },
+  {
+   "w": "So,",
+   "s": 60880,
+   "e": 61060
+  },
+  {
+   "w": "who's",
+   "s": 61240,
+   "e": 61540
+  },
+  {
+   "w": "winning",
+   "s": 61540,
+   "e": 61700
+  },
+  {
+   "w": "at",
+   "s": 61700,
+   "e": 61860
+  },
+  {
+   "w": "that",
+   "s": 61860,
+   "e": 61980
+  },
+  {
+   "w": "moment?",
+   "s": 61980,
+   "e": 62240
+  },
+  {
+   "w": "That's",
+   "s": 62600,
+   "e": 62920
+  },
+  {
+   "w": "the",
+   "s": 62920,
+   "e": 63020
+  },
+  {
+   "w": "weather",
+   "s": 63020,
+   "e": 63180
+  },
+  {
+   "w": "you",
+   "s": 63180,
+   "e": 63360
+  },
+  {
+   "w": "get.",
+   "s": 63360,
+   "e": 63520
+  }
+ ],
+ "pauses_ms": [
+  [
+   2800,
+   3380
+  ],
+  [
+   5020,
+   5480
+  ],
+  [
+   6140,
+   6660
+  ],
+  [
+   7340,
+   7820
+  ],
+  [
+   9040,
+   9640
+  ],
+  [
+   9920,
+   10260
+  ],
+  [
+   10700,
+   11160
+  ],
+  [
+   11480,
+   12100
+  ],
+  [
+   19920,
+   20500
+  ],
+  [
+   21760,
+   22300
+  ],
+  [
+   22780,
+   23220
+  ],
+  [
+   23600,
+   24120
+  ],
+  [
+   30360,
+   30700
+  ],
+  [
+   34360,
+   34820
+  ],
+  [
+   36380,
+   36800
+  ],
+  [
+   41900,
+   42240
+  ],
+  [
+   44540,
+   44900
+  ],
+  [
+   45460,
+   45860
+  ],
+  [
+   48200,
+   48500
+  ],
+  [
+   52900,
+   53300
+  ],
+  [
+   55520,
+   55860
+  ],
+  [
+   60440,
+   60880
+  ],
+  [
+   62240,
+   62600
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 2800,
+   "text": "Why is the weather in Britain so famously unpredictable?"
+  },
+  {
+   "s": 3380,
+   "e": 6140,
+   "text": "Look, in a single day, it can rain, then fog,"
+  },
+  {
+   "s": 6660,
+   "e": 9040,
+   "text": "suddenly sunshine, and right after that hail."
+  },
+  {
+   "s": 9640,
+   "e": 11480,
+   "text": "Oh yeah, and of course, the wind."
+  },
+  {
+   "s": 12100,
+   "e": 13880,
+   "text": "In some parts of the UK and Ireland,"
+  },
+  {
+   "s": 14120,
+   "e": 16740,
+   "text": "there can be up to 250 rainy days a year."
+  },
+  {
+   "s": 17020,
+   "e": 19920,
+   "text": "So it might seem like this is the rainiest place on earth."
+  },
+  {
+   "s": 20500,
+   "e": 21760,
+   "text": "I swear, it is!"
+  },
+  {
+   "s": 22300,
+   "e": 23600,
+   "text": "Actually, it's not."
+  },
+  {
+   "s": 24120,
+   "e": 26100,
+   "text": "In fact, more than 70 countries receive"
+  },
+  {
+   "s": 26100,
+   "e": 28080,
+   "text": "more annual precipitation than the UK."
+  },
+  {
+   "s": 28080,
+   "e": 30360,
+   "text": "And first place usually goes to Colombia,"
+  },
+  {
+   "s": 30700,
+   "e": 33260,
+   "text": "due to its tropical climate, proximity to the Pacific Ocean,"
+  },
+  {
+   "s": 33520,
+   "e": 34360,
+   "text": "and mountainous terrain."
+  },
+  {
+   "s": 34820,
+   "e": 36380,
+   "text": "But Britain's weather is something else."
+  },
+  {
+   "s": 36800,
+   "e": 39800,
+   "text": "That's because this place is literally a battlefield of weather,"
+  },
+  {
+   "s": 40040,
+   "e": 41900,
+   "text": "where several air masses collide at once."
+  },
+  {
+   "s": 42240,
+   "e": 44540,
+   "text": "From the west comes the official sponsor of rain,"
+  },
+  {
+   "s": 44900,
+   "e": 45460,
+   "text": "the Gulf Stream."
+  },
+  {
+   "s": 45860,
+   "e": 48200,
+   "text": "A warm ocean current fills the air with moisture,"
+  },
+  {
+   "s": 48500,
+   "e": 51260,
+   "text": "while westerly winds carry it straight toward the British Isles."
+  },
+  {
+   "s": 51500,
+   "e": 52900,
+   "text": "Because they sit so far north,"
+  },
+  {
+   "s": 53300,
+   "e": 55520,
+   "text": "cold Arctic air moves straight in from the north."
+  },
+  {
+   "s": 55860,
+   "e": 57560,
+   "text": "From the south rises warm air,"
+  },
+  {
+   "s": 57560,
+   "e": 60440,
+   "text": "and from the east comes drier air from mainland Europe."
+  },
+  {
+   "s": 60880,
+   "e": 62240,
+   "text": "So, who's winning at that moment?"
+  },
+  {
+   "s": 62600,
+   "e": 63520,
+   "text": "That's the weather you get."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 767,
+   "dur_ms": 767,
+   "motion": 8.29,
+   "luma": 120.8,
+   "sat": 139.8,
+   "palette": [
+    "#4b6f6a",
+    "#15434f",
+    "#deb98c"
+   ]
+  },
+  {
+   "start_ms": 767,
+   "end_ms": 2100,
+   "dur_ms": 1333,
+   "motion": 4.05,
+   "luma": 153.0,
+   "sat": 71.0,
+   "palette": [
+    "#60828d",
+    "#a5a5a1",
+    "#997d6d"
+   ]
+  },
+  {
+   "start_ms": 2100,
+   "end_ms": 2267,
+   "dur_ms": 167,
+   "motion": 7.79,
+   "luma": 169.1,
+   "sat": 20.6,
+   "palette": [
+    "#959795",
+    "#a7acab",
+    "#c3bbb8"
+   ]
+  },
+  {
+   "start_ms": 2267,
+   "end_ms": 4133,
+   "dur_ms": 1867,
+   "motion": 8.97,
+   "luma": 139.3,
+   "sat": 79.9,
+   "palette": [
+    "#696c67",
+    "#2e4a4a",
+    "#b48a87"
+   ]
+  },
+  {
+   "start_ms": 4133,
+   "end_ms": 4267,
+   "dur_ms": 133,
+   "motion": 19.4,
+   "luma": 159.5,
+   "sat": 74.7,
+   "palette": [
+    "#62786f",
+    "#be8e8c",
+    "#fbf9f8"
+   ]
+  },
+  {
+   "start_ms": 4267,
+   "end_ms": 4500,
+   "dur_ms": 233,
+   "motion": 7.09,
+   "luma": 141.3,
+   "sat": 58.4,
+   "palette": [
+    "#9a938f",
+    "#5c858f",
+    "#76755b"
+   ]
+  },
+  {
+   "start_ms": 4500,
+   "end_ms": 10167,
+   "dur_ms": 5667,
+   "motion": 3.31,
+   "luma": 135.0,
+   "sat": 90.7,
+   "palette": [
+    "#466351",
+    "#9c954b",
+    "#d5d3b9"
+   ]
+  },
+  {
+   "start_ms": 10167,
+   "end_ms": 10300,
+   "dur_ms": 133,
+   "motion": 11.12,
+   "luma": 106.1,
+   "sat": 123.9,
+   "palette": [
+    "#2e5d6c",
+    "#565d39",
+    "#dcd2cb"
+   ]
+  },
+  {
+   "start_ms": 10300,
+   "end_ms": 11133,
+   "dur_ms": 833,
+   "motion": 4.96,
+   "luma": 100.7,
+   "sat": 134.7,
+   "palette": [
+    "#265866",
+    "#646843",
+    "#454e2d"
+   ]
+  },
+  {
+   "start_ms": 11133,
+   "end_ms": 11333,
+   "dur_ms": 200,
+   "motion": 12.46,
+   "luma": 111.7,
+   "sat": 119.6,
+   "palette": [
+    "#295a69",
+    "#646944",
+    "#47512d"
+   ]
+  },
+  {
+   "start_ms": 11333,
+   "end_ms": 11500,
+   "dur_ms": 167,
+   "motion": 18.4,
+   "luma": 145.5,
+   "sat": 83.4,
+   "palette": [
+    "#77826a",
+    "#779cad",
+    "#4d7c8d"
+   ]
+  },
+  {
+   "start_ms": 11500,
+   "end_ms": 11700,
+   "dur_ms": 200,
+   "motion": 26.56,
+   "luma": 110.0,
+   "sat": 121.2,
+   "palette": [
+    "#275766",
+    "#595f39",
+    "#15373d"
+   ]
+  },
+  {
+   "start_ms": 11700,
+   "end_ms": 31267,
+   "dur_ms": 19567,
+   "motion": 7.23,
+   "luma": 112.5,
+   "sat": 159.2,
+   "palette": [
+    "#214f5e",
+    "#5a4b25",
+    "#b8ada0"
+   ]
+  },
+  {
+   "start_ms": 31267,
+   "end_ms": 32533,
+   "dur_ms": 1267,
+   "motion": 7.31,
+   "luma": 111.3,
+   "sat": 143.1,
+   "palette": [
+    "#6d4f44",
+    "#1d4048",
+    "#be8761"
+   ]
+  },
+  {
+   "start_ms": 32533,
+   "end_ms": 37733,
+   "dur_ms": 5200,
+   "motion": 7.4,
+   "luma": 98.3,
+   "sat": 187.9,
+   "palette": [
+    "#2f3e18",
+    "#114354",
+    "#796129"
+   ]
+  },
+  {
+   "start_ms": 37733,
+   "end_ms": 64133,
+   "dur_ms": 26400,
+   "motion": 7.56,
+   "luma": 120.7,
+   "sat": 159.4,
+   "palette": [
+    "#236172",
+    "#5d5936",
+    "#90aeb8"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 67,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.21
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 67,
+   "end_ms": 1467,
+   "total_zoom": 2.7,
+   "peak_zoom_rate_pct_per_frame": 7.34
+  },
+  {
+   "type": "hold",
+   "start_ms": 1467,
+   "end_ms": 1800,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 1800,
+   "end_ms": 3000,
+   "total_zoom": 0.26,
+   "peak_zoom_rate_pct_per_frame": 1.43
+  },
+  {
+   "type": "hold",
+   "start_ms": 3000,
+   "end_ms": 3700,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 3700,
+   "end_ms": 4867,
+   "total_zoom": 3.22,
+   "peak_zoom_rate_pct_per_frame": 14.14
+  },
+  {
+   "type": "hold",
+   "start_ms": 4867,
+   "end_ms": 5567,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "pan",
+   "start_ms": 5567,
+   "end_ms": 5800,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 5800,
+   "end_ms": 6000,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.89
+  },
+  {
+   "type": "hold",
+   "start_ms": 6000,
+   "end_ms": 8400,
+   "total_zoom": 0.96,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "pan",
+   "start_ms": 8400,
+   "end_ms": 9000,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "hold",
+   "start_ms": 9000,
+   "end_ms": 9967,
+   "total_zoom": 0.94,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "pan",
+   "start_ms": 9967,
+   "end_ms": 10333,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "hold",
+   "start_ms": 10333,
+   "end_ms": 11167,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 11167,
+   "end_ms": 11767,
+   "total_zoom": 0.68,
+   "peak_zoom_rate_pct_per_frame": 4.5
+  },
+  {
+   "type": "hold",
+   "start_ms": 11767,
+   "end_ms": 12467,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 12467,
+   "end_ms": 14100,
+   "total_zoom": 0.38,
+   "peak_zoom_rate_pct_per_frame": 3.9
+  },
+  {
+   "type": "pan",
+   "start_ms": 14100,
+   "end_ms": 14333,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "hold",
+   "start_ms": 14333,
+   "end_ms": 14933,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.19
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 14933,
+   "end_ms": 16367,
+   "total_zoom": 1.57,
+   "peak_zoom_rate_pct_per_frame": 2.27
+  },
+  {
+   "type": "hold",
+   "start_ms": 16367,
+   "end_ms": 17433,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.15
+  },
+  {
+   "type": "pan",
+   "start_ms": 17433,
+   "end_ms": 17633,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 17633,
+   "end_ms": 19300,
+   "total_zoom": 0.41,
+   "peak_zoom_rate_pct_per_frame": 4.58
+  },
+  {
+   "type": "hold",
+   "start_ms": 19300,
+   "end_ms": 20000,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.23
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 20000,
+   "end_ms": 20567,
+   "total_zoom": 6.22,
+   "peak_zoom_rate_pct_per_frame": 28.02
+  },
+  {
+   "type": "hold",
+   "start_ms": 20567,
+   "end_ms": 22600,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 22600,
+   "end_ms": 23833,
+   "total_zoom": 0.19,
+   "peak_zoom_rate_pct_per_frame": 11.26
+  },
+  {
+   "type": "hold",
+   "start_ms": 23833,
+   "end_ms": 24433,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 24433,
+   "end_ms": 26267,
+   "total_zoom": 0.13,
+   "peak_zoom_rate_pct_per_frame": 7.39
+  },
+  {
+   "type": "hold",
+   "start_ms": 26267,
+   "end_ms": 28500,
+   "total_zoom": 1.07,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 28500,
+   "end_ms": 30567,
+   "total_zoom": 11.08,
+   "peak_zoom_rate_pct_per_frame": 9.49
+  },
+  {
+   "type": "hold",
+   "start_ms": 30567,
+   "end_ms": 30933,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 30933,
+   "end_ms": 31900,
+   "total_zoom": 0.54,
+   "peak_zoom_rate_pct_per_frame": 4.85
+  },
+  {
+   "type": "hold",
+   "start_ms": 31900,
+   "end_ms": 32467,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 32467,
+   "end_ms": 33067,
+   "total_zoom": 1.23,
+   "peak_zoom_rate_pct_per_frame": 1.69
+  },
+  {
+   "type": "hold",
+   "start_ms": 33067,
+   "end_ms": 33467,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.18
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 33467,
+   "end_ms": 34200,
+   "total_zoom": 2.07,
+   "peak_zoom_rate_pct_per_frame": 6.27
+  },
+  {
+   "type": "pan",
+   "start_ms": 34200,
+   "end_ms": 34433,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.1
+  },
+  {
+   "type": "hold",
+   "start_ms": 34433,
+   "end_ms": 34867,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.03
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 34867,
+   "end_ms": 35233,
+   "total_zoom": 0.94,
+   "peak_zoom_rate_pct_per_frame": 1.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 35233,
+   "end_ms": 36033,
+   "total_zoom": 1.08,
+   "peak_zoom_rate_pct_per_frame": 0.77
+  },
+  {
+   "type": "pan",
+   "start_ms": 36033,
+   "end_ms": 36667,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "hold",
+   "start_ms": 36667,
+   "end_ms": 37367,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 37367,
+   "end_ms": 38500,
+   "total_zoom": 0.64,
+   "peak_zoom_rate_pct_per_frame": 3.01
+  },
+  {
+   "type": "hold",
+   "start_ms": 38500,
+   "end_ms": 40867,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 40867,
+   "end_ms": 41700,
+   "total_zoom": 0.7,
+   "peak_zoom_rate_pct_per_frame": 3.01
+  },
+  {
+   "type": "hold",
+   "start_ms": 41700,
+   "end_ms": 42300,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 42300,
+   "end_ms": 44067,
+   "total_zoom": 0.3,
+   "peak_zoom_rate_pct_per_frame": 5.43
+  },
+  {
+   "type": "hold",
+   "start_ms": 44067,
+   "end_ms": 45033,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 45033,
+   "end_ms": 45667,
+   "total_zoom": 1.32,
+   "peak_zoom_rate_pct_per_frame": 3.39
+  },
+  {
+   "type": "hold",
+   "start_ms": 45667,
+   "end_ms": 46400,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 46400,
+   "end_ms": 47933,
+   "total_zoom": 5.56,
+   "peak_zoom_rate_pct_per_frame": 14.44
+  },
+  {
+   "type": "hold",
+   "start_ms": 47933,
+   "end_ms": 49267,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "pan",
+   "start_ms": 49267,
+   "end_ms": 50100,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 50100,
+   "end_ms": 51667,
+   "total_zoom": 1.77,
+   "peak_zoom_rate_pct_per_frame": 2.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 51667,
+   "end_ms": 52633,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 52633,
+   "end_ms": 54300,
+   "total_zoom": 0.43,
+   "peak_zoom_rate_pct_per_frame": 3.93
+  },
+  {
+   "type": "hold",
+   "start_ms": 54300,
+   "end_ms": 56100,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 56100,
+   "end_ms": 57467,
+   "total_zoom": 1.56,
+   "peak_zoom_rate_pct_per_frame": 2.16
+  },
+  {
+   "type": "hold",
+   "start_ms": 57467,
+   "end_ms": 58300,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.18
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 58300,
+   "end_ms": 59200,
+   "total_zoom": 1.17,
+   "peak_zoom_rate_pct_per_frame": 1.06
+  },
+  {
+   "type": "hold",
+   "start_ms": 59200,
+   "end_ms": 61233,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 61233,
+   "end_ms": 62833,
+   "total_zoom": 0.46,
+   "peak_zoom_rate_pct_per_frame": 3.11
+  },
+  {
+   "type": "hold",
+   "start_ms": 62833,
+   "end_ms": 64133,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  }
+ ],
+ "popins": [
+  {
+   "f": 23,
+   "ms": 767,
+   "strength": 4.6
+  },
+  {
+   "f": 63,
+   "ms": 2100,
+   "strength": 9.3
+  },
+  {
+   "f": 70,
+   "ms": 2333,
+   "strength": 8.9
+  },
+  {
+   "f": 97,
+   "ms": 3233,
+   "strength": 5.0
+  },
+  {
+   "f": 174,
+   "ms": 5800,
+   "strength": 4.4
+  },
+  {
+   "f": 213,
+   "ms": 7100,
+   "strength": 5.0
+  },
+  {
+   "f": 300,
+   "ms": 10000,
+   "strength": 3.7
+  },
+  {
+   "f": 309,
+   "ms": 10300,
+   "strength": 9.6
+  },
+  {
+   "f": 334,
+   "ms": 11133,
+   "strength": 6.9
+  },
+  {
+   "f": 341,
+   "ms": 11367,
+   "strength": 4.2
+  },
+  {
+   "f": 348,
+   "ms": 11600,
+   "strength": 7.9
+  },
+  {
+   "f": 391,
+   "ms": 13033,
+   "strength": 4.2
+  },
+  {
+   "f": 529,
+   "ms": 17633,
+   "strength": 3.9
+  },
+  {
+   "f": 680,
+   "ms": 22667,
+   "strength": 42.8
+  },
+  {
+   "f": 934,
+   "ms": 31133,
+   "strength": 5.0
+  },
+  {
+   "f": 1132,
+   "ms": 37733,
+   "strength": 10.3
+  },
+  {
+   "f": 1139,
+   "ms": 37967,
+   "strength": 3.9
+  },
+  {
+   "f": 1354,
+   "ms": 45133,
+   "strength": 3.7
+  },
+  {
+   "f": 1364,
+   "ms": 45467,
+   "strength": 4.4
+  },
+  {
+   "f": 1402,
+   "ms": 46733,
+   "strength": 3.5
+  },
+  {
+   "f": 1409,
+   "ms": 46967,
+   "strength": 5.5
+  },
+  {
+   "f": 1416,
+   "ms": 47200,
+   "strength": 4.1
+  }
+ ],
+ "sfx_hits_ms": [
+  1800,
+  12430,
+  14130,
+  17080,
+  17170,
+  17500,
+  22560,
+  28490,
+  28740,
+  30730,
+  32050,
+  32090,
+  33520,
+  33750,
+  34840,
+  35060,
+  36870,
+  37480,
+  38850,
+  40090,
+  40350,
+  42300,
+  42320,
+  42580,
+  44950,
+  45910,
+  48550,
+  48780,
+  50370,
+  53300,
+  56010,
+  56030,
+  56310,
+  57940,
+  60990,
+  62680,
+  63000
+ ],
+ "silence_gaps_ms": [
+  [
+   63730,
+   64110
+  ]
+ ],
+ "loudness_db_per_500ms": [
+  -5.8,
+  -3.9,
+  -9.2,
+  -11.5,
+  -8.1,
+  -11.2,
+  -17.1,
+  -13.6,
+  -4.2,
+  -7.9,
+  -20.0,
+  -12.8,
+  -12.7,
+  -11.9,
+  -5.0,
+  -12.5,
+  -4.4,
+  -13.1,
+  -18.3,
+  -9.5,
+  -15.0,
+  -7.7,
+  -5.5,
+  -13.8,
+  -8.1,
+  -6.8,
+  -6.2,
+  -8.2,
+  -6.3,
+  -9.3,
+  -7.3,
+  -7.7,
+  -7.0,
+  -18.0,
+  -11.6,
+  -9.6,
+  -7.1,
+  -7.1,
+  -9.1,
+  -9.9,
+  -26.5,
+  -9.5,
+  -5.3,
+  -5.3,
+  -26.1,
+  -8.5,
+  -12.4,
+  -20.4,
+  -11.5,
+  -6.8,
+  -7.1,
+  -7.9,
+  -7.8,
+  -6.8,
+  -8.1,
+  -8.0,
+  -15.1,
+  -7.3,
+  -7.2,
+  -7.0,
+  -10.4,
+  -11.8,
+  -9.4,
+  -12.8,
+  -7.4,
+  -9.0,
+  -9.4,
+  -8.1,
+  -12.7,
+  -20.4,
+  -4.5,
+  -7.6,
+  -11.5,
+  -18.3,
+  -5.8,
+  -8.5,
+  -6.1,
+  -8.7,
+  -7.0,
+  -15.3,
+  -7.4,
+  -6.5,
+  -8.9,
+  -11.0,
+  -13.4,
+  -7.1,
+  -8.2,
+  -7.7,
+  -7.6,
+  -18.4,
+  -7.8,
+  -21.0,
+  -6.0,
+  -9.3,
+  -10.1,
+  -6.3,
+  -13.9,
+  -5.5,
+  -5.9,
+  -9.5,
+  -7.9,
+  -6.9,
+  -18.3,
+  -7.2,
+  -7.6,
+  -6.8,
+  -17.3,
+  -7.6,
+  -6.6,
+  -7.7,
+  -8.5,
+  -27.1,
+  -4.5,
+  -9.1,
+  -8.1,
+  -17.7,
+  -4.7,
+  -10.2,
+  -5.6,
+  -6.7,
+  -8.3,
+  -25.8,
+  -9.5,
+  -5.0,
+  -17.1,
+  -11.9,
+  -6.7,
+  -36.1,
+  -46.9
+ ]
+}

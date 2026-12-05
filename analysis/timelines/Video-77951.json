@@ -1,0 +1,3636 @@
+{
+ "meta": {
+  "name": "Video-77951",
+  "duration_s": 114.27,
+  "language": "en",
+  "words": 367,
+  "wpm": 192.7,
+  "speech_ratio": 0.81,
+  "first_word_ms": 0,
+  "pauses_300ms": 38,
+  "hook_0_3s": "On November 3rd, Americans voted in the midterms, choosing congressmen,",
+  "ending_last_6s": "And how the seats in Congress are divided between Democrats and Republicans decides the balance of power in the US.",
+  "questions": 3,
+  "hard_cuts": 8,
+  "cuts_per_min": 4.2,
+  "camera_moves_per_min": 51.5,
+  "camera_share": {
+   "zoom_in": 0.13,
+   "zoom_out": 0.14,
+   "pan": 0.09,
+   "hold": 0.63
+  },
+  "hook_zoom_0_3s": 1.58,
+  "popins": 38,
+  "popins_per_min": 20.0,
+  "popins_on_sfx": 0.18,
+  "visual_events": 142,
+  "visual_event_gap_ms_median": 600,
+  "visual_event_gap_ms_p90": 1700,
+  "visual_events_on_word_150ms": 0.8,
+  "audio": {
+   "tempo": 120.0,
+   "onsets_per_s": 4.88,
+   "sfx_hits": 82,
+   "silence_gaps": 0,
+   "loud_first3s_db": -9.1,
+   "loud_mean_db": -12.0,
+   "centroid_hz": 1799
+  },
+  "visual": {
+   "luma_mean": 131.6,
+   "sat_mean": 178.8,
+   "motion_mean": 6.5,
+   "motion_first3s": 8.92,
+   "caption_band_mean": 0.146
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.62,
+   "cuts_on_beat_70ms": 0.38,
+   "cuts_on_hit_100ms": 0.0
+  }
+ },
+ "words": [
+  {
+   "w": "On",
+   "s": 0,
+   "e": 80
+  },
+  {
+   "w": "November",
+   "s": 80,
+   "e": 300
+  },
+  {
+   "w": "3rd,",
+   "s": 300,
+   "e": 920
+  },
+  {
+   "w": "Americans",
+   "s": 1000,
+   "e": 1320
+  },
+  {
+   "w": "voted",
+   "s": 1320,
+   "e": 1600
+  },
+  {
+   "w": "in",
+   "s": 1600,
+   "e": 1820
+  },
+  {
+   "w": "the",
+   "s": 1820,
+   "e": 1880
+  },
+  {
+   "w": "midterms,",
+   "s": 1880,
+   "e": 2360
+  },
+  {
+   "w": "choosing",
+   "s": 2620,
+   "e": 2800
+  },
+  {
+   "w": "congressmen,",
+   "s": 2800,
+   "e": 3360
+  },
+  {
+   "w": "senators,",
+   "s": 3660,
+   "e": 3920
+  },
+  {
+   "w": "and",
+   "s": 4220,
+   "e": 4300
+  },
+  {
+   "w": "governors.",
+   "s": 4300,
+   "e": 4580
+  },
+  {
+   "w": "You've",
+   "s": 5040,
+   "e": 5240
+  },
+  {
+   "w": "probably",
+   "s": 5240,
+   "e": 5560
+  },
+  {
+   "w": "heard",
+   "s": 5560,
+   "e": 5800
+  },
+  {
+   "w": "these",
+   "s": 5800,
+   "e": 6000
+  },
+  {
+   "w": "titles",
+   "s": 6000,
+   "e": 6320
+  },
+  {
+   "w": "in",
+   "s": 6320,
+   "e": 6540
+  },
+  {
+   "w": "movies",
+   "s": 6540,
+   "e": 6780
+  },
+  {
+   "w": "100",
+   "s": 6780,
+   "e": 7280
+  },
+  {
+   "w": "times,",
+   "s": 7280,
+   "e": 7740
+  },
+  {
+   "w": "but",
+   "s": 8140,
+   "e": 8300
+  },
+  {
+   "w": "do",
+   "s": 8300,
+   "e": 8420
+  },
+  {
+   "w": "you",
+   "s": 8420,
+   "e": 8540
+  },
+  {
+   "w": "really",
+   "s": 8540,
+   "e": 8840
+  },
+  {
+   "w": "know",
+   "s": 8840,
+   "e": 9120
+  },
+  {
+   "w": "what",
+   "s": 9120,
+   "e": 9300
+  },
+  {
+   "w": "each",
+   "s": 9300,
+   "e": 9480
+  },
+  {
+   "w": "one",
+   "s": 9480,
+   "e": 9640
+  },
+  {
+   "w": "does?",
+   "s": 9640,
+   "e": 9880
+  },
+  {
+   "w": "And",
+   "s": 10420,
+   "e": 10480
+  },
+  {
+   "w": "how",
+   "s": 10480,
+   "e": 10680
+  },
+  {
+   "w": "are",
+   "s": 10680,
+   "e": 10800
+  },
+  {
+   "w": "the",
+   "s": 10800,
+   "e": 10900
+  },
+  {
+   "w": "House",
+   "s": 10900,
+   "e": 11140
+  },
+  {
+   "w": "and",
+   "s": 11140,
+   "e": 11360
+  },
+  {
+   "w": "Senate",
+   "s": 11360,
+   "e": 11600
+  },
+  {
+   "w": "different?",
+   "s": 11600,
+   "e": 11900
+  },
+  {
+   "w": "Let's",
+   "s": 12440,
+   "e": 12640
+  },
+  {
+   "w": "break",
+   "s": 12640,
+   "e": 12760
+  },
+  {
+   "w": "it",
+   "s": 12760,
+   "e": 12880
+  },
+  {
+   "w": "down.",
+   "s": 12880,
+   "e": 13080
+  },
+  {
+   "w": "Look,",
+   "s": 13540,
+   "e": 13680
+  },
+  {
+   "w": "this",
+   "s": 14060,
+   "e": 14300
+  },
+  {
+   "w": "is",
+   "s": 14300,
+   "e": 14660
+  },
+  {
+   "w": "the",
+   "s": 14660,
+   "e": 14780
+  },
+  {
+   "w": "White",
+   "s": 14780,
+   "e": 14920
+  },
+  {
+   "w": "House.",
+   "s": 14920,
+   "e": 15140
+  },
+  {
+   "w": "It's",
+   "s": 15540,
+   "e": 15680
+  },
+  {
+   "w": "located",
+   "s": 15680,
+   "e": 15980
+  },
+  {
+   "w": "in",
+   "s": 15980,
+   "e": 16180
+  },
+  {
+   "w": "Washington,",
+   "s": 16180,
+   "e": 16500
+  },
+  {
+   "w": "DC,",
+   "s": 16740,
+   "e": 17040
+  },
+  {
+   "w": "and",
+   "s": 17420,
+   "e": 17500
+  },
+  {
+   "w": "this",
+   "s": 17500,
+   "e": 17740
+  },
+  {
+   "w": "is",
+   "s": 17740,
+   "e": 18040
+  },
+  {
+   "w": "where",
+   "s": 18040,
+   "e": 18180
+  },
+  {
+   "w": "the",
+   "s": 18180,
+   "e": 18280
+  },
+  {
+   "w": "president",
+   "s": 18280,
+   "e": 18560
+  },
+  {
+   "w": "works.",
+   "s": 18560,
+   "e": 18840
+  },
+  {
+   "w": "Just",
+   "s": 19560,
+   "e": 19660
+  },
+  {
+   "w": "nearby",
+   "s": 19660,
+   "e": 19980
+  },
+  {
+   "w": "is",
+   "s": 19980,
+   "e": 20340
+  },
+  {
+   "w": "the",
+   "s": 20340,
+   "e": 20440
+  },
+  {
+   "w": "Capitol,",
+   "s": 20440,
+   "e": 20720
+  },
+  {
+   "w": "where",
+   "s": 21020,
+   "e": 21080
+  },
+  {
+   "w": "Congress",
+   "s": 21080,
+   "e": 21360
+  },
+  {
+   "w": "meets.",
+   "s": 21360,
+   "e": 21580
+  },
+  {
+   "w": "And",
+   "s": 22260,
+   "e": 22380
+  },
+  {
+   "w": "Congress",
+   "s": 22380,
+   "e": 22720
+  },
+  {
+   "w": "in",
+   "s": 22720,
+   "e": 23000
+  },
+  {
+   "w": "turn",
+   "s": 23000,
+   "e": 23200
+  },
+  {
+   "w": "has",
+   "s": 23200,
+   "e": 23540
+  },
+  {
+   "w": "two",
+   "s": 23540,
+   "e": 23880
+  },
+  {
+   "w": "chambers,",
+   "s": 23880,
+   "e": 24240
+  },
+  {
+   "w": "the",
+   "s": 24640,
+   "e": 24780
+  },
+  {
+   "w": "House",
+   "s": 24780,
+   "e": 24920
+  },
+  {
+   "w": "of",
+   "s": 24920,
+   "e": 25060
+  },
+  {
+   "w": "Representatives",
+   "s": 25060,
+   "e": 25480
+  },
+  {
+   "w": "with",
+   "s": 25480,
+   "e": 25840
+  },
+  {
+   "w": "435",
+   "s": 25840,
+   "e": 26860
+  },
+  {
+   "w": "members",
+   "s": 26860,
+   "e": 27300
+  },
+  {
+   "w": "and",
+   "s": 27300,
+   "e": 27780
+  },
+  {
+   "w": "the",
+   "s": 27780,
+   "e": 27880
+  },
+  {
+   "w": "Senate,",
+   "s": 27880,
+   "e": 28140
+  },
+  {
+   "w": "100",
+   "s": 28500,
+   "e": 28720
+  },
+  {
+   "w": "members.",
+   "s": 28720,
+   "e": 29160
+  },
+  {
+   "w": "Technically,",
+   "s": 29680,
+   "e": 29920
+  },
+  {
+   "w": "they're",
+   "s": 30260,
+   "e": 30500
+  },
+  {
+   "w": "all",
+   "s": 30500,
+   "e": 30780
+  },
+  {
+   "w": "congressmen,",
+   "s": 30780,
+   "e": 31400
+  },
+  {
+   "w": "but",
+   "s": 31680,
+   "e": 31820
+  },
+  {
+   "w": "in",
+   "s": 31820,
+   "e": 31920
+  },
+  {
+   "w": "everyday",
+   "s": 31920,
+   "e": 32220
+  },
+  {
+   "w": "language,",
+   "s": 32220,
+   "e": 32660
+  },
+  {
+   "w": "congressmen",
+   "s": 32920,
+   "e": 33440
+  },
+  {
+   "w": "usually",
+   "s": 33440,
+   "e": 33820
+  },
+  {
+   "w": "refers",
+   "s": 33820,
+   "e": 34120
+  },
+  {
+   "w": "to",
+   "s": 34120,
+   "e": 34380
+  },
+  {
+   "w": "members",
+   "s": 34380,
+   "e": 34600
+  },
+  {
+   "w": "of",
+   "s": 34600,
+   "e": 34780
+  },
+  {
+   "w": "the",
+   "s": 34780,
+   "e": 34880
+  },
+  {
+   "w": "House.",
+   "s": 34880,
+   "e": 35140
+  },
+  {
+   "w": "To",
+   "s": 35580,
+   "e": 35760
+  },
+  {
+   "w": "see",
+   "s": 35760,
+   "e": 35920
+  },
+  {
+   "w": "how",
+   "s": 35920,
+   "e": 36060
+  },
+  {
+   "w": "this",
+   "s": 36060,
+   "e": 36200
+  },
+  {
+   "w": "works,",
+   "s": 36200,
+   "e": 36440
+  },
+  {
+   "w": "let's",
+   "s": 36720,
+   "e": 36880
+  },
+  {
+   "w": "take",
+   "s": 36880,
+   "e": 37040
+  },
+  {
+   "w": "the",
+   "s": 37040,
+   "e": 37160
+  },
+  {
+   "w": "states",
+   "s": 37160,
+   "e": 37380
+  },
+  {
+   "w": "of",
+   "s": 37380,
+   "e": 37580
+  },
+  {
+   "w": "New",
+   "s": 37580,
+   "e": 37700
+  },
+  {
+   "w": "York",
+   "s": 37700,
+   "e": 37940
+  },
+  {
+   "w": "and",
+   "s": 37940,
+   "e": 38160
+  },
+  {
+   "w": "Wyoming",
+   "s": 38160,
+   "e": 38480
+  },
+  {
+   "w": "as",
+   "s": 38480,
+   "e": 38800
+  },
+  {
+   "w": "examples.",
+   "s": 38800,
+   "e": 39140
+  },
+  {
+   "w": "Based",
+   "s": 39640,
+   "e": 39760
+  },
+  {
+   "w": "on",
+   "s": 39760,
+   "e": 39920
+  },
+  {
+   "w": "its",
+   "s": 39920,
+   "e": 40020
+  },
+  {
+   "w": "population,",
+   "s": 40020,
+   "e": 40540
+  },
+  {
+   "w": "each",
+   "s": 40840,
+   "e": 41000
+  },
+  {
+   "w": "state",
+   "s": 41000,
+   "e": 41200
+  },
+  {
+   "w": "gets",
+   "s": 41200,
+   "e": 41380
+  },
+  {
+   "w": "a",
+   "s": 41380,
+   "e": 41480
+  },
+  {
+   "w": "certain",
+   "s": 41480,
+   "e": 41760
+  },
+  {
+   "w": "number",
+   "s": 41760,
+   "e": 42040
+  },
+  {
+   "w": "of",
+   "s": 42040,
+   "e": 42220
+  },
+  {
+   "w": "congressional",
+   "s": 42220,
+   "e": 42580
+  },
+  {
+   "w": "districts.",
+   "s": 42580,
+   "e": 43000
+  },
+  {
+   "w": "So,",
+   "s": 43440,
+   "e": 43660
+  },
+  {
+   "w": "New",
+   "s": 43860,
+   "e": 44000
+  },
+  {
+   "w": "York",
+   "s": 44000,
+   "e": 44240
+  },
+  {
+   "w": "has",
+   "s": 44240,
+   "e": 44420
+  },
+  {
+   "w": "26",
+   "s": 44420,
+   "e": 44740
+  },
+  {
+   "w": "districts,",
+   "s": 44740,
+   "e": 45460
+  },
+  {
+   "w": "while",
+   "s": 45660,
+   "e": 45880
+  },
+  {
+   "w": "all",
+   "s": 45880,
+   "e": 46220
+  },
+  {
+   "w": "of",
+   "s": 46220,
+   "e": 46600
+  },
+  {
+   "w": "Wyoming,",
+   "s": 46600,
+   "e": 46960
+  },
+  {
+   "w": "with",
+   "s": 47160,
+   "e": 47280
+  },
+  {
+   "w": "its",
+   "s": 47280,
+   "e": 47400
+  },
+  {
+   "w": "small",
+   "s": 47400,
+   "e": 47640
+  },
+  {
+   "w": "population,",
+   "s": 47640,
+   "e": 48160
+  },
+  {
+   "w": "has",
+   "s": 48480,
+   "e": 48580
+  },
+  {
+   "w": "just",
+   "s": 48580,
+   "e": 48800
+  },
+  {
+   "w": "one.",
+   "s": 48800,
+   "e": 49140
+  },
+  {
+   "w": "And",
+   "s": 49660,
+   "e": 49800
+  },
+  {
+   "w": "the",
+   "s": 49800,
+   "e": 49880
+  },
+  {
+   "w": "residents",
+   "s": 49880,
+   "e": 50140
+  },
+  {
+   "w": "of",
+   "s": 50140,
+   "e": 50380
+  },
+  {
+   "w": "each",
+   "s": 50380,
+   "e": 50540
+  },
+  {
+   "w": "district",
+   "s": 50540,
+   "e": 50920
+  },
+  {
+   "w": "elect",
+   "s": 50920,
+   "e": 51240
+  },
+  {
+   "w": "one",
+   "s": 51240,
+   "e": 51660
+  },
+  {
+   "w": "representative",
+   "s": 51660,
+   "e": 52280
+  },
+  {
+   "w": "from",
+   "s": 52280,
+   "e": 52600
+  },
+  {
+   "w": "any",
+   "s": 52600,
+   "e": 52900
+  },
+  {
+   "w": "political",
+   "s": 52900,
+   "e": 53240
+  },
+  {
+   "w": "party.",
+   "s": 53240,
+   "e": 53600
+  },
+  {
+   "w": "Although",
+   "s": 53880,
+   "e": 54080
+  },
+  {
+   "w": "there",
+   "s": 54080,
+   "e": 54320
+  },
+  {
+   "w": "are",
+   "s": 54320,
+   "e": 54420
+  },
+  {
+   "w": "dozens",
+   "s": 54420,
+   "e": 54740
+  },
+  {
+   "w": "of",
+   "s": 54740,
+   "e": 54980
+  },
+  {
+   "w": "political",
+   "s": 54980,
+   "e": 55200
+  },
+  {
+   "w": "parties",
+   "s": 55200,
+   "e": 55580
+  },
+  {
+   "w": "in",
+   "s": 55580,
+   "e": 55740
+  },
+  {
+   "w": "the",
+   "s": 55740,
+   "e": 55820
+  },
+  {
+   "w": "US,",
+   "s": 55820,
+   "e": 56060
+  },
+  {
+   "w": "the",
+   "s": 56480,
+   "e": 56540
+  },
+  {
+   "w": "main",
+   "s": 56540,
+   "e": 56760
+  },
+  {
+   "w": "competition",
+   "s": 56760,
+   "e": 57180
+  },
+  {
+   "w": "is",
+   "s": 57180,
+   "e": 57500
+  },
+  {
+   "w": "between",
+   "s": 57500,
+   "e": 57780
+  },
+  {
+   "w": "two.",
+   "s": 57780,
+   "e": 58120
+  },
+  {
+   "w": "The",
+   "s": 58120,
+   "e": 58480
+  },
+  {
+   "w": "Democrats",
+   "s": 58480,
+   "e": 58800
+  },
+  {
+   "w": "and",
+   "s": 58800,
+   "e": 59220
+  },
+  {
+   "w": "the",
+   "s": 59220,
+   "e": 59280
+  },
+  {
+   "w": "Republicans.",
+   "s": 59280,
+   "e": 59680
+  },
+  {
+   "w": "As",
+   "s": 60120,
+   "e": 60460
+  },
+  {
+   "w": "a",
+   "s": 60460,
+   "e": 60540
+  },
+  {
+   "w": "result,",
+   "s": 60540,
+   "e": 60860
+  },
+  {
+   "w": "the",
+   "s": 61080,
+   "e": 61160
+  },
+  {
+   "w": "winner",
+   "s": 61160,
+   "e": 61340
+  },
+  {
+   "w": "from",
+   "s": 61340,
+   "e": 61540
+  },
+  {
+   "w": "each",
+   "s": 61540,
+   "e": 61720
+  },
+  {
+   "w": "district",
+   "s": 61720,
+   "e": 62080
+  },
+  {
+   "w": "goes",
+   "s": 62080,
+   "e": 62400
+  },
+  {
+   "w": "to",
+   "s": 62400,
+   "e": 62600
+  },
+  {
+   "w": "the",
+   "s": 62600,
+   "e": 62680
+  },
+  {
+   "w": "House",
+   "s": 62680,
+   "e": 62840
+  },
+  {
+   "w": "of",
+   "s": 62840,
+   "e": 62980
+  },
+  {
+   "w": "Representatives",
+   "s": 62980,
+   "e": 63360
+  },
+  {
+   "w": "and",
+   "s": 63360,
+   "e": 63900
+  },
+  {
+   "w": "there",
+   "s": 63900,
+   "e": 64040
+  },
+  {
+   "w": "are",
+   "s": 64040,
+   "e": 64140
+  },
+  {
+   "w": "435",
+   "s": 64140,
+   "e": 65280
+  },
+  {
+   "w": "such",
+   "s": 65280,
+   "e": 65700
+  },
+  {
+   "w": "districts",
+   "s": 65700,
+   "e": 66020
+  },
+  {
+   "w": "across",
+   "s": 66020,
+   "e": 66400
+  },
+  {
+   "w": "the",
+   "s": 66400,
+   "e": 66580
+  },
+  {
+   "w": "country.",
+   "s": 66580,
+   "e": 66860
+  },
+  {
+   "w": "So,",
+   "s": 67260,
+   "e": 67500
+  },
+  {
+   "w": "the",
+   "s": 67520,
+   "e": 67600
+  },
+  {
+   "w": "number",
+   "s": 67600,
+   "e": 67800
+  },
+  {
+   "w": "of",
+   "s": 67800,
+   "e": 67940
+  },
+  {
+   "w": "representatives",
+   "s": 67940,
+   "e": 68320
+  },
+  {
+   "w": "is",
+   "s": 68320,
+   "e": 68600
+  },
+  {
+   "w": "the",
+   "s": 68600,
+   "e": 68760
+  },
+  {
+   "w": "same",
+   "s": 68760,
+   "e": 68980
+  },
+  {
+   "w": "and",
+   "s": 68980,
+   "e": 69300
+  },
+  {
+   "w": "they're",
+   "s": 69300,
+   "e": 69420
+  },
+  {
+   "w": "elected",
+   "s": 69420,
+   "e": 69700
+  },
+  {
+   "w": "every",
+   "s": 69700,
+   "e": 70080
+  },
+  {
+   "w": "two",
+   "s": 70080,
+   "e": 70340
+  },
+  {
+   "w": "years.",
+   "s": 70340,
+   "e": 70640
+  },
+  {
+   "w": "But",
+   "s": 71100,
+   "e": 71200
+  },
+  {
+   "w": "here's",
+   "s": 71200,
+   "e": 71440
+  },
+  {
+   "w": "the",
+   "s": 71440,
+   "e": 71520
+  },
+  {
+   "w": "interesting",
+   "s": 71520,
+   "e": 71800
+  },
+  {
+   "w": "thing.",
+   "s": 71800,
+   "e": 72060
+  },
+  {
+   "w": "26",
+   "s": 72380,
+   "e": 72800
+  },
+  {
+   "w": "of",
+   "s": 72800,
+   "e": 73020
+  },
+  {
+   "w": "them",
+   "s": 73020,
+   "e": 73140
+  },
+  {
+   "w": "represent",
+   "s": 73140,
+   "e": 73460
+  },
+  {
+   "w": "New",
+   "s": 73460,
+   "e": 73740
+  },
+  {
+   "w": "York",
+   "s": 73740,
+   "e": 74000
+  },
+  {
+   "w": "and",
+   "s": 74000,
+   "e": 74260
+  },
+  {
+   "w": "only",
+   "s": 74260,
+   "e": 74500
+  },
+  {
+   "w": "one",
+   "s": 74500,
+   "e": 74920
+  },
+  {
+   "w": "represents",
+   "s": 74920,
+   "e": 75420
+  },
+  {
+   "w": "Wyoming.",
+   "s": 75420,
+   "e": 75840
+  },
+  {
+   "w": "And",
+   "s": 76340,
+   "e": 76440
+  },
+  {
+   "w": "that's",
+   "s": 76440,
+   "e": 76720
+  },
+  {
+   "w": "why,",
+   "s": 76720,
+   "e": 76900
+  },
+  {
+   "w": "to",
+   "s": 77060,
+   "e": 77120
+  },
+  {
+   "w": "prevent",
+   "s": 77120,
+   "e": 77300
+  },
+  {
+   "w": "large",
+   "s": 77300,
+   "e": 77640
+  },
+  {
+   "w": "states",
+   "s": 77640,
+   "e": 77900
+  },
+  {
+   "w": "from",
+   "s": 77900,
+   "e": 78100
+  },
+  {
+   "w": "dominating",
+   "s": 78100,
+   "e": 78460
+  },
+  {
+   "w": "smaller",
+   "s": 78460,
+   "e": 78840
+  },
+  {
+   "w": "ones,",
+   "s": 78840,
+   "e": 79200
+  },
+  {
+   "w": "a",
+   "s": 79460,
+   "e": 79560
+  },
+  {
+   "w": "second",
+   "s": 79560,
+   "e": 79840
+  },
+  {
+   "w": "chamber",
+   "s": 79840,
+   "e": 80220
+  },
+  {
+   "w": "was",
+   "s": 80220,
+   "e": 80440
+  },
+  {
+   "w": "created,",
+   "s": 80440,
+   "e": 80840
+  },
+  {
+   "w": "the",
+   "s": 81180,
+   "e": 81320
+  },
+  {
+   "w": "Senate.",
+   "s": 81320,
+   "e": 81540
+  },
+  {
+   "w": "Here,",
+   "s": 81980,
+   "e": 82260
+  },
+  {
+   "w": "the",
+   "s": 82480,
+   "e": 82560
+  },
+  {
+   "w": "residents",
+   "s": 82560,
+   "e": 82820
+  },
+  {
+   "w": "of",
+   "s": 82820,
+   "e": 83060
+  },
+  {
+   "w": "each",
+   "s": 83060,
+   "e": 83260
+  },
+  {
+   "w": "of",
+   "s": 83260,
+   "e": 83440
+  },
+  {
+   "w": "the",
+   "s": 83440,
+   "e": 83560
+  },
+  {
+   "w": "50",
+   "s": 83560,
+   "e": 83760
+  },
+  {
+   "w": "states,",
+   "s": 83760,
+   "e": 84220
+  },
+  {
+   "w": "regardless",
+   "s": 84320,
+   "e": 84620
+  },
+  {
+   "w": "of",
+   "s": 84620,
+   "e": 84980
+  },
+  {
+   "w": "population,",
+   "s": 84980,
+   "e": 85480
+  },
+  {
+   "w": "elect",
+   "s": 85480,
+   "e": 85860
+  },
+  {
+   "w": "two",
+   "s": 85860,
+   "e": 86280
+  },
+  {
+   "w": "senators",
+   "s": 86280,
+   "e": 86660
+  },
+  {
+   "w": "who",
+   "s": 86660,
+   "e": 87100
+  },
+  {
+   "w": "then",
+   "s": 87100,
+   "e": 87320
+  },
+  {
+   "w": "go",
+   "s": 87320,
+   "e": 87540
+  },
+  {
+   "w": "to",
+   "s": 87540,
+   "e": 87720
+  },
+  {
+   "w": "the",
+   "s": 87720,
+   "e": 87840
+  },
+  {
+   "w": "Senate.",
+   "s": 87840,
+   "e": 88020
+  },
+  {
+   "w": "That's",
+   "s": 88480,
+   "e": 88820
+  },
+  {
+   "w": "why",
+   "s": 88820,
+   "e": 88960
+  },
+  {
+   "w": "there",
+   "s": 88960,
+   "e": 89140
+  },
+  {
+   "w": "are",
+   "s": 89140,
+   "e": 89280
+  },
+  {
+   "w": "exactly",
+   "s": 89280,
+   "e": 89760
+  },
+  {
+   "w": "100",
+   "s": 89760,
+   "e": 90280
+  },
+  {
+   "w": "of",
+   "s": 90280,
+   "e": 90560
+  },
+  {
+   "w": "them.",
+   "s": 90560,
+   "e": 90680
+  },
+  {
+   "w": "Senators",
+   "s": 91100,
+   "e": 91380
+  },
+  {
+   "w": "are",
+   "s": 91380,
+   "e": 91560
+  },
+  {
+   "w": "elected",
+   "s": 91560,
+   "e": 91820
+  },
+  {
+   "w": "for",
+   "s": 91820,
+   "e": 92080
+  },
+  {
+   "w": "six",
+   "s": 92080,
+   "e": 92320
+  },
+  {
+   "w": "years,",
+   "s": 92320,
+   "e": 92620
+  },
+  {
+   "w": "but",
+   "s": 92860,
+   "e": 92920
+  },
+  {
+   "w": "every",
+   "s": 92920,
+   "e": 93140
+  },
+  {
+   "w": "two",
+   "s": 93140,
+   "e": 93400
+  },
+  {
+   "w": "years,",
+   "s": 93400,
+   "e": 93700
+  },
+  {
+   "w": "about",
+   "s": 93880,
+   "e": 94000
+  },
+  {
+   "w": "a",
+   "s": 94000,
+   "e": 94100
+  },
+  {
+   "w": "third",
+   "s": 94100,
+   "e": 94380
+  },
+  {
+   "w": "of",
+   "s": 94380,
+   "e": 94540
+  },
+  {
+   "w": "the",
+   "s": 94540,
+   "e": 94640
+  },
+  {
+   "w": "seats",
+   "s": 94640,
+   "e": 94840
+  },
+  {
+   "w": "are",
+   "s": 94840,
+   "e": 95060
+  },
+  {
+   "w": "up",
+   "s": 95060,
+   "e": 95220
+  },
+  {
+   "w": "for",
+   "s": 95220,
+   "e": 95360
+  },
+  {
+   "w": "election.",
+   "s": 95360,
+   "e": 95640
+  },
+  {
+   "w": "To",
+   "s": 96160,
+   "e": 96240
+  },
+  {
+   "w": "pass",
+   "s": 96240,
+   "e": 96440
+  },
+  {
+   "w": "a",
+   "s": 96440,
+   "e": 96580
+  },
+  {
+   "w": "federal",
+   "s": 96580,
+   "e": 96840
+  },
+  {
+   "w": "law,",
+   "s": 96840,
+   "e": 97100
+  },
+  {
+   "w": "approval",
+   "s": 97300,
+   "e": 97560
+  },
+  {
+   "w": "from",
+   "s": 97560,
+   "e": 97820
+  },
+  {
+   "w": "both",
+   "s": 97820,
+   "e": 98100
+  },
+  {
+   "w": "chambers",
+   "s": 98100,
+   "e": 98400
+  },
+  {
+   "w": "of",
+   "s": 98400,
+   "e": 98580
+  },
+  {
+   "w": "Congress",
+   "s": 98580,
+   "e": 98900
+  },
+  {
+   "w": "is",
+   "s": 98900,
+   "e": 99160
+  },
+  {
+   "w": "usually",
+   "s": 99160,
+   "e": 99560
+  },
+  {
+   "w": "needed",
+   "s": 99560,
+   "e": 99880
+  },
+  {
+   "w": "and",
+   "s": 99880,
+   "e": 100260
+  },
+  {
+   "w": "then",
+   "s": 100260,
+   "e": 100520
+  },
+  {
+   "w": "the",
+   "s": 100520,
+   "e": 100760
+  },
+  {
+   "w": "president's",
+   "s": 100760,
+   "e": 101220
+  },
+  {
+   "w": "signature.",
+   "s": 101220,
+   "e": 101500
+  },
+  {
+   "w": "But",
+   "s": 102020,
+   "e": 102140
+  },
+  {
+   "w": "then,",
+   "s": 102140,
+   "e": 102340
+  },
+  {
+   "w": "who",
+   "s": 102460,
+   "e": 102620
+  },
+  {
+   "w": "are",
+   "s": 102620,
+   "e": 102740
+  },
+  {
+   "w": "the",
+   "s": 102740,
+   "e": 102820
+  },
+  {
+   "w": "governors?",
+   "s": 102820,
+   "e": 103100
+  },
+  {
+   "w": "They're",
+   "s": 103660,
+   "e": 103820
+  },
+  {
+   "w": "the",
+   "s": 103820,
+   "e": 103920
+  },
+  {
+   "w": "heads",
+   "s": 103920,
+   "e": 104180
+  },
+  {
+   "w": "of",
+   "s": 104180,
+   "e": 104340
+  },
+  {
+   "w": "their",
+   "s": 104340,
+   "e": 104460
+  },
+  {
+   "w": "states.",
+   "s": 104460,
+   "e": 104860
+  },
+  {
+   "w": "They",
+   "s": 105240,
+   "e": 105340
+  },
+  {
+   "w": "aren't",
+   "s": 105340,
+   "e": 105580
+  },
+  {
+   "w": "part",
+   "s": 105580,
+   "e": 105700
+  },
+  {
+   "w": "of",
+   "s": 105700,
+   "e": 105820
+  },
+  {
+   "w": "Congress",
+   "s": 105820,
+   "e": 106120
+  },
+  {
+   "w": "and",
+   "s": 106120,
+   "e": 106420
+  },
+  {
+   "w": "don't",
+   "s": 106420,
+   "e": 106700
+  },
+  {
+   "w": "report",
+   "s": 106700,
+   "e": 106900
+  },
+  {
+   "w": "directly",
+   "s": 106900,
+   "e": 107260
+  },
+  {
+   "w": "to",
+   "s": 107260,
+   "e": 107480
+  },
+  {
+   "w": "the",
+   "s": 107480,
+   "e": 107560
+  },
+  {
+   "w": "president.",
+   "s": 107560,
+   "e": 107860
+  },
+  {
+   "w": "And",
+   "s": 108280,
+   "e": 108380
+  },
+  {
+   "w": "how",
+   "s": 108380,
+   "e": 108580
+  },
+  {
+   "w": "the",
+   "s": 108580,
+   "e": 108720
+  },
+  {
+   "w": "seats",
+   "s": 108720,
+   "e": 108940
+  },
+  {
+   "w": "in",
+   "s": 108940,
+   "e": 109080
+  },
+  {
+   "w": "Congress",
+   "s": 109080,
+   "e": 109380
+  },
+  {
+   "w": "are",
+   "s": 109380,
+   "e": 109600
+  },
+  {
+   "w": "divided",
+   "s": 109600,
+   "e": 109900
+  },
+  {
+   "w": "between",
+   "s": 109900,
+   "e": 110260
+  },
+  {
+   "w": "Democrats",
+   "s": 110260,
+   "e": 110680
+  },
+  {
+   "w": "and",
+   "s": 110680,
+   "e": 110920
+  },
+  {
+   "w": "Republicans",
+   "s": 110920,
+   "e": 111320
+  },
+  {
+   "w": "decides",
+   "s": 111320,
+   "e": 111960
+  },
+  {
+   "w": "the",
+   "s": 111960,
+   "e": 112300
+  },
+  {
+   "w": "balance",
+   "s": 112300,
+   "e": 112520
+  },
+  {
+   "w": "of",
+   "s": 112520,
+   "e": 112660
+  },
+  {
+   "w": "power",
+   "s": 112660,
+   "e": 112960
+  },
+  {
+   "w": "in",
+   "s": 112960,
+   "e": 113140
+  },
+  {
+   "w": "the",
+   "s": 113140,
+   "e": 113220
+  },
+  {
+   "w": "US.",
+   "s": 113220,
+   "e": 113480
+  }
+ ],
+ "pauses_ms": [
+  [
+   3360,
+   3660
+  ],
+  [
+   3920,
+   4220
+  ],
+  [
+   4580,
+   5040
+  ],
+  [
+   7740,
+   8140
+  ],
+  [
+   9880,
+   10420
+  ],
+  [
+   11900,
+   12440
+  ],
+  [
+   13080,
+   13540
+  ],
+  [
+   13680,
+   14060
+  ],
+  [
+   15140,
+   15540
+  ],
+  [
+   17040,
+   17420
+  ],
+  [
+   18840,
+   19560
+  ],
+  [
+   20720,
+   21020
+  ],
+  [
+   21580,
+   22260
+  ],
+  [
+   24240,
+   24640
+  ],
+  [
+   28140,
+   28500
+  ],
+  [
+   29160,
+   29680
+  ],
+  [
+   29920,
+   30260
+  ],
+  [
+   35140,
+   35580
+  ],
+  [
+   39140,
+   39640
+  ],
+  [
+   40540,
+   40840
+  ],
+  [
+   43000,
+   43440
+  ],
+  [
+   48160,
+   48480
+  ],
+  [
+   49140,
+   49660
+  ],
+  [
+   56060,
+   56480
+  ],
+  [
+   59680,
+   60120
+  ],
+  [
+   66860,
+   67260
+  ],
+  [
+   70640,
+   71100
+  ],
+  [
+   72060,
+   72380
+  ],
+  [
+   75840,
+   76340
+  ],
+  [
+   80840,
+   81180
+  ],
+  [
+   81540,
+   81980
+  ],
+  [
+   88020,
+   88480
+  ],
+  [
+   90680,
+   91100
+  ],
+  [
+   95640,
+   96160
+  ],
+  [
+   101500,
+   102020
+  ],
+  [
+   103100,
+   103660
+  ],
+  [
+   104860,
+   105240
+  ],
+  [
+   107860,
+   108280
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 2360,
+   "text": "On November 3rd, Americans voted in the midterms,"
+  },
+  {
+   "s": 2620,
+   "e": 4580,
+   "text": "choosing congressmen, senators, and governors."
+  },
+  {
+   "s": 5040,
+   "e": 7740,
+   "text": "You've probably heard these titles in movies 100 times,"
+  },
+  {
+   "s": 8140,
+   "e": 9880,
+   "text": "but do you really know what each one does?"
+  },
+  {
+   "s": 10420,
+   "e": 11900,
+   "text": "And how are the House and Senate different?"
+  },
+  {
+   "s": 12440,
+   "e": 13080,
+   "text": "Let's break it down."
+  },
+  {
+   "s": 13540,
+   "e": 15140,
+   "text": "Look, this is the White House."
+  },
+  {
+   "s": 15540,
+   "e": 17040,
+   "text": "It's located in Washington, DC,"
+  },
+  {
+   "s": 17420,
+   "e": 18840,
+   "text": "and this is where the president works."
+  },
+  {
+   "s": 19560,
+   "e": 21580,
+   "text": "Just nearby is the Capitol, where Congress meets."
+  },
+  {
+   "s": 22260,
+   "e": 24240,
+   "text": "And Congress in turn has two chambers,"
+  },
+  {
+   "s": 24640,
+   "e": 27300,
+   "text": "the House of Representatives with 435 members"
+  },
+  {
+   "s": 27300,
+   "e": 29160,
+   "text": "and the Senate, 100 members."
+  },
+  {
+   "s": 29680,
+   "e": 31400,
+   "text": "Technically, they're all congressmen,"
+  },
+  {
+   "s": 31680,
+   "e": 33440,
+   "text": "but in everyday language, congressmen"
+  },
+  {
+   "s": 33440,
+   "e": 35140,
+   "text": "usually refers to members of the House."
+  },
+  {
+   "s": 35580,
+   "e": 36440,
+   "text": "To see how this works,"
+  },
+  {
+   "s": 36720,
+   "e": 39140,
+   "text": "let's take the states of New York and Wyoming as examples."
+  },
+  {
+   "s": 39640,
+   "e": 40540,
+   "text": "Based on its population,"
+  },
+  {
+   "s": 40840,
+   "e": 43000,
+   "text": "each state gets a certain number of congressional districts."
+  },
+  {
+   "s": 43440,
+   "e": 45460,
+   "text": "So, New York has 26 districts,"
+  },
+  {
+   "s": 45660,
+   "e": 49140,
+   "text": "while all of Wyoming, with its small population, has just one."
+  },
+  {
+   "s": 49660,
+   "e": 50920,
+   "text": "And the residents of each district"
+  },
+  {
+   "s": 50920,
+   "e": 53600,
+   "text": "elect one representative from any political party."
+  },
+  {
+   "s": 53880,
+   "e": 56060,
+   "text": "Although there are dozens of political parties in the US,"
+  },
+  {
+   "s": 56480,
+   "e": 58120,
+   "text": "the main competition is between two."
+  },
+  {
+   "s": 58120,
+   "e": 59680,
+   "text": "The Democrats and the Republicans."
+  },
+  {
+   "s": 60120,
+   "e": 62080,
+   "text": "As a result, the winner from each district"
+  },
+  {
+   "s": 62080,
+   "e": 63360,
+   "text": "goes to the House of Representatives"
+  },
+  {
+   "s": 63360,
+   "e": 66860,
+   "text": "and there are 435 such districts across the country."
+  },
+  {
+   "s": 67260,
+   "e": 68980,
+   "text": "So, the number of representatives is the same"
+  },
+  {
+   "s": 68980,
+   "e": 70640,
+   "text": "and they're elected every two years."
+  },
+  {
+   "s": 71100,
+   "e": 72060,
+   "text": "But here's the interesting thing."
+  },
+  {
+   "s": 72380,
+   "e": 74000,
+   "text": "26 of them represent New York"
+  },
+  {
+   "s": 74000,
+   "e": 75840,
+   "text": "and only one represents Wyoming."
+  },
+  {
+   "s": 76340,
+   "e": 77900,
+   "text": "And that's why, to prevent large states"
+  },
+  {
+   "s": 77900,
+   "e": 79200,
+   "text": "from dominating smaller ones,"
+  },
+  {
+   "s": 79460,
+   "e": 81540,
+   "text": "a second chamber was created, the Senate."
+  },
+  {
+   "s": 81980,
+   "e": 84220,
+   "text": "Here, the residents of each of the 50 states,"
+  },
+  {
+   "s": 84320,
+   "e": 85480,
+   "text": "regardless of population,"
+  },
+  {
+   "s": 85480,
+   "e": 88020,
+   "text": "elect two senators who then go to the Senate."
+  },
+  {
+   "s": 88480,
+   "e": 90680,
+   "text": "That's why there are exactly 100 of them."
+  },
+  {
+   "s": 91100,
+   "e": 92620,
+   "text": "Senators are elected for six years,"
+  },
+  {
+   "s": 92860,
+   "e": 93700,
+   "text": "but every two years,"
+  },
+  {
+   "s": 93880,
+   "e": 95640,
+   "text": "about a third of the seats are up for election."
+  },
+  {
+   "s": 96160,
+   "e": 97100,
+   "text": "To pass a federal law,"
+  },
+  {
+   "s": 97300,
+   "e": 99880,
+   "text": "approval from both chambers of Congress is usually needed"
+  },
+  {
+   "s": 99880,
+   "e": 101500,
+   "text": "and then the president's signature."
+  },
+  {
+   "s": 102020,
+   "e": 103100,
+   "text": "But then, who are the governors?"
+  },
+  {
+   "s": 103660,
+   "e": 104860,
+   "text": "They're the heads of their states."
+  },
+  {
+   "s": 105240,
+   "e": 106120,
+   "text": "They aren't part of Congress"
+  },
+  {
+   "s": 106120,
+   "e": 107860,
+   "text": "and don't report directly to the president."
+  },
+  {
+   "s": 108280,
+   "e": 109380,
+   "text": "And how the seats in Congress"
+  },
+  {
+   "s": 109380,
+   "e": 111320,
+   "text": "are divided between Democrats and Republicans"
+  },
+  {
+   "s": 111320,
+   "e": 113480,
+   "text": "decides the balance of power in the US."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 2367,
+   "dur_ms": 2367,
+   "motion": 8.8,
+   "luma": 106.2,
+   "sat": 151.8,
+   "palette": [
+    "#104050",
+    "#57675a",
+    "#dbd9d8"
+   ]
+  },
+  {
+   "start_ms": 2367,
+   "end_ms": 5633,
+   "dur_ms": 3267,
+   "motion": 5.06,
+   "luma": 109.0,
+   "sat": 143.1,
+   "palette": [
+    "#10414f",
+    "#5a6b5d",
+    "#d4bfb1"
+   ]
+  },
+  {
+   "start_ms": 5633,
+   "end_ms": 8667,
+   "dur_ms": 3033,
+   "motion": 10.82,
+   "luma": 92.0,
+   "sat": 108.5,
+   "palette": [
+    "#14262d",
+    "#595b58",
+    "#c1c6c7"
+   ]
+  },
+  {
+   "start_ms": 8667,
+   "end_ms": 13633,
+   "dur_ms": 4967,
+   "motion": 9.07,
+   "luma": 121.1,
+   "sat": 164.3,
+   "palette": [
+    "#1a5d7f",
+    "#806248",
+    "#e7ecea"
+   ]
+  },
+  {
+   "start_ms": 13633,
+   "end_ms": 18133,
+   "dur_ms": 4500,
+   "motion": 15.78,
+   "luma": 104.3,
+   "sat": 72.7,
+   "palette": [
+    "#2a331d",
+    "#6f6f58",
+    "#c0bbaa"
+   ]
+  },
+  {
+   "start_ms": 18133,
+   "end_ms": 18300,
+   "dur_ms": 167,
+   "motion": 32.17,
+   "luma": 105.2,
+   "sat": 46.9,
+   "palette": [
+    "#3d463a",
+    "#6b7368",
+    "#acafa5"
+   ]
+  },
+  {
+   "start_ms": 18300,
+   "end_ms": 36567,
+   "dur_ms": 18267,
+   "motion": 6.69,
+   "luma": 151.7,
+   "sat": 185.7,
+   "palette": [
+    "#0a58a2",
+    "#815924",
+    "#e2e4e1"
+   ]
+  },
+  {
+   "start_ms": 36567,
+   "end_ms": 82367,
+   "dur_ms": 45800,
+   "motion": 6.12,
+   "luma": 118.3,
+   "sat": 177.6,
+   "palette": [
+    "#1f3314",
+    "#524f31",
+    "#f4f4f0"
+   ]
+  },
+  {
+   "start_ms": 82367,
+   "end_ms": 114267,
+   "dur_ms": 31900,
+   "motion": 4.66,
+   "luma": 152.6,
+   "sat": 206.9,
+   "palette": [
+    "#0958a0",
+    "#d4d2c1",
+    "#45493b"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "pan",
+   "start_ms": 0,
+   "end_ms": 33,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 33,
+   "end_ms": 233,
+   "total_zoom": 0.96,
+   "peak_zoom_rate_pct_per_frame": 0.79
+  },
+  {
+   "type": "pan",
+   "start_ms": 233,
+   "end_ms": 900,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 900,
+   "end_ms": 1433,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.16
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 1433,
+   "end_ms": 2433,
+   "total_zoom": 1.55,
+   "peak_zoom_rate_pct_per_frame": 4.08
+  },
+  {
+   "type": "hold",
+   "start_ms": 2433,
+   "end_ms": 5467,
+   "total_zoom": 1.08,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 5467,
+   "end_ms": 6167,
+   "total_zoom": 0.68,
+   "peak_zoom_rate_pct_per_frame": 3.2
+  },
+  {
+   "type": "hold",
+   "start_ms": 6167,
+   "end_ms": 8500,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 8500,
+   "end_ms": 9100,
+   "total_zoom": 1.2,
+   "peak_zoom_rate_pct_per_frame": 1.55
+  },
+  {
+   "type": "hold",
+   "start_ms": 9100,
+   "end_ms": 10500,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 10500,
+   "end_ms": 11967,
+   "total_zoom": 0.3,
+   "peak_zoom_rate_pct_per_frame": 7.35
+  },
+  {
+   "type": "hold",
+   "start_ms": 11967,
+   "end_ms": 13233,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "pan",
+   "start_ms": 13233,
+   "end_ms": 14133,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 14133,
+   "end_ms": 15633,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.23
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 15633,
+   "end_ms": 16933,
+   "total_zoom": 0.05,
+   "peak_zoom_rate_pct_per_frame": 20.63
+  },
+  {
+   "type": "hold",
+   "start_ms": 16933,
+   "end_ms": 17733,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 17733,
+   "end_ms": 18900,
+   "total_zoom": 5.45,
+   "peak_zoom_rate_pct_per_frame": 17.46
+  },
+  {
+   "type": "hold",
+   "start_ms": 18900,
+   "end_ms": 19600,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "pan",
+   "start_ms": 19600,
+   "end_ms": 20700,
+   "total_zoom": 0.96,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "hold",
+   "start_ms": 20700,
+   "end_ms": 22467,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.09
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 22467,
+   "end_ms": 22933,
+   "total_zoom": 1.22,
+   "peak_zoom_rate_pct_per_frame": 2.91
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 22933,
+   "end_ms": 23267,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 1.05
+  },
+  {
+   "type": "hold",
+   "start_ms": 23267,
+   "end_ms": 24467,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 24467,
+   "end_ms": 25667,
+   "total_zoom": 1.41,
+   "peak_zoom_rate_pct_per_frame": 2.21
+  },
+  {
+   "type": "hold",
+   "start_ms": 25667,
+   "end_ms": 27567,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "pan",
+   "start_ms": 27567,
+   "end_ms": 28367,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.04
+  },
+  {
+   "type": "hold",
+   "start_ms": 28367,
+   "end_ms": 29600,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 29600,
+   "end_ms": 30733,
+   "total_zoom": 0.47,
+   "peak_zoom_rate_pct_per_frame": 5.83
+  },
+  {
+   "type": "pan",
+   "start_ms": 30733,
+   "end_ms": 30933,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "hold",
+   "start_ms": 30933,
+   "end_ms": 34300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 34300,
+   "end_ms": 34900,
+   "total_zoom": 1.31,
+   "peak_zoom_rate_pct_per_frame": 3.07
+  },
+  {
+   "type": "hold",
+   "start_ms": 34900,
+   "end_ms": 36233,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "pan",
+   "start_ms": 36233,
+   "end_ms": 36833,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.17
+  },
+  {
+   "type": "hold",
+   "start_ms": 36833,
+   "end_ms": 38000,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.19
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 38000,
+   "end_ms": 38667,
+   "total_zoom": 0.78,
+   "peak_zoom_rate_pct_per_frame": 2.98
+  },
+  {
+   "type": "hold",
+   "start_ms": 38667,
+   "end_ms": 43767,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 43767,
+   "end_ms": 44467,
+   "total_zoom": 1.49,
+   "peak_zoom_rate_pct_per_frame": 3.78
+  },
+  {
+   "type": "hold",
+   "start_ms": 44467,
+   "end_ms": 46300,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 46300,
+   "end_ms": 46667,
+   "total_zoom": 1.08,
+   "peak_zoom_rate_pct_per_frame": 0.85
+  },
+  {
+   "type": "pan",
+   "start_ms": 46667,
+   "end_ms": 47100,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "hold",
+   "start_ms": 47100,
+   "end_ms": 48800,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 48800,
+   "end_ms": 49100,
+   "total_zoom": 1.18,
+   "peak_zoom_rate_pct_per_frame": 2.7
+  },
+  {
+   "type": "hold",
+   "start_ms": 49100,
+   "end_ms": 50300,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 50300,
+   "end_ms": 52767,
+   "total_zoom": 11.58,
+   "peak_zoom_rate_pct_per_frame": 8.13
+  },
+  {
+   "type": "hold",
+   "start_ms": 52767,
+   "end_ms": 54267,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 54267,
+   "end_ms": 55167,
+   "total_zoom": 0.53,
+   "peak_zoom_rate_pct_per_frame": 5.41
+  },
+  {
+   "type": "hold",
+   "start_ms": 55167,
+   "end_ms": 57633,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 57633,
+   "end_ms": 58633,
+   "total_zoom": 3.07,
+   "peak_zoom_rate_pct_per_frame": 11.11
+  },
+  {
+   "type": "hold",
+   "start_ms": 58633,
+   "end_ms": 59033,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 59033,
+   "end_ms": 59700,
+   "total_zoom": 0.8,
+   "peak_zoom_rate_pct_per_frame": 1.68
+  },
+  {
+   "type": "hold",
+   "start_ms": 59700,
+   "end_ms": 60300,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 60300,
+   "end_ms": 61700,
+   "total_zoom": 0.06,
+   "peak_zoom_rate_pct_per_frame": 15.45
+  },
+  {
+   "type": "hold",
+   "start_ms": 61700,
+   "end_ms": 62067,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "pan",
+   "start_ms": 62067,
+   "end_ms": 62700,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 62700,
+   "end_ms": 64100,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "pan",
+   "start_ms": 64100,
+   "end_ms": 64400,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 64400,
+   "end_ms": 65733,
+   "total_zoom": 0.19,
+   "peak_zoom_rate_pct_per_frame": 12.23
+  },
+  {
+   "type": "hold",
+   "start_ms": 65733,
+   "end_ms": 68400,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 68400,
+   "end_ms": 69000,
+   "total_zoom": 1.28,
+   "peak_zoom_rate_pct_per_frame": 2.59
+  },
+  {
+   "type": "hold",
+   "start_ms": 69000,
+   "end_ms": 69933,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 69933,
+   "end_ms": 70533,
+   "total_zoom": 0.78,
+   "peak_zoom_rate_pct_per_frame": 2.58
+  },
+  {
+   "type": "hold",
+   "start_ms": 70533,
+   "end_ms": 72500,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 72500,
+   "end_ms": 73233,
+   "total_zoom": 1.31,
+   "peak_zoom_rate_pct_per_frame": 2.75
+  },
+  {
+   "type": "hold",
+   "start_ms": 73233,
+   "end_ms": 74300,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "pan",
+   "start_ms": 74300,
+   "end_ms": 74933,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.09
+  },
+  {
+   "type": "hold",
+   "start_ms": 74933,
+   "end_ms": 76367,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 76367,
+   "end_ms": 77600,
+   "total_zoom": 0.64,
+   "peak_zoom_rate_pct_per_frame": 2.65
+  },
+  {
+   "type": "hold",
+   "start_ms": 77600,
+   "end_ms": 79567,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 79567,
+   "end_ms": 80467,
+   "total_zoom": 1.35,
+   "peak_zoom_rate_pct_per_frame": 1.95
+  },
+  {
+   "type": "hold",
+   "start_ms": 80467,
+   "end_ms": 81100,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 81100,
+   "end_ms": 81333,
+   "total_zoom": 1.05,
+   "peak_zoom_rate_pct_per_frame": 0.93
+  },
+  {
+   "type": "hold",
+   "start_ms": 81333,
+   "end_ms": 81933,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 81933,
+   "end_ms": 84067,
+   "total_zoom": 0.04,
+   "peak_zoom_rate_pct_per_frame": 17.4
+  },
+  {
+   "type": "hold",
+   "start_ms": 84067,
+   "end_ms": 85367,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 85367,
+   "end_ms": 86300,
+   "total_zoom": 1.43,
+   "peak_zoom_rate_pct_per_frame": 3.71
+  },
+  {
+   "type": "hold",
+   "start_ms": 86300,
+   "end_ms": 87400,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "pan",
+   "start_ms": 87400,
+   "end_ms": 88567,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.19
+  },
+  {
+   "type": "hold",
+   "start_ms": 88567,
+   "end_ms": 89300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.13
+  },
+  {
+   "type": "pan",
+   "start_ms": 89300,
+   "end_ms": 90000,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "hold",
+   "start_ms": 90000,
+   "end_ms": 91333,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.17
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 91333,
+   "end_ms": 92133,
+   "total_zoom": 1.22,
+   "peak_zoom_rate_pct_per_frame": 1.48
+  },
+  {
+   "type": "hold",
+   "start_ms": 92133,
+   "end_ms": 93133,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.13
+  },
+  {
+   "type": "pan",
+   "start_ms": 93133,
+   "end_ms": 93900,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 93900,
+   "end_ms": 96233,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.23
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 96233,
+   "end_ms": 97167,
+   "total_zoom": 0.7,
+   "peak_zoom_rate_pct_per_frame": 2.72
+  },
+  {
+   "type": "hold",
+   "start_ms": 97167,
+   "end_ms": 100333,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.18
+  },
+  {
+   "type": "pan",
+   "start_ms": 100333,
+   "end_ms": 100933,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.06
+  },
+  {
+   "type": "hold",
+   "start_ms": 100933,
+   "end_ms": 102533,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.08
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 102533,
+   "end_ms": 102733,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.6
+  },
+  {
+   "type": "pan",
+   "start_ms": 102733,
+   "end_ms": 102933,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "hold",
+   "start_ms": 102933,
+   "end_ms": 103800,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 103800,
+   "end_ms": 104400,
+   "total_zoom": 1.31,
+   "peak_zoom_rate_pct_per_frame": 2.83
+  },
+  {
+   "type": "hold",
+   "start_ms": 104400,
+   "end_ms": 105400,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 105400,
+   "end_ms": 106433,
+   "total_zoom": 0.57,
+   "peak_zoom_rate_pct_per_frame": 3.73
+  },
+  {
+   "type": "hold",
+   "start_ms": 106433,
+   "end_ms": 108467,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "pan",
+   "start_ms": 108467,
+   "end_ms": 109267,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.15
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 109267,
+   "end_ms": 109767,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 1.39
+  },
+  {
+   "type": "hold",
+   "start_ms": 109767,
+   "end_ms": 114267,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.03
+  }
+ ],
+ "popins": [
+  {
+   "f": 50,
+   "ms": 1667,
+   "strength": 3.7
+  },
+  {
+   "f": 68,
+   "ms": 2267,
+   "strength": 3.7
+  },
+  {
+   "f": 167,
+   "ms": 5567,
+   "strength": 5.8
+  },
+  {
+   "f": 247,
+   "ms": 8233,
+   "strength": 3.5
+  },
+  {
+   "f": 254,
+   "ms": 8467,
+   "strength": 7.6
+  },
+  {
+   "f": 321,
+   "ms": 10700,
+   "strength": 3.8
+  },
+  {
+   "f": 328,
+   "ms": 10933,
+   "strength": 6.8
+  },
+  {
+   "f": 402,
+   "ms": 13400,
+   "strength": 13.2
+  },
+  {
+   "f": 409,
+   "ms": 13633,
+   "strength": 135.8
+  },
+  {
+   "f": 471,
+   "ms": 15700,
+   "strength": 13.7
+  },
+  {
+   "f": 478,
+   "ms": 15933,
+   "strength": 52.5
+  },
+  {
+   "f": 540,
+   "ms": 18000,
+   "strength": 3.9
+  },
+  {
+   "f": 669,
+   "ms": 22300,
+   "strength": 8.2
+  },
+  {
+   "f": 676,
+   "ms": 22533,
+   "strength": 11.7
+  },
+  {
+   "f": 683,
+   "ms": 22767,
+   "strength": 3.6
+  },
+  {
+   "f": 1031,
+   "ms": 34367,
+   "strength": 78.8
+  },
+  {
+   "f": 1097,
+   "ms": 36567,
+   "strength": 11.4
+  },
+  {
+   "f": 1148,
+   "ms": 38267,
+   "strength": 7.6
+  },
+  {
+   "f": 1309,
+   "ms": 43633,
+   "strength": 51.9
+  },
+  {
+   "f": 1316,
+   "ms": 43867,
+   "strength": 18.5
+  },
+  {
+   "f": 1382,
+   "ms": 46067,
+   "strength": 7.2
+  },
+  {
+   "f": 1466,
+   "ms": 48867,
+   "strength": 7.1
+  },
+  {
+   "f": 1500,
+   "ms": 50000,
+   "strength": 9.2
+  },
+  {
+   "f": 1635,
+   "ms": 54500,
+   "strength": 4.4
+  },
+  {
+   "f": 1733,
+   "ms": 57767,
+   "strength": 3.9
+  },
+  {
+   "f": 1740,
+   "ms": 58000,
+   "strength": 4.8
+  },
+  {
+   "f": 1822,
+   "ms": 60733,
+   "strength": 3.7
+  },
+  {
+   "f": 1927,
+   "ms": 64233,
+   "strength": 5.1
+  },
+  {
+   "f": 2028,
+   "ms": 67600,
+   "strength": 7.0
+  },
+  {
+   "f": 2470,
+   "ms": 82333,
+   "strength": 7.5
+  },
+  {
+   "f": 2624,
+   "ms": 87467,
+   "strength": 4.3
+  },
+  {
+   "f": 2631,
+   "ms": 87700,
+   "strength": 4.4
+  },
+  {
+   "f": 2682,
+   "ms": 89400,
+   "strength": 5.2
+  },
+  {
+   "f": 2895,
+   "ms": 96500,
+   "strength": 99.7
+  },
+  {
+   "f": 3014,
+   "ms": 100467,
+   "strength": 13.4
+  },
+  {
+   "f": 3075,
+   "ms": 102500,
+   "strength": 11.5
+  },
+  {
+   "f": 3271,
+   "ms": 109033,
+   "strength": 4.7
+  },
+  {
+   "f": 3281,
+   "ms": 109367,
+   "strength": 3.7
+  }
+ ],
+ "sfx_hits_ms": [
+  3610,
+  4240,
+  5140,
+  8270,
+  10450,
+  11770,
+  12520,
+  14210,
+  14610,
+  15590,
+  17450,
+  17640,
+  18920,
+  19590,
+  19620,
+  20020,
+  22280,
+  22350,
+  24660,
+  25810,
+  26630,
+  27110,
+  29730,
+  31780,
+  32900,
+  34870,
+  35730,
+  36770,
+  37300,
+  39680,
+  40870,
+  42760,
+  43490,
+  43600,
+  43950,
+  45830,
+  46120,
+  48500,
+  49770,
+  52770,
+  53990,
+  56530,
+  56670,
+  57970,
+  58480,
+  59120,
+  60390,
+  62330,
+  67490,
+  69270,
+  71170,
+  72500,
+  74220,
+  75190,
+  76400,
+  76520,
+  77100,
+  79720,
+  81080,
+  81320,
+  85760,
+  87260,
+  87930,
+  88650,
+  89540,
+  91160,
+  92910,
+  96200,
+  96230,
+  97310,
+  98010,
+  100210,
+  100410,
+  100770,
+  102110,
+  103730,
+  105300,
+  106550,
+  108340,
+  111810,
+  111980,
+  112300
+ ],
+ "silence_gaps_ms": [],
+ "loudness_db_per_500ms": [
+  -5.2,
+  -11.9,
+  -7.1,
+  -5.3,
+  -14.1,
+  -11.1,
+  -8.4,
+  -10.6,
+  -10.4,
+  -30.8,
+  -13.8,
+  -6.3,
+  -8.8,
+  -8.4,
+  -8.8,
+  -18.9,
+  -16.0,
+  -6.3,
+  -7.6,
+  -9.3,
+  -29.1,
+  -7.5,
+  -9.3,
+  -10.1,
+  -32.9,
+  -6.9,
+  -20.8,
+  -20.2,
+  -13.9,
+  -7.3,
+  -29.3,
+  -8.6,
+  -6.7,
+  -8.9,
+  -17.5,
+  -9.8,
+  -9.6,
+  -13.2,
+  -29.9,
+  -8.5,
+  -8.9,
+  -14.7,
+  -9.0,
+  -22.2,
+  -23.4,
+  -6.6,
+  -11.3,
+  -11.9,
+  -13.2,
+  -14.8,
+  -7.5,
+  -14.2,
+  -8.1,
+  -9.6,
+  -12.5,
+  -18.3,
+  -21.4,
+  -7.5,
+  -19.8,
+  -17.8,
+  -7.4,
+  -7.9,
+  -13.2,
+  -16.4,
+  -6.7,
+  -12.5,
+  -9.2,
+  -9.9,
+  -10.9,
+  -11.6,
+  -23.3,
+  -16.9,
+  -9.1,
+  -14.1,
+  -10.1,
+  -8.6,
+  -9.0,
+  -9.8,
+  -19.9,
+  -11.4,
+  -8.0,
+  -14.2,
+  -10.0,
+  -8.5,
+  -9.6,
+  -11.1,
+  -23.9,
+  -6.4,
+  -8.3,
+  -10.1,
+  -15.4,
+  -17.7,
+  -5.8,
+  -7.9,
+  -14.7,
+  -6.9,
+  -11.9,
+  -14.4,
+  -21.7,
+  -14.5,
+  -7.3,
+  -8.3,
+  -11.4,
+  -6.5,
+  -12.1,
+  -9.4,
+  -8.3,
+  -19.6,
+  -3.7,
+  -6.7,
+  -8.8,
+  -8.4,
+  -18.4,
+  -6.6,
+  -8.9,
+  -13.4,
+  -13.4,
+  -8.8,
+  -11.8,
+  -17.3,
+  -21.3,
+  -6.6,
+  -8.3,
+  -8.3,
+  -9.6,
+  -9.2,
+  -8.7,
+  -15.3,
+  -8.4,
+  -9.0,
+  -7.5,
+  -11.2,
+  -13.2,
+  -13.7,
+  -24.1,
+  -4.8,
+  -6.0,
+  -11.1,
+  -11.6,
+  -6.9,
+  -9.2,
+  -19.2,
+  -10.8,
+  -11.1,
+  -24.5,
+  -8.4,
+  -6.5,
+  -9.4,
+  -14.4,
+  -7.7,
+  -10.8,
+  -11.1,
+  -20.5,
+  -8.8,
+  -8.2,
+  -8.7,
+  -8.5,
+  -8.8,
+  -19.1,
+  -10.9,
+  -7.3,
+  -12.5,
+  -16.9,
+  -26.3,
+  -9.3,
+  -7.3,
+  -9.0,
+  -10.4,
+  -13.8,
+  -6.5,
+  -8.9,
+  -13.7,
+  -11.4,
+  -17.3,
+  -6.1,
+  -10.2,
+  -20.3,
+  -7.9,
+  -6.8,
+  -7.5,
+  -7.9,
+  -22.6,
+  -8.1,
+  -6.0,
+  -11.0,
+  -13.2,
+  -8.5,
+  -10.1,
+  -7.2,
+  -10.2,
+  -11.8,
+  -17.9,
+  -12.5,
+  -6.3,
+  -11.9,
+  -7.2,
+  -7.9,
+  -10.1,
+  -10.2,
+  -11.3,
+  -13.6,
+  -8.8,
+  -10.8,
+  -23.6,
+  -10.2,
+  -8.1,
+  -19.4,
+  -9.6,
+  -8.7,
+  -15.2,
+  -15.2,
+  -9.1,
+  -11.9,
+  -7.4,
+  -10.0,
+  -14.3,
+  -18.5,
+  -8.8,
+  -7.9,
+  -7.1,
+  -9.3,
+  -10.1,
+  -10.1,
+  -18.3,
+  -6.8,
+  -11.0,
+  -9.9,
+  -26.8,
+  -39.8
+ ]
+}

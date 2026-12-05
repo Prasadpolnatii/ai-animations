@@ -1,0 +1,938 @@
+{
+ "core_videos": 14,
+ "overall": {
+  "duration_s": {
+   "median": 82.02,
+   "min": 62.1,
+   "max": 168.37
+  },
+  "wpm": {
+   "median": 182.2,
+   "min": 167.1,
+   "max": 205.4
+  },
+  "speech_ratio": {
+   "median": 0.77,
+   "min": 0.7,
+   "max": 0.85
+  },
+  "first_word_ms": {
+   "median": 0.0,
+   "min": 0,
+   "max": 0
+  },
+  "pauses_300ms": {
+   "median": 35.5,
+   "min": 20,
+   "max": 67
+  },
+  "hard_cuts": {
+   "median": 8.0,
+   "min": 1,
+   "max": 26
+  },
+  "camera_moves_per_min": {
+   "median": 61.75,
+   "min": 51.5,
+   "max": 72.2
+  },
+  "popins_per_min": {
+   "median": 15.8,
+   "min": 8.0,
+   "max": 25.3
+  },
+  "popins_on_sfx": {
+   "median": 0.17,
+   "min": 0.0,
+   "max": 0.31
+  },
+  "visual_event_gap_ms_median": {
+   "median": 558.0,
+   "min": 367,
+   "max": 833
+  },
+  "visual_event_gap_ms_p90": {
+   "median": 1556.0,
+   "min": 1350,
+   "max": 1700
+  },
+  "visual_events_on_word_150ms": {
+   "median": 0.73,
+   "min": 0.63,
+   "max": 0.85
+  },
+  "hook_zoom_0_3s": {
+   "median": 1.4,
+   "min": 0.09,
+   "max": 8.67
+  },
+  "questions": {
+   "median": 3.0,
+   "min": 0,
+   "max": 6
+  },
+  "audio.tempo": {
+   "median": 122.4,
+   "min": 101.7,
+   "max": 136.4
+  },
+  "audio.onsets_per_s": {
+   "median": 4.03,
+   "min": 2.59,
+   "max": 5.09
+  },
+  "audio.sfx_hits": {
+   "median": 60.5,
+   "min": 37,
+   "max": 116
+  },
+  "audio.loud_first3s_db": {
+   "median": -9.7,
+   "min": -17.4,
+   "max": -7.3
+  },
+  "audio.loud_mean_db": {
+   "median": -12.0,
+   "min": -14.4,
+   "max": -10.4
+  },
+  "camera_share.zoom_in": {
+   "median": 0.15,
+   "min": 0.13,
+   "max": 0.23
+  },
+  "camera_share.zoom_out": {
+   "median": 0.17,
+   "min": 0.12,
+   "max": 0.26
+  },
+  "camera_share.pan": {
+   "median": 0.08,
+   "min": 0.05,
+   "max": 0.14
+  },
+  "camera_share.hold": {
+   "median": 0.58,
+   "min": 0.46,
+   "max": 0.66
+  }
+ },
+ "videos": [
+  {
+   "name": "Video-12172",
+   "duration_s": 95.53,
+   "language": "en",
+   "words": 286,
+   "wpm": 179.6,
+   "speech_ratio": 0.74,
+   "first_word_ms": 0,
+   "pauses_300ms": 45,
+   "hook_0_3s": "This is the island of Ireland, home to Ireland,",
+   "ending_last_6s": "Ireland becomes independent, while Northern Ireland stays part of the United Kingdom.",
+   "questions": 5,
+   "hard_cuts": 11,
+   "cuts_per_min": 6.9,
+   "camera_moves_per_min": 65.9,
+   "camera_share": {
+    "zoom_in": 0.21,
+    "zoom_out": 0.17,
+    "pan": 0.05,
+    "hold": 0.58
+   },
+   "hook_zoom_0_3s": 5.72,
+   "popins": 16,
+   "popins_per_min": 10.0,
+   "popins_on_sfx": 0.25,
+   "visual_events": 128,
+   "visual_event_gap_ms_median": 567,
+   "visual_event_gap_ms_p90": 1546,
+   "visual_events_on_word_150ms": 0.7,
+   "audio": {
+    "tempo": 125.0,
+    "onsets_per_s": 3.63,
+    "sfx_hits": 73,
+    "silence_gaps": 3,
+    "loud_first3s_db": -15.3,
+    "loud_mean_db": -13.3,
+    "centroid_hz": 1543
+   },
+   "visual": {
+    "luma_mean": 123.4,
+    "sat_mean": 131.7,
+    "motion_mean": 4.01,
+    "motion_first3s": 5.98,
+    "caption_band_mean": 0.089
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.82,
+    "cuts_on_beat_70ms": 0.45,
+    "cuts_on_hit_100ms": 0.36
+   }
+  },
+  {
+   "name": "Video-17553",
+   "duration_s": 85.6,
+   "language": "en",
+   "words": 255,
+   "wpm": 178.7,
+   "speech_ratio": 0.73,
+   "first_word_ms": 0,
+   "pauses_300ms": 36,
+   "hook_0_3s": "In the middle of nowhere, there's a country you've probably never heard",
+   "ending_last_6s": "its citizenship, $105 ,000, and you get a brand new passport. No questions asked.",
+   "questions": 2,
+   "hard_cuts": 23,
+   "cuts_per_min": 16.1,
+   "camera_moves_per_min": 65.2,
+   "camera_share": {
+    "zoom_in": 0.16,
+    "zoom_out": 0.22,
+    "pan": 0.07,
+    "hold": 0.56
+   },
+   "hook_zoom_0_3s": 8.67,
+   "popins": 31,
+   "popins_per_min": 21.7,
+   "popins_on_sfx": 0.19,
+   "visual_events": 139,
+   "visual_event_gap_ms_median": 400,
+   "visual_event_gap_ms_p90": 1353,
+   "visual_events_on_word_150ms": 0.74,
+   "audio": {
+    "tempo": 113.2,
+    "onsets_per_s": 3.4,
+    "sfx_hits": 60,
+    "silence_gaps": 2,
+    "loud_first3s_db": -9.6,
+    "loud_mean_db": -13.7,
+    "centroid_hz": 1707
+   },
+   "visual": {
+    "luma_mean": 87.3,
+    "sat_mean": 162.6,
+    "motion_mean": 5.13,
+    "motion_first3s": 7.36,
+    "caption_band_mean": 0.11
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.52,
+    "cuts_on_beat_70ms": 0.39,
+    "cuts_on_hit_100ms": 0.09
+   }
+  },
+  {
+   "name": "Video-29375",
+   "duration_s": 62.1,
+   "language": "en",
+   "words": 189,
+   "wpm": 182.6,
+   "speech_ratio": 0.77,
+   "first_word_ms": 0,
+   "pauses_300ms": 21,
+   "hook_0_3s": "look at Australia. Okay, that's",
+   "ending_last_6s": "giant fence, with sheep country on one side, and much of Australia's dingo population on the other.",
+   "questions": 0,
+   "hard_cuts": 2,
+   "cuts_per_min": 1.9,
+   "camera_moves_per_min": 54.1,
+   "camera_share": {
+    "zoom_in": 0.17,
+    "zoom_out": 0.13,
+    "pan": 0.08,
+    "hold": 0.62
+   },
+   "hook_zoom_0_3s": 1.22,
+   "popins": 22,
+   "popins_per_min": 21.3,
+   "popins_on_sfx": 0.09,
+   "visual_events": 76,
+   "visual_event_gap_ms_median": 500,
+   "visual_event_gap_ms_p90": 1586,
+   "visual_events_on_word_150ms": 0.68,
+   "audio": {
+    "tempo": 120.0,
+    "onsets_per_s": 4.15,
+    "sfx_hits": 55,
+    "silence_gaps": 0,
+    "loud_first3s_db": -17.4,
+    "loud_mean_db": -11.6,
+    "centroid_hz": 1761
+   },
+   "visual": {
+    "luma_mean": 134.1,
+    "sat_mean": 151.3,
+    "motion_mean": 4.18,
+    "motion_first3s": 4.43,
+    "caption_band_mean": 0.113
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.5,
+    "cuts_on_beat_70ms": 0.5,
+    "cuts_on_hit_100ms": 0.0
+   }
+  },
+  {
+   "name": "Video-3306",
+   "duration_s": 98.0,
+   "language": "en",
+   "words": 297,
+   "wpm": 181.8,
+   "speech_ratio": 0.78,
+   "first_word_ms": 0,
+   "pauses_300ms": 42,
+   "hook_0_3s": "Asia. Home to 48 countries. But do you",
+   "ending_last_6s": "that often includes Egypt too, even though it lies almost entirely in Africa. So, now you know.",
+   "questions": 3,
+   "hard_cuts": 4,
+   "cuts_per_min": 2.4,
+   "camera_moves_per_min": 60.0,
+   "camera_share": {
+    "zoom_in": 0.16,
+    "zoom_out": 0.17,
+    "pan": 0.14,
+    "hold": 0.53
+   },
+   "hook_zoom_0_3s": 0.41,
+   "popins": 13,
+   "popins_per_min": 8.0,
+   "popins_on_sfx": 0.31,
+   "visual_events": 111,
+   "visual_event_gap_ms_median": 833,
+   "visual_event_gap_ms_p90": 1640,
+   "visual_events_on_word_150ms": 0.73,
+   "audio": {
+    "tempo": 127.7,
+    "onsets_per_s": 4.52,
+    "sfx_hits": 78,
+    "silence_gaps": 0,
+    "loud_first3s_db": -13.5,
+    "loud_mean_db": -10.4,
+    "centroid_hz": 1698
+   },
+   "visual": {
+    "luma_mean": 123.4,
+    "sat_mean": 166.8,
+    "motion_mean": 6.61,
+    "motion_first3s": 5.23,
+    "caption_band_mean": 0.155
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.5,
+    "cuts_on_beat_70ms": 0.5,
+    "cuts_on_hit_100ms": 0.25
+   }
+  },
+  {
+   "name": "Video-34070",
+   "duration_s": 63.27,
+   "language": "en",
+   "words": 194,
+   "wpm": 184.0,
+   "speech_ratio": 0.72,
+   "first_word_ms": 0,
+   "pauses_300ms": 29,
+   "hook_0_3s": "Have you ever wondered why the meat of cows, pigs, sheep, and deer",
+   "ending_last_6s": "it was one of the easiest sources of meat to get. That's why its name stayed the way ordinary people called it. Chicken.",
+   "questions": 3,
+   "hard_cuts": 1,
+   "cuts_per_min": 0.9,
+   "camera_moves_per_min": 63.5,
+   "camera_share": {
+    "zoom_in": 0.15,
+    "zoom_out": 0.14,
+    "pan": 0.11,
+    "hold": 0.61
+   },
+   "hook_zoom_0_3s": 2.7,
+   "popins": 17,
+   "popins_per_min": 16.1,
+   "popins_on_sfx": 0.29,
+   "visual_events": 84,
+   "visual_event_gap_ms_median": 533,
+   "visual_event_gap_ms_p90": 1566,
+   "visual_events_on_word_150ms": 0.71,
+   "audio": {
+    "tempo": 122.4,
+    "onsets_per_s": 5.09,
+    "sfx_hits": 56,
+    "silence_gaps": 3,
+    "loud_first3s_db": -9.8,
+    "loud_mean_db": -13.5,
+    "centroid_hz": 1724
+   },
+   "visual": {
+    "luma_mean": 132.6,
+    "sat_mean": 86.3,
+    "motion_mean": 4.76,
+    "motion_first3s": 10.29,
+    "caption_band_mean": 0.134
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 1.0,
+    "cuts_on_beat_70ms": 0.0,
+    "cuts_on_hit_100ms": 0.0
+   }
+  },
+  {
+   "name": "Video-50917",
+   "duration_s": 20.0,
+   "language": "en",
+   "words": 0,
+   "wpm": 0,
+   "speech_ratio": 0.0,
+   "first_word_ms": null,
+   "pauses_300ms": 0,
+   "hook_0_3s": "",
+   "ending_last_6s": "",
+   "questions": 0,
+   "hard_cuts": 0,
+   "cuts_per_min": 0.0,
+   "camera_moves_per_min": 51.0,
+   "camera_share": {
+    "zoom_in": 0.21,
+    "zoom_out": 0.06,
+    "pan": 0.0,
+    "hold": 0.73
+   },
+   "hook_zoom_0_3s": 1.5,
+   "popins": 0,
+   "popins_per_min": 0.0,
+   "popins_on_sfx": 0,
+   "visual_events": 17,
+   "visual_event_gap_ms_median": 800,
+   "visual_event_gap_ms_p90": 1916,
+   "visual_events_on_word_150ms": 0.0,
+   "audio": {
+    "tempo": 89.6,
+    "onsets_per_s": 4.55,
+    "sfx_hits": 16,
+    "silence_gaps": 0,
+    "loud_first3s_db": -12.5,
+    "loud_mean_db": -12.2,
+    "centroid_hz": 1937
+   },
+   "visual": {
+    "luma_mean": 166.5,
+    "sat_mean": 66.1,
+    "motion_mean": 6.1,
+    "motion_first3s": 6.16,
+    "caption_band_mean": 0.15
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.0,
+    "cuts_on_beat_70ms": 0.0,
+    "cuts_on_hit_100ms": 0.0
+   }
+  },
+  {
+   "name": "Video-59215",
+   "duration_s": 73.17,
+   "language": "en",
+   "words": 223,
+   "wpm": 182.9,
+   "speech_ratio": 0.72,
+   "first_word_ms": 0,
+   "pauses_300ms": 35,
+   "hook_0_3s": "This is France. It shares land borders with Spain,",
+   "ending_last_6s": "region of France, where residents hold French citizenship, use the euro, and live under French law.",
+   "questions": 3,
+   "hard_cuts": 3,
+   "cuts_per_min": 2.5,
+   "camera_moves_per_min": 72.2,
+   "camera_share": {
+    "zoom_in": 0.2,
+    "zoom_out": 0.17,
+    "pan": 0.05,
+    "hold": 0.58
+   },
+   "hook_zoom_0_3s": 4.3,
+   "popins": 27,
+   "popins_per_min": 22.1,
+   "popins_on_sfx": 0.11,
+   "visual_events": 117,
+   "visual_event_gap_ms_median": 367,
+   "visual_event_gap_ms_p90": 1350,
+   "visual_events_on_word_150ms": 0.73,
+   "audio": {
+    "tempo": 122.4,
+    "onsets_per_s": 3.91,
+    "sfx_hits": 55,
+    "silence_gaps": 2,
+    "loud_first3s_db": -12.3,
+    "loud_mean_db": -11.5,
+    "centroid_hz": 1705
+   },
+   "visual": {
+    "luma_mean": 124.2,
+    "sat_mean": 114.8,
+    "motion_mean": 4.48,
+    "motion_first3s": 8.17,
+    "caption_band_mean": 0.082
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.67,
+    "cuts_on_beat_70ms": 0.0,
+    "cuts_on_hit_100ms": 0.0
+   }
+  },
+  {
+   "name": "Video-64954",
+   "duration_s": 64.13,
+   "language": "en",
+   "words": 199,
+   "wpm": 186.2,
+   "speech_ratio": 0.79,
+   "first_word_ms": 0,
+   "pauses_300ms": 23,
+   "hook_0_3s": "Why is the weather in Britain so famously unpredictable?",
+   "ending_last_6s": "east comes drier air from mainland Europe. So, who's winning at that moment? That's the weather you get.",
+   "questions": 2,
+   "hard_cuts": 15,
+   "cuts_per_min": 14.0,
+   "camera_moves_per_min": 59.9,
+   "camera_share": {
+    "zoom_in": 0.23,
+    "zoom_out": 0.26,
+    "pan": 0.05,
+    "hold": 0.46
+   },
+   "hook_zoom_0_3s": 0.73,
+   "popins": 22,
+   "popins_per_min": 20.6,
+   "popins_on_sfx": 0.0,
+   "visual_events": 94,
+   "visual_event_gap_ms_median": 567,
+   "visual_event_gap_ms_p90": 1653,
+   "visual_events_on_word_150ms": 0.79,
+   "audio": {
+    "tempo": 122.4,
+    "onsets_per_s": 3.4,
+    "sfx_hits": 37,
+    "silence_gaps": 1,
+    "loud_first3s_db": -8.3,
+    "loud_mean_db": -10.6,
+    "centroid_hz": 1807
+   },
+   "visual": {
+    "luma_mean": 118.7,
+    "sat_mean": 149.1,
+    "motion_mean": 7.14,
+    "motion_first3s": 6.93,
+    "caption_band_mean": 0.131
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.4,
+    "cuts_on_beat_70ms": 0.33,
+    "cuts_on_hit_100ms": 0.0
+   }
+  },
+  {
+   "name": "Video-72555",
+   "duration_s": 79.73,
+   "language": "en",
+   "words": 273,
+   "wpm": 205.4,
+   "speech_ratio": 0.85,
+   "first_word_ms": 0,
+   "pauses_300ms": 20,
+   "hook_0_3s": "Brazil is the largest country in South America and the fifth largest",
+   "ending_last_6s": "modern map. That's why Brazil speaks Portuguese today, while almost all the rest of South America speaks Spanish.",
+   "questions": 2,
+   "hard_cuts": 7,
+   "cuts_per_min": 5.3,
+   "camera_moves_per_min": 67.7,
+   "camera_share": {
+    "zoom_in": 0.14,
+    "zoom_out": 0.22,
+    "pan": 0.11,
+    "hold": 0.53
+   },
+   "hook_zoom_0_3s": 0.15,
+   "popins": 12,
+   "popins_per_min": 9.0,
+   "popins_on_sfx": 0.17,
+   "visual_events": 107,
+   "visual_event_gap_ms_median": 550,
+   "visual_event_gap_ms_p90": 1350,
+   "visual_events_on_word_150ms": 0.78,
+   "audio": {
+    "tempo": 125.0,
+    "onsets_per_s": 3.7,
+    "sfx_hits": 58,
+    "silence_gaps": 1,
+    "loud_first3s_db": -8.3,
+    "loud_mean_db": -11.0,
+    "centroid_hz": 1657
+   },
+   "visual": {
+    "luma_mean": 122.0,
+    "sat_mean": 105.8,
+    "motion_mean": 3.43,
+    "motion_first3s": 7.0,
+    "caption_band_mean": 0.058
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.14,
+    "cuts_on_beat_70ms": 0.29,
+    "cuts_on_hit_100ms": 0.0
+   }
+  },
+  {
+   "name": "Video-76458",
+   "duration_s": 83.27,
+   "language": "en",
+   "words": 248,
+   "wpm": 178.7,
+   "speech_ratio": 0.76,
+   "first_word_ms": 0,
+   "pauses_300ms": 39,
+   "hook_0_3s": "Did you know that the United Kingdom has one king, one passport,",
+   "ending_last_6s": "they united, but never became one nation. Four countries, but only one sovereign state.",
+   "questions": 3,
+   "hard_cuts": 8,
+   "cuts_per_min": 5.8,
+   "camera_moves_per_min": 69.9,
+   "camera_share": {
+    "zoom_in": 0.15,
+    "zoom_out": 0.17,
+    "pan": 0.08,
+    "hold": 0.6
+   },
+   "hook_zoom_0_3s": 0.09,
+   "popins": 12,
+   "popins_per_min": 8.6,
+   "popins_on_sfx": 0.17,
+   "visual_events": 115,
+   "visual_event_gap_ms_median": 566,
+   "visual_event_gap_ms_p90": 1457,
+   "visual_events_on_word_150ms": 0.77,
+   "audio": {
+    "tempo": 101.7,
+    "onsets_per_s": 4.8,
+    "sfx_hits": 62,
+    "silence_gaps": 1,
+    "loud_first3s_db": -7.3,
+    "loud_mean_db": -12.0,
+    "centroid_hz": 1637
+   },
+   "visual": {
+    "luma_mean": 110.7,
+    "sat_mean": 169.5,
+    "motion_mean": 3.57,
+    "motion_first3s": 8.84,
+    "caption_band_mean": 0.09
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.62,
+    "cuts_on_beat_70ms": 0.25,
+    "cuts_on_hit_100ms": 0.38
+   }
+  },
+  {
+   "name": "Video-77951",
+   "duration_s": 114.27,
+   "language": "en",
+   "words": 367,
+   "wpm": 192.7,
+   "speech_ratio": 0.81,
+   "first_word_ms": 0,
+   "pauses_300ms": 38,
+   "hook_0_3s": "On November 3rd, Americans voted in the midterms, choosing congressmen,",
+   "ending_last_6s": "And how the seats in Congress are divided between Democrats and Republicans decides the balance of power in the US.",
+   "questions": 3,
+   "hard_cuts": 8,
+   "cuts_per_min": 4.2,
+   "camera_moves_per_min": 51.5,
+   "camera_share": {
+    "zoom_in": 0.13,
+    "zoom_out": 0.14,
+    "pan": 0.09,
+    "hold": 0.63
+   },
+   "hook_zoom_0_3s": 1.58,
+   "popins": 38,
+   "popins_per_min": 20.0,
+   "popins_on_sfx": 0.18,
+   "visual_events": 142,
+   "visual_event_gap_ms_median": 600,
+   "visual_event_gap_ms_p90": 1700,
+   "visual_events_on_word_150ms": 0.8,
+   "audio": {
+    "tempo": 120.0,
+    "onsets_per_s": 4.88,
+    "sfx_hits": 82,
+    "silence_gaps": 0,
+    "loud_first3s_db": -9.1,
+    "loud_mean_db": -12.0,
+    "centroid_hz": 1799
+   },
+   "visual": {
+    "luma_mean": 131.6,
+    "sat_mean": 178.8,
+    "motion_mean": 6.5,
+    "motion_first3s": 8.92,
+    "caption_band_mean": 0.146
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.62,
+    "cuts_on_beat_70ms": 0.38,
+    "cuts_on_hit_100ms": 0.0
+   }
+  },
+  {
+   "name": "Video-7948",
+   "duration_s": 12.67,
+   "language": "en",
+   "words": 28,
+   "wpm": 132.6,
+   "speech_ratio": 0.63,
+   "first_word_ms": 1260,
+   "pauses_300ms": 6,
+   "hook_0_3s": "Dying means more deaths than",
+   "ending_last_6s": "regions. Today, it's 4 in 5. And in Poland, every region but 1.",
+   "questions": 0,
+   "hard_cuts": 0,
+   "cuts_per_min": 0.0,
+   "camera_moves_per_min": 4.7,
+   "camera_share": {
+    "zoom_in": 0.0,
+    "zoom_out": 0.0,
+    "pan": 0.0,
+    "hold": 1.0
+   },
+   "hook_zoom_0_3s": 1.0,
+   "popins": 0,
+   "popins_per_min": 0.0,
+   "popins_on_sfx": 0,
+   "visual_events": 1,
+   "visual_event_gap_ms_median": 12670,
+   "visual_event_gap_ms_p90": 12670,
+   "visual_events_on_word_150ms": 0.0,
+   "audio": {
+    "tempo": 142.9,
+    "onsets_per_s": 3.0,
+    "sfx_hits": 12,
+    "silence_gaps": 4,
+    "loud_first3s_db": -34.6,
+    "loud_mean_db": -26.1,
+    "centroid_hz": 2021
+   },
+   "visual": {
+    "luma_mean": 206.7,
+    "sat_mean": 28.9,
+    "motion_mean": 0.31,
+    "motion_first3s": 0.57,
+    "caption_band_mean": 0.165
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.0,
+    "cuts_on_beat_70ms": 0.0,
+    "cuts_on_hit_100ms": 0.0
+   }
+  },
+  {
+   "name": "Video-81780",
+   "duration_s": 85.43,
+   "language": "en",
+   "words": 277,
+   "wpm": 194.5,
+   "speech_ratio": 0.78,
+   "first_word_ms": 0,
+   "pauses_300ms": 34,
+   "hook_0_3s": "If you look in the middle of nowhere, and zoom in closer,",
+   "ending_last_6s": "their families have been intermarrying for generations. So let's just not give them any dragons.",
+   "questions": 3,
+   "hard_cuts": 12,
+   "cuts_per_min": 8.4,
+   "camera_moves_per_min": 68.8,
+   "camera_share": {
+    "zoom_in": 0.14,
+    "zoom_out": 0.17,
+    "pan": 0.07,
+    "hold": 0.61
+   },
+   "hook_zoom_0_3s": 1.01,
+   "popins": 22,
+   "popins_per_min": 15.5,
+   "popins_on_sfx": 0.14,
+   "visual_events": 130,
+   "visual_event_gap_ms_median": 367,
+   "visual_event_gap_ms_p90": 1473,
+   "visual_events_on_word_150ms": 0.85,
+   "audio": {
+    "tempo": 125.0,
+    "onsets_per_s": 4.55,
+    "sfx_hits": 65,
+    "silence_gaps": 0,
+    "loud_first3s_db": -13.5,
+    "loud_mean_db": -12.4,
+    "centroid_hz": 1697
+   },
+   "visual": {
+    "luma_mean": 96.7,
+    "sat_mean": 124.8,
+    "motion_mean": 3.44,
+    "motion_first3s": 5.58,
+    "caption_band_mean": 0.073
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.75,
+    "cuts_on_beat_70ms": 0.25,
+    "cuts_on_hit_100ms": 0.08
+   }
+  },
+  {
+   "name": "Video-92190",
+   "duration_s": 79.13,
+   "language": "en",
+   "words": 236,
+   "wpm": 178.9,
+   "speech_ratio": 0.83,
+   "first_word_ms": 0,
+   "pauses_300ms": 22,
+   "hook_0_3s": "Along the border between the US and Canada lie the Great Lakes.",
+   "ending_last_6s": "and home to around 4 ,000 species of plants and animals. So yeah, they really are great.",
+   "questions": 1,
+   "hard_cuts": 3,
+   "cuts_per_min": 2.3,
+   "camera_moves_per_min": 53.1,
+   "camera_share": {
+    "zoom_in": 0.14,
+    "zoom_out": 0.21,
+    "pan": 0.08,
+    "hold": 0.57
+   },
+   "hook_zoom_0_3s": 0.71,
+   "popins": 16,
+   "popins_per_min": 12.1,
+   "popins_on_sfx": 0.31,
+   "visual_events": 87,
+   "visual_event_gap_ms_median": 733,
+   "visual_event_gap_ms_p90": 1600,
+   "visual_events_on_word_150ms": 0.75,
+   "audio": {
+    "tempo": 122.4,
+    "onsets_per_s": 4.74,
+    "sfx_hits": 61,
+    "silence_gaps": 1,
+    "loud_first3s_db": -7.9,
+    "loud_mean_db": -10.9,
+    "centroid_hz": 1827
+   },
+   "visual": {
+    "luma_mean": 104.2,
+    "sat_mean": 146.0,
+    "motion_mean": 5.92,
+    "motion_first3s": 9.01,
+    "caption_band_mean": 0.106
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.67,
+    "cuts_on_beat_70ms": 0.0,
+    "cuts_on_hit_100ms": 0.0
+   }
+  },
+  {
+   "name": "Video-97891",
+   "duration_s": 80.77,
+   "language": "en",
+   "words": 225,
+   "wpm": 167.1,
+   "speech_ratio": 0.7,
+   "first_word_ms": 0,
+   "pauses_300ms": 43,
+   "hook_0_3s": "Why does one of the smallest countries in Europe, Denmark,",
+   "ending_last_6s": "So basically, everyone left, and I'm still stuck with you? Yep. Nuh.",
+   "questions": 6,
+   "hard_cuts": 10,
+   "cuts_per_min": 7.4,
+   "camera_moves_per_min": 56.5,
+   "camera_share": {
+    "zoom_in": 0.18,
+    "zoom_out": 0.18,
+    "pan": 0.07,
+    "hold": 0.57
+   },
+   "hook_zoom_0_3s": 4.32,
+   "popins": 12,
+   "popins_per_min": 8.9,
+   "popins_on_sfx": 0.25,
+   "visual_events": 94,
+   "visual_event_gap_ms_median": 667,
+   "visual_event_gap_ms_p90": 1620,
+   "visual_events_on_word_150ms": 0.63,
+   "audio": {
+    "tempo": 120.0,
+    "onsets_per_s": 2.59,
+    "sfx_hits": 58,
+    "silence_gaps": 8,
+    "loud_first3s_db": -12.2,
+    "loud_mean_db": -14.4,
+    "centroid_hz": 1572
+   },
+   "visual": {
+    "luma_mean": 155.0,
+    "sat_mean": 104.3,
+    "motion_mean": 4.13,
+    "motion_first3s": 8.74,
+    "caption_band_mean": 0.11
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.2,
+    "cuts_on_beat_70ms": 0.2,
+    "cuts_on_hit_100ms": 0.2
+   }
+  },
+  {
+   "name": "Video-98131",
+   "duration_s": 168.37,
+   "language": "en",
+   "words": 487,
+   "wpm": 173.5,
+   "speech_ratio": 0.74,
+   "first_word_ms": 0,
+   "pauses_300ms": 67,
+   "hook_0_3s": "Why did these 13 British colonies unite and become independent",
+   "ending_last_6s": "any case, from that moment on, the war becomes a war for independence. But that's a whole different story.",
+   "questions": 3,
+   "hard_cuts": 26,
+   "cuts_per_min": 9.3,
+   "camera_moves_per_min": 54.2,
+   "camera_share": {
+    "zoom_in": 0.13,
+    "zoom_out": 0.12,
+    "pan": 0.09,
+    "hold": 0.66
+   },
+   "hook_zoom_0_3s": 1.59,
+   "popins": 71,
+   "popins_per_min": 25.3,
+   "popins_on_sfx": 0.15,
+   "visual_events": 229,
+   "visual_event_gap_ms_median": 533,
+   "visual_event_gap_ms_p90": 1500,
+   "visual_events_on_word_150ms": 0.68,
+   "audio": {
+    "tempo": 136.4,
+    "onsets_per_s": 3.75,
+    "sfx_hits": 116,
+    "silence_gaps": 3,
+    "loud_first3s_db": -9.1,
+    "loud_mean_db": -12.1,
+    "centroid_hz": 1727
+   },
+   "visual": {
+    "luma_mean": 129.3,
+    "sat_mean": 108.5,
+    "motion_mean": 4.51,
+    "motion_first3s": 4.89,
+    "caption_band_mean": 0.127
+   },
+   "sync": {
+    "cuts_on_onset_70ms": 0.31,
+    "cuts_on_beat_70ms": 0.23,
+    "cuts_on_hit_100ms": 0.12
+   }
+  }
+ ]
+}

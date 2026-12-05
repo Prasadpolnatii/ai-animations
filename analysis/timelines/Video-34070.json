@@ -1,0 +1,2062 @@
+{
+ "meta": {
+  "name": "Video-34070",
+  "duration_s": 63.27,
+  "language": "en",
+  "words": 194,
+  "wpm": 184.0,
+  "speech_ratio": 0.72,
+  "first_word_ms": 0,
+  "pauses_300ms": 29,
+  "hook_0_3s": "Have you ever wondered why the meat of cows, pigs, sheep, and deer",
+  "ending_last_6s": "it was one of the easiest sources of meat to get. That's why its name stayed the way ordinary people called it. Chicken.",
+  "questions": 3,
+  "hard_cuts": 1,
+  "cuts_per_min": 0.9,
+  "camera_moves_per_min": 63.5,
+  "camera_share": {
+   "zoom_in": 0.15,
+   "zoom_out": 0.14,
+   "pan": 0.11,
+   "hold": 0.61
+  },
+  "hook_zoom_0_3s": 2.7,
+  "popins": 17,
+  "popins_per_min": 16.1,
+  "popins_on_sfx": 0.29,
+  "visual_events": 84,
+  "visual_event_gap_ms_median": 533,
+  "visual_event_gap_ms_p90": 1566,
+  "visual_events_on_word_150ms": 0.71,
+  "audio": {
+   "tempo": 122.4,
+   "onsets_per_s": 5.09,
+   "sfx_hits": 56,
+   "silence_gaps": 3,
+   "loud_first3s_db": -9.8,
+   "loud_mean_db": -13.5,
+   "centroid_hz": 1724
+  },
+  "visual": {
+   "luma_mean": 132.6,
+   "sat_mean": 86.3,
+   "motion_mean": 4.76,
+   "motion_first3s": 10.29,
+   "caption_band_mean": 0.134
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 1.0,
+   "cuts_on_beat_70ms": 0.0,
+   "cuts_on_hit_100ms": 0.0
+  }
+ },
+ "words": [
+  {
+   "w": "Have",
+   "s": 0,
+   "e": 220
+  },
+  {
+   "w": "you",
+   "s": 220,
+   "e": 280
+  },
+  {
+   "w": "ever",
+   "s": 280,
+   "e": 420
+  },
+  {
+   "w": "wondered",
+   "s": 420,
+   "e": 620
+  },
+  {
+   "w": "why",
+   "s": 620,
+   "e": 820
+  },
+  {
+   "w": "the",
+   "s": 820,
+   "e": 940
+  },
+  {
+   "w": "meat",
+   "s": 940,
+   "e": 1100
+  },
+  {
+   "w": "of",
+   "s": 1100,
+   "e": 1300
+  },
+  {
+   "w": "cows,",
+   "s": 1300,
+   "e": 1640
+  },
+  {
+   "w": "pigs,",
+   "s": 2020,
+   "e": 2140
+  },
+  {
+   "w": "sheep,",
+   "s": 2560,
+   "e": 2680
+  },
+  {
+   "w": "and",
+   "s": 2860,
+   "e": 2960
+  },
+  {
+   "w": "deer",
+   "s": 2960,
+   "e": 3180
+  },
+  {
+   "w": "is",
+   "s": 3180,
+   "e": 3520
+  },
+  {
+   "w": "called",
+   "s": 3520,
+   "e": 3700
+  },
+  {
+   "w": "beef,",
+   "s": 3700,
+   "e": 4020
+  },
+  {
+   "w": "pork,",
+   "s": 4480,
+   "e": 4560
+  },
+  {
+   "w": "mutton,",
+   "s": 4820,
+   "e": 5180
+  },
+  {
+   "w": "and",
+   "s": 5320,
+   "e": 5440
+  },
+  {
+   "w": "venison?",
+   "s": 5440,
+   "e": 5760
+  },
+  {
+   "w": "And",
+   "s": 6320,
+   "e": 6420
+  },
+  {
+   "w": "only",
+   "s": 6420,
+   "e": 6600
+  },
+  {
+   "w": "chicken",
+   "s": 6600,
+   "e": 6920
+  },
+  {
+   "w": "is",
+   "s": 6920,
+   "e": 7300
+  },
+  {
+   "w": "still",
+   "s": 7300,
+   "e": 7620
+  },
+  {
+   "w": "just",
+   "s": 7620,
+   "e": 7900
+  },
+  {
+   "w": "chicken.",
+   "s": 7900,
+   "e": 8340
+  },
+  {
+   "w": "Surprisingly,",
+   "s": 9080,
+   "e": 9520
+  },
+  {
+   "w": "it",
+   "s": 9860,
+   "e": 9940
+  },
+  {
+   "w": "all",
+   "s": 9940,
+   "e": 10140
+  },
+  {
+   "w": "goes",
+   "s": 10140,
+   "e": 10300
+  },
+  {
+   "w": "back",
+   "s": 10300,
+   "e": 10480
+  },
+  {
+   "w": "to",
+   "s": 10480,
+   "e": 10660
+  },
+  {
+   "w": "history.",
+   "s": 10660,
+   "e": 10940
+  },
+  {
+   "w": "1066,",
+   "s": 11660,
+   "e": 12100
+  },
+  {
+   "w": "England",
+   "s": 12540,
+   "e": 12720
+  },
+  {
+   "w": "speaks",
+   "s": 12720,
+   "e": 13020
+  },
+  {
+   "w": "Old",
+   "s": 13020,
+   "e": 13260
+  },
+  {
+   "w": "English,",
+   "s": 13260,
+   "e": 13600
+  },
+  {
+   "w": "while",
+   "s": 13820,
+   "e": 13940
+  },
+  {
+   "w": "France,",
+   "s": 13940,
+   "e": 14220
+  },
+  {
+   "w": "obviously,",
+   "s": 14420,
+   "e": 14880
+  },
+  {
+   "w": "speaks",
+   "s": 15060,
+   "e": 15240
+  },
+  {
+   "w": "French.",
+   "s": 15240,
+   "e": 15400
+  },
+  {
+   "w": "But",
+   "s": 15840,
+   "e": 16160
+  },
+  {
+   "w": "then,",
+   "s": 16160,
+   "e": 16440
+  },
+  {
+   "w": "the",
+   "s": 16580,
+   "e": 16680
+  },
+  {
+   "w": "Norman",
+   "s": 16680,
+   "e": 16920
+  },
+  {
+   "w": "Duke,",
+   "s": 16920,
+   "e": 17200
+  },
+  {
+   "w": "William",
+   "s": 17400,
+   "e": 17600
+  },
+  {
+   "w": "the",
+   "s": 17600,
+   "e": 17760
+  },
+  {
+   "w": "Conqueror,",
+   "s": 17760,
+   "e": 18200
+  },
+  {
+   "w": "decided",
+   "s": 18300,
+   "e": 18500
+  },
+  {
+   "w": "to",
+   "s": 18500,
+   "e": 18720
+  },
+  {
+   "w": "live",
+   "s": 18720,
+   "e": 18900
+  },
+  {
+   "w": "up",
+   "s": 18900,
+   "e": 19080
+  },
+  {
+   "w": "to",
+   "s": 19080,
+   "e": 19260
+  },
+  {
+   "w": "his",
+   "s": 19260,
+   "e": 19440
+  },
+  {
+   "w": "name.",
+   "s": 19440,
+   "e": 19580
+  },
+  {
+   "w": "He",
+   "s": 20060,
+   "e": 20220
+  },
+  {
+   "w": "gathered",
+   "s": 20220,
+   "e": 20480
+  },
+  {
+   "w": "an",
+   "s": 20480,
+   "e": 20660
+  },
+  {
+   "w": "army",
+   "s": 20660,
+   "e": 20900
+  },
+  {
+   "w": "across",
+   "s": 20900,
+   "e": 21380
+  },
+  {
+   "w": "the",
+   "s": 21380,
+   "e": 21640
+  },
+  {
+   "w": "English",
+   "s": 21640,
+   "e": 21840
+  },
+  {
+   "w": "channel",
+   "s": 21840,
+   "e": 22180
+  },
+  {
+   "w": "and",
+   "s": 22180,
+   "e": 22500
+  },
+  {
+   "w": "conquered",
+   "s": 22500,
+   "e": 22880
+  },
+  {
+   "w": "England,",
+   "s": 22880,
+   "e": 23260
+  },
+  {
+   "w": "becoming",
+   "s": 23620,
+   "e": 23800
+  },
+  {
+   "w": "king.",
+   "s": 23800,
+   "e": 24120
+  },
+  {
+   "w": "And",
+   "s": 24600,
+   "e": 24760
+  },
+  {
+   "w": "just",
+   "s": 24760,
+   "e": 24900
+  },
+  {
+   "w": "like",
+   "s": 24900,
+   "e": 25100
+  },
+  {
+   "w": "that,",
+   "s": 25100,
+   "e": 25320
+  },
+  {
+   "w": "French",
+   "s": 25640,
+   "e": 25720
+  },
+  {
+   "w": "became",
+   "s": 25720,
+   "e": 26000
+  },
+  {
+   "w": "the",
+   "s": 26000,
+   "e": 26180
+  },
+  {
+   "w": "language",
+   "s": 26180,
+   "e": 26400
+  },
+  {
+   "w": "of",
+   "s": 26400,
+   "e": 26660
+  },
+  {
+   "w": "England's",
+   "s": 26660,
+   "e": 27060
+  },
+  {
+   "w": "nobility.",
+   "s": 27060,
+   "e": 27400
+  },
+  {
+   "w": "Bonjour!",
+   "s": 27980,
+   "e": 28420
+  },
+  {
+   "w": "And",
+   "s": 29440,
+   "e": 29920
+  },
+  {
+   "w": "what",
+   "s": 29920,
+   "e": 30400
+  },
+  {
+   "w": "kind",
+   "s": 30400,
+   "e": 30560
+  },
+  {
+   "w": "of",
+   "s": 30560,
+   "e": 30700
+  },
+  {
+   "w": "meat",
+   "s": 30700,
+   "e": 30860
+  },
+  {
+   "w": "does",
+   "s": 30860,
+   "e": 31120
+  },
+  {
+   "w": "the",
+   "s": 31120,
+   "e": 31260
+  },
+  {
+   "w": "nobility",
+   "s": 31260,
+   "e": 31560
+  },
+  {
+   "w": "usually",
+   "s": 31560,
+   "e": 31860
+  },
+  {
+   "w": "eat?",
+   "s": 31860,
+   "e": 32240
+  },
+  {
+   "w": "Well,",
+   "s": 32760,
+   "e": 32940
+  },
+  {
+   "w": "pretty",
+   "s": 33220,
+   "e": 33340
+  },
+  {
+   "w": "much",
+   "s": 33340,
+   "e": 33560
+  },
+  {
+   "w": "any",
+   "s": 33560,
+   "e": 33760
+  },
+  {
+   "w": "kind,",
+   "s": 33760,
+   "e": 34020
+  },
+  {
+   "w": "because",
+   "s": 34200,
+   "e": 34400
+  },
+  {
+   "w": "they're",
+   "s": 34400,
+   "e": 34700
+  },
+  {
+   "w": "rich.",
+   "s": 34700,
+   "e": 34980
+  },
+  {
+   "w": "So",
+   "s": 35400,
+   "e": 35640
+  },
+  {
+   "w": "it",
+   "s": 35640,
+   "e": 35720
+  },
+  {
+   "w": "turned",
+   "s": 35720,
+   "e": 35880
+  },
+  {
+   "w": "out",
+   "s": 35880,
+   "e": 36120
+  },
+  {
+   "w": "that",
+   "s": 36120,
+   "e": 36300
+  },
+  {
+   "w": "ordinary",
+   "s": 36300,
+   "e": 36600
+  },
+  {
+   "w": "peasants",
+   "s": 36600,
+   "e": 37060
+  },
+  {
+   "w": "kept",
+   "s": 37060,
+   "e": 37320
+  },
+  {
+   "w": "raising",
+   "s": 37320,
+   "e": 37620
+  },
+  {
+   "w": "the",
+   "s": 37620,
+   "e": 37800
+  },
+  {
+   "w": "animals",
+   "s": 37800,
+   "e": 38080
+  },
+  {
+   "w": "and",
+   "s": 38080,
+   "e": 38340
+  },
+  {
+   "w": "calling",
+   "s": 38340,
+   "e": 38600
+  },
+  {
+   "w": "them",
+   "s": 38600,
+   "e": 38820
+  },
+  {
+   "w": "by",
+   "s": 38820,
+   "e": 39000
+  },
+  {
+   "w": "their",
+   "s": 39000,
+   "e": 39140
+  },
+  {
+   "w": "old",
+   "s": 39140,
+   "e": 39340
+  },
+  {
+   "w": "English",
+   "s": 39340,
+   "e": 39660
+  },
+  {
+   "w": "names,",
+   "s": 39660,
+   "e": 40040
+  },
+  {
+   "w": "cow,",
+   "s": 40380,
+   "e": 40680
+  },
+  {
+   "w": "pig,",
+   "s": 41080,
+   "e": 41140
+  },
+  {
+   "w": "sheep,",
+   "s": 41600,
+   "e": 41680
+  },
+  {
+   "w": "and",
+   "s": 41960,
+   "e": 42040
+  },
+  {
+   "w": "deer.",
+   "s": 42040,
+   "e": 42240
+  },
+  {
+   "w": "But",
+   "s": 42700,
+   "e": 42780
+  },
+  {
+   "w": "the",
+   "s": 42780,
+   "e": 42880
+  },
+  {
+   "w": "nobility",
+   "s": 42880,
+   "e": 43300
+  },
+  {
+   "w": "called",
+   "s": 43300,
+   "e": 43580
+  },
+  {
+   "w": "the",
+   "s": 43580,
+   "e": 43740
+  },
+  {
+   "w": "meat",
+   "s": 43740,
+   "e": 43900
+  },
+  {
+   "w": "by",
+   "s": 43900,
+   "e": 44060
+  },
+  {
+   "w": "its",
+   "s": 44060,
+   "e": 44220
+  },
+  {
+   "w": "French",
+   "s": 44220,
+   "e": 44440
+  },
+  {
+   "w": "names,",
+   "s": 44440,
+   "e": 44780
+  },
+  {
+   "w": "buff,",
+   "s": 45240,
+   "e": 45320
+  },
+  {
+   "w": "pork,",
+   "s": 45800,
+   "e": 45920
+  },
+  {
+   "w": "mutton,",
+   "s": 46340,
+   "e": 46580
+  },
+  {
+   "w": "and",
+   "s": 46740,
+   "e": 46960
+  },
+  {
+   "w": "venison,",
+   "s": 46960,
+   "e": 47280
+  },
+  {
+   "w": "which",
+   "s": 47660,
+   "e": 47980
+  },
+  {
+   "w": "eventually",
+   "s": 47980,
+   "e": 48440
+  },
+  {
+   "w": "turned",
+   "s": 48440,
+   "e": 48720
+  },
+  {
+   "w": "into",
+   "s": 48720,
+   "e": 48940
+  },
+  {
+   "w": "the",
+   "s": 48940,
+   "e": 49040
+  },
+  {
+   "w": "words",
+   "s": 49040,
+   "e": 49220
+  },
+  {
+   "w": "we",
+   "s": 49220,
+   "e": 49420
+  },
+  {
+   "w": "use",
+   "s": 49420,
+   "e": 49620
+  },
+  {
+   "w": "today.",
+   "s": 49620,
+   "e": 49900
+  },
+  {
+   "w": "But",
+   "s": 50360,
+   "e": 50480
+  },
+  {
+   "w": "what",
+   "s": 50480,
+   "e": 50620
+  },
+  {
+   "w": "about",
+   "s": 50620,
+   "e": 50820
+  },
+  {
+   "w": "chicken?",
+   "s": 50820,
+   "e": 51040
+  },
+  {
+   "w": "Well,",
+   "s": 51740,
+   "e": 51960
+  },
+  {
+   "w": "absolutely",
+   "s": 52180,
+   "e": 52620
+  },
+  {
+   "w": "everyone",
+   "s": 52620,
+   "e": 53220
+  },
+  {
+   "w": "ate",
+   "s": 53220,
+   "e": 53440
+  },
+  {
+   "w": "chicken.",
+   "s": 53440,
+   "e": 53740
+  },
+  {
+   "w": "For",
+   "s": 54140,
+   "e": 54460
+  },
+  {
+   "w": "the",
+   "s": 54460,
+   "e": 54600
+  },
+  {
+   "w": "elite,",
+   "s": 54600,
+   "e": 54820
+  },
+  {
+   "w": "it",
+   "s": 55040,
+   "e": 55120
+  },
+  {
+   "w": "wasn't",
+   "s": 55120,
+   "e": 55360
+  },
+  {
+   "w": "considered",
+   "s": 55360,
+   "e": 55720
+  },
+  {
+   "w": "luxury",
+   "s": 55720,
+   "e": 56020
+  },
+  {
+   "w": "meat.",
+   "s": 56020,
+   "e": 56360
+  },
+  {
+   "w": "And",
+   "s": 56360,
+   "e": 56700
+  },
+  {
+   "w": "for",
+   "s": 56700,
+   "e": 56820
+  },
+  {
+   "w": "common",
+   "s": 56820,
+   "e": 57080
+  },
+  {
+   "w": "people,",
+   "s": 57080,
+   "e": 57400
+  },
+  {
+   "w": "it",
+   "s": 57580,
+   "e": 57640
+  },
+  {
+   "w": "was",
+   "s": 57640,
+   "e": 57740
+  },
+  {
+   "w": "one",
+   "s": 57740,
+   "e": 57900
+  },
+  {
+   "w": "of",
+   "s": 57900,
+   "e": 57960
+  },
+  {
+   "w": "the",
+   "s": 57960,
+   "e": 58060
+  },
+  {
+   "w": "easiest",
+   "s": 58060,
+   "e": 58500
+  },
+  {
+   "w": "sources",
+   "s": 58500,
+   "e": 58780
+  },
+  {
+   "w": "of",
+   "s": 58780,
+   "e": 59060
+  },
+  {
+   "w": "meat",
+   "s": 59060,
+   "e": 59200
+  },
+  {
+   "w": "to",
+   "s": 59200,
+   "e": 59360
+  },
+  {
+   "w": "get.",
+   "s": 59360,
+   "e": 59500
+  },
+  {
+   "w": "That's",
+   "s": 59840,
+   "e": 60060
+  },
+  {
+   "w": "why",
+   "s": 60060,
+   "e": 60160
+  },
+  {
+   "w": "its",
+   "s": 60160,
+   "e": 60320
+  },
+  {
+   "w": "name",
+   "s": 60320,
+   "e": 60480
+  },
+  {
+   "w": "stayed",
+   "s": 60480,
+   "e": 60740
+  },
+  {
+   "w": "the",
+   "s": 60740,
+   "e": 60900
+  },
+  {
+   "w": "way",
+   "s": 60900,
+   "e": 61020
+  },
+  {
+   "w": "ordinary",
+   "s": 61020,
+   "e": 61360
+  },
+  {
+   "w": "people",
+   "s": 61360,
+   "e": 61740
+  },
+  {
+   "w": "called",
+   "s": 61740,
+   "e": 61960
+  },
+  {
+   "w": "it.",
+   "s": 61960,
+   "e": 62140
+  },
+  {
+   "w": "Chicken.",
+   "s": 62320,
+   "e": 62680
+  }
+ ],
+ "pauses_ms": [
+  [
+   1640,
+   2020
+  ],
+  [
+   2140,
+   2560
+  ],
+  [
+   4020,
+   4480
+  ],
+  [
+   5760,
+   6320
+  ],
+  [
+   8340,
+   9080
+  ],
+  [
+   9520,
+   9860
+  ],
+  [
+   10940,
+   11660
+  ],
+  [
+   12100,
+   12540
+  ],
+  [
+   15400,
+   15840
+  ],
+  [
+   19580,
+   20060
+  ],
+  [
+   23260,
+   23620
+  ],
+  [
+   24120,
+   24600
+  ],
+  [
+   25320,
+   25640
+  ],
+  [
+   27400,
+   27980
+  ],
+  [
+   28420,
+   29440
+  ],
+  [
+   32240,
+   32760
+  ],
+  [
+   34980,
+   35400
+  ],
+  [
+   40040,
+   40380
+  ],
+  [
+   40680,
+   41080
+  ],
+  [
+   41140,
+   41600
+  ],
+  [
+   42240,
+   42700
+  ],
+  [
+   44780,
+   45240
+  ],
+  [
+   45320,
+   45800
+  ],
+  [
+   45920,
+   46340
+  ],
+  [
+   47280,
+   47660
+  ],
+  [
+   49900,
+   50360
+  ],
+  [
+   51040,
+   51740
+  ],
+  [
+   53740,
+   54140
+  ],
+  [
+   59500,
+   59840
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 3180,
+   "text": "Have you ever wondered why the meat of cows, pigs, sheep, and deer"
+  },
+  {
+   "s": 3180,
+   "e": 5760,
+   "text": "is called beef, pork, mutton, and venison?"
+  },
+  {
+   "s": 6320,
+   "e": 8340,
+   "text": "And only chicken is still just chicken."
+  },
+  {
+   "s": 9080,
+   "e": 10940,
+   "text": "Surprisingly, it all goes back to history."
+  },
+  {
+   "s": 11660,
+   "e": 13600,
+   "text": "1066, England speaks Old English,"
+  },
+  {
+   "s": 13820,
+   "e": 15400,
+   "text": "while France, obviously, speaks French."
+  },
+  {
+   "s": 15840,
+   "e": 18200,
+   "text": "But then, the Norman Duke, William the Conqueror,"
+  },
+  {
+   "s": 18300,
+   "e": 19580,
+   "text": "decided to live up to his name."
+  },
+  {
+   "s": 20060,
+   "e": 22180,
+   "text": "He gathered an army across the English channel"
+  },
+  {
+   "s": 22180,
+   "e": 24120,
+   "text": "and conquered England, becoming king."
+  },
+  {
+   "s": 24600,
+   "e": 27400,
+   "text": "And just like that, French became the language of England's nobility."
+  },
+  {
+   "s": 27980,
+   "e": 28420,
+   "text": "Bonjour!"
+  },
+  {
+   "s": 29440,
+   "e": 32240,
+   "text": "And what kind of meat does the nobility usually eat?"
+  },
+  {
+   "s": 32760,
+   "e": 34980,
+   "text": "Well, pretty much any kind, because they're rich."
+  },
+  {
+   "s": 35400,
+   "e": 38080,
+   "text": "So it turned out that ordinary peasants kept raising the animals"
+  },
+  {
+   "s": 38080,
+   "e": 40040,
+   "text": "and calling them by their old English names,"
+  },
+  {
+   "s": 40380,
+   "e": 42240,
+   "text": "cow, pig, sheep, and deer."
+  },
+  {
+   "s": 42700,
+   "e": 44780,
+   "text": "But the nobility called the meat by its French names,"
+  },
+  {
+   "s": 45240,
+   "e": 47280,
+   "text": "buff, pork, mutton, and venison,"
+  },
+  {
+   "s": 47660,
+   "e": 49900,
+   "text": "which eventually turned into the words we use today."
+  },
+  {
+   "s": 50360,
+   "e": 51040,
+   "text": "But what about chicken?"
+  },
+  {
+   "s": 51740,
+   "e": 53740,
+   "text": "Well, absolutely everyone ate chicken."
+  },
+  {
+   "s": 54140,
+   "e": 56360,
+   "text": "For the elite, it wasn't considered luxury meat."
+  },
+  {
+   "s": 56360,
+   "e": 59500,
+   "text": "And for common people, it was one of the easiest sources of meat to get."
+  },
+  {
+   "s": 59840,
+   "e": 62140,
+   "text": "That's why its name stayed the way ordinary people called it."
+  },
+  {
+   "s": 62320,
+   "e": 62680,
+   "text": "Chicken."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 10767,
+   "dur_ms": 10767,
+   "motion": 10.2,
+   "luma": 116.3,
+   "sat": 128.4,
+   "palette": [
+    "#445235",
+    "#9f8760",
+    "#f0e6d7"
+   ]
+  },
+  {
+   "start_ms": 10767,
+   "end_ms": 63267,
+   "dur_ms": 52500,
+   "motion": 3.65,
+   "luma": 135.9,
+   "sat": 77.7,
+   "palette": [
+    "#7b817f",
+    "#a58a79",
+    "#3f2f23"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 100,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 100,
+   "end_ms": 1433,
+   "total_zoom": 3.4,
+   "peak_zoom_rate_pct_per_frame": 6.14
+  },
+  {
+   "type": "hold",
+   "start_ms": 1433,
+   "end_ms": 1933,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 1933,
+   "end_ms": 3033,
+   "total_zoom": 0.78,
+   "peak_zoom_rate_pct_per_frame": 1.14
+  },
+  {
+   "type": "hold",
+   "start_ms": 3033,
+   "end_ms": 3900,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 3900,
+   "end_ms": 4433,
+   "total_zoom": 1.08,
+   "peak_zoom_rate_pct_per_frame": 0.61
+  },
+  {
+   "type": "hold",
+   "start_ms": 4433,
+   "end_ms": 6233,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "pan",
+   "start_ms": 6233,
+   "end_ms": 6533,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 6533,
+   "end_ms": 6833,
+   "total_zoom": 1.05,
+   "peak_zoom_rate_pct_per_frame": 0.63
+  },
+  {
+   "type": "pan",
+   "start_ms": 6833,
+   "end_ms": 7300,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "hold",
+   "start_ms": 7300,
+   "end_ms": 7833,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 7833,
+   "end_ms": 8500,
+   "total_zoom": 0.79,
+   "peak_zoom_rate_pct_per_frame": 1.94
+  },
+  {
+   "type": "hold",
+   "start_ms": 8500,
+   "end_ms": 9367,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.4
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 9367,
+   "end_ms": 10167,
+   "total_zoom": 0.7,
+   "peak_zoom_rate_pct_per_frame": 2.94
+  },
+  {
+   "type": "hold",
+   "start_ms": 10167,
+   "end_ms": 10367,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "pan",
+   "start_ms": 10367,
+   "end_ms": 11367,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 11367,
+   "end_ms": 12567,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 12567,
+   "end_ms": 13533,
+   "total_zoom": 1.37,
+   "peak_zoom_rate_pct_per_frame": 2.73
+  },
+  {
+   "type": "hold",
+   "start_ms": 13533,
+   "end_ms": 14033,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 14033,
+   "end_ms": 14267,
+   "total_zoom": 1.06,
+   "peak_zoom_rate_pct_per_frame": 1.19
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 14267,
+   "end_ms": 14767,
+   "total_zoom": 0.94,
+   "peak_zoom_rate_pct_per_frame": 0.71
+  },
+  {
+   "type": "hold",
+   "start_ms": 14767,
+   "end_ms": 15267,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 15267,
+   "end_ms": 15600,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 1.14
+  },
+  {
+   "type": "hold",
+   "start_ms": 15600,
+   "end_ms": 16400,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 16400,
+   "end_ms": 17567,
+   "total_zoom": 3.65,
+   "peak_zoom_rate_pct_per_frame": 8.89
+  },
+  {
+   "type": "hold",
+   "start_ms": 17567,
+   "end_ms": 19133,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 19133,
+   "end_ms": 19633,
+   "total_zoom": 3.04,
+   "peak_zoom_rate_pct_per_frame": 16.6
+  },
+  {
+   "type": "hold",
+   "start_ms": 19633,
+   "end_ms": 20200,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 20200,
+   "end_ms": 21033,
+   "total_zoom": 0.19,
+   "peak_zoom_rate_pct_per_frame": 16.15
+  },
+  {
+   "type": "hold",
+   "start_ms": 21033,
+   "end_ms": 22433,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "pan",
+   "start_ms": 22433,
+   "end_ms": 22667,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.23
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 22667,
+   "end_ms": 23067,
+   "total_zoom": 0.96,
+   "peak_zoom_rate_pct_per_frame": 0.89
+  },
+  {
+   "type": "hold",
+   "start_ms": 23067,
+   "end_ms": 23700,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "pan",
+   "start_ms": 23700,
+   "end_ms": 24333,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.18
+  },
+  {
+   "type": "hold",
+   "start_ms": 24333,
+   "end_ms": 25033,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 25033,
+   "end_ms": 26300,
+   "total_zoom": 0.11,
+   "peak_zoom_rate_pct_per_frame": 12.45
+  },
+  {
+   "type": "hold",
+   "start_ms": 26300,
+   "end_ms": 27767,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 27767,
+   "end_ms": 28267,
+   "total_zoom": 1.62,
+   "peak_zoom_rate_pct_per_frame": 6.84
+  },
+  {
+   "type": "hold",
+   "start_ms": 28267,
+   "end_ms": 30433,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 30433,
+   "end_ms": 31100,
+   "total_zoom": 0.57,
+   "peak_zoom_rate_pct_per_frame": 5.68
+  },
+  {
+   "type": "hold",
+   "start_ms": 31100,
+   "end_ms": 34133,
+   "total_zoom": 1.06,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "pan",
+   "start_ms": 34133,
+   "end_ms": 34733,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "hold",
+   "start_ms": 34733,
+   "end_ms": 36300,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.18
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 36300,
+   "end_ms": 37433,
+   "total_zoom": 1.55,
+   "peak_zoom_rate_pct_per_frame": 4.84
+  },
+  {
+   "type": "pan",
+   "start_ms": 37433,
+   "end_ms": 37733,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "hold",
+   "start_ms": 37733,
+   "end_ms": 40467,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.11
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 40467,
+   "end_ms": 41267,
+   "total_zoom": 0.44,
+   "peak_zoom_rate_pct_per_frame": 9.76
+  },
+  {
+   "type": "pan",
+   "start_ms": 41267,
+   "end_ms": 42167,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "hold",
+   "start_ms": 42167,
+   "end_ms": 43833,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.13
+  },
+  {
+   "type": "pan",
+   "start_ms": 43833,
+   "end_ms": 44267,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 44267,
+   "end_ms": 44900,
+   "total_zoom": 1.13,
+   "peak_zoom_rate_pct_per_frame": 1.24
+  },
+  {
+   "type": "pan",
+   "start_ms": 44900,
+   "end_ms": 45100,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "hold",
+   "start_ms": 45100,
+   "end_ms": 48367,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.11
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 48367,
+   "end_ms": 48700,
+   "total_zoom": 0.93,
+   "peak_zoom_rate_pct_per_frame": 0.91
+  },
+  {
+   "type": "hold",
+   "start_ms": 48700,
+   "end_ms": 52300,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 52300,
+   "end_ms": 52733,
+   "total_zoom": 0.61,
+   "peak_zoom_rate_pct_per_frame": 9.1
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 52733,
+   "end_ms": 52967,
+   "total_zoom": 1.05,
+   "peak_zoom_rate_pct_per_frame": 0.89
+  },
+  {
+   "type": "hold",
+   "start_ms": 52967,
+   "end_ms": 55267,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 55267,
+   "end_ms": 55933,
+   "total_zoom": 2.43,
+   "peak_zoom_rate_pct_per_frame": 10.73
+  },
+  {
+   "type": "hold",
+   "start_ms": 55933,
+   "end_ms": 57200,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.18
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 57200,
+   "end_ms": 57800,
+   "total_zoom": 0.84,
+   "peak_zoom_rate_pct_per_frame": 1.09
+  },
+  {
+   "type": "pan",
+   "start_ms": 57800,
+   "end_ms": 59600,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "hold",
+   "start_ms": 59600,
+   "end_ms": 60867,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.21
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 60867,
+   "end_ms": 61567,
+   "total_zoom": 3.86,
+   "peak_zoom_rate_pct_per_frame": 15.67
+  },
+  {
+   "type": "hold",
+   "start_ms": 61567,
+   "end_ms": 62300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 62300,
+   "end_ms": 62767,
+   "total_zoom": 1.07,
+   "peak_zoom_rate_pct_per_frame": 1.35
+  },
+  {
+   "type": "hold",
+   "start_ms": 62767,
+   "end_ms": 63267,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  }
+ ],
+ "popins": [
+  {
+   "f": 324,
+   "ms": 10800,
+   "strength": 4.7
+  },
+  {
+   "f": 383,
+   "ms": 12767,
+   "strength": 60.4
+  },
+  {
+   "f": 426,
+   "ms": 14200,
+   "strength": 4.9
+  },
+  {
+   "f": 579,
+   "ms": 19300,
+   "strength": 9.1
+  },
+  {
+   "f": 586,
+   "ms": 19533,
+   "strength": 16.4
+  },
+  {
+   "f": 608,
+   "ms": 20267,
+   "strength": 13.2
+  },
+  {
+   "f": 615,
+   "ms": 20500,
+   "strength": 7.3
+  },
+  {
+   "f": 711,
+   "ms": 23700,
+   "strength": 3.6
+  },
+  {
+   "f": 919,
+   "ms": 30633,
+   "strength": 55.9
+  },
+  {
+   "f": 1526,
+   "ms": 50867,
+   "strength": 2943.0
+  },
+  {
+   "f": 1572,
+   "ms": 52400,
+   "strength": 137.0
+  },
+  {
+   "f": 1579,
+   "ms": 52633,
+   "strength": 73.3
+  },
+  {
+   "f": 1626,
+   "ms": 54200,
+   "strength": 808.6
+  },
+  {
+   "f": 1633,
+   "ms": 54433,
+   "strength": 534.1
+  },
+  {
+   "f": 1659,
+   "ms": 55300,
+   "strength": 41.8
+  },
+  {
+   "f": 1720,
+   "ms": 57333,
+   "strength": 7.0
+  },
+  {
+   "f": 1871,
+   "ms": 62367,
+   "strength": 8.3
+  }
+ ],
+ "sfx_hits_ms": [
+  190,
+  2820,
+  3510,
+  4410,
+  5540,
+  6380,
+  7280,
+  9160,
+  10440,
+  11540,
+  12260,
+  13920,
+  14100,
+  14560,
+  15360,
+  16120,
+  16260,
+  18340,
+  18850,
+  27110,
+  29100,
+  30260,
+  31080,
+  32820,
+  33240,
+  34270,
+  34620,
+  35440,
+  35630,
+  36260,
+  40520,
+  41050,
+  41940,
+  42760,
+  44020,
+  45060,
+  45260,
+  45740,
+  46250,
+  46880,
+  47930,
+  50290,
+  50450,
+  50610,
+  51870,
+  52220,
+  52910,
+  54160,
+  54460,
+  55090,
+  55240,
+  55870,
+  59820,
+  62270,
+  62580,
+  62620
+ ],
+ "silence_gaps_ms": [
+  [
+   29790,
+   30180
+  ],
+  [
+   51390,
+   51760
+  ],
+  [
+   62930,
+   63220
+  ]
+ ],
+ "loudness_db_per_500ms": [
+  -12.2,
+  -4.6,
+  -10.8,
+  -10.9,
+  -9.8,
+  -10.6,
+  -8.4,
+  -10.8,
+  -21.9,
+  -15.7,
+  -11.7,
+  -12.2,
+  -27.8,
+  -6.9,
+  -15.0,
+  -6.7,
+  -12.6,
+  -34.3,
+  -14.7,
+  -9.9,
+  -4.8,
+  -11.6,
+  -26.3,
+  -7.7,
+  -16.2,
+  -5.7,
+  -7.5,
+  -15.1,
+  -10.6,
+  -11.6,
+  -10.7,
+  -30.0,
+  -8.6,
+  -7.4,
+  -11.0,
+  -6.0,
+  -11.0,
+  -5.7,
+  -8.4,
+  -28.6,
+  -13.6,
+  -6.1,
+  -14.4,
+  -9.6,
+  -10.0,
+  -8.2,
+  -15.3,
+  -14.3,
+  -25.5,
+  -15.6,
+  -8.1,
+  -10.0,
+  -6.6,
+  -10.9,
+  -7.9,
+  -27.0,
+  -7.9,
+  -16.4,
+  -14.8,
+  -30.8,
+  -27.1,
+  -8.1,
+  -4.8,
+  -6.4,
+  -20.6,
+  -16.6,
+  -14.0,
+  -8.8,
+  -13.0,
+  -9.2,
+  -32.0,
+  -9.2,
+  -6.0,
+  -7.3,
+  -12.2,
+  -5.4,
+  -11.5,
+  -5.8,
+  -9.6,
+  -9.3,
+  -29.5,
+  -12.3,
+  -14.7,
+  -14.9,
+  -15.0,
+  -16.6,
+  -5.0,
+  -9.3,
+  -9.6,
+  -19.6,
+  -17.2,
+  -19.2,
+  -18.5,
+  -12.1,
+  -8.2,
+  -25.8,
+  -6.2,
+  -9.1,
+  -9.9,
+  -10.1,
+  -25.4,
+  -6.3,
+  -21.4,
+  -27.4,
+  -11.9,
+  -8.2,
+  -6.8,
+  -23.6,
+  -23.7,
+  -6.6,
+  -8.4,
+  -6.8,
+  -15.8,
+  -10.9,
+  -6.1,
+  -8.4,
+  -8.5,
+  -8.7,
+  -10.4,
+  -18.0,
+  -7.6,
+  -7.9,
+  -6.2,
+  -9.6,
+  -12.4,
+  -22.0,
+  -79.9
+ ]
+}

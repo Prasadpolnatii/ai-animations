@@ -1,0 +1,2275 @@
+{
+ "meta": {
+  "name": "Video-92190",
+  "duration_s": 79.13,
+  "language": "en",
+  "words": 236,
+  "wpm": 178.9,
+  "speech_ratio": 0.83,
+  "first_word_ms": 0,
+  "pauses_300ms": 22,
+  "hook_0_3s": "Along the border between the US and Canada lie the Great Lakes.",
+  "ending_last_6s": "and home to around 4 ,000 species of plants and animals. So yeah, they really are great.",
+  "questions": 1,
+  "hard_cuts": 3,
+  "cuts_per_min": 2.3,
+  "camera_moves_per_min": 53.1,
+  "camera_share": {
+   "zoom_in": 0.14,
+   "zoom_out": 0.21,
+   "pan": 0.08,
+   "hold": 0.57
+  },
+  "hook_zoom_0_3s": 0.71,
+  "popins": 16,
+  "popins_per_min": 12.1,
+  "popins_on_sfx": 0.31,
+  "visual_events": 87,
+  "visual_event_gap_ms_median": 733,
+  "visual_event_gap_ms_p90": 1600,
+  "visual_events_on_word_150ms": 0.75,
+  "audio": {
+   "tempo": 122.4,
+   "onsets_per_s": 4.74,
+   "sfx_hits": 61,
+   "silence_gaps": 1,
+   "loud_first3s_db": -7.9,
+   "loud_mean_db": -10.9,
+   "centroid_hz": 1827
+  },
+  "visual": {
+   "luma_mean": 104.2,
+   "sat_mean": 146.0,
+   "motion_mean": 5.92,
+   "motion_first3s": 9.01,
+   "caption_band_mean": 0.106
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.67,
+   "cuts_on_beat_70ms": 0.0,
+   "cuts_on_hit_100ms": 0.0
+  }
+ },
+ "words": [
+  {
+   "w": "Along",
+   "s": 0,
+   "e": 200
+  },
+  {
+   "w": "the",
+   "s": 200,
+   "e": 400
+  },
+  {
+   "w": "border",
+   "s": 400,
+   "e": 580
+  },
+  {
+   "w": "between",
+   "s": 580,
+   "e": 900
+  },
+  {
+   "w": "the",
+   "s": 900,
+   "e": 1060
+  },
+  {
+   "w": "US",
+   "s": 1060,
+   "e": 1300
+  },
+  {
+   "w": "and",
+   "s": 1300,
+   "e": 1560
+  },
+  {
+   "w": "Canada",
+   "s": 1560,
+   "e": 1940
+  },
+  {
+   "w": "lie",
+   "s": 1940,
+   "e": 2300
+  },
+  {
+   "w": "the",
+   "s": 2300,
+   "e": 2460
+  },
+  {
+   "w": "Great",
+   "s": 2460,
+   "e": 2700
+  },
+  {
+   "w": "Lakes.",
+   "s": 2700,
+   "e": 2920
+  },
+  {
+   "w": "But",
+   "s": 3460,
+   "e": 3600
+  },
+  {
+   "w": "what's",
+   "s": 3600,
+   "e": 4180
+  },
+  {
+   "w": "so",
+   "s": 4180,
+   "e": 4280
+  },
+  {
+   "w": "great",
+   "s": 4280,
+   "e": 4500
+  },
+  {
+   "w": "about",
+   "s": 4500,
+   "e": 4700
+  },
+  {
+   "w": "them?",
+   "s": 4700,
+   "e": 4960
+  },
+  {
+   "w": "The",
+   "s": 5420,
+   "e": 5500
+  },
+  {
+   "w": "Great",
+   "s": 5500,
+   "e": 5660
+  },
+  {
+   "w": "Lakes",
+   "s": 5660,
+   "e": 5860
+  },
+  {
+   "w": "are",
+   "s": 5860,
+   "e": 6100
+  },
+  {
+   "w": "made",
+   "s": 6100,
+   "e": 6240
+  },
+  {
+   "w": "up",
+   "s": 6240,
+   "e": 6360
+  },
+  {
+   "w": "of",
+   "s": 6360,
+   "e": 6560
+  },
+  {
+   "w": "five",
+   "s": 6560,
+   "e": 6920
+  },
+  {
+   "w": "lakes,",
+   "s": 6920,
+   "e": 7160
+  },
+  {
+   "w": "Superior,",
+   "s": 7560,
+   "e": 7820
+  },
+  {
+   "w": "Michigan,",
+   "s": 8220,
+   "e": 8420
+  },
+  {
+   "w": "Hiran,",
+   "s": 8900,
+   "e": 9100
+  },
+  {
+   "w": "Erie,",
+   "s": 9380,
+   "e": 9600
+  },
+  {
+   "w": "and",
+   "s": 9880,
+   "e": 9940
+  },
+  {
+   "w": "Ontario.",
+   "s": 9940,
+   "e": 10400
+  },
+  {
+   "w": "Together",
+   "s": 10840,
+   "e": 11080
+  },
+  {
+   "w": "they",
+   "s": 11080,
+   "e": 11400
+  },
+  {
+   "w": "hold",
+   "s": 11400,
+   "e": 11600
+  },
+  {
+   "w": "about",
+   "s": 11600,
+   "e": 11800
+  },
+  {
+   "w": "20",
+   "s": 11800,
+   "e": 12180
+  },
+  {
+   "w": "%",
+   "s": 12180,
+   "e": 12560
+  },
+  {
+   "w": "of",
+   "s": 12560,
+   "e": 12820
+  },
+  {
+   "w": "all",
+   "s": 12820,
+   "e": 13180
+  },
+  {
+   "w": "the",
+   "s": 13180,
+   "e": 13380
+  },
+  {
+   "w": "surface",
+   "s": 13380,
+   "e": 13660
+  },
+  {
+   "w": "freshwater",
+   "s": 13660,
+   "e": 14080
+  },
+  {
+   "w": "on",
+   "s": 14080,
+   "e": 14420
+  },
+  {
+   "w": "the",
+   "s": 14420,
+   "e": 14540
+  },
+  {
+   "w": "planet.",
+   "s": 14540,
+   "e": 14900
+  },
+  {
+   "w": "That's",
+   "s": 15220,
+   "e": 15500
+  },
+  {
+   "w": "almost",
+   "s": 15500,
+   "e": 15660
+  },
+  {
+   "w": "23",
+   "s": 15660,
+   "e": 16320
+  },
+  {
+   "w": "quadrillion",
+   "s": 16320,
+   "e": 17080
+  },
+  {
+   "w": "liters",
+   "s": 17080,
+   "e": 17400
+  },
+  {
+   "w": "of",
+   "s": 17400,
+   "e": 17640
+  },
+  {
+   "w": "water.",
+   "s": 17640,
+   "e": 17980
+  },
+  {
+   "w": "But",
+   "s": 18320,
+   "e": 18420
+  },
+  {
+   "w": "that",
+   "s": 18420,
+   "e": 18560
+  },
+  {
+   "w": "number",
+   "s": 18560,
+   "e": 18800
+  },
+  {
+   "w": "is",
+   "s": 18800,
+   "e": 18960
+  },
+  {
+   "w": "probably",
+   "s": 18960,
+   "e": 19400
+  },
+  {
+   "w": "hard",
+   "s": 19400,
+   "e": 19660
+  },
+  {
+   "w": "to",
+   "s": 19660,
+   "e": 19800
+  },
+  {
+   "w": "picture.",
+   "s": 19800,
+   "e": 20060
+  },
+  {
+   "w": "So",
+   "s": 20360,
+   "e": 20440
+  },
+  {
+   "w": "just",
+   "s": 20440,
+   "e": 20560
+  },
+  {
+   "w": "imagine",
+   "s": 20560,
+   "e": 20880
+  },
+  {
+   "w": "spreading",
+   "s": 20880,
+   "e": 21200
+  },
+  {
+   "w": "all",
+   "s": 21200,
+   "e": 21620
+  },
+  {
+   "w": "that",
+   "s": 21620,
+   "e": 21840
+  },
+  {
+   "w": "water",
+   "s": 21840,
+   "e": 22160
+  },
+  {
+   "w": "across",
+   "s": 22160,
+   "e": 22460
+  },
+  {
+   "w": "North",
+   "s": 22460,
+   "e": 22860
+  },
+  {
+   "w": "and",
+   "s": 22860,
+   "e": 23120
+  },
+  {
+   "w": "South",
+   "s": 23120,
+   "e": 23360
+  },
+  {
+   "w": "America,",
+   "s": 23360,
+   "e": 23700
+  },
+  {
+   "w": "Africa,",
+   "s": 24180,
+   "e": 24660
+  },
+  {
+   "w": "Eurasia,",
+   "s": 25320,
+   "e": 25820
+  },
+  {
+   "w": "Australia,",
+   "s": 26420,
+   "e": 26920
+  },
+  {
+   "w": "and",
+   "s": 27340,
+   "e": 27680
+  },
+  {
+   "w": "even",
+   "s": 27680,
+   "e": 28020
+  },
+  {
+   "w": "Antarctica.",
+   "s": 28020,
+   "e": 28620
+  },
+  {
+   "w": "Literally",
+   "s": 28620,
+   "e": 29380
+  },
+  {
+   "w": "all",
+   "s": 29380,
+   "e": 29940
+  },
+  {
+   "w": "the",
+   "s": 29940,
+   "e": 30180
+  },
+  {
+   "w": "land",
+   "s": 30180,
+   "e": 30400
+  },
+  {
+   "w": "on",
+   "s": 30400,
+   "e": 30580
+  },
+  {
+   "w": "Earth,",
+   "s": 30580,
+   "e": 30820
+  },
+  {
+   "w": "and",
+   "s": 31120,
+   "e": 31280
+  },
+  {
+   "w": "the",
+   "s": 31280,
+   "e": 31460
+  },
+  {
+   "w": "water",
+   "s": 31460,
+   "e": 31680
+  },
+  {
+   "w": "would",
+   "s": 31680,
+   "e": 31840
+  },
+  {
+   "w": "still",
+   "s": 31840,
+   "e": 32160
+  },
+  {
+   "w": "be",
+   "s": 32160,
+   "e": 32400
+  },
+  {
+   "w": "about",
+   "s": 32400,
+   "e": 32600
+  },
+  {
+   "w": "15",
+   "s": 32600,
+   "e": 33120
+  },
+  {
+   "w": "centimeters",
+   "s": 33120,
+   "e": 33700
+  },
+  {
+   "w": "thick.",
+   "s": 33700,
+   "e": 34180
+  },
+  {
+   "w": "Lake",
+   "s": 34780,
+   "e": 34860
+  },
+  {
+   "w": "Superior",
+   "s": 34860,
+   "e": 35280
+  },
+  {
+   "w": "alone",
+   "s": 35280,
+   "e": 35720
+  },
+  {
+   "w": "is",
+   "s": 35720,
+   "e": 36040
+  },
+  {
+   "w": "the",
+   "s": 36040,
+   "e": 36200
+  },
+  {
+   "w": "largest",
+   "s": 36200,
+   "e": 36560
+  },
+  {
+   "w": "freshwater",
+   "s": 36560,
+   "e": 37000
+  },
+  {
+   "w": "lake",
+   "s": 37000,
+   "e": 37300
+  },
+  {
+   "w": "in",
+   "s": 37300,
+   "e": 37480
+  },
+  {
+   "w": "the",
+   "s": 37480,
+   "e": 37580
+  },
+  {
+   "w": "world",
+   "s": 37580,
+   "e": 37780
+  },
+  {
+   "w": "by",
+   "s": 37780,
+   "e": 38000
+  },
+  {
+   "w": "surface",
+   "s": 38000,
+   "e": 38360
+  },
+  {
+   "w": "area.",
+   "s": 38360,
+   "e": 38680
+  },
+  {
+   "w": "For",
+   "s": 38940,
+   "e": 39020
+  },
+  {
+   "w": "comparison,",
+   "s": 39020,
+   "e": 39420
+  },
+  {
+   "w": "it's",
+   "s": 39740,
+   "e": 39880
+  },
+  {
+   "w": "almost",
+   "s": 39880,
+   "e": 40120
+  },
+  {
+   "w": "the",
+   "s": 40120,
+   "e": 40320
+  },
+  {
+   "w": "size",
+   "s": 40320,
+   "e": 40580
+  },
+  {
+   "w": "of",
+   "s": 40580,
+   "e": 40800
+  },
+  {
+   "w": "Austria,",
+   "s": 40800,
+   "e": 41240
+  },
+  {
+   "w": "and",
+   "s": 41560,
+   "e": 41620
+  },
+  {
+   "w": "larger",
+   "s": 41620,
+   "e": 41900
+  },
+  {
+   "w": "than",
+   "s": 41900,
+   "e": 42080
+  },
+  {
+   "w": "Czechia,",
+   "s": 42080,
+   "e": 42500
+  },
+  {
+   "w": "Ireland,",
+   "s": 42740,
+   "e": 42960
+  },
+  {
+   "w": "Panama,",
+   "s": 43340,
+   "e": 43520
+  },
+  {
+   "w": "and",
+   "s": 43800,
+   "e": 43920
+  },
+  {
+   "w": "many",
+   "s": 43920,
+   "e": 44160
+  },
+  {
+   "w": "other",
+   "s": 44160,
+   "e": 44480
+  },
+  {
+   "w": "countries.",
+   "s": 44480,
+   "e": 44820
+  },
+  {
+   "w": "These",
+   "s": 45160,
+   "e": 45320
+  },
+  {
+   "w": "lakes",
+   "s": 45320,
+   "e": 45500
+  },
+  {
+   "w": "are",
+   "s": 45500,
+   "e": 45740
+  },
+  {
+   "w": "often",
+   "s": 45740,
+   "e": 46040
+  },
+  {
+   "w": "called",
+   "s": 46040,
+   "e": 46360
+  },
+  {
+   "w": "inland",
+   "s": 46360,
+   "e": 46720
+  },
+  {
+   "w": "seas,",
+   "s": 46720,
+   "e": 47140
+  },
+  {
+   "w": "because",
+   "s": 47360,
+   "e": 47540
+  },
+  {
+   "w": "from",
+   "s": 47540,
+   "e": 47740
+  },
+  {
+   "w": "the",
+   "s": 47740,
+   "e": 47860
+  },
+  {
+   "w": "shore",
+   "s": 47860,
+   "e": 48100
+  },
+  {
+   "w": "they",
+   "s": 48100,
+   "e": 48400
+  },
+  {
+   "w": "look",
+   "s": 48400,
+   "e": 48560
+  },
+  {
+   "w": "more",
+   "s": 48560,
+   "e": 48840
+  },
+  {
+   "w": "like",
+   "s": 48840,
+   "e": 49020
+  },
+  {
+   "w": "the",
+   "s": 49020,
+   "e": 49180
+  },
+  {
+   "w": "open",
+   "s": 49180,
+   "e": 49360
+  },
+  {
+   "w": "ocean",
+   "s": 49360,
+   "e": 49700
+  },
+  {
+   "w": "than",
+   "s": 49700,
+   "e": 50000
+  },
+  {
+   "w": "lakes.",
+   "s": 50000,
+   "e": 50340
+  },
+  {
+   "w": "And",
+   "s": 50600,
+   "e": 50700
+  },
+  {
+   "w": "just",
+   "s": 50700,
+   "e": 50860
+  },
+  {
+   "w": "like",
+   "s": 50860,
+   "e": 51100
+  },
+  {
+   "w": "at",
+   "s": 51100,
+   "e": 51240
+  },
+  {
+   "w": "sea,",
+   "s": 51240,
+   "e": 51520
+  },
+  {
+   "w": "there",
+   "s": 51760,
+   "e": 51880
+  },
+  {
+   "w": "are",
+   "s": 51880,
+   "e": 51980
+  },
+  {
+   "w": "real",
+   "s": 51980,
+   "e": 52360
+  },
+  {
+   "w": "storms",
+   "s": 52360,
+   "e": 52800
+  },
+  {
+   "w": "on",
+   "s": 52800,
+   "e": 53020
+  },
+  {
+   "w": "these",
+   "s": 53020,
+   "e": 53180
+  },
+  {
+   "w": "lakes.",
+   "s": 53180,
+   "e": 53480
+  },
+  {
+   "w": "Waves",
+   "s": 53480,
+   "e": 53940
+  },
+  {
+   "w": "can",
+   "s": 53940,
+   "e": 54100
+  },
+  {
+   "w": "reach",
+   "s": 54100,
+   "e": 54280
+  },
+  {
+   "w": "nearly",
+   "s": 54280,
+   "e": 54640
+  },
+  {
+   "w": "9",
+   "s": 54640,
+   "e": 55060
+  },
+  {
+   "w": "meters,",
+   "s": 55060,
+   "e": 55380
+  },
+  {
+   "w": "turning",
+   "s": 55660,
+   "e": 55820
+  },
+  {
+   "w": "some",
+   "s": 55820,
+   "e": 56100
+  },
+  {
+   "w": "areas",
+   "s": 56100,
+   "e": 56400
+  },
+  {
+   "w": "into",
+   "s": 56400,
+   "e": 56760
+  },
+  {
+   "w": "literal",
+   "s": 56760,
+   "e": 57180
+  },
+  {
+   "w": "ship",
+   "s": 57180,
+   "e": 57580
+  },
+  {
+   "w": "graveyards.",
+   "s": 57580,
+   "e": 58360
+  },
+  {
+   "w": "Lake",
+   "s": 58800,
+   "e": 58800
+  },
+  {
+   "w": "Superior",
+   "s": 58800,
+   "e": 59220
+  },
+  {
+   "w": "alone",
+   "s": 59220,
+   "e": 59620
+  },
+  {
+   "w": "has",
+   "s": 59620,
+   "e": 59940
+  },
+  {
+   "w": "seen",
+   "s": 59940,
+   "e": 60160
+  },
+  {
+   "w": "around",
+   "s": 60160,
+   "e": 60380
+  },
+  {
+   "w": "350",
+   "s": 60380,
+   "e": 61240
+  },
+  {
+   "w": "ships",
+   "s": 61240,
+   "e": 61800
+  },
+  {
+   "w": "sink,",
+   "s": 61800,
+   "e": 62080
+  },
+  {
+   "w": "including",
+   "s": 62320,
+   "e": 62520
+  },
+  {
+   "w": "the",
+   "s": 62520,
+   "e": 62720
+  },
+  {
+   "w": "legendary",
+   "s": 62720,
+   "e": 63200
+  },
+  {
+   "w": "Edmund",
+   "s": 63200,
+   "e": 63620
+  },
+  {
+   "w": "Fitzgerald.",
+   "s": 63620,
+   "e": 64320
+  },
+  {
+   "w": "The",
+   "s": 64600,
+   "e": 64660
+  },
+  {
+   "w": "Great",
+   "s": 64660,
+   "e": 64840
+  },
+  {
+   "w": "Lakes",
+   "s": 64840,
+   "e": 65000
+  },
+  {
+   "w": "are",
+   "s": 65000,
+   "e": 65260
+  },
+  {
+   "w": "connected",
+   "s": 65260,
+   "e": 65560
+  },
+  {
+   "w": "by",
+   "s": 65560,
+   "e": 65780
+  },
+  {
+   "w": "rivers",
+   "s": 65780,
+   "e": 66040
+  },
+  {
+   "w": "and",
+   "s": 66040,
+   "e": 66340
+  },
+  {
+   "w": "straits,",
+   "s": 66340,
+   "e": 66800
+  },
+  {
+   "w": "and",
+   "s": 66900,
+   "e": 66960
+  },
+  {
+   "w": "form",
+   "s": 66960,
+   "e": 67180
+  },
+  {
+   "w": "a",
+   "s": 67180,
+   "e": 67340
+  },
+  {
+   "w": "single",
+   "s": 67340,
+   "e": 67660
+  },
+  {
+   "w": "water",
+   "s": 67660,
+   "e": 67980
+  },
+  {
+   "w": "system",
+   "s": 67980,
+   "e": 68340
+  },
+  {
+   "w": "that",
+   "s": 68340,
+   "e": 68580
+  },
+  {
+   "w": "flows",
+   "s": 68580,
+   "e": 68900
+  },
+  {
+   "w": "into",
+   "s": 68900,
+   "e": 69200
+  },
+  {
+   "w": "the",
+   "s": 69200,
+   "e": 69340
+  },
+  {
+   "w": "Atlantic",
+   "s": 69340,
+   "e": 69640
+  },
+  {
+   "w": "Ocean.",
+   "s": 69640,
+   "e": 70040
+  },
+  {
+   "w": "They",
+   "s": 70340,
+   "e": 70420
+  },
+  {
+   "w": "are",
+   "s": 70420,
+   "e": 70540
+  },
+  {
+   "w": "a",
+   "s": 70540,
+   "e": 70620
+  },
+  {
+   "w": "source",
+   "s": 70620,
+   "e": 70820
+  },
+  {
+   "w": "of",
+   "s": 70820,
+   "e": 71040
+  },
+  {
+   "w": "fresh",
+   "s": 71040,
+   "e": 71260
+  },
+  {
+   "w": "water",
+   "s": 71260,
+   "e": 71560
+  },
+  {
+   "w": "for",
+   "s": 71560,
+   "e": 71800
+  },
+  {
+   "w": "40",
+   "s": 71800,
+   "e": 72240
+  },
+  {
+   "w": "million",
+   "s": 72240,
+   "e": 72600
+  },
+  {
+   "w": "people,",
+   "s": 72600,
+   "e": 72980
+  },
+  {
+   "w": "and",
+   "s": 73200,
+   "e": 73280
+  },
+  {
+   "w": "home",
+   "s": 73280,
+   "e": 73480
+  },
+  {
+   "w": "to",
+   "s": 73480,
+   "e": 73660
+  },
+  {
+   "w": "around",
+   "s": 73660,
+   "e": 73880
+  },
+  {
+   "w": "4",
+   "s": 73880,
+   "e": 74340
+  },
+  {
+   "w": ",000",
+   "s": 74340,
+   "e": 74800
+  },
+  {
+   "w": "species",
+   "s": 74800,
+   "e": 75120
+  },
+  {
+   "w": "of",
+   "s": 75120,
+   "e": 75420
+  },
+  {
+   "w": "plants",
+   "s": 75420,
+   "e": 75680
+  },
+  {
+   "w": "and",
+   "s": 75680,
+   "e": 75940
+  },
+  {
+   "w": "animals.",
+   "s": 75940,
+   "e": 76260
+  },
+  {
+   "w": "So",
+   "s": 76600,
+   "e": 76800
+  },
+  {
+   "w": "yeah,",
+   "s": 76800,
+   "e": 76960
+  },
+  {
+   "w": "they",
+   "s": 77220,
+   "e": 77380
+  },
+  {
+   "w": "really",
+   "s": 77380,
+   "e": 77660
+  },
+  {
+   "w": "are",
+   "s": 77660,
+   "e": 77900
+  },
+  {
+   "w": "great.",
+   "s": 77900,
+   "e": 78380
+  }
+ ],
+ "pauses_ms": [
+  [
+   2920,
+   3460
+  ],
+  [
+   4960,
+   5420
+  ],
+  [
+   7160,
+   7560
+  ],
+  [
+   7820,
+   8220
+  ],
+  [
+   8420,
+   8900
+  ],
+  [
+   10400,
+   10840
+  ],
+  [
+   14900,
+   15220
+  ],
+  [
+   17980,
+   18320
+  ],
+  [
+   20060,
+   20360
+  ],
+  [
+   23700,
+   24180
+  ],
+  [
+   24660,
+   25320
+  ],
+  [
+   25820,
+   26420
+  ],
+  [
+   26920,
+   27340
+  ],
+  [
+   30820,
+   31120
+  ],
+  [
+   34180,
+   34780
+  ],
+  [
+   39420,
+   39740
+  ],
+  [
+   41240,
+   41560
+  ],
+  [
+   42960,
+   43340
+  ],
+  [
+   44820,
+   45160
+  ],
+  [
+   58360,
+   58800
+  ],
+  [
+   70040,
+   70340
+  ],
+  [
+   76260,
+   76600
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 2920,
+   "text": "Along the border between the US and Canada lie the Great Lakes."
+  },
+  {
+   "s": 3460,
+   "e": 4960,
+   "text": "But what's so great about them?"
+  },
+  {
+   "s": 5420,
+   "e": 10400,
+   "text": "The Great Lakes are made up of five lakes, Superior, Michigan, Hiran, Erie, and Ontario."
+  },
+  {
+   "s": 10840,
+   "e": 14900,
+   "text": "Together they hold about 20% of all the surface freshwater on the planet."
+  },
+  {
+   "s": 15220,
+   "e": 17980,
+   "text": "That's almost 23 quadrillion liters of water."
+  },
+  {
+   "s": 18320,
+   "e": 20060,
+   "text": "But that number is probably hard to picture."
+  },
+  {
+   "s": 20360,
+   "e": 25820,
+   "text": "So just imagine spreading all that water across North and South America, Africa, Eurasia,"
+  },
+  {
+   "s": 26420,
+   "e": 28620,
+   "text": "Australia, and even Antarctica."
+  },
+  {
+   "s": 28620,
+   "e": 34180,
+   "text": "Literally all the land on Earth, and the water would still be about 15 centimeters thick."
+  },
+  {
+   "s": 34780,
+   "e": 38680,
+   "text": "Lake Superior alone is the largest freshwater lake in the world by surface area."
+  },
+  {
+   "s": 38940,
+   "e": 44820,
+   "text": "For comparison, it's almost the size of Austria, and larger than Czechia, Ireland, Panama, and many other countries."
+  },
+  {
+   "s": 45160,
+   "e": 50340,
+   "text": "These lakes are often called inland seas, because from the shore they look more like the open ocean than lakes."
+  },
+  {
+   "s": 50600,
+   "e": 53480,
+   "text": "And just like at sea, there are real storms on these lakes."
+  },
+  {
+   "s": 53480,
+   "e": 58360,
+   "text": "Waves can reach nearly 9 meters, turning some areas into literal ship graveyards."
+  },
+  {
+   "s": 58800,
+   "e": 64320,
+   "text": "Lake Superior alone has seen around 350 ships sink, including the legendary Edmund Fitzgerald."
+  },
+  {
+   "s": 64600,
+   "e": 70040,
+   "text": "The Great Lakes are connected by rivers and straits, and form a single water system that flows into the Atlantic Ocean."
+  },
+  {
+   "s": 70340,
+   "e": 76260,
+   "text": "They are a source of fresh water for 40 million people, and home to around 4,000 species of plants and animals."
+  },
+  {
+   "s": 76600,
+   "e": 78380,
+   "text": "So yeah, they really are great."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 35000,
+   "dur_ms": 35000,
+   "motion": 6.25,
+   "luma": 118.9,
+   "sat": 164.3,
+   "palette": [
+    "#257096",
+    "#484c2f",
+    "#8496a3"
+   ]
+  },
+  {
+   "start_ms": 35000,
+   "end_ms": 47667,
+   "dur_ms": 12667,
+   "motion": 4.64,
+   "luma": 98.5,
+   "sat": 143.1,
+   "palette": [
+    "#424d26",
+    "#2d707f",
+    "#7f7a4f"
+   ]
+  },
+  {
+   "start_ms": 47667,
+   "end_ms": 51300,
+   "dur_ms": 3633,
+   "motion": 3.15,
+   "luma": 69.5,
+   "sat": 54.0,
+   "palette": [
+    "#030303",
+    "#246395",
+    "#92bed6"
+   ]
+  },
+  {
+   "start_ms": 51300,
+   "end_ms": 79133,
+   "dur_ms": 27833,
+   "motion": 6.46,
+   "luma": 92.7,
+   "sat": 136.2,
+   "palette": [
+    "#1f300d",
+    "#0e2844",
+    "#7f9da0"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 300,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 300,
+   "end_ms": 1233,
+   "total_zoom": 0.69,
+   "peak_zoom_rate_pct_per_frame": 2.27
+  },
+  {
+   "type": "pan",
+   "start_ms": 1233,
+   "end_ms": 2767,
+   "total_zoom": 1.05,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "hold",
+   "start_ms": 2767,
+   "end_ms": 3867,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 3867,
+   "end_ms": 4500,
+   "total_zoom": 1.2,
+   "peak_zoom_rate_pct_per_frame": 1.7
+  },
+  {
+   "type": "hold",
+   "start_ms": 4500,
+   "end_ms": 5900,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 5900,
+   "end_ms": 6567,
+   "total_zoom": 1.17,
+   "peak_zoom_rate_pct_per_frame": 1.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 6567,
+   "end_ms": 11233,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 11233,
+   "end_ms": 13033,
+   "total_zoom": 0.1,
+   "peak_zoom_rate_pct_per_frame": 10.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 13033,
+   "end_ms": 15033,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 15033,
+   "end_ms": 17033,
+   "total_zoom": 7.15,
+   "peak_zoom_rate_pct_per_frame": 7.13
+  },
+  {
+   "type": "hold",
+   "start_ms": 17033,
+   "end_ms": 18333,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 18333,
+   "end_ms": 19100,
+   "total_zoom": 0.91,
+   "peak_zoom_rate_pct_per_frame": 0.9
+  },
+  {
+   "type": "hold",
+   "start_ms": 19100,
+   "end_ms": 20267,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 20267,
+   "end_ms": 22000,
+   "total_zoom": 0.38,
+   "peak_zoom_rate_pct_per_frame": 6.28
+  },
+  {
+   "type": "hold",
+   "start_ms": 22000,
+   "end_ms": 23033,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.19
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 23033,
+   "end_ms": 23333,
+   "total_zoom": 0.88,
+   "peak_zoom_rate_pct_per_frame": 1.99
+  },
+  {
+   "type": "hold",
+   "start_ms": 23333,
+   "end_ms": 24400,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.16
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 24400,
+   "end_ms": 25033,
+   "total_zoom": 1.19,
+   "peak_zoom_rate_pct_per_frame": 1.2
+  },
+  {
+   "type": "pan",
+   "start_ms": 25033,
+   "end_ms": 25433,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.4
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 25433,
+   "end_ms": 26267,
+   "total_zoom": 0.77,
+   "peak_zoom_rate_pct_per_frame": 1.67
+  },
+  {
+   "type": "hold",
+   "start_ms": 26267,
+   "end_ms": 26500,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.2
+  },
+  {
+   "type": "pan",
+   "start_ms": 26500,
+   "end_ms": 27567,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "hold",
+   "start_ms": 27567,
+   "end_ms": 27933,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.06
+  },
+  {
+   "type": "pan",
+   "start_ms": 27933,
+   "end_ms": 28300,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 28300,
+   "end_ms": 28533,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.47
+  },
+  {
+   "type": "pan",
+   "start_ms": 28533,
+   "end_ms": 28967,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "hold",
+   "start_ms": 28967,
+   "end_ms": 29333,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.09
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 29333,
+   "end_ms": 30767,
+   "total_zoom": 0.4,
+   "peak_zoom_rate_pct_per_frame": 5.24
+  },
+  {
+   "type": "hold",
+   "start_ms": 30767,
+   "end_ms": 34767,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 34767,
+   "end_ms": 35633,
+   "total_zoom": 0.11,
+   "peak_zoom_rate_pct_per_frame": 26.62
+  },
+  {
+   "type": "hold",
+   "start_ms": 35633,
+   "end_ms": 36567,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "pan",
+   "start_ms": 36567,
+   "end_ms": 36800,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "hold",
+   "start_ms": 36800,
+   "end_ms": 37133,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 37133,
+   "end_ms": 38067,
+   "total_zoom": 1.15,
+   "peak_zoom_rate_pct_per_frame": 1.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 38067,
+   "end_ms": 39700,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.21
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 39700,
+   "end_ms": 39967,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.8
+  },
+  {
+   "type": "hold",
+   "start_ms": 39967,
+   "end_ms": 42367,
+   "total_zoom": 0.96,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 42367,
+   "end_ms": 42600,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.65
+  },
+  {
+   "type": "hold",
+   "start_ms": 42600,
+   "end_ms": 44167,
+   "total_zoom": 0.96,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 44167,
+   "end_ms": 44633,
+   "total_zoom": 1.14,
+   "peak_zoom_rate_pct_per_frame": 1.53
+  },
+  {
+   "type": "hold",
+   "start_ms": 44633,
+   "end_ms": 45367,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 45367,
+   "end_ms": 46100,
+   "total_zoom": 1.9,
+   "peak_zoom_rate_pct_per_frame": 7.61
+  },
+  {
+   "type": "hold",
+   "start_ms": 46100,
+   "end_ms": 47633,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.12
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 47633,
+   "end_ms": 47967,
+   "total_zoom": 0.04,
+   "peak_zoom_rate_pct_per_frame": 63.87
+  },
+  {
+   "type": "hold",
+   "start_ms": 47967,
+   "end_ms": 51167,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.02
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 51167,
+   "end_ms": 52700,
+   "total_zoom": 0.16,
+   "peak_zoom_rate_pct_per_frame": 24.19
+  },
+  {
+   "type": "hold",
+   "start_ms": 52700,
+   "end_ms": 56300,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 56300,
+   "end_ms": 57533,
+   "total_zoom": 0.33,
+   "peak_zoom_rate_pct_per_frame": 6.69
+  },
+  {
+   "type": "hold",
+   "start_ms": 57533,
+   "end_ms": 59000,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 59000,
+   "end_ms": 60233,
+   "total_zoom": 5.91,
+   "peak_zoom_rate_pct_per_frame": 8.54
+  },
+  {
+   "type": "hold",
+   "start_ms": 60233,
+   "end_ms": 60500,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "pan",
+   "start_ms": 60500,
+   "end_ms": 61733,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 61733,
+   "end_ms": 61967,
+   "total_zoom": 1.05,
+   "peak_zoom_rate_pct_per_frame": 0.9
+  },
+  {
+   "type": "pan",
+   "start_ms": 61967,
+   "end_ms": 62467,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "hold",
+   "start_ms": 62467,
+   "end_ms": 62733,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.06
+  },
+  {
+   "type": "pan",
+   "start_ms": 62733,
+   "end_ms": 63167,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 63167,
+   "end_ms": 63733,
+   "total_zoom": 1.76,
+   "peak_zoom_rate_pct_per_frame": 7.55
+  },
+  {
+   "type": "pan",
+   "start_ms": 63733,
+   "end_ms": 63967,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "hold",
+   "start_ms": 63967,
+   "end_ms": 65133,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.17
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 65133,
+   "end_ms": 66567,
+   "total_zoom": 0.04,
+   "peak_zoom_rate_pct_per_frame": 20.17
+  },
+  {
+   "type": "hold",
+   "start_ms": 66567,
+   "end_ms": 68433,
+   "total_zoom": 0.96,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 68433,
+   "end_ms": 70067,
+   "total_zoom": 0.52,
+   "peak_zoom_rate_pct_per_frame": 3.1
+  },
+  {
+   "type": "hold",
+   "start_ms": 70067,
+   "end_ms": 71600,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 71600,
+   "end_ms": 72933,
+   "total_zoom": 1.45,
+   "peak_zoom_rate_pct_per_frame": 1.8
+  },
+  {
+   "type": "hold",
+   "start_ms": 72933,
+   "end_ms": 73733,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 73733,
+   "end_ms": 75000,
+   "total_zoom": 1.85,
+   "peak_zoom_rate_pct_per_frame": 2.94
+  },
+  {
+   "type": "hold",
+   "start_ms": 75000,
+   "end_ms": 77100,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 77100,
+   "end_ms": 78567,
+   "total_zoom": 0.29,
+   "peak_zoom_rate_pct_per_frame": 5.72
+  },
+  {
+   "type": "hold",
+   "start_ms": 78567,
+   "end_ms": 79133,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  }
+ ],
+ "popins": [
+  {
+   "f": 352,
+   "ms": 11733,
+   "strength": 3.8
+  },
+  {
+   "f": 472,
+   "ms": 15733,
+   "strength": 3.9
+  },
+  {
+   "f": 555,
+   "ms": 18500,
+   "strength": 3.8
+  },
+  {
+   "f": 610,
+   "ms": 20333,
+   "strength": 3.5
+  },
+  {
+   "f": 956,
+   "ms": 31867,
+   "strength": 3.8
+  },
+  {
+   "f": 1048,
+   "ms": 34933,
+   "strength": 9.5
+  },
+  {
+   "f": 1187,
+   "ms": 39567,
+   "strength": 9.5
+  },
+  {
+   "f": 1429,
+   "ms": 47633,
+   "strength": 15.6
+  },
+  {
+   "f": 1436,
+   "ms": 47867,
+   "strength": 33.6
+  },
+  {
+   "f": 1451,
+   "ms": 48367,
+   "strength": 39.9
+  },
+  {
+   "f": 1474,
+   "ms": 49133,
+   "strength": 44.7
+  },
+  {
+   "f": 1498,
+   "ms": 49933,
+   "strength": 258.3
+  },
+  {
+   "f": 1518,
+   "ms": 50600,
+   "strength": 89.9
+  },
+  {
+   "f": 1535,
+   "ms": 51167,
+   "strength": 62.0
+  },
+  {
+   "f": 1542,
+   "ms": 51400,
+   "strength": 25.8
+  },
+  {
+   "f": 1964,
+   "ms": 65467,
+   "strength": 4.8
+  }
+ ],
+ "sfx_hits_ms": [
+  70,
+  2240,
+  3040,
+  3540,
+  3930,
+  4830,
+  5490,
+  6750,
+  6770,
+  7230,
+  7590,
+  8200,
+  9860,
+  10910,
+  11380,
+  12530,
+  12770,
+  13030,
+  13530,
+  14380,
+  14750,
+  15180,
+  15370,
+  18400,
+  20420,
+  23280,
+  24350,
+  26430,
+  28210,
+  29810,
+  32840,
+  33450,
+  34030,
+  34800,
+  36040,
+  36320,
+  39000,
+  39770,
+  40440,
+  40890,
+  41570,
+  42710,
+  43310,
+  43860,
+  44090,
+  45210,
+  48380,
+  49960,
+  50150,
+  50620,
+  58750,
+  62840,
+  63430,
+  63860,
+  64080,
+  64640,
+  68540,
+  70370,
+  74520,
+  76770,
+  77320
+ ],
+ "silence_gaps_ms": [
+  [
+   34290,
+   34650
+  ]
+ ],
+ "loudness_db_per_500ms": [
+  -5.1,
+  -6.7,
+  -7.4,
+  -7.4,
+  -10.6,
+  -10.1,
+  -25.2,
+  -17.7,
+  -7.7,
+  -12.1,
+  -33.7,
+  -5.8,
+  -7.3,
+  -10.1,
+  -16.7,
+  -7.5,
+  -9.7,
+  -13.2,
+  -10.8,
+  -11.2,
+  -11.2,
+  -22.9,
+  -5.7,
+  -9.8,
+  -9.3,
+  -13.1,
+  -6.3,
+  -6.8,
+  -6.1,
+  -12.8,
+  -19.8,
+  -10.1,
+  -7.7,
+  -8.7,
+  -5.2,
+  -7.3,
+  -22.8,
+  -7.7,
+  -11.9,
+  -8.5,
+  -17.1,
+  -6.4,
+  -9.9,
+  -4.6,
+  -6.2,
+  -10.0,
+  -9.1,
+  -9.7,
+  -19.8,
+  -12.8,
+  -19.5,
+  -7.2,
+  -21.8,
+  -5.9,
+  -21.4,
+  -11.1,
+  -7.8,
+  -16.5,
+  -5.7,
+  -6.4,
+  -5.1,
+  -14.6,
+  -11.5,
+  -7.0,
+  -7.8,
+  -13.1,
+  -10.8,
+  -9.5,
+  -28.9,
+  -20.3,
+  -5.4,
+  -7.4,
+  -8.1,
+  -8.7,
+  -6.7,
+  -8.6,
+  -8.9,
+  -17.3,
+  -5.7,
+  -13.6,
+  -9.5,
+  -7.4,
+  -18.1,
+  -6.1,
+  -8.1,
+  -7.7,
+  -13.8,
+  -8.5,
+  -5.9,
+  -13.7,
+  -14.5,
+  -6.7,
+  -11.2,
+  -7.9,
+  -12.0,
+  -7.5,
+  -5.4,
+  -8.4,
+  -7.6,
+  -9.0,
+  -12.4,
+  -9.0,
+  -8.3,
+  -7.8,
+  -7.6,
+  -8.2,
+  -11.7,
+  -11.4,
+  -8.4,
+  -6.2,
+  -6.9,
+  -11.6,
+  -5.5,
+  -10.2,
+  -6.4,
+  -9.5,
+  -10.7,
+  -9.8,
+  -5.3,
+  -7.7,
+  -7.9,
+  -11.7,
+  -11.6,
+  -11.4,
+  -14.8,
+  -6.0,
+  -7.4,
+  -9.8,
+  -17.8,
+  -9.8,
+  -7.0,
+  -6.3,
+  -9.0,
+  -12.2,
+  -10.0,
+  -6.0,
+  -9.4,
+  -12.1,
+  -9.4,
+  -10.1,
+  -15.8,
+  -7.9,
+  -9.0,
+  -12.7,
+  -7.3,
+  -9.3,
+  -13.0,
+  -7.0,
+  -14.1,
+  -8.6,
+  -11.3,
+  -13.2,
+  -18.0,
+  -14.9,
+  -19.4,
+  -4.4,
+  -12.6,
+  -34.2,
+  -39.9
+ ]
+}

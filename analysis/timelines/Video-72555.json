@@ -1,0 +1,2612 @@
+{
+ "meta": {
+  "name": "Video-72555",
+  "duration_s": 79.73,
+  "language": "en",
+  "words": 273,
+  "wpm": 205.4,
+  "speech_ratio": 0.85,
+  "first_word_ms": 0,
+  "pauses_300ms": 20,
+  "hook_0_3s": "Brazil is the largest country in South America and the fifth largest",
+  "ending_last_6s": "modern map. That's why Brazil speaks Portuguese today, while almost all the rest of South America speaks Spanish.",
+  "questions": 2,
+  "hard_cuts": 7,
+  "cuts_per_min": 5.3,
+  "camera_moves_per_min": 67.7,
+  "camera_share": {
+   "zoom_in": 0.14,
+   "zoom_out": 0.22,
+   "pan": 0.11,
+   "hold": 0.53
+  },
+  "hook_zoom_0_3s": 0.15,
+  "popins": 12,
+  "popins_per_min": 9.0,
+  "popins_on_sfx": 0.17,
+  "visual_events": 107,
+  "visual_event_gap_ms_median": 550,
+  "visual_event_gap_ms_p90": 1350,
+  "visual_events_on_word_150ms": 0.78,
+  "audio": {
+   "tempo": 125.0,
+   "onsets_per_s": 3.7,
+   "sfx_hits": 58,
+   "silence_gaps": 1,
+   "loud_first3s_db": -8.3,
+   "loud_mean_db": -11.0,
+   "centroid_hz": 1657
+  },
+  "visual": {
+   "luma_mean": 122.0,
+   "sat_mean": 105.8,
+   "motion_mean": 3.43,
+   "motion_first3s": 7.0,
+   "caption_band_mean": 0.058
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.14,
+   "cuts_on_beat_70ms": 0.29,
+   "cuts_on_hit_100ms": 0.0
+  }
+ },
+ "words": [
+  {
+   "w": "Brazil",
+   "s": 0,
+   "e": 280
+  },
+  {
+   "w": "is",
+   "s": 280,
+   "e": 560
+  },
+  {
+   "w": "the",
+   "s": 560,
+   "e": 700
+  },
+  {
+   "w": "largest",
+   "s": 700,
+   "e": 1000
+  },
+  {
+   "w": "country",
+   "s": 1000,
+   "e": 1340
+  },
+  {
+   "w": "in",
+   "s": 1340,
+   "e": 1540
+  },
+  {
+   "w": "South",
+   "s": 1540,
+   "e": 1720
+  },
+  {
+   "w": "America",
+   "s": 1720,
+   "e": 2060
+  },
+  {
+   "w": "and",
+   "s": 2060,
+   "e": 2380
+  },
+  {
+   "w": "the",
+   "s": 2380,
+   "e": 2480
+  },
+  {
+   "w": "fifth",
+   "s": 2480,
+   "e": 2740
+  },
+  {
+   "w": "largest",
+   "s": 2740,
+   "e": 3040
+  },
+  {
+   "w": "in",
+   "s": 3040,
+   "e": 3300
+  },
+  {
+   "w": "the",
+   "s": 3300,
+   "e": 3420
+  },
+  {
+   "w": "world.",
+   "s": 3420,
+   "e": 3700
+  },
+  {
+   "w": "But",
+   "s": 4120,
+   "e": 4220
+  },
+  {
+   "w": "did",
+   "s": 4220,
+   "e": 4320
+  },
+  {
+   "w": "you",
+   "s": 4320,
+   "e": 4460
+  },
+  {
+   "w": "know",
+   "s": 4460,
+   "e": 4660
+  },
+  {
+   "w": "that",
+   "s": 4660,
+   "e": 4820
+  },
+  {
+   "w": "the",
+   "s": 4820,
+   "e": 4940
+  },
+  {
+   "w": "border",
+   "s": 4940,
+   "e": 5180
+  },
+  {
+   "w": "of",
+   "s": 5180,
+   "e": 5400
+  },
+  {
+   "w": "modern",
+   "s": 5400,
+   "e": 5660
+  },
+  {
+   "w": "day",
+   "s": 5660,
+   "e": 5840
+  },
+  {
+   "w": "Brazil",
+   "s": 5840,
+   "e": 6180
+  },
+  {
+   "w": "actually",
+   "s": 6180,
+   "e": 6820
+  },
+  {
+   "w": "started",
+   "s": 6820,
+   "e": 7280
+  },
+  {
+   "w": "with",
+   "s": 7280,
+   "e": 7480
+  },
+  {
+   "w": "this",
+   "s": 7480,
+   "e": 7740
+  },
+  {
+   "w": "straight",
+   "s": 7740,
+   "e": 8020
+  },
+  {
+   "w": "line",
+   "s": 8020,
+   "e": 8340
+  },
+  {
+   "w": "in",
+   "s": 8340,
+   "e": 8560
+  },
+  {
+   "w": "the",
+   "s": 8560,
+   "e": 8660
+  },
+  {
+   "w": "middle",
+   "s": 8660,
+   "e": 8920
+  },
+  {
+   "w": "of",
+   "s": 8920,
+   "e": 9100
+  },
+  {
+   "w": "the",
+   "s": 9100,
+   "e": 9240
+  },
+  {
+   "w": "Atlantic",
+   "s": 9240,
+   "e": 9520
+  },
+  {
+   "w": "Ocean?",
+   "s": 9520,
+   "e": 9880
+  },
+  {
+   "w": "You",
+   "s": 10400,
+   "e": 10520
+  },
+  {
+   "w": "see",
+   "s": 10520,
+   "e": 10680
+  },
+  {
+   "w": "in",
+   "s": 10680,
+   "e": 10880
+  },
+  {
+   "w": "the",
+   "s": 10880,
+   "e": 10940
+  },
+  {
+   "w": "late",
+   "s": 10940,
+   "e": 11100
+  },
+  {
+   "w": "15th",
+   "s": 11100,
+   "e": 11620
+  },
+  {
+   "w": "century,",
+   "s": 11620,
+   "e": 11920
+  },
+  {
+   "w": "the",
+   "s": 12140,
+   "e": 12200
+  },
+  {
+   "w": "European",
+   "s": 12200,
+   "e": 12480
+  },
+  {
+   "w": "map",
+   "s": 12480,
+   "e": 12780
+  },
+  {
+   "w": "of",
+   "s": 12780,
+   "e": 12920
+  },
+  {
+   "w": "the",
+   "s": 12920,
+   "e": 13000
+  },
+  {
+   "w": "world",
+   "s": 13000,
+   "e": 13240
+  },
+  {
+   "w": "looks",
+   "s": 13240,
+   "e": 13440
+  },
+  {
+   "w": "something",
+   "s": 13440,
+   "e": 13720
+  },
+  {
+   "w": "like",
+   "s": 13720,
+   "e": 13920
+  },
+  {
+   "w": "this.",
+   "s": 13920,
+   "e": 14240
+  },
+  {
+   "w": "Spain",
+   "s": 15120,
+   "e": 15440
+  },
+  {
+   "w": "and",
+   "s": 15440,
+   "e": 15600
+  },
+  {
+   "w": "Portugal",
+   "s": 15600,
+   "e": 15860
+  },
+  {
+   "w": "are",
+   "s": 15860,
+   "e": 16160
+  },
+  {
+   "w": "looking",
+   "s": 16160,
+   "e": 16380
+  },
+  {
+   "w": "for",
+   "s": 16380,
+   "e": 16580
+  },
+  {
+   "w": "a",
+   "s": 16580,
+   "e": 16740
+  },
+  {
+   "w": "seerute",
+   "s": 16740,
+   "e": 17140
+  },
+  {
+   "w": "to",
+   "s": 17140,
+   "e": 17280
+  },
+  {
+   "w": "the",
+   "s": 17280,
+   "e": 17380
+  },
+  {
+   "w": "riches",
+   "s": 17380,
+   "e": 17640
+  },
+  {
+   "w": "of",
+   "s": 17640,
+   "e": 17920
+  },
+  {
+   "w": "Asia.",
+   "s": 17920,
+   "e": 18140
+  },
+  {
+   "w": "Portugal",
+   "s": 18500,
+   "e": 18780
+  },
+  {
+   "w": "is",
+   "s": 18780,
+   "e": 19120
+  },
+  {
+   "w": "looking",
+   "s": 19120,
+   "e": 19340
+  },
+  {
+   "w": "for",
+   "s": 19340,
+   "e": 19520
+  },
+  {
+   "w": "a",
+   "s": 19520,
+   "e": 19620
+  },
+  {
+   "w": "way",
+   "s": 19620,
+   "e": 19760
+  },
+  {
+   "w": "around",
+   "s": 19760,
+   "e": 20000
+  },
+  {
+   "w": "Africa,",
+   "s": 20000,
+   "e": 20460
+  },
+  {
+   "w": "while",
+   "s": 20820,
+   "e": 21060
+  },
+  {
+   "w": "Spain",
+   "s": 21060,
+   "e": 21360
+  },
+  {
+   "w": "sends",
+   "s": 21360,
+   "e": 21720
+  },
+  {
+   "w": "Columbus",
+   "s": 21720,
+   "e": 21960
+  },
+  {
+   "w": "west,",
+   "s": 21960,
+   "e": 22560
+  },
+  {
+   "w": "hoping",
+   "s": 22740,
+   "e": 22900
+  },
+  {
+   "w": "to",
+   "s": 22900,
+   "e": 23040
+  },
+  {
+   "w": "sail",
+   "s": 23040,
+   "e": 23240
+  },
+  {
+   "w": "around",
+   "s": 23240,
+   "e": 23520
+  },
+  {
+   "w": "the",
+   "s": 23520,
+   "e": 23640
+  },
+  {
+   "w": "world",
+   "s": 23640,
+   "e": 23880
+  },
+  {
+   "w": "and",
+   "s": 23880,
+   "e": 24100
+  },
+  {
+   "w": "reach",
+   "s": 24100,
+   "e": 24280
+  },
+  {
+   "w": "the",
+   "s": 24280,
+   "e": 24520
+  },
+  {
+   "w": "shores",
+   "s": 24520,
+   "e": 24680
+  },
+  {
+   "w": "of",
+   "s": 24680,
+   "e": 24960
+  },
+  {
+   "w": "Japan",
+   "s": 24960,
+   "e": 25240
+  },
+  {
+   "w": "and",
+   "s": 25240,
+   "e": 25540
+  },
+  {
+   "w": "China.",
+   "s": 25540,
+   "e": 25860
+  },
+  {
+   "w": "And",
+   "s": 26260,
+   "e": 26360
+  },
+  {
+   "w": "Columbus",
+   "s": 26360,
+   "e": 26660
+  },
+  {
+   "w": "does",
+   "s": 26660,
+   "e": 27000
+  },
+  {
+   "w": "find",
+   "s": 27000,
+   "e": 27340
+  },
+  {
+   "w": "land,",
+   "s": 27340,
+   "e": 27720
+  },
+  {
+   "w": "but",
+   "s": 27900,
+   "e": 28220
+  },
+  {
+   "w": "as",
+   "s": 28220,
+   "e": 28480
+  },
+  {
+   "w": "it",
+   "s": 28480,
+   "e": 28580
+  },
+  {
+   "w": "turns",
+   "s": 28580,
+   "e": 28740
+  },
+  {
+   "w": "out",
+   "s": 28740,
+   "e": 28900
+  },
+  {
+   "w": "later,",
+   "s": 28900,
+   "e": 29200
+  },
+  {
+   "w": "it",
+   "s": 29500,
+   "e": 29560
+  },
+  {
+   "w": "wasn't",
+   "s": 29560,
+   "e": 29880
+  },
+  {
+   "w": "Asia",
+   "s": 29880,
+   "e": 30120
+  },
+  {
+   "w": "at",
+   "s": 30120,
+   "e": 30360
+  },
+  {
+   "w": "all.",
+   "s": 30360,
+   "e": 30580
+  },
+  {
+   "w": "Both",
+   "s": 30980,
+   "e": 31160
+  },
+  {
+   "w": "countries",
+   "s": 31160,
+   "e": 31520
+  },
+  {
+   "w": "claim",
+   "s": 31520,
+   "e": 31800
+  },
+  {
+   "w": "the",
+   "s": 31800,
+   "e": 31980
+  },
+  {
+   "w": "new",
+   "s": 31980,
+   "e": 32120
+  },
+  {
+   "w": "lands,",
+   "s": 32120,
+   "e": 32360
+  },
+  {
+   "w": "so",
+   "s": 32640,
+   "e": 32820
+  },
+  {
+   "w": "who",
+   "s": 32820,
+   "e": 33140
+  },
+  {
+   "w": "gets",
+   "s": 33140,
+   "e": 33280
+  },
+  {
+   "w": "to",
+   "s": 33280,
+   "e": 33460
+  },
+  {
+   "w": "decide?",
+   "s": 33460,
+   "e": 33740
+  },
+  {
+   "w": "The",
+   "s": 34340,
+   "e": 34540
+  },
+  {
+   "w": "Pope,",
+   "s": 34540,
+   "e": 34720
+  },
+  {
+   "w": "of",
+   "s": 34860,
+   "e": 34960
+  },
+  {
+   "w": "course.",
+   "s": 34960,
+   "e": 35200
+  },
+  {
+   "w": "In",
+   "s": 35560,
+   "e": 35620
+  },
+  {
+   "w": "1493",
+   "s": 35620,
+   "e": 36440
+  },
+  {
+   "w": "and",
+   "s": 36440,
+   "e": 36780
+  },
+  {
+   "w": "all",
+   "s": 36780,
+   "e": 37060
+  },
+  {
+   "w": "his",
+   "s": 37060,
+   "e": 37280
+  },
+  {
+   "w": "divine",
+   "s": 37280,
+   "e": 37540
+  },
+  {
+   "w": "wisdom,",
+   "s": 37540,
+   "e": 37920
+  },
+  {
+   "w": "he",
+   "s": 38200,
+   "e": 38360
+  },
+  {
+   "w": "draws",
+   "s": 38360,
+   "e": 38660
+  },
+  {
+   "w": "a",
+   "s": 38660,
+   "e": 38840
+  },
+  {
+   "w": "line",
+   "s": 38840,
+   "e": 39060
+  },
+  {
+   "w": "across",
+   "s": 39060,
+   "e": 39380
+  },
+  {
+   "w": "the",
+   "s": 39380,
+   "e": 39620
+  },
+  {
+   "w": "Atlantic.",
+   "s": 39620,
+   "e": 39920
+  },
+  {
+   "w": "Everything",
+   "s": 40300,
+   "e": 40600
+  },
+  {
+   "w": "west",
+   "s": 40600,
+   "e": 40920
+  },
+  {
+   "w": "of",
+   "s": 40920,
+   "e": 41100
+  },
+  {
+   "w": "this",
+   "s": 41100,
+   "e": 41240
+  },
+  {
+   "w": "line",
+   "s": 41240,
+   "e": 41500
+  },
+  {
+   "w": "belongs",
+   "s": 41500,
+   "e": 41760
+  },
+  {
+   "w": "to",
+   "s": 41760,
+   "e": 42060
+  },
+  {
+   "w": "Spain",
+   "s": 42060,
+   "e": 42300
+  },
+  {
+   "w": "and",
+   "s": 42300,
+   "e": 42800
+  },
+  {
+   "w": "everything",
+   "s": 42800,
+   "e": 43120
+  },
+  {
+   "w": "east",
+   "s": 43120,
+   "e": 43520
+  },
+  {
+   "w": "belongs",
+   "s": 43520,
+   "e": 43900
+  },
+  {
+   "w": "to",
+   "s": 43900,
+   "e": 44120
+  },
+  {
+   "w": "Portugal.",
+   "s": 44120,
+   "e": 44460
+  },
+  {
+   "w": "But",
+   "s": 44980,
+   "e": 45100
+  },
+  {
+   "w": "Portugal",
+   "s": 45100,
+   "e": 45400
+  },
+  {
+   "w": "isn't",
+   "s": 45400,
+   "e": 45740
+  },
+  {
+   "w": "happy",
+   "s": 45740,
+   "e": 46020
+  },
+  {
+   "w": "and",
+   "s": 46020,
+   "e": 46300
+  },
+  {
+   "w": "demands",
+   "s": 46300,
+   "e": 46580
+  },
+  {
+   "w": "to",
+   "s": 46580,
+   "e": 46800
+  },
+  {
+   "w": "move",
+   "s": 46800,
+   "e": 46960
+  },
+  {
+   "w": "the",
+   "s": 46960,
+   "e": 47120
+  },
+  {
+   "w": "line",
+   "s": 47120,
+   "e": 47320
+  },
+  {
+   "w": "farther",
+   "s": 47320,
+   "e": 47660
+  },
+  {
+   "w": "west",
+   "s": 47660,
+   "e": 48080
+  },
+  {
+   "w": "to",
+   "s": 48080,
+   "e": 48300
+  },
+  {
+   "w": "get",
+   "s": 48300,
+   "e": 48420
+  },
+  {
+   "w": "more",
+   "s": 48420,
+   "e": 48660
+  },
+  {
+   "w": "room",
+   "s": 48660,
+   "e": 48920
+  },
+  {
+   "w": "in",
+   "s": 48920,
+   "e": 49060
+  },
+  {
+   "w": "the",
+   "s": 49060,
+   "e": 49160
+  },
+  {
+   "w": "Atlantic",
+   "s": 49160,
+   "e": 49520
+  },
+  {
+   "w": "for",
+   "s": 49520,
+   "e": 49800
+  },
+  {
+   "w": "sailing",
+   "s": 49800,
+   "e": 50100
+  },
+  {
+   "w": "around",
+   "s": 50100,
+   "e": 50440
+  },
+  {
+   "w": "Africa.",
+   "s": 50440,
+   "e": 50840
+  },
+  {
+   "w": "So",
+   "s": 51200,
+   "e": 51400
+  },
+  {
+   "w": "a",
+   "s": 51400,
+   "e": 51520
+  },
+  {
+   "w": "year",
+   "s": 51520,
+   "e": 51660
+  },
+  {
+   "w": "later,",
+   "s": 51660,
+   "e": 51940
+  },
+  {
+   "w": "the",
+   "s": 52120,
+   "e": 52180
+  },
+  {
+   "w": "two",
+   "s": 52180,
+   "e": 52380
+  },
+  {
+   "w": "countries",
+   "s": 52380,
+   "e": 52660
+  },
+  {
+   "w": "agree",
+   "s": 52660,
+   "e": 53040
+  },
+  {
+   "w": "on",
+   "s": 53040,
+   "e": 53280
+  },
+  {
+   "w": "a",
+   "s": 53280,
+   "e": 53380
+  },
+  {
+   "w": "new",
+   "s": 53380,
+   "e": 53560
+  },
+  {
+   "w": "line",
+   "s": 53560,
+   "e": 53840
+  },
+  {
+   "w": "in",
+   "s": 53840,
+   "e": 54040
+  },
+  {
+   "w": "the",
+   "s": 54040,
+   "e": 54140
+  },
+  {
+   "w": "Treaty",
+   "s": 54140,
+   "e": 54380
+  },
+  {
+   "w": "of",
+   "s": 54380,
+   "e": 54620
+  },
+  {
+   "w": "Tordesias.",
+   "s": 54620,
+   "e": 55140
+  },
+  {
+   "w": "And",
+   "s": 55700,
+   "e": 55860
+  },
+  {
+   "w": "what",
+   "s": 55860,
+   "e": 56100
+  },
+  {
+   "w": "luck!",
+   "s": 56100,
+   "e": 56280
+  },
+  {
+   "w": "In",
+   "s": 56620,
+   "e": 56740
+  },
+  {
+   "w": "1500,",
+   "s": 56740,
+   "e": 57200
+  },
+  {
+   "w": "when",
+   "s": 57640,
+   "e": 57720
+  },
+  {
+   "w": "the",
+   "s": 57720,
+   "e": 57800
+  },
+  {
+   "w": "Portuguese",
+   "s": 57800,
+   "e": 58100
+  },
+  {
+   "w": "reach",
+   "s": 58100,
+   "e": 58440
+  },
+  {
+   "w": "the",
+   "s": 58440,
+   "e": 58700
+  },
+  {
+   "w": "shores",
+   "s": 58700,
+   "e": 58900
+  },
+  {
+   "w": "of",
+   "s": 58900,
+   "e": 59120
+  },
+  {
+   "w": "what",
+   "s": 59120,
+   "e": 59240
+  },
+  {
+   "w": "will",
+   "s": 59240,
+   "e": 59340
+  },
+  {
+   "w": "become",
+   "s": 59340,
+   "e": 59620
+  },
+  {
+   "w": "Brazil,",
+   "s": 59620,
+   "e": 60000
+  },
+  {
+   "w": "the",
+   "s": 60500,
+   "e": 60560
+  },
+  {
+   "w": "eastern",
+   "s": 60560,
+   "e": 60880
+  },
+  {
+   "w": "part",
+   "s": 60880,
+   "e": 61120
+  },
+  {
+   "w": "of",
+   "s": 61120,
+   "e": 61280
+  },
+  {
+   "w": "South",
+   "s": 61280,
+   "e": 61420
+  },
+  {
+   "w": "America",
+   "s": 61420,
+   "e": 61880
+  },
+  {
+   "w": "turns",
+   "s": 61880,
+   "e": 62220
+  },
+  {
+   "w": "out",
+   "s": 62220,
+   "e": 62440
+  },
+  {
+   "w": "to",
+   "s": 62440,
+   "e": 62580
+  },
+  {
+   "w": "be",
+   "s": 62580,
+   "e": 62720
+  },
+  {
+   "w": "on",
+   "s": 62720,
+   "e": 62940
+  },
+  {
+   "w": "their",
+   "s": 62940,
+   "e": 63140
+  },
+  {
+   "w": "side.",
+   "s": 63140,
+   "e": 63500
+  },
+  {
+   "w": "The",
+   "s": 63980,
+   "e": 64060
+  },
+  {
+   "w": "Portuguese",
+   "s": 64060,
+   "e": 64400
+  },
+  {
+   "w": "start",
+   "s": 64400,
+   "e": 64720
+  },
+  {
+   "w": "colonizing",
+   "s": 64720,
+   "e": 65240
+  },
+  {
+   "w": "this",
+   "s": 65240,
+   "e": 65500
+  },
+  {
+   "w": "part",
+   "s": 65500,
+   "e": 65740
+  },
+  {
+   "w": "of",
+   "s": 65740,
+   "e": 65860
+  },
+  {
+   "w": "the",
+   "s": 65860,
+   "e": 65940
+  },
+  {
+   "w": "continent",
+   "s": 65940,
+   "e": 66300
+  },
+  {
+   "w": "and",
+   "s": 66300,
+   "e": 66740
+  },
+  {
+   "w": "gradually",
+   "s": 66740,
+   "e": 67140
+  },
+  {
+   "w": "move",
+   "s": 67140,
+   "e": 67440
+  },
+  {
+   "w": "far",
+   "s": 67440,
+   "e": 67800
+  },
+  {
+   "w": "beyond",
+   "s": 67800,
+   "e": 68100
+  },
+  {
+   "w": "the",
+   "s": 68100,
+   "e": 68280
+  },
+  {
+   "w": "line.",
+   "s": 68280,
+   "e": 68500
+  },
+  {
+   "w": "Centuries",
+   "s": 68940,
+   "e": 69240
+  },
+  {
+   "w": "later,",
+   "s": 69240,
+   "e": 69540
+  },
+  {
+   "w": "Brazil",
+   "s": 69700,
+   "e": 69940
+  },
+  {
+   "w": "and",
+   "s": 69940,
+   "e": 70180
+  },
+  {
+   "w": "its",
+   "s": 70180,
+   "e": 70340
+  },
+  {
+   "w": "neighbors",
+   "s": 70340,
+   "e": 70580
+  },
+  {
+   "w": "gain",
+   "s": 70580,
+   "e": 70840
+  },
+  {
+   "w": "independence,",
+   "s": 70840,
+   "e": 71460
+  },
+  {
+   "w": "and",
+   "s": 71840,
+   "e": 71940
+  },
+  {
+   "w": "further",
+   "s": 71940,
+   "e": 72260
+  },
+  {
+   "w": "border",
+   "s": 72260,
+   "e": 72480
+  },
+  {
+   "w": "agreements",
+   "s": 72480,
+   "e": 72900
+  },
+  {
+   "w": "help",
+   "s": 72900,
+   "e": 73300
+  },
+  {
+   "w": "shape",
+   "s": 73300,
+   "e": 73560
+  },
+  {
+   "w": "the",
+   "s": 73560,
+   "e": 73780
+  },
+  {
+   "w": "modern",
+   "s": 73780,
+   "e": 74000
+  },
+  {
+   "w": "map.",
+   "s": 74000,
+   "e": 74260
+  },
+  {
+   "w": "That's",
+   "s": 74540,
+   "e": 74720
+  },
+  {
+   "w": "why",
+   "s": 74720,
+   "e": 74820
+  },
+  {
+   "w": "Brazil",
+   "s": 74820,
+   "e": 75120
+  },
+  {
+   "w": "speaks",
+   "s": 75120,
+   "e": 75480
+  },
+  {
+   "w": "Portuguese",
+   "s": 75480,
+   "e": 75860
+  },
+  {
+   "w": "today,",
+   "s": 75860,
+   "e": 76260
+  },
+  {
+   "w": "while",
+   "s": 76440,
+   "e": 76560
+  },
+  {
+   "w": "almost",
+   "s": 76560,
+   "e": 76800
+  },
+  {
+   "w": "all",
+   "s": 76800,
+   "e": 77100
+  },
+  {
+   "w": "the",
+   "s": 77100,
+   "e": 77220
+  },
+  {
+   "w": "rest",
+   "s": 77220,
+   "e": 77360
+  },
+  {
+   "w": "of",
+   "s": 77360,
+   "e": 77500
+  },
+  {
+   "w": "South",
+   "s": 77500,
+   "e": 77660
+  },
+  {
+   "w": "America",
+   "s": 77660,
+   "e": 78060
+  },
+  {
+   "w": "speaks",
+   "s": 78060,
+   "e": 78380
+  },
+  {
+   "w": "Spanish.",
+   "s": 78380,
+   "e": 78780
+  }
+ ],
+ "pauses_ms": [
+  [
+   3700,
+   4120
+  ],
+  [
+   9880,
+   10400
+  ],
+  [
+   14240,
+   15120
+  ],
+  [
+   18140,
+   18500
+  ],
+  [
+   20460,
+   20820
+  ],
+  [
+   25860,
+   26260
+  ],
+  [
+   29200,
+   29500
+  ],
+  [
+   30580,
+   30980
+  ],
+  [
+   33740,
+   34340
+  ],
+  [
+   35200,
+   35560
+  ],
+  [
+   39920,
+   40300
+  ],
+  [
+   44460,
+   44980
+  ],
+  [
+   50840,
+   51200
+  ],
+  [
+   55140,
+   55700
+  ],
+  [
+   56280,
+   56620
+  ],
+  [
+   57200,
+   57640
+  ],
+  [
+   60000,
+   60500
+  ],
+  [
+   63500,
+   63980
+  ],
+  [
+   68500,
+   68940
+  ],
+  [
+   71460,
+   71840
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 3700,
+   "text": "Brazil is the largest country in South America and the fifth largest in the world."
+  },
+  {
+   "s": 4120,
+   "e": 8340,
+   "text": "But did you know that the border of modern day Brazil actually started with this straight line"
+  },
+  {
+   "s": 8340,
+   "e": 13000,
+   "text": "in the middle of the Atlantic Ocean? You see in the late 15th century, the European map of the"
+  },
+  {
+   "s": 13000,
+   "e": 18140,
+   "text": "world looks something like this. Spain and Portugal are looking for a seerute to the riches of Asia."
+  },
+  {
+   "s": 18500,
+   "e": 23520,
+   "text": "Portugal is looking for a way around Africa, while Spain sends Columbus west, hoping to sail around"
+  },
+  {
+   "s": 23520,
+   "e": 28740,
+   "text": "the world and reach the shores of Japan and China. And Columbus does find land, but as it turns"
+  },
+  {
+   "s": 28740,
+   "e": 33740,
+   "text": "out later, it wasn't Asia at all. Both countries claim the new lands, so who gets to decide?"
+  },
+  {
+   "s": 34340,
+   "e": 39920,
+   "text": "The Pope, of course. In 1493 and all his divine wisdom, he draws a line across the Atlantic."
+  },
+  {
+   "s": 40300,
+   "e": 44460,
+   "text": "Everything west of this line belongs to Spain and everything east belongs to Portugal."
+  },
+  {
+   "s": 44980,
+   "e": 49520,
+   "text": "But Portugal isn't happy and demands to move the line farther west to get more room in the Atlantic"
+  },
+  {
+   "s": 49520,
+   "e": 54380,
+   "text": "for sailing around Africa. So a year later, the two countries agree on a new line in the Treaty"
+  },
+  {
+   "s": 54380,
+   "e": 59620,
+   "text": "of Tordesias. And what luck! In 1500, when the Portuguese reach the shores of what will become"
+  },
+  {
+   "s": 59620,
+   "e": 64720,
+   "text": "Brazil, the eastern part of South America turns out to be on their side. The Portuguese start"
+  },
+  {
+   "s": 64720,
+   "e": 69540,
+   "text": "colonizing this part of the continent and gradually move far beyond the line. Centuries later,"
+  },
+  {
+   "s": 69700,
+   "e": 74260,
+   "text": "Brazil and its neighbors gain independence, and further border agreements help shape the modern map."
+  },
+  {
+   "s": 74540,
+   "e": 78780,
+   "text": "That's why Brazil speaks Portuguese today, while almost all the rest of South America speaks Spanish."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 11367,
+   "dur_ms": 11367,
+   "motion": 7.47,
+   "luma": 107.7,
+   "sat": 176.7,
+   "palette": [
+    "#0b3b4a",
+    "#547b1b",
+    "#6a847c"
+   ]
+  },
+  {
+   "start_ms": 11367,
+   "end_ms": 45533,
+   "dur_ms": 34167,
+   "motion": 2.89,
+   "luma": 127.6,
+   "sat": 77.2,
+   "palette": [
+    "#3b4657",
+    "#556773",
+    "#e0ae7b"
+   ]
+  },
+  {
+   "start_ms": 45533,
+   "end_ms": 45667,
+   "dur_ms": 133,
+   "motion": 15.53,
+   "luma": 144.8,
+   "sat": 95.2,
+   "palette": [
+    "#59777c",
+    "#9b9553",
+    "#f8ead4"
+   ]
+  },
+  {
+   "start_ms": 45667,
+   "end_ms": 56333,
+   "dur_ms": 10667,
+   "motion": 1.94,
+   "luma": 122.7,
+   "sat": 77.9,
+   "palette": [
+    "#5c787e",
+    "#424d5e",
+    "#9e9371"
+   ]
+  },
+  {
+   "start_ms": 56333,
+   "end_ms": 56467,
+   "dur_ms": 133,
+   "motion": 23.18,
+   "luma": 22.8,
+   "sat": 27.7,
+   "palette": [
+    "#000000",
+    "#191d23",
+    "#c1c2c3"
+   ]
+  },
+  {
+   "start_ms": 56467,
+   "end_ms": 70500,
+   "dur_ms": 14033,
+   "motion": 2.33,
+   "luma": 132.1,
+   "sat": 85.3,
+   "palette": [
+    "#5b7b7f",
+    "#9f9370",
+    "#ad641e"
+   ]
+  },
+  {
+   "start_ms": 70500,
+   "end_ms": 70667,
+   "dur_ms": 167,
+   "motion": 25.75,
+   "luma": 30.9,
+   "sat": 52.9,
+   "palette": [
+    "#000000",
+    "#1c1f17",
+    "#c1c1c1"
+   ]
+  },
+  {
+   "start_ms": 70667,
+   "end_ms": 79733,
+   "dur_ms": 9067,
+   "motion": 2.96,
+   "luma": 104.9,
+   "sat": 191.6,
+   "palette": [
+    "#093a4b",
+    "#457f48",
+    "#bbbba9"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 67,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 67,
+   "end_ms": 933,
+   "total_zoom": 0.25,
+   "peak_zoom_rate_pct_per_frame": 10.65
+  },
+  {
+   "type": "hold",
+   "start_ms": 933,
+   "end_ms": 2600,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 2600,
+   "end_ms": 3800,
+   "total_zoom": 0.28,
+   "peak_zoom_rate_pct_per_frame": 9.55
+  },
+  {
+   "type": "hold",
+   "start_ms": 3800,
+   "end_ms": 4300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 4300,
+   "end_ms": 5500,
+   "total_zoom": 3.41,
+   "peak_zoom_rate_pct_per_frame": 5.4
+  },
+  {
+   "type": "pan",
+   "start_ms": 5500,
+   "end_ms": 5900,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 5900,
+   "end_ms": 7067,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.2
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 7067,
+   "end_ms": 7333,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 1.51
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 7333,
+   "end_ms": 7733,
+   "total_zoom": 1.08,
+   "peak_zoom_rate_pct_per_frame": 0.82
+  },
+  {
+   "type": "pan",
+   "start_ms": 7733,
+   "end_ms": 8133,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 8133,
+   "end_ms": 8667,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 8667,
+   "end_ms": 9867,
+   "total_zoom": 0.59,
+   "peak_zoom_rate_pct_per_frame": 3.33
+  },
+  {
+   "type": "hold",
+   "start_ms": 9867,
+   "end_ms": 10733,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 10733,
+   "end_ms": 11800,
+   "total_zoom": 2.14,
+   "peak_zoom_rate_pct_per_frame": 8.42
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 11800,
+   "end_ms": 12200,
+   "total_zoom": 0.9,
+   "peak_zoom_rate_pct_per_frame": 1.42
+  },
+  {
+   "type": "hold",
+   "start_ms": 12200,
+   "end_ms": 13567,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 13567,
+   "end_ms": 14267,
+   "total_zoom": 0.13,
+   "peak_zoom_rate_pct_per_frame": 26.27
+  },
+  {
+   "type": "hold",
+   "start_ms": 14267,
+   "end_ms": 15133,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 15133,
+   "end_ms": 16167,
+   "total_zoom": 2.13,
+   "peak_zoom_rate_pct_per_frame": 6.83
+  },
+  {
+   "type": "hold",
+   "start_ms": 16167,
+   "end_ms": 16633,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "pan",
+   "start_ms": 16633,
+   "end_ms": 17967,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "hold",
+   "start_ms": 17967,
+   "end_ms": 18467,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.15
+  },
+  {
+   "type": "pan",
+   "start_ms": 18467,
+   "end_ms": 19200,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 19200,
+   "end_ms": 20367,
+   "total_zoom": 0.93,
+   "peak_zoom_rate_pct_per_frame": 0.69
+  },
+  {
+   "type": "pan",
+   "start_ms": 20367,
+   "end_ms": 20600,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 20600,
+   "end_ms": 21500,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.15
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 21500,
+   "end_ms": 22133,
+   "total_zoom": 0.86,
+   "peak_zoom_rate_pct_per_frame": 1.08
+  },
+  {
+   "type": "pan",
+   "start_ms": 22133,
+   "end_ms": 22367,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "hold",
+   "start_ms": 22367,
+   "end_ms": 23067,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 23067,
+   "end_ms": 23633,
+   "total_zoom": 0.84,
+   "peak_zoom_rate_pct_per_frame": 1.62
+  },
+  {
+   "type": "pan",
+   "start_ms": 23633,
+   "end_ms": 24133,
+   "total_zoom": 0.96,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "hold",
+   "start_ms": 24133,
+   "end_ms": 24533,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "pan",
+   "start_ms": 24533,
+   "end_ms": 24833,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 24833,
+   "end_ms": 25467,
+   "total_zoom": 1.15,
+   "peak_zoom_rate_pct_per_frame": 0.9
+  },
+  {
+   "type": "pan",
+   "start_ms": 25467,
+   "end_ms": 25767,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "hold",
+   "start_ms": 25767,
+   "end_ms": 26567,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 26567,
+   "end_ms": 27600,
+   "total_zoom": 3.71,
+   "peak_zoom_rate_pct_per_frame": 9.25
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 27600,
+   "end_ms": 28600,
+   "total_zoom": 0.86,
+   "peak_zoom_rate_pct_per_frame": 1.08
+  },
+  {
+   "type": "hold",
+   "start_ms": 28600,
+   "end_ms": 29433,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.13
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 29433,
+   "end_ms": 30567,
+   "total_zoom": 0.62,
+   "peak_zoom_rate_pct_per_frame": 2.84
+  },
+  {
+   "type": "hold",
+   "start_ms": 30567,
+   "end_ms": 31400,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 31400,
+   "end_ms": 32233,
+   "total_zoom": 1.84,
+   "peak_zoom_rate_pct_per_frame": 4.11
+  },
+  {
+   "type": "pan",
+   "start_ms": 32233,
+   "end_ms": 32667,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "hold",
+   "start_ms": 32667,
+   "end_ms": 33233,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 33233,
+   "end_ms": 33933,
+   "total_zoom": 0.86,
+   "peak_zoom_rate_pct_per_frame": 1.31
+  },
+  {
+   "type": "hold",
+   "start_ms": 33933,
+   "end_ms": 34567,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 34567,
+   "end_ms": 35067,
+   "total_zoom": 1.64,
+   "peak_zoom_rate_pct_per_frame": 6.09
+  },
+  {
+   "type": "pan",
+   "start_ms": 35067,
+   "end_ms": 35300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "hold",
+   "start_ms": 35300,
+   "end_ms": 36567,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 36567,
+   "end_ms": 36900,
+   "total_zoom": 0.93,
+   "peak_zoom_rate_pct_per_frame": 0.97
+  },
+  {
+   "type": "hold",
+   "start_ms": 36900,
+   "end_ms": 38067,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 38067,
+   "end_ms": 38333,
+   "total_zoom": 1.08,
+   "peak_zoom_rate_pct_per_frame": 1.3
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 38333,
+   "end_ms": 39400,
+   "total_zoom": 0.59,
+   "peak_zoom_rate_pct_per_frame": 3.45
+  },
+  {
+   "type": "hold",
+   "start_ms": 39400,
+   "end_ms": 40400,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 40400,
+   "end_ms": 41500,
+   "total_zoom": 0.56,
+   "peak_zoom_rate_pct_per_frame": 3.01
+  },
+  {
+   "type": "hold",
+   "start_ms": 41500,
+   "end_ms": 45000,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 45000,
+   "end_ms": 46400,
+   "total_zoom": 10.13,
+   "peak_zoom_rate_pct_per_frame": 15.09
+  },
+  {
+   "type": "hold",
+   "start_ms": 46400,
+   "end_ms": 47100,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 47100,
+   "end_ms": 47833,
+   "total_zoom": 0.61,
+   "peak_zoom_rate_pct_per_frame": 4.12
+  },
+  {
+   "type": "pan",
+   "start_ms": 47833,
+   "end_ms": 48033,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "hold",
+   "start_ms": 48033,
+   "end_ms": 49100,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 49100,
+   "end_ms": 50167,
+   "total_zoom": 0.76,
+   "peak_zoom_rate_pct_per_frame": 1.74
+  },
+  {
+   "type": "hold",
+   "start_ms": 50167,
+   "end_ms": 51600,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 51600,
+   "end_ms": 52433,
+   "total_zoom": 1.72,
+   "peak_zoom_rate_pct_per_frame": 4.04
+  },
+  {
+   "type": "pan",
+   "start_ms": 52433,
+   "end_ms": 52933,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "hold",
+   "start_ms": 52933,
+   "end_ms": 56033,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.23
+  },
+  {
+   "type": "pan",
+   "start_ms": 56033,
+   "end_ms": 56500,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 56500,
+   "end_ms": 57367,
+   "total_zoom": 0.78,
+   "peak_zoom_rate_pct_per_frame": 1.47
+  },
+  {
+   "type": "pan",
+   "start_ms": 57367,
+   "end_ms": 57800,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "hold",
+   "start_ms": 57800,
+   "end_ms": 58267,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.16
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 58267,
+   "end_ms": 59600,
+   "total_zoom": 1.7,
+   "peak_zoom_rate_pct_per_frame": 1.97
+  },
+  {
+   "type": "hold",
+   "start_ms": 59600,
+   "end_ms": 61200,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 61200,
+   "end_ms": 62367,
+   "total_zoom": 0.7,
+   "peak_zoom_rate_pct_per_frame": 2.22
+  },
+  {
+   "type": "hold",
+   "start_ms": 62367,
+   "end_ms": 64933,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "pan",
+   "start_ms": 64933,
+   "end_ms": 65167,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 65167,
+   "end_ms": 66167,
+   "total_zoom": 0.68,
+   "peak_zoom_rate_pct_per_frame": 1.14
+  },
+  {
+   "type": "hold",
+   "start_ms": 66167,
+   "end_ms": 67700,
+   "total_zoom": 1.05,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "pan",
+   "start_ms": 67700,
+   "end_ms": 68700,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 68700,
+   "end_ms": 70167,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.09
+  },
+  {
+   "type": "pan",
+   "start_ms": 70167,
+   "end_ms": 70367,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.13
+  },
+  {
+   "type": "hold",
+   "start_ms": 70367,
+   "end_ms": 70667,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 70667,
+   "end_ms": 70967,
+   "total_zoom": 0.93,
+   "peak_zoom_rate_pct_per_frame": 0.92
+  },
+  {
+   "type": "hold",
+   "start_ms": 70967,
+   "end_ms": 74967,
+   "total_zoom": 1.07,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 74967,
+   "end_ms": 75767,
+   "total_zoom": 1.28,
+   "peak_zoom_rate_pct_per_frame": 1.8
+  },
+  {
+   "type": "hold",
+   "start_ms": 75767,
+   "end_ms": 77300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "pan",
+   "start_ms": 77300,
+   "end_ms": 77633,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "hold",
+   "start_ms": 77633,
+   "end_ms": 77833,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.23
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 77833,
+   "end_ms": 78100,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.88
+  },
+  {
+   "type": "hold",
+   "start_ms": 78100,
+   "end_ms": 79733,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  }
+ ],
+ "popins": [
+  {
+   "f": 83,
+   "ms": 2767,
+   "strength": 3.8
+  },
+  {
+   "f": 215,
+   "ms": 7167,
+   "strength": 3.8
+  },
+  {
+   "f": 334,
+   "ms": 11133,
+   "strength": 3.9
+  },
+  {
+   "f": 341,
+   "ms": 11367,
+   "strength": 10.1
+  },
+  {
+   "f": 414,
+   "ms": 13800,
+   "strength": 23.0
+  },
+  {
+   "f": 1410,
+   "ms": 47000,
+   "strength": 7.4
+  },
+  {
+   "f": 1421,
+   "ms": 47367,
+   "strength": 4.2
+  },
+  {
+   "f": 1689,
+   "ms": 56300,
+   "strength": 10.1
+  },
+  {
+   "f": 1696,
+   "ms": 56533,
+   "strength": 14.2
+  },
+  {
+   "f": 2114,
+   "ms": 70467,
+   "strength": 5.2
+  },
+  {
+   "f": 2256,
+   "ms": 75200,
+   "strength": 6.3
+  },
+  {
+   "f": 2316,
+   "ms": 77200,
+   "strength": 7.0
+  }
+ ],
+ "sfx_hits_ms": [
+  140,
+  1660,
+  2350,
+  2650,
+  4180,
+  6520,
+  7140,
+  10500,
+  12160,
+  12730,
+  13390,
+  15250,
+  15390,
+  19110,
+  21040,
+  21590,
+  22790,
+  25040,
+  26300,
+  26940,
+  28170,
+  28450,
+  29070,
+  31070,
+  32690,
+  32780,
+  33660,
+  34510,
+  35590,
+  36740,
+  37360,
+  40340,
+  40850,
+  41650,
+  42220,
+  42790,
+  43310,
+  43790,
+  45090,
+  46280,
+  47110,
+  47550,
+  51310,
+  51390,
+  53720,
+  55750,
+  56220,
+  56900,
+  60530,
+  63090,
+  64050,
+  64660,
+  69030,
+  69750,
+  71910,
+  74170,
+  74590,
+  76510
+ ],
+ "silence_gaps_ms": [
+  [
+   10110,
+   10400
+  ]
+ ],
+ "loudness_db_per_500ms": [
+  -6.5,
+  -5.6,
+  -7.8,
+  -7.1,
+  -13.7,
+  -9.4,
+  -10.1,
+  -21.1,
+  -12.7,
+  -6.6,
+  -7.5,
+  -6.7,
+  -13.1,
+  -8.9,
+  -6.9,
+  -9.5,
+  -7.1,
+  -6.7,
+  -8.2,
+  -9.0,
+  -33.1,
+  -5.1,
+  -9.4,
+  -10.0,
+  -9.7,
+  -8.0,
+  -6.7,
+  -11.5,
+  -9.7,
+  -31.0,
+  -19.7,
+  -6.9,
+  -6.5,
+  -9.0,
+  -7.6,
+  -8.8,
+  -19.6,
+  -9.0,
+  -7.6,
+  -6.7,
+  -10.9,
+  -29.4,
+  -7.3,
+  -7.8,
+  -9.8,
+  -13.9,
+  -6.8,
+  -7.0,
+  -10.5,
+  -10.3,
+  -11.7,
+  -18.1,
+  -20.4,
+  -6.0,
+  -5.8,
+  -14.4,
+  -10.2,
+  -7.4,
+  -10.9,
+  -7.2,
+  -9.0,
+  -29.2,
+  -5.9,
+  -6.4,
+  -13.1,
+  -12.4,
+  -8.7,
+  -14.0,
+  -24.7,
+  -10.7,
+  -17.1,
+  -7.6,
+  -8.2,
+  -10.9,
+  -5.6,
+  -10.6,
+  -15.5,
+  -5.7,
+  -9.1,
+  -13.1,
+  -16.3,
+  -5.6,
+  -8.3,
+  -11.9,
+  -12.2,
+  -14.7,
+  -8.1,
+  -13.0,
+  -11.1,
+  -26.7,
+  -6.1,
+  -6.8,
+  -11.7,
+  -6.1,
+  -7.7,
+  -6.8,
+  -7.8,
+  -6.5,
+  -9.7,
+  -13.9,
+  -9.0,
+  -15.8,
+  -16.7,
+  -3.5,
+  -8.7,
+  -8.7,
+  -7.8,
+  -11.0,
+  -9.4,
+  -10.2,
+  -16.8,
+  -13.6,
+  -10.6,
+  -9.9,
+  -6.9,
+  -10.5,
+  -8.7,
+  -9.0,
+  -10.9,
+  -10.6,
+  -16.5,
+  -7.6,
+  -7.6,
+  -9.1,
+  -11.9,
+  -11.1,
+  -10.5,
+  -26.7,
+  -5.9,
+  -7.8,
+  -5.8,
+  -9.7,
+  -16.5,
+  -12.0,
+  -4.7,
+  -9.8,
+  -11.5,
+  -22.5,
+  -5.1,
+  -5.8,
+  -7.0,
+  -9.3,
+  -10.7,
+  -16.3,
+  -6.2,
+  -5.7,
+  -12.3,
+  -10.3,
+  -19.6,
+  -5.1,
+  -6.3,
+  -9.4,
+  -14.3,
+  -9.1,
+  -5.4,
+  -8.9,
+  -13.3,
+  -14.9,
+  -29.5,
+  -30.1
+ ]
+}

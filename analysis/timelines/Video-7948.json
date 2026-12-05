@@ -1,0 +1,328 @@
+{
+ "meta": {
+  "name": "Video-7948",
+  "duration_s": 12.67,
+  "language": "en",
+  "words": 28,
+  "wpm": 132.6,
+  "speech_ratio": 0.63,
+  "first_word_ms": 1260,
+  "pauses_300ms": 6,
+  "hook_0_3s": "Dying means more deaths than",
+  "ending_last_6s": "regions. Today, it's 4 in 5. And in Poland, every region but 1.",
+  "questions": 0,
+  "hard_cuts": 0,
+  "cuts_per_min": 0.0,
+  "camera_moves_per_min": 4.7,
+  "camera_share": {
+   "zoom_in": 0.0,
+   "zoom_out": 0.0,
+   "pan": 0.0,
+   "hold": 1.0
+  },
+  "hook_zoom_0_3s": 1.0,
+  "popins": 0,
+  "popins_per_min": 0.0,
+  "popins_on_sfx": 0,
+  "visual_events": 1,
+  "visual_event_gap_ms_median": 12670,
+  "visual_event_gap_ms_p90": 12670,
+  "visual_events_on_word_150ms": 0.0,
+  "audio": {
+   "tempo": 142.9,
+   "onsets_per_s": 3.0,
+   "sfx_hits": 12,
+   "silence_gaps": 4,
+   "loud_first3s_db": -34.6,
+   "loud_mean_db": -26.1,
+   "centroid_hz": 2021
+  },
+  "visual": {
+   "luma_mean": 206.7,
+   "sat_mean": 28.9,
+   "motion_mean": 0.31,
+   "motion_first3s": 0.57,
+   "caption_band_mean": 0.165
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.0,
+   "cuts_on_beat_70ms": 0.0,
+   "cuts_on_hit_100ms": 0.0
+  }
+ },
+ "words": [
+  {
+   "w": "Dying",
+   "s": 1260,
+   "e": 1860
+  },
+  {
+   "w": "means",
+   "s": 1860,
+   "e": 2160
+  },
+  {
+   "w": "more",
+   "s": 2160,
+   "e": 2500
+  },
+  {
+   "w": "deaths",
+   "s": 2500,
+   "e": 2760
+  },
+  {
+   "w": "than",
+   "s": 2760,
+   "e": 3080
+  },
+  {
+   "w": "births.",
+   "s": 3080,
+   "e": 3620
+  },
+  {
+   "w": "In",
+   "s": 4040,
+   "e": 4120
+  },
+  {
+   "w": "2014,",
+   "s": 4120,
+   "e": 4720
+  },
+  {
+   "w": "that",
+   "s": 5120,
+   "e": 5320
+  },
+  {
+   "w": "was",
+   "s": 5320,
+   "e": 5440
+  },
+  {
+   "w": "3",
+   "s": 5440,
+   "e": 5740
+  },
+  {
+   "w": "in",
+   "s": 5740,
+   "e": 5920
+  },
+  {
+   "w": "5",
+   "s": 5920,
+   "e": 6220
+  },
+  {
+   "w": "of",
+   "s": 6220,
+   "e": 6540
+  },
+  {
+   "w": "Europe's",
+   "s": 6540,
+   "e": 6920
+  },
+  {
+   "w": "regions.",
+   "s": 6920,
+   "e": 7180
+  },
+  {
+   "w": "Today,",
+   "s": 7960,
+   "e": 8200
+  },
+  {
+   "w": "it's",
+   "s": 8560,
+   "e": 8820
+  },
+  {
+   "w": "4",
+   "s": 8820,
+   "e": 9020
+  },
+  {
+   "w": "in",
+   "s": 9020,
+   "e": 9180
+  },
+  {
+   "w": "5.",
+   "s": 9180,
+   "e": 9500
+  },
+  {
+   "w": "And",
+   "s": 9980,
+   "e": 10160
+  },
+  {
+   "w": "in",
+   "s": 10160,
+   "e": 10240
+  },
+  {
+   "w": "Poland,",
+   "s": 10240,
+   "e": 10560
+  },
+  {
+   "w": "every",
+   "s": 11320,
+   "e": 11620
+  },
+  {
+   "w": "region",
+   "s": 11620,
+   "e": 12060
+  },
+  {
+   "w": "but",
+   "s": 12060,
+   "e": 12280
+  },
+  {
+   "w": "1.",
+   "s": 12280,
+   "e": 12500
+  }
+ ],
+ "pauses_ms": [
+  [
+   3620,
+   4040
+  ],
+  [
+   4720,
+   5120
+  ],
+  [
+   7180,
+   7960
+  ],
+  [
+   8200,
+   8560
+  ],
+  [
+   9500,
+   9980
+  ],
+  [
+   10560,
+   11320
+  ]
+ ],
+ "segments": [
+  {
+   "s": 1260,
+   "e": 3620,
+   "text": "Dying means more deaths than births."
+  },
+  {
+   "s": 4040,
+   "e": 7180,
+   "text": "In 2014, that was 3 in 5 of Europe's regions."
+  },
+  {
+   "s": 7960,
+   "e": 9500,
+   "text": "Today, it's 4 in 5."
+  },
+  {
+   "s": 9980,
+   "e": 12500,
+   "text": "And in Poland, every region but 1."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 12667,
+   "dur_ms": 12667,
+   "motion": 0.31,
+   "luma": 206.7,
+   "sat": 28.9,
+   "palette": [
+    "#e9e5db",
+    "#363f40",
+    "#d9a735"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 12667,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.01
+  }
+ ],
+ "popins": [],
+ "sfx_hits_ms": [
+  170,
+  500,
+  830,
+  1170,
+  1590,
+  3180,
+  4100,
+  5270,
+  8020,
+  8950,
+  10100,
+  11410
+ ],
+ "silence_gaps_ms": [
+  [
+   1220,
+   1510
+  ],
+  [
+   3670,
+   4020
+  ],
+  [
+   7510,
+   7940
+  ],
+  [
+   9610,
+   10030
+  ]
+ ],
+ "loudness_db_per_500ms": [
+  -58.0,
+  -58.9,
+  -62.6,
+  -6.6,
+  -8.0,
+  -13.5,
+  -14.6,
+  -54.8,
+  -11.0,
+  -9.7,
+  -22.8,
+  -10.0,
+  -12.6,
+  -13.6,
+  -20.7,
+  -60.7,
+  -9.5,
+  -30.5,
+  -12.7,
+  -57.5,
+  -11.2,
+  -22.0,
+  -29.6,
+  -8.4,
+  -14.6,
+  -44.2
+ ]
+}
