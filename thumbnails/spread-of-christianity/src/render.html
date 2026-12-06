@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "MontserratX"; font-weight: 900; src: url("../node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2") format("woff2"); }
+  @font-face { font-family: "MontserratX"; font-weight: 800; src: url("../node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2") format("woff2"); }
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+<script src="../node_modules/d3-array/dist/d3-array.min.js"></script>
+<script src="../node_modules/d3-geo/dist/d3-geo.min.js"></script>
+<script src="../node_modules/topojson-client/dist/topojson-client.min.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Thumbnail renderer for "How Christianity Spread" (Called to Serve).
+// All layout values are in 1280x720 design units; S scales them to the output size.
+const P = new URLSearchParams(location.search);
+const S = +(P.get("scale") || 2);
+const W = 1280, H = 720;
+const CFG = {
+  line1: P.get("line1") ?? "120",
+  line2: P.get("line2") ?? "PEOPLE",
+  globe: { cx: 892, cy: 372, r: 336, lon0: 26, lat0: 17 },
+  origin: { name: "Jerusalem", lon: 35.23, lat: 31.78 },
+  // Destinations: early mission regions (Acts and church tradition) plus today's
+  // largest Christian populations (Pew 2025: sub-Saharan Africa 31%, Europe 22%).
+  dests: [
+    ["Rome", 12.5, 41.9], ["Spain", -3.7, 40.4], ["Ireland", -7.5, 53.0],
+    ["Scandinavia", 15.0, 60.5], ["Kyiv", 30.5, 50.4], ["Armenia", 44.5, 40.2],
+    ["Aksum", 38.7, 14.1], ["Kerala", 76.3, 10.0], ["Lagos", 3.4, 6.5],
+    ["Kinshasa", 15.3, -4.3], ["Nairobi", 36.8, -1.3], ["Johannesburg", 28.0, -26.2],
+    ["Seoul", 127.0, 37.5], ["Manila", 121.0, 14.6], ["Sao Paulo", -46.6, -23.5],
+    ["Mexico", -99.1, 19.4], ["Eastern US", -77.0, 39.0],
+  ],
+};
+
+const cv = document.getElementById("c");
+cv.width = W * S; cv.height = H * S;
+const ctx = cv.getContext("2d");
+
+const rad = d => d * Math.PI / 180;
+function vec(lon, lat) {
+  const l = rad(lon), p = rad(lat);
+  return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)];
+}
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const G = CFG.globe;
+const C0 = vec(G.lon0, G.lat0);
+const E0 = [-Math.sin(rad(G.lon0)), Math.cos(rad(G.lon0)), 0];
+const N0 = [-Math.sin(rad(G.lat0)) * Math.cos(rad(G.lon0)), -Math.sin(rad(G.lat0)) * Math.sin(rad(G.lon0)), Math.cos(rad(G.lat0))];
+// world vector -> view coords (x right, y up, z toward viewer)
+const toView = v => [dot(v, E0), dot(v, N0), dot(v, C0)];
+const toScreen = q => [G.cx + G.r * q[0], G.cy - G.r * q[1]];
+const ORIG = vec(CFG.origin.lon, CFG.origin.lat);
+
+function loadImg(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+function pixels(img) {
+  const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+  const x = c.getContext("2d"); x.drawImage(img, 0, 0);
+  return { w: img.width, h: img.height, d: x.getImageData(0, 0, img.width, img.height).data };
+}
+function sample(t, lon, lat) { // bilinear sample of an equirectangular texture
+  let u = ((lon + 180) / 360) * t.w - 0.5, v = ((90 - lat) / 180) * t.h - 0.5;
+  const x0 = Math.floor(u), y0 = Math.max(0, Math.min(t.h - 1, Math.floor(v)));
+  const fx = u - x0, fy = v - Math.floor(v);
+  const x1 = (x0 + 1 + t.w) % t.w, xa = (x0 + t.w) % t.w, y1 = Math.min(t.h - 1, y0 + 1);
+  const o = [0, 0, 0];
+  const idx = [[xa, y0, (1-fx)*(1-fy)], [x1, y0, fx*(1-fy)], [xa, y1, (1-fx)*fy], [x1, y1, fx*fy]];
+  for (const [x, y, w] of idx) { const i = (y * t.w + x) * 4; o[0] += t.d[i]*w; o[1] += t.d[i+1]*w; o[2] += t.d[i+2]*w; }
+  return o;
+}
+
+function background() {
+  ctx.fillStyle = "#020306"; ctx.fillRect(0, 0, W, H);
+  let g = ctx.createRadialGradient(G.cx, G.cy, G.r * 0.6, G.cx, G.cy, G.r * 2.1);
+  g.addColorStop(0, "rgba(14,24,52,0.95)"); g.addColorStop(0.45, "rgba(7,12,28,0.6)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // warm halo behind the globe (the "light of the world" read)
+  g = ctx.createRadialGradient(G.cx, G.cy, G.r * 0.95, G.cx, G.cy, G.r * 1.45);
+  g.addColorStop(0, "rgba(255,176,64,0.42)"); g.addColorStop(0.35, "rgba(255,150,40,0.12)"); g.addColorStop(1, "rgba(255,140,30,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+function globeRaster(tex, water) {
+  // Per-device-pixel inverse orthographic projection.
+  const R = G.r * S, cx = G.cx * S, cy = G.cy * S;
+  const x0 = Math.floor(cx - R), y0 = Math.floor(cy - R), size = Math.ceil(2 * R) + 2;
+  const img = ctx.getImageData(x0, y0, size, size);
+  const d = img.data;
+  const destV = CFG.dests.map(([, lo, la]) => vec(lo, la));
+  for (let j = 0; j < size; j++) {
+    for (let i = 0; i < size; i++) {
+      const nx = (x0 + i + 0.5 - cx) / R, ny = -(y0 + j + 0.5 - cy) / R;
+      const rr = nx*nx + ny*ny;
+      if (rr > 1) continue;
+      const nz = Math.sqrt(1 - rr);
+      const v = [nx*E0[0] + ny*N0[0] + nz*C0[0], nx*E0[1] + ny*N0[1] + nz*C0[1], nx*E0[2] + ny*N0[2] + nz*C0[2]];
+      const lat = Math.asin(Math.max(-1, Math.min(1, v[2]))) * 180 / Math.PI;
+      const lon = Math.atan2(v[1], v[0]) * 180 / Math.PI;
+      const t = sample(tex, lon, lat);
+      const wm = sample(water, lon, lat)[0] / 255; // 1 = water
+      const lum = (0.3*t[0] + 0.59*t[1] + 0.11*t[2]) / 255;
+      // angular distance to origin and to the nearest destination
+      const dO = Math.acos(Math.max(-1, Math.min(1, dot(v, ORIG))));
+      let dN = 9;
+      for (const dv of destV) { const a = Math.acos(Math.max(-1, Math.min(1, dot(v, dv)))); if (a < dN) dN = a; }
+      const glow = 1.15 * Math.exp(-((dO / 0.17) ** 2)) + 0.10 * Math.exp(-((dO / 1.3) ** 2)) + 0.80 * Math.exp(-((dN / 0.12) ** 2));
+      // base grade: deep navy water, dark bronze land
+      let wr = 5 + t[0]*0.05, wg = 14 + t[1]*0.08, wb = 34 + t[2]*0.18;
+      let lr = 20 + lum*44, lg = 18 + lum*34, lb = 14 + lum*18;
+      // gold light pooling outward from Jerusalem
+      const gl = Math.min(1.25, glow);
+      lr += gl * (150 + lum*120); lg += gl * (100 + lum*85); lb += gl * (22 + lum*20);
+      wr += gl * 55; wg += gl * 38; wb += gl * 10;
+      let r = lr*(1-wm) + wr*wm, g = lg*(1-wm) + wg*wm, b = lb*(1-wm) + wb*wm;
+      // limb darkening, keep the edge readable against black
+      const shade = 0.42 + 0.58 * Math.pow(nz, 0.55);
+      r *= shade; g *= shade; b *= shade;
+      // edge anti-alias
+      const edge = Math.min(1, (1 - Math.sqrt(rr)) * R * 1.2);
+      const k = (j * size + i) * 4;
+      d[k]   = d[k]   * (1-edge) + Math.min(255, r) * edge;
+      d[k+1] = d[k+1] * (1-edge) + Math.min(255, g) * edge;
+      d[k+2] = d[k+2] * (1-edge) + Math.min(255, b) * edge;
+    }
+  }
+  ctx.putImageData(img, x0, y0);
+}
+
+function borders(countries, land) {
+  const proj = d3.geoOrthographic().rotate([-G.lon0, -G.lat0]).translate([G.cx, G.cy]).scale(G.r).clipAngle(90);
+  const path = d3.geoPath(proj, ctx);
+  ctx.save();
+  ctx.beginPath(); path(topojson.mesh(countries, countries.objects.countries, (a, b) => a !== b));
+  ctx.strokeStyle = "rgba(255,226,160,0.22)"; ctx.lineWidth = 0.6; ctx.stroke();
+  ctx.beginPath(); path(topojson.feature(land, land.objects.land));
+  ctx.strokeStyle = "rgba(255,214,140,0.38)"; ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.restore();
+}
+
+function rim() {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(G.cx, G.cy, G.r + 0.5, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(255,214,130,0.95)"; ctx.lineWidth = 2.4;
+  ctx.shadowColor = "rgba(255,170,50,1)"; ctx.shadowBlur = 26; ctx.stroke();
+  ctx.restore();
+}
+
+function slerp(a, b, t) {
+  const om = Math.acos(Math.max(-1, Math.min(1, dot(a, b)))), so = Math.sin(om);
+  const k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
+  return [a[0]*k1 + b[0]*k2, a[1]*k1 + b[1]*k2, a[2]*k1 + b[2]*k2];
+}
+
+function arcs() {
+  const segs = [];
+  for (const [, lo, la] of CFG.dests) {
+    const dv = vec(lo, la);
+    const om = Math.acos(dot(ORIG, dv));
+    const hmax = 0.05 + 0.32 * (om / Math.PI);
+    const pts = [];
+    const n = 160;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, p = slerp(ORIG, dv, t), h = 1 + hmax * Math.sin(Math.PI * t);
+      const q = toView([p[0]*h, p[1]*h, p[2]*h]);
+      const visible = q[2] >= 0 || (q[0]*q[0] + q[1]*q[1]) > 1;
+      pts.push({ s: toScreen(q), visible, t });
+    }
+    segs.push({ pts, end: toView(dv) });
+  }
+  const strokePass = (width, color, blur, alphaFn) => {
+    for (const { pts } of segs) {
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        if (!a.visible || !b.visible) continue;
+        ctx.strokeStyle = color(alphaFn(b.t));
+        ctx.lineWidth = width; ctx.shadowBlur = blur; ctx.shadowColor = "rgba(255,170,50,0.9)";
+        ctx.beginPath(); ctx.moveTo(a.s[0], a.s[1]); ctx.lineTo(b.s[0], b.s[1]); ctx.stroke();
+      }
+    }
+  };
+  ctx.save(); ctx.lineCap = "round";
+  strokePass(5.5, a => `rgba(255,170,60,${0.20 * a})`, 14, t => 1 - 0.35 * t);
+  strokePass(1.9, a => `rgba(255,228,160,${0.95 * a})`, 6, t => 1 - 0.25 * t);
+  ctx.restore();
+  // destination nodes
+  for (const { end } of segs) {
+    if (end[2] < 0.04) continue;
+    const [x, y] = toScreen(end);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 16);
+    g.addColorStop(0, "rgba(255,240,200,0.95)"); g.addColorStop(0.25, "rgba(255,200,90,0.55)"); g.addColorStop(1, "rgba(255,170,50,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff6e0"; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function originCross() {
+  const [x, y] = toScreen(toView(ORIG));
+  // bloom
+  let g = ctx.createRadialGradient(x, y, 0, x, y, 120);
+  g.addColorStop(0, "rgba(255,248,225,0.95)"); g.addColorStop(0.12, "rgba(255,215,130,0.75)");
+  g.addColorStop(0.4, "rgba(255,170,60,0.22)"); g.addColorStop(1, "rgba(255,150,40,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 120, 0, Math.PI * 2); ctx.fill();
+  // luminous Latin cross standing on Jerusalem
+  const h = 92, w = 58, t = 11, top = y - h + 8, armY = top + h * 0.3;
+  ctx.save();
+  ctx.shadowColor = "rgba(255,190,80,1)"; ctx.shadowBlur = 30;
+  const cg = ctx.createLinearGradient(0, top, 0, top + h);
+  cg.addColorStop(0, "#ffffff"); cg.addColorStop(1, "#ffe7b0");
+  ctx.fillStyle = cg;
+  for (let k = 0; k < 2; k++) {
+    ctx.fillRect(x - t / 2, top, t, h);
+    ctx.fillRect(x - w / 2, armY - t / 2, w, t);
+  }
+  ctx.restore();
+  ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x, y + 6, 4.5, 0, Math.PI * 2); ctx.fill();
+  return [x, y];
+}
+
+function text() {
+  ctx.save();
+  ctx.textBaseline = "alphabetic";
+  const X = 58;
+  ctx.font = "900 262px MontserratX";
+  ctx.lineJoin = "round";
+  ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 6;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(CFG.line1, X - 8, 372);
+  ctx.font = "900 104px MontserratX";
+  ctx.fillText(CFG.line2, X, 482);
+  ctx.restore();
+}
+
+(async () => {
+  await document.fonts.load("900 100px MontserratX");
+  const base = "../node_modules/";
+  const [tex, water] = await Promise.all([
+    loadImg(base + "three-globe/example/img/earth-blue-marble.jpg").then(pixels),
+    loadImg(base + "three-globe/example/img/earth-water.png").then(pixels),
+  ]);
+  const [countries, land] = await Promise.all([
+    fetch(base + "world-atlas/countries-50m.json").then(r => r.json()),
+    fetch(base + "world-atlas/land-50m.json").then(r => r.json()),
+  ]);
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  background();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  globeRaster(tex, water);
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  borders(countries, land);
+  rim();
+  arcs();
+  originCross();
+  text();
+  document.title = "done";
+})().catch(e => { document.title = "error: " + e; console.error(e); });
+</script>
+</body>
+</html>
