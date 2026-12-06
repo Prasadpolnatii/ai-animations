@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-import {Cam, H, W} from '../lib/camera';
+import {Cam, H, PERSPECTIVE, W} from '../lib/camera';
 
 // Plane units: K css px per degree. The camera scales the plane to cam.z px/degree.
 const K = 8;
@@ -17,6 +17,8 @@ const LEVANT_FROM_Z = 90;
 export const MapLayer: React.FC<{cam: Cam; dim?: number; blur?: number; parchment?: number}> = ({cam, dim = 0, blur = 0, parchment = 0}) => {
 	const s = cam.z / K;
 	const p = parchment;
+	const tilted = !!(cam.tilt || cam.bank);
+	const hz = Math.min(1, (cam.tilt ?? 0) / 35); // haze strength follows the pitch
 	const layer = (suffix: string, opacity: number) =>
 		opacity <= 0 ? null : (
 			<div style={{position: 'absolute', inset: 0, opacity}}>
@@ -57,21 +59,47 @@ export const MapLayer: React.FC<{cam: Cam; dim?: number; blur?: number; parchmen
 		);
 	return (
 		<div style={{position: 'absolute', inset: 0, overflow: 'hidden', backgroundColor: p > 0.5 ? '#6f9aa0' : '#04202c'}}>
+			{/* 3D: the map is first clipped to a bounded 4W×3H box around the screen (the full plane is >100k px wide at
+			    close zooms, too big to tilt), then that box pitches/rotates about the screen centre, matching
+			    project() in lib/camera. Keep tilt ≤ 40° so the box still reaches the top edge. */}
 			<div
 				style={{
 					position: 'absolute',
-					left: 0,
-					top: 0,
-					width: 360 * K,
-					height: 180 * K,
-					transformOrigin: '0 0',
-					transform: `translate(${W / 2 - (cam.lon + 180) * cam.z}px, ${H / 2 - (90 - cam.lat) * cam.z}px) scale(${s})`,
-					filter: blur > 0 ? `blur(${blur / s}px)` : undefined,
+					left: -1.5 * W,
+					top: -H,
+					width: 4 * W,
+					height: 3 * H,
+					overflow: 'hidden',
+					transformOrigin: `${2 * W}px ${1.5 * H}px`,
+					transform: tilted ? `perspective(${PERSPECTIVE}px) rotateX(${cam.tilt ?? 0}deg) rotateZ(${cam.bank ?? 0}deg)` : undefined,
 				}}
 			>
-				{layer('', p < 1 ? 1 : 0)}
-				{layer('_parch', p)}
+				<div
+					style={{
+						position: 'absolute',
+						left: 0,
+						top: 0,
+						width: 360 * K,
+						height: 180 * K,
+						transformOrigin: '0 0',
+						transform: `translate(${2 * W - (cam.lon + 180) * cam.z}px, ${1.5 * H - (90 - cam.lat) * cam.z}px) scale(${s})`,
+						filter: blur > 0 ? `blur(${blur / s}px)` : undefined,
+					}}
+				>
+					{layer('', p < 1 ? 1 : 0)}
+					{layer('_parch', p)}
+				</div>
 			</div>
+			{/* horizon haze on tilted shots: aerial perspective, and it hides the far edge of the clipped map */}
+			{tilted ? (
+				<div
+					style={{
+						position: 'absolute',
+						inset: 0,
+						background: `linear-gradient(to bottom, rgba(196,214,228,${0.85 * hz}) 0%, rgba(196,214,228,${0.35 * hz}) 14%, rgba(196,214,228,0) 32%)`,
+					}}
+				/>
+			) : null}
 			{p > 0 ? <Parchment cam={cam} p={p} /> : null}
 			{/* vignette like the references */}
 			<div

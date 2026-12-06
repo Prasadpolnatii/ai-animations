@@ -2,6 +2,7 @@ import React from 'react';
 import {Img, staticFile} from 'remotion';
 import {castFile} from './Characters';
 import {hebrew, sans, serif} from '../lib/fonts';
+import walkManifest from '../cast-manifest.json';
 
 // Props for the Christmas reel. Each has a PNG slot in public/cast/ (manger, coin, decree, bethlehem, bread)
 // and a simple built-in stand-in until the art arrives.
@@ -165,4 +166,31 @@ export const RomanRoad: React.FC<{width?: number; style?: React.CSSProperties}> 
 	const file = castFile('roman_road');
 	if (!file) return null;
 	return <Img src={staticFile(file)} style={{display: 'block', width, height: 'auto', filter: 'drop-shadow(0 14px 16px rgba(0,0,0,.55))', ...style}} />;
+};
+
+/**
+ * Joseph and Mary walking (cast/walk_1..5.png, registered by tools/walk_align.py): cycles the poses ~8 a second
+ * with a small step bob. Sized like the other cut-outs (standing adult = 1.7 × width). Faces right.
+ * Without the PNGs it falls back to `fallback`.
+ */
+export const WalkCycle: React.FC<{frame: number; width?: number; flip?: boolean; fallback?: React.ReactNode}> = ({frame, width = 135, flip, fallback = null}) => {
+	const files = [1, 2, 3, 4, 5].map((i) => castFile(`walk_${i}`));
+	if (files.some((f) => !f)) return <>{fallback}</>;
+	const i = Math.floor(frame / 4) % files.length;
+	const dims = (walkManifest as Record<string, number[]>)[`walk_${i + 1}`];
+	const s = (1.7 * width) / 1000;
+	const bob = Math.abs(Math.sin((frame / 4) * Math.PI)) * 3;
+	return (
+		<Img
+			src={staticFile(files[i] as string)}
+			style={{
+				display: 'block',
+				width: dims[0] * s,
+				height: dims[1] * s,
+				translate: `0 ${-bob}px`,
+				transform: flip ? 'scaleX(-1)' : undefined,
+				filter: 'drop-shadow(0 8px 8px rgba(0,0,0,.35))',
+			}}
+		/>
+	);
 };

@@ -83,7 +83,14 @@ PROPS = {
     "decree": ("coin_decree", "trim", (712, 0, 1536, 1024)),
     "bethlehem": ("bethlehem", "trim", None),
     "roman_road": ("roman_road", "alpha", None),
-    "bread": ("bread", "trim", None),  # painted checkerboard background: BiRefNet removes it  # BiRefNet keeps the flag/milestone and drops the road itself
+    "bread": ("bread", "trim", None),
+    # walk cycle (Joseph + Mary walking right, 5 frames): cut on their own canvases, then tools/walk_align.py
+    # registers them on one feet line and writes public/cast/walk_1..5.png
+    "walkraw_1": ("walk_strip", "canvas", (0, 0, 425, 724)),
+    "walkraw_2": ("walk_strip", "canvas", (425, 0, 845, 724)),
+    "walkraw_3": ("walk_strip", "canvas", (845, 0, 1276, 724)),
+    "walkraw_4": ("walk_strip", "canvas", (1276, 0, 1703, 724)),
+    "walkraw_5": ("walk_strip", "canvas", (1703, 0, 2172, 724)),  # painted checkerboard background: BiRefNet removes it  # BiRefNet keeps the flag/milestone and drops the road itself
 }
 PROP_MAX = 1400
 

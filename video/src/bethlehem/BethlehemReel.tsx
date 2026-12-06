@@ -5,9 +5,9 @@ import {MapLayer} from '../components/MapLayer';
 import {Counter, Pin, Region, Route} from '../components/MapOverlays';
 import {Captions, GlowSlam, SpeechBubble, VerseBadge, Watermark} from '../components/Text';
 import {Augustus, Advisor, Joseph, Mary, Micah} from '../components/Characters';
-import {Bread, Coin, Decree, HebrewWord, Manger, RomanRoad, Village} from '../components/Nativity';
+import {Bread, Coin, Decree, HebrewWord, Manger, RomanRoad, Village, WalkCycle} from '../components/Nativity';
 import {CloudWipe, LightRays, wipeCover} from '../components/Effects';
-import {cameraAt, Cam, Move, toScreen} from '../lib/camera';
+import {cameraAt, Cam, Move, project, toScreen} from '../lib/camera';
 import {pop, ramp, win} from '../lib/anim';
 import {buildCaptions, fr, makeAt, Word} from '../lib/timing';
 import {sans, serif} from '../lib/fonts';
@@ -45,20 +45,26 @@ const REGION_COLOR = {Galilee: '#2f7de1', Samaria: '#b86fa0', Judea: '#e0a42a'};
 const REGION_LABEL_AT: Record<keyof typeof REGION_COLOR, LL> = {Galilee: [35.33, 32.57], Samaria: [35.08, 32.34], Judea: [35.0, 31.55]};
 
 // ---------- camera ----------
+// 3D: `tilt` pitches the map into an oblique drone angle, `bank` rotates it (lib/camera). The hook, the Micah
+// flashback (parchment graticule is flat) and the loop frame stay flat, so the reel still loops seamlessly.
 const HOOK: Cam = {lon: 35.25, lat: 32.2, z: 380}; // Nazareth (top) and Bethlehem (bottom) both in frame
-const MED: Cam = {lon: 24, lat: 37.2, z: 27};
+const MED: Cam = {lon: 24, lat: 37.2, z: 27, tilt: 34}; // "pagan emperor": the Mediterranean, Rome on the horizon
 const JUDEA_PARCH: Cam = {lon: 35.05, lat: 31.68, z: 330};
-const ROME_CLOSE: Cam = {lon: 12.6, lat: 41.75, z: 150};
-const NAZ_CLOSE: Cam = {lon: 35.3, lat: 32.6, z: 420};
-const BETH_CLOSE: Cam = {lon: 35.2, lat: 31.68, z: 520};
-const GALILEE: Cam = {lon: 35.45, lat: 32.72, z: 300};
+const ROME_CLOSE: Cam = {lon: 12.6, lat: 41.75, z: 150, tilt: 32};
+const DECREE: Cam = {lon: 24, lat: 37.4, z: 30, tilt: 40, bank: -18}; // chase angle: the scroll flies into the distance
+const NAZ_CLOSE: Cam = {lon: 35.3, lat: 32.6, z: 420, tilt: 26};
+// side-on drone shot of the walk: map banked so the road south runs down-right, the pair walking with it
+const WALK: Cam = {lon: 35.27, lat: 32.2, z: 560, tilt: 38, bank: -24};
+const BETH_CLOSE: Cam = {lon: 35.2, lat: 31.68, z: 520}; // flat: tilting this night shot at this zoom drops layers in the renderer
+const GALILEE: Cam = {lon: 35.45, lat: 32.72, z: 300, tilt: 30, bank: 8};
 const MOVES: Move[] = [
 	{t0: at('pagan') - 200, t1: at('emperor') + 500, ...MED},
 	{t0: at('700', 1) - 150, t1: at('700', 1) + 250, ...JUDEA_PARCH}, // under the cloud wipe
 	{t0: at('700', 2) - 150, t1: at('Rome') + 200, ...ROME_CLOSE},
-	{t0: at('decree') - 150, t1: at('decree') + 700, ...MED},
+	{t0: at('decree') - 150, t1: at('decree') + 700, ...DECREE},
 	{t0: at('lands') - 100, t1: at('Nazareth') + 300, ...NAZ_CLOSE},
 	{t0: at('town', 2) - 400, t1: at('Bethlehem', 2), ...HOOK},
+	{t0: at('So', 2) - 150, t1: at('So', 2) + 650, ...WALK},
 	{t0: at('No') - 200, t1: at('No') + 600, ...BETH_CLOSE},
 	{t0: at('30') - 200, t1: at('30') + 700, ...GALILEE},
 	{t0: at('Caesar') - 250, t1: at('Caesar') + 300, ...ROME_CLOSE},
@@ -136,9 +142,11 @@ const SFX: [string, number, number][] = [
 	['pop', at('30') + 400, 0.4], // Capernaum
 ];
 
+/** Stands a character/prop upright on the map point; on a tilted map it shrinks with distance (perspective). */
 const Place: React.FC<{cam: Cam; at: LL; children: React.ReactNode; dx?: number; dy?: number}> = ({cam, at: ll, children, dx = 0, dy = 0}) => {
-	const p = toScreen(ll[0], ll[1], cam);
-	return <div style={{position: 'absolute', left: p.x + dx, top: p.y + dy, translate: '-50% -100%'}}>{children}</div>;
+	const p = project(ll[0], ll[1], cam);
+	const k = Math.min(1.3, Math.max(0.6, p.s));
+	return <div style={{position: 'absolute', left: p.x + dx * k, top: p.y + dy * k, translate: '-50% -100%', scale: String(k), transformOrigin: '50% 100%'}}>{children}</div>;
 };
 
 /** Region highlight (fill, white border, 3D lift, glow) with its name, as in the reference reels. */
@@ -385,13 +393,19 @@ export const BethlehemReel: React.FC = () => {
 				end={F('No', 1, -100)}
 				color="#ffd35c"
 				head={
-					<div style={{display: 'flex', alignItems: 'flex-end', gap: 6}}>
-						<Joseph width={135} mood="worried" flip />
-						<Mary width={125} mood="worried" />
-					</div>
+					<WalkCycle
+						frame={frame}
+						width={118}
+						fallback={
+							<div style={{display: 'flex', alignItems: 'flex-end', gap: 6}}>
+								<Joseph width={135} mood="worried" flip />
+								<Mary width={125} mood="worried" />
+							</div>
+						}
+					/>
 				}
 			/>
-			<Counter x={toScreen(35.72, 32.15, cam).x} y={toScreen(35.72, 32.15, cam).y} to={112} suffix="km" frame={frame} start={F('So', 2)} countEnd={F('No', 1, -300)} end={F('No', 1, -100)} />
+			<Counter x={830} y={560} to={112} suffix="km" frame={frame} start={F('So', 2)} countEnd={F('No', 1, -300)} end={F('No', 1, -100)} />
 			<Chip text="The Bible never mentions a donkey." x={540} y={430} frame={frame} start={F('set', 1, 200)} end={F('No', 1, -150)} color="#e9dcc0" />
 
 			{/* BETHLEHEM at night: no room; the manger (light, never a face) */}
