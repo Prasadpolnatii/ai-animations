@@ -159,3 +159,10 @@ export const Bread: React.FC<{width?: number}> = ({width = 200}) => {
 		</svg>
 	);
 };
+
+/** Roman road (cast/roman_road.png): a stage for the Rome scenes. Nothing is drawn without the PNG. */
+export const RomanRoad: React.FC<{width?: number; style?: React.CSSProperties}> = ({width = 1000, style}) => {
+	const file = castFile('roman_road');
+	if (!file) return null;
+	return <Img src={staticFile(file)} style={{display: 'block', width, height: 'auto', filter: 'drop-shadow(0 14px 16px rgba(0,0,0,.55))', ...style}} />;
+};

@@ -5,7 +5,7 @@ import {MapLayer} from '../components/MapLayer';
 import {Counter, Pin, Route} from '../components/MapOverlays';
 import {Captions, GlowSlam, SpeechBubble, VerseBadge, Watermark} from '../components/Text';
 import {Augustus, Advisor, Joseph, Mary, Micah} from '../components/Characters';
-import {Bread, Coin, Decree, HebrewWord, Manger, Village} from '../components/Nativity';
+import {Bread, Coin, Decree, HebrewWord, Manger, RomanRoad, Village} from '../components/Nativity';
 import {CloudWipe, LightRays, wipeCover} from '../components/Effects';
 import {cameraAt, Cam, Move, toScreen} from '../lib/camera';
 import {pop, ramp, win} from '../lib/anim';
@@ -204,7 +204,7 @@ export const BethlehemReel: React.FC = () => {
 					<Pin cam={cam} at={BETHLEHEM} label="BETHLEHEM" color="#a8742a" frame={frame} start={F('700', 1, 300)} end={F('700', 2)} />
 					<Place cam={cam} at={MORESHETH} dx={-190} dy={60}>
 						<div style={{scale: String(pop(frame, F('Micah', 1, -100), 8))}}>
-							<Micah width={190} />
+							<Micah width={250} />
 						</div>
 					</Place>
 					<Chip text="c. 700 BC" x={540} y={330} frame={frame} start={F('700', 1, 200)} end={F('700', 2) - 2} />
@@ -232,12 +232,18 @@ export const BethlehemReel: React.FC = () => {
 							<Coin size={330} />
 						</div>
 					) : null}
+					{frame >= F('Rome', 1, 100) ? (
+						// the Via Romana as a stage for the skit; it rises in on "Rome"
+						<div style={{position: 'absolute', left: 540, top: 1400, translate: '-50% -100%', opacity: ramp(frame, F('Rome', 1, 100), F('Rome', 1, 400)), scale: String(0.9 + 0.1 * ramp(frame, F('Rome', 1, 100), F('Rome', 1, 400)))}}>
+							<RomanRoad width={1060} />
+						</div>
+					) : null}
 					{frame >= F('Register', 1, -200) ? (
 						<>
-							<div style={{position: 'absolute', left: 300, top: 1250, translate: '-50% -100%', scale: String(pop(frame, F('Register', 1, -200), 8))}}>
-								<Augustus width={250} mood={frame >= F('Especially') ? 'happy' : 'neutral'} />
+							<div style={{position: 'absolute', left: 330, top: 1300, translate: '-50% -100%', scale: String(pop(frame, F('Register', 1, -200), 8))}}>
+								<Augustus width={250} mood={frame >= F('Especially') ? 'happy' : 'neutral'} flip />
 							</div>
-							<div style={{position: 'absolute', left: 790, top: 1250, translate: '-50% -100%', scale: String(pop(frame, F('Even', 1, -150), 8)), opacity: frame >= F('Even', 1, -150) ? 1 : 0}}>
+							<div style={{position: 'absolute', left: 760, top: 1300, translate: '-50% -100%', scale: String(pop(frame, F('Even', 1, -150), 8)), opacity: frame >= F('Even', 1, -150) ? 1 : 0}}>
 								<Advisor width={210} flip />
 							</div>
 						</>
@@ -282,7 +288,7 @@ export const BethlehemReel: React.FC = () => {
 			{frame >= F('Bethlehem', 2) && frame < F('So', 2) ? (
 				<Place cam={cam} at={BETHLEHEM} dy={70}>
 					<div style={{scale: String(pop(frame, F('Bethlehem', 2), 8))}}>
-						<Village width={230} glow={ramp(frame, F('Bethlehem', 2), F('Bethlehem', 2) + 10)} />
+						<Village width={330} glow={ramp(frame, F('Bethlehem', 2), F('Bethlehem', 2) + 10)} />
 					</div>
 				</Place>
 			) : null}
@@ -299,7 +305,7 @@ export const BethlehemReel: React.FC = () => {
 				color="#ffd35c"
 				head={
 					<div style={{display: 'flex', alignItems: 'flex-end', gap: 6}}>
-						<Joseph width={135} mood="worried" />
+						<Joseph width={135} mood="worried" flip />
 						<Mary width={125} mood="worried" />
 					</div>
 				}
@@ -318,9 +324,9 @@ export const BethlehemReel: React.FC = () => {
 					{frame >= F('baby', 1, -100) ? (
 						<div style={{position: 'absolute', left: 540, top: 1180, translate: '-50% -100%', scale: String(pop(frame, F('baby', 1, -100), 10))}}>
 							<div style={{display: 'flex', alignItems: 'flex-end', gap: 0}}>
-								<Joseph width={170} mood="happy" />
-								<Manger width={420} glow={0.6 + 0.4 * ramp(frame, F('manger'), F('trough'))} />
-								<Mary width={160} mood="happy" flip />
+								<Joseph width={215} mood="happy" />
+								<Manger width={300} glow={0.6 + 0.4 * ramp(frame, F('manger'), F('trough'))} />
+								<Mary width={205} mood="happy" flip />
 							</div>
 						</div>
 					) : null}
@@ -375,8 +381,13 @@ export const BethlehemReel: React.FC = () => {
 
 			{/* ROME again: "He never knew—" then the loop */}
 			{frame >= F('Caesar') && frame < F('knew', 1, 200) ? (
-				<div style={{position: 'absolute', left: 540, top: 1250, translate: '-50% -100%', scale: String(pop(frame, F('Caesar'), 8))}}>
-					<Augustus width={270} mood="happy" />
+				<div style={{position: 'absolute', left: 540, top: 1400, translate: '-50% -100%', opacity: win(frame, F('Caesar'), F('knew', 1, 200), 4)}}>
+					<RomanRoad width={1060} />
+				</div>
+			) : null}
+			{frame >= F('Caesar') && frame < F('knew', 1, 200) ? (
+				<div style={{position: 'absolute', left: 540, top: 1300, translate: '-50% -100%', scale: String(pop(frame, F('Caesar'), 8))}}>
+					<Augustus width={270} mood="happy" flip />
 				</div>
 			) : null}
 			<Pin cam={cam} at={ROME} label="ROME" color="#b8322a" frame={frame} start={F('Caesar')} end={F('knew', 1, 200)} />

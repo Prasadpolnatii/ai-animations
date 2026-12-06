@@ -53,10 +53,22 @@ ITEMS = {
     "citizen1_happy": ("citizen1_happy", None, 1.8, True),
     "citizen2_worried": ("citizen2_worried", None, 1.0, False),
     "citizen2_sad": ("citizen2_sad", None, 1.35, False),  # kneeling
+    # ---- Christmas reel (BethlehemReel) ----
+    "augustus_neutral": ("augustus_pair", (0, 0, 768, 1024), 1.0, False),  # pointing
+    "augustus_happy": ("augustus_pair", (768, 0, 1536, 1024), 1.0, False),  # smug, hands behind back
+    "advisor_neutral": ("advisor_neutral", None, 1.0, False),
+    "joseph_neutral": ("joseph_neutral", None, 1.0, False),
+    "joseph_worried": ("joseph_pair", (0, 0, 768, 1024), 1.08, False),  # walking, bent forward
+    "joseph_happy": ("joseph_pair", (768, 0, 1536, 1024), 1.4, False),  # kneeling on one knee
+    "mary_neutral": ("mary_pair", (0, 0, 740, 1024), 1.075, False),  # pregnant; Mary ~7 % shorter than Joseph
+    "mary_worried": ("mary_pair", (740, 0, 1536, 1024), 1.16, False),  # walking, bent, hand on her back
+    "mary_happy": ("mary_happy", None, 1.5, False),  # kneeling, hands together
+    "micah_neutral": ("micah_neutral", None, 1.0, False),
 }
 
 # name: (source file, mode, crop box[, sky sample boxes]). Modes: "trim" = cut out and trim; "canvas" = cut out,
 # keep the canvas; "frame" = a full scene, not one object: crop inside its ragged edge and round the corners;
+# "alpha" = the source already has a clean transparent background: keep its alpha (tightened past the glow fringe);
 # "scene" = crop, remove the sky (GrabCut seeded from sky sample boxes, in crop coordinates) and fade the
 # left/right/bottom edges so the scene sits on the map. BiRefNet can't do a whole scene: it keeps one object.
 PROPS = {
@@ -65,6 +77,12 @@ PROPS = {
     "fish_open": ("fish_open", "canvas", None),
     "city": ("city", "scene", (140, 70, 1540, 860), [(560, 0, 730, 95), (1080, 0, 1400, 50), (60, 0, 190, 40), (1330, 80, 1400, 135)]),
     "ticket": ("ticket", "trim", None),
+    # ---- Christmas reel ----
+    "manger": ("manger_coin", "trim", (0, 0, 790, 1024)),
+    "coin": ("coin_decree", "trim", (0, 0, 728, 1024)),
+    "decree": ("coin_decree", "trim", (712, 0, 1536, 1024)),
+    "bethlehem": ("bethlehem", "trim", None),
+    "roman_road": ("roman_road", "alpha", None),  # BiRefNet keeps the flag/milestone and drops the road itself
 }
 PROP_MAX = 1400
 
@@ -147,7 +165,16 @@ for name in names:
         manifest[name] = [rgba.shape[1], rgba.shape[0]]
         print(f"{name:18s} {rgba.shape[1]}x{rgba.shape[0]}")
         continue
-    cut = np.array(remove(Image.fromarray(cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB)), session=session, post_process_mask=True))
+    if mode == "alpha":
+        a = im[..., 3].astype(np.float32) / 255
+        a = np.clip((a - 0.75) / 0.2, 0, 1)  # the glow fringe is semi-transparent: keep only the solid art
+        a = cv2.GaussianBlur(cv2.erode(a, np.ones((5, 5), np.uint8)), (0, 0), 0.8)
+        cut = np.dstack([cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2RGB), (a * 255).astype(np.uint8)])
+        rgb = im[..., :3]
+    else:
+        cut = None
+    if cut is None:
+        cut = np.array(remove(Image.fromarray(cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB)), session=session, post_process_mask=True))
     alpha = cut[..., 3].astype(np.float32) / 255
     # tighten the matte by ~1 px so no checkerboard/glow fringe survives, keep it soft
     alpha = cv2.GaussianBlur(cv2.erode(alpha, np.ones((3, 3), np.uint8)), (0, 0), 0.7)

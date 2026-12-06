@@ -1,4 +1,20 @@
 {
+ "advisor_neutral": [
+  389,
+  1000
+ ],
+ "augustus_happy": [
+  380,
+  1000
+ ],
+ "augustus_neutral": [
+  503,
+  1000
+ ],
+ "bethlehem": [
+  1400,
+  706
+ ],
  "citizen1_happy": [
   599,
   556
@@ -22,6 +38,14 @@
  "city": [
   1400,
   790
+ ],
+ "coin": [
+  693,
+  717
+ ],
+ "decree": [
+  812,
+  761
  ],
  "fish_closed": [
   1400,
@@ -55,6 +79,18 @@
   418,
   1000
  ],
+ "joseph_happy": [
+  553,
+  714
+ ],
+ "joseph_neutral": [
+  414,
+  1000
+ ],
+ "joseph_worried": [
+  519,
+  926
+ ],
  "king_happy": [
   680,
   625
@@ -66,6 +102,30 @@
  "king_worried": [
   549,
   725
+ ],
+ "manger": [
+  767,
+  648
+ ],
+ "mary_happy": [
+  391,
+  667
+ ],
+ "mary_neutral": [
+  346,
+  930
+ ],
+ "mary_worried": [
+  526,
+  862
+ ],
+ "micah_neutral": [
+  497,
+  1000
+ ],
+ "roman_road": [
+  1400,
+  709
  ],
  "sailor2_neutral": [
   380,
