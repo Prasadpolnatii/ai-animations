@@ -2,7 +2,7 @@ import React from 'react';
 import {Audio} from '@remotion/media';
 import {AbsoluteFill, getStaticFiles, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {MapLayer} from '../components/MapLayer';
-import {Counter, Pin, Route} from '../components/MapOverlays';
+import {Counter, Pin, Region, Route} from '../components/MapOverlays';
 import {Captions, GlowSlam, SpeechBubble, VerseBadge, Watermark} from '../components/Text';
 import {Augustus, Advisor, Joseph, Mary, Micah} from '../components/Characters';
 import {Bread, Coin, Decree, HebrewWord, Manger, RomanRoad, Village} from '../components/Nativity';
@@ -12,6 +12,7 @@ import {pop, ramp, win} from '../lib/anim';
 import {buildCaptions, fr, makeAt, Word} from '../lib/timing';
 import {sans, serif} from '../lib/fonts';
 import wordsJson from './words.json';
+import regionsJson from './regions.json';
 
 // "How Rome Accidentally Fulfilled a 700-Year Prophecy" (script: ./script.json, voice: tools/tts_chatterbox.py).
 // Every graphic is keyed to a spoken word: F('word', nth, offsetMs). The last frame is the first frame (loop).
@@ -36,6 +37,13 @@ const RIDGE_ROAD: LL[] = [NAZARETH, [35.3, 32.46], [35.27, 32.21], [35.23, 31.95
 // the decree's flight across the Mediterranean (a gentle arc over the sea)
 const DECREE_ARC: LL[] = [ROME, [18, 40.2], [24, 37.6], [30, 35.2], [34, 33.4], NAZARETH];
 
+// Herod-era regions (c. 4 BC, after Josephus; borders follow the Jordan and are clipped to the real coastline),
+// reused from "Before He Was Two" (scripts/build-regions.mjs there)
+const REG = regionsJson as Record<'Galilee' | 'Samaria' | 'Judea', LL[][]>;
+const REGION_COLOR = {Galilee: '#2f7de1', Samaria: '#b86fa0', Judea: '#e0a42a'};
+// name positions sit clear of the town pins (pin labels are drawn ~150 px above each pin)
+const REGION_LABEL_AT: Record<keyof typeof REGION_COLOR, LL> = {Galilee: [35.33, 32.57], Samaria: [35.08, 32.34], Judea: [35.0, 31.55]};
+
 // ---------- camera ----------
 const HOOK: Cam = {lon: 35.25, lat: 32.2, z: 380}; // Nazareth (top) and Bethlehem (bottom) both in frame
 const MED: Cam = {lon: 24, lat: 37.2, z: 27};
@@ -56,6 +64,10 @@ const MOVES: Move[] = [
 	{t0: at('Caesar') - 250, t1: at('Caesar') + 300, ...ROME_CLOSE},
 	{t0: at('knew') - 150, t1: DURATION_MS - 60, ...HOOK},
 ];
+
+// the walk draws from "So"#2 to "No" − 300 ms; it enters Samaria ~25 % and Judea ~62 % of the way along
+const WALK_SAMARIA = Math.round(F('So', 2) + 0.25 * (F('No', 1, -300) - F('So', 2)));
+const WALK_JUDEA = Math.round(F('So', 2) + 0.62 * (F('No', 1, -300) - F('So', 2)));
 
 // parchment only for Micah's prophecy, switched under cloud wipes
 const ERAS: [number, number][] = [[F('700', 1), F('700', 2)]];
@@ -104,11 +116,60 @@ const SFX: [string, number, number][] = [
 	['earshot/bloom-major', at('Life') + 150, 0.42],
 	flight(at('Caesar'), 0.6),
 	flight(at('knew') + 300, 0.6),
+	// accents, toward the reference density (35–53 hits/min; this reel ≈ 50): pops when things appear, ticks on chips and the counter
+	['tick', at('100') + 100, 0.4], // "100+ KM" chip
+	['pop', at('Micah') - 100, 0.45],
+	['tick', at('700', 1) + 200, 0.35], // "c. 700 BC"
+	['pop', at('Rome') + 120, 0.4], // the coin lands
+	['pop', at('Register') - 150, 0.45],
+	['pop', at('Even') - 100, 0.45],
+	['pop', at('Nazareth') + 180, 0.4], // Joseph and Mary
+	['tick', at('David'), 0.4], // "HOUSE OF DAVID"
+	['pop', at('Bethlehem', 2) + 30, 0.45],
+	['pop', (WALK_SAMARIA / 30) * 1000, 0.35],
+	['pop', (WALK_JUDEA / 30) * 1000, 0.35],
+	...[0, 1, 2, 3].map((i): [string, number, number] => ['tick', at('So', 2) + 250 + i * 560, 0.25]), // km counter
+	['pop', at('baby') - 100, 0.45], // the manger appears
+	['pop', at('name') + 200, 0.4], // BETHLEHEM title
+	['pop', at('Hebrew'), 0.45],
+	['earshot/boom-3', at('House', 1), 0.45], // low hit under "House of Bread"
+	['pop', at('30') + 400, 0.4], // Capernaum
 ];
 
 const Place: React.FC<{cam: Cam; at: LL; children: React.ReactNode; dx?: number; dy?: number}> = ({cam, at: ll, children, dx = 0, dy = 0}) => {
 	const p = toScreen(ll[0], ll[1], cam);
 	return <div style={{position: 'absolute', left: p.x + dx, top: p.y + dy, translate: '-50% -100%'}}>{children}</div>;
+};
+
+/** Region highlight (fill, white border, 3D lift, glow) with its name, as in the reference reels. */
+const Area: React.FC<{cam: Cam; name: keyof typeof REGION_COLOR; frame: number; start: number; end: number; opacity?: number; label?: boolean}> = ({cam, name, frame, start, end, opacity = 0.5, label = true}) => {
+	if (frame < start || frame > end) return null;
+	const q = toScreen(REGION_LABEL_AT[name][0], REGION_LABEL_AT[name][1], cam);
+	return (
+		<>
+			<Region cam={cam} rings={REG[name]} color={REGION_COLOR[name]} frame={frame} start={start} end={end} opacity={opacity} />
+			{label ? (
+				<div
+					style={{
+						position: 'absolute',
+						left: q.x,
+						top: q.y,
+						translate: '-50% -50%',
+						opacity: win(frame, start + 4, end, 5) * 0.92,
+						fontFamily: sans,
+						fontWeight: 900,
+						fontSize: 34,
+						letterSpacing: 6,
+						color: 'white',
+						textShadow: '0 2px 8px rgba(0,0,0,.85)',
+						whiteSpace: 'nowrap',
+					}}
+				>
+					{name.toUpperCase()}
+				</div>
+			) : null}
+		</>
+	);
 };
 
 /** Small gold pill, e.g. "c. 700 BC" or "HOUSE OF DAVID". */
@@ -196,6 +257,18 @@ export const BethlehemReel: React.FC = () => {
 	return (
 		<AbsoluteFill style={{backgroundColor: '#0b2741', overflow: 'hidden'}}>
 			<MapLayer cam={cam} dim={night} parchment={parchmentAt(frame)} />
+
+			{/* REGION HIGHLIGHTS (Herod-era Galilee / Samaria / Judea), drawn first so pins, routes and characters sit on top;
+			    on the walk they lift in turn as Joseph and Mary cross them */}
+			<Area cam={cam} name="Judea" frame={frame} start={F('here', 1, -80)} end={F('pagan', 1, 200)} />
+			<Area cam={cam} name="Galilee" frame={frame} start={F('parents', 1, 50)} end={F('pagan', 1, 200)} />
+			<Area cam={cam} name="Judea" frame={frame} start={F('Bethlehem', 1)} end={F('700', 2)} opacity={0.42} />
+			<Area cam={cam} name="Galilee" frame={frame} start={F('Nazareth')} end={F('town', 2, -300)} />
+			<Area cam={cam} name="Judea" frame={frame} start={F('Bethlehem', 2)} end={F('So', 2, 150)} opacity={0.6} label={false} />
+			<Area cam={cam} name="Galilee" frame={frame} start={F('So', 2)} end={F('No', 1, -150)} opacity={0.4} />
+			<Area cam={cam} name="Samaria" frame={frame} start={WALK_SAMARIA} end={F('No', 1, -150)} opacity={0.45} />
+			<Area cam={cam} name="Judea" frame={frame} start={WALK_JUDEA} end={F('No', 1, -150)} opacity={0.5} />
+			<Area cam={cam} name="Galilee" frame={frame} start={F('30', 1, 300)} end={F('Caesar', 1, -250)} opacity={0.42} />
 
 			{/* HOOK: the prophecy's town vs. where the parents lived */}
 			<Pin cam={cam} at={BETHLEHEM} label="BETHLEHEM" color="#e0a42a" frame={frame} start={F('here', 1, -80)} end={F('pagan', 1, 200)} />
