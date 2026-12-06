@@ -82,7 +82,8 @@ PROPS = {
     "coin": ("coin_decree", "trim", (0, 0, 728, 1024)),
     "decree": ("coin_decree", "trim", (712, 0, 1536, 1024)),
     "bethlehem": ("bethlehem", "trim", None),
-    "roman_road": ("roman_road", "alpha", None),  # BiRefNet keeps the flag/milestone and drops the road itself
+    "roman_road": ("roman_road", "alpha", None),
+    "bread": ("bread", "trim", None),  # painted checkerboard background: BiRefNet removes it  # BiRefNet keeps the flag/milestone and drops the road itself
 }
 PROP_MAX = 1400
 

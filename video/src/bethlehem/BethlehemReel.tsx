@@ -62,6 +62,14 @@ const ERAS: [number, number][] = [[F('700', 1), F('700', 2)]];
 const WIPES = ERAS.flat();
 const parchmentAt = (f: number) => (ERAS.some(([a, b]) => f >= a && f < b) ? 1 : 0);
 
+// music bed: "Imperial Tension to Peace" (Flow Music) cut by tools/music_cut.py with plan
+// "24@start,61@Rome-300,116@No-300" (oud → imperial percussion on "Rome" → solo piano on "No room", blooming on
+// "House of Bread"). −15.8 LUFS → ×0.123 (−34.0) sits it 18 dB under the voice as it plays in the mix (−16.0).
+const MUSIC_VOL = 0.123 * 0.85;
+// headroom: the voice file peaks at 0.89, so SFX on loud words clipped the 16-bit mix; voice and music both drop
+// 1.4 dB here (same 18 dB gap) and the master gain puts the level back
+const VO_VOL = 0.85;
+
 // ---------- sound (earshot kit; [file, ms the sound should PEAK at, volume]) ----------
 const PEAK_MS: Record<string, number> = {
 	'earshot/flight-1': 1050, 'earshot/flight-2': 535, 'earshot/flight-3': 895, 'earshot/flight-4': 611,
@@ -78,22 +86,22 @@ const SFX: [string, number, number][] = [
 	['tick', at('kilometers'), 0.4],
 	flight(at('emperor'), 0.55),
 	['pop', at('emperor') + 150, 0.45],
-	flight(at('700', 1), 0.5), // cloud wipe → parchment
+	flight(at('700', 1), 0.4), // cloud wipe → parchment
 	['earshot/bloom-minor', at('ruler') + 150, 0.55],
 	flight(at('700', 2) + 150, 0.6), // whip to Rome
-	['earshot/boom-2', at('Rome'), 0.8],
+	['earshot/boom-2', at('Rome'), 0.6],
 	['pop', at('Rome') + 400, 0.4],
-	['earshot/boom-1', at('decree'), 1],
-	flight(at('decree') + 400, 0.5),
+	['earshot/boom-1', at('decree'), 0.7],
+	flight(at('decree') + 400, 0.4),
 	['pop', at('Nazareth') + 80, 0.5],
 	flight(at('town', 2) - 100, 0.45),
-	['earshot/bloom-major', at('Bethlehem', 2) + 150, 0.6],
+	['earshot/bloom-major', at('Bethlehem', 2) + 150, 0.45],
 	['tick', at('set') + 300, 0.4],
 	flight(at('No') + 200, 0.45),
 	['earshot/bloom-minor', at('manger') + 150, 0.5],
 	['earshot/bloom-major', at('House', 1) + 150, 0.75],
 	flight(at('30') + 300, 0.45),
-	['earshot/bloom-major', at('Life') + 150, 0.55],
+	['earshot/bloom-major', at('Life') + 150, 0.42],
 	flight(at('Caesar'), 0.6),
 	flight(at('knew') + 300, 0.6),
 ];
@@ -399,8 +407,8 @@ export const BethlehemReel: React.FC = () => {
 			<Watermark />
 
 			{/* AUDIO: voice, optional music bed (public/music/bethlehem-bed.wav), SFX */}
-			<Audio src={staticFile('bethlehem/vo.wav')} />
-			{getStaticFiles().some((f) => f.name === 'music/bethlehem-bed.wav') ? <Audio src={staticFile('music/bethlehem-bed.wav')} volume={0.138} /> : null}
+			<Audio src={staticFile('bethlehem/vo.wav')} volume={VO_VOL} />
+			{getStaticFiles().some((f) => f.name === 'music/bethlehem-bed.wav') ? <Audio src={staticFile('music/bethlehem-bed.wav')} volume={MUSIC_VOL} /> : null}
 			{SFX.map(([name, t, vol], i) => {
 				const start = fr(t - (PEAK_MS[name] ?? 0));
 				return (

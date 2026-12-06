@@ -68,6 +68,22 @@ The owner is a React engineer. Keep chat replies short and practical.
   `king_worried` and `king_sad` as separate images; optional `citizen3–6`; optional Nineveh on a plain
   background (now shown as a rounded scene card).
 
+## Christmas reel "How Rome Accidentally Fulfilled a 700-Year Prophecy" (rendered 2026-12-06)
+* Composition `BethlehemReel` (`video/src/bethlehem/`): script v3 in `script.json`, Chatterbox voice (AUGUSTUS
+  pitch −2, ADVISOR +2). Whisper `words.json` hand-fixed: "Judas Clans" → "Judah's clans", capitals,
+  question marks. 49.97 s; the last frame equals the first (loop).
+* Owner's 3D cast and props in `public/cast/` (augustus_*, advisor, joseph_*, mary_*, micah, manger, coin,
+  decree, bethlehem, bread, roman_road as the Rome stage). Props and stand-ins: `src/components/Nativity.tsx`.
+  `HebrewWord` = one RTL-isolated string in Frank Ruhl Libre.
+* Sharper Holy Land map: `public/levant*.jpg` (Blue Marble NG 240 px/°, 28–38 E / 25–35 N, from "Before He Was
+  Two"), baked with `tools/grade.py … levant`, feathered in `MapLayer` from zoom 90.
+* Music: owner's Flow track "Imperial Tension to Peace" (`assets/music_src/`), plan
+  `24@start,61@Rome-300,116@No-300`, `MUSIC_VOL` 0.123×0.85, `VO_VOL` 0.85 (headroom: SFX on loud words had
+  clipped).
+* Master: `aresample=192000,volume=2.9dB,alimiter=limit=0.80:attack=1:release=60:level=disabled,aresample=48000`
+  → −14.5 LUFS, −1.6 dBTP. Oversampling the limiter is what holds the true peak. Final:
+  `video/renders/bethlehem-reel.mp4`.
+
 ## Jonah reel v3 audio (rendered 2026-12-05)
 * Voice: Chatterbox built-in male voice (`chatterbox` block in `src/jonah/script.json`: narrator 0.55, the
   shouted lines 0.8 / cfg 0.3) → `public/jonah/vo.wav`. Whisper word timestamps go to `src/jonah/words.json`.
