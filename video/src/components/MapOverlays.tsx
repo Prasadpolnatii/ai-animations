@@ -20,7 +20,9 @@ export const Region: React.FC<{
 	start: number;
 	end?: number;
 	opacity?: number;
-}> = ({cam, rings, rivers = [], color, frame, start, end = 1e9, opacity = 0.62}) => {
+	/** 'slab' = reference-reel look: solid fill, dark ink outline, thick extruded sides, deep shadow */
+	variant?: 'glow' | 'slab';
+}> = ({cam, rings, rivers = [], color, frame, start, end = 1e9, opacity = 0.62, variant = 'glow'}) => {
 	if (frame < start || frame > end) return null;
 	const p = pop(frame, start, 9);
 	const out = interpolate(frame, [end - 6, end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -34,6 +36,26 @@ export const Region: React.FC<{
 		return `${i ? 'L' : 'M'}${q.x.toFixed(1)},${q.y.toFixed(1)}`;
 	}).join(' '));
 	const lift = 7 * Math.min(1, p);
+	if (variant === 'slab') {
+		const depth = Math.round(16 * Math.min(1, p)); // extrusion height in px
+		return (
+			<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+				<g style={{transformOrigin: `${cx}px ${cy}px`, scale: String(p), opacity: Math.min(1, p) * out}}>
+					{/* shadow on the map */}
+					<path d={d} fillRule="evenodd" fill="rgba(0,0,0,.6)" transform={`translate(4 ${depth + 10})`} style={{filter: 'blur(9px)'}} />
+					{/* extruded sides: the shape stacked 1 px at a time in a darker shade, outlined in ink */}
+					{Array.from({length: depth}, (_, i) => (
+						<path key={i} d={d} fillRule="evenodd" fill={color} transform={`translate(0 ${depth - i})`} style={{filter: 'brightness(.5)'}} />
+					))}
+					<path d={d} fillRule="evenodd" fill="none" stroke="#1a120a" strokeWidth={3} strokeLinejoin="round" transform={`translate(0 ${depth})`} />
+					{/* top face: solid colour, light rim on the upper edge, dark ink outline */}
+					<path d={d} fillRule="evenodd" fill={color} fillOpacity={opacity} />
+					<path d={d} fillRule="evenodd" fill="none" stroke="rgba(255,255,255,.55)" strokeWidth={2} strokeLinejoin="round" transform="translate(0 1.5)" />
+					<path d={d} fillRule="evenodd" fill="none" stroke="#1a120a" strokeWidth={3.5} strokeLinejoin="round" />
+				</g>
+			</svg>
+		);
+	}
 	return (
 		<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
 			<g style={{transformOrigin: `${cx}px ${cy}px`, scale: String(p), opacity: Math.min(1, p) * out}}>

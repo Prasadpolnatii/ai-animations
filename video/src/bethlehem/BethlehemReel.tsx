@@ -40,7 +40,7 @@ const DECREE_ARC: LL[] = [ROME, [18, 40.2], [24, 37.6], [30, 35.2], [34, 33.4], 
 // Herod-era regions (c. 4 BC, after Josephus; borders follow the Jordan and are clipped to the real coastline),
 // reused from "Before He Was Two" (scripts/build-regions.mjs there)
 const REG = regionsJson as Record<'Galilee' | 'Samaria' | 'Judea', LL[][]>;
-const REGION_COLOR = {Galilee: '#2f7de1', Samaria: '#b86fa0', Judea: '#e0a42a'};
+const REGION_COLOR = {Galilee: '#3a86e8', Samaria: '#c0569a', Judea: '#f0a020'}; // saturated flat fills, as in the references
 // name positions sit clear of the town pins (pin labels are drawn ~150 px above each pin)
 const REGION_LABEL_AT: Record<keyof typeof REGION_COLOR, LL> = {Galilee: [35.33, 32.57], Samaria: [35.08, 32.34], Judea: [35.0, 31.55]};
 
@@ -155,7 +155,7 @@ const Area: React.FC<{cam: Cam; name: keyof typeof REGION_COLOR; frame: number; 
 	const q = toScreen(REGION_LABEL_AT[name][0], REGION_LABEL_AT[name][1], cam);
 	return (
 		<>
-			<Region cam={cam} rings={REG[name]} color={REGION_COLOR[name]} frame={frame} start={start} end={end} opacity={opacity} />
+			<Region cam={cam} rings={REG[name]} color={REGION_COLOR[name]} frame={frame} start={start} end={end} opacity={Math.max(0.9, opacity)} variant="slab" />
 			{label ? (
 				<div
 					style={{
