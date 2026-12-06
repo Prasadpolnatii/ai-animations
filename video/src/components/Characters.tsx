@@ -92,6 +92,7 @@ export type ChibiProps = {
 	beard?: string;
 	helmet?: boolean;
 	crown?: boolean;
+	laurel?: boolean;
 	spear?: boolean;
 	mood?: Mood;
 	blush?: boolean;
@@ -108,6 +109,7 @@ export const Chibi: React.FC<ChibiProps> = ({
 	beard,
 	helmet,
 	crown,
+	laurel,
 	spear,
 	mood = 'neutral',
 	blush = true,
@@ -157,6 +159,13 @@ export const Chibi: React.FC<ChibiProps> = ({
 			) : null}
 			{crown ? (
 				<path d="M52 44 L60 2 L80 28 L100 -6 L120 28 L140 2 L148 44 Z" fill="#f2c14e" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+			) : null}
+			{laurel ? (
+				<g fill="#7fae3c" stroke={INK} strokeWidth={3}>
+					{[-60, -40, -20, 0, 20, 40, 60].map((a) => (
+						<ellipse key={a} cx={100 + 62 * Math.sin((a * Math.PI) / 180)} cy={44 - 18 * Math.cos((a * Math.PI) / 180) + 18} rx={9} ry={15} transform={`rotate(${a} ${100 + 62 * Math.sin((a * Math.PI) / 180)} ${62 - 18 * Math.cos((a * Math.PI) / 180)})`} />
+					))}
+				</g>
 			) : null}
 			{/* face */}
 			<path d={brows[mood]} stroke={INK} strokeWidth={6} strokeLinecap="round" fill="none" />
@@ -214,6 +223,23 @@ export const Citizen: React.FC<{i: number; width?: number; mood?: Mood}> = ({i, 
 		/>
 	);
 };
+
+// ---------- Christmas reel cast (PNG slots: augustus_*, advisor_*, joseph_*, mary_*, micah_*) ----------
+export const Augustus: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
+	<Character keys={['augustus']} {...p} svg={<Chibi robe="#f1ece0" laurel blush={false} {...p} />} />
+);
+export const Advisor: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
+	<Character keys={['advisor']} {...p} svg={<Chibi robe="#d9d2c0" {...p} />} />
+);
+export const Joseph: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
+	<Character keys={['joseph']} {...p} svg={<Chibi robe="#8b6a45" wrap="#c9b48a" beard="#5a3a1e" {...p} />} />
+);
+export const Mary: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
+	<Character keys={['mary']} {...p} svg={<Chibi robe="#e9dcc0" wrap="#3f6fb0" {...p} />} />
+);
+export const Micah: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
+	<Character keys={['micah']} {...p} svg={<Chibi robe="#7a5f45" wrap="#9a9a92" beard="#c8c8c0" {...p} />} />
+);
 
 /** Wooden ship with sail; children (sailors) are placed on deck by the parent. */
 export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({width = 420, children, style}) => {

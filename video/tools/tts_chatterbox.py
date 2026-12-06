@@ -15,6 +15,7 @@ an optional "chatterbox" block per speaker instead:
   exaggeration  0.25 flat ... 0.5 natural ... 0.7-1.0 dramatic (shouting, panic).
   cfg           pacing/adherence: 0.5 default; ~0.3 slows and steadies delivery, useful with high exaggeration.
   temperature   optional, default 0.8.
+  pitch         optional semitones (e.g. -2 / +2) to tell characters apart when they share the built-in voice.
 A line may override any of these: {"who": "SAILOR", "text": "...", "exaggeration": 0.9}.
 
 Writes <out_dir>/vo.wav and <out_dir>/lines.json (same format as tts.py). --only re-renders just those line
@@ -63,7 +64,7 @@ def ref_path(p):
 audio, meta, t = [], [], 0.0
 for i, ln in enumerate(script["lines"]):
     who = ln["who"]
-    opt = {**cfg_all.get(who, {}), **{k: v for k, v in ln.items() if k in ("ref", "exaggeration", "cfg", "temperature")}}
+    opt = {**cfg_all.get(who, {}), **{k: v for k, v in ln.items() if k in ("ref", "exaggeration", "cfg", "temperature", "pitch")}}
     path = os.path.join(cache, f"{i}.wav")
     if not os.path.exists(path) or not only or i in only:
         torch.manual_seed(args.seed + i)
@@ -74,6 +75,9 @@ for i, ln in enumerate(script["lines"]):
             cfg_weight=opt.get("cfg", 0.5),
             temperature=opt.get("temperature", 0.8),
         ).squeeze(0).numpy()
+        if opt.get("pitch"):
+            import librosa
+            wav = librosa.effects.pitch_shift(wav.astype(np.float32), sr=SR, n_steps=float(opt["pitch"]))
         # trim leading/trailing near-silence so timings are tight (as tts.py)
         nz = np.where(np.abs(wav) > 0.01)[0]
         wav = wav[max(0, nz[0] - 240): nz[-1] + 480] if len(nz) else wav

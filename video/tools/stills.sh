@@ -1,6 +1,6 @@
 #!/bin/bash
 # Review stills of JonahReel + a labelled contact sheet (4 per row) + the CastSheet.
-# Usage: FRAMES="label:frame label:frame ..." bash tools/stills.sh <outdir>
+# Usage: [COMP=BethlehemReel] FRAMES="label:frame label:frame ..." bash tools/stills.sh <outdir>   (COMP defaults to JonahReel)
 set -e
 cd "$(dirname "$0")/.."
 OUT=${1:-out/stills}
@@ -8,7 +8,7 @@ mkdir -p "$OUT"
 npx remotion still CastSheet "$OUT/cast-sheet.png" --browser-executable=/opt/pw-browsers/chromium --log=error
 for lf in ${FRAMES:?set FRAMES=\"label:frame ...\"}; do
   l=${lf%%:*}; f=${lf##*:}
-  npx remotion still JonahReel "$OUT/f$(printf %04d "$f")-${l}.png" --frame="$f" --browser-executable=/opt/pw-browsers/chromium --log=error
+  npx remotion still "${COMP:-JonahReel}" "$OUT/f$(printf %04d "$f")-${l}.png" --frame="$f" --browser-executable=/opt/pw-browsers/chromium --log=error
 done
 python3 - "$OUT" <<'PY'
 import sys, glob, os

@@ -1,5 +1,6 @@
 import {Composition} from 'remotion';
 import {DURATION_MS, JonahReel} from './jonah/JonahReel';
+import {BethlehemReel, DURATION_MS as BETHLEHEM_MS} from './bethlehem/BethlehemReel';
 import {CastSheet} from './CastSheet';
 import {Cover} from './Cover';
 
@@ -10,6 +11,14 @@ export const RemotionRoot: React.FC = () => {
 				id="JonahReel"
 				component={JonahReel}
 				durationInFrames={Math.round((DURATION_MS / 1000) * 30)}
+				fps={30}
+				width={1080}
+				height={1920}
+			/>
+			<Composition
+				id="BethlehemReel"
+				component={BethlehemReel}
+				durationInFrames={Math.round((BETHLEHEM_MS / 1000) * 30)}
 				fps={30}
 				width={1080}
 				height={1920}

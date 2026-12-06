@@ -6,6 +6,9 @@ import {Cam, H, W} from '../lib/camera';
 const K = 8;
 // High-res region mosaic bounds (NASA Blue Marble via GIBS, public domain)
 const REGION = {lon0: -12, lon1: 52, lat0: 18, lat1: 48};
+// Sharper Holy Land detail layer (Blue Marble NG, 240 px/degree), used once the camera is close enough to need it
+const LEVANT = {lon0: 28, lon1: 38, lat0: 25, lat1: 35};
+const LEVANT_FROM_Z = 90;
 
 /**
  * Satellite map (graded NASA Blue Marble, see tools/grade.py). `parchment` (0..1) cross-fades to the baked
@@ -33,6 +36,23 @@ export const MapLayer: React.FC<{cam: Cam; dim?: number; blur?: number; parchmen
 						WebkitMaskComposite: 'source-in',
 					}}
 				/>
+				{cam.z >= LEVANT_FROM_Z ? (
+					<Img
+						src={staticFile(`levant${suffix}.jpg`)}
+						style={{
+							position: 'absolute',
+							left: (LEVANT.lon0 + 180) * K,
+							top: (90 - LEVANT.lat1) * K,
+							width: (LEVANT.lon1 - LEVANT.lon0) * K,
+							height: (LEVANT.lat1 - LEVANT.lat0) * K,
+							// wide feather (1°) so the sharper layer melts into the region mosaic
+							maskImage:
+								'linear-gradient(to right, transparent 0, black 10%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0, black 10%, black 90%, transparent 100%)',
+							maskComposite: 'intersect',
+							WebkitMaskComposite: 'source-in',
+						}}
+					/>
+				) : null}
 			</div>
 		);
 	return (

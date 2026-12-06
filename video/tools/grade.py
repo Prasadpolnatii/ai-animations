@@ -8,7 +8,10 @@ treated separately and the coastline stays crisp at any zoom:
 * parchment: warm sandy-tan land with relief shading, muted teal-blue sea, engraved coastline with
   concentric offshore ripple lines, major rivers inked in.
 
-Usage: python grade.py <natural_earth_dir> <assets_dir> <public_dir>
+Usage: python grade.py <natural_earth_dir> <assets_dir> <public_dir> [names]
+  names: optional comma list (e.g. "levant") to bake only those mosaics.
+The "levant" mosaic (NASA Blue Marble NG, 240 px/degree, 28-38 E / 25-35 N) is a sharper layer for close
+Holy Land shots; MapLayer feathers its edges over the region mosaic.
 """
 import json
 import sys
@@ -18,11 +21,13 @@ import numpy as np
 from shapely.geometry import box, shape
 
 ne, src, dst = sys.argv[1:4]
+ONLY = set(sys.argv[4].split(",")) if len(sys.argv) > 4 else None
 
 IMAGES = {
     # name: (lon0, lon1, lat0, lat1); region first: it is pasted into the world so the two mosaics match at the seam
     "region": (-12, 52, 18, 48),
     "world": (-180, 180, -90, 90),
+    "levant": (28, 38, 25, 35),
 }
 DONE = {}
 # modern reservoirs: water in today's satellite imagery, but not on a Bible-era map
@@ -78,6 +83,8 @@ def paste(name, kind, im, bounds):
     if name == "region":
         DONE[kind] = im
         return im
+    if name != "world":  # detail layers sit on top of the region mosaic; MapLayer feathers their edges
+        return im
     rb = IMAGES["region"]
     h, w = im.shape[:2]
     ppd = w / 360
@@ -93,6 +100,8 @@ def paste(name, kind, im, bounds):
 
 
 for name, bounds in IMAGES.items():
+    if ONLY and name not in ONLY:
+        continue
     img = cv2.imread(f"{src}/{name}_src.jpg").astype(np.float32) / 255
     h, w = img.shape[:2]
     ppd = w / (bounds[1] - bounds[0])  # px per degree
