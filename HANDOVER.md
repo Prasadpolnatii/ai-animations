@@ -80,6 +80,15 @@ The owner is a React engineer. Keep chat replies short and practical.
 * Music: owner's Flow track "Imperial Tension to Peace" (`assets/music_src/`), plan
   `24@start,61@Rome-300,116@No-300`, `MUSIC_VOL` 0.123×0.85, `VO_VOL` 0.85 (headroom: SFX on loud words had
   clipped).
+* v2 (2026-12-06): Galilee/Samaria/Judea "slab" regions (`Region variant="slab"`), Joseph+Mary walk cycle
+  (`cast/walk_1..5`, `tools/walk_align.py`), 3D camera (`Cam.tilt/bank`; `project()` in lib/camera and MapLayer
+  share the perspective, the map is clipped to 4W×3H before tilting, tilt ≤ 40°), denser SFX, voice "B"
+  (raw Chatterbox in `assets/bethlehem-vo-chatterbox-raw.wav` → `lowshelf=g=6:f=170:w=0.7,equalizer=f=3200:t=q:w=1:g=1.5`,
+  matched to −19 LUFS).
+  **Render caveat:** tilted frames glitch (tiled/corrupt) when rendered in parallel. Re-render frames 470–1000 with
+  `--concurrency=1 --muted`, splice them in with ffmpeg trim/concat, then scan every frame for isolated jumps
+  (the check is in this session's notes: neighbour-difference test) before mastering.
+* Master v2: `volume=2.7dB`, same limiter → −14.5 LUFS, −1.8 dBTP.
 * Master: `aresample=192000,volume=2.9dB,alimiter=limit=0.80:attack=1:release=60:level=disabled,aresample=48000`
   → −14.5 LUFS, −1.6 dBTP. Oversampling the limiter is what holds the true peak. Final:
   `video/renders/bethlehem-reel.mp4`.
