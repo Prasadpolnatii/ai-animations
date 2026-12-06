@@ -29,7 +29,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1280}
         height={720}
-        defaultProps={{ line1: "HOW CHRISTIANITY", line2: "SPREAD" }}
+        defaultProps={{ line1: "HOW CHRISTIANITY", line2: "SPREAD", badge: "4K" }}
       />
     </>
   );

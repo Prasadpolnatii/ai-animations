@@ -8,11 +8,12 @@ loadFont({ family: "Montserrat", url: staticFile("montserrat-latin-900-normal.wo
 export const howSpreadSchema = z.object({
   line1: z.string(),
   line2: z.string(),
+  badge: z.string(),
 });
 
 // Title over the user's painted map artwork: the dark sky top-left is the free space.
 // White sets the topic, the big gold verb echoes the gold arrows on the map.
-export const HowSpread: React.FC<z.infer<typeof howSpreadSchema>> = ({ line1, line2 }) => {
+export const HowSpread: React.FC<z.infer<typeof howSpreadSchema>> = ({ line1, line2, badge }) => {
   const keyline = "rgba(6,10,28,0.95)";
   return (
     <AbsoluteFill style={{ backgroundColor: "#06101f" }}>
@@ -41,6 +42,17 @@ export const HowSpread: React.FC<z.infer<typeof howSpreadSchema>> = ({ line1, li
           </span>
         </div>
       </div>
+      {/* quality badge, top-right: clear of the title, the face and the bottom-right timestamp */}
+      {badge ? (
+        <div style={{
+          position: "absolute", top: 26, right: 28, padding: "8px 18px 6px", borderRadius: 12,
+          background: "linear-gradient(180deg, #0d1a3a 0%, #050b1c 100%)", border: "4px solid #ffc844",
+          boxShadow: "0 8px 24px rgba(0,0,0,0.75), 0 0 28px rgba(255,190,60,0.45)",
+          fontFamily: "Montserrat", fontWeight: 900, fontSize: 58, lineHeight: 1, letterSpacing: 1, color: "#ffffff",
+        }}>
+          {badge}
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };
