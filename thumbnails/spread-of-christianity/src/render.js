@@ -1,6 +1,7 @@
 // Renders the thumbnail HTML to PNG with headless Chromium.
-// Usage: node src/render.js [outName] [query-string]
-//   node src/render.js recommended "line1=120&line2=PEOPLE"
+// Usage: node src/render.js [outName] [query-string] [page]
+//   node src/render.js refined-120-people "line1=120&line2=PEOPLE"
+//   node src/render.js first-120 "concept=B" compose.html
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -20,13 +21,14 @@ const server = http.createServer((req, res) => {
 (async () => {
   const name = process.argv[2] || "recommended";
   const query = process.argv[3] || "";
+  const pageFile = process.argv[4] || "render.html";
   const scale = 2;
   await new Promise(r => server.listen(0, r));
   const port = server.address().port;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280 * scale, height: 720 * scale }, deviceScaleFactor: 1 });
   page.on("console", m => console.log("[page]", m.text()));
-  await page.goto(`http://127.0.0.1:${port}/src/render.html?scale=${scale}&${query}`);
+  await page.goto(`http://127.0.0.1:${port}/src/${pageFile}?scale=${scale}&${query}`);
   await page.waitForFunction(() => document.title === "done" || document.title.startsWith("error"), null, { timeout: 120000 });
   const title = await page.title();
   if (title !== "done") throw new Error(title);

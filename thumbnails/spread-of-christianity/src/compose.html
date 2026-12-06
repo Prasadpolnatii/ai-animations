@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "MontserratX"; font-weight: 900; src: url("../node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2") format("woff2"); }
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Photo-based concepts B ("THE FIRST 120") and C ("ROME HAD THE ARMY.").
+// Generated scene art (no text) is graded and typeset here. Design units are 1280x720.
+const P = new URLSearchParams(location.search);
+const S = +(P.get("scale") || 2);
+const W = 1280, H = 720;
+const concept = P.get("concept") || "B";
+const cv = document.getElementById("c");
+cv.width = W*S; cv.height = H*S;
+const ctx = cv.getContext("2d");
+ctx.setTransform(S, 0, 0, S, 0, 0);
+
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+
+function vignette(strength, cx = W/2, cy = H/2) {
+  const g = ctx.createRadialGradient(cx, cy, H*0.35, cx, cy, W*0.78);
+  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(0,0,0,${strength})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function navyShadows(a) { // pushes the blacks toward the channel's navy without lifting them
+  ctx.save(); ctx.globalCompositeOperation = "lighten";
+  ctx.fillStyle = `rgba(6,12,30,${a})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+function glow(x, y, r, a) {
+  ctx.save(); ctx.globalCompositeOperation = "screen";
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(255,200,110,${a})`); g.addColorStop(0.35, `rgba(255,160,60,${a*0.35})`); g.addColorStop(1, "rgba(255,140,40,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill(); ctx.restore();
+}
+function headline(parts, x, y, size, align = "left") {
+  // parts: [[text, colour], ...] drawn on one line
+  ctx.save();
+  ctx.font = `900 ${size}px MontserratX`; ctx.textBaseline = "alphabetic";
+  const widths = parts.map(([t]) => ctx.measureText(t).width);
+  const total = widths.reduce((a, b) => a + b, 0);
+  let cx = align === "right" ? x - total : x;
+  ctx.shadowColor = "rgba(0,0,0,0.92)"; ctx.shadowBlur = size*0.28; ctx.shadowOffsetY = size*0.05;
+  parts.forEach(([t, c], i) => { ctx.fillStyle = c; ctx.fillText(t, cx, y); cx += widths[i]; });
+  ctx.restore();
+  return total;
+}
+
+async function conceptB() {
+  const img = await loadImg("../art/first-120-scene.jpg");
+  // Scene is square; keep the wall (for type), the faces and the lamps, and extend the sides
+  // with a blurred, darkened copy so it reads as shallow depth of field.
+  const sy = 96, sh = 768, scale = H/sh, dw = img.width*scale, dx = (W - dw)/2 + 34;
+  ctx.save(); ctx.filter = "blur(26px) brightness(0.42) saturate(0.8)";
+  ctx.drawImage(img, 0, sy, img.width, sh, -60, -40, W + 120, H + 80); ctx.restore();
+  const off = document.createElement("canvas"); off.width = Math.ceil(dw*S); off.height = H*S;
+  const o = off.getContext("2d"); o.setTransform(S, 0, 0, S, 0, 0);
+  o.filter = "contrast(1.08) saturate(1.05)";
+  o.drawImage(img, 0, sy, img.width, sh, 0, 0, dw, H);
+  o.filter = "none"; o.globalCompositeOperation = "destination-in";
+  const m = o.createLinearGradient(0, 0, dw, 0);
+  m.addColorStop(0, "rgba(0,0,0,0)"); m.addColorStop(0.09, "rgba(0,0,0,1)"); m.addColorStop(0.91, "rgba(0,0,0,1)"); m.addColorStop(1, "rgba(0,0,0,0)");
+  o.fillStyle = m; o.fillRect(0, 0, dw, H);
+  ctx.drawImage(off, dx, 0, dw, H);
+  // lamp light: slight lift only, no added effects beyond the real flames
+  const lamps = [[322, 760], [452, 768], [487, 750], [632, 762]];
+  for (const [lx, ly] of lamps) glow(dx + lx*scale, (ly - sy)*scale, 70, 0.32);
+  navyShadows(0.5);
+  vignette(0.55, W*0.55, H*0.6);
+  // darken the wall a touch behind the headline for separation
+  const g = ctx.createLinearGradient(0, 0, 0, 230);
+  g.addColorStop(0, "rgba(0,0,0,0.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 230);
+  headline([["THE FIRST ", "#ffffff"], ["120", "#ffc844"]], 46, 152, 124);
+}
+
+async function conceptC() {
+  const img = await loadImg("../art/rome-army-scene.jpg");
+  // Scene art: the believer large on the right, the legion and aquila receding on the left.
+  const sy = 205, sh = img.width*9/16, k = W/img.width;
+  ctx.save(); ctx.filter = "contrast(1.1) saturate(1.08) brightness(1.06)";
+  ctx.drawImage(img, 0, sy, img.width, sh, 0, 0, W, H); ctx.restore();
+  // the oil lamp is the only warm light: a modest, believable bloom
+  const lx = 748*k, ly = (688 - sy)*k;
+  glow(lx, ly, 150, 0.42); glow(lx, ly, 36, 0.65);
+  // lift the legion slightly so the empire still reads at small sizes
+  ctx.save(); ctx.globalCompositeOperation = "screen";
+  const lg = ctx.createRadialGradient(260, 300, 40, 260, 300, 460);
+  lg.addColorStop(0, "rgba(120,40,36,0.32)"); lg.addColorStop(1, "rgba(120,40,36,0)");
+  ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H); ctx.restore();
+  navyShadows(0.45);
+  vignette(0.38, W*0.5, H*0.45);
+  // shade the shield wall behind the headline for separation
+  const g = ctx.createRadialGradient(150, H + 40, 60, 150, H + 40, 640);
+  g.addColorStop(0, "rgba(0,0,0,0.8)"); g.addColorStop(0.6, "rgba(0,0,0,0.45)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  headline([["ROME HAD", "#ffffff"]], 40, 560, 108);
+  headline([["THE ARMY.", "#ffffff"]], 40, 670, 108);
+}
+
+(async () => {
+  await document.fonts.load("900 100px MontserratX");
+  await (concept === "B" ? conceptB() : conceptC());
+  document.title = "done";
+})().catch(e => { document.title = "error: " + e; console.error(e); });
+</script>
+</body>
+</html>

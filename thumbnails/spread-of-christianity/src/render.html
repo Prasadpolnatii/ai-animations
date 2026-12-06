@@ -15,119 +15,148 @@
 <body>
 <canvas id="c"></canvas>
 <script>
-// Thumbnail renderer for "How Christianity Spread" (Called to Serve).
-// All layout values are in 1280x720 design units; S scales them to the output size.
+// Concept A, "120 PEOPLE" (refined). Globe thumbnail for Called to Serve.
+// Layout values are 1280x720 design units; S scales to the output size.
 const P = new URLSearchParams(location.search);
 const S = +(P.get("scale") || 2);
 const W = 1280, H = 720;
 const CFG = {
   line1: P.get("line1") ?? "120",
   line2: P.get("line2") ?? "PEOPLE",
-  globe: { cx: 892, cy: 372, r: 336, lon0: 26, lat0: 17 },
-  origin: { name: "Jerusalem", lon: 35.23, lat: 31.78 },
-  // Destinations: early mission regions (Acts and church tradition) plus today's
-  // largest Christian populations (Pew 2025: sub-Saharan Africa 31%, Europe 22%).
-  dests: [
-    ["Rome", 12.5, 41.9], ["Spain", -3.7, 40.4], ["Ireland", -7.5, 53.0],
-    ["Scandinavia", 15.0, 60.5], ["Kyiv", 30.5, 50.4], ["Armenia", 44.5, 40.2],
-    ["Aksum", 38.7, 14.1], ["Kerala", 76.3, 10.0], ["Lagos", 3.4, 6.5],
-    ["Kinshasa", 15.3, -4.3], ["Nairobi", 36.8, -1.3], ["Johannesburg", 28.0, -26.2],
-    ["Seoul", 127.0, 37.5], ["Manila", 121.0, 14.6], ["Sao Paulo", -46.6, -23.5],
-    ["Mexico", -99.1, 19.4], ["Eastern US", -77.0, 39.0],
-  ],
+  globe: { cx: 918, cy: 368, r: 330, lon0: 24, lat0: 20 },
+  origin: { lon: 35.23, lat: 31.78 }, // Jerusalem
+  light: [-0.55, 0.55, 0.63],          // key light in view space (upper-left, front)
 };
+
+// Historical expansion routes as a branching tree from Jerusalem.
+// Each route is [lon, lat] waypoints; they follow real roads, sea lanes and river corridors.
+// Branch order is roughly chronological: Acts era, then the late-antique church, then the modern centres.
+const ROUTES = [
+  // Paul's journeys and the road to Rome, then Gaul, Britain, Ireland
+  [[35.2,31.8],[36.2,36.2],[34.9,36.9],[32.5,37.9],[27.3,37.9],[22.9,37.9],[19.5,39.6],[16.5,40.9],[12.5,41.9]],
+  [[12.5,41.9],[8.9,44.4],[4.8,45.8],[2.35,48.9],[-1.5,50.8],[-3.2,51.5],[-6.3,53.3]],
+  // Rome to Iberia, Lisbon, then the Atlantic coast of Africa (Portuguese era / modern missions)
+  [[12.5,41.9],[9.2,41.0],[2.2,41.4],[-3.7,40.4],[-9.1,38.7]],
+  [[-9.1,38.7],[-15.4,28.1],[-17.4,14.7],[-13.2,8.5],[-4.0,5.3],[3.4,6.5]],
+  [[3.4,6.5],[9.7,4.1],[13.2,-1.0],[15.3,-4.3],[13.2,-8.8]],
+  // Lisbon west across the Atlantic toward Brazil and the Americas
+  [[-9.1,38.7],[-20.0,30.0],[-28.0,17.0],[-34.9,-8.0],[-38.5,-13.0]],
+  [[-9.1,38.7],[-22.0,35.0],[-40.0,28.0],[-55.0,22.0]],
+  // Gaul to the Rhine, then Scandinavia
+  [[4.8,45.8],[7.6,47.6],[6.9,50.9],[10.0,53.5],[12.6,55.7],[18.1,59.3]],
+  // Ephesus to Constantinople, Kyiv, Moscow
+  [[27.3,37.9],[29.0,41.0],[30.7,46.5],[30.5,50.4],[37.6,55.75]],
+  // Antioch to Edessa, Armenia, Georgia
+  [[36.2,36.2],[38.8,37.2],[41.3,39.9],[44.5,40.2],[44.8,41.7]],
+  // Church of the East: Edessa, Nisibis, Ctesiphon, Merv, the Silk Road toward China
+  [[38.8,37.2],[41.2,37.1],[44.6,33.1],[51.4,35.7],[61.8,37.6],[67.0,39.6],[75.9,39.5],[87.6,43.8],[103.8,36.1]],
+  // Ctesiphon, the Gulf, sea route to Kerala (Thomas Christians)
+  [[44.6,33.1],[48.0,30.0],[56.3,26.6],[62.0,23.5],[72.8,18.9],[76.3,10.0]],
+  // Gaza, Alexandria, along North Africa to Carthage
+  [[35.2,31.8],[34.4,31.5],[32.3,31.0],[29.9,31.2],[25.0,31.8],[20.1,32.1],[14.3,32.6],[10.3,36.8]],
+  // The Nile to Nubia and Aksum (Ethiopia)
+  [[29.9,31.2],[31.2,30.0],[32.9,24.1],[32.5,19.0],[33.7,16.9],[38.7,14.1],[38.75,9.0]],
+  // Ethiopia south through East Africa to southern Africa
+  [[38.75,9.0],[38.5,3.5],[36.8,-1.3],[33.5,-6.0],[32.6,-12.0],[31.0,-17.8],[28.0,-26.2],[18.4,-33.9]],
+  [[36.8,-1.3],[32.6,0.3],[29.4,-2.5],[25.0,-4.5],[15.3,-4.3]],
+];
+// Light pools where Christians live today (Pew 2025: sub-Saharan Africa 31%, Europe 22%, the Americas).
+const POOLS = [[15.3,-4.3,1.0],[3.4,6.5,1.0],[36.8,-1.3,0.9],[38.75,9.0,0.9],[28.0,-26.2,0.8],[32.6,0.3,0.7],
+  [12.5,41.9,0.9],[2.35,48.9,0.7],[30.5,50.4,0.7],[37.6,55.75,0.6],[-3.7,40.4,0.6],[10.0,53.5,0.6],
+  [-38.5,-13.0,0.7],[44.5,40.2,0.5],[76.3,10.0,0.5],[-6.3,53.3,0.4],[18.1,59.3,0.4],[13.2,-8.8,0.6]];
+const NODES = [[36.2,36.2],[27.3,37.9],[22.9,37.9],[12.5,41.9],[29.9,31.2],[10.3,36.8],[38.7,14.1],[44.6,33.1],
+  [76.3,10.0],[29.0,41.0],[30.5,50.4],[4.8,45.8],[-6.3,53.3],[-9.1,38.7],[3.4,6.5],[15.3,-4.3],[36.8,-1.3],
+  [28.0,-26.2],[18.1,59.3],[44.5,40.2],[-38.5,-13.0],[37.6,55.75],[18.4,-33.9],[103.8,36.1]];
 
 const cv = document.getElementById("c");
 cv.width = W * S; cv.height = H * S;
 const ctx = cv.getContext("2d");
-
 const rad = d => d * Math.PI / 180;
-function vec(lon, lat) {
-  const l = rad(lon), p = rad(lat);
-  return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)];
-}
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+function vec(lon, lat) { const l = rad(lon), p = rad(lat); return [Math.cos(p)*Math.cos(l), Math.cos(p)*Math.sin(l), Math.sin(p)]; }
 const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const norm = a => { const m = Math.hypot(a[0], a[1], a[2]); return [a[0]/m, a[1]/m, a[2]/m]; };
 const G = CFG.globe;
 const C0 = vec(G.lon0, G.lat0);
 const E0 = [-Math.sin(rad(G.lon0)), Math.cos(rad(G.lon0)), 0];
-const N0 = [-Math.sin(rad(G.lat0)) * Math.cos(rad(G.lon0)), -Math.sin(rad(G.lat0)) * Math.sin(rad(G.lon0)), Math.cos(rad(G.lat0))];
-// world vector -> view coords (x right, y up, z toward viewer)
+const N0 = [-Math.sin(rad(G.lat0))*Math.cos(rad(G.lon0)), -Math.sin(rad(G.lat0))*Math.sin(rad(G.lon0)), Math.cos(rad(G.lat0))];
 const toView = v => [dot(v, E0), dot(v, N0), dot(v, C0)];
-const toScreen = q => [G.cx + G.r * q[0], G.cy - G.r * q[1]];
+const toScreen = q => [G.cx + G.r*q[0], G.cy - G.r*q[1]];
 const ORIG = vec(CFG.origin.lon, CFG.origin.lat);
+const L = norm(CFG.light);
 
-function loadImg(src) {
-  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-}
+function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
 function pixels(img) {
   const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
   const x = c.getContext("2d"); x.drawImage(img, 0, 0);
   return { w: img.width, h: img.height, d: x.getImageData(0, 0, img.width, img.height).data };
 }
-function sample(t, lon, lat) { // bilinear sample of an equirectangular texture
+function sample(t, lon, lat, ch) {
   let u = ((lon + 180) / 360) * t.w - 0.5, v = ((90 - lat) / 180) * t.h - 0.5;
-  const x0 = Math.floor(u), y0 = Math.max(0, Math.min(t.h - 1, Math.floor(v)));
-  const fx = u - x0, fy = v - Math.floor(v);
-  const x1 = (x0 + 1 + t.w) % t.w, xa = (x0 + t.w) % t.w, y1 = Math.min(t.h - 1, y0 + 1);
-  const o = [0, 0, 0];
-  const idx = [[xa, y0, (1-fx)*(1-fy)], [x1, y0, fx*(1-fy)], [xa, y1, (1-fx)*fy], [x1, y1, fx*fy]];
-  for (const [x, y, w] of idx) { const i = (y * t.w + x) * 4; o[0] += t.d[i]*w; o[1] += t.d[i+1]*w; o[2] += t.d[i+2]*w; }
+  const x0 = Math.floor(u), y0 = clamp(Math.floor(v), 0, t.h - 1), fx = u - x0, fy = v - Math.floor(v);
+  const xa = ((x0 % t.w) + t.w) % t.w, x1 = (xa + 1) % t.w, y1 = Math.min(t.h - 1, y0 + 1);
+  const o = [0, 0, 0], n = ch || 3;
+  const q = [[xa, y0, (1-fx)*(1-fy)], [x1, y0, fx*(1-fy)], [xa, y1, (1-fx)*fy], [x1, y1, fx*fy]];
+  for (const [x, y, w] of q) { const i = (y*t.w + x)*4; for (let c = 0; c < n; c++) o[c] += t.d[i+c]*w; }
   return o;
 }
 
 function background() {
-  ctx.fillStyle = "#020306"; ctx.fillRect(0, 0, W, H);
-  let g = ctx.createRadialGradient(G.cx, G.cy, G.r * 0.6, G.cx, G.cy, G.r * 2.1);
-  g.addColorStop(0, "rgba(14,24,52,0.95)"); g.addColorStop(0.45, "rgba(7,12,28,0.6)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = "#02040a"; ctx.fillRect(0, 0, W, H);
+  let g = ctx.createRadialGradient(G.cx, G.cy, G.r*0.7, G.cx, G.cy, G.r*2.2);
+  g.addColorStop(0, "rgba(16,28,60,0.95)"); g.addColorStop(0.45, "rgba(8,14,32,0.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  // warm halo behind the globe (the "light of the world" read)
-  g = ctx.createRadialGradient(G.cx, G.cy, G.r * 0.95, G.cx, G.cy, G.r * 1.45);
-  g.addColorStop(0, "rgba(255,176,64,0.42)"); g.addColorStop(0.35, "rgba(255,150,40,0.12)"); g.addColorStop(1, "rgba(255,140,30,0)");
+  g = ctx.createRadialGradient(G.cx, G.cy, G.r*0.97, G.cx, G.cy, G.r*1.32);
+  g.addColorStop(0, "rgba(255,180,70,0.38)"); g.addColorStop(0.4, "rgba(255,150,45,0.10)"); g.addColorStop(1, "rgba(255,140,30,0)");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
 
-function globeRaster(tex, water) {
-  // Per-device-pixel inverse orthographic projection.
-  const R = G.r * S, cx = G.cx * S, cy = G.cy * S;
-  const x0 = Math.floor(cx - R), y0 = Math.floor(cy - R), size = Math.ceil(2 * R) + 2;
-  const img = ctx.getImageData(x0, y0, size, size);
-  const d = img.data;
-  const destV = CFG.dests.map(([, lo, la]) => vec(lo, la));
-  for (let j = 0; j < size; j++) {
-    for (let i = 0; i < size; i++) {
-      const nx = (x0 + i + 0.5 - cx) / R, ny = -(y0 + j + 0.5 - cy) / R;
-      const rr = nx*nx + ny*ny;
-      if (rr > 1) continue;
-      const nz = Math.sqrt(1 - rr);
-      const v = [nx*E0[0] + ny*N0[0] + nz*C0[0], nx*E0[1] + ny*N0[1] + nz*C0[1], nx*E0[2] + ny*N0[2] + nz*C0[2]];
-      const lat = Math.asin(Math.max(-1, Math.min(1, v[2]))) * 180 / Math.PI;
-      const lon = Math.atan2(v[1], v[0]) * 180 / Math.PI;
-      const t = sample(tex, lon, lat);
-      const wm = sample(water, lon, lat)[0] / 255; // 1 = water
-      const lum = (0.3*t[0] + 0.59*t[1] + 0.11*t[2]) / 255;
-      // angular distance to origin and to the nearest destination
-      const dO = Math.acos(Math.max(-1, Math.min(1, dot(v, ORIG))));
-      let dN = 9;
-      for (const dv of destV) { const a = Math.acos(Math.max(-1, Math.min(1, dot(v, dv)))); if (a < dN) dN = a; }
-      const glow = 1.15 * Math.exp(-((dO / 0.17) ** 2)) + 0.10 * Math.exp(-((dO / 1.3) ** 2)) + 0.80 * Math.exp(-((dN / 0.12) ** 2));
-      // base grade: deep navy water, dark bronze land
-      let wr = 5 + t[0]*0.05, wg = 14 + t[1]*0.08, wb = 34 + t[2]*0.18;
-      let lr = 20 + lum*44, lg = 18 + lum*34, lb = 14 + lum*18;
-      // gold light pooling outward from Jerusalem
-      const gl = Math.min(1.25, glow);
-      lr += gl * (150 + lum*120); lg += gl * (100 + lum*85); lb += gl * (22 + lum*20);
-      wr += gl * 55; wg += gl * 38; wb += gl * 10;
-      let r = lr*(1-wm) + wr*wm, g = lg*(1-wm) + wg*wm, b = lb*(1-wm) + wb*wm;
-      // limb darkening, keep the edge readable against black
-      const shade = 0.42 + 0.58 * Math.pow(nz, 0.55);
-      r *= shade; g *= shade; b *= shade;
-      // edge anti-alias
-      const edge = Math.min(1, (1 - Math.sqrt(rr)) * R * 1.2);
-      const k = (j * size + i) * 4;
-      d[k]   = d[k]   * (1-edge) + Math.min(255, r) * edge;
-      d[k+1] = d[k+1] * (1-edge) + Math.min(255, g) * edge;
-      d[k+2] = d[k+2] * (1-edge) + Math.min(255, b) * edge;
-    }
+function globeRaster(tex, water, topo) {
+  const R = G.r*S, cx = G.cx*S, cy = G.cy*S;
+  const x0 = Math.floor(cx - R), y0 = Math.floor(cy - R), size = Math.ceil(2*R) + 2;
+  const img = ctx.getImageData(x0, y0, size, size), d = img.data;
+  const pools = POOLS.map(([lo, la, w]) => [vec(lo, la), w]);
+  const Hn = norm([L[0], L[1], L[2] + 1]); // half vector toward viewer
+  const dd = 0.18; // degrees, for hillshade
+  for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
+    const nx = (x0 + i + 0.5 - cx)/R, ny = -(y0 + j + 0.5 - cy)/R, rr = nx*nx + ny*ny;
+    if (rr > 1) continue;
+    const nz = Math.sqrt(1 - rr);
+    const v = [nx*E0[0] + ny*N0[0] + nz*C0[0], nx*E0[1] + ny*N0[1] + nz*C0[1], nx*E0[2] + ny*N0[2] + nz*C0[2]];
+    const lat = Math.asin(clamp(v[2], -1, 1))*180/Math.PI, lon = Math.atan2(v[1], v[0])*180/Math.PI;
+    const t = sample(tex, lon, lat), wm = clamp(sample(water, lon, lat, 1)[0]/255, 0, 1);
+    const lum = (0.3*t[0] + 0.59*t[1] + 0.11*t[2])/255;
+    // terrain relief from the elevation map, lit from the north-west
+    const ex = (sample(topo, lon + dd, lat, 1)[0] - sample(topo, lon - dd, lat, 1)[0])/255;
+    const ey = (sample(topo, lon, lat + dd, 1)[0] - sample(topo, lon, lat - dd, 1)[0])/255;
+    const relief = clamp(1 + 7.0*(0.75*ex - 0.75*ey), 0.55, 1.6);
+    // sphere lighting
+    const diff = Math.max(0, nx*L[0] + ny*L[1] + nz*L[2]);
+    const light = 0.46 + 0.86*Math.pow(diff, 0.85);
+    // warm light: Jerusalem source plus pools where Christians live today
+    const dO = Math.acos(clamp(dot(v, ORIG), -1, 1));
+    let pool = 0; for (const [pv, w] of pools) { const a = Math.acos(clamp(dot(v, pv), -1, 1)); pool += w*Math.exp(-((a/0.17)**2)); }
+    const warm = Math.min(1.3, 1.0*Math.exp(-((dO/0.15)**2)) + 0.95*pool + 0.06);
+    // land: keep the real colour variation (deserts, forests, mountains), warmed toward antique gold
+    // unlit land: muted bronze-grey with the texture's own detail; lit land: antique gold
+    const ice = smooth(0.62, 0.85, lum)*smooth(55, 65, Math.abs(lat));
+    let lr = 18 + t[0]*0.34 + lum*40, lg = 17 + t[1]*0.33 + lum*30, lb = 16 + t[2]*0.30 + lum*16;
+    lr = lr*(1 - 0.45*ice); lg = lg*(1 - 0.40*ice); lb = lb*(1 - 0.25*ice);
+    lr += warm*(130 + lum*120); lg += warm*(85 + lum*88); lb += warm*(12 + lum*20);
+    lr *= relief; lg *= relief; lb *= relief;
+    // water: deep navy with bathymetry detail and a soft specular sheen
+    const spec = Math.pow(Math.max(0, nx*Hn[0] + ny*Hn[1] + nz*Hn[2]), 60)*0.55;
+    let wr = 6 + t[0]*0.10 + warm*40, wg = 20 + t[1]*0.18 + warm*28, wb = 52 + t[2]*0.36 + warm*8;
+    wr += spec*150; wg += spec*170; wb += spec*200;
+    let r = (lr*(1-wm) + wr*wm)*light, g = (lg*(1-wm) + wg*wm)*light, b = (lb*(1-wm) + wb*wm)*light;
+    // fresnel rim: thin warm atmosphere at the limb
+    const fr = Math.pow(1 - nz, 3)*0.9;
+    r += fr*190; g += fr*130; b += fr*50;
+    const edge = Math.min(1, (1 - Math.sqrt(rr))*R*1.2), k = (j*size + i)*4;
+    d[k] = d[k]*(1-edge) + Math.min(255, r)*edge;
+    d[k+1] = d[k+1]*(1-edge) + Math.min(255, g)*edge;
+    d[k+2] = d[k+2]*(1-edge) + Math.min(255, b)*edge;
   }
   ctx.putImageData(img, x0, y0);
 }
@@ -137,126 +166,152 @@ function borders(countries, land) {
   const path = d3.geoPath(proj, ctx);
   ctx.save();
   ctx.beginPath(); path(topojson.mesh(countries, countries.objects.countries, (a, b) => a !== b));
-  ctx.strokeStyle = "rgba(255,226,160,0.22)"; ctx.lineWidth = 0.6; ctx.stroke();
+  ctx.strokeStyle = "rgba(255,228,170,0.16)"; ctx.lineWidth = 0.55; ctx.stroke();
   ctx.beginPath(); path(topojson.feature(land, land.objects.land));
-  ctx.strokeStyle = "rgba(255,214,140,0.38)"; ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.strokeStyle = "rgba(255,220,150,0.42)"; ctx.lineWidth = 0.75; ctx.stroke();
   ctx.restore();
 }
 
 function rim() {
   ctx.save();
-  ctx.beginPath(); ctx.arc(G.cx, G.cy, G.r + 0.5, 0, Math.PI * 2);
-  ctx.strokeStyle = "rgba(255,214,130,0.95)"; ctx.lineWidth = 2.4;
-  ctx.shadowColor = "rgba(255,170,50,1)"; ctx.shadowBlur = 26; ctx.stroke();
+  ctx.beginPath(); ctx.arc(G.cx, G.cy, G.r + 0.5, 0, Math.PI*2);
+  ctx.strokeStyle = "rgba(255,216,140,0.9)"; ctx.lineWidth = 2;
+  ctx.shadowColor = "rgba(255,170,50,0.9)"; ctx.shadowBlur = 18; ctx.stroke();
   ctx.restore();
 }
 
 function slerp(a, b, t) {
-  const om = Math.acos(Math.max(-1, Math.min(1, dot(a, b)))), so = Math.sin(om);
-  const k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
+  const om = Math.acos(clamp(dot(a, b), -1, 1)), so = Math.sin(om);
+  if (so < 1e-6) return a;
+  const k1 = Math.sin((1-t)*om)/so, k2 = Math.sin(t*om)/so;
   return [a[0]*k1 + b[0]*k2, a[1]*k1 + b[1]*k2, a[2]*k1 + b[2]*k2];
 }
-
-function arcs() {
-  const segs = [];
-  for (const [, lo, la] of CFG.dests) {
-    const dv = vec(lo, la);
-    const om = Math.acos(dot(ORIG, dv));
-    const hmax = 0.05 + 0.32 * (om / Math.PI);
-    const pts = [];
-    const n = 160;
-    for (let i = 0; i <= n; i++) {
-      const t = i / n, p = slerp(ORIG, dv, t), h = 1 + hmax * Math.sin(Math.PI * t);
-      const q = toView([p[0]*h, p[1]*h, p[2]*h]);
-      const visible = q[2] >= 0 || (q[0]*q[0] + q[1]*q[1]) > 1;
-      pts.push({ s: toScreen(q), visible, t });
-    }
-    segs.push({ pts, end: toView(dv) });
+function chaikin(pts, it) { // smooth corners on the sphere, keeping endpoints
+  for (let n = 0; n < it; n++) {
+    const o = [pts[0]];
+    for (let i = 0; i < pts.length - 1; i++) { o.push(norm(slerp(pts[i], pts[i+1], 0.25))); o.push(norm(slerp(pts[i], pts[i+1], 0.75))); }
+    o.push(pts[pts.length - 1]); pts = o;
   }
-  const strokePass = (width, color, blur, alphaFn) => {
-    for (const { pts } of segs) {
-      for (let i = 1; i < pts.length; i++) {
-        const a = pts[i - 1], b = pts[i];
-        if (!a.visible || !b.visible) continue;
-        ctx.strokeStyle = color(alphaFn(b.t));
-        ctx.lineWidth = width; ctx.shadowBlur = blur; ctx.shadowColor = "rgba(255,170,50,0.9)";
-        ctx.beginPath(); ctx.moveTo(a.s[0], a.s[1]); ctx.lineTo(b.s[0], b.s[1]); ctx.stroke();
-      }
+  return pts;
+}
+
+// Distance (radians along the routes) from Jerusalem, so width and colour taper
+// with how far the faith had travelled.
+function routeGeometry() {
+  const startDist = new Map([["35.2,31.8", 0]]);
+  const out = [];
+  for (const r of ROUTES) {
+    const d0 = startDist.get(r[0].join(",")) ?? 0;
+    let a2 = d0;
+    for (let i = 1; i < r.length; i++) {
+      a2 += Math.acos(clamp(dot(vec(...r[i-1]), vec(...r[i])), -1, 1));
+      if (!startDist.has(r[i].join(","))) startDist.set(r[i].join(","), a2);
+    }
+    const sm = chaikin(r.map(([lo, la]) => vec(lo, la)), 3);
+    const pts = []; let acc = d0;
+    for (let i = 0; i < sm.length - 1; i++) {
+      const a = sm[i], b = sm[i+1], om = Math.acos(clamp(dot(a, b), -1, 1)), n = Math.max(1, Math.ceil(om/0.004));
+      for (let k = 0; k < n; k++) pts.push({ p: slerp(a, b, k/n), dist: acc + om*k/n });
+      acc += om;
+    }
+    pts.push({ p: sm[sm.length - 1], dist: acc });
+    out.push(pts);
+  }
+  return out;
+}
+
+function routes() {
+  const geo = routeGeometry();
+  const col = f => [255, Math.round(238 - 70*f), Math.round(196 - 150*f)]; // pale gold near Jerusalem -> deep amber far away
+  const pass = (wFn, aFn, blur) => {
+    for (const pts of geo) for (let i = 1; i < pts.length; i++) {
+      const A = pts[i-1], B = pts[i], qa = toView(A.p), qb = toView(B.p);
+      if (qa[2] < 0 || qb[2] < 0) continue;
+      const f = clamp(B.dist/3.2, 0, 1), vis = smooth(0, 0.18, qb[2]);
+      const [r, g, b] = col(f);
+      ctx.strokeStyle = `rgba(${r},${g},${b},${aFn(f)*vis})`; ctx.lineWidth = wFn(f);
+      ctx.shadowBlur = blur; ctx.shadowColor = "rgba(255,160,40,0.85)";
+      const sa = toScreen(qa), sb = toScreen(qb);
+      ctx.beginPath(); ctx.moveTo(sa[0], sa[1]); ctx.lineTo(sb[0], sb[1]); ctx.stroke();
     }
   };
   ctx.save(); ctx.lineCap = "round";
-  strokePass(5.5, a => `rgba(255,170,60,${0.20 * a})`, 14, t => 1 - 0.35 * t);
-  strokePass(1.9, a => `rgba(255,228,160,${0.95 * a})`, 6, t => 1 - 0.25 * t);
+  pass(f => 7.5 - 4.5*f, f => 0.16, 10);          // soft halo
+  pass(f => 3.0 - 1.8*f, f => 0.98 - 0.3*f, 3);   // core
   ctx.restore();
-  // destination nodes
-  for (const { end } of segs) {
-    if (end[2] < 0.04) continue;
-    const [x, y] = toScreen(end);
-    const g = ctx.createRadialGradient(x, y, 0, x, y, 16);
-    g.addColorStop(0, "rgba(255,240,200,0.95)"); g.addColorStop(0.25, "rgba(255,200,90,0.55)"); g.addColorStop(1, "rgba(255,170,50,0)");
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#fff6e0"; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI * 2); ctx.fill();
+  for (const [lo, la] of NODES) {
+    const q = toView(vec(lo, la)); if (q[2] < 0.08) continue;
+    const [x, y] = toScreen(q);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 11);
+    g.addColorStop(0, "rgba(255,244,210,0.95)"); g.addColorStop(0.3, "rgba(255,205,100,0.5)"); g.addColorStop(1, "rgba(255,170,50,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#fff7e2"; ctx.beginPath(); ctx.arc(x, y, 2.3, 0, Math.PI*2); ctx.fill();
   }
 }
 
-function originCross() {
+function origin() {
   const [x, y] = toScreen(toView(ORIG));
-  // bloom
-  let g = ctx.createRadialGradient(x, y, 0, x, y, 120);
-  g.addColorStop(0, "rgba(255,248,225,0.95)"); g.addColorStop(0.12, "rgba(255,215,130,0.75)");
-  g.addColorStop(0.4, "rgba(255,170,60,0.22)"); g.addColorStop(1, "rgba(255,150,40,0)");
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 120, 0, Math.PI * 2); ctx.fill();
-  // luminous Latin cross standing on Jerusalem
-  const h = 92, w = 58, t = 11, top = y - h + 8, armY = top + h * 0.3;
+  // ripples: the faith spreading out from one place
   ctx.save();
-  ctx.shadowColor = "rgba(255,190,80,1)"; ctx.shadowBlur = 30;
-  const cg = ctx.createLinearGradient(0, top, 0, top + h);
-  cg.addColorStop(0, "#ffffff"); cg.addColorStop(1, "#ffe7b0");
-  ctx.fillStyle = cg;
-  for (let k = 0; k < 2; k++) {
-    ctx.fillRect(x - t / 2, top, t, h);
-    ctx.fillRect(x - w / 2, armY - t / 2, w, t);
+  for (const [r, a] of [[16, 0.95], [31, 0.6], [48, 0.32]]) {
+    ctx.beginPath(); ctx.ellipse(x, y, r, r*0.62, 0, 0, Math.PI*2);
+    ctx.strokeStyle = `rgba(255,236,180,${a})`; ctx.lineWidth = 2.2; ctx.stroke();
   }
   ctx.restore();
-  ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x, y + 6, 4.5, 0, Math.PI * 2); ctx.fill();
-  return [x, y];
+  // restrained bloom
+  const g = ctx.createRadialGradient(x, y, 0, x, y, 58);
+  g.addColorStop(0, "rgba(255,248,226,0.9)"); g.addColorStop(0.2, "rgba(255,214,130,0.5)"); g.addColorStop(1, "rgba(255,160,50,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 58, 0, Math.PI*2); ctx.fill();
+  // cross standing on Jerusalem: crisp dark keyline, modest glow
+  const h = 84, w = 52, t = 11, top = y - h - 10, armY = top + h*0.29;
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.75)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+  ctx.fillStyle = "#3a2508";
+  ctx.fillRect(x - t/2 - 1.5, top - 1.5, t + 3, h + 3); ctx.fillRect(x - w/2 - 1.5, armY - t/2 - 1.5, w + 3, t + 3);
+  ctx.restore();
+  ctx.save();
+  ctx.shadowColor = "rgba(255,190,80,0.95)"; ctx.shadowBlur = 14;
+  const cg = ctx.createLinearGradient(0, top, 0, top + h); cg.addColorStop(0, "#ffffff"); cg.addColorStop(1, "#ffe3a3");
+  ctx.fillStyle = cg;
+  ctx.fillRect(x - t/2, top, t, h); ctx.fillRect(x - w/2, armY - t/2, w, t);
+  ctx.restore();
+  // origin point and the short stem tying the cross to Jerusalem
+  ctx.fillStyle = "rgba(255,240,200,0.9)"; ctx.fillRect(x - 1.5, top + h, 3, y - (top + h));
+  ctx.fillStyle = "#fffaf0"; ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI*2); ctx.fill();
 }
 
 function text() {
   ctx.save();
-  ctx.textBaseline = "alphabetic";
-  const X = 58;
-  ctx.font = "900 262px MontserratX";
-  ctx.lineJoin = "round";
-  ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 6;
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText(CFG.line1, X - 8, 372);
-  ctx.font = "900 104px MontserratX";
-  ctx.fillText(CFG.line2, X, 482);
+  ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#ffffff";
+  ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 28; ctx.shadowOffsetY = 6;
+  ctx.font = "900 300px MontserratX";
+  const w1 = ctx.measureText(CFG.line1).width;
+  const X = 44;
+  ctx.fillText(CFG.line1, X, 396);
+  // "PEOPLE" smaller, tracked out to the width of "120"
+  ctx.font = "900 74px MontserratX";
+  const raw = ctx.measureText(CFG.line2).width, n = CFG.line2.length;
+  ctx.letterSpacing = Math.max(0, (w1 - raw)/(n - 1) - 6) + "px";
+  ctx.fillText(CFG.line2, X + 6, 488);
   ctx.restore();
 }
 
 (async () => {
   await document.fonts.load("900 100px MontserratX");
   const base = "../node_modules/";
-  const [tex, water] = await Promise.all([
+  const [tex, water, topo] = await Promise.all([
     loadImg(base + "three-globe/example/img/earth-blue-marble.jpg").then(pixels),
     loadImg(base + "three-globe/example/img/earth-water.png").then(pixels),
+    loadImg(base + "three-globe/example/img/earth-topology.png").then(pixels),
   ]);
   const [countries, land] = await Promise.all([
     fetch(base + "world-atlas/countries-50m.json").then(r => r.json()),
     fetch(base + "world-atlas/land-50m.json").then(r => r.json()),
   ]);
+  ctx.setTransform(S, 0, 0, S, 0, 0); background();
+  ctx.setTransform(1, 0, 0, 1, 0, 0); globeRaster(tex, water, topo);
   ctx.setTransform(S, 0, 0, S, 0, 0);
-  background();
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  globeRaster(tex, water);
-  ctx.setTransform(S, 0, 0, S, 0, 0);
-  borders(countries, land);
-  rim();
-  arcs();
-  originCross();
-  text();
+  borders(countries, land); rim(); routes(); origin(); text();
   document.title = "done";
 })().catch(e => { document.title = "error: " + e; console.error(e); });
 </script>
