@@ -1,0 +1,9 @@
+{
+  "width": 1280,
+  "height": 720,
+  "lon0": 29,
+  "lat0": 34,
+  "scale": 1500,
+  "jerusalem": [35.2137, 31.7683],
+  "jerusalemAt": [590, 362]
+}

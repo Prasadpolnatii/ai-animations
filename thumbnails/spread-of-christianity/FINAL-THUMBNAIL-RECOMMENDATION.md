@@ -149,3 +149,38 @@ I made all three, so treat these as an informed hypothesis, not evidence. The sc
 - **Concepts B and C** use AI-generated scene art (`art/first-120-scene.jpg`, `art/rome-army-scene.jpg`), made with Gemini image generation through Composio. Grading and typography are in `src/compose.html`. Reproduce with `node src/render.js first-120 "concept=B" compose.html` (use `rome-had-the-army` and `concept=C` for C).
 - **Generation cost:** 5 images for **$0.17** total on the Composio wallet. Higgsfield had no credits and ElevenLabs had too few. The instant generator only produces 1024×1024 squares, so B and C are built from square art: cropped (C) or widened with a blurred extension (B). If you redo them at higher resolution, generate natively at 16:9 with the people in the middle band and dark space where the headline goes.
 - **Before publishing:** zoom into B and C at full size and check hands, faces and armour for AI artefacts. I saw none that would show at thumbnail size, but you know your audience's eye.
+
+---
+
+## 9. Concept D: "CHRISTIANITY · AD 30 → TODAY" (added 6 Dec 2026)
+
+![D](output/christianity-ad30-today-1280x720.jpg)
+
+| File | What it is |
+|---|---|
+| `output/christianity-ad30-today-1280x720.jpg` | Upload-ready thumbnail (243 KB) |
+| `output/christianity-ad30-today-2560x1440.png` | Same design at 2× |
+| `output/christianity-ad30-today-reveal.mp4` | A 7-second animated reveal. The map pulls back from Judaea, the routes draw, the portrait and title come in. Usable as a Short, a community post or an end-screen. |
+
+- **Structure:** your GPT portrait on the right. Behind it is a lit map of the Roman Mediterranean, from Rome to Mesopotamia. The headline sits bottom-left, clear of the timestamp.
+- **Highlight:** Judaea and Galilee glow gold, outlined as they were around AD 30, not as modern borders. Jerusalem is marked with ripples and a label.
+- **Routes:** gold routes run from Jerusalem through Antioch, Asia Minor and Corinth to Rome; through Alexandria along North Africa to Carthage; east to Edessa; and north to Constantinople. These are the main directions of the early spread, illustrative and not a precise data map.
+- **Production:** built in Remotion (`remotion/`, see its README). The map raster and coastlines share one orthographic projection. The text, dates and place label are editable props.
+- **Mobile check:** at 360 px the face, the map, the Jerusalem glow and both text lines read. At 168 px "CHRISTIANITY", "AD 30 → TODAY" and the face read, and the map reads as "a map of the Mediterranean". The timestamp covers only the tunic.
+
+**Honest assessment (my own scoring, same scale as section 5; a hypothesis, not evidence):**
+
+| First glance (15) | Curiosity (15) | Clarity (15) | Mobile (10) | Emotion (10) | Story (10) | Title fit (10) | Accuracy (5) | Brand (5) | Audience (5) | **Total** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 13 | 9 | 12 | 9 | 8 | 9 | 7 | 3 | 5 | 5 | **80** |
+
+- **Strengths:**
+  - It is the only concept with a human face *and* the map, so it signals both "story" and "4K Map".
+  - The warm face against the navy and gold map gives the strongest first-glance contrast of the four.
+- **Weaknesses:**
+  - "AD 30 → TODAY" states the scope rather than opening a question, so the curiosity gap is smaller than in C.
+  - "CHRISTIANITY" repeats the first word of the proposed title. With D, *From One Room in Jerusalem to 2.3 Billion People | 4K Map* avoids the repetition. Test that title later, not during a thumbnail test.
+  - The layout is close to the competitor's "CHRISTIANITY 30 AD – 2027 AD", so in the same feed it may read as "another one of those". The lit map and the route lines are what set it apart.
+- **Accuracy note:** no one knows what Jesus looked like. The portrait is an artistic depiction, Levantine in appearance, with no halo and with period-plausible wool and linen. Keep it as one.
+
+**Where it fits:** D scores within a point of A and C, which is inside the margin of my judgement. If you test it, use it in place of **B**, which has the biggest mismatch with a map-led video, so the next test is **A (uploaded first), C and D**. As before, wait until the current test has finished, and let watch time share decide.
