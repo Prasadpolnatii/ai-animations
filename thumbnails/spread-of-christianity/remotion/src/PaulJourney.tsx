@@ -19,7 +19,7 @@ export const PaulJourney: React.FC<z.infer<typeof paulJourneySchema>> = ({ line1
     <AbsoluteFill style={{ backgroundColor: "#06101f" }}>
       <Img src={staticFile("paul-journey.jpg")} style={{ width: 1280, height: 720, objectFit: "cover" }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 56% 36% at 24% 14%, rgba(3,8,24,0.6) 0%, rgba(3,8,24,0.32) 58%, rgba(3,8,24,0) 100%)" }} />
-      <div style={{ position: "absolute", left: 42, top: 16, fontFamily: "Montserrat", fontWeight: 900, lineHeight: 0.92 }}>
+      <div style={{ position: "absolute", left: 72, top: 16, fontFamily: "Montserrat", fontWeight: 900, lineHeight: 0.92 }}>
         <div style={{
           fontSize: 86, letterSpacing: 2, color: "#ffffff",
           WebkitTextStroke: `11px ${keyline}`, paintOrder: "stroke fill",
@@ -42,7 +42,7 @@ export const PaulJourney: React.FC<z.infer<typeof paulJourneySchema>> = ({ line1
       </div>
       {badge ? (
         <div style={{
-          position: "absolute", bottom: 150, right: 28, padding: "8px 18px 6px", borderRadius: 12,
+          position: "absolute", top: 24, right: 26, padding: "8px 18px 6px", borderRadius: 12,
           background: "linear-gradient(180deg, #0d1a3a 0%, #050b1c 100%)", border: "4px solid #ffc844",
           boxShadow: "0 8px 24px rgba(0,0,0,0.75), 0 0 28px rgba(255,190,60,0.45)",
           fontFamily: "Montserrat", fontWeight: 900, fontSize: 58, lineHeight: 1, letterSpacing: 1, color: "#ffffff",
