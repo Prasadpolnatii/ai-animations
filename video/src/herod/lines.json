@@ -1,0 +1,135 @@
+[
+ {
+  "i": 0,
+  "who": "N",
+  "text": "This king executed three of his own sons.",
+  "start_ms": 0,
+  "end_ms": 2288
+ },
+ {
+  "i": 1,
+  "who": "N",
+  "text": "And he was terrified of a baby.",
+  "start_ms": 2438,
+  "end_ms": 3764
+ },
+ {
+  "i": 2,
+  "who": "N",
+  "text": "Herod the Great. Rome's king of Judea.",
+  "start_ms": 4114,
+  "end_ms": 6170
+ },
+ {
+  "i": 3,
+  "who": "N",
+  "text": "He killed his own wife. Then two sons. Then a third, five days before he died.",
+  "start_ms": 6420,
+  "end_ms": 10689
+ },
+ {
+  "i": 4,
+  "who": "N",
+  "text": "Even Caesar Augustus reportedly joked:",
+  "start_ms": 10989,
+  "end_ms": 12957
+ },
+ {
+  "i": 5,
+  "who": "AUGUSTUS",
+  "text": "I'd rather be Herod's pig than his son.",
+  "start_ms": 13107,
+  "end_ms": 15020
+ },
+ {
+  "i": 6,
+  "who": "N",
+  "text": "Herod didn't eat pork.",
+  "start_ms": 15270,
+  "end_ms": 16465
+ },
+ {
+  "i": 7,
+  "who": "N",
+  "text": "Then wise men arrive, asking: where is the one born king of the Jews?",
+  "start_ms": 16865,
+  "end_ms": 20272
+ },
+ {
+  "i": 8,
+  "who": "N",
+  "text": "His scholars point to one town.",
+  "start_ms": 20522,
+  "end_ms": 22118
+ },
+ {
+  "i": 9,
+  "who": "N",
+  "text": "Bethlehem.",
+  "start_ms": 22318,
+  "end_ms": 22933
+ },
+ {
+  "i": 10,
+  "who": "N",
+  "text": "Five kilometers from his fortress.",
+  "start_ms": 23183,
+  "end_ms": 25217
+ },
+ {
+  "i": 11,
+  "who": "N",
+  "text": "He sends soldiers to Bethlehem, targeting every boy two years and under.",
+  "start_ms": 25517,
+  "end_ms": 29136
+ },
+ {
+  "i": 12,
+  "who": "N",
+  "text": "But Joseph had already left.",
+  "start_ms": 29436,
+  "end_ms": 30727
+ },
+ {
+  "i": 13,
+  "who": "N",
+  "text": "By night.",
+  "start_ms": 30877,
+  "end_ms": 31367
+ },
+ {
+  "i": 14,
+  "who": "N",
+  "text": "For Egypt.",
+  "start_ms": 31467,
+  "end_ms": 32055
+ },
+ {
+  "i": 15,
+  "who": "N",
+  "text": "Herod died soon after.",
+  "start_ms": 32355,
+  "end_ms": 33495
+ },
+ {
+  "i": 16,
+  "who": "N",
+  "text": "He built a mountain so the world would never forget his name.",
+  "start_ms": 33895,
+  "end_ms": 36740
+ },
+ {
+  "i": 17,
+  "who": "N",
+  "text": "Today, most people know it for one reason.",
+  "start_ms": 37040,
+  "end_ms": 39306
+ },
+ {
+  "i": 18,
+  "who": "N",
+  "text": "A baby born five kilometers away.",
+  "start_ms": 39706,
+  "end_ms": 41506
+ }
+]

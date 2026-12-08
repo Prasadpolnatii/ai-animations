@@ -143,14 +143,14 @@ const SFX: [string, number, number][] = [
 ];
 
 /** Stands a character/prop upright on the map point; on a tilted map it shrinks with distance (perspective). */
-const Place: React.FC<{cam: Cam; at: LL; children: React.ReactNode; dx?: number; dy?: number}> = ({cam, at: ll, children, dx = 0, dy = 0}) => {
+export const Place: React.FC<{cam: Cam; at: LL; children: React.ReactNode; dx?: number; dy?: number}> = ({cam, at: ll, children, dx = 0, dy = 0}) => {
 	const p = project(ll[0], ll[1], cam);
 	const k = Math.min(1.3, Math.max(0.6, p.s));
 	return <div style={{position: 'absolute', left: p.x + dx * k, top: p.y + dy * k, translate: '-50% -100%', scale: String(k), transformOrigin: '50% 100%'}}>{children}</div>;
 };
 
 /** Region highlight (fill, white border, 3D lift, glow) with its name, as in the reference reels. */
-const Area: React.FC<{cam: Cam; name: keyof typeof REGION_COLOR; frame: number; start: number; end: number; opacity?: number; label?: boolean}> = ({cam, name, frame, start, end, opacity = 0.5, label = true}) => {
+export const Area: React.FC<{cam: Cam; name: keyof typeof REGION_COLOR; frame: number; start: number; end: number; opacity?: number; label?: boolean}> = ({cam, name, frame, start, end, opacity = 0.5, label = true}) => {
 	if (frame < start || frame > end) return null;
 	const q = toScreen(REGION_LABEL_AT[name][0], REGION_LABEL_AT[name][1], cam);
 	return (
@@ -181,7 +181,7 @@ const Area: React.FC<{cam: Cam; name: keyof typeof REGION_COLOR; frame: number; 
 };
 
 /** Small gold pill, e.g. "c. 700 BC" or "HOUSE OF DAVID". */
-const Chip: React.FC<{text: string; x: number; y: number; frame: number; start: number; end: number; color?: string}> = ({text, x, y, frame, start, end, color = '#ffd35c'}) => {
+export const Chip: React.FC<{text: string; x: number; y: number; frame: number; start: number; end: number; color?: string}> = ({text, x, y, frame, start, end, color = '#ffd35c'}) => {
 	if (frame < start || frame > end) return null;
 	return (
 		<div
@@ -211,7 +211,7 @@ const Chip: React.FC<{text: string; x: number; y: number; frame: number; start: 
 };
 
 /** Quote card (serif), for Micah 5:2 and John 6:35. */
-const Quote: React.FC<{lines: string[]; y: number; frame: number; start: number; end: number; size?: number}> = ({lines, y, frame, start, end, size = 58}) => {
+export const Quote: React.FC<{lines: string[]; y: number; frame: number; start: number; end: number; size?: number}> = ({lines, y, frame, start, end, size = 58}) => {
 	if (frame < start || frame > end) return null;
 	return (
 		<div

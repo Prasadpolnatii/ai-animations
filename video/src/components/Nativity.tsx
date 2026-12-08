@@ -173,11 +173,11 @@ export const RomanRoad: React.FC<{width?: number; style?: React.CSSProperties}> 
  * with a small step bob. Sized like the other cut-outs (standing adult = 1.7 × width). Faces right.
  * Without the PNGs it falls back to `fallback`.
  */
-export const WalkCycle: React.FC<{frame: number; width?: number; flip?: boolean; fallback?: React.ReactNode}> = ({frame, width = 135, flip, fallback = null}) => {
-	const files = [1, 2, 3, 4, 5].map((i) => castFile(`walk_${i}`));
+export const WalkCycle: React.FC<{frame: number; width?: number; flip?: boolean; prefix?: string; fallback?: React.ReactNode}> = ({frame, width = 135, flip, prefix = 'walk', fallback = null}) => {
+	const files = [1, 2, 3, 4, 5].map((i) => castFile(`${prefix}_${i}`));
 	if (files.some((f) => !f)) return <>{fallback}</>;
 	const i = Math.floor(frame / 4) % files.length;
-	const dims = (walkManifest as Record<string, number[]>)[`walk_${i + 1}`];
+	const dims = (walkManifest as Record<string, number[]>)[`${prefix}_${i + 1}`];
 	const s = (1.7 * width) / 1000;
 	const bob = Math.abs(Math.sin((frame / 4) * Math.PI)) * 3;
 	return (
@@ -192,5 +192,60 @@ export const WalkCycle: React.FC<{frame: number; width?: number; flip?: boolean;
 				filter: 'drop-shadow(0 8px 8px rgba(0,0,0,.35))',
 			}}
 		/>
+	);
+};
+
+/** Herod's fortress (cast/herodium.png): cone hill with the round fortress on top. `dead` 0..1 drains its colour. */
+export const Fortress: React.FC<{width?: number; dead?: number}> = ({width = 460, dead = 0}) => {
+	const file = castFile('herodium');
+	const filter = `grayscale(${dead}) brightness(${1 - 0.35 * dead}) drop-shadow(0 14px 16px rgba(0,0,0,.55))`;
+	if (file) return <Img src={staticFile(file)} style={{display: 'block', width, height: 'auto', filter}} />;
+	return (
+		<svg width={width} height={width * 0.62} viewBox="0 0 300 186" style={{overflow: 'visible', filter}}>
+			<path d="M10 186 L112 46 L188 46 L290 186 Z" fill="#c9a56e" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+			<path d="M60 186 L118 70 M240 186 L182 70" stroke="rgba(0,0,0,.18)" strokeWidth={6} />
+			<path d="M146 186 L146 60" stroke="#e8d9b8" strokeWidth={8} strokeDasharray="6 6" />
+			<rect x={108} y={22} width={84} height={30} rx={4} fill="#d9c08f" stroke={INK} strokeWidth={4} />
+			<rect x={100} y={8} width={20} height={44} rx={3} fill="#cdb07a" stroke={INK} strokeWidth={4} />
+			<rect x={180} y={14} width={18} height={38} rx={3} fill="#cdb07a" stroke={INK} strokeWidth={4} />
+			<rect x={140} y={-6} width={22} height={58} rx={3} fill="#cdb07a" stroke={INK} strokeWidth={4} />
+		</svg>
+	);
+};
+
+/** The Magi caravan (cast/magi.png), walking to the viewer's left. */
+export const Magi: React.FC<{width?: number}> = ({width = 260}) => {
+	const file = castFile('magi');
+	if (file) return <Img src={staticFile(file)} style={{display: 'block', width, height: 'auto', filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.5))'}} />;
+	return (
+		<svg width={width} height={width * 0.45} viewBox="0 0 260 117" style={{overflow: 'visible', filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.5))'}}>
+			{[0, 80, 160].map((x, i) => (
+				<g key={x} transform={`translate(${x} 0)`}>
+					<path d="M8 70 Q18 40 40 52 Q58 34 70 56 L70 100 M24 70 L22 112 M56 70 L58 112" fill="#b48a52" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+					<path d="M8 70 Q2 56 10 46" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+					<circle cx={42} cy={30} r={11} fill="#e6b48a" stroke={INK} strokeWidth={3} />
+					<path d="M31 24 L42 4 L53 24 Z" fill={['#2f5fb0', '#b8322a', '#d9a520'][i]} stroke={INK} strokeWidth={3} />
+				</g>
+			))}
+		</svg>
+	);
+};
+
+/** A smug pig (cast/pig.png). */
+export const Pig: React.FC<{width?: number}> = ({width = 220}) => {
+	const file = castFile('pig');
+	if (file) return <Img src={staticFile(file)} style={{display: 'block', width, height: 'auto', filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.45))'}} />;
+	return (
+		<svg width={width} height={width * 0.7} viewBox="0 0 200 140" style={{overflow: 'visible', filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.45))'}}>
+			<ellipse cx={100} cy={78} rx={78} ry={46} fill="#f2a5b3" stroke={INK} strokeWidth={5} />
+			{[50, 80, 120, 150].map((x) => (
+				<rect key={x} x={x - 7} y={110} width={14} height={26} rx={5} fill="#e48f9f" stroke={INK} strokeWidth={4} />
+			))}
+			<circle cx={168} cy={62} r={30} fill="#f2a5b3" stroke={INK} strokeWidth={5} />
+			<ellipse cx={190} cy={70} rx={13} ry={10} fill="#e48f9f" stroke={INK} strokeWidth={4} />
+			<path d="M160 50 L166 52 M176 50 L182 52" stroke={INK} strokeWidth={4} strokeLinecap="round" />
+			<path d="M154 36 L160 18 L172 34 Z" fill="#e48f9f" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+			<path d="M22 70 Q8 60 16 50 Q24 44 18 36" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" />
+		</svg>
 	);
 };

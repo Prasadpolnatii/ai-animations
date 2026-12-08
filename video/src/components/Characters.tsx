@@ -237,6 +237,9 @@ export const Joseph: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (
 export const Mary: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
 	<Character keys={['mary']} {...p} svg={<Chibi robe="#e9dcc0" wrap="#3f6fb0" {...p} />} />
 );
+export const Herod: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
+	<Character keys={['herod']} {...p} svg={<Chibi robe="#7a1f3d" beard="#9a9a92" crown blush={false} {...p} />} />
+);
 export const Micah: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
 	<Character keys={['micah']} {...p} svg={<Chibi robe="#7a5f45" wrap="#9a9a92" beard="#c8c8c0" {...p} />} />
 );
