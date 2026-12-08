@@ -513,7 +513,7 @@ Four of the very first scrolls were bought by an archbishop in Jerusalem, who la
 
 [pause]
 
-[curious] The oldest biblical manuscripts in the world… in the classifieds, next to used equipment.
+[curious] The oldest biblical manuscripts in the world… listed under "Miscellaneous Items for Sale."
 
 [serious] The Israeli archaeologist Yigael Yadin saw it. Working through an American middleman, he bought all four for Israel, for 250,000 dollars.
 
@@ -577,7 +577,7 @@ But not everyone agrees. The inscription doesn't call him "high priest," and the
 ```
 [serious] For centuries, Pontius Pilate was known only from writings — the Gospels, and a few ancient historians. No physical trace.
 
-Then, in 1961, an Italian team excavating the Roman theatre at Caesarea, on Israel's coast, turned over a limestone block. It had been reused in a later rebuilding — as a step. Feet had walked across it for centuries.
+Then, in 1961, an Italian team excavating the Roman theatre at Caesarea, on Israel's coast, turned over a limestone block. It had been reused in a later rebuilding — as a step.
 
 On the underside, in Latin, part of a dedication. Pilate had put up a building in honour of the emperor Tiberius. And the inscription calls him…
 
