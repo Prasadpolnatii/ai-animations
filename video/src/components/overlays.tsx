@@ -14,6 +14,7 @@ import { clamp, easeOut, Kicker, Tag } from "./primitives";
 import { SOURCE_VOICE, VOICE, VoiceBadge } from "./VoiceBadge";
 
 const S = (s: number) => sec2f(s);
+const CARD_S = 4.2; // chapter title card length (s); +0.8 s when it carries an act line
 
 /* ------------------------------------------------------------------ Evidence Meter */
 
@@ -103,18 +104,22 @@ const MeterVerdict: React.FC<{ g: MeterGroup; frame: number }> = ({ g, frame }) 
               <div style={{ fontFamily: F.sans, fontSize: 24, color: C.inkDim, marginBottom: 6 }}>{m.label}</div>
             ) : null}
             <Gauge rating={m.rating} settleF={settleF} frame={frame} width={588} />
+            {/* crisp status label under the bar: the verdict reads at a glance */}
             <div
               style={{
-                fontFamily: F.serif,
+                fontFamily: F.sans,
                 fontWeight: 600,
-                fontSize: m.label ? 44 : 58,
+                fontSize: m.label ? 30 : 36,
+                letterSpacing: m.label ? 3.6 : 4.4,
+                textTransform: "uppercase",
                 color: RATING[m.rating].color,
-                marginTop: 10,
+                marginTop: 14,
                 opacity: wordIn,
                 translate: `0px ${(1 - wordIn) * 10}px`,
+                textShadow: `0 0 18px ${RATING[m.rating].color}55`,
               }}
             >
-              {RATING[m.rating].word}
+              {RATING[m.rating].status}
             </div>
           </div>
         );
@@ -171,11 +176,18 @@ export const EvidenceMeterOverlay: React.FC = () => {
 
 /* ------------------------------------------------------------------ Scripture callouts */
 
+// A scripture card never sits on top of a chapter title card: it waits for the card to clear.
+const scriptureCues = timeline.scripture.map((s) => {
+  const ch = timeline.chapters.find((c) => c.id === s.section)!;
+  const cardEnd = ch.frame + S(CARD_S + (CHAPTER_META[ch.id].act ? 0.8 : 0));
+  return { ...s, inF: Math.max(s.start.frame, ch.id === "intro" ? 0 : cardEnd) };
+});
+
 export const ScriptureOverlay: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = timeline.scripture.find((x) => frame >= x.start.frame - 4 && frame <= x.end.frame + 12);
+  const s = scriptureCues.find((x) => frame >= x.inF - 4 && frame <= x.end.frame + 12);
   if (!s) return null;
-  const a = interpolate(frame, [s.start.frame - 4, s.start.frame + 10], [0, 1], { ...clamp, easing: easeOut });
+  const a = interpolate(frame, [s.inF - 4, s.inF + 10], [0, 1], { ...clamp, easing: easeOut });
   const b = interpolate(frame, [s.end.frame, s.end.frame + 12], [1, 0], clamp);
   const long = (s.text?.length ?? 0) > 150;
   return (
@@ -193,7 +205,7 @@ export const ScriptureOverlay: React.FC = () => {
         boxShadow: "0 30px 80px rgba(0,0,0,0.55)",
       }}
     >
-      <Kicker size={22}>{s.text ? `${s.ref} · KJV` : "Scripture · KJV"}</Kicker>
+      <Kicker size={22}>{s.text ? `${s.text_ref ?? s.ref} · KJV` : "Scripture · KJV"}</Kicker>
       {s.text ? (
         <div
           style={{
@@ -319,7 +331,6 @@ export const QuoteOverlay: React.FC = () => {
 
 /* ------------------------------------------------------------------ Chapter title cards + running tag */
 
-const CARD_S = 4.2;
 
 export const ChapterOverlay: React.FC = () => {
   const frame = useCurrentFrame();

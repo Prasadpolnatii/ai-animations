@@ -9,12 +9,30 @@ import { ColdOpen } from "./scenes/ColdOpen";
 import { Intro } from "./scenes/Intro";
 import { Ch01Mesha } from "./scenes/Ch01Mesha";
 import { PendingChapter } from "./scenes/PendingChapter";
+import { Ch02BlackObelisk, Ch03TelDan } from "./scenes/act1";
+import { Ch04Hezekiah, Ch05Lachish, Ch06Prism } from "./scenes/act2";
+import { Ch07KetefHinnom, Ch08Chronicle, Ch09Jehoiachin, Ch10Cyrus } from "./scenes/act3";
+import { Ch11Scrolls, Ch12Caiaphas, Ch13Pilate, Ch14Yehohanan, Outro } from "./scenes/act4";
 import { TitleCard } from "./scenes/TitleCard";
 
 const SCENES: Record<string, React.FC> = {
   cold_open: ColdOpen,
   intro: Intro,
   ch01_mesha: Ch01Mesha,
+  ch02_black_obelisk: Ch02BlackObelisk,
+  ch03_tel_dan: Ch03TelDan,
+  ch04_hezekiah: Ch04Hezekiah,
+  ch05_lachish_reliefs: Ch05Lachish,
+  ch06_sennacherib_prism: Ch06Prism,
+  ch07_ketef_hinnom: Ch07KetefHinnom,
+  ch08_babylon_chronicle: Ch08Chronicle,
+  ch09_jehoiachin: Ch09Jehoiachin,
+  ch10_cyrus: Ch10Cyrus,
+  ch11_dead_sea_scrolls: Ch11Scrolls,
+  ch12_caiaphas: Ch12Caiaphas,
+  ch13_pilate: Ch13Pilate,
+  ch14_yehohanan: Ch14Yehohanan,
+  outro: Outro,
 };
 
 // Each chapter keeps rendering 30 frames past its end so the next chapter can dissolve over it.

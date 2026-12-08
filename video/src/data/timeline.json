@@ -482,7 +482,9 @@
     "t": 196.74,
     "tc": "03:16.740",
     "frame": 5902
-   }
+   },
+   "text_ref": "1 Kings 16:24",
+   "text": "And he bought the hill Samaria of Shemer for two talents of silver, and built on the hill, and called the name of the city which he built, after the name of Shemer, owner of the hill, Samaria."
   },
   {
    "section": "ch02_black_obelisk",
@@ -525,7 +527,9 @@
     "t": 494.514,
     "tc": "08:14.514",
     "frame": 14835
-   }
+   },
+   "text_ref": "2 Kings 9:24",
+   "text": "And Jehu drew a bow with his full strength, and smote Jehoram between his arms, and the arrow went out at his heart, and he sunk down in his chariot."
   },
   {
    "section": "ch04_hezekiah",
@@ -599,7 +603,9 @@
     "t": 866.064,
     "tc": "14:26.064",
     "frame": 25982
-   }
+   },
+   "text_ref": "2 Kings 18:14",
+   "text": "And the king of Assyria appointed unto Hezekiah king of Judah three hundred talents of silver and thirty talents of gold."
   },
   {
    "section": "ch06_sennacherib_prism",
@@ -613,7 +619,9 @@
     "t": 894.624,
     "tc": "14:54.624",
     "frame": 26839
-   }
+   },
+   "text_ref": "2 Kings 19:37",
+   "text": "Adrammelech and Sharezer his sons smote him with the sword: and they escaped into the land of Armenia. And Esarhaddon his son reigned in his stead."
   },
   {
    "section": "ch07_ketef_hinnom",
@@ -627,7 +635,9 @@
     "t": 966.904,
     "tc": "16:06.904",
     "frame": 29007
-   }
+   },
+   "text_ref": "Numbers 6:24–26",
+   "text": "The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace."
   },
   {
    "section": "ch08_babylon_chronicle",
@@ -642,7 +652,8 @@
     "tc": "17:21.174",
     "frame": 31235
    },
-   "text": "A king of his own choice."
+   "text_ref": "2 Kings 24:17",
+   "text": "And the king of Babylon made Mattaniah his father's brother king in his stead, and changed his name to Zedekiah."
   },
   {
    "section": "ch08_babylon_chronicle",
@@ -701,7 +712,9 @@
     "t": 1296.044,
     "tc": "21:36.044",
     "frame": 38881
-   }
+   },
+   "text_ref": "Isaiah 45:1",
+   "text": "Thus saith the LORD to his anointed, to Cyrus, whose right hand I have holden, to subdue nations before him."
   },
   {
    "section": "ch11_dead_sea_scrolls",
@@ -715,7 +728,9 @@
     "t": 1426.644,
     "tc": "23:46.644",
     "frame": 42799
-   }
+   },
+   "text_ref": "Isaiah 53:5",
+   "text": "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed."
   },
   {
    "section": "ch11_dead_sea_scrolls",
@@ -729,7 +744,9 @@
     "t": 1434.764,
     "tc": "23:54.764",
     "frame": 43043
-   }
+   },
+   "text_ref": "Luke 4:17",
+   "text": "And there was delivered unto him the book of the prophet Esaias."
   },
   {
    "section": "ch12_caiaphas",
@@ -744,7 +761,8 @@
     "tc": "24:21.084",
     "frame": 43833
    },
-   "text": "Joseph, who was called Caiaphas"
+   "text_ref": "Matthew 26:57",
+   "text": "And they that had laid hold on Jesus led him away to Caiaphas the high priest, where the scribes and the elders were assembled."
   },
   {
    "section": "ch13_pilate",

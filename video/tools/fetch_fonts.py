@@ -9,8 +9,9 @@ FAMILIES = [
     "IBM+Plex+Sans:wght@400;500;600",
     "IBM+Plex+Mono:wght@400;500",
     "Noto+Sans+Phoenician",
+    "Noto+Serif+Hebrew:wght@500",
 ]
-KEEP = {"latin", "latin-ext", "phoenician"}
+KEEP = {"latin", "latin-ext", "phoenician", "hebrew"}
 os.makedirs("public/fonts", exist_ok=True)
 faces = []
 for fam in FAMILIES:

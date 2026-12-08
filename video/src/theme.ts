@@ -39,6 +39,7 @@ export const F = {
   sans: "'IBM Plex Sans', Helvetica, Arial, sans-serif",
   mono: "'IBM Plex Mono', monospace",
   phoenician: "'Noto Sans Phoenician', sans-serif",
+  hebrew: "'Noto Serif Hebrew', serif",
 };
 
 // Safe area for 1920x1080
@@ -47,7 +48,7 @@ export const SAFE = { x: 120, y: 100 };
 export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 export const RATING = {
-  green: { color: C.green, word: "Confirmed" },
-  yellow: { color: C.yellow, word: "Solid · one detail debated" },
-  orange: { color: C.orange, word: "Debated" },
+  green: { color: C.green, word: "Confirmed", status: "Green · Confirmed" },
+  yellow: { color: C.yellow, word: "Solid · one detail debated", status: "Yellow · One detail debated" },
+  orange: { color: C.orange, word: "Debated", status: "Orange · Debated" },
 } as const;

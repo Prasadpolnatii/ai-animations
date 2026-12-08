@@ -1,10 +1,11 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { geoMercator, geoPath } from "d3-geo";
 import type { FeatureCollection } from "geojson";
 import geo from "../data/geo/neareast.json";
+import relief from "../data/relief.json";
 import { C, F } from "../theme";
-import { clamp, easeOut } from "./primitives";
+import { clamp, CreditScrim, easeOut } from "./primitives";
 
 // Base projection: the whole Near East window (lon 24–56, lat 20–42) fitted to 1920x1080 at zoom 1.
 const layers = geo as unknown as Record<"land" | "countries" | "lakes" | "rivers", FeatureCollection>;
@@ -35,6 +36,7 @@ export type MapLabel = {
   dy?: number;
 };
 export type MapGlow = { lon: number; lat: number; r: number; color: string; inF: number; outF?: number };
+export type MapRoute = { pts: Array<[number, number]>; inF: number; dur?: number; color?: string };
 
 const cameraAt = (cams: Cam[], f: number) => {
   if (f <= cams[0].f) return cams[0];
@@ -54,11 +56,12 @@ const cameraAt = (cams: Cam[], f: number) => {
   return cams[cams.length - 1];
 };
 
-export const MapView: React.FC<{ cams: Cam[]; labels?: MapLabel[]; glows?: MapGlow[]; caption?: string }> = ({
+export const MapView: React.FC<{ cams: Cam[]; labels?: MapLabel[]; glows?: MapGlow[]; routes?: MapRoute[]; caption?: string }> = ({
   cams,
   labels = [],
   glows = [],
-  caption = "Map: Natural Earth (public domain) · modern borders dashed",
+  routes = [],
+  caption = "Map: Natural Earth relief & vectors (public domain) · modern borders dashed",
 }) => {
   const frame = useCurrentFrame();
   const cam = cameraAt(cams, frame);
@@ -74,10 +77,12 @@ export const MapView: React.FC<{ cams: Cam[]; labels?: MapLabel[]; glows?: MapGl
       outF === undefined ? 1 : interpolate(frame, [outF, outF + 12], [1, 0], clamp),
     );
   return (
-    <AbsoluteFill style={{ background: "#0a1013" }}>
+    <AbsoluteFill style={{ background: "#090f12" }}>
       <svg width={1920} height={1080}>
         <g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}>
-          <path d={P.land} fill="#1d1a15" stroke="rgba(237,230,216,0.28)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
+          {/* Natural Earth I shaded relief (public domain), reprojected to this exact projection by tools/make_relief.py */}
+          <image href={staticFile("map/relief.jpg")} x={relief.x} y={relief.y} width={relief.width} height={relief.height} preserveAspectRatio="none" />
+          <path d={P.land} fill="none" stroke="rgba(237,230,216,0.32)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
           <path d={P.borders} fill="none" stroke="rgba(237,230,216,0.17)" strokeWidth={1} strokeDasharray="5 5" vectorEffect="non-scaling-stroke" />
           <path d={P.rivers} fill="none" stroke="#3b6673" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
           <path d={P.lakes} fill="#1b323a" stroke="rgba(143,179,196,0.55)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
@@ -98,6 +103,16 @@ export const MapView: React.FC<{ cams: Cam[]; labels?: MapLabel[]; glows?: MapGl
             </g>
           );
         })}
+        {routes.map((r, i) => {
+          const d = r.pts.map((p, k) => `${k ? "L" : "M"}${toScreen(p[0], p[1]).join(" ")}`).join(" ");
+          const prog = interpolate(frame, [r.inF, r.inF + (r.dur ?? 60)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+          return (
+            <g key={`r${i}`} opacity={prog > 0 ? 1 : 0}>
+              <path d={d} fill="none" stroke="rgba(0,0,0,0.6)" strokeWidth={7} pathLength={1} strokeDasharray={`${prog} 1`} strokeLinecap="round" />
+              <path d={d} fill="none" stroke={r.color ?? C.brass} strokeWidth={3.5} pathLength={1} strokeDasharray={`${prog} 1`} strokeLinecap="round" />
+            </g>
+          );
+        })}
       </svg>
       {labels.map((l, i) => {
         const [x, y] = toScreen(l.lon, l.lat);
@@ -106,11 +121,11 @@ export const MapView: React.FC<{ cams: Cam[]; labels?: MapLabel[]; glows?: MapGl
         const isCity = l.kind === "city";
         const style: React.CSSProperties =
           l.kind === "region"
-            ? { fontFamily: F.serif, fontWeight: 600, fontSize: 46, letterSpacing: 14, color: C.brass, textTransform: "uppercase" }
+            ? { fontFamily: F.serif, fontWeight: 600, fontSize: 46, letterSpacing: 14, color: C.brass, textTransform: "uppercase", textShadow: "0 2px 10px rgba(0,0,0,0.95)" }
             : l.kind === "water"
-              ? { fontFamily: F.serifItalic, fontStyle: "italic", fontSize: 34, color: "#9cc0cc" }
+              ? { fontFamily: F.serifItalic, fontStyle: "italic", fontSize: 34, color: "#9cc0cc", textShadow: "0 2px 8px rgba(0,0,0,0.95)" }
               : l.kind === "modern"
-                ? { fontFamily: F.sans, fontWeight: 500, fontSize: 22, letterSpacing: 4, color: "rgba(237,230,216,0.45)", textTransform: "uppercase" }
+                ? { fontFamily: F.sans, fontWeight: 500, fontSize: 22, letterSpacing: 4, color: "rgba(237,230,216,0.55)", textTransform: "uppercase", textShadow: "0 1px 6px rgba(0,0,0,0.95)" }
                 : { fontFamily: F.sans, fontWeight: 600, fontSize: 30, color: C.ink };
         return (
           <div key={i} style={{ position: "absolute", left: x, top: y, opacity: o }}>
@@ -140,7 +155,8 @@ export const MapView: React.FC<{ cams: Cam[]; labels?: MapLabel[]; glows?: MapGl
           </div>
         );
       })}
-      <div style={{ position: "absolute", right: 40, bottom: 34, fontFamily: F.sans, fontSize: 18, color: "rgba(237,230,216,0.5)" }}>{caption}</div>
+      <CreditScrim />
+      <div style={{ position: "absolute", right: 40, bottom: 34, fontFamily: F.sans, fontSize: 19, color: "rgba(237,230,216,0.8)" }}>{caption}</div>
     </AbsoluteFill>
   );
 };
@@ -155,3 +171,21 @@ export const PLACES = {
   israel: [35.3, 32.55],
   judah: [34.98, 31.55],
 } as const;
+
+export const P2 = {
+  samaria: [35.195, 32.276],
+  jerusalem: [35.235, 31.778],
+  nimrud: [43.33, 36.1],
+  nineveh: [43.152, 36.359],
+  damascus: [36.291, 33.513],
+  dan: [35.652, 33.249],
+  hermon: [35.857, 33.416],
+  galilee: [35.59, 32.82],
+  lachish: [34.849, 31.565],
+  azekah: [34.937, 31.701],
+  babylon: [44.421, 32.536],
+  qumran: [35.459, 31.741],
+  caesarea: [34.892, 32.5],
+  delphi: [22.501, 38.482],
+  corinth: [22.933, 37.906],
+} as const satisfies Record<string, readonly [number, number]>;

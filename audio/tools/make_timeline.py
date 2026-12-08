@@ -67,6 +67,20 @@ for i in range(len(toks) - 1):
             m["kind"] = "verdict"
         meters.append(m)
 
+# KJV text for cards where the narration's own quote isn't KJV or is missing. (verse shown, text)
+KJV = {
+    "1 Kings 16:23–24": ("1 Kings 16:24", "And he bought the hill Samaria of Shemer for two talents of silver, and built on the hill, and called the name of the city which he built, after the name of Shemer, owner of the hill, Samaria."),
+    "2 Kings 9:24, 27": ("2 Kings 9:24", "And Jehu drew a bow with his full strength, and smote Jehoram between his arms, and the arrow went out at his heart, and he sunk down in his chariot."),
+    "2 Kings 18:14": ("2 Kings 18:14", "And the king of Assyria appointed unto Hezekiah king of Judah three hundred talents of silver and thirty talents of gold."),
+    "2 Kings 19:37": ("2 Kings 19:37", "…Adrammelech and Sharezer his sons smote him with the sword: and they escaped into the land of Armenia. And Esarhaddon his son reigned in his stead."),
+    "Numbers 6:24–26": ("Numbers 6:24–26", "The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace."),
+    "2 Kings 24:10–17": ("2 Kings 24:17", "And the king of Babylon made Mattaniah his father's brother king in his stead, and changed his name to Zedekiah."),
+    "Isaiah 45:1": ("Isaiah 45:1", "Thus saith the LORD to his anointed, to Cyrus, whose right hand I have holden, to subdue nations before him."),
+    "Isaiah 53:5": ("Isaiah 53:5", "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed."),
+    "Luke 4:16–21": ("Luke 4:17", "And there was delivered unto him the book of the prophet Esaias."),
+    "Matthew 26:57 · John 18:13": ("Matthew 26:57", "And they that had laid hold on Jesus led him away to Caiaphas the high priest, where the scribes and the elders were assembled."),
+}
+
 # ---------- scripture callouts (shown from the spoken reference to the end of its paragraph)
 scripture = []
 for sid, phrase, ref in SCRIPTURE:
@@ -82,7 +96,9 @@ for sid, phrase, ref in SCRIPTURE:
     para_text = re.sub(r"\[[^\]]*\]\s*", "", script[i]["text"])
     quoted = [q for q in re.findall(r'["“]([^"”]+)["”]', para_text) if len(q.split()) >= 5]
     item = {"section": sid, "ref": ref, "start": cue(s), "end": cue(e)}
-    if quoted:
+    if ref in KJV:   # exact KJV wording (the narration paraphrases, quotes a non-KJV source, or doesn't quote)
+        item["text_ref"], item["text"] = KJV[ref]
+    elif quoted:
         item["text"] = quoted[0].strip()
     scripture.append(item)
 

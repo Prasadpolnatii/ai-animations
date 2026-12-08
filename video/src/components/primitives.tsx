@@ -66,6 +66,21 @@ const KIND_TAG: Record<string, string> = {
   transcription: "Transcription",
 };
 
+/** Soft dark corner behind credits, so they stay readable on bright stone or sky. */
+export const CreditScrim: React.FC<{ align?: "right" | "left" }> = ({ align = "right" }) => (
+  <div
+    style={{
+      position: "absolute",
+      bottom: 0,
+      [align]: 0,
+      width: 1250,
+      height: 170,
+      pointerEvents: "none",
+      background: `radial-gradient(ellipse 100% 100% at ${align === "right" ? "100%" : "0%"} 100%, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.38) 45%, rgba(0,0,0,0) 78%)`,
+    }}
+  />
+);
+
 /** Small rights + honesty line. Every frame that shows a third-party image carries one. */
 export const CreditLine: React.FC<{ id: string; tag?: string; align?: "right" | "left"; style?: React.CSSProperties }> = ({
   id,
@@ -76,6 +91,8 @@ export const CreditLine: React.FC<{ id: string; tag?: string; align?: "right" | 
   const a = assets[id];
   const t = tag ?? KIND_TAG[a.kind];
   return (
+    <>
+    <CreditScrim align={align} />
     <div
       style={{
         position: "absolute",
@@ -87,7 +104,7 @@ export const CreditLine: React.FC<{ id: string; tag?: string; align?: "right" | 
         fontFamily: F.sans,
         fontSize: 19,
         letterSpacing: 0.3,
-        color: "rgba(237,230,216,0.72)",
+        color: "rgba(237,230,216,0.86)",
         textShadow: "0 1px 3px rgba(0,0,0,0.9)",
         ...style,
       }}
@@ -95,6 +112,7 @@ export const CreditLine: React.FC<{ id: string; tag?: string; align?: "right" | 
       {t ? <Tag>{t}</Tag> : null}
       <span>{a.credit}</span>
     </div>
+    </>
   );
 };
 

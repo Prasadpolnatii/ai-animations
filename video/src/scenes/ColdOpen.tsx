@@ -60,7 +60,7 @@ export const ColdOpen: React.FC = () => {
       </Shot>
 
       <Shot name="Transcription" from={tTorn} to={tExtra}>
-        <Plate id="mesha_schema" box={{ left: 560, top: 60, width: 800, height: 960 }} zoom={[1, 1.06]} imgStyle={{ filter: "drop-shadow(0 30px 50px rgba(0,0,0,0.7)) sepia(0.25)" }} />
+        <Plate id="mesha_schema" box={{ left: 580, top: 50, width: 760, height: 880 }} zoom={[1, 1.06]} imgStyle={{ filter: "drop-shadow(0 30px 50px rgba(0,0,0,0.7)) sepia(0.25)" }} />
       </Shot>
 
       <Shot name="Letters, close" from={tExtra} to={tBecause}>

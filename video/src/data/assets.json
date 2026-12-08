@@ -368,9 +368,9 @@
   "chapters": [
    "ch05_lachish_reliefs"
   ],
-  "caption": "Lachish Reliefs, detail · British Museum",
+  "caption": "Sennacherib's palace relief, Nineveh · British Museum (WA 124947)",
   "kind": "photo",
-  "note": "",
+  "note": "Prisoners relief, not specific to Lachish — never caption it as Lachish.",
   "commons_file": "Lachish Relief, British Museum 13.jpg",
   "commons_page": "https://commons.wikimedia.org/wiki/File:Lachish_Relief,_British_Museum_13.jpg",
   "author": "Mike Peel",
@@ -518,23 +518,39 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "credit": "Daderot · CC0 · Wikimedia Commons"
  },
- "isaiah_scroll": {
-  "src": "img/isaiah_scroll.jpg",
-  "w": 362,
-  "h": 151,
+ "isaiah_pan": {
+  "src": "img/isaiah_pan.jpg",
+  "w": 3600,
+  "h": 2074,
   "chapters": [
-   "intro",
    "ch11_dead_sea_scrolls"
   ],
-  "caption": "Great Isaiah Scroll (1QIsaᵃ) · Israel Museum, Jerusalem",
+  "caption": "Great Isaiah Scroll (1QIsaᵃ), section · Israel Museum, Jerusalem",
   "kind": "photo",
-  "note": "63,744 px panorama: exported as 3 crops (isaiah_scroll_1..3) for a horizontal pan.",
-  "commons_file": "The Great Isaiah Scroll MS A (1QIsa) - Google Art Project.jpg",
-  "commons_page": "https://commons.wikimedia.org/wiki/File:The_Great_Isaiah_Scroll_MS_A_(1QIsa)_-_Google_Art_Project.jpg",
+  "note": "2560 px section, for the horizontal pan.",
+  "commons_file": "The Great Isaiah Scroll MS A (1QIsa) - Google Art Project-x4-y0.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:The_Great_Isaiah_Scroll_MS_A_(1QIsa)_-_Google_Art_Project-x4-y0.jpg",
   "author": "Israel Museum / Google Art Project",
   "license": "Public domain",
   "license_url": "",
   "credit": "Israel Museum / Google Art Project · Public domain · Wikimedia Commons"
+ },
+ "isaiah_53": {
+  "src": "img/isaiah_53.jpg",
+  "w": 2040,
+  "h": 2319,
+  "chapters": [
+   "ch11_dead_sea_scrolls"
+  ],
+  "caption": "Great Isaiah Scroll, the columns of Isaiah 53 · Israel Museum, Jerusalem",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Great Isaiah Scroll Ch53.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Great_Isaiah_Scroll_Ch53.jpg",
+  "author": "Ardon Bar Hama",
+  "license": "Public domain",
+  "license_url": "",
+  "credit": "Ardon Bar Hama · Public domain · Wikimedia Commons"
  },
  "qumran_cave": {
   "src": "img/qumran_cave.jpg",
@@ -578,9 +594,9 @@
    "intro",
    "ch13_pilate"
   ],
-  "caption": "Pilate Stone · Caesarea Maritima",
+  "caption": "Pilate Stone · Israel Museum, Jerusalem (from Caesarea Maritima)",
   "kind": "photo",
-  "note": "CHECK before Ch13: original (Israel Museum) or the replica on site at Caesarea? Add the Replica tag if so.",
+  "note": "Confirmed: the original, Israel Museum.",
   "commons_file": "Pontius Pilate Inscription.JPG",
   "commons_page": "https://commons.wikimedia.org/wiki/File:Pontius_Pilate_Inscription.JPG",
   "author": "BRBurton",
@@ -614,8 +630,8 @@
    "ch14_yehohanan"
   ],
   "caption": "Heel bone with crucifixion nail · Giv'at ha-Mivtar · Israel Museum",
-  "kind": "photo",
-  "note": "CHECK: the Israel Museum displays a replica; add the Replica tag once confirmed.",
+  "kind": "replica",
+  "note": "Confirmed: replica on display at the Israel Museum — keep the Replica tag.",
   "commons_file": "Nail & Heel Bone Only Known Evidence of Crucifixion, Jerusalem, 1st C. AD (29347803498).jpg",
   "commons_page": "https://commons.wikimedia.org/wiki/File:Nail_%26_Heel_Bone_Only_Known_Evidence_of_Crucifixion,_Jerusalem,_1st_C._AD_(29347803498).jpg",
   "author": "Gary Todd from Xinzheng, China",

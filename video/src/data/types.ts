@@ -13,7 +13,7 @@ export type MeterCue = Cue & {
   legend?: Array<Cue & { rating: Rating; text: string }>;
 };
 
-export type ScriptureCue = { section: string; ref: string; text?: string; start: Cue; end: Cue };
+export type ScriptureCue = { section: string; ref: string; text?: string; text_ref?: string; start: Cue; end: Cue };
 
 export type QuoteCue = {
   section: string;

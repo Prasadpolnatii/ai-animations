@@ -26,7 +26,7 @@ words.forEach((w, i) => {
  * `nth` picks a later occurrence; `edge: "end"` returns the end of the last word.
  * Throws at bundle time if the phrase isn't in the script, so a typo can't silently mis-cue.
  */
-export function at(section: string, phrase: string, opts: { nth?: number; edge?: "start" | "end" } = {}): number {
+export function at(section: string, phrase: string, opts: { nth?: number; edge?: "start" | "end"; token?: number } = {}): number {
   const sec = bySection.get(section);
   if (!sec) throw new Error(`No words for section ${section}`);
   const toks = tokenize(phrase);
@@ -34,6 +34,7 @@ export function at(section: string, phrase: string, opts: { nth?: number; edge?:
   for (let i = 0; i + toks.length <= sec.list.length; i++) {
     if (toks.every((t, k) => sec.list[i + k].w === t)) {
       if (seen++ === (opts.nth ?? 0)) {
+        if (opts.token !== undefined) return sec.list[i + opts.token].t0;
         return opts.edge === "end" ? sec.list[i + toks.length - 1].t1 : sec.list[i].t0;
       }
     }

@@ -59,7 +59,8 @@ A = {
     "lachish_relief_a": ("Lachish Relief, British Museum 3.jpg", ["ch05_lachish_reliefs"],
                          "Lachish Reliefs · Sennacherib's palace, Nineveh · British Museum", "photo", ""),
     "lachish_relief_b": ("Lachish Relief, British Museum 13.jpg", ["ch05_lachish_reliefs"],
-                         "Lachish Reliefs, detail · British Museum", "photo", ""),
+                         "Sennacherib's palace relief, Nineveh · British Museum (WA 124947)", "photo",
+                         "Prisoners relief, not specific to Lachish — never caption it as Lachish."),
     "lachish_ramp": ("Tel Lachish siege ramp.jpg", ["ch05_lachish_reliefs"], "Tel Lachish · the Assyrian siege ramp", "photo", ""),
     "taylor_prism": ("Taylor Prism-2.jpg", ["intro", "ch06_sennacherib_prism"],
                      "Taylor Prism · annals of Sennacherib · British Museum", "photo", ""),
@@ -76,18 +77,19 @@ A = {
                "Ishtar Gate, reconstructed · Pergamon Museum, Berlin", "photo", ""),
     "cyrus": ("Cyrus Cylinder, Babylon, Iraq, mid 500s BC, cuneiform on clay - British Museum - DSC01316.jpg", ["intro", "ch10_cyrus"],
               "Cyrus Cylinder · after 539 BC · British Museum", "photo", ""),
-    "isaiah_scroll": ("The Great Isaiah Scroll MS A (1QIsa) - Google Art Project.jpg", ["intro", "ch11_dead_sea_scrolls"],
-                      "Great Isaiah Scroll (1QIsaᵃ) · Israel Museum, Jerusalem", "photo",
-                      "63,744 px panorama: exported as 3 crops (isaiah_scroll_1..3) for a horizontal pan."),
+    "isaiah_pan": ("The Great Isaiah Scroll MS A (1QIsa) - Google Art Project-x4-y0.jpg", ["ch11_dead_sea_scrolls"],
+                   "Great Isaiah Scroll (1QIsaᵃ), section · Israel Museum, Jerusalem", "photo", "2560 px section, for the horizontal pan."),
+    "isaiah_53": ("Great Isaiah Scroll Ch53.jpg", ["ch11_dead_sea_scrolls"],
+                  "Great Isaiah Scroll, the columns of Isaiah 53 · Israel Museum, Jerusalem", "photo", ""),
     "qumran_cave": ("Cave in Qumran historical place bible scrolls.jpg", ["ch11_dead_sea_scrolls"], "Qumran caves", "photo", ""),
     "caiaphas": ("Limestone Ossuary of \"Joseph Son of Caiaphas\" Jerusalem, 1st Century AD (41409261800).jpg", ["ch12_caiaphas"],
                  "Ossuary of \"Joseph son of Caiaphas\" · Israel Museum, Jerusalem", "photo", ""),
-    "pilate": ("Pontius Pilate Inscription.JPG", ["intro", "ch13_pilate"], "Pilate Stone · Caesarea Maritima", "photo",
-               "CHECK before Ch13: original (Israel Museum) or the replica on site at Caesarea? Add the Replica tag if so."),
+    "pilate": ("Pontius Pilate Inscription.JPG", ["intro", "ch13_pilate"],
+               "Pilate Stone · Israel Museum, Jerusalem (from Caesarea Maritima)", "photo", "Confirmed: the original, Israel Museum."),
     "caesarea": ("Caesarea - Roman theatre (14) (37125049536).jpg", ["ch13_pilate"], "Roman theatre · Caesarea Maritima", "photo", ""),
     "heel": ("Nail & Heel Bone Only Known Evidence of Crucifixion, Jerusalem, 1st C. AD (29347803498).jpg", ["intro", "ch14_yehohanan"],
-             "Heel bone with crucifixion nail · Giv'at ha-Mivtar · Israel Museum", "photo",
-             "CHECK: the Israel Museum displays a replica; add the Replica tag once confirmed."),
+             "Heel bone with crucifixion nail · Giv'at ha-Mivtar · Israel Museum", "replica",
+             "Confirmed: replica on display at the Israel Museum — keep the Replica tag."),
     "gallio": ("Delphes Gallion.jpg", ["outro"], "Gallio inscription, fragment · Delphi Archaeological Museum", "photo",
                "Only 953 px wide: use small/framed, never full-screen."),
 }
@@ -102,6 +104,8 @@ AUTHOR_FIX = {
     "Schema of the Mesha Stele.png": "Setreset, after H. F. B. Compston",
     "Mesha Stele drawing.png": "Mark Lidzbarski (1898)",
     "Lachish letter No. 3 LOC matpc.00257.jpg": "Matson Collection, Library of Congress",
+    "Great Isaiah Scroll Ch53.jpg": "Ardon Bar Hama",
+    "The Great Isaiah Scroll MS A (1QIsa) - Google Art Project-x4-y0.jpg": "Israel Museum / Google Art Project",
 }
 
 
@@ -122,15 +126,7 @@ def main():
     for slug, (fname, chapters, caption, kind, note) in A.items():
         m = meta[fname]
         img = Image.open(os.path.join(SRC, fname))
-        if slug == "isaiah_scroll":   # panorama: three readable crops
-            w, h = img.size
-            sizes = []
-            for k, x0 in enumerate((0.08, 0.42, 0.76), start=1):
-                crop = img.crop((int(w * x0), 0, int(w * x0) + int(h * 2.4), h))
-                sizes.append(save(crop, f"{OUT_IMG}/{slug}_{k}.jpg"))
-            size = sizes[0]
-        else:
-            size = save(img, f"{OUT_IMG}/{slug}.jpg")
+        size = save(img, f"{OUT_IMG}/{slug}.jpg")
         author = AUTHOR_FIX.get(fname, m["author"])
         out[slug] = {"src": f"img/{slug}.jpg", "w": size[0], "h": size[1], "chapters": chapters, "caption": caption,
                      "kind": kind, "note": note, "commons_file": fname, "commons_page": m["commons_page"],

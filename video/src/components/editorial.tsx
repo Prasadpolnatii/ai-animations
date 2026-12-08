@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { assets } from "../data";
 import { C, F } from "../theme";
-import { clamp, easeOut, Kicker, Reveal, Tag } from "./primitives";
+import { clamp, CreditScrim, easeOut, Kicker, Reveal, Tag } from "./primitives";
 import { Voice, VoiceBadge } from "./VoiceBadge";
 
 /** Museum wall label, lower-left. */
@@ -59,11 +59,13 @@ export const GlyphCard: React.FC<{
   reading: string;
   note: string;
   style?: React.CSSProperties;
-}> = ({ inF, outF, glyphs, reading, note, style }) => (
+  font?: "phoenician" | "hebrew";
+  kicker?: string;
+}> = ({ inF, outF, glyphs, reading, note, style, font = "phoenician", kicker = "In the stele's own alphabet · typeset" }) => (
   <Reveal inF={inF} outF={outF} style={{ position: "absolute", ...style }}>
     <div style={{ padding: "30px 40px 32px", background: C.panel, border: `1px solid ${C.hair}`, borderTop: `3px solid ${C.enemy}` }}>
-      <Kicker size={18} color={C.muted}>In the stele's own alphabet · typeset</Kicker>
-      <div style={{ fontFamily: F.phoenician, fontSize: 120, color: C.ink, lineHeight: 1.1, marginTop: 10, direction: "rtl" }}>{glyphs}</div>
+      <Kicker size={18} color={C.muted}>{kicker}</Kicker>
+      <div style={{ fontFamily: font === "hebrew" ? F.hebrew : F.phoenician, fontSize: font === "hebrew" ? 104 : 120, color: C.ink, lineHeight: 1.25, marginTop: 10, direction: "rtl" }}>{glyphs}</div>
       <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 56, color: C.brass, marginTop: 6 }}>{reading}</div>
       <div style={{ fontFamily: F.sans, fontSize: 24, color: C.inkDim, marginTop: 8 }}>{note}</div>
     </div>
@@ -73,10 +75,11 @@ export const GlyphCard: React.FC<{
 /** Two voices on one event, side by side. */
 export const Compare: React.FC<{
   title: string;
+  kicker?: string;
   left: { inF: number; badge: React.ReactNode; text: string };
   right: { inF: number; badge: React.ReactNode; text: string };
   footer?: { inF: number; text: string };
-}> = ({ title, left, right, footer }) => {
+}> = ({ title, kicker = "The honest part", left, right, footer }) => {
   const Col: React.FC<{ inF: number; badge: React.ReactNode; text: string; color: string }> = ({ inF, badge, text, color }) => (
     <Reveal inF={inF} style={{ flex: 1 }}>
       <div style={{ height: 470, padding: "40px 44px", background: C.panel, borderTop: `3px solid ${color}` }}>
@@ -88,7 +91,7 @@ export const Compare: React.FC<{
   return (
     <AbsoluteFill style={{ padding: "150px 120px 0", background: `radial-gradient(ellipse at 50% 30%, #1b1814, ${C.bg} 70%)` }}>
       <Reveal inF={0}>
-        <Kicker size={26}>The honest part</Kicker>
+        <Kicker size={26}>{kicker}</Kicker>
         <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 84, color: C.ink, marginTop: 8 }}>{title}</div>
       </Reveal>
       <div style={{ display: "flex", gap: 48, marginTop: 44 }}>
@@ -164,9 +167,12 @@ export const Tile: React.FC<{
   );
 };
 
-export const IllustrationTag: React.FC<{ note?: string }> = ({ note }) => (
-  <div style={{ position: "absolute", right: 40, bottom: 34, display: "flex", gap: 12, alignItems: "center" }}>
-    <Tag>Illustration</Tag>
-    {note ? <span style={{ fontFamily: F.sans, fontSize: 19, color: "rgba(237,230,216,0.72)" }}>{note}</span> : null}
-  </div>
+export const IllustrationTag: React.FC<{ note?: string; label?: string }> = ({ note, label = "Illustration" }) => (
+  <>
+    <CreditScrim />
+    <div style={{ position: "absolute", right: 40, bottom: 34, display: "flex", gap: 12, alignItems: "center" }}>
+      <Tag>{label}</Tag>
+      {note ? <span style={{ fontFamily: F.sans, fontSize: 19, color: "rgba(237,230,216,0.86)" }}>{note}</span> : null}
+    </div>
+  </>
 );
