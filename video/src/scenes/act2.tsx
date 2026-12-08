@@ -23,6 +23,7 @@ export const Ch04Hezekiah: React.FC = () => (
         name: "Map · Assyria returns",
         render: (r) => (
           <MapView
+            highlights={[{ region: "assyria", inF: 0, outF: r("this time for jerusalem") }, { region: "judah", inF: r("this time for jerusalem") }]}
             cams={[
               { f: 0, lon: 40.5, lat: 34.2, zoom: 2.3 },
               { f: r("this time for jerusalem") + 20, lon: 35.9, lat: 31.7, zoom: 9 },
@@ -124,6 +125,7 @@ export const Ch04Hezekiah: React.FC = () => (
         name: "Map · toward Lachish",
         render: () => (
           <MapView
+            highlights={[{ region: "judah", inF: 0 }]}
             cams={[{ f: 0, lon: 35.6, lat: 31.65, zoom: 9 }, { f: 120, lon: 35.5, lat: 31.6, zoom: 11 }]}
             labels={[...JUDAH_LABELS(0), { text: "Lachish", lon: P2.lachish[0], lat: P2.lachish[1], kind: "city", inF: 20 }]}
           />
@@ -142,6 +144,7 @@ export const Ch05Lachish: React.FC = () => (
         name: "Map · Lachish",
         render: (r) => (
           <MapView
+            highlights={[{ region: "judah", inF: 0 }]}
             cams={[{ f: 0, lon: 35.75, lat: 31.6, zoom: 11 }, { f: 300, lon: 35.7, lat: 31.6, zoom: 12 }]}
             labels={[...JUDAH_LABELS(0), { text: "Lachish", lon: P2.lachish[0], lat: P2.lachish[1], kind: "city", inF: r("lachish") }]}
             glows={[{ lon: P2.lachish[0], lat: P2.lachish[1], r: 10, color: C.enemy, inF: r("lachish") }]}
@@ -153,6 +156,7 @@ export const Ch05Lachish: React.FC = () => (
         name: "Map · Nineveh",
         render: (r) => (
           <MapView
+            highlights={[{ region: "judah", inF: 0, outF: r("at nineveh") }, { region: "assyria", inF: r("at nineveh") }]}
             cams={[{ f: 0, lon: 38.8, lat: 33.8, zoom: 2.4 }, { f: r("at nineveh") + 10, lon: 42.6, lat: 35.9, zoom: 5 }]}
             labels={[
               { text: "Lachish", lon: P2.lachish[0], lat: P2.lachish[1], kind: "city", inF: 0 },
@@ -212,6 +216,7 @@ export const Ch05Lachish: React.FC = () => (
         name: "Jerusalem next",
         render: (r) => (
           <MapView
+            highlights={[{ region: "judah", inF: 0 }]}
             cams={[{ f: 0, lon: 35.6, lat: 31.65, zoom: 11 }, { f: 200, lon: 35.6, lat: 31.7, zoom: 12.5 }]}
             labels={[...JUDAH_LABELS(0), { text: "Lachish — fallen", lon: P2.lachish[0], lat: P2.lachish[1], kind: "city", inF: 0 }]}
             glows={[
@@ -279,6 +284,7 @@ export const Ch06Prism: React.FC = () => (
         name: "Map · Jerusalem stands",
         render: () => (
           <MapView
+            highlights={[{ region: "judah", inF: 0 }]}
             cams={[{ f: 0, lon: 35.95, lat: 31.7, zoom: 10 }, { f: 300, lon: 35.95, lat: 31.7, zoom: 11 }]}
             labels={[...JUDAH_LABELS(0), { text: "Lachish", lon: P2.lachish[0], lat: P2.lachish[1], kind: "city", inF: 0 }]}
             glows={[{ lon: P2.jerusalem[0], lat: P2.jerusalem[1], r: 14, color: C.brass, inF: 0 }]}

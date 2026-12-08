@@ -262,6 +262,7 @@ export const Ch13Pilate: React.FC = () => (
         name: "Map · Caesarea",
         render: (r) => (
           <MapView
+            highlights={[{ region: "judaea", inF: 0 }]}
             cams={[{ f: 0, lon: 35.6, lat: 32.15, zoom: 11 }, { f: 200, lon: 35.5, lat: 32.2, zoom: 12.5 }]}
             labels={[
               { text: "Caesarea", lon: P2.caesarea[0], lat: P2.caesarea[1], kind: "city", inF: r("at caesarea") },
@@ -384,6 +385,7 @@ export const Ch14Yehohanan: React.FC = () => (
         name: "Map · Giv'at ha-Mivtar",
         render: (r) => (
           <MapView
+            highlights={[{ region: "judaea", inF: 0 }]}
             cams={[{ f: 0, lon: 35.6, lat: 31.8, zoom: 12 }, { f: 300, lon: 35.6, lat: 31.8, zoom: 13 }]}
             labels={[
               { text: "Jerusalem · Giv'at ha-Mivtar", lon: 35.235, lat: 31.8, kind: "city", inF: r("giv'at ha mivtar") },
@@ -466,6 +468,7 @@ export const Outro: React.FC = () => (
         name: "Map · Delphi",
         render: (r) => (
           <MapView
+            highlights={[{ region: "achaia", inF: r("achaia") }]}
             cams={[{ f: 0, lon: 27.0, lat: 36.5, zoom: 2.6 }, { f: r("the temple of apollo"), lon: 23.6, lat: 38.1, zoom: 7 }]}
             labels={[
               { text: "Delphi", lon: P2.delphi[0], lat: P2.delphi[1], kind: "city", inF: r("at delphi") },
@@ -495,6 +498,7 @@ export const Outro: React.FC = () => (
         name: "A timestamp",
         render: (r) => (
           <MapView
+            highlights={[{ region: "achaia", inF: 0 }]}
             cams={[{ f: 0, lon: 23.4, lat: 38.0, zoom: 8 }, { f: 300, lon: 23.4, lat: 38.0, zoom: 9 }]}
             labels={[
               { text: "Delphi", lon: P2.delphi[0], lat: P2.delphi[1], kind: "city", inF: 0 },

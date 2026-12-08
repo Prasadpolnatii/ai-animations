@@ -45,9 +45,9 @@ export const Ch01Mesha: React.FC = () => {
             { text: "Israel", lon: PLACES.israel[0], lat: PLACES.israel[1], kind: "region", inF: f("one of israel's oldest rivals") - tKingdom },
             { text: "Jordan (today)", lon: 36.55, lat: 31.0, kind: "modern", inF: 30 },
           ]}
-          glows={[
-            { lon: PLACES.moab[0], lat: PLACES.moab[1] + 0.1, r: 26, color: C.enemy, inF: 8 },
-            { lon: PLACES.israel[0], lat: PLACES.israel[1], r: 26, color: C.brass, inF: f("one of israel's oldest rivals") - tKingdom },
+          highlights={[
+            { region: "moab", inF: 6 },
+            { region: "israel", inF: f("one of israel's oldest rivals") - tKingdom - 30 },
           ]}
           callouts={[{ id: "mesha_detail", lon: PLACES.dhiban[0], lat: PLACES.dhiban[1], x: 1500, y: 330, title: "Mesha Stele", sub: "Found at Dhiban · 1868", inF: 40 }]}
         />
@@ -81,6 +81,7 @@ export const Ch01Mesha: React.FC = () => {
 
       <Shot name="Omri · Samaria" from={tOmri} to={tMore}>
         <MapView
+          highlights={[{ region: "israel", inF: 0 }, { region: "moab", inF: 0 }]}
           cams={[
             { f: 0, lon: 35.95, lat: 31.95, zoom: 8 },
             { f: 200, lon: 35.95, lat: 31.95, zoom: 9 },

@@ -20,13 +20,13 @@ export const Ch07KetefHinnom: React.FC = () => (
         name: "Map · Babylon rises",
         render: (r) => (
           <MapView
+            highlights={[{ region: "judah", inF: 0 }, { region: "babylonia", inF: r("babylon") }]}
             cams={[{ f: 0, lon: 38.6, lat: 33.2, zoom: 2.6 }, { f: 220, lon: 39.4, lat: 33.0, zoom: 2.9 }]}
             labels={[
               { text: "Jerusalem", lon: P2.jerusalem[0], lat: P2.jerusalem[1], kind: "city", inF: 0 },
               { text: "Babylon", lon: P2.babylon[0], lat: P2.babylon[1], kind: "city", inF: r("babylon") },
               { text: "Babylonia", lon: 45.2, lat: 31.6, kind: "region", inF: r("babylon") },
             ]}
-            glows={[{ lon: 45.0, lat: 32.0, r: 60, color: C.enemy, inF: r("babylon") }]}
           />
         ),
       },
@@ -169,6 +169,7 @@ export const Ch08Chronicle: React.FC = () => (
         name: "Map · the last war",
         render: () => (
           <MapView
+            highlights={[{ region: "judah", inF: 0 }]}
             cams={[{ f: 0, lon: 35.6, lat: 31.65, zoom: 13 }, { f: 160, lon: 35.6, lat: 31.65, zoom: 14 }]}
             labels={JUDAH_FORTS(0)}
             glows={[
@@ -195,6 +196,7 @@ export const Ch08Chronicle: React.FC = () => (
         name: "Signal fires",
         render: (r) => (
           <MapView
+            highlights={[{ region: "judah", inF: 0 }]}
             cams={[{ f: 0, lon: 35.75, lat: 31.68, zoom: 15 }, { f: 400, lon: 35.75, lat: 31.68, zoom: 16 }]}
             labels={JUDAH_FORTS(0)}
             glows={[
@@ -259,6 +261,7 @@ export const Ch09Jehoiachin: React.FC = () => (
         name: "Jehoiachin · route to Babylon",
         render: () => (
           <MapView
+            highlights={[{ region: "judah", inF: 0 }, { region: "babylonia", inF: 30 }]}
             cams={[{ f: 0, lon: 39.3, lat: 33.6, zoom: 2.6 }, { f: 400, lon: 40.0, lat: 33.6, zoom: 2.9 }]}
             labels={[
               { text: "Jerusalem", lon: P2.jerusalem[0], lat: P2.jerusalem[1], kind: "city", inF: 0 },
@@ -352,13 +355,13 @@ export const Ch10Cyrus: React.FC = () => (
         name: "Map · Persia",
         render: (r) => (
           <MapView
+            highlights={[{ region: "babylonia", inF: 0 }, { region: "persia", inF: r("cyrus the great") }]}
             cams={[{ f: 0, lon: 46.5, lat: 32.2, zoom: 2.4 }, { f: 170, lon: 47.0, lat: 32.2, zoom: 2.7 }]}
             labels={[
               { text: "Babylon", lon: P2.babylon[0], lat: P2.babylon[1], kind: "city", inF: 0 },
               { text: "Persia", lon: 53.2, lat: 30.3, kind: "region", inF: r("cyrus the great") },
               { text: "Jerusalem", lon: P2.jerusalem[0], lat: P2.jerusalem[1], kind: "city", inF: 0 },
             ]}
-            glows={[{ lon: 53.0, lat: 30.4, r: 80, color: C.brass, inF: r("cyrus the great") }]}
           />
         ),
       },
@@ -401,6 +404,7 @@ export const Ch10Cyrus: React.FC = () => (
         name: "Map · going home",
         render: () => (
           <MapView
+            highlights={[{ region: "babylonia", inF: 0 }, { region: "judah", inF: 60 }]}
             cams={[{ f: 0, lon: 40.2, lat: 33.4, zoom: 2.8 }, { f: 300, lon: 40.0, lat: 33.4, zoom: 3.0 }]}
             labels={[
               { text: "Babylon", lon: P2.babylon[0], lat: P2.babylon[1], kind: "city", inF: 0 },

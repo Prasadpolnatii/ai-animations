@@ -36,7 +36,7 @@ export const ColdOpen: React.FC = () => {
             { text: "Dhiban", lon: PLACES.dhiban[0], lat: PLACES.dhiban[1], kind: "city", inF: f("east of the dead sea") + 18 },
             { text: "Jordan (today)", lon: 36.35, lat: 31.15, kind: "modern", inF: f("what is now jordan") },
           ]}
-          highlights={[{ name: "Jordan", inF: f("what is now jordan") - 10, color: C.brass }]}
+          highlights={[{ name: "Jordan", voice: "judah", inF: f("what is now jordan") - 10 }]}
         />
         <Reveal inF={8} style={{ position: "absolute", left: 120, top: 120 }}>
           <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 96, color: C.ink, lineHeight: 1 }}>November 1869</div>

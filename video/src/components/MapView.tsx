@@ -15,6 +15,7 @@ import type { FeatureCollection } from "geojson";
 import geo from "../data/geo/neareast.json";
 import relief from "../data/relief.json";
 import { assets } from "../data";
+import { TERRITORIES, TERRITORY_COLORS, Voice2 } from "../data/territories";
 import { C, F } from "../theme";
 import { clamp, CreditScrim, easeOut } from "./primitives";
 
@@ -74,8 +75,31 @@ export type MapLabel = {
 };
 export type MapGlow = { lon: number; lat: number; r: number; color: string; inF: number; outF?: number };
 export type MapRoute = { pts: Array<[number, number]>; inF: number; dur?: number; color?: string };
-/** A modern country (Natural Earth NAME) drawn on with a glowing outline and a halftone fill. */
-export type MapHighlight = { name: string; inF: number; outF?: number; color?: string };
+/**
+ * A territory that draws on with a bright glowing border, then fills with colour + halftone.
+ * `name` = a modern country (exact Natural Earth border); `region` = an ancient territory
+ * (approximate extent, see data/territories.ts). `voice`: enemy (crimson) / judah (amber).
+ */
+export type MapHighlight = { name?: string; region?: keyof typeof TERRITORIES; voice?: Voice2; inF: number; outF?: number };
+
+/** Closed Catmull-Rom through the territory points, in base projection units (soft, hand-drawn edge). */
+const regionPath = (pts: Array<[number, number]>) => {
+  const p = pts.map(([lo, la]) => proj(lo, la));
+  const n = p.length;
+  let d = `M${p[0][0].toFixed(2)} ${p[0][1].toFixed(2)}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = p[(i - 1 + n) % n];
+    const p1 = p[i];
+    const p2 = p[(i + 1) % n];
+    const p3 = p[(i + 2) % n];
+    // light rounding (1/12 tension): reads as a drawn border, not a balloon
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 12, p1[1] + (p2[1] - p0[1]) / 12];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 12, p2[1] - (p3[1] - p1[1]) / 12];
+    d += ` C${c1[0].toFixed(2)} ${c1[1].toFixed(2)} ${c2[0].toFixed(2)} ${c2[1].toFixed(2)} ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
+  }
+  return d + " Z";
+};
+const REGION_D: Record<string, string> = Object.fromEntries(Object.entries(TERRITORIES).map(([k, t]) => [k, regionPath(t.pts)]));
 /** A real photo in a hexagon, linked to its place on the map. x/y = hexagon centre on screen. */
 export type MapCallout = { id: string; lon: number; lat: number; x: number; y: number; title: string; sub: string; inF: number; outF?: number };
 
@@ -159,6 +183,12 @@ export const MapView: React.FC<{
 }) => {
   const frame = useCurrentFrame();
   const cam = cameraAt(cams, frame);
+  const ancientShown = highlights.some((h) => h.region && frame >= h.inF);
+  const captionText = !ancientShown
+    ? caption
+    : caption.includes("modern borders dashed")
+      ? caption.replace("modern borders dashed", "ancient territories: approximate extents · modern borders dashed")
+      : `${caption} · ancient territories: approximate extents`;
   // JH-style hold: while the camera sits, it keeps breathing — a slow pitch-down and a slight orbit
   const breathe = Math.sin(frame / 160);
   const tiltNow = (cam.tilt ?? tilt) + 1.2 * breathe;
@@ -216,9 +246,11 @@ export const MapView: React.FC<{
           />
           <svg width={3920} height={2680} viewBox="-1000 -800 3920 2680" style={{ position: "absolute", left: -1000, top: -800, overflow: "visible" }}>
             <defs>
-              <pattern id="halftone" width={9} height={9} patternUnits="userSpaceOnUse" patternTransform={`scale(${1 / z})`}>
-                <circle cx={4.5} cy={4.5} r={1.7} fill="rgba(255,235,220,0.55)" />
-              </pattern>
+              {(Object.keys(TERRITORY_COLORS) as Voice2[]).map((v) => (
+                <pattern key={v} id={`halftone-${v}`} width={10} height={10} patternUnits="userSpaceOnUse" patternTransform={`scale(${1 / z}) rotate(30)`}>
+                  <circle cx={5} cy={5} r={2.3} fill={TERRITORY_COLORS[v].dots} />
+                </pattern>
+              ))}
             </defs>
             <g transform={groupT}>
               <path d={P.land} fill="none" stroke="rgba(237,230,216,0.38)" strokeWidth={1.3} vectorEffect="non-scaling-stroke" />
@@ -226,18 +258,26 @@ export const MapView: React.FC<{
               <path d={P.rivers} fill="none" stroke="#4a7684" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
               <path d={P.lakes} fill="#14262d" stroke="rgba(143,179,196,0.6)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
               {highlights.map((h, i) => {
-                const d = COUNTRY[h.name];
+                const t = h.region ? TERRITORIES[h.region] : undefined;
+                const d = t ? REGION_D[h.region as string] : h.name ? COUNTRY[h.name] : undefined;
                 if (!d) return null;
-                const color = h.color ?? C.enemy;
-                const draw = interpolate(frame, [h.inF, h.inF + 40], [0, 1], { ...clamp, easing: easeOut });
-                const fill = interpolate(frame, [h.inF + 25, h.inF + 55], [0, 1], clamp);
+                const col = TERRITORY_COLORS[h.voice ?? t?.voice ?? "judah"];
+                const voice = h.voice ?? t?.voice ?? "judah";
+                const draw = interpolate(frame, [h.inF, h.inF + 36], [0, 1], { ...clamp, easing: easeOut });
+                const fill = interpolate(frame, [h.inF + 18, h.inF + 46], [0, 1], { ...clamp, easing: easeOut });
                 const out = h.outF === undefined ? 1 : interpolate(frame, [h.outF, h.outF + 14], [1, 0], clamp);
+                const pulse = 0.85 + 0.15 * Math.sin((frame - h.inF) / 18);
+                const dash = { pathLength: 1, strokeDasharray: `${draw} 1`, strokeLinejoin: "round" as const, strokeLinecap: "round" as const, vectorEffect: "non-scaling-stroke" as const, fill: "none" };
                 return (
                   <g key={`h${i}`} opacity={out}>
-                    <path d={d} fill={color} fillOpacity={0.32 * fill} />
-                    <path d={d} fill="url(#halftone)" opacity={0.55 * fill} />
-                    <path d={d} fill="none" stroke={color} strokeOpacity={0.3} strokeWidth={9} vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray={`${draw} 1`} strokeLinejoin="round" />
-                    <path d={d} fill="none" stroke={color} strokeWidth={2.2} vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray={`${draw} 1`} strokeLinejoin="round" />
+                    {/* bold colour + halftone fill */}
+                    <path d={d} fill={col.fill} fillOpacity={0.58 * fill} />
+                    <path d={d} fill={`url(#halftone-${voice})`} opacity={0.9 * fill} />
+                    {/* bright glowing border, drawn on */}
+                    <path d={d} {...dash} stroke={col.glow} strokeOpacity={0.12 * pulse} strokeWidth={30} />
+                    <path d={d} {...dash} stroke={col.glow} strokeOpacity={0.28 * pulse} strokeWidth={15} />
+                    <path d={d} {...dash} stroke={col.glow} strokeOpacity={0.6} strokeWidth={6} />
+                    <path d={d} {...dash} stroke={col.line} strokeWidth={2.6} />
                   </g>
                 );
               })}
@@ -313,7 +353,7 @@ export const MapView: React.FC<{
             : l.kind === "water"
               ? { fontFamily: F.serifItalic, fontStyle: "italic", fontWeight: 500, fontSize: 32, letterSpacing: "0.04em", color: "#a9cbd6", textShadow: halo }
               : l.kind === "modern"
-                ? { fontFamily: F.mono, fontWeight: 500, fontSize: 18, letterSpacing: "0.22em", color: "rgba(237,230,216,0.62)", textTransform: "uppercase", textShadow: halo }
+                ? { fontFamily: F.mono, fontWeight: 500, fontSize: 18, letterSpacing: "0.22em", color: "rgba(246,240,228,0.92)", textTransform: "uppercase", textShadow: "0 1px 2px rgba(0,0,0,1), 0 0 10px rgba(0,0,0,0.95), 0 0 22px rgba(0,0,0,0.8)" }
                 : { fontFamily: F.sans, fontWeight: 600, fontSize: 28, letterSpacing: "0.01em", color: C.ink, textShadow: halo };
         return (
           <div key={i} style={{ position: "absolute", left: x, top: y, opacity: Math.min(1, o * 2) }}>
@@ -373,7 +413,7 @@ export const MapView: React.FC<{
         </span>
       </div>
       <CreditScrim />
-      <div style={{ position: "absolute", right: 40, bottom: 34, fontFamily: F.mono, fontSize: 14, letterSpacing: "0.08em", color: "rgba(237,230,216,0.8)" }}>{caption}</div>
+      <div style={{ position: "absolute", right: 40, bottom: 34, fontFamily: F.mono, fontSize: 14, letterSpacing: "0.08em", color: "rgba(237,230,216,0.8)" }}>{captionText}</div>
     </AbsoluteFill>
   );
 };

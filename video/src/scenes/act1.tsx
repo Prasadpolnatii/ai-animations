@@ -17,6 +17,7 @@ export const Ch02BlackObelisk: React.FC = () => (
         name: "Map · flight to Nimrud",
         render: (r) => (
           <MapView
+            highlights={[{ region: "israel", inF: 0, outF: r("the most feared empire") }, { region: "assyria", inF: r("assyria") }]}
             cams={[
               { f: 0, lon: 35.6, lat: 32.4, zoom: 6.5 },
               { f: r("the most feared empire"), lon: 39.6, lat: 34.4, zoom: 2.3 },
@@ -29,7 +30,6 @@ export const Ch02BlackObelisk: React.FC = () => (
               { text: "Nimrud", lon: P2.nimrud[0], lat: P2.nimrud[1], kind: "city", inF: r("at nimrud") },
               { text: "Iraq (today)", lon: 43.8, lat: 34.6, kind: "modern", inF: r("in modern iraq") },
             ]}
-            glows={[{ lon: 43.4, lat: 36.4, r: 70, color: C.enemy, inF: r("assyria") }]}
           />
         ),
       },
@@ -122,6 +122,7 @@ export const Ch02BlackObelisk: React.FC = () => (
         name: "Map · Damascus",
         render: (r) => (
           <MapView
+            highlights={[{ region: "aram", inF: r("damascus") }, { region: "israel", inF: 10 }]}
             cams={[{ f: 0, lon: 37.3, lat: 33.0, zoom: 7 }, { f: 300, lon: 37.3, lat: 33.0, zoom: 7.8 }]}
             labels={[
               { text: "Damascus", lon: P2.damascus[0], lat: P2.damascus[1], kind: "city", inF: r("damascus") },
@@ -129,7 +130,6 @@ export const Ch02BlackObelisk: React.FC = () => (
               { text: "Samaria", lon: P2.samaria[0], lat: P2.samaria[1], kind: "city", inF: 10 },
               { text: "Israel", lon: 35.25, lat: 32.6, kind: "region", inF: 10 },
             ]}
-            glows={[{ lon: 36.6, lat: 33.6, r: 40, color: C.enemy, inF: r("damascus") }]}
           />
         ),
       },
@@ -185,6 +185,7 @@ export const Ch03TelDan: React.FC = () => (
         render: (r) => (
           <>
             <MapView
+              highlights={[{ region: "israel", inF: r("tel dan") }, { region: "aram", inF: r("mount hermon") }]}
               cams={[{ f: 0, lon: 36.0, lat: 33.05, zoom: 8 }, { f: r("gila cook") + 20, lon: 35.95, lat: 33.15, zoom: 11 }]}
               labels={[
                 { text: "Tel Dan", lon: P2.dan[0], lat: P2.dan[1], kind: "city", inF: r("tel dan") },
