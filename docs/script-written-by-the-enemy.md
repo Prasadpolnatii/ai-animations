@@ -1,6 +1,6 @@
 # Script — "Israel's Enemies Wrote These — And Israel Wrote Back"
 
-16:9 documentary · ~30 min · English · narration ~4,300 words
+16:9 documentary · ~31–34 min · English · narration ~4,750 words · **single narrator**
 
 ---
 
@@ -9,15 +9,15 @@
 | Setting | Value |
 |---|---|
 | Model | **Eleven v4** (`eleven_v4`), which supports audio tags like `[serious]` and `[pause]` |
-| Main narrator | **Nishant – Professional Indian English** (`j33FKwn3yd055HQ1DQKY`) |
-| Voice 2, ancient inscriptions (optional) | **Bugnait**: deep baritone, Indian English, built for documentaries (`m9PUn2YXKyxlPYZMqWXg`). Alternative: **David – British Storyteller** (`BNgbHR0DNeZixGQVzloa`) |
-| Generate | **One chapter per generation** (15 chunks), not the whole script at once. A bad take then costs one chapter, not 30 minutes. |
+| Narrator | **Nishant – Professional Indian English** (`j33FKwn3yd055HQ1DQKY`), the only voice in the video |
+| Ancient quotes | Read by Nishant with `[deep voice] [slowly]` (enemy boasts) or `[softly] [slowly]` (Judah's voice), with a `[pause]` before and after. The editor adds reverb to them; see the `AUDIO FX` note above each chapter. |
+| Generate | **One box = one generation**: 17 boxes, the longest about 2,500 characters. A bad take then costs one chapter, not 30 minutes. |
 | Pace | v4 has no speed slider. Pace comes from `[slowly]`, `[pause]`, ellipses (…) and em-dashes, which are already in the text. |
 
 **How to use this file**
-- Paste only the text inside the grey `NISHANT` boxes into the Nishant voice.
-- Paste the `VOICE 2` boxes into the second voice. For a single-voice video, give those boxes to Nishant with `[deep voice] [slowly]` in front.
-- `ON SCREEN` and `VISUAL` lines are for the editor. Never paste them into ElevenLabs.
+- Paste only the text inside each grey `NISHANT` box into ElevenLabs. Each box is one chapter.
+- `AUDIO FX`, `ON SCREEN` and `VISUAL` lines are for the editor. Never paste them into ElevenLabs.
+- Quote effect in the edit: light stone-room reverb (15–20% wet) and a slight EQ dip on the quoted lines, then back to Nishant's dry voice. The `[pause]` on each side of a quote gives a clean place to cut.
 - Scripture quotes are from the **KJV** (public domain). Use the same wording on screen.
 
 ### Pronunciation check (test these in the cold open and chapter 2 first)
@@ -47,7 +47,7 @@ If Nishant misreads one, replace that word with its IPA between slashes (v4 supp
 > VISUAL: Night. A desert hillside east of the Dead Sea. Fire glow on a black basalt stone covered in letters. Slow push-in. Hiss of water on hot rock, crack.
 > ON SCREEN: *November 1869 · Dhiban, Jordan*
 
-**NISHANT**
+**NISHANT — paste as one generation**
 ```
 [serious] November, 1869. East of the Dead Sea, in what is now Jordan.
 
@@ -73,7 +73,7 @@ That torn piece of paper is the reason we can read this stone today.
 > VISUAL: Quick montage of viral "Bible proof" thumbnails → blur out → clean museum gallery.
 > ON SCREEN: Evidence Meter graphic: 🟢 Confirmed · 🟡 Solid, one detail debated · 🟠 Debated
 
-**NISHANT**
+**NISHANT — paste as one generation**
 ```
 [curious] The internet is full of videos claiming to "prove" the Bible. Noah's Ark spotted on a mountain. A statue that's supposedly Joseph. Most of those claims don't survive an archaeologist's first question.
 
@@ -99,7 +99,9 @@ For every object, I'll show you the exact verse it connects to. I'll give it an 
 > VISUAL: Map: Jordan, Moab east of the Dead Sea. Louvre gallery. Reassembled stele: brown original fragments vs smooth black restoration (highlight both).
 > ON SCREEN: *Mesha Stele · c. 840 BC · Louvre, Paris* · *2 Kings 3:4*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “Omri was king of Israel, and…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] The stone is called the Mesha Stele. It was carved around 840 BC by Mesha, king of Moab — a kingdom on the eastern side of the Dead Sea, and one of Israel's oldest rivals.
 
@@ -108,15 +110,13 @@ Look closely at it in the Louvre today, and you'll see two colours. The rough br
 And Mesha is no stranger to Bible readers. Second Kings, chapter three, verse four: "And Mesha king of Moab was a sheepmaster, and rendered unto the king of Israel an hundred thousand lambs, and an hundred thousand rams, with the wool."
 
 Then the Bible says Moab rebelled. [pause] Now listen to Mesha's side of the story.
-```
 
-**VOICE 2 (Mesha)**
-```
+[pause]
+
 [deep voice] [slowly] "Omri was king of Israel, and he oppressed Moab many days… And his son succeeded him, and he also said, I will oppress Moab. But I looked down on him, and on his house… and Israel has perished forever."
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] Omri. The king First Kings chapter sixteen says built the city of Samaria. Named by his enemy, in his enemy's own words.
 
 And there's more. Near the end, Mesha boasts that he captured a town from Israel and dragged away the vessels of… YHWH. [pause] The God of Israel — by name. One of the earliest times that name appears anywhere outside the Bible.
@@ -135,22 +135,22 @@ Evidence Meter… green.
 > VISUAL: Map flight north-east to Nimrud, Iraq. British Museum: Black Obelisk, rotate to the 2nd register, zoom on the prostrate figure. Then the headless basalt statue of Shalmaneser III (Istanbul).
 > ON SCREEN: *Black Obelisk · c. 825 BC · British Museum* · *2 Kings 8:15*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “The tribute of Jehu, son of…” · “Hadad-ezer passed away. Hazael, son of…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] Now travel north-east, to the most feared empire of the age… Assyria.
 
 In 1846, the British explorer Austen Henry Layard was digging at Nimrud, in modern Iraq, when his team uncovered a black stone pillar, about six and a half feet tall. It's carved on all four sides — five rows of pictures, like an ancient comic strip, showing foreign kings bringing tribute to the Assyrian emperor, Shalmaneser the Third.
 
 In the second row, a man lies face-down on the ground at the emperor's feet. Behind him, servants carry gifts. And the caption above him reads…
-```
 
-**VOICE 2 (Assyrian scribe)**
-```
+[pause]
+
 [deep voice] [slowly] "The tribute of Jehu, son of Omri. Silver, gold, a golden bowl, golden vessels, golden buckets, tin…"
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] Jehu. The king of Israel from Second Kings, chapters nine and ten.
 
 This is the only known image of a king of Israel — or at least his envoy — ever found. [pause] And it shows him bowing in the dirt.
@@ -160,15 +160,13 @@ But notice something strange. The caption calls Jehu "son of Omri." In the Bible
 Honesty check: the Bible never mentions Jehu paying tribute to Assyria. And scholars still debate whether the bowing man is Jehu himself, or his ambassador. Evidence Meter… yellow.
 
 [curious] The same emperor left another inscription — on a statue now in Istanbul. It describes a change of king in Damascus, Israel's neighbour to the north. And listen to how the Assyrian scribe describes the new ruler…
-```
 
-**VOICE 2 (Assyrian scribe)**
-```
+[pause]
+
 [deep voice] [slowly] "Hadad-ezer passed away. Hazael, son of a nobody, seized the throne."
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] "Son of a nobody." That's how Assyria described a usurper — a man with no royal blood.
 
 Now open Second Kings, chapter eight. The king of Damascus is sick. His officer, Hazael, visits the prophet Elisha. And the next day… "he took a thick cloth, and dipped it in water, and spread it on his face, so that he died: and Hazael reigned in his stead."
@@ -185,7 +183,9 @@ One small note: Assyria calls the old king Hadad-ezer, while the Bible calls him
 > VISUAL: Tel Dan at the foot of Mount Hermon; ancient city gate; basalt fragment in a wall. Israel Museum close-up, letters glowing one by one: B-Y-T-D-W-D.
 > ON SCREEN: *Tel Dan Stele · 9th century BC · Israel Museum* · *2 Kings 9:24, 27*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “I killed Jehoram son of Ahab,…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] July, 1993. Tel Dan, in the far north of Israel, at the foot of Mount Hermon.
 
@@ -198,15 +198,13 @@ And on one line, there are six letters, run together as a single name. [slowly] 
 [curious] For years, some scholars had argued that King David was a legend — a later invention, like King Arthur. And here was an enemy king, roughly a hundred and fifty years after David's time, calling the kingdom of Judah by David's name. It is the earliest widely accepted reference to David found outside the Bible.
 
 [serious] But here's a problem — and I promised I'd be honest. The inscription appears to say…
-```
 
-**VOICE 2 (Hazael)**
-```
+[pause]
+
 [deep voice] [slowly] "I killed Jehoram son of Ahab, king of Israel… and I killed Ahaziah son of Jehoram, king of the House of David."
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] Some of those names are broken and restored by scholars. But if the reading is right, Hazael is taking the credit for killing both kings.
 
 The Bible, in Second Kings chapter nine, says it was Jehu who killed them both.
@@ -225,7 +223,9 @@ Either way, an enemy king named the House of David… and disagreed with the Bib
 > VISUAL: Act title card. 3D cut-away of Jerusalem: Gihon Spring outside the walls, S-curved tunnel to the Pool of Siloam. Torch-lit walk-through footage. Siloam Inscription (Istanbul). Tiny clay seal impression on a fingertip.
 > ON SCREEN: *ACT II — Assyria at the Gates · 701 BC* · *2 Chronicles 32:30*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “while there were still three cubits…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] Over a century later, Assyria returns. This time, for Jerusalem.
 
@@ -238,15 +238,13 @@ So Hezekiah did something incredible. Second Chronicles thirty-two, verse thirty
 He cut a tunnel through solid rock. And that tunnel still exists — about 533 metres long, curving like a snake under the city. You can walk through it today, with the spring water up to your knees.
 
 In 1880, a teenage boy wading near the tunnel's southern end noticed letters carved into the wall. They describe the moment two teams of diggers, tunnelling from opposite ends, finally broke through…
-```
 
-**VOICE 2 (Judahite stonecutter)**
-```
+[pause]
+
 [slowly] "…while there were still three cubits to cut, the voice of a man was heard, calling to his fellow… And on the day of the breakthrough, the stonecutters struck, each toward his fellow, axe against axe. And the water flowed from the spring to the pool… twelve hundred cubits."
-```
 
-**NISHANT**
-```
+[pause]
+
 [warmly] This isn't an enemy record. This is Judah's own voice — the pride of the workmen who did it.
 
 [serious] To be fair, the inscription never names Hezekiah. But radiocarbon dating of material from the tunnel points to around 700 BC — right in Hezekiah's reign.
@@ -267,7 +265,9 @@ Evidence Meter: the seal… green. The tunnel's link to Hezekiah… strong, but 
 > VISUAL: British Museum Room 10b, slow pan across the full relief wall. Close-ups in order: siege ramp → battering ram → soldier pouring water on the ram → families with carts → Sennacherib on his throne. Then drone shot of Tel Lachish with the siege ramp highlighted.
 > ON SCREEN: *Lachish Reliefs · c. 700 BC · British Museum* · *2 Chronicles 32:9*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “Sennacherib, king of the world, king…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] Before reaching Jerusalem, Sennacherib's army hit Judah's second most important city… Lachish.
 
@@ -280,15 +280,13 @@ In the 1840s, Austen Henry Layard — the same explorer — was digging Sennache
 [softly] Then the city falls. Families walk out of the gate carrying what they can. Children sit on carts. Some prisoners are punished in ways I won't describe.
 
 [serious] And at the end, the emperor himself, on his throne, with a caption…
-```
 
-**VOICE 2 (Assyrian scribe)**
-```
+[pause]
+
 [deep voice] [slowly] "Sennacherib, king of the world, king of Assyria, sat upon his throne, and the spoil of Lachish passed before him."
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] Here's what makes this chilling. When archaeologists excavated Lachish itself, they found the Assyrian siege ramp — still there, a huge slope of stones piled against the city wall. Behind it, a counter-ramp the defenders built in desperation. And all around… hundreds of arrowheads and sling stones.
 
 The carving in Nineveh, and the ground in Judah, tell the same story.
@@ -305,20 +303,20 @@ Evidence Meter… green.
 > VISUAL: Six-sided clay prism rotating, light raking across the cuneiform. Highlight the Hezekiah lines. Side-by-side graphic: Prism vs 2 Kings 18:14 tribute numbers.
 > ON SCREEN: *Sennacherib Prism · written c. 691 BC · British Museum / Oriental Institute Chicago / Israel Museum* · *2 Kings 19:32*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “As for Hezekiah the Judean, who…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] Sennacherib recorded his campaigns on six-sided clay prisms. Copies survive in London, Chicago and Jerusalem. And Assyrian kings — remember — never admit defeat.
 
 So listen carefully to how he describes Judah's king…
-```
 
-**VOICE 2 (Sennacherib)**
-```
+[pause]
+
 [deep voice] [slowly] "As for Hezekiah the Judean, who did not submit to my yoke… forty-six of his strong walled cities I besieged and conquered. Himself… I shut up in Jerusalem, his royal city… like a bird in a cage."
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] Like a bird in a cage. It sounds like a victory. But notice what's missing.
 
 Forty-six cities — besieged and conquered. Lachish — a whole palace room of celebration. Jerusalem? [pause] Caged. Surrounded. But never "captured."
@@ -345,7 +343,9 @@ Evidence Meter… green.
 > VISUAL: Act title card. Burial caves above the Hinnom Valley. Collapsed ceiling, sifting. Macro shot of two tiny silver rolls, then the unrolled sheets with letters traced in light.
 > ON SCREEN: *ACT III — Babylon and the Fire* · *Ketef Hinnom Scrolls · c. 600 BC · Israel Museum* · *Numbers 6:24–26*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “May YHWH bless you, and keep…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] Jerusalem survived Assyria. But a century later, a new empire rose in the east… Babylon.
 
@@ -356,15 +356,13 @@ Before we watch Jerusalem fall, I want to show you something written just before
 Among the pottery and jewellery, the team found two tiny rolled-up scrolls of silver — each one small enough to hang around a neck. They were so fragile that unrolling them took about three years, using a new method to keep the silver from crumbling.
 
 [softly] And when they were finally opened, this is what they said…
-```
 
-**VOICE 2 (Judahite blessing, gentle)**
-```
+[pause]
+
 [softly] [slowly] "May YHWH bless you, and keep you. May YHWH make His face shine upon you… and give you peace."
-```
 
-**NISHANT**
-```
+[pause]
+
 [warmly] The Priestly Blessing. Numbers, chapter six. Still spoken in synagogues and churches today.
 
 [serious] These silver scrolls date to around 600 BC — before Babylon destroyed Jerusalem — centuries older than the Dead Sea Scrolls. A new imaging study in 2004 re-examined them and backed up that early date.
@@ -381,18 +379,18 @@ Evidence Meter… green.
 > VISUAL: Small clay tablet (British Museum), highlight the Jerusalem entry. Calendar graphic: "2 Adar = mid-March 597 BC". Then the Lachish ostracon, ink letters glowing; map of Judah's hilltops with signal fires going dark one by one, Azekah last.
 > ON SCREEN: *Babylonian Chronicle (ABC 5) · British Museum* · *2 Kings 24:10–17* · *Lachish Letter 4 · c. 588 BC* · *Jeremiah 34:7*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “In the seventh year, in the…” · “we are watching for the signals…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] The Babylonians kept a year-by-year record of their kings, written on small clay tablets. One of them, now in the British Museum, covers the early reign of King Nebuchadnezzar. And in the entry for his seventh year, it says…
-```
 
-**VOICE 2 (Babylonian scribe)**
-```
+[pause]
+
 [deep voice] [slowly] "In the seventh year, in the month of Kislev, the king of Akkad mustered his army, marched to the land of Hatti, and encamped against the city of Judah. On the second day of the month of Adar, he captured the city and seized its king. He appointed there a king of his own choice, took its heavy tribute, and brought it to Babylon."
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] Now read Second Kings, chapter twenty-four. Nebuchadnezzar besieges Jerusalem. King Jehoiachin surrenders and is taken to Babylon. And Nebuchadnezzar puts a new king on the throne — Zedekiah. "A king of his own choice."
 
 The second day of Adar works out to mid-March, 597 BC. [pause] We know, almost to the day, when Jerusalem fell the first time.
@@ -402,15 +400,13 @@ One honest footnote: the Bible counts this as Nebuchadnezzar's eighth year, whil
 [curious] Ten years later, Zedekiah rebelled. And Babylon came back… to finish it.
 
 [serious] In 1935, at Lachish — rebuilt since the Assyrian attack — the archaeologist James Leslie Starkey found letters written in ink on broken pieces of pottery, in a room by the city gate. They're from the final war. One of them was written by an officer at a small outpost, to his commander. It ends like this…
-```
 
-**VOICE 2 (Judahite officer, tense)**
-```
+[pause]
+
 [slowly] "…we are watching for the signals of Lachish, according to all the signs my lord has given… for we cannot see Azekah."
-```
 
-**NISHANT**
-```
+[pause]
+
 [softly] We cannot see Azekah.
 
 [serious] Now read Jeremiah, chapter thirty-four, verse seven: "When the king of Babylon's army fought against Jerusalem, and against all the cities of Judah that were left, against Lachish, and against Azekah: for these defenced cities remained of the cities of Judah."
@@ -431,7 +427,9 @@ Evidence Meter… green.
 > VISUAL: Babylon, Ishtar Gate reconstruction, vaulted storerooms. Clay tablet with "Ya'u-kinu" highlighted. Graphic: "Food receipts for a captive king."
 > ON SCREEN: *Jehoiachin's Ration Tablets · c. 592 BC · Vorderasiatisches Museum, Berlin* · *2 Kings 25:27–30*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “for Ya'u-kinu, king of the land…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] Remember King Jehoiachin — the young king taken to Babylon in 597 BC? The Book of Kings ends with him. Not with a battle. With a meal.
 
@@ -440,15 +438,13 @@ In the thirty-seventh year of his captivity, a new king of Babylon releases him 
 [curious] It's an oddly specific way to end a book. And about twenty-five centuries later, archaeologists found the receipts.
 
 [serious] In the early 1900s, German excavators at Babylon uncovered a vaulted building near the Ishtar Gate, with hundreds of clay tablets inside. They were ration lists — oil and food handed out to foreign captives and workers at Nebuchadnezzar's court. When scholars finally published them in 1939, one name stood out…
-```
 
-**VOICE 2 (Babylonian clerk)**
-```
+[pause]
+
 [deep voice] [slowly] "…for Ya'u-kinu, king of the land of Yahudu… for the five sons of the king of Yahudu…"
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] Ya'u-kinu. Jehoiachin. "King of the land of Judah" — still called king, even as a prisoner.
 
 One of these tablets is dated to around 592 BC. So, honestly, these come from years before the release that Second Kings describes. They show the earlier arrangement, not the seat at the king's table. But they show exactly the man the Bible describes: a captive king, alive in Babylon, with his sons, fed from the royal stores.
@@ -467,20 +463,20 @@ Evidence Meter… green.
 > VISUAL: Babylon falls (Persian army silhouettes). British Museum: barrel-shaped clay cylinder rotating. Split screen: Cylinder text vs Ezra 1. Map of Mesopotamian cities named on the cylinder.
 > ON SCREEN: *Cyrus Cylinder · c. 539 BC · British Museum* · *Ezra 1:1–3 · Isaiah 45:1*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “I returned the gods to their…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] In 539 BC, Babylon itself fell — to Cyrus the Great, king of Persia.
 
 In 1879, the archaeologist Hormuzd Rassam, digging at Babylon, found a clay barrel about the size of a rugby ball, covered in cuneiform. It's known today as the Cyrus Cylinder. And in it, Cyrus explains how he treated the peoples Babylon had conquered…
-```
 
-**VOICE 2 (Cyrus)**
-```
+[pause]
+
 [deep voice] [slowly] "I returned the gods to their dwelling places… I gathered all their people, and returned them to their settlements."
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] Now read the opening of the Book of Ezra: "Now in the first year of Cyrus king of Persia… the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom." Any of God's people who wished could "go up to Jerusalem, which is in Judah, and build the house of the LORD God of Israel."
 
 Isaiah even names Cyrus, calling him the LORD's "anointed."
@@ -503,20 +499,20 @@ Evidence Meter… yellow.
 > VISUAL: Act title card. Qumran cliffs, cave mouth, clay jars. Wall Street Journal ad recreated on newsprint, zoom on the headline. Shrine of the Book. Great Isaiah Scroll unrolling.
 > ON SCREEN: *ACT IV — The Week Jesus Died* · *The Wall Street Journal · 1 June 1954* · *Great Isaiah Scroll · c. 2nd century BC* · *Isaiah 53 · Luke 4:16–21*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “The Four Dead Sea Scrolls. Biblical…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] Around 1947, a Bedouin shepherd near the north-western shore of the Dead Sea entered a cave… and found clay jars holding ancient scrolls. Over the next decade, eleven caves near a site called Qumran gave up the remains of hundreds of manuscripts.
 
 Four of the very first scrolls were bought by an archbishop in Jerusalem, who later took them to the United States. And on the first of June, 1954, an advertisement appeared in the classified section of The Wall Street Journal…
-```
 
-**VOICE 2 (newspaper ad, flat)**
-```
-"The Four Dead Sea Scrolls. Biblical manuscripts dating back to at least 200 B.C. are for sale."
-```
+[pause]
 
-**NISHANT**
-```
+[slowly] "The Four Dead Sea Scrolls. Biblical manuscripts dating back to at least 200 B.C. are for sale."
+
+[pause]
+
 [curious] The oldest biblical manuscripts in the world… in the classifieds, next to used equipment.
 
 [serious] The Israeli archaeologist Yigael Yadin saw it. Working through an American middleman, he bought all four for Israel, for 250,000 dollars.
@@ -543,22 +539,22 @@ Evidence Meter… green.
 > VISUAL: Jerusalem's Peace Forest, construction machinery; tomb opening. Israel Museum: ornate limestone bone box with rosettes; inscription highlighted twice.
 > ON SCREEN: *Caiaphas Ossuary · 1st century AD · Israel Museum* · *Matthew 26:57 · John 18:13–14*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “Yehosef bar Qayafa." Joseph, son of…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] The Gospels say that after Jesus was arrested, he was brought before the high priest, Caiaphas. The Jewish historian Josephus also names him — "Joseph, who was called Caiaphas" — high priest for roughly eighteen years, under Roman rule.
 
 November, 1990. Workers are building a water park in Jerusalem's Peace Forest, when the ground gives way beneath them. Underneath is a first-century family tomb, with twelve limestone bone boxes — called ossuaries — inside.
 
 One is beautifully decorated with carved rosettes. And scratched on it, twice, is a name…
-```
 
-**VOICE 2 (inscription)**
-```
+[pause]
+
 [slowly] "Yehosef bar Qayafa." [pause] Joseph, son of Caiaphas.
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] Inside were the bones of several people — including a man of about sixty.
 
 Joseph. Caiaphas. The same pair of names Josephus gives the high priest. Many scholars believe this is his family tomb — and perhaps his own bones.
@@ -575,22 +571,22 @@ But not everyone agrees. The inscription doesn't call him "high priest," and the
 > VISUAL: Caesarea Maritima, Roman theatre by the sea. Limestone block being flipped; Latin letters highlighted: PILATUS · PRAEFECTUS IUDAEAE. Then a page of Tacitus.
 > ON SCREEN: *Pilate Stone · c. AD 26–36 · Israel Museum* · *Luke 3:1* · *Tacitus, Annals 15.44*
 
-**NISHANT**
+> AUDIO FX (editor): light stone-room reverb (15–20% wet) + slight EQ dip on the quoted line(s) starting: “Pontius Pilatus… Prefect of Judaea…”
+
+**NISHANT — paste as one generation**
 ```
 [serious] For centuries, Pontius Pilate was known only from writings — the Gospels, and a few ancient historians. No physical trace.
 
 Then, in 1961, an Italian team excavating the Roman theatre at Caesarea, on Israel's coast, turned over a limestone block. It had been reused in a later rebuilding — as a step. Feet had walked across it for centuries.
 
 On the underside, in Latin, part of a dedication. Pilate had put up a building in honour of the emperor Tiberius. And the inscription calls him…
-```
 
-**VOICE 2 (Roman inscription)**
-```
+[pause]
+
 [deep voice] [slowly] "Pontius Pilatus… Prefect of Judaea."
-```
 
-**NISHANT**
-```
+[pause]
+
 [serious] Prefect of Judaea. His real official title — carved while he was in office. Luke chapter three dates the start of John the Baptist's ministry to the fifteenth year of Tiberius, "Pontius Pilate being governor of Judaea."
 
 [curious] And here's an enemy record that's easy to forget. Around 116 AD, the Roman historian Tacitus — who despised Christians, and called their faith "a deadly superstition" — wrote that Christ "suffered the extreme penalty during the reign of Tiberius, at the hands of one of our procurators, Pontius Pilatus."
@@ -608,7 +604,7 @@ Evidence Meter… green.
 > ON SCREEN: *Heel bone of Yehohanan · 1st century AD · Israel Museum* · *Fenstanton, England · announced 2021* · *Luke 24:39 · John 20:25*
 > TONE NOTE: No dramatic music stingers in this chapter. Low ambient only.
 
-**NISHANT**
+**NISHANT — paste as one generation**
 ```
 [serious] [slowly] Rome crucified thousands of people. Josephus describes crosses around Jerusalem so crowded that the soldiers ran out of space.
 
@@ -636,7 +632,7 @@ His right heel bone was still pierced by an iron nail, about eleven and a half c
 > VISUAL: Delphi, Temple of Apollo ruins; fragments of the Gallio inscription. Then a quick recap montage of all 14 objects on a timeline. End card with Part 2 vote.
 > ON SCREEN: *Gallio Inscription · AD 52 · Delphi* · *Acts 18:12* · *1 Thessalonians 5:21*
 
-**NISHANT**
+**NISHANT — paste as one generation**
 ```
 [serious] One last stone. At Delphi, in Greece, the fragments of a letter from the emperor Claudius were carved into the temple of Apollo. It names the Roman governor of the province of Achaia: Gallio — the brother of the philosopher Seneca. And it can be dated to around 52 AD.
 
