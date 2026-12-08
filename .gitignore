@@ -1,0 +1,4 @@
+# Large audio stays out of git (masters live in Google Drive)
+audio/source/
+audio/master/*.wav
+__pycache__/
