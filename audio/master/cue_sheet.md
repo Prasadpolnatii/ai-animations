@@ -28,7 +28,7 @@ Times are from the stitched, loudness-normalised master WAV. `frame` = Remotion 
 
 | Time | Frame | Rating | Chapter | Note |
 |---|---|---|---|---|
-| 01:45.860 | 3176 | green | intro |  |
+| 01:45.860 | 3176 | green | intro | legend: green + yellow explainer |
 | 04:04.620 | 7339 | green | ch01_mesha |  |
 | 05:40.440 | 10213 | yellow | ch02_black_obelisk |  |
 | 08:34.434 | 15433 | yellow | ch03_tel_dan |  |

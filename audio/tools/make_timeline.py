@@ -51,11 +51,21 @@ for i in range(len(toks) - 1):
         if sid == "ch04_hezekiah":
             g = next(j for j in window if toks[j] == "green")
             st = next(j for j in window if toks[j] == "strong")
-            meters.append({"section": sid, "rating": "green", "label": "Hezekiah's seal", **cue(times[g][0])})
-            meters.append({"section": sid, "rating": "yellow", "label": "Tunnel's link to Hezekiah (dating, not inscription)", **cue(times[st][0])})
+            tun = next(j for j in window if toks[j].startswith("tunnel"))
+            meters.append({"section": sid, "rating": "green", "label": "Hezekiah's seal",
+                           "spoken_at": cue(times[i][0]), **cue(times[g][0])})
+            meters.append({"section": sid, "rating": "yellow", "label": "Tunnel's link to Hezekiah (dating, not inscription)",
+                           "spoken_at": cue(times[tun][0]), **cue(times[st][0])})
             continue
         j = next(j for j in window if toks[j] in ("green", "yellow"))
-        meters.append({"section": sid, "rating": toks[j], "spoken_at": cue(times[i][0]), **cue(times[j][0])})
+        m = {"section": sid, "rating": toks[j], "spoken_at": cue(times[i][0]), **cue(times[j][0])}
+        if sid == "intro":   # the explainer: "Green means confirmed. Yellow means …"
+            y = next(k for k in range(j, j + 30) if toks[k] == "yellow")
+            m.update(kind="legend", legend=[{"rating": "green", "text": "Confirmed", **cue(times[j][0])},
+                                            {"rating": "yellow", "text": "Solid — one detail debated", **cue(times[y][0])}])
+        else:
+            m["kind"] = "verdict"
+        meters.append(m)
 
 # ---------- scripture callouts (shown from the spoken reference to the end of its paragraph)
 scripture = []
@@ -100,6 +110,10 @@ timeline = {"fps": FPS, "duration": cue(dur), "chapters": chapters, "evidence_me
 os.makedirs(OUT, exist_ok=True)
 json.dump(timeline, open(os.path.join(OUT, "timeline.json"), "w"), indent=1, ensure_ascii=False)
 json.dump(audit, open(os.path.join(OUT, "audit_diff.json"), "w"), indent=1, ensure_ascii=False)
+# word-level cue track (script tokens on the master clock) for cueing visuals inside scenes
+words = [{"w": w["tok"], "s": sec_ids[w["sec"]], "p": w["para"], "t0": round(times[k][0], 3), "t1": round(times[k][1], 3)}
+         for k, w in enumerate(script)]
+json.dump(words, open(os.path.join(OUT, "words.json"), "w"), separators=(",", ":"))
 
 # ---------- YouTube chapters + markdown cue sheet
 yt = []
@@ -113,7 +127,7 @@ md = [f"# Cue sheet — master narration ({tc(dur)}, {FPS} fps)\n",
       "## Chapters\n", "| Start | Frame | End | Chapter |", "|---|---|---|---|"]
 md += [f"| {c['tc']} | {c['frame']} | {c['end']['tc']} | {c['title']} |" for c in chapters]
 md += ["\n## Evidence Meter pop-ups\n", "| Time | Frame | Rating | Chapter | Note |", "|---|---|---|---|---|"]
-md += [f"| {m['tc']} | {m['frame']} | {m['rating']} | {m['section']} | {m.get('label','')} |" for m in meters]
+md += [f"| {m['tc']} | {m['frame']} | {m['rating']} | {m['section']} | {m.get('label') or ('legend: green + yellow explainer' if m.get('kind') == 'legend' else '')} |" for m in meters]
 md += ["\n## Scripture callouts\n", "| In | Out | Frames | Reference |", "|---|---|---|---|"]
 md += [f"| {s['start']['tc']} | {s['end']['tc']} | {s['start']['frame']}–{s['end']['frame']} | {s['ref']} |" for s in scripture]
 md += ["\n## Source quotes\n", "| In | Out | Frames | Source | Stone-room FX |", "|---|---|---|---|---|"]

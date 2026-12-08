@@ -239,7 +239,24 @@
    },
    "t": 105.86,
    "tc": "01:45.860",
-   "frame": 3176
+   "frame": 3176,
+   "kind": "legend",
+   "legend": [
+    {
+     "rating": "green",
+     "text": "Confirmed",
+     "t": 105.86,
+     "tc": "01:45.860",
+     "frame": 3176
+    },
+    {
+     "rating": "yellow",
+     "text": "Solid — one detail debated",
+     "t": 107.42,
+     "tc": "01:47.420",
+     "frame": 3223
+    }
+   ]
   },
   {
    "section": "ch01_mesha",
@@ -251,7 +268,8 @@
    },
    "t": 244.62,
    "tc": "04:04.620",
-   "frame": 7339
+   "frame": 7339,
+   "kind": "verdict"
   },
   {
    "section": "ch02_black_obelisk",
@@ -263,7 +281,8 @@
    },
    "t": 340.44,
    "tc": "05:40.440",
-   "frame": 10213
+   "frame": 10213,
+   "kind": "verdict"
   },
   {
    "section": "ch03_tel_dan",
@@ -275,12 +294,18 @@
    },
    "t": 514.434,
    "tc": "08:34.434",
-   "frame": 15433
+   "frame": 15433,
+   "kind": "verdict"
   },
   {
    "section": "ch04_hezekiah",
    "rating": "green",
    "label": "Hezekiah's seal",
+   "spoken_at": {
+    "t": 648.804,
+    "tc": "10:48.804",
+    "frame": 19464
+   },
    "t": 651.024,
    "tc": "10:51.024",
    "frame": 19531
@@ -289,6 +314,11 @@
    "section": "ch04_hezekiah",
    "rating": "yellow",
    "label": "Tunnel's link to Hezekiah (dating, not inscription)",
+   "spoken_at": {
+    "t": 652.664,
+    "tc": "10:52.664",
+    "frame": 19580
+   },
    "t": 653.724,
    "tc": "10:53.724",
    "frame": 19612
@@ -303,7 +333,8 @@
    },
    "t": 766.404,
    "tc": "12:46.404",
-   "frame": 22992
+   "frame": 22992,
+   "kind": "verdict"
   },
   {
    "section": "ch06_sennacherib_prism",
@@ -315,7 +346,8 @@
    },
    "t": 896.684,
    "tc": "14:56.684",
-   "frame": 26901
+   "frame": 26901,
+   "kind": "verdict"
   },
   {
    "section": "ch07_ketef_hinnom",
@@ -327,7 +359,8 @@
    },
    "t": 990.484,
    "tc": "16:30.484",
-   "frame": 29715
+   "frame": 29715,
+   "kind": "verdict"
   },
   {
    "section": "ch08_babylon_chronicle",
@@ -339,7 +372,8 @@
    },
    "t": 1133.954,
    "tc": "18:53.954",
-   "frame": 34019
+   "frame": 34019,
+   "kind": "verdict"
   },
   {
    "section": "ch09_jehoiachin",
@@ -351,7 +385,8 @@
    },
    "t": 1240.674,
    "tc": "20:40.674",
-   "frame": 37220
+   "frame": 37220,
+   "kind": "verdict"
   },
   {
    "section": "ch10_cyrus",
@@ -363,7 +398,8 @@
    },
    "t": 1322.084,
    "tc": "22:02.084",
-   "frame": 39663
+   "frame": 39663,
+   "kind": "verdict"
   },
   {
    "section": "ch11_dead_sea_scrolls",
@@ -375,7 +411,8 @@
    },
    "t": 1444.124,
    "tc": "24:04.124",
-   "frame": 43324
+   "frame": 43324,
+   "kind": "verdict"
   },
   {
    "section": "ch12_caiaphas",
@@ -387,7 +424,8 @@
    },
    "t": 1513.884,
    "tc": "25:13.884",
-   "frame": 45417
+   "frame": 45417,
+   "kind": "verdict"
   },
   {
    "section": "ch13_pilate",
@@ -399,7 +437,8 @@
    },
    "t": 1598.404,
    "tc": "26:38.404",
-   "frame": 47952
+   "frame": 47952,
+   "kind": "verdict"
   },
   {
    "section": "ch14_yehohanan",
@@ -411,7 +450,8 @@
    },
    "t": 1714.004,
    "tc": "28:34.004",
-   "frame": 51420
+   "frame": 51420,
+   "kind": "verdict"
   }
  ],
  "scripture": [
