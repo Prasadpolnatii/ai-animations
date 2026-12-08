@@ -14,7 +14,7 @@ Brand rules: no face for Jesus (swaddled bundle of light); **no violence shown**
 | 0:16 | N | "Even Caesar Augustus reportedly joked:" | Cut to the Rome stage (Via Romana), Augustus smug |
 | 0:18 | AUGUSTUS | "I'd rather be Herod's pig than his son." | Rome stage (Via Romana), Augustus smug; a pig pops in next to him; chip "reportedly · Macrobius" |
 | 0:21 | N | "Herod didn't eat pork." | Pig looks at the camera (dry beat) |
-| 0:21 | N | "Then wise men arrive, asking: where is the one born king of the Jews?" | Magi caravan route from the east into Jerusalem; **Matthew 2:2** |
+| 0:23 | N | "Then wise men arrive, asking: where is the one born king of the Jews?" | Magi caravan route from the east into Jerusalem; **Matthew 2:2** |
 | 0:26 | N | "His scholars point to one town. Bethlehem." | Callback to the Rome reel: Micah 5:2 chip; Bethlehem glows |
 | 0:30 | N | "Five kilometers from his fortress." | Tilted map again: fortress and Bethlehem, "5 KM" |
 | 0:33 | N | "He sends soldiers to Bethlehem, targeting every boy two years and under." | Map dims, red ring around Bethlehem (nothing else shown); **Matthew 2:16** |
