@@ -140,7 +140,7 @@ const Victims: React.FC<{frame: number; start: number; end: number; marks: numbe
 /** "5 KM": dashed line between the fortress and Bethlehem with a label. */
 // The real 5 km is only ~30 px at this zoom, so the fortress is drawn as a callout: offset down-right of its true
 // point (it lies south-east of Bethlehem), with a dashed "5 KM" line from the Bethlehem pin to the hill's foot.
-const FORT_OFFSET = {x: 150, y: 210};
+const FORT_OFFSET = {x: 200, y: 470};
 const fortAt = (cam: Cam) => {
 	const p = toScreen(HERODIUM[0], HERODIUM[1], cam);
 	return {x: p.x + FORT_OFFSET.x, y: p.y + FORT_OFFSET.y};
@@ -148,7 +148,8 @@ const fortAt = (cam: Cam) => {
 
 const FiveKm: React.FC<{cam: Cam; frame: number; start: number; end: number}> = ({cam, frame, start, end}) => {
 	if (frame < start || frame > end) return null;
-	const a = fortAt(cam);
+	const f = fortAt(cam);
+	const a = {x: f.x - 130, y: f.y - 190}; // the hill's upper-left flank, so the line stays visible
 	const b = toScreen(BETHLEHEM[0], BETHLEHEM[1], cam);
 	const o = start <= 0 ? 1 : win(frame, start, end, 5);
 	return (
@@ -159,8 +160,8 @@ const FiveKm: React.FC<{cam: Cam; frame: number; start: number; end: number}> = 
 			<div
 				style={{
 					position: 'absolute',
-					left: (a.x + b.x) / 2 - 120,
-					top: (a.y + b.y) / 2 - 10,
+					left: (a.x + b.x) / 2 - 110,
+					top: (a.y + b.y) / 2,
 					translate: '-50% -50%',
 					opacity: o,
 					padding: '8px 22px',
@@ -205,7 +206,7 @@ export const HerodReel: React.FC = () => {
 					<FiveKm cam={cam} frame={frame} start={0} end={DURATION_MS} />
 					<Pin cam={cam} at={BETHLEHEM} label="BETHLEHEM" color="#e0a42a" frame={frame} start={-30} end={1e9} />
 					<div style={{position: 'absolute', left: fortAt(cam).x, top: fortAt(cam).y + 40, translate: '-50% -100%'}}>
-						<Fortress width={480} dead={dead} />
+						<Fortress width={400} dead={dead} />
 					</div>
 					<div style={{position: 'absolute', left: fortAt(cam).x, top: fortAt(cam).y + 46, translate: '-50% 0', fontFamily: sans, fontWeight: 900, fontSize: 40, letterSpacing: 3, color: 'white', textShadow: '0 3px 10px rgba(0,0,0,.9)', whiteSpace: 'nowrap'}}>
 						HEROD&apos;S FORTRESS
@@ -222,7 +223,7 @@ export const HerodReel: React.FC = () => {
 
 			{/* "Herod the Great. Rome's king of Judea." */}
 			{frame >= F('Herod', 1) && frame < F('Even', 1, -200) ? (
-				<div style={{position: 'absolute', left: 540, top: 1380, translate: '-50% -100%', scale: String(pop(frame, F('Herod', 1), 8))}}>
+				<div style={{position: 'absolute', left: 800, top: 1600, translate: '-50% -100%', scale: String(pop(frame, F('Herod', 1), 8))}}>
 					<Herod width={260} mood={frame >= F('killed') ? 'angry' : 'neutral'} />
 				</div>
 			) : null}
@@ -241,7 +242,7 @@ export const HerodReel: React.FC = () => {
 					</div>
 					{frame >= F('pig', 1, -150) ? (
 						<div style={{position: 'absolute', left: 760, top: 1310, translate: '-50% -100%', scale: String(pop(frame, F('pig', 1, -150), 9))}}>
-							<Pig width={frame >= F('pork') ? 270 : 230} />
+							<Pig width={frame >= F('pork') ? 225 : 195} />
 						</div>
 					) : null}
 					<SpeechBubble text="I'd rather be Herod's pig than his son." x={540} y={820} frame={frame} start={F("I'd")} end={F('pork', 1, -100)} width={620} />
@@ -250,7 +251,7 @@ export const HerodReel: React.FC = () => {
 			) : null}
 
 			{/* THE MAGI: from the east to Jerusalem */}
-			<Route cam={cam} path={MAGI_ROUTE} frame={frame} start={F('wise', 1, 200)} drawEnd={F('Jews')} end={F('scholars', 1, 100)} color="#ffd35c" head={<Magi width={240} />} />
+			<Route cam={cam} path={MAGI_ROUTE} frame={frame} start={F('wise', 1, 200)} drawEnd={F('Jews')} end={F('scholars', 1, 100)} color="#ffd35c" head={<Magi width={330} />} />
 			<Pin cam={cam} at={JERUSALEM} label="JERUSALEM" color="#b8322a" frame={frame} start={F('Jews', 1, -200)} end={F('Bethlehem', 1, -200)} />
 			<VerseBadge text="Matthew 2:2" frame={frame} start={F('wise')} end={F('scholars', 1, -100)} />
 

@@ -64,6 +64,10 @@ ITEMS = {
     "mary_worried": ("mary_pair", (740, 0, 1536, 1024), 1.16, False),  # walking, bent, hand on her back
     "mary_happy": ("mary_happy", None, 1.5, False),  # kneeling, hands together
     "micah_neutral": ("micah_neutral", None, 1.0, False),
+    # ---- Herod Short ----
+    "herod_neutral": ("herod_neutral", None, 1.0, False),
+    "herod_worried": ("herod_worried", None, 1.04, False),  # leaning back
+    "herod_angry": ("herod_angry", None, 1.06, False),  # leaning forward, pointing
 }
 
 # name: (source file, mode, crop box[, sky sample boxes]). Modes: "trim" = cut out and trim; "canvas" = cut out,
@@ -90,7 +94,16 @@ PROPS = {
     "walkraw_2": ("walk_strip", "canvas", (425, 0, 845, 724)),
     "walkraw_3": ("walk_strip", "canvas", (845, 0, 1276, 724)),
     "walkraw_4": ("walk_strip", "canvas", (1276, 0, 1703, 724)),
-    "walkraw_5": ("walk_strip", "canvas", (1703, 0, 2172, 724)),  # painted checkerboard background: BiRefNet removes it  # BiRefNet keeps the flag/milestone and drops the road itself
+    "walkraw_5": ("walk_strip", "canvas", (1703, 0, 2172, 724)),
+    # escape to Egypt walk cycle (Mary carrying the baby); frames touch, split at the emptiest columns
+    "walkegraw_1": ("walk_egypt_strip", "canvas", (0, 0, 391, 724)),
+    "walkegraw_2": ("walk_egypt_strip", "canvas", (391, 0, 835, 724)),
+    "walkegraw_3": ("walk_egypt_strip", "canvas", (835, 0, 1291, 724)),
+    "walkegraw_4": ("walk_egypt_strip", "canvas", (1291, 0, 1735, 724)),
+    "walkegraw_5": ("walk_egypt_strip", "canvas", (1735, 0, 2172, 724)),
+    "herodium": ("herodium", "alpha", None),  # BiRefNet drops the hill; the source alpha is a clean silhouette
+    "magi": ("magi", "trim", None),
+    "pig": ("pig", "trim", None),  # painted checkerboard background: BiRefNet removes it  # BiRefNet keeps the flag/milestone and drops the road itself
 }
 PROP_MAX = 1400
 
