@@ -14,6 +14,7 @@ import { geoMercator, geoPath } from "d3-geo";
 import type { FeatureCollection } from "geojson";
 import geo from "../data/geo/neareast.json";
 import relief from "../data/relief.json";
+import territoryGeo from "../data/territories.geo.json";
 import { assets } from "../data";
 import { TERRITORIES, TERRITORY_COLORS, Voice2 } from "../data/territories";
 import { C, F } from "../theme";
@@ -82,24 +83,8 @@ export type MapRoute = { pts: Array<[number, number]>; inF: number; dur?: number
  */
 export type MapHighlight = { name?: string; region?: keyof typeof TERRITORIES; voice?: Voice2; inF: number; outF?: number };
 
-/** Closed Catmull-Rom through the territory points, in base projection units (soft, hand-drawn edge). */
-const regionPath = (pts: Array<[number, number]>) => {
-  const p = pts.map(([lo, la]) => proj(lo, la));
-  const n = p.length;
-  let d = `M${p[0][0].toFixed(2)} ${p[0][1].toFixed(2)}`;
-  for (let i = 0; i < n; i++) {
-    const p0 = p[(i - 1 + n) % n];
-    const p1 = p[i];
-    const p2 = p[(i + 1) % n];
-    const p3 = p[(i + 2) % n];
-    // light rounding (1/12 tension): reads as a drawn border, not a balloon
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 12, p1[1] + (p2[1] - p0[1]) / 12];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 12, p2[1] - (p3[1] - p1[1]) / 12];
-    d += ` C${c1[0].toFixed(2)} ${c1[1].toFixed(2)} ${c2[0].toFixed(2)} ${c2[1].toFixed(2)} ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
-  }
-  return d + " Z";
-};
-const REGION_D: Record<string, string> = Object.fromEntries(Object.entries(TERRITORIES).map(([k, t]) => [k, regionPath(t.pts)]));
+const TERR_GEO = territoryGeo as unknown as Record<string, GeoJSON.Feature>;
+const REGION_D: Record<string, string> = Object.fromEntries(Object.keys(TERRITORIES).map((k) => [k, path(TERR_GEO[k]) ?? ""]));
 /** A real photo in a hexagon, linked to its place on the map. x/y = hexagon centre on screen. */
 export type MapCallout = { id: string; lon: number; lat: number; x: number; y: number; title: string; sub: string; inF: number; outF?: number };
 
@@ -267,7 +252,7 @@ export const MapView: React.FC<{
                 const fill = interpolate(frame, [h.inF + 18, h.inF + 46], [0, 1], { ...clamp, easing: easeOut });
                 const out = h.outF === undefined ? 1 : interpolate(frame, [h.outF, h.outF + 14], [1, 0], clamp);
                 const pulse = 0.85 + 0.15 * Math.sin((frame - h.inF) / 18);
-                const dash = { pathLength: 1, strokeDasharray: `${draw} 1`, strokeLinejoin: "round" as const, strokeLinecap: "round" as const, vectorEffect: "non-scaling-stroke" as const, fill: "none" };
+                const dash = { pathLength: 1, strokeDasharray: `${draw} 1`, strokeLinejoin: "miter" as const, strokeLinecap: "butt" as const, vectorEffect: "non-scaling-stroke" as const, fill: "none" };
                 return (
                   <g key={`h${i}`} opacity={out}>
                     {/* bold colour + halftone fill */}
