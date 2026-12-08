@@ -25,8 +25,8 @@ export const DURATION_MS = words[words.length - 1].e + 650;
 
 // ---------- geography ----------
 type LL = [number, number];
-const HERODIUM: LL = [35.241, 31.666]; // ~5 km SE of Bethlehem (his fortress-palace and tomb)
-const BETHLEHEM: LL = [35.2, 31.705];
+export const HERODIUM: LL = [35.241, 31.666]; // ~5 km SE of Bethlehem (his fortress-palace and tomb)
+export const BETHLEHEM: LL = [35.2, 31.705];
 const JERUSALEM: LL = [35.23, 31.78];
 const ROME: LL = [12.48, 41.89];
 const MAGI_ROUTE: LL[] = [[44.4, 32.5], [41.5, 34.4], [38.6, 35.6], [36.7, 34.6], [35.9, 32.9], JERUSALEM]; // from Babylon, round the Fertile Crescent
