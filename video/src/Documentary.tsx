@@ -21,6 +21,7 @@ const SCENES: Record<string, React.FC> = {
 const TAIL = 30;
 const titleIn = sec2f(at("cold_open", "names israel's king", { edge: "end" }) + 0.15);
 const TITLE_DUR = 105;
+const DUAL_MONO_GAIN = Math.pow(10, -3.01 / 20);
 
 export const Documentary: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: C.bg }}>
@@ -40,6 +41,8 @@ export const Documentary: React.FC = () => (
     <Sequence name="Main title" from={titleIn} durationInFrames={TITLE_DUR}>
       <TitleCard dur={TITLE_DUR} />
     </Sequence>
-    <Audio src={staticFile("audio/master.wav")} />
+    {/* The master is mono at -14 LUFS. Remotion writes it as dual-mono stereo, which BS.1770 measures
+        +3 LU louder, so the stereo deliverable gets -3.01 dB to measure -14 LUFS as stereo too. */}
+    <Audio src={staticFile("audio/master.wav")} volume={DUAL_MONO_GAIN} />
   </AbsoluteFill>
 );
