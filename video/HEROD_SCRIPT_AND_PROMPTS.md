@@ -1,6 +1,6 @@
 # "The king who was terrified of a baby" (Christmas Short #2, post ~Dec 12–14)
 
-~150 words, ~50 s. Same format as the Rome reel: satellite map, the owner's 3D cast, word-synced graphics, a loop.
+~160 words, ~52 s. Same format as the Rome reel: satellite map, the owner's 3D cast, word-synced graphics, a loop.
 Brand rules: no face for Jesus (swaddled bundle of light); **no violence shown** (Bethlehem dims, a red ring, nothing more).
 
 ## Script v2 (voice: Chatterbox, narrator voice "B"; AUGUSTUS pitch −2 as before)
@@ -11,12 +11,13 @@ Brand rules: no face for Jesus (swaddled bundle of light); **no violence shown**
 | 0:03 | N | "And he was terrified of a baby." | Push in on the Bethlehem dot; Herod pops up, alarmed |
 | 0:06 | N | "Herod the Great. Rome's king of Judea." | Pull out: Judea slab lifts; ROME pin far west |
 | 0:10 | N | "He killed his own wife. Then two sons. Then a third, five days before he died." | Counter of portraits greying out (no blood), chips "29 BC", "7 BC", "4 BC" |
-| 0:16 | AUGUSTUS | "I'd rather be Herod's pig than his son." | Rome stage (Via Romana), Augustus smug; a pig pops in next to him; chip "reportedly · Macrobius" |
-| 0:19 | N | "Herod didn't eat pork." | Pig looks at the camera (dry beat) |
+| 0:16 | N | "Even Caesar Augustus reportedly joked:" | Cut to the Rome stage (Via Romana), Augustus smug |
+| 0:18 | AUGUSTUS | "I'd rather be Herod's pig than his son." | Rome stage (Via Romana), Augustus smug; a pig pops in next to him; chip "reportedly · Macrobius" |
+| 0:21 | N | "Herod didn't eat pork." | Pig looks at the camera (dry beat) |
 | 0:21 | N | "Then wise men arrive, asking: where is the one born king of the Jews?" | Magi caravan route from the east into Jerusalem; **Matthew 2:2** |
 | 0:26 | N | "His scholars point to one town. Bethlehem." | Callback to the Rome reel: Micah 5:2 chip; Bethlehem glows |
 | 0:30 | N | "Five kilometers from his fortress." | Tilted map again: fortress and Bethlehem, "5 KM" |
-| 0:33 | N | "He orders every boy in Bethlehem, two years and under…" | Map dims, red ring around Bethlehem (nothing else shown); **Matthew 2:16** |
+| 0:33 | N | "He sends soldiers to Bethlehem, targeting every boy two years and under." | Map dims, red ring around Bethlehem (nothing else shown); **Matthew 2:16** |
 | 0:37 | N | "But Joseph had already left. By night. For Egypt." | Night route to Egypt, the walk cycle (Mary holding the bundle of light); **Matthew 2:14** |
 | 0:42 | N | "Herod died soon after." | Fortress pin greys; **Matthew 2:19** |
 | 0:44 | N | "He built a mountain so the world would never forget his name." | Slow tilted orbit of the fortress cone |
@@ -64,7 +65,8 @@ Rules: one character per image, full body head to feet, places and props isolate
 > Same 3D feature-film style. Square 1024×1024.
 
 ### Walk strip with the baby: `walk_egypt_strip.png`
-> The same Joseph and Mary as before (same faces and clothes), walking to the viewer's right at night, **5 poses
+> The same Joseph and Mary as before (same faces and clothes), walking to the viewer's right at night (same
+> direction as the first strip, for consistency; the code mirrors it so they walk left/south-west towards Egypt), **5 poses
 > of one walk cycle side by side in one wide image** (like the earlier strip). Mary is no longer pregnant: she
 > holds a **newborn completely wrapped in white swaddling cloth, shown only as a softly glowing bundle; no
 > face visible**. Joseph leads with his staff and a small oil lantern. Transparent background. 2172×724.
