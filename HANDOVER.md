@@ -68,6 +68,13 @@ The owner is a React engineer. Keep chat replies short and practical.
   `king_worried` and `king_sad` as separate images; optional `citizen3–6`; optional Nineveh on a plain
   background (now shown as a rounded scene card).
 
+## Herod Short "The king who was terrified of a baby" (rendered 2026-12-08)
+* Composition `HerodReel` (`video/src/herod/`), script/prompts `video/HEROD_SCRIPT_AND_PROMPTS.md`, voice B,
+  owner's art (herod_*, herodium from its own alpha, magi, pig, walk_egypt_1..5 mirrored to head SW).
+* Music: "Regal Tension to Hushed Chord" plan `0@start,24@Even-200,123@sends-300,136@Herod#3-300`, MUSIC_VOL 0.1362.
+* Render the whole reel with `--concurrency=1` (nearly every shot is tilted; 3 min 8 s), scan frames, master
+  `volume=2.7dB` + the oversampled limiter → −14.5 LUFS, −1.8 dBTP. Final `video/renders/herod-reel.mp4`.
+
 ## Christmas reel "How Rome Accidentally Fulfilled a 700-Year Prophecy" (rendered 2026-12-06)
 * Composition `BethlehemReel` (`video/src/bethlehem/`): script v3 in `script.json`, Chatterbox voice (AUGUSTUS
   pitch −2, ADVISOR +2). Whisper `words.json` hand-fixed: "Judas Clans" → "Judah's clans", capitals,
