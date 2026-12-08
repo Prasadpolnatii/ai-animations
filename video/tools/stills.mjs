@@ -11,7 +11,7 @@ const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), enable
 const composition = await selectComposition({ serveUrl, id: "Documentary", browserExecutable });
 for (const s of secs) {
   const frame = Math.round(Number(s) * 30);
-  await renderStill({ serveUrl, composition, frame, output: path.join(out, `t${String(s).padStart(7, "0")}.jpg`), imageFormat: "jpeg", jpegQuality: 80, scale: 0.5, browserExecutable });
+  await renderStill({ serveUrl, composition, frame, output: path.join(out, `t${String(s).padStart(7, "0")}.jpg`), imageFormat: "jpeg", jpegQuality: 85, scale: Number(process.env.SCALE ?? 0.5), browserExecutable });
   process.stdout.write(`${s} `);
 }
 console.log("done");

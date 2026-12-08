@@ -2,7 +2,7 @@
  * Editorial map, after the Johnny Harris-style references:
  *  - a flat map seen through a tilted lens (CSS 3D perspective; no 3D engine), so the camera "flies"
  *  - Natural Earth shaded relief under crisp Natural Earth vectors, paper fibre multiplied on top
- *  - modern countries draw on with a glowing outline, then fill with a halftone texture
+ *  - territories draw on with a crisp glowing border, then fill with a translucent jewel tone (relief stays visible)
  *  - routes draw with marching dashes and a glowing head; labels type themselves out
  *  - hexagon photo callouts (real, credited photos) with a nameplate and a leader line to their place
  *  - a real-distance scale readout, vignette, and (globally) film grain
@@ -16,7 +16,7 @@ import geo from "../data/geo/neareast.json";
 import relief from "../data/relief.json";
 import territoryGeo from "../data/territories.geo.json";
 import { assets } from "../data";
-import { TERRITORIES, TERRITORY_COLORS, Voice2 } from "../data/territories";
+import { MODERN_COLORS, TERRITORIES, VOICE_COLORS, Voice2, lighten } from "../data/territories";
 import { C, F } from "../theme";
 import { clamp, CreditScrim, easeOut } from "./primitives";
 
@@ -77,9 +77,9 @@ export type MapLabel = {
 export type MapGlow = { lon: number; lat: number; r: number; color: string; inF: number; outF?: number };
 export type MapRoute = { pts: Array<[number, number]>; inF: number; dur?: number; color?: string };
 /**
- * A territory that draws on with a bright glowing border, then fills with colour + halftone.
+ * A territory that draws on with a bright glowing border, then fills with a translucent jewel tone.
  * `name` = a modern country (exact Natural Earth border); `region` = an ancient territory
- * (approximate extent, see data/territories.ts). `voice`: enemy (crimson) / judah (amber).
+ * (approximate extent, see data/territories.ts). Colour: the territory's own jewel tone, else MODERN_COLORS, else `voice`.
  */
 export type MapHighlight = { name?: string; region?: keyof typeof TERRITORIES; voice?: Voice2; inF: number; outF?: number };
 
@@ -193,6 +193,20 @@ export const MapView: React.FC<{
       interpolate(frame, [inF, inF + 14], [0, 1], { ...clamp, easing: easeOut }),
       outF === undefined ? 1 : interpolate(frame, [outF, outF + 12], [1, 0], clamp),
     );
+  // territory highlights, computed once for the fill pass (under the water) and the border pass (over it)
+  const HL = highlights.flatMap((h, i) => {
+    const t = h.region ? TERRITORIES[h.region] : undefined;
+    const d = t ? REGION_D[h.region as string] : h.name ? COUNTRY[h.name] : undefined;
+    if (!d) return [];
+    const base = t?.color ?? (h.name ? MODERN_COLORS[h.name] : undefined) ?? VOICE_COLORS[h.voice ?? "judah"];
+    const draw = interpolate(frame, [h.inF, h.inF + 36], [0, 1], { ...clamp, easing: easeOut });
+    const fill = interpolate(frame, [h.inF + 18, h.inF + 46], [0, 1], { ...clamp, easing: easeOut });
+    const out = h.outF === undefined ? 1 : interpolate(frame, [h.outF, h.outF + 14], [1, 0], clamp);
+    const pulse = 0.85 + 0.15 * Math.sin((frame - h.inF) / 18);
+    const dash = { pathLength: 1, strokeDasharray: `${draw} 1`, strokeLinejoin: "round" as const, strokeLinecap: "round" as const, vectorEffect: "non-scaling-stroke" as const, fill: "none" };
+    const fo = fill * out;
+    return [{ i, d, base, out, pulse, dash, fo }];
+  });
   const groupT = `translate(960 540) scale(${z}) translate(${-cx} ${-cy})`;
 
   // real-distance scale readout at the camera centre
@@ -201,7 +215,7 @@ export const MapView: React.FC<{
   const barPx = km / kmPerPx;
 
   return (
-    <AbsoluteFill style={{ background: "#0a1114", overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: "#050d22", overflow: "hidden" }}>
       {/* ---------------- the tilted plane: relief, vectors, highlights, routes, paper ---------------- */}
       <AbsoluteFill style={{ perspective: PERSP, perspectiveOrigin: "960px 540px" }}>
         <div
@@ -230,42 +244,28 @@ export const MapView: React.FC<{
             }}
           />
           <svg width={3920} height={2680} viewBox="-1000 -800 3920 2680" style={{ position: "absolute", left: -1000, top: -800, overflow: "visible" }}>
-            <defs>
-              {(Object.keys(TERRITORY_COLORS) as Voice2[]).map((v) => (
-                <pattern key={v} id={`halftone-${v}`} width={10} height={10} patternUnits="userSpaceOnUse" patternTransform={`scale(${1 / z}) rotate(30)`}>
-                  <circle cx={5} cy={5} r={2.3} fill={TERRITORY_COLORS[v].dots} />
-                </pattern>
-              ))}
-            </defs>
             <g transform={groupT}>
               <path d={P.land} fill="none" stroke="rgba(237,230,216,0.38)" strokeWidth={1.3} vectorEffect="non-scaling-stroke" />
               <path d={P.borders} fill="none" stroke="rgba(237,230,216,0.2)" strokeWidth={1} strokeDasharray="5 5" vectorEffect="non-scaling-stroke" />
-              <path d={P.rivers} fill="none" stroke="#4a7684" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
-              <path d={P.lakes} fill="#14262d" stroke="rgba(143,179,196,0.6)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
-              {highlights.map((h, i) => {
-                const t = h.region ? TERRITORIES[h.region] : undefined;
-                const d = t ? REGION_D[h.region as string] : h.name ? COUNTRY[h.name] : undefined;
-                if (!d) return null;
-                const col = TERRITORY_COLORS[h.voice ?? t?.voice ?? "judah"];
-                const voice = h.voice ?? t?.voice ?? "judah";
-                const draw = interpolate(frame, [h.inF, h.inF + 36], [0, 1], { ...clamp, easing: easeOut });
-                const fill = interpolate(frame, [h.inF + 18, h.inF + 46], [0, 1], { ...clamp, easing: easeOut });
-                const out = h.outF === undefined ? 1 : interpolate(frame, [h.outF, h.outF + 14], [1, 0], clamp);
-                const pulse = 0.85 + 0.15 * Math.sin((frame - h.inF) / 18);
-                const dash = { pathLength: 1, strokeDasharray: `${draw} 1`, strokeLinejoin: "miter" as const, strokeLinecap: "butt" as const, vectorEffect: "non-scaling-stroke" as const, fill: "none" };
-                return (
-                  <g key={`h${i}`} opacity={out}>
-                    {/* bold colour + halftone fill */}
-                    <path d={d} fill={col.fill} fillOpacity={0.58 * fill} />
-                    <path d={d} fill={`url(#halftone-${voice})`} opacity={0.9 * fill} />
-                    {/* bright glowing border, drawn on */}
-                    <path d={d} {...dash} stroke={col.glow} strokeOpacity={0.12 * pulse} strokeWidth={30} />
-                    <path d={d} {...dash} stroke={col.glow} strokeOpacity={0.28 * pulse} strokeWidth={15} />
-                    <path d={d} {...dash} stroke={col.glow} strokeOpacity={0.6} strokeWidth={6} />
-                    <path d={d} {...dash} stroke={col.line} strokeWidth={2.6} />
+              {HL.map(({ i, d, base, fo }) => (
+                  <React.Fragment key={`hf${i}`}>
+                    {/* translucent jewel tone blended into the relief (no group opacity: it would isolate the blend) */}
+                    <path d={d} fill={base} fillOpacity={0.26 * fo} style={{ mixBlendMode: "multiply" }} />
+                    <path d={d} fill={base} fillOpacity={0.42 * fo} style={{ mixBlendMode: "overlay" }} />
+                    <path d={d} fill={base} fillOpacity={0.16 * fo} />
+                  </React.Fragment>
+              ))}
+              {/* water sits above the fills: seas and lakes stay deep navy */}
+              <path d={P.rivers} fill="none" stroke="#3f7fb8" strokeOpacity={0.85} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+              <path d={P.lakes} fill="#0b2148" stroke="rgba(150,190,235,0.55)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
+              {HL.map(({ i, d, base, out, pulse, dash }) => (
+                  <g key={`hs${i}`} opacity={out}>
+                    {/* bright, crisp glowing border, drawn on */}
+                    <path d={d} {...dash} stroke={base} strokeOpacity={0.22 * pulse} strokeWidth={20} />
+                    <path d={d} {...dash} stroke={lighten(base, 0.2)} strokeOpacity={0.5 * pulse} strokeWidth={8} />
+                    <path d={d} {...dash} stroke={lighten(base, 0.62)} strokeWidth={2.6} />
                   </g>
-                );
-              })}
+              ))}
             </g>
             {glows.map((g, i) => {
               const [x, y] = toPlane(g.lon, g.lat);
@@ -291,23 +291,26 @@ export const MapView: React.FC<{
               const head = pts[pts.length - 1];
               const prev = pts[Math.max(0, pts.length - 3)];
               const ang = Math.atan2(head[1] - prev[1], head[0] - prev[0]);
-              const color = r.color ?? C.brass;
+              const glowC = "#ffc95c"; // routes are always luminous golden-white
+              const core = "#fff4d8";
               const done = prog >= 0.999;
+              const ah = 22; // arrowhead length
+              const tri = `M ${head[0] + ah * 0.35 * Math.cos(ang)} ${head[1] + ah * 0.35 * Math.sin(ang)} L ${head[0] - ah * Math.cos(ang - 0.5)} ${head[1] - ah * Math.sin(ang - 0.5)} L ${head[0] - ah * 0.6 * Math.cos(ang)} ${head[1] - ah * 0.6 * Math.sin(ang)} L ${head[0] - ah * Math.cos(ang + 0.5)} ${head[1] - ah * Math.sin(ang + 0.5)} Z`;
               return (
                 <g key={`r${i}`}>
-                  <path d={d} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
-                  <path d={d} fill="none" stroke={color} strokeWidth={3.2} strokeDasharray="14 10" strokeDashoffset={-frame * 1.4} strokeLinecap="round" />
+                  <path d={d} fill="none" stroke="rgba(0,0,0,0.45)" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={d} fill="none" stroke={glowC} strokeOpacity={0.28} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={d} fill="none" stroke={glowC} strokeOpacity={0.5} strokeWidth={6.5} strokeDasharray="14 10" strokeDashoffset={-frame * 1.4} strokeLinecap="round" />
+                  <path d={d} fill="none" stroke={core} strokeWidth={3} strokeDasharray="14 10" strokeDashoffset={-frame * 1.4} strokeLinecap="round" />
                   {done ? (
-                    <path
-                      d={`M ${head[0]} ${head[1]} l ${-18 * Math.cos(ang - 0.45)} ${-18 * Math.sin(ang - 0.45)} M ${head[0]} ${head[1]} l ${-18 * Math.cos(ang + 0.45)} ${-18 * Math.sin(ang + 0.45)}`}
-                      stroke={color}
-                      strokeWidth={4}
-                      strokeLinecap="round"
-                    />
+                    <>
+                      <path d={tri} fill={glowC} opacity={0.35} stroke={glowC} strokeWidth={10} strokeLinejoin="round" />
+                      <path d={tri} fill={core} stroke="rgba(0,0,0,0.35)" strokeWidth={1} strokeLinejoin="round" />
+                    </>
                   ) : (
                     <>
-                      <circle cx={head[0]} cy={head[1]} r={16} fill={color} opacity={0.22} />
-                      <circle cx={head[0]} cy={head[1]} r={6} fill="#fff6e6" />
+                      <circle cx={head[0]} cy={head[1]} r={18} fill={glowC} opacity={0.3} />
+                      <circle cx={head[0]} cy={head[1]} r={6.5} fill={core} />
                     </>
                   )}
                 </g>
@@ -317,7 +320,7 @@ export const MapView: React.FC<{
           {/* paper fibre, multiplied, travelling with the map */}
           <Img
             src={staticFile("fx/paper.jpg")}
-            style={{ position: "absolute", left: -240, top: -260, width: 2400, height: 1600, mixBlendMode: "multiply", opacity: 0.55, maxWidth: "none" }}
+            style={{ position: "absolute", left: -240, top: -260, width: 2400, height: 1600, mixBlendMode: "multiply", opacity: 0.32, maxWidth: "none" }}
           />
         </div>
       </AbsoluteFill>
@@ -334,9 +337,9 @@ export const MapView: React.FC<{
         const halo = "0 1px 2px rgba(0,0,0,0.9), 0 0 14px rgba(0,0,0,0.75)";
         const style: React.CSSProperties =
           l.kind === "region"
-            ? { fontFamily: F.serif, fontWeight: 600, fontSize: 44, letterSpacing: "0.32em", color: C.brass, textTransform: "uppercase", textShadow: halo }
+            ? { fontFamily: F.serif, fontWeight: 700, fontSize: 50, letterSpacing: "0.2em", color: "#ffffff", textTransform: "uppercase", textShadow: "0 2px 3px rgba(0,0,0,0.85), 0 4px 18px rgba(0,0,0,0.7), 0 0 40px rgba(0,0,0,0.45)" }
             : l.kind === "water"
-              ? { fontFamily: F.serifItalic, fontStyle: "italic", fontWeight: 500, fontSize: 32, letterSpacing: "0.04em", color: "#a9cbd6", textShadow: halo }
+              ? { fontFamily: F.serifItalic, fontStyle: "italic", fontWeight: 500, fontSize: 32, letterSpacing: "0.04em", color: "#bcd8f2", textShadow: halo }
               : l.kind === "modern"
                 ? { fontFamily: F.mono, fontWeight: 500, fontSize: 18, letterSpacing: "0.22em", color: "rgba(246,240,228,0.92)", textTransform: "uppercase", textShadow: "0 1px 2px rgba(0,0,0,1), 0 0 10px rgba(0,0,0,0.95), 0 0 22px rgba(0,0,0,0.8)" }
                 : { fontFamily: F.sans, fontWeight: 600, fontSize: 28, letterSpacing: "0.01em", color: C.ink, textShadow: halo };
@@ -344,8 +347,9 @@ export const MapView: React.FC<{
           <div key={i} style={{ position: "absolute", left: x, top: y, opacity: Math.min(1, o * 2) }}>
             {l.kind === "city" ? (
               <>
-                <div style={{ position: "absolute", left: -14, top: -14, width: 28, height: 28, borderRadius: 14, border: `1.5px solid rgba(237,230,216,${0.5 * (1 - ((frame / 40) % 1))})`, scale: String(0.6 + 0.8 * ((frame / 40) % 1)) }} />
-                <div style={{ position: "absolute", left: -7, top: -7, width: 14, height: 14, borderRadius: 7, background: C.ink, boxShadow: "0 0 0 3px rgba(11,10,9,0.75), 0 2px 8px rgba(0,0,0,0.8)" }} />
+                {/* clean ringed marker: white ring, dark gap, white core */}
+                <div style={{ position: "absolute", left: -12, top: -12, width: 24, height: 24, borderRadius: 12, border: "2.5px solid #ffffff", boxSizing: "border-box", background: "rgba(8,14,30,0.55)", boxShadow: "0 0 0 1.5px rgba(0,0,0,0.55), 0 2px 10px rgba(0,0,0,0.8), 0 0 14px rgba(255,255,255,0.25)" }} />
+                <div style={{ position: "absolute", left: -4.5, top: -4.5, width: 9, height: 9, borderRadius: 5, background: "#ffffff" }} />
                 <div style={{ position: "absolute", left: 18 + (l.dx ?? 0), top: -19 + (l.dy ?? 0) }}>
                   <Typed text={l.text} frame={frame} inF={l.inF} style={style} />
                 </div>

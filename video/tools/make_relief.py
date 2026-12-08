@@ -1,6 +1,6 @@
 """Natural Earth I shaded relief (public domain) → one raster in MapView's exact base Mercator space.
 
-usage (from video/): python3 tools/make_relief.py NE1_HR_LC_SR_W_DR.tif NE_VECTOR_DIR
+usage (from video/): python3 tools/make_relief.py NE1_HR_LC_SR.tif NE_VECTOR_DIR   (the variant without drawn drainages)
 Writes public/map/relief.jpg + src/data/relief.json, and re-clips the vectors to src/data/geo/neareast.json.
 
 Projection: identical to src/components/MapView.tsx — d3 geoMercator fitted so lon 24–56 / lat 20–42 fills
@@ -64,23 +64,35 @@ def poly_mask(fc_path, clip):
 clip = box(LON0 - 1, LAT0 - 1, LON1 + 1, LAT1 + 1)
 land = poly_mask(f"{NE}/ne_10m_land.geojson", clip) * (1 - poly_mask(f"{NE}/ne_10m_lakes.geojson", clip))
 
-# ---- dark museum grade: relief kept, colour muted, warm stone land vs deep teal sea
+# ---- photographic grade: crisp warm relief on land, deep navy water
 lum = (0.3 * rgb[..., 0] + 0.59 * rgb[..., 1] + 0.11 * rgb[..., 2])[..., None]
-muted = lum + (rgb - lum) * 0.35                             # 35 % of the land-cover colour
-relief = np.clip((muted - 0.22) * 1.45, 0, 1) ** 1.15        # expand the shading
-land_rgb = np.array([0.062, 0.055, 0.044]) + relief * np.array([0.30, 0.265, 0.215])
+# crisper ridges: unsharp the luminance before the curve
+lum_img = Image.fromarray((lum[..., 0] * 255).astype(np.uint8))
+blur = np.asarray(lum_img.filter(ImageFilter.GaussianBlur(3.0)), dtype=np.float32)[..., None] / 255.0
+sharp = np.clip(lum + 1.1 * (lum - blur), 0, 1)
+# the source's flat desert sits at ~0.895 luminance; shading departs from it both ways
+v = np.clip(0.55 + (sharp - 0.895) * 2.8, 0, 1)
+ramp_x = np.array([0.0, 0.30, 0.55, 0.80, 1.0])
+ramp_c = np.array([[0.120, 0.080, 0.050],    # deep umber shadow
+                   [0.270, 0.190, 0.118],
+                   [0.470, 0.370, 0.245],    # warm sandstone flat
+                   [0.700, 0.580, 0.400],
+                   [0.930, 0.820, 0.620]])   # sunlit ridge
+land_rgb = np.stack([np.interp(v[..., 0], ramp_x, ramp_c[:, c]) for c in range(3)], -1)
+chroma = np.clip(rgb / np.maximum(lum, 0.05), 0.6, 1.4)          # land-cover hue (green valleys, red sands)
+land_rgb = np.clip(land_rgb * (1 + 0.55 * (chroma - 1)), 0, 1)
 yy = np.linspace(0, 1, H)[:, None, None]
-sea_rgb = np.array([0.035, 0.063, 0.075]) + 0.012 * yy       # faint vertical falloff
-# a soft shelf glow just off the coast
+sea_rgb = np.array([0.020, 0.050, 0.130]) + np.array([0.004, 0.010, 0.022]) * yy   # rich dark navy
+# a lighter navy shelf just off the coast
 shelf = np.asarray(Image.fromarray((land * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), dtype=np.float32) / 255.0
-sea_rgb = sea_rgb + shelf[..., None] * np.array([0.02, 0.045, 0.05])
+sea_rgb = sea_rgb + shelf[..., None] * np.array([0.020, 0.075, 0.150])
 out = land[..., None] * land_rgb + (1 - land[..., None]) * sea_rgb
 img = Image.fromarray((out.clip(0, 1) * 255).astype(np.uint8))
 import os
 os.makedirs("public/map", exist_ok=True)
 img.save("public/map/relief.jpg", quality=90, optimize=True, progressive=True)
 json.dump({"x": X0, "y": Y0, "width": X1 - X0, "height": Y1 - Y0, "px": [W, H],
-           "source": "Natural Earth I with Shaded Relief, Water and Drainages (public domain)"},
+           "source": "Natural Earth I with Shaded Relief (public domain)"},
           open("src/data/relief.json", "w"), indent=1)
 print("relief", W, H)
 
