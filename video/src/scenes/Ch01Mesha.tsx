@@ -49,6 +49,7 @@ export const Ch01Mesha: React.FC = () => {
             { lon: PLACES.moab[0], lat: PLACES.moab[1] + 0.1, r: 26, color: C.enemy, inF: 8 },
             { lon: PLACES.israel[0], lat: PLACES.israel[1], r: 26, color: C.brass, inF: f("one of israel's oldest rivals") - tKingdom },
           ]}
+          callouts={[{ id: "mesha_detail", lon: PLACES.dhiban[0], lat: PLACES.dhiban[1], x: 1500, y: 330, title: "Mesha Stele", sub: "Found at Dhiban · 1868", inF: 40 }]}
         />
       </Shot>
 

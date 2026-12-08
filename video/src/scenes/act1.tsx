@@ -246,7 +246,7 @@ export const Ch03TelDan: React.FC = () => (
             <LeftShade />
             <Statement inF={6} kicker="Was David a legend?" text="An enemy king, about 150 years later, names David's dynasty" size={70} />
             <Reveal inF={r("it is the earliest")} style={{ position: "absolute", left: 120, bottom: 140, width: 1000 }}>
-              <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 36, color: C.brass }}>
+              <div style={{ fontFamily: F.sans, fontWeight: 400, fontSize: 34, color: C.brass }}>
                 The earliest widely accepted reference to David outside the Bible
               </div>
             </Reveal>

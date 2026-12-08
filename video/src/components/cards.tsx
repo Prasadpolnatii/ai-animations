@@ -47,8 +47,10 @@ export const Statement: React.FC<{
           fontWeight: 600,
           fontSize: size,
           lineHeight: 1.08,
+          letterSpacing: "-0.005em",
           color: C.ink,
           textShadow: "0 2px 18px rgba(0,0,0,0.75)",
+          textWrap: "balance",
         }}
       >
         {text}
@@ -56,7 +58,7 @@ export const Statement: React.FC<{
     </Reveal>
     {sub ? (
       <Reveal inF={subF ?? inF + 12} outF={outF}>
-        <div style={{ fontFamily: F.sans, fontSize: 34, lineHeight: 1.35, color: C.inkDim, marginTop: 22, textShadow: "0 1px 10px rgba(0,0,0,0.8)" }}>{sub}</div>
+        <div style={{ fontFamily: F.sans, fontWeight: 400, fontSize: 32, lineHeight: 1.38, color: C.inkDim, marginTop: 24, textShadow: "0 1px 10px rgba(0,0,0,0.8)", textWrap: "pretty" }}>{sub}</div>
       </Reveal>
     ) : null}
   </div>
@@ -108,7 +110,7 @@ export const NoteList: React.FC<{
         return (
           <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 26, marginTop: i === 0 && (kicker || title) ? 46 : 26, opacity: a, translate: `${(1 - a) * 20}px 0px` }}>
             <MarkIcon mark={it.mark ?? "dot"} a={a} />
-            <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 40, lineHeight: 1.25, color: C.ink, textShadow: "0 1px 10px rgba(0,0,0,0.8)" }}>{it.text}</div>
+            <div style={{ fontFamily: F.sans, fontWeight: 400, fontSize: 38, lineHeight: 1.3, color: C.ink, textShadow: "0 1px 10px rgba(0,0,0,0.8)", textWrap: "pretty" }}>{it.text}</div>
           </div>
         );
       })}
@@ -161,10 +163,10 @@ export const SourceCard: React.FC<{ inF: number; voice: Voice; origin: string; t
   <Reveal inF={inF} style={{ position: "absolute", left: 120, top: 540, translate: "0px -50%", width }}>
     <div style={{ padding: "44px 56px 48px", background: "linear-gradient(160deg, #2a2723 0%, #1d1b18 55%, #171512 100%)", border: "1px solid rgba(237,230,216,0.12)", boxShadow: "0 40px 100px rgba(0,0,0,0.7)" }}>
       <VoiceBadge voice={voice} origin={origin} size={20} />
-      <div style={{ fontFamily: F.serif, fontWeight: 500, fontSize: 50, lineHeight: 1.26, color: C.ink, marginTop: 28 }}>“{text}”</div>
+      <div style={{ fontFamily: F.serif, fontWeight: 500, fontSize: 48, lineHeight: 1.26, color: C.ink, marginTop: 32, textIndent: "-0.42em", textWrap: "pretty" }}>“{text}”</div>
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 30 }}>
         <div style={{ width: 46, height: 2, background: C.enemy }} />
-        <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 26, color: C.inkDim }}>{source}</div>
+        <div style={{ fontFamily: F.sans, fontWeight: 400, fontSize: 24, letterSpacing: "0.02em", color: C.inkDim }}>{source}</div>
       </div>
     </div>
   </Reveal>

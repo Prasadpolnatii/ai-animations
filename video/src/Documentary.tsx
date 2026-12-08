@@ -4,6 +4,7 @@ import { Audio } from "@remotion/media";
 import { timeline } from "./data";
 import { at, sec2f } from "./lib/cues";
 import { C } from "./theme";
+import { FilmGrain } from "./components/primitives";
 import { ChapterOverlay, EvidenceMeterOverlay, QuoteOverlay, ScriptureOverlay } from "./components/overlays";
 import { ColdOpen } from "./scenes/ColdOpen";
 import { Intro } from "./scenes/Intro";
@@ -59,6 +60,7 @@ export const Documentary: React.FC = () => (
     <Sequence name="Main title" from={titleIn} durationInFrames={TITLE_DUR}>
       <TitleCard dur={TITLE_DUR} />
     </Sequence>
+    <FilmGrain />
     {/* The master is mono at -14 LUFS. Remotion writes it as dual-mono stereo, which BS.1770 measures
         +3 LU louder, so the stereo deliverable gets -3.01 dB to measure -14 LUFS as stereo too. */}
     <Audio src={staticFile("audio/master.wav")} volume={DUAL_MONO_GAIN} />

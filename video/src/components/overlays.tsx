@@ -213,9 +213,11 @@ export const ScriptureOverlay: React.FC = () => {
             fontStyle: "italic",
             fontWeight: 500,
             fontSize: long ? 34 : 40,
-            lineHeight: 1.32,
+            lineHeight: 1.34,
             color: C.ink,
-            marginTop: 16,
+            marginTop: 18,
+            textIndent: "-0.4em",
+            textWrap: "pretty",
           }}
         >
           “{stripOuterQuotes(s.text)}”
@@ -271,7 +273,7 @@ const QuoteCard: React.FC<{ d: (typeof quoteData)[number]; frame: number }> = ({
         style={{
           position: "relative",
           width: 1440,
-          padding: "56px 90px 60px",
+          padding: "56px 96px 60px",
           opacity: o,
           scale: String(0.985 + 0.015 * a),
           background: modern
@@ -294,10 +296,11 @@ const QuoteCard: React.FC<{ d: (typeof quoteData)[number]; frame: number }> = ({
             fontFamily: modern ? F.serif : F.serif,
             fontWeight: modern ? 600 : 500,
             fontSize: size,
-            lineHeight: 1.28,
+            lineHeight: 1.3,
             color: modern ? C.newsInk : C.ink,
-            textAlign: modern ? "left" : "center",
-            columnCount: modern ? 1 : undefined,
+            textAlign: "left",
+            textWrap: "pretty",
+            textIndent: "-0.42em",
           }}
         >
           <span style={{ color: accent, opacity: 0.9 }}>“</span>
@@ -312,9 +315,9 @@ const QuoteCard: React.FC<{ d: (typeof quoteData)[number]; frame: number }> = ({
           })}
           <span style={{ color: accent, opacity: 0.9 }}>”</span>
         </div>
-        <div style={{ position: "relative", marginTop: 40, display: "flex", alignItems: "center", gap: 16, justifyContent: modern ? "flex-start" : "center" }}>
+        <div style={{ position: "relative", marginTop: 36, display: "flex", alignItems: "center", gap: 16, justifyContent: "flex-start" }}>
           <div style={{ width: 46, height: 2, background: modern ? C.newsInk : accent }} />
-          <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 26, letterSpacing: 1.2, color: modern ? "#4a443a" : C.inkDim }}>
+          <div style={{ fontFamily: F.sans, fontWeight: 400, fontSize: 24, letterSpacing: "0.03em", color: modern ? "#4a443a" : C.inkDim }}>
             {modern ? "Classified advertisement · The Wall Street Journal · " + meta.date : `${q.source} · ${meta.origin} · ${meta.date}`}
           </div>
         </div>
@@ -350,37 +353,58 @@ export const ChapterOverlay: React.FC = () => {
       {local < cardEnd + 2 && ch.id !== "intro" ? (
         <AbsoluteFill style={{ opacity: card }}>
           <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(8,7,6,0.94) 0%, rgba(8,7,6,0.78) 42%, rgba(8,7,6,0) 78%)" }} />
-          <div style={{ position: "absolute", left: 160, top: 540, translate: `0px -50%`, width: 1100 }}>
+          {m.num ? (
+            <div
+              style={{
+                position: "absolute",
+                left: 96,
+                top: 540,
+                translate: `0px -54%`,
+                fontFamily: F.serif,
+                fontWeight: 700,
+                fontSize: 560,
+                lineHeight: 1,
+                color: C.brass,
+                opacity: 0.07 * inA,
+                letterSpacing: "-0.04em",
+              }}
+            >
+              {String(m.num).padStart(2, "0")}
+            </div>
+          ) : null}
+          <div style={{ position: "absolute", left: 120, top: 540, translate: `0px -50%`, width: 1100 }}>
             {m.act ? <Kicker size={24} color={C.inkDim} style={{ marginBottom: 26 }}>{m.act}</Kicker> : null}
             <Kicker size={26}>{chapterKicker(m, ch.id)}</Kicker>
             <div
               style={{
                 fontFamily: F.serif,
                 fontWeight: 600,
-                fontSize: 118,
+                fontSize: 120,
                 lineHeight: 1.02,
+                letterSpacing: "-0.01em",
                 color: C.ink,
-                marginTop: 14,
+                marginTop: 12,
+                textWrap: "balance",
                 translate: `${(1 - inA) * -24}px 0px`,
               }}
             >
               {m.title}
             </div>
             <div style={{ height: 2, background: C.brass, width: 140 * inA, marginTop: 30 }} />
-            {m.sub ? <div style={{ fontFamily: F.sans, fontSize: 30, color: C.inkDim, marginTop: 24 }}>{m.sub}</div> : null}
+            {m.sub ? <div style={{ fontFamily: F.sans, fontWeight: 400, fontSize: 28, letterSpacing: "0.02em", color: C.inkDim, marginTop: 24 }}>{m.sub}</div> : null}
           </div>
         </AbsoluteFill>
       ) : null}
       <div
         style={{
           position: "absolute",
-          left: 64,
-          top: 50,
+          left: 120,
+          top: 56,
           opacity: tagA * (quoteUp ? 0 : 0.85),
           fontFamily: F.sans,
           fontWeight: 600,
-          fontSize: 19,
-          letterSpacing: 3.6,
+          fontSize: 17,
+          letterSpacing: "0.24em",
           textTransform: "uppercase",
           color: C.inkDim,
           textShadow: "0 1px 4px rgba(0,0,0,0.9)",

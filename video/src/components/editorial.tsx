@@ -15,14 +15,14 @@ export const ObjectLabel: React.FC<{
   origin?: string;
 }> = ({ inF, outF, title, meta, voice, origin }) => (
   <Reveal inF={inF} outF={outF} style={{ position: "absolute", left: 120, bottom: 110 }}>
-    <div style={{ padding: "26px 34px 28px", background: C.panel, borderLeft: `3px solid ${C.brass}`, maxWidth: 820 }}>
+    <div style={{ padding: "30px 40px 32px", background: C.panel, borderLeft: `3px solid ${C.brass}`, maxWidth: 860 }}>
       {voice ? (
         <div style={{ marginBottom: 16 }}>
           <VoiceBadge voice={voice} origin={origin} size={19} />
         </div>
       ) : null}
-      <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 64, lineHeight: 1.02, color: C.ink }}>{title}</div>
-      <div style={{ fontFamily: F.sans, fontSize: 25, letterSpacing: 1.4, color: C.inkDim, marginTop: 12 }}>{meta}</div>
+      <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 60, lineHeight: 1.04, color: C.ink, textWrap: "balance" }}>{title}</div>
+      <div style={{ fontFamily: F.sans, fontWeight: 400, fontSize: 24, letterSpacing: "0.03em", color: C.inkDim, marginTop: 14 }}>{meta}</div>
     </div>
   </Reveal>
 );
@@ -41,8 +41,8 @@ export const Chip: React.FC<{ inF: number; outF?: number; style?: React.CSSPrope
         background: C.panel,
         borderLeft: `3px solid ${C.brass}`,
         fontFamily: F.sans,
-        fontWeight: 500,
-        fontSize: 32,
+        fontWeight: 400,
+        fontSize: 30,
         color: C.ink,
       }}
     >
@@ -84,7 +84,7 @@ export const Compare: React.FC<{
     <Reveal inF={inF} style={{ flex: 1 }}>
       <div style={{ height: 470, padding: "40px 44px", background: C.panel, borderTop: `3px solid ${color}` }}>
         {badge}
-        <div style={{ fontFamily: F.serif, fontWeight: 500, fontSize: 50, lineHeight: 1.22, color: C.ink, marginTop: 30 }}>{text}</div>
+        <div style={{ fontFamily: F.serif, fontWeight: 500, fontSize: 48, lineHeight: 1.24, color: C.ink, marginTop: 32, textWrap: "pretty" }}>{text}</div>
       </div>
     </Reveal>
   );
@@ -92,7 +92,7 @@ export const Compare: React.FC<{
     <AbsoluteFill style={{ padding: "150px 120px 0", background: `radial-gradient(ellipse at 50% 30%, #1b1814, ${C.bg} 70%)` }}>
       <Reveal inF={0}>
         <Kicker size={26}>{kicker}</Kicker>
-        <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 84, color: C.ink, marginTop: 8 }}>{title}</div>
+        <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 76, lineHeight: 1.04, color: C.ink, marginTop: 12 }}>{title}</div>
       </Reveal>
       <div style={{ display: "flex", gap: 48, marginTop: 44 }}>
         <Col {...left} color={C.enemy} />
@@ -128,7 +128,7 @@ export const Checklist: React.FC<{ title: string; items: Array<{ inF: number; te
               <circle cx="23" cy="23" r="21" fill="none" stroke={C.green} strokeWidth="2.5" />
               <path d="M13 24 L20 31 L34 15" fill="none" stroke={C.green} strokeWidth="4" strokeLinecap="round" strokeDasharray="40" strokeDashoffset={40 * (1 - a)} />
             </svg>
-            <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 40, color: C.ink }}>{it.text}</div>
+            <div style={{ fontFamily: F.sans, fontWeight: 400, fontSize: 38, color: C.ink }}>{it.text}</div>
           </div>
         );
       })}
@@ -159,7 +159,7 @@ export const Tile: React.FC<{
           style={{ width: "100%", height: "100%", objectFit: pos, objectPosition: focus, scale: String(s) }}
         />
       </div>
-      {caption ? <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 24, color: C.ink, marginTop: 12, lineHeight: 1.25 }}>{caption}</div> : null}
+      {caption ? <div style={{ fontFamily: F.sans, fontWeight: 600, fontSize: 22, color: C.ink, marginTop: 12, lineHeight: 1.25 }}>{caption}</div> : null}
       <div style={{ fontFamily: F.sans, fontSize: 15, color: "rgba(237,230,216,0.55)", marginTop: 6 }}>
         {assets[id].kind === "replica" ? <Tag>Replica</Tag> : null} {assets[id].credit}
       </div>
@@ -172,7 +172,7 @@ export const IllustrationTag: React.FC<{ note?: string; label?: string }> = ({ n
     <CreditScrim />
     <div style={{ position: "absolute", right: 40, bottom: 34, display: "flex", gap: 12, alignItems: "center" }}>
       <Tag>{label}</Tag>
-      {note ? <span style={{ fontFamily: F.sans, fontSize: 19, color: "rgba(237,230,216,0.86)" }}>{note}</span> : null}
+      {note ? <span style={{ fontFamily: F.mono, fontSize: 15, letterSpacing: "0.04em", color: "rgba(237,230,216,0.86)" }}>{note}</span> : null}
     </div>
   </>
 );

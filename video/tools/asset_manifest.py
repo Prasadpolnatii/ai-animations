@@ -18,11 +18,11 @@ GRAPHICS = {
                            "Map: Damascus / Aram for Hazael", "Evidence Meter: yellow"],
     "ch03_tel_dan": ["Map: Dan at Israel's northern edge, Damascus", "Typeset Aramaic letters: BYTDWD ('House of David')",
                      "Compare panel: Hazael claims the kills vs 2 Kings 9 (Jehu)", "Evidence Meter: yellow"],
-    "ch04_hezekiah": ["Act II card", "3D/2D cut-away: Gihon Spring → S-curved tunnel (533 m) → Pool of Siloam", "**Illustration**: Hezekiah's royal seal as an animated line drawing (two-winged sun, inscription) — labelled",
+    "ch04_hezekiah": ["Act II card", "Map: Assyria → Jerusalem route", "**Diagram** (simplified, not to scale): Gihon Spring → S-curved tunnel (≈533 m) → Pool of Siloam", "**Illustration**: Hezekiah's royal seal as an animated line drawing (two-winged sun, typeset Paleo-Hebrew inscription) — labelled",
                       "Evidence Meter: two rows (seal green, tunnel's link yellow)"],
     "ch05_lachish_reliefs": ["Map: Lachish vs Jerusalem vs Nineveh", "Relief walk: siege ramp, deportees (detail crops of the BM photos)", "Then/now: relief ↔ Tel Lachish ramp photo"],
     "ch06_sennacherib_prism": ["Typeset prism excerpt", "Map: 46 walled cities, Jerusalem besieged — not taken", "Compare panel: prism vs 2 Kings 19:35–37"],
-    "ch07_ketef_hinnom": ["Act III card", "Unrolling diagram of the silver amulet (labelled diagram)", "Typeset Numbers 6:24–26 in Paleo-Hebrew + KJV"],
+    "ch07_ketef_hinnom": ["Act III card", "Map: Babylon rises in the east", "Typeset Paleo-Hebrew: “May YHWH bless you and keep you” + KJV Numbers 6:24–26 card", "Years bar: c. 600 BC vs the oldest Dead Sea Scrolls"],
     "ch08_babylon_chronicle": ["Timeline 605–597 BC", "Map: Lachish & Azekah fire-signal line", "Typeset Lachish Letter 4 excerpt"],
     "ch09_jehoiachin": ["Map: Jerusalem → Babylon deportation route", "Typeset tablet excerpt: Ya'u-kinu, king of Yahudu"],
     "ch10_cyrus": ["Map: Persian empire / return routes", "Typeset Cylinder excerpt", "Evidence Meter: yellow"],
@@ -30,7 +30,7 @@ GRAPHICS = {
                               "Timeline: scroll (c. 2nd c. BC) vs previously oldest Hebrew Isaiah (c. AD 1000)"],
     "ch12_caiaphas": ["Typeset Aramaic inscription: Yehosef bar Qayafa", "Evidence Meter: yellow"],
     "ch13_pilate": ["Map: Caesarea Maritima", "Typeset Latin: [PON]TIUS PILATUS / [PRAEF]ECTUS IUDA[EAE] with restored letters marked", "Tacitus, Annals 15.44 typeset card"],
-    "ch14_yehohanan": ["Map: Giv'at ha-Mivtar (Jerusalem)", "Diagram: nail through the calcaneus with the olive-wood plaque (labelled diagram)", "Note card: Fenstanton, England (announced 2021) — text only"],
+    "ch14_yehohanan": ["Map: Jerusalem · Giv'at ha-Mivtar", "Typeset name: Yehohanan (Jewish square script)", "**Diagram** (simplified): nail through the right heel bone, bent tip, wooden plaque", "Text card: Fenstanton, England (found 2017, announced 2021)"],
     "outro": ["Map: Delphi; Gallio date → Paul in Corinth (AD 51–52)", "Recap wall of all 14 objects with their meter colours", "End card"],
 }
 
@@ -64,13 +64,16 @@ def main():
             md += ["_No photographs — graphics only._", ""]
         if cid in GRAPHICS:
             md += ["**Graphics (no third-party photos):**"] + [f"- {g}" for g in GRAPHICS[cid]] + [""]
-    md += ["## Open items before those chapters are built", "",
-           "- **Pilate Stone photo** (`pilate`): Commons doesn't say whether it shows the original (Israel Museum) or the replica at Caesarea. Confirm, then add the `REPLICA` tag if needed.",
-           "- **Heel bone photo** (`heel`): the Israel Museum displays a replica of the heel bone and nail. Confirm, then add the `REPLICA` tag.",
-           "- **Hezekiah's own seal**: no free photo exists. Ch. 4 uses a labelled line-drawing Illustration plus the real (CC0) bulla of Yehozarah, *servant* of Hezekiah, captioned as such.",
-           "- **Lachish Letter**: the photo is Letter 3; the quoted text is Letter 4. The caption must keep saying Letter 3.",
-           "- **Two scripture cards** quote non-KJV wording from the narration (2 Kings 24:10–17 \"A king of his own choice\", Matthew 26:57 \"Joseph, who was called Caiaphas\"). Ch. 8 and Ch. 12 will show the KJV verse text instead.",
-           "- **Gallio inscription** (`gallio`) is only 953 px wide: show it framed, never full-screen.", ""]
+    md += ["## Resolved checks", "",
+           "- **Pilate Stone photo** (`pilate`): confirmed the original, Israel Museum — captioned “Pilate Stone · Israel Museum, Jerusalem (from Caesarea Maritima)”, no Replica tag.",
+           "- **Heel bone photo** (`heel`): confirmed a replica on display at the Israel Museum — `REPLICA` tag in the Intro tease and in Chapter 14.",
+           "- **`lachish_relief_b`**: British Museum WA 124947, prisoners relief from Sennacherib's palace — captioned as a palace relief, not as Lachish.",
+           "- **Hezekiah's own seal**: no free photo exists — Ch. 4 shows a labelled `ILLUSTRATION` line drawing, then the real (CC0) bulla of Yehozarah, *servant* of Hezekiah, captioned as such.",
+           "- **Lachish Letter**: the photo is Letter 3; the quoted text is Letter 4 — the label says “photo: Letter 3”.",
+           "- **Scripture cards**: exact KJV text for 2 Kings 24:17 and Matthew 26:57 (and for verses the narration names without quoting); the card heading names the exact verse quoted.",
+           "- **Great Isaiah Scroll**: the sharp section and the Isaiah 53 columns replace the thin panorama thumbnail.",
+           "- **Gallio inscription** (`gallio`, 953 px): shown framed, never full-screen.",
+           "- **Map relief**: Natural Earth I with Shaded Relief, Water and Drainages (public domain), reprojected into the map's own projection.", ""]
     open("../docs/visual-asset-manifest.md", "w").write("\n".join(md))
     print("wrote docs/visual-asset-manifest.md")
 

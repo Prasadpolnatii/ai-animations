@@ -35,9 +35,8 @@ Every image below is a real photograph or a public-domain drawing from Wikimedia
 | `ketef_hinnom` | Ketef Hinnom silver scrolls · Israel Museum, Jerusalem | — | Bachrach44 · CC BY-SA 3.0 · Wikimedia Commons | [Ketef hinom scrolls.JPG](https://commons.wikimedia.org/wiki/File:Ketef_hinom_scrolls.JPG) |  |
 | `lachish_letter3` | Lachish Letter 3 · Matson Collection, Library of Congress | — | Matson Collection, Library of Congress · Public domain · Wikimedia Commons | [Lachish letter No. 3 LOC matpc.00257.jpg](https://commons.wikimedia.org/wiki/File:Lachish_letter_No._3_LOC_matpc.00257.jpg) | The quote on screen is from Letter 4 — caption this image as Letter 3, never as Letter 4. |
 | `cyrus` | Cyrus Cylinder · after 539 BC · British Museum | — | Daderot · CC0 · Wikimedia Commons | [Cyrus Cylinder, Babylon, Iraq, mid 500s BC, cuneiform on clay - British Museum - DSC01316.jpg](https://commons.wikimedia.org/wiki/File:Cyrus_Cylinder,_Babylon,_Iraq,_mid_500s_BC,_cuneiform_on_clay_-_British_Museum_-_DSC01316.jpg) |  |
-| `isaiah_scroll` | Great Isaiah Scroll (1QIsaᵃ) · Israel Museum, Jerusalem | — | Israel Museum / Google Art Project · Public domain · Wikimedia Commons | [The Great Isaiah Scroll MS A (1QIsa) - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:The_Great_Isaiah_Scroll_MS_A_(1QIsa)_-_Google_Art_Project.jpg) | 63,744 px panorama: exported as 3 crops (isaiah_scroll_1..3) for a horizontal pan. |
-| `pilate` | Pilate Stone · Caesarea Maritima | — | BRBurton · CC0 · Wikimedia Commons | [Pontius Pilate Inscription.JPG](https://commons.wikimedia.org/wiki/File:Pontius_Pilate_Inscription.JPG) | CHECK before Ch13: original (Israel Museum) or the replica on site at Caesarea? Add the Replica tag if so. |
-| `heel` | Heel bone with crucifixion nail · Giv'at ha-Mivtar · Israel Museum | — | Gary Todd from Xinzheng, China · CC0 · Wikimedia Commons | [Nail & Heel Bone Only Known Evidence of Crucifixion, Jerusalem, 1st C. AD (29347803498).jpg](https://commons.wikimedia.org/wiki/File:Nail_%26_Heel_Bone_Only_Known_Evidence_of_Crucifixion,_Jerusalem,_1st_C._AD_(29347803498).jpg) | CHECK: the Israel Museum displays a replica; add the Replica tag once confirmed. |
+| `pilate` | Pilate Stone · Israel Museum, Jerusalem (from Caesarea Maritima) | — | BRBurton · CC0 · Wikimedia Commons | [Pontius Pilate Inscription.JPG](https://commons.wikimedia.org/wiki/File:Pontius_Pilate_Inscription.JPG) | Confirmed: the original, Israel Museum. |
+| `heel` | Heel bone with crucifixion nail · Giv'at ha-Mivtar · Israel Museum | **Replica** | Gary Todd from Xinzheng, China · CC0 · Wikimedia Commons | [Nail & Heel Bone Only Known Evidence of Crucifixion, Jerusalem, 1st C. AD (29347803498).jpg](https://commons.wikimedia.org/wiki/File:Nail_%26_Heel_Bone_Only_Known_Evidence_of_Crucifixion,_Jerusalem,_1st_C._AD_(29347803498).jpg) | Confirmed: replica on display at the Israel Museum — keep the Replica tag. |
 
 **Graphics (no third-party photos):**
 - **Illustration**: wall of generic 'viral proof' claim cards stamped UNVERIFIED (mock-ups, no real thumbnails)
@@ -103,8 +102,9 @@ Every image below is a real photograph or a public-domain drawing from Wikimedia
 
 **Graphics (no third-party photos):**
 - Act II card
-- 3D/2D cut-away: Gihon Spring → S-curved tunnel (533 m) → Pool of Siloam
-- **Illustration**: Hezekiah's royal seal as an animated line drawing (two-winged sun, inscription) — labelled
+- Map: Assyria → Jerusalem route
+- **Diagram** (simplified, not to scale): Gihon Spring → S-curved tunnel (≈533 m) → Pool of Siloam
+- **Illustration**: Hezekiah's royal seal as an animated line drawing (two-winged sun, typeset Paleo-Hebrew inscription) — labelled
 - Evidence Meter: two rows (seal green, tunnel's link yellow)
 
 ## 5. The Lachish Reliefs  ·  11:02.574 → 12:54.614
@@ -113,7 +113,7 @@ Every image below is a real photograph or a public-domain drawing from Wikimedia
 |---|---|---|---|---|---|
 | `assyrian_relief` | Late Assyrian relief · British Museum, London | — | Gary Todd · CC0 · Wikimedia Commons | [Bas-Relief of Late Assyrian Empire.jpg](https://commons.wikimedia.org/wiki/File:Bas-Relief_of_Late_Assyrian_Empire.jpg) | Same file as bm_assyrian. |
 | `lachish_relief_a` | Lachish Reliefs · Sennacherib's palace, Nineveh · British Museum | — | Mike Peel · CC BY-SA 4.0 · Wikimedia Commons | [Lachish Relief, British Museum 3.jpg](https://commons.wikimedia.org/wiki/File:Lachish_Relief,_British_Museum_3.jpg) |  |
-| `lachish_relief_b` | Lachish Reliefs, detail · British Museum | — | Mike Peel · CC BY-SA 4.0 · Wikimedia Commons | [Lachish Relief, British Museum 13.jpg](https://commons.wikimedia.org/wiki/File:Lachish_Relief,_British_Museum_13.jpg) |  |
+| `lachish_relief_b` | Sennacherib's palace relief, Nineveh · British Museum (WA 124947) | — | Mike Peel · CC BY-SA 4.0 · Wikimedia Commons | [Lachish Relief, British Museum 13.jpg](https://commons.wikimedia.org/wiki/File:Lachish_Relief,_British_Museum_13.jpg) | Prisoners relief, not specific to Lachish — never caption it as Lachish. |
 | `lachish_ramp` | Tel Lachish · the Assyrian siege ramp | — | DaringDonna · CC BY-SA 4.0 · Wikimedia Commons | [Tel Lachish siege ramp.jpg](https://commons.wikimedia.org/wiki/File:Tel_Lachish_siege_ramp.jpg) |  |
 
 **Graphics (no third-party photos):**
@@ -140,8 +140,9 @@ Every image below is a real photograph or a public-domain drawing from Wikimedia
 
 **Graphics (no third-party photos):**
 - Act III card
-- Unrolling diagram of the silver amulet (labelled diagram)
-- Typeset Numbers 6:24–26 in Paleo-Hebrew + KJV
+- Map: Babylon rises in the east
+- Typeset Paleo-Hebrew: “May YHWH bless you and keep you” + KJV Numbers 6:24–26 card
+- Years bar: c. 600 BC vs the oldest Dead Sea Scrolls
 
 ## 8. Babylonian Chronicle & "We Cannot See Azekah"  ·  16:32.044 → 19:00.884
 
@@ -181,7 +182,8 @@ Every image below is a real photograph or a public-domain drawing from Wikimedia
 
 | Asset | On-screen caption | Tag | Credit (as shown) | Commons file | Editor note |
 |---|---|---|---|---|---|
-| `isaiah_scroll` | Great Isaiah Scroll (1QIsaᵃ) · Israel Museum, Jerusalem | — | Israel Museum / Google Art Project · Public domain · Wikimedia Commons | [The Great Isaiah Scroll MS A (1QIsa) - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:The_Great_Isaiah_Scroll_MS_A_(1QIsa)_-_Google_Art_Project.jpg) | 63,744 px panorama: exported as 3 crops (isaiah_scroll_1..3) for a horizontal pan. |
+| `isaiah_pan` | Great Isaiah Scroll (1QIsaᵃ), section · Israel Museum, Jerusalem | — | Israel Museum / Google Art Project · Public domain · Wikimedia Commons | [The Great Isaiah Scroll MS A (1QIsa) - Google Art Project-x4-y0.jpg](https://commons.wikimedia.org/wiki/File:The_Great_Isaiah_Scroll_MS_A_(1QIsa)_-_Google_Art_Project-x4-y0.jpg) | 2560 px section, for the horizontal pan. |
+| `isaiah_53` | Great Isaiah Scroll, the columns of Isaiah 53 · Israel Museum, Jerusalem | — | Ardon Bar Hama · Public domain · Wikimedia Commons | [Great Isaiah Scroll Ch53.jpg](https://commons.wikimedia.org/wiki/File:Great_Isaiah_Scroll_Ch53.jpg) |  |
 | `qumran_cave` | Qumran caves | — | Peter van der Sluijs · CC BY-SA 4.0 · Wikimedia Commons | [Cave in Qumran historical place bible scrolls.jpg](https://commons.wikimedia.org/wiki/File:Cave_in_Qumran_historical_place_bible_scrolls.jpg) |  |
 
 **Graphics (no third-party photos):**
@@ -204,7 +206,7 @@ Every image below is a real photograph or a public-domain drawing from Wikimedia
 
 | Asset | On-screen caption | Tag | Credit (as shown) | Commons file | Editor note |
 |---|---|---|---|---|---|
-| `pilate` | Pilate Stone · Caesarea Maritima | — | BRBurton · CC0 · Wikimedia Commons | [Pontius Pilate Inscription.JPG](https://commons.wikimedia.org/wiki/File:Pontius_Pilate_Inscription.JPG) | CHECK before Ch13: original (Israel Museum) or the replica on site at Caesarea? Add the Replica tag if so. |
+| `pilate` | Pilate Stone · Israel Museum, Jerusalem (from Caesarea Maritima) | — | BRBurton · CC0 · Wikimedia Commons | [Pontius Pilate Inscription.JPG](https://commons.wikimedia.org/wiki/File:Pontius_Pilate_Inscription.JPG) | Confirmed: the original, Israel Museum. |
 | `caesarea` | Roman theatre · Caesarea Maritima | — | Larry Koester · CC BY 2.0 · Wikimedia Commons | [Caesarea - Roman theatre (14) (37125049536).jpg](https://commons.wikimedia.org/wiki/File:Caesarea_-_Roman_theatre_(14)_(37125049536).jpg) |  |
 
 **Graphics (no third-party photos):**
@@ -216,12 +218,13 @@ Every image below is a real photograph or a public-domain drawing from Wikimedia
 
 | Asset | On-screen caption | Tag | Credit (as shown) | Commons file | Editor note |
 |---|---|---|---|---|---|
-| `heel` | Heel bone with crucifixion nail · Giv'at ha-Mivtar · Israel Museum | — | Gary Todd from Xinzheng, China · CC0 · Wikimedia Commons | [Nail & Heel Bone Only Known Evidence of Crucifixion, Jerusalem, 1st C. AD (29347803498).jpg](https://commons.wikimedia.org/wiki/File:Nail_%26_Heel_Bone_Only_Known_Evidence_of_Crucifixion,_Jerusalem,_1st_C._AD_(29347803498).jpg) | CHECK: the Israel Museum displays a replica; add the Replica tag once confirmed. |
+| `heel` | Heel bone with crucifixion nail · Giv'at ha-Mivtar · Israel Museum | **Replica** | Gary Todd from Xinzheng, China · CC0 · Wikimedia Commons | [Nail & Heel Bone Only Known Evidence of Crucifixion, Jerusalem, 1st C. AD (29347803498).jpg](https://commons.wikimedia.org/wiki/File:Nail_%26_Heel_Bone_Only_Known_Evidence_of_Crucifixion,_Jerusalem,_1st_C._AD_(29347803498).jpg) | Confirmed: replica on display at the Israel Museum — keep the Replica tag. |
 
 **Graphics (no third-party photos):**
-- Map: Giv'at ha-Mivtar (Jerusalem)
-- Diagram: nail through the calcaneus with the olive-wood plaque (labelled diagram)
-- Note card: Fenstanton, England (announced 2021) — text only
+- Map: Jerusalem · Giv'at ha-Mivtar
+- Typeset name: Yehohanan (Jewish square script)
+- **Diagram** (simplified): nail through the right heel bone, bent tip, wooden plaque
+- Text card: Fenstanton, England (found 2017, announced 2021)
 
 ## Outro: The Roman Clock  ·  28:34.854 → 30:15.752
 
@@ -234,11 +237,14 @@ Every image below is a real photograph or a public-domain drawing from Wikimedia
 - Recap wall of all 14 objects with their meter colours
 - End card
 
-## Open items before those chapters are built
+## Resolved checks
 
-- **Pilate Stone photo** (`pilate`): Commons doesn't say whether it shows the original (Israel Museum) or the replica at Caesarea. Confirm, then add the `REPLICA` tag if needed.
-- **Heel bone photo** (`heel`): the Israel Museum displays a replica of the heel bone and nail. Confirm, then add the `REPLICA` tag.
-- **Hezekiah's own seal**: no free photo exists. Ch. 4 uses a labelled line-drawing Illustration plus the real (CC0) bulla of Yehozarah, *servant* of Hezekiah, captioned as such.
-- **Lachish Letter**: the photo is Letter 3; the quoted text is Letter 4. The caption must keep saying Letter 3.
-- **Two scripture cards** quote non-KJV wording from the narration (2 Kings 24:10–17 "A king of his own choice", Matthew 26:57 "Joseph, who was called Caiaphas"). Ch. 8 and Ch. 12 will show the KJV verse text instead.
-- **Gallio inscription** (`gallio`) is only 953 px wide: show it framed, never full-screen.
+- **Pilate Stone photo** (`pilate`): confirmed the original, Israel Museum — captioned “Pilate Stone · Israel Museum, Jerusalem (from Caesarea Maritima)”, no Replica tag.
+- **Heel bone photo** (`heel`): confirmed a replica on display at the Israel Museum — `REPLICA` tag in the Intro tease and in Chapter 14.
+- **`lachish_relief_b`**: British Museum WA 124947, prisoners relief from Sennacherib's palace — captioned as a palace relief, not as Lachish.
+- **Hezekiah's own seal**: no free photo exists — Ch. 4 shows a labelled `ILLUSTRATION` line drawing, then the real (CC0) bulla of Yehozarah, *servant* of Hezekiah, captioned as such.
+- **Lachish Letter**: the photo is Letter 3; the quoted text is Letter 4 — the label says “photo: Letter 3”.
+- **Scripture cards**: exact KJV text for 2 Kings 24:17 and Matthew 26:57 (and for verses the narration names without quoting); the card heading names the exact verse quoted.
+- **Great Isaiah Scroll**: the sharp section and the Isaiah 53 columns replace the thin panorama thumbnail.
+- **Gallio inscription** (`gallio`, 953 px): shown framed, never full-screen.
+- **Map relief**: Natural Earth I with Shaded Relief, Water and Drainages (public domain), reprojected into the map's own projection.

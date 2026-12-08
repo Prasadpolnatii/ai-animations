@@ -1,13 +1,24 @@
+/**
+ * Editorial map, after the Johnny Harris-style references:
+ *  - a flat map seen through a tilted lens (CSS 3D perspective; no 3D engine), so the camera "flies"
+ *  - Natural Earth shaded relief under crisp Natural Earth vectors, paper fibre multiplied on top
+ *  - modern countries draw on with a glowing outline, then fill with a halftone texture
+ *  - routes draw with marching dashes and a glowing head; labels type themselves out
+ *  - hexagon photo callouts (real, credited photos) with a nameplate and a leader line to their place
+ *  - a real-distance scale readout, vignette, and (globally) film grain
+ * All geography is real data at exact coordinates; nothing here is invented terrain.
+ */
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { geoMercator, geoPath } from "d3-geo";
 import type { FeatureCollection } from "geojson";
 import geo from "../data/geo/neareast.json";
 import relief from "../data/relief.json";
+import { assets } from "../data";
 import { C, F } from "../theme";
 import { clamp, CreditScrim, easeOut } from "./primitives";
 
-// Base projection: the whole Near East window (lon 24–56, lat 20–42) fitted to 1920x1080 at zoom 1.
+// Base projection: the Near East window (lon 24–56, lat 20–42) fitted to 1920x1080 at zoom 1.
 const layers = geo as unknown as Record<"land" | "countries" | "lakes" | "rivers", FeatureCollection>;
 // (fit to the two corners: a Polygon here would need clockwise winding or d3 fits the whole globe)
 const projection = geoMercator().fitSize([1920, 1080], {
@@ -22,9 +33,35 @@ const P = {
   lakes: layers.lakes.features.map((f) => path(f) ?? "").join(" "),
   rivers: layers.rivers.features.map((f) => path(f) ?? "").join(" "),
 };
+const COUNTRY: Record<string, string> = Object.fromEntries(
+  layers.countries.features.map((f) => [String((f.properties as { NAME?: string })?.NAME), path(f) ?? ""]),
+);
 const proj = (lon: number, lat: number) => projection([lon, lat]) as [number, number];
+const UNITS_PER_DEG = (projection.scale() * Math.PI) / 180;
 
-export type Cam = { f: number; lon: number; lat: number; zoom: number };
+// ---- the tilted lens (kept in sync with the CSS below by project())
+const PERSP = 2200;
+const ORIGIN_Y = 620; // tilt pivot, a little below centre
+const PLANE_SCALE = 1.12; // covers the frame edges once tilted
+const deg = (d: number) => (d * Math.PI) / 180;
+
+/** Plane coordinates → screen, mirroring `perspective` + `scale() rotateX() rotateZ()` exactly. */
+const project = (x: number, y: number, tilt: number, bearing = 0): [number, number] => {
+  const t = deg(tilt);
+  const b = deg(bearing);
+  const qx = x - 960;
+  const qy = y - ORIGIN_Y;
+  const px = qx * Math.cos(b) - qy * Math.sin(b);
+  const py = qx * Math.sin(b) + qy * Math.cos(b);
+  const X = 960 + PLANE_SCALE * px;
+  const Y = ORIGIN_Y + PLANE_SCALE * py * Math.cos(t);
+  const Z = py * Math.sin(t);
+  const f = PERSP / (PERSP - Z);
+  return [960 + (X - 960) * f, 540 + (Y - 540) * f];
+};
+
+/** Camera key: position + zoom, and optionally pitch (tilt, degrees) and bearing (degrees, + = clockwise). */
+export type Cam = { f: number; lon: number; lat: number; zoom: number; tilt?: number; bearing?: number };
 export type MapLabel = {
   text: string;
   lon: number;
@@ -37,126 +74,306 @@ export type MapLabel = {
 };
 export type MapGlow = { lon: number; lat: number; r: number; color: string; inF: number; outF?: number };
 export type MapRoute = { pts: Array<[number, number]>; inF: number; dur?: number; color?: string };
+/** A modern country (Natural Earth NAME) drawn on with a glowing outline and a halftone fill. */
+export type MapHighlight = { name: string; inF: number; outF?: number; color?: string };
+/** A real photo in a hexagon, linked to its place on the map. x/y = hexagon centre on screen. */
+export type MapCallout = { id: string; lon: number; lat: number; x: number; y: number; title: string; sub: string; inF: number; outF?: number };
 
-const cameraAt = (cams: Cam[], f: number) => {
+const EASE_CAM = Easing.bezier(0.65, 0, 0.35, 1);
+
+const cameraAt = (cams: Cam[], f: number): Cam => {
   if (f <= cams[0].f) return cams[0];
   for (let i = 0; i < cams.length - 1; i++) {
     const a = cams[i];
     const b = cams[i + 1];
     if (f <= b.f) {
-      const p = interpolate(f, [a.f, b.f], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+      const p = interpolate(f, [a.f, b.f], [0, 1], { ...clamp, easing: EASE_CAM });
       return {
         f,
         lon: a.lon + (b.lon - a.lon) * p,
         lat: a.lat + (b.lat - a.lat) * p,
         zoom: Math.exp(Math.log(a.zoom) + (Math.log(b.zoom) - Math.log(a.zoom)) * p),
+        tilt: a.tilt === undefined && b.tilt === undefined ? undefined : (a.tilt ?? 12) + ((b.tilt ?? a.tilt ?? 12) - (a.tilt ?? 12)) * p,
+        bearing: (a.bearing ?? 0) + ((b.bearing ?? a.bearing ?? 0) - (a.bearing ?? 0)) * p,
       };
     }
   }
   return cams[cams.length - 1];
 };
 
-export const MapView: React.FC<{ cams: Cam[]; labels?: MapLabel[]; glows?: MapGlow[]; routes?: MapRoute[]; caption?: string }> = ({
+/** Catmull-Rom through the route points, sampled; the first `p` of it is returned. */
+const routeSamples = (pts: Array<[number, number]>, p: number) => {
+  const out: Array<[number, number]> = [];
+  const n = 24;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < n; k++) {
+      const t = k / n;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const c = (a: number, b: number, cc: number, d: number) =>
+        0.5 * (2 * b + (-a + cc) * t + (2 * a - 5 * b + 4 * cc - d) * t2 + (-a + 3 * b - 3 * cc + d) * t3);
+      out.push([c(p0[0], p1[0], p2[0], p3[0]), c(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  const keep = Math.max(1, Math.round(out.length * p));
+  return out.slice(0, keep);
+};
+
+/** Text that types itself out, with a block caret while typing. */
+const Typed: React.FC<{ text: string; frame: number; inF: number; cps?: number; style: React.CSSProperties }> = ({ text, frame, inF, cps = 40, style }) => {
+  const n = Math.max(0, Math.min(text.length, Math.floor(((frame - inF) * cps) / 30)));
+  const typing = n < text.length;
+  return (
+    <span style={{ whiteSpace: "nowrap", ...style }}>
+      {text.slice(0, n)}
+      <span style={{ opacity: typing && n > 0 ? 0.9 : 0, background: style.color as string, display: "inline-block", width: "0.5em", height: "0.85em", marginLeft: 2, verticalAlign: "-0.08em" }} />
+    </span>
+  );
+};
+
+const NICE_KM = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
+
+export const MapView: React.FC<{
+  cams: Cam[];
+  labels?: MapLabel[];
+  glows?: MapGlow[];
+  routes?: MapRoute[];
+  highlights?: MapHighlight[];
+  callouts?: MapCallout[];
+  tilt?: number;
+  caption?: string;
+}> = ({
   cams,
   labels = [],
   glows = [],
   routes = [],
+  highlights = [],
+  callouts = [],
+  tilt = 12,
   caption = "Map: Natural Earth relief & vectors (public domain) · modern borders dashed",
 }) => {
   const frame = useCurrentFrame();
   const cam = cameraAt(cams, frame);
+  // JH-style hold: while the camera sits, it keeps breathing — a slow pitch-down and a slight orbit
+  const breathe = Math.sin(frame / 160);
+  const tiltNow = (cam.tilt ?? tilt) + 1.2 * breathe;
+  const bearingNow = (cam.bearing ?? 0) + 0.6 * Math.sin(frame / 230);
   const [cx, cy] = proj(cam.lon, cam.lat);
   const z = cam.zoom;
-  const toScreen = (lon: number, lat: number) => {
+  const toPlane = (lon: number, lat: number): [number, number] => {
     const [x, y] = proj(lon, lat);
     return [960 + (x - cx) * z, 540 + (y - cy) * z];
+  };
+  const toScreen = (lon: number, lat: number) => {
+    const [x, y] = toPlane(lon, lat);
+    return project(x, y, tiltNow, bearingNow);
   };
   const vis = (inF: number, outF?: number) =>
     Math.min(
       interpolate(frame, [inF, inF + 14], [0, 1], { ...clamp, easing: easeOut }),
       outF === undefined ? 1 : interpolate(frame, [outF, outF + 12], [1, 0], clamp),
     );
+  const groupT = `translate(960 540) scale(${z}) translate(${-cx} ${-cy})`;
+
+  // real-distance scale readout at the camera centre
+  const kmPerPx = (111.32 * Math.cos(deg(cam.lat))) / (UNITS_PER_DEG * z * PLANE_SCALE);
+  const km = NICE_KM.reduce((best, k) => (k / kmPerPx <= 230 ? k : best), NICE_KM[0]);
+  const barPx = km / kmPerPx;
+
   return (
-    <AbsoluteFill style={{ background: "#090f12" }}>
-      <svg width={1920} height={1080}>
-        <g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}>
+    <AbsoluteFill style={{ background: "#0a1114", overflow: "hidden" }}>
+      {/* ---------------- the tilted plane: relief, vectors, highlights, routes, paper ---------------- */}
+      <AbsoluteFill style={{ perspective: PERSP, perspectiveOrigin: "960px 540px" }}>
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: 1920,
+            height: 1080,
+            transformOrigin: `960px ${ORIGIN_Y}px`,
+            transform: `scale(${PLANE_SCALE}) rotateX(${tiltNow}deg) rotateZ(${bearingNow}deg)`,
+          }}
+        >
           {/* Natural Earth I shaded relief (public domain), reprojected to this exact projection by tools/make_relief.py */}
-          <image href={staticFile("map/relief.jpg")} x={relief.x} y={relief.y} width={relief.width} height={relief.height} preserveAspectRatio="none" />
-          <path d={P.land} fill="none" stroke="rgba(237,230,216,0.32)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
-          <path d={P.borders} fill="none" stroke="rgba(237,230,216,0.17)" strokeWidth={1} strokeDasharray="5 5" vectorEffect="non-scaling-stroke" />
-          <path d={P.rivers} fill="none" stroke="#3b6673" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
-          <path d={P.lakes} fill="#1b323a" stroke="rgba(143,179,196,0.55)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
-        </g>
-        {glows.map((g, i) => {
-          const [x, y] = toScreen(g.lon, g.lat);
-          const o = vis(g.inF, g.outF);
-          return (
-            <g key={i} opacity={o}>
-              <defs>
-                <radialGradient id={`glow${i}`}>
-                  <stop offset="0%" stopColor={g.color} stopOpacity={0.42} />
-                  <stop offset="70%" stopColor={g.color} stopOpacity={0.12} />
-                  <stop offset="100%" stopColor={g.color} stopOpacity={0} />
-                </radialGradient>
-              </defs>
-              <circle cx={x} cy={y} r={g.r * z} fill={`url(#glow${i})`} />
+          <Img
+            src={staticFile("map/relief.jpg")}
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: relief.width,
+              height: relief.height,
+              transformOrigin: "0 0",
+              transform: `translate(${960 + (relief.x - cx) * z}px, ${540 + (relief.y - cy) * z}px) scale(${z})`,
+              maxWidth: "none",
+            }}
+          />
+          <svg width={3920} height={2680} viewBox="-1000 -800 3920 2680" style={{ position: "absolute", left: -1000, top: -800, overflow: "visible" }}>
+            <defs>
+              <pattern id="halftone" width={9} height={9} patternUnits="userSpaceOnUse" patternTransform={`scale(${1 / z})`}>
+                <circle cx={4.5} cy={4.5} r={1.7} fill="rgba(255,235,220,0.55)" />
+              </pattern>
+            </defs>
+            <g transform={groupT}>
+              <path d={P.land} fill="none" stroke="rgba(237,230,216,0.38)" strokeWidth={1.3} vectorEffect="non-scaling-stroke" />
+              <path d={P.borders} fill="none" stroke="rgba(237,230,216,0.2)" strokeWidth={1} strokeDasharray="5 5" vectorEffect="non-scaling-stroke" />
+              <path d={P.rivers} fill="none" stroke="#4a7684" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+              <path d={P.lakes} fill="#14262d" stroke="rgba(143,179,196,0.6)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
+              {highlights.map((h, i) => {
+                const d = COUNTRY[h.name];
+                if (!d) return null;
+                const color = h.color ?? C.enemy;
+                const draw = interpolate(frame, [h.inF, h.inF + 40], [0, 1], { ...clamp, easing: easeOut });
+                const fill = interpolate(frame, [h.inF + 25, h.inF + 55], [0, 1], clamp);
+                const out = h.outF === undefined ? 1 : interpolate(frame, [h.outF, h.outF + 14], [1, 0], clamp);
+                return (
+                  <g key={`h${i}`} opacity={out}>
+                    <path d={d} fill={color} fillOpacity={0.32 * fill} />
+                    <path d={d} fill="url(#halftone)" opacity={0.55 * fill} />
+                    <path d={d} fill="none" stroke={color} strokeOpacity={0.3} strokeWidth={9} vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray={`${draw} 1`} strokeLinejoin="round" />
+                    <path d={d} fill="none" stroke={color} strokeWidth={2.2} vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray={`${draw} 1`} strokeLinejoin="round" />
+                  </g>
+                );
+              })}
             </g>
-          );
-        })}
-        {routes.map((r, i) => {
-          const d = r.pts.map((p, k) => `${k ? "L" : "M"}${toScreen(p[0], p[1]).join(" ")}`).join(" ");
-          const prog = interpolate(frame, [r.inF, r.inF + (r.dur ?? 60)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-          return (
-            <g key={`r${i}`} opacity={prog > 0 ? 1 : 0}>
-              <path d={d} fill="none" stroke="rgba(0,0,0,0.6)" strokeWidth={7} pathLength={1} strokeDasharray={`${prog} 1`} strokeLinecap="round" />
-              <path d={d} fill="none" stroke={r.color ?? C.brass} strokeWidth={3.5} pathLength={1} strokeDasharray={`${prog} 1`} strokeLinecap="round" />
-            </g>
-          );
-        })}
-      </svg>
+            {glows.map((g, i) => {
+              const [x, y] = toPlane(g.lon, g.lat);
+              const o = vis(g.inF, g.outF);
+              return (
+                <g key={i} opacity={o}>
+                  <defs>
+                    <radialGradient id={`glow${i}`}>
+                      <stop offset="0%" stopColor={g.color} stopOpacity={0.45} />
+                      <stop offset="65%" stopColor={g.color} stopOpacity={0.12} />
+                      <stop offset="100%" stopColor={g.color} stopOpacity={0} />
+                    </radialGradient>
+                  </defs>
+                  <circle cx={x} cy={y} r={g.r * z} fill={`url(#glow${i})`} />
+                </g>
+              );
+            })}
+            {routes.map((r, i) => {
+              const prog = interpolate(frame, [r.inF, r.inF + (r.dur ?? 60)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+              if (prog <= 0) return null;
+              const pts = routeSamples(r.pts.map((p) => toPlane(p[0], p[1])), prog);
+              const d = pts.map((p, k) => `${k ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+              const head = pts[pts.length - 1];
+              const prev = pts[Math.max(0, pts.length - 3)];
+              const ang = Math.atan2(head[1] - prev[1], head[0] - prev[0]);
+              const color = r.color ?? C.brass;
+              const done = prog >= 0.999;
+              return (
+                <g key={`r${i}`}>
+                  <path d={d} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={d} fill="none" stroke={color} strokeWidth={3.2} strokeDasharray="14 10" strokeDashoffset={-frame * 1.4} strokeLinecap="round" />
+                  {done ? (
+                    <path
+                      d={`M ${head[0]} ${head[1]} l ${-18 * Math.cos(ang - 0.45)} ${-18 * Math.sin(ang - 0.45)} M ${head[0]} ${head[1]} l ${-18 * Math.cos(ang + 0.45)} ${-18 * Math.sin(ang + 0.45)}`}
+                      stroke={color}
+                      strokeWidth={4}
+                      strokeLinecap="round"
+                    />
+                  ) : (
+                    <>
+                      <circle cx={head[0]} cy={head[1]} r={16} fill={color} opacity={0.22} />
+                      <circle cx={head[0]} cy={head[1]} r={6} fill="#fff6e6" />
+                    </>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+          {/* paper fibre, multiplied, travelling with the map */}
+          <Img
+            src={staticFile("fx/paper.jpg")}
+            style={{ position: "absolute", left: -240, top: -260, width: 2400, height: 1600, mixBlendMode: "multiply", opacity: 0.55, maxWidth: "none" }}
+          />
+        </div>
+      </AbsoluteFill>
+
+      {/* depth: dark falloff toward the far edge and the corners */}
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,8,10,0.55) 0%, rgba(5,8,10,0) 28%)" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 100%)" }} />
+
+      {/* ---------------- screen-space type: crisp, upright, placed through the same lens ---------------- */}
       {labels.map((l, i) => {
         const [x, y] = toScreen(l.lon, l.lat);
         const o = vis(l.inF, l.outF);
         if (o <= 0.001) return null;
-        const isCity = l.kind === "city";
+        const halo = "0 1px 2px rgba(0,0,0,0.9), 0 0 14px rgba(0,0,0,0.75)";
         const style: React.CSSProperties =
           l.kind === "region"
-            ? { fontFamily: F.serif, fontWeight: 600, fontSize: 46, letterSpacing: 14, color: C.brass, textTransform: "uppercase", textShadow: "0 2px 10px rgba(0,0,0,0.95)" }
+            ? { fontFamily: F.serif, fontWeight: 600, fontSize: 44, letterSpacing: "0.32em", color: C.brass, textTransform: "uppercase", textShadow: halo }
             : l.kind === "water"
-              ? { fontFamily: F.serifItalic, fontStyle: "italic", fontSize: 34, color: "#9cc0cc", textShadow: "0 2px 8px rgba(0,0,0,0.95)" }
+              ? { fontFamily: F.serifItalic, fontStyle: "italic", fontWeight: 500, fontSize: 32, letterSpacing: "0.04em", color: "#a9cbd6", textShadow: halo }
               : l.kind === "modern"
-                ? { fontFamily: F.sans, fontWeight: 500, fontSize: 22, letterSpacing: 4, color: "rgba(237,230,216,0.55)", textTransform: "uppercase", textShadow: "0 1px 6px rgba(0,0,0,0.95)" }
-                : { fontFamily: F.sans, fontWeight: 600, fontSize: 30, color: C.ink };
+                ? { fontFamily: F.mono, fontWeight: 500, fontSize: 18, letterSpacing: "0.22em", color: "rgba(237,230,216,0.62)", textTransform: "uppercase", textShadow: halo }
+                : { fontFamily: F.sans, fontWeight: 600, fontSize: 28, letterSpacing: "0.01em", color: C.ink, textShadow: halo };
         return (
-          <div key={i} style={{ position: "absolute", left: x, top: y, opacity: o }}>
-            {isCity ? (
+          <div key={i} style={{ position: "absolute", left: x, top: y, opacity: Math.min(1, o * 2) }}>
+            {l.kind === "city" ? (
               <>
-                <div
-                  style={{
-                    position: "absolute",
-                    left: -9,
-                    top: -9,
-                    width: 18,
-                    height: 18,
-                    borderRadius: 9,
-                    background: C.ink,
-                    boxShadow: `0 0 0 ${6 + 4 * Math.sin(frame / 8)}px rgba(237,230,216,0.15)`,
-                  }}
-                />
-                <div style={{ position: "absolute", left: 20 + (l.dx ?? 0), top: -20 + (l.dy ?? 0), whiteSpace: "nowrap", textShadow: "0 2px 6px #000", ...style }}>
-                  {l.text}
+                <div style={{ position: "absolute", left: -14, top: -14, width: 28, height: 28, borderRadius: 14, border: `1.5px solid rgba(237,230,216,${0.5 * (1 - ((frame / 40) % 1))})`, scale: String(0.6 + 0.8 * ((frame / 40) % 1)) }} />
+                <div style={{ position: "absolute", left: -7, top: -7, width: 14, height: 14, borderRadius: 7, background: C.ink, boxShadow: "0 0 0 3px rgba(11,10,9,0.75), 0 2px 8px rgba(0,0,0,0.8)" }} />
+                <div style={{ position: "absolute", left: 18 + (l.dx ?? 0), top: -19 + (l.dy ?? 0) }}>
+                  <Typed text={l.text} frame={frame} inF={l.inF} style={style} />
                 </div>
               </>
             ) : (
-              <div style={{ position: "absolute", translate: "-50% -50%", left: l.dx ?? 0, top: l.dy ?? 0, whiteSpace: "nowrap", ...style }}>
-                {l.text}
+              <div style={{ position: "absolute", translate: "-50% -50%", left: l.dx ?? 0, top: l.dy ?? 0 }}>
+                <Typed text={l.text} frame={frame} inF={l.inF} cps={30} style={style} />
               </div>
             )}
           </div>
         );
       })}
+
+      {callouts.map((c, i) => {
+        const o = vis(c.inF, c.outF);
+        if (o <= 0.001) return null;
+        const [px, py] = toScreen(c.lon, c.lat);
+        const R = 105;
+        const a = assets[c.id];
+        const line = interpolate(frame, [c.inF + 6, c.inF + 24], [0, 1], { ...clamp, easing: easeOut });
+        const ex = c.x + (px - c.x) * line;
+        const ey = c.y + (py - c.y) * line;
+        return (
+          <div key={`c${i}`} style={{ position: "absolute", inset: 0, opacity: o }}>
+            <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+              <line x1={c.x} y1={c.y} x2={ex} y2={ey} stroke="rgba(237,230,216,0.85)" strokeWidth={2} />
+              <circle cx={px} cy={py} r={5} fill={C.ink} opacity={line} />
+            </svg>
+            <div style={{ position: "absolute", left: c.x - R, top: c.y - R, width: 2 * R, height: 2 * R, filter: "drop-shadow(0 14px 22px rgba(0,0,0,0.7))", scale: String(0.9 + 0.1 * o) }}>
+              <div style={{ position: "absolute", inset: 0, background: C.brass, clipPath: "polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)" }} />
+              <div style={{ position: "absolute", inset: 5, clipPath: "polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)", overflow: "hidden" }}>
+                <Img src={staticFile(a.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </div>
+            </div>
+            <div style={{ position: "absolute", left: c.x, top: c.y + R + 14, translate: "-50% 0px", textAlign: "center", padding: "10px 18px 11px", background: "rgba(11,10,9,0.9)", borderTop: `2px solid ${C.brass}`, boxShadow: "0 10px 24px rgba(0,0,0,0.6)", whiteSpace: "nowrap" }}>
+              <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 30, lineHeight: 1.05, color: C.ink }}>{c.title}</div>
+              <div style={{ fontFamily: F.mono, fontWeight: 500, fontSize: 14, letterSpacing: "0.18em", textTransform: "uppercase", color: C.brass, marginTop: 6 }}>{c.sub}</div>
+              <div style={{ fontFamily: F.mono, fontSize: 12, color: "rgba(237,230,216,0.6)", marginTop: 6 }}>{a.credit}</div>
+            </div>
+          </div>
+        );
+      })}
+
+      {/* real-distance scale + centre coordinates, in the "data" voice (mono) */}
+      <div style={{ position: "absolute", left: 120, bottom: 36, display: "flex", alignItems: "center", gap: 16, fontFamily: F.mono, fontSize: 15, letterSpacing: "0.14em", color: "rgba(237,230,216,0.75)", textShadow: "0 1px 4px #000" }}>
+        <div style={{ width: barPx, height: 7, borderLeft: "1.5px solid", borderRight: "1.5px solid", borderBottom: "1.5px solid", borderColor: "rgba(237,230,216,0.75)" }} />
+        <span>≈ {km} KM</span>
+        <span style={{ color: "rgba(237,230,216,0.45)" }}>
+          {cam.lat.toFixed(2)}°N · {cam.lon.toFixed(2)}°E
+        </span>
+      </div>
       <CreditScrim />
-      <div style={{ position: "absolute", right: 40, bottom: 34, fontFamily: F.sans, fontSize: 19, color: "rgba(237,230,216,0.8)" }}>{caption}</div>
+      <div style={{ position: "absolute", right: 40, bottom: 34, fontFamily: F.mono, fontSize: 14, letterSpacing: "0.08em", color: "rgba(237,230,216,0.8)" }}>{caption}</div>
     </AbsoluteFill>
   );
 };

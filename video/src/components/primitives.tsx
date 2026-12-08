@@ -49,7 +49,7 @@ export const Reveal: React.FC<{
   dur?: number;
   style?: React.CSSProperties;
   children: React.ReactNode;
-}> = ({ inF, outF, rise = 18, dur = 14, style, children }) => {
+}> = ({ inF, outF, rise = 14, dur = 12, style, children }) => {
   const f = useCurrentFrame();
   const a = interpolate(f, [inF, inF + dur], [0, 1], { ...clamp, easing: easeOut });
   const b = outF === undefined ? 1 : interpolate(f, [outF, outF + 10], [1, 0], clamp);
@@ -101,9 +101,9 @@ export const CreditLine: React.FC<{ id: string; tag?: string; align?: "right" | 
         display: "flex",
         gap: 12,
         alignItems: "center",
-        fontFamily: F.sans,
-        fontSize: 19,
-        letterSpacing: 0.3,
+        fontFamily: F.mono,
+        fontSize: 15,
+        letterSpacing: "0.04em",
         color: "rgba(237,230,216,0.86)",
         textShadow: "0 1px 3px rgba(0,0,0,0.9)",
         ...style,
@@ -119,10 +119,10 @@ export const CreditLine: React.FC<{ id: string; tag?: string; align?: "right" | 
 export const Tag: React.FC<{ children: React.ReactNode; color?: string }> = ({ children, color = C.brass }) => (
   <span
     style={{
-      fontFamily: F.sans,
-      fontWeight: 600,
-      fontSize: 16,
-      letterSpacing: 2.4,
+      fontFamily: F.mono,
+      fontWeight: 500,
+      fontSize: 14,
+      letterSpacing: "0.18em",
       textTransform: "uppercase",
       color,
       border: `1.5px solid ${color}`,
@@ -260,4 +260,14 @@ export const Rule: React.FC<{ inF: number; width?: number; color?: string; style
   const f = useCurrentFrame();
   const w = interpolate(f, [inF, inF + 18], [0, width], { ...clamp, easing: easeOut });
   return <div style={{ height: 2, width: w, background: color, ...style }} />;
+};
+
+/** Fine film grain over the whole film (procedural tiles, cycled every 2 frames). Texture, not clutter. */
+export const FilmGrain: React.FC<{ opacity?: number }> = ({ opacity = 0.07 }) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "overlay", opacity }}>
+      <Img src={staticFile(`fx/grain_${Math.floor(f / 2) % 4}.jpg`)} style={{ width: "100%", height: "100%" }} />
+    </AbsoluteFill>
+  );
 };

@@ -54,7 +54,7 @@ export const VoiceBadge: React.FC<{ voice: Voice; origin?: string; size?: number
     >
       {voice === "enemy" ? <WedgeIcon color={v.color} size={size * 1.1} /> : <SealIcon color={v.color} size={size * 1.1} />}
       <span>{label ?? v.label}</span>
-      {origin ? <span style={{ color: C.inkDim, fontWeight: 500 }}>· {origin}</span> : null}
+      {origin ? <span style={{ color: C.inkDim, fontWeight: 400 }}>· {origin}</span> : null}
     </div>
   );
 };
