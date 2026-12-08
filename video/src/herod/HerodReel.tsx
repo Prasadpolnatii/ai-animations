@@ -91,9 +91,26 @@ const SFX: [string, number, number][] = [
 	flight(at('mountain'), 0.4),
 	['earshot/bloom-major', at('baby', 2) + 150, 0.6],
 	flight(at('away') + 200, 0.5),
+	// accents (reference density ~45 hits/min)
+	['pop', at('terrified') - 150, 0.45], // Herod pops in
+	['pop', at("Rome's") + 200, 0.4], // ROME pin
+	['tick', at('killed') - 100, 0.35], // victims cards
+	['tick', at('reportedly') + 60, 0.35], // "reportedly" chip
+	['pop', at('Augustus') - 50, 0.4],
+	['pop', at('Jews') - 150, 0.4], // JERUSALEM pin
+	['tick', at('scholars') + 250, 0.35], // Micah 5:2 chip
+	['pop', at('Bethlehem', 1) - 80, 0.45], // the village
+	['pop', at('kilometers', 1) + 100, 0.4], // 5 KM
+	['pop', at('night') - 100, 0.4], // Egypt lifts
+	['tick', at('died', 2) + 150, 0.35], // 4 BC
+	['pop', at('baby', 2) - 250, 0.45], // the manger
 ];
 
-const MUSIC_VOL = 0.123 * 0.85;
+// music bed: "Regal Tension to Hushed Chord" (Flow Music) cut by tools/music_cut.py, plan
+// "0@start,24@Even-200,123@sends-300,136@Herod#3-300": cello ostinato (hook, executions) → dry oud groove (Augustus,
+// the Magi, Bethlehem) → heavy drums (the order, the escape) → lone cello fading into warm strings on "Herod died…".
+// −18.1 LUFS → ×0.1362 puts it 18 dB under the voice as mixed (VO_VOL 0.85).
+const MUSIC_VOL = 0.1362;
 const VO_VOL = 0.85;
 
 /** The four executions as cards that grey out in turn (no violence: a name, a year, the colour drains). */
@@ -198,7 +215,12 @@ export const HerodReel: React.FC = () => {
 			<MapLayer cam={cam} dim={night} />
 
 			{/* REGION: Judea (Herod's kingdom, with the regions of the Rome reel) */}
-			<Area cam={cam} name="Judea" frame={frame} start={F('Herod', 1)} end={F('Even', 1, -200)} />
+			{/* Judea (Herod's kingdom): under every Judea scene; settled from frame 0 so the loop frame matches */}
+			<Area cam={cam} name="Judea" frame={frame} start={-30} end={F('Even', 1, -200)} label={frame >= F('Herod', 1, -100)} />
+			<Area cam={cam} name="Judea" frame={frame} start={F('scholars', 1, -100)} end={F('But', 1, 150)} label={false} />
+			<Area cam={cam} name="Judea" frame={frame} start={F('died', 2, -300)} end={DURATION_MS} label={false} />
+			{/* Egypt: lifts as the family heads there by night */}
+			<Area cam={cam} name="Egypt" frame={frame} start={F('night', 1, -200)} end={F('died', 2, -300)} label={false} />
 
 			{/* OPENING / FIVE KM / THE ORDER / DIED / THE MOUNTAIN / LAST FRAME: the fortress and tiny Bethlehem */}
 			{fortressShot ? (

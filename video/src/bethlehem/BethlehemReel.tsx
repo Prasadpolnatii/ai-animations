@@ -39,10 +39,10 @@ const DECREE_ARC: LL[] = [ROME, [18, 40.2], [24, 37.6], [30, 35.2], [34, 33.4], 
 
 // Herod-era regions (c. 4 BC, after Josephus; borders follow the Jordan and are clipped to the real coastline),
 // reused from "Before He Was Two" (scripts/build-regions.mjs there)
-const REG = regionsJson as Record<'Galilee' | 'Samaria' | 'Judea', LL[][]>;
-const REGION_COLOR = {Galilee: '#3a86e8', Samaria: '#c0569a', Judea: '#f0a020'}; // saturated flat fills, as in the references
+const REG = regionsJson as Record<'Galilee' | 'Samaria' | 'Judea' | 'Egypt' | 'Idumea', LL[][]>;
+const REGION_COLOR = {Galilee: '#3a86e8', Samaria: '#c0569a', Judea: '#f0a020', Egypt: '#2fb37a', Idumea: '#d4573b'}; // saturated flat fills, as in the references
 // name positions sit clear of the town pins (pin labels are drawn ~150 px above each pin)
-const REGION_LABEL_AT: Record<keyof typeof REGION_COLOR, LL> = {Galilee: [35.33, 32.57], Samaria: [35.08, 32.34], Judea: [35.0, 31.55]};
+const REGION_LABEL_AT: Record<keyof typeof REGION_COLOR, LL> = {Galilee: [35.33, 32.57], Samaria: [35.08, 32.34], Judea: [35.0, 31.55], Egypt: [30.9, 29.6], Idumea: [34.95, 31.2]};
 
 // ---------- camera ----------
 // 3D: `tilt` pitches the map into an oblique drone angle, `bank` rotates it (lib/camera). The hook, the Micah
