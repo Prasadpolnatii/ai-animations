@@ -1,0 +1,13 @@
+{
+  "target_lufs": -14.0,
+  "ceiling_dbtp": -1.5,
+  "integrated_lufs": -14.01,
+  "true_peak_dbtp": -1.7,
+  "sample_peak_dbfs": -1.71,
+  "linear_gain_db": 15.58,
+  "limiter_max_reduction_db": 7.01,
+  "limiter_active_pct_of_time": 15.468,
+  "compressor": "acompressor=threshold=-26dB:ratio=3:attack=5:release=120:knee=6",
+  "format": "48 kHz / 24-bit PCM mono",
+  "duration_s": 1815.752
+}

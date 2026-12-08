@@ -114,6 +114,43 @@ for k, words in enumerate(tx):
 script = load_script(SCRIPT)
 times, ratio, sm = align(script, asr)
 
+def snap_to_silence(x, s, e, min_sil=0.22, thresh_db=-40.0):
+    """Widen [s, e] to the speech edges bounded by the [pause] silences around a quote.
+
+    Word timings can be off when a name is misheard, so the quote edges are moved to
+    the nearest silence of at least `min_sil` seconds before s and after e.
+    """
+    hop = SR // 100
+    n = len(x) // hop
+    quiet = 20 * np.log10(np.sqrt(np.mean(x[: n * hop].reshape(n, hop) ** 2, axis=1)) + 1e-12) < thresh_db
+    need = int(min_sil * 100)
+
+    def run_end_before(i):        # end index of the last quiet run (>= need) that ends at or before i
+        k, run = i, 0
+        while k > 0:
+            run = run + 1 if quiet[k] else 0
+            if run >= need:
+                j = k + run - 1
+                while j + 1 < n and quiet[j + 1]:
+                    j += 1
+                return j + 1
+            k -= 1
+        return 0
+
+    def run_start_after(i):       # start index of the first quiet run (>= need) at or after i
+        k, run = i, 0
+        while k < n:
+            run = run + 1 if quiet[k] else 0
+            if run >= need:
+                return k - run + 1
+            k += 1
+        return n
+
+    s_i = run_end_before(int((s + 0.15) * 100))
+    e_i = run_start_after(int((e - 0.15) * 100))
+    return min(s, s_i / 100), max(e, e_i / 100)
+
+
 # ---------- quote regions (ancient sources only)
 spans = []
 sec_ids = [s[0] for s in SECTIONS]
@@ -123,8 +160,9 @@ for label, phrase in ANCIENT_QUOTE_STARTS:
     i0, i1 = span
     if label == "Caiaphas ossuary":   # only the Aramaic name, not the narrator's gloss
         i1 = i0 + 2
+    s, e = snap_to_silence(dry, times[i0][0], times[i1][1])
     spans.append({"label": label, "section": sec_ids[script[i0]["sec"]],
-                  "start": round(times[i0][0], 3), "end": round(times[i1][1], 3),
+                  "start": round(s, 3), "end": round(e, 3),
                   "text": " ".join(w["tok"] for w in script[i0:i1 + 1])})
 
 # ---------- stone-room reverb + EQ dip on the quote regions

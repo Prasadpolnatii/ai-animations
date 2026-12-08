@@ -2,3 +2,4 @@
 audio/source/
 audio/master/*.wav
 __pycache__/
+audio/master/*.flac
