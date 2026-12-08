@@ -41,7 +41,11 @@ Why it works:
 - **Every artifact gets a villain and a story**, and stories hold viewers better than facts do.
 - **It's honest.** Where the enemy's version contradicts the Bible, we say so, and that becomes a hook of its own.
 
+### Two voices, on purpose (update)
+Six of the 14 objects were made by Judah or by Jewish scribes, not by enemies: the Siloam inscription and Hezekiah's seal, Ketef Hinnom, Lachish Letter 4, the Dead Sea Scrolls, the Caiaphas ossuary and Yehohanan. So the thesis is framed as **two voices**: the enemy's record and Judah's answer. Act IV centres on **Rome** (Pilate, Tacitus, the nail). Caiaphas is described neutrally, never as an "enemy". The full script is in `script-written-by-the-enemy.md`.
+
 ### Title options (pick one, A/B test the thumbnail)
+0. **Israel's Enemies Wrote These — And Israel Wrote Back** (recommended, matches the two-voice structure)
 1. **Israel's Enemies Wrote These — And They Match the Bible**
 2. **The Bible's Enemies Left Receipts (12 Real Artifacts)**
 3. **They Hated Israel. Then They Confirmed the Bible.**
