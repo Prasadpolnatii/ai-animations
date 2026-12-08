@@ -1,0 +1,3 @@
+These .woff2 files are Google Fonts, licensed under the SIL Open Font License 1.1:
+Cormorant Garamond, IBM Plex Sans, IBM Plex Mono, Noto Sans Phoenician.
+Re-fetch with: python3 tools/fetch_fonts.py

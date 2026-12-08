@@ -77,7 +77,14 @@ for sid, phrase, ref in SCRIPTURE:
         j += 1
     s, e = times[i][0], times[j][1]
     e = min(max(e, s + 4.0), s + 14.0)
-    scripture.append({"section": sid, "ref": ref, "start": cue(s), "end": cue(e)})
+    # the KJV words the narrator quotes in that paragraph (shown on the card), if any
+    import re
+    para_text = re.sub(r"\[[^\]]*\]\s*", "", script[i]["text"])
+    quoted = [q for q in re.findall(r'["“]([^"”]+)["”]', para_text) if len(q.split()) >= 5]
+    item = {"section": sid, "ref": ref, "start": cue(s), "end": cue(e)}
+    if quoted:
+        item["text"] = quoted[0].strip()
+    scripture.append(item)
 
 # ---------- quote cues (all source quotes; fx flag only on the ancient ones)
 fx_by_section_start = {(q["section"], round(q["start"], 2)) for q in info["quote_fx"]["spans"]}

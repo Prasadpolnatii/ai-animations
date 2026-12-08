@@ -5,3 +5,8 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Verified Commons originals (from Drive visuals/) and the resized web copies; rebuild with tools/prepare_assets.py
+assets_src/
+public/img/
+public/audio/

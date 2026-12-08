@@ -1,0 +1,643 @@
+{
+ "mesha_full": {
+  "src": "img/mesha_full.jpg",
+  "w": 2321,
+  "h": 3600,
+  "chapters": [
+   "cold_open",
+   "ch01_mesha"
+  ],
+  "caption": "Mesha Stele · c. 840 BC · Louvre, Paris (AO 5066)",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "F4171 Louvre stele de Mesha AO5066 rwk.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:F4171_Louvre_stele_de_Mesha_AO5066_rwk.jpg",
+  "author": "Mbzt",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Mbzt · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "mesha_detail": {
+  "src": "img/mesha_detail.jpg",
+  "w": 2500,
+  "h": 1659,
+  "chapters": [
+   "ch01_mesha"
+  ],
+  "caption": "Mesha Stele, detail · original fragments set in the restoration",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "P1120871 Louvre stèle de Mésha AO5066 détail rwk.JPG",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:P1120871_Louvre_st%C3%A8le_de_M%C3%A9sha_AO5066_d%C3%A9tail_rwk.JPG",
+  "author": "Mbzt",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "credit": "Mbzt · CC BY 3.0 · Wikimedia Commons"
+ },
+ "mesha_yhwh": {
+  "src": "img/mesha_yhwh.jpg",
+  "w": 2816,
+  "h": 2112,
+  "chapters": [
+   "ch01_mesha"
+  ],
+  "caption": "Mesha Stele, detail · the lines naming YHWH",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Mesha stele (Louvre, AO 5066) - details with the word JHWH.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Mesha_stele_(Louvre,_AO_5066)_-_details_with_the_word_JHWH.jpg",
+  "author": "Tangopaso",
+  "license": "Public domain",
+  "license_url": "",
+  "credit": "Tangopaso · Public domain · Wikimedia Commons"
+ },
+ "mesha_drawing": {
+  "src": "img/mesha_drawing.jpg",
+  "w": 1977,
+  "h": 3003,
+  "chapters": [
+   "cold_open",
+   "ch01_mesha"
+  ],
+  "caption": "Drawing of the Mesha Stele · M. Lidzbarski, 1898",
+  "kind": "drawing",
+  "note": "",
+  "commons_file": "Mesha Stele drawing.png",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Mesha_Stele_drawing.png",
+  "author": "Mark Lidzbarski (1898)",
+  "license": "Public domain",
+  "license_url": "",
+  "credit": "Mark Lidzbarski (1898) · Public domain · Wikimedia Commons"
+ },
+ "mesha_schema": {
+  "src": "img/mesha_schema.jpg",
+  "w": 2208,
+  "h": 3456,
+  "chapters": [
+   "cold_open",
+   "ch01_mesha"
+  ],
+  "caption": "Transcription of the stele's 34 lines · after H. F. B. Compston",
+  "kind": "transcription",
+  "note": "A line-by-line transcription, NOT a fragments-vs-squeeze map: never caption it as the squeeze.",
+  "commons_file": "Schema of the Mesha Stele.png",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Schema_of_the_Mesha_Stele.png",
+  "author": "Setreset, after H. F. B. Compston",
+  "license": "Public domain",
+  "license_url": "",
+  "credit": "Setreset, after H. F. B. Compston · Public domain · Wikimedia Commons"
+ },
+ "clermont": {
+  "src": "img/clermont.jpg",
+  "w": 2387,
+  "h": 3600,
+  "chapters": [
+   "ch01_mesha"
+  ],
+  "caption": "Charles Clermont-Ganneau (1846–1923)",
+  "kind": "photo",
+  "note": "Reserve; not named in the narration.",
+  "commons_file": "Ch. Clermont Ganneau - A. Liebert - btv1b8450339b (1 of 3).jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Ch._Clermont_Ganneau_-_A._Liebert_-_btv1b8450339b_(1_of_3).jpg",
+  "author": "Alphonse Liébert (BnF)",
+  "license": "Public domain",
+  "license_url": "",
+  "credit": "Alphonse Liébert (BnF) · Public domain · Wikimedia Commons"
+ },
+ "dhiban": {
+  "src": "img/dhiban.jpg",
+  "w": 3600,
+  "h": 2700,
+  "chapters": [
+   "cold_open",
+   "ch01_mesha"
+  ],
+  "caption": "Tell Dhiban, Jordan · ancient Dibon, Mesha's capital",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Tell Dhiban 09.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Tell_Dhiban_09.jpg",
+  "author": "Mohammad hajeer",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Mohammad hajeer · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "louvre311": {
+  "src": "img/louvre311.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "intro"
+  ],
+  "caption": "Louvre, Paris · Room 311",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Inside the Musee de Louvre, Room 311-IMG 7801.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Inside_the_Musee_de_Louvre,_Room_311-IMG_7801.jpg",
+  "author": "Rama",
+  "license": "CC BY-SA 3.0 fr",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
+  "credit": "Rama · CC BY-SA 3.0 fr · Wikimedia Commons"
+ },
+ "bm_assyrian": {
+  "src": "img/bm_assyrian.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "intro"
+  ],
+  "caption": "Late Assyrian relief · British Museum, London",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Bas-Relief of Late Assyrian Empire.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Bas-Relief_of_Late_Assyrian_Empire.jpg",
+  "author": "Gary Todd",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "credit": "Gary Todd · CC0 · Wikimedia Commons"
+ },
+ "obelisk": {
+  "src": "img/obelisk.jpg",
+  "w": 2400,
+  "h": 3600,
+  "chapters": [
+   "intro",
+   "ch02_black_obelisk"
+  ],
+  "caption": "Black Obelisk of Shalmaneser III · c. 825 BC · British Museum",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Neo-Assyrian Black Limestone Obelisk of Shalmaneser III, Nimrud, 825 BC.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Neo-Assyrian_Black_Limestone_Obelisk_of_Shalmaneser_III,_Nimrud,_825_BC.jpg",
+  "author": "Gary Todd",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "credit": "Gary Todd · CC0 · Wikimedia Commons"
+ },
+ "jehu": {
+  "src": "img/jehu.jpg",
+  "w": 3264,
+  "h": 2448,
+  "chapters": [
+   "ch02_black_obelisk"
+  ],
+  "caption": "Black Obelisk, detail · the bowing figure of Jehu's tribute scene",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "King Jehu on the Black Obelisk of Shalmaneser III - Nate Loper (43541931591).jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:King_Jehu_on_the_Black_Obelisk_of_Shalmaneser_III_-_Nate_Loper_(43541931591).jpg",
+  "author": "Nate Loper from Flagstaff, AZ, USA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "credit": "Nate Loper from Flagstaff, AZ, USA · CC BY 2.0 · Wikimedia Commons"
+ },
+ "shalmaneser_statue": {
+  "src": "img/shalmaneser_statue.jpg",
+  "w": 2403,
+  "h": 3600,
+  "chapters": [
+   "ch02_black_obelisk"
+  ],
+  "caption": "Statue of Shalmaneser III, from Assur · Istanbul Archaeology Museums",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Unfinished basalt statue of Shalmaneser III. From Assur, Iraq. 858-824 BCE. Ancient Orient Museum, Istanbul.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Unfinished_basalt_statue_of_Shalmaneser_III._From_Assur,_Iraq._858-824_BCE._Ancient_Orient_Museum,_Istanbul.jpg",
+  "author": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Osama Shukir Muhammed Amin FRCP(Glasg) · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "teldan_stele": {
+  "src": "img/teldan_stele.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "ch03_tel_dan"
+  ],
+  "caption": "Tel Dan Stele · 9th century BC · Israel Museum, Jerusalem",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Aramaic Inscription on Basalt Monument, Dan, 9th Century BC (43167226572).jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Aramaic_Inscription_on_Basalt_Monument,_Dan,_9th_Century_BC_(43167226572).jpg",
+  "author": "Gary Todd from Xinzheng, China",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "credit": "Gary Todd from Xinzheng, China · CC0 · Wikimedia Commons"
+ },
+ "teldan_gate": {
+  "src": "img/teldan_gate.jpg",
+  "w": 3200,
+  "h": 2133,
+  "chapters": [
+   "ch03_tel_dan"
+  ],
+  "caption": "Tel Dan · Israelite city gate",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Tel-dan-israelite-gate-a.JPG",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Tel-dan-israelite-gate-a.JPG",
+  "author": "Mboesch",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Mboesch · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "tunnel": {
+  "src": "img/tunnel.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "ch04_hezekiah"
+  ],
+  "caption": "Hezekiah's Tunnel · City of David, Jerusalem",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Conduit of water in Hezekiah's tunnel.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Conduit_of_water_in_Hezekiah%27s_tunnel.jpg",
+  "author": "Davidbena",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Davidbena · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "gihon": {
+  "src": "img/gihon.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "ch04_hezekiah"
+  ],
+  "caption": "Gihon Spring · City of David, Jerusalem",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Gihon Spring IMG 5895.JPG",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Gihon_Spring_IMG_5895.JPG",
+  "author": "Deror_avi",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Deror_avi · CC BY-SA 3.0 · Wikimedia Commons"
+ },
+ "siloam_pool": {
+  "src": "img/siloam_pool.jpg",
+  "w": 3600,
+  "h": 2700,
+  "chapters": [
+   "ch04_hezekiah"
+  ],
+  "caption": "Pool of Siloam · excavated steps",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Pool of Siloam (3734427511).jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Pool_of_Siloam_(3734427511).jpg",
+  "author": "Ian Scott",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "credit": "Ian Scott · CC BY-SA 2.0 · Wikimedia Commons"
+ },
+ "siloam_inscr": {
+  "src": "img/siloam_inscr.jpg",
+  "w": 2777,
+  "h": 1335,
+  "chapters": [
+   "ch04_hezekiah"
+  ],
+  "caption": "Siloam Inscription · original in Istanbul Archaeology Museums",
+  "kind": "replica",
+  "note": "Commons description: photo of a REPLICA — keep the Replica tag.",
+  "commons_file": "Siloam Inscription 2.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Siloam_Inscription_2.jpg",
+  "author": "Wikikati",
+  "license": "Public domain",
+  "license_url": "",
+  "credit": "Wikikati · Public domain · Wikimedia Commons"
+ },
+ "bulla_yehozarah": {
+  "src": "img/bulla_yehozarah.jpg",
+  "w": 3600,
+  "h": 2721,
+  "chapters": [
+   "ch04_hezekiah"
+  ],
+  "caption": "Seal impression of Yehozarah son of Hilkiah, servant of Hezekiah",
+  "kind": "photo",
+  "note": "NOT the king's own seal — a royal official's. Pair with the labelled Illustration of Hezekiah's seal.",
+  "commons_file": "Bulla of Yehozarah, son of Hilkiah, servant of Hezekiah, 8th century BC.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Bulla_of_Yehozarah,_son_of_Hilkiah,_servant_of_Hezekiah,_8th_century_BC.jpg",
+  "author": "SalemOptix",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "credit": "SalemOptix · CC0 · Wikimedia Commons"
+ },
+ "assyrian_relief": {
+  "src": "img/assyrian_relief.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "ch05_lachish_reliefs"
+  ],
+  "caption": "Late Assyrian relief · British Museum, London",
+  "kind": "photo",
+  "note": "Same file as bm_assyrian.",
+  "commons_file": "Bas-Relief of Late Assyrian Empire.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Bas-Relief_of_Late_Assyrian_Empire.jpg",
+  "author": "Gary Todd",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "credit": "Gary Todd · CC0 · Wikimedia Commons"
+ },
+ "lachish_relief_a": {
+  "src": "img/lachish_relief_a.jpg",
+  "w": 3600,
+  "h": 2082,
+  "chapters": [
+   "ch05_lachish_reliefs"
+  ],
+  "caption": "Lachish Reliefs · Sennacherib's palace, Nineveh · British Museum",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Lachish Relief, British Museum 3.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Lachish_Relief,_British_Museum_3.jpg",
+  "author": "Mike Peel",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Mike Peel · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "lachish_relief_b": {
+  "src": "img/lachish_relief_b.jpg",
+  "w": 2502,
+  "h": 2409,
+  "chapters": [
+   "ch05_lachish_reliefs"
+  ],
+  "caption": "Lachish Reliefs, detail · British Museum",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Lachish Relief, British Museum 13.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Lachish_Relief,_British_Museum_13.jpg",
+  "author": "Mike Peel",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Mike Peel · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "lachish_ramp": {
+  "src": "img/lachish_ramp.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "ch05_lachish_reliefs"
+  ],
+  "caption": "Tel Lachish · the Assyrian siege ramp",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Tel Lachish siege ramp.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Tel_Lachish_siege_ramp.jpg",
+  "author": "DaringDonna",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "DaringDonna · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "taylor_prism": {
+  "src": "img/taylor_prism.jpg",
+  "w": 2560,
+  "h": 3520,
+  "chapters": [
+   "intro",
+   "ch06_sennacherib_prism"
+  ],
+  "caption": "Taylor Prism · annals of Sennacherib · British Museum",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Taylor Prism-2.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Taylor_Prism-2.jpg",
+  "author": "David Castor",
+  "license": "Public domain",
+  "license_url": "",
+  "credit": "David Castor · Public domain · Wikimedia Commons"
+ },
+ "ketef_hinnom": {
+  "src": "img/ketef_hinnom.jpg",
+  "w": 3538,
+  "h": 2475,
+  "chapters": [
+   "intro",
+   "ch07_ketef_hinnom"
+  ],
+  "caption": "Ketef Hinnom silver scrolls · Israel Museum, Jerusalem",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Ketef hinom scrolls.JPG",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Ketef_hinom_scrolls.JPG",
+  "author": "Bachrach44",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Bachrach44 · CC BY-SA 3.0 · Wikimedia Commons"
+ },
+ "bab_chronicle": {
+  "src": "img/bab_chronicle.jpg",
+  "w": 2749,
+  "h": 3088,
+  "chapters": [
+   "ch08_babylon_chronicle"
+  ],
+  "caption": "Babylonian Chronicle (ABC 5) · British Museum",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "The cuneiform inscription highlights the conquest of Jerusalem and the surrender of Jehoiakim, king of Judah, in 597 BCE. From Babylon, Iraq.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:The_cuneiform_inscription_highlights_the_conquest_of_Jerusalem_and_the_surrender_of_Jehoiakim,_king_of_Judah,_in_597_BCE._From_Babylon,_Iraq.jpg",
+  "author": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Osama Shukir Muhammed Amin FRCP(Glasg) · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "lachish_letter3": {
+  "src": "img/lachish_letter3.jpg",
+  "w": 2347,
+  "h": 3600,
+  "chapters": [
+   "intro",
+   "ch08_babylon_chronicle"
+  ],
+  "caption": "Lachish Letter 3 · Matson Collection, Library of Congress",
+  "kind": "photo",
+  "note": "The quote on screen is from Letter 4 — caption this image as Letter 3, never as Letter 4.",
+  "commons_file": "Lachish letter No. 3 LOC matpc.00257.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Lachish_letter_No._3_LOC_matpc.00257.jpg",
+  "author": "Matson Collection, Library of Congress",
+  "license": "Public domain",
+  "license_url": "",
+  "credit": "Matson Collection, Library of Congress · Public domain · Wikimedia Commons"
+ },
+ "jehoiachin": {
+  "src": "img/jehoiachin.jpg",
+  "w": 2157,
+  "h": 1587,
+  "chapters": [
+   "ch09_jehoiachin"
+  ],
+  "caption": "Jehoiachin ration tablet · Vorderasiatisches Museum, Berlin",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Jehoiachin Ration Tablet.JPG",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Jehoiachin_Ration_Tablet.JPG",
+  "author": "Scallaham",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Scallaham · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "ishtar": {
+  "src": "img/ishtar.jpg",
+  "w": 3600,
+  "h": 2458,
+  "chapters": [
+   "ch09_jehoiachin"
+  ],
+  "caption": "Ishtar Gate, reconstructed · Pergamon Museum, Berlin",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Ishtar Gate - Pergamon Museum - Joy of Museums - 5.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Ishtar_Gate_-_Pergamon_Museum_-_Joy_of_Museums_-_5.jpg",
+  "author": "Joyofmuseums",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Joyofmuseums · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "cyrus": {
+  "src": "img/cyrus.jpg",
+  "w": 3600,
+  "h": 1829,
+  "chapters": [
+   "intro",
+   "ch10_cyrus"
+  ],
+  "caption": "Cyrus Cylinder · after 539 BC · British Museum",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Cyrus Cylinder, Babylon, Iraq, mid 500s BC, cuneiform on clay - British Museum - DSC01316.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Cyrus_Cylinder,_Babylon,_Iraq,_mid_500s_BC,_cuneiform_on_clay_-_British_Museum_-_DSC01316.jpg",
+  "author": "Daderot",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "credit": "Daderot · CC0 · Wikimedia Commons"
+ },
+ "isaiah_scroll": {
+  "src": "img/isaiah_scroll.jpg",
+  "w": 362,
+  "h": 151,
+  "chapters": [
+   "intro",
+   "ch11_dead_sea_scrolls"
+  ],
+  "caption": "Great Isaiah Scroll (1QIsaᵃ) · Israel Museum, Jerusalem",
+  "kind": "photo",
+  "note": "63,744 px panorama: exported as 3 crops (isaiah_scroll_1..3) for a horizontal pan.",
+  "commons_file": "The Great Isaiah Scroll MS A (1QIsa) - Google Art Project.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:The_Great_Isaiah_Scroll_MS_A_(1QIsa)_-_Google_Art_Project.jpg",
+  "author": "Israel Museum / Google Art Project",
+  "license": "Public domain",
+  "license_url": "",
+  "credit": "Israel Museum / Google Art Project · Public domain · Wikimedia Commons"
+ },
+ "qumran_cave": {
+  "src": "img/qumran_cave.jpg",
+  "w": 2560,
+  "h": 1692,
+  "chapters": [
+   "ch11_dead_sea_scrolls"
+  ],
+  "caption": "Qumran caves",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Cave in Qumran historical place bible scrolls.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Cave_in_Qumran_historical_place_bible_scrolls.jpg",
+  "author": "Peter van der Sluijs",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Peter van der Sluijs · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "caiaphas": {
+  "src": "img/caiaphas.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "ch12_caiaphas"
+  ],
+  "caption": "Ossuary of \"Joseph son of Caiaphas\" · Israel Museum, Jerusalem",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Limestone Ossuary of \"Joseph Son of Caiaphas\" Jerusalem, 1st Century AD (41409261800).jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Limestone_Ossuary_of_%22Joseph_Son_of_Caiaphas%22_Jerusalem,_1st_Century_AD_(41409261800).jpg",
+  "author": "Gary Todd from Xinzheng, China",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "credit": "Gary Todd from Xinzheng, China · CC0 · Wikimedia Commons"
+ },
+ "pilate": {
+  "src": "img/pilate.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "intro",
+   "ch13_pilate"
+  ],
+  "caption": "Pilate Stone · Caesarea Maritima",
+  "kind": "photo",
+  "note": "CHECK before Ch13: original (Israel Museum) or the replica on site at Caesarea? Add the Replica tag if so.",
+  "commons_file": "Pontius Pilate Inscription.JPG",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Pontius_Pilate_Inscription.JPG",
+  "author": "BRBurton",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "credit": "BRBurton · CC0 · Wikimedia Commons"
+ },
+ "caesarea": {
+  "src": "img/caesarea.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "ch13_pilate"
+  ],
+  "caption": "Roman theatre · Caesarea Maritima",
+  "kind": "photo",
+  "note": "",
+  "commons_file": "Caesarea - Roman theatre (14) (37125049536).jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Caesarea_-_Roman_theatre_(14)_(37125049536).jpg",
+  "author": "Larry Koester",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "credit": "Larry Koester · CC BY 2.0 · Wikimedia Commons"
+ },
+ "heel": {
+  "src": "img/heel.jpg",
+  "w": 3600,
+  "h": 2400,
+  "chapters": [
+   "intro",
+   "ch14_yehohanan"
+  ],
+  "caption": "Heel bone with crucifixion nail · Giv'at ha-Mivtar · Israel Museum",
+  "kind": "photo",
+  "note": "CHECK: the Israel Museum displays a replica; add the Replica tag once confirmed.",
+  "commons_file": "Nail & Heel Bone Only Known Evidence of Crucifixion, Jerusalem, 1st C. AD (29347803498).jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Nail_%26_Heel_Bone_Only_Known_Evidence_of_Crucifixion,_Jerusalem,_1st_C._AD_(29347803498).jpg",
+  "author": "Gary Todd from Xinzheng, China",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "credit": "Gary Todd from Xinzheng, China · CC0 · Wikimedia Commons"
+ },
+ "gallio": {
+  "src": "img/gallio.jpg",
+  "w": 953,
+  "h": 1007,
+  "chapters": [
+   "outro"
+  ],
+  "caption": "Gallio inscription, fragment · Delphi Archaeological Museum",
+  "kind": "photo",
+  "note": "Only 953 px wide: use small/framed, never full-screen.",
+  "commons_file": "Delphes Gallion.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Delphes_Gallion.jpg",
+  "author": "Gérard",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Gérard · CC BY-SA 4.0 · Wikimedia Commons"
+ }
+}

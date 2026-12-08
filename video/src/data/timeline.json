@@ -1,0 +1,1124 @@
+{
+ "fps": 30,
+ "duration": {
+  "t": 1815.752,
+  "tc": "30:15.752",
+  "frame": 54473
+ },
+ "chapters": [
+  {
+   "id": "cold_open",
+   "title": "Cold Open: They Blew It Up",
+   "t": 0.0,
+   "tc": "00:00.000",
+   "frame": 0,
+   "end": {
+    "t": 56.81,
+    "tc": "00:56.810",
+    "frame": 1704
+   },
+   "duration_s": 56.81
+  },
+  {
+   "id": "intro",
+   "title": "The Rules + Evidence Meter",
+   "t": 56.81,
+   "tc": "00:56.810",
+   "frame": 1704,
+   "end": {
+    "t": 125.07,
+    "tc": "02:05.070",
+    "frame": 3752
+   },
+   "duration_s": 68.26
+  },
+  {
+   "id": "ch01_mesha",
+   "title": "1. The Mesha Stele",
+   "t": 125.07,
+   "tc": "02:05.070",
+   "frame": 3752,
+   "end": {
+    "t": 245.47,
+    "tc": "04:05.470",
+    "frame": 7364
+   },
+   "duration_s": 120.4
+  },
+  {
+   "id": "ch02_black_obelisk",
+   "title": "2. The Black Obelisk & \"Son of a Nobody\"",
+   "t": 245.47,
+   "tc": "04:05.470",
+   "frame": 7364,
+   "end": {
+    "t": 405.744,
+    "tc": "06:45.744",
+    "frame": 12172
+   },
+   "duration_s": 160.274
+  },
+  {
+   "id": "ch03_tel_dan",
+   "title": "3. Tel Dan Stele: \"House of David\"",
+   "t": 405.744,
+   "tc": "06:45.744",
+   "frame": 12172,
+   "end": {
+    "t": 515.164,
+    "tc": "08:35.164",
+    "frame": 15455
+   },
+   "duration_s": 109.42
+  },
+  {
+   "id": "ch04_hezekiah",
+   "title": "4. Hezekiah's Tunnel & the King's Seal",
+   "t": 515.164,
+   "tc": "08:35.164",
+   "frame": 15455,
+   "end": {
+    "t": 662.574,
+    "tc": "11:02.574",
+    "frame": 19877
+   },
+   "duration_s": 147.41
+  },
+  {
+   "id": "ch05_lachish_reliefs",
+   "title": "5. The Lachish Reliefs",
+   "t": 662.574,
+   "tc": "11:02.574",
+   "frame": 19877,
+   "end": {
+    "t": 774.614,
+    "tc": "12:54.614",
+    "frame": 23238
+   },
+   "duration_s": 112.04
+  },
+  {
+   "id": "ch06_sennacherib_prism",
+   "title": "6. Sennacherib's Prism: \"Like a Bird in a Cage\"",
+   "t": 774.614,
+   "tc": "12:54.614",
+   "frame": 23238,
+   "end": {
+    "t": 897.534,
+    "tc": "14:57.534",
+    "frame": 26926
+   },
+   "duration_s": 122.92
+  },
+  {
+   "id": "ch07_ketef_hinnom",
+   "title": "7. Ketef Hinnom: The Oldest Bible Verses",
+   "t": 897.534,
+   "tc": "14:57.534",
+   "frame": 26926,
+   "end": {
+    "t": 992.044,
+    "tc": "16:32.044",
+    "frame": 29761
+   },
+   "duration_s": 94.51
+  },
+  {
+   "id": "ch08_babylon_chronicle",
+   "title": "8. Babylonian Chronicle & \"We Cannot See Azekah\"",
+   "t": 992.044,
+   "tc": "16:32.044",
+   "frame": 29761,
+   "end": {
+    "t": 1140.884,
+    "tc": "19:00.884",
+    "frame": 34227
+   },
+   "duration_s": 148.84
+  },
+  {
+   "id": "ch09_jehoiachin",
+   "title": "9. Jehoiachin's Ration Tablets",
+   "t": 1140.884,
+   "tc": "19:00.884",
+   "frame": 34227,
+   "end": {
+    "t": 1241.204,
+    "tc": "20:41.204",
+    "frame": 37236
+   },
+   "duration_s": 100.32
+  },
+  {
+   "id": "ch10_cyrus",
+   "title": "10. The Cyrus Cylinder",
+   "t": 1241.204,
+   "tc": "20:41.204",
+   "frame": 37236,
+   "end": {
+    "t": 1334.814,
+    "tc": "22:14.814",
+    "frame": 40044
+   },
+   "duration_s": 93.61
+  },
+  {
+   "id": "ch11_dead_sea_scrolls",
+   "title": "11. The Dead Sea Scrolls",
+   "t": 1334.814,
+   "tc": "22:14.814",
+   "frame": 40044,
+   "end": {
+    "t": 1447.114,
+    "tc": "24:07.114",
+    "frame": 43413
+   },
+   "duration_s": 112.3
+  },
+  {
+   "id": "ch12_caiaphas",
+   "title": "12. The Caiaphas Ossuary",
+   "t": 1447.114,
+   "tc": "24:07.114",
+   "frame": 43413,
+   "end": {
+    "t": 1522.814,
+    "tc": "25:22.814",
+    "frame": 45684
+   },
+   "duration_s": 75.7
+  },
+  {
+   "id": "ch13_pilate",
+   "title": "13. The Pilate Stone",
+   "t": 1522.814,
+   "tc": "25:22.814",
+   "frame": 45684,
+   "end": {
+    "t": 1599.254,
+    "tc": "26:39.254",
+    "frame": 47978
+   },
+   "duration_s": 76.44
+  },
+  {
+   "id": "ch14_yehohanan",
+   "title": "14. Yehohanan: The Nail",
+   "t": 1599.254,
+   "tc": "26:39.254",
+   "frame": 47978,
+   "end": {
+    "t": 1714.854,
+    "tc": "28:34.854",
+    "frame": 51446
+   },
+   "duration_s": 115.6
+  },
+  {
+   "id": "outro",
+   "title": "Outro: The Roman Clock",
+   "t": 1714.854,
+   "tc": "28:34.854",
+   "frame": 51446,
+   "end": {
+    "t": 1815.752,
+    "tc": "30:15.752",
+    "frame": 54473
+   },
+   "duration_s": 100.898
+  }
+ ],
+ "evidence_meter": [
+  {
+   "section": "intro",
+   "rating": "green",
+   "spoken_at": {
+    "t": 104.78,
+    "tc": "01:44.780",
+    "frame": 3143
+   },
+   "t": 105.86,
+   "tc": "01:45.860",
+   "frame": 3176,
+   "kind": "legend",
+   "legend": [
+    {
+     "rating": "green",
+     "text": "Confirmed",
+     "t": 105.86,
+     "tc": "01:45.860",
+     "frame": 3176
+    },
+    {
+     "rating": "yellow",
+     "text": "Solid — one detail debated",
+     "t": 107.42,
+     "tc": "01:47.420",
+     "frame": 3223
+    }
+   ]
+  },
+  {
+   "section": "ch01_mesha",
+   "rating": "green",
+   "spoken_at": {
+    "t": 243.82,
+    "tc": "04:03.820",
+    "frame": 7315
+   },
+   "t": 244.62,
+   "tc": "04:04.620",
+   "frame": 7339,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch02_black_obelisk",
+   "rating": "yellow",
+   "spoken_at": {
+    "t": 339.32,
+    "tc": "05:39.320",
+    "frame": 10180
+   },
+   "t": 340.44,
+   "tc": "05:40.440",
+   "frame": 10213,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch03_tel_dan",
+   "rating": "yellow",
+   "spoken_at": {
+    "t": 513.634,
+    "tc": "08:33.634",
+    "frame": 15409
+   },
+   "t": 514.434,
+   "tc": "08:34.434",
+   "frame": 15433,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch04_hezekiah",
+   "rating": "green",
+   "label": "Hezekiah's seal",
+   "spoken_at": {
+    "t": 648.804,
+    "tc": "10:48.804",
+    "frame": 19464
+   },
+   "t": 651.024,
+   "tc": "10:51.024",
+   "frame": 19531
+  },
+  {
+   "section": "ch04_hezekiah",
+   "rating": "yellow",
+   "label": "Tunnel's link to Hezekiah (dating, not inscription)",
+   "spoken_at": {
+    "t": 652.664,
+    "tc": "10:52.664",
+    "frame": 19580
+   },
+   "t": 653.724,
+   "tc": "10:53.724",
+   "frame": 19612
+  },
+  {
+   "section": "ch05_lachish_reliefs",
+   "rating": "green",
+   "spoken_at": {
+    "t": 765.304,
+    "tc": "12:45.304",
+    "frame": 22959
+   },
+   "t": 766.404,
+   "tc": "12:46.404",
+   "frame": 22992,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch06_sennacherib_prism",
+   "rating": "green",
+   "spoken_at": {
+    "t": 895.844,
+    "tc": "14:55.844",
+    "frame": 26875
+   },
+   "t": 896.684,
+   "tc": "14:56.684",
+   "frame": 26901,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch07_ketef_hinnom",
+   "rating": "green",
+   "spoken_at": {
+    "t": 989.284,
+    "tc": "16:29.284",
+    "frame": 29679
+   },
+   "t": 990.484,
+   "tc": "16:30.484",
+   "frame": 29715,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch08_babylon_chronicle",
+   "rating": "green",
+   "spoken_at": {
+    "t": 1133.154,
+    "tc": "18:53.154",
+    "frame": 33995
+   },
+   "t": 1133.954,
+   "tc": "18:53.954",
+   "frame": 34019,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch09_jehoiachin",
+   "rating": "green",
+   "spoken_at": {
+    "t": 1239.894,
+    "tc": "20:39.894",
+    "frame": 37197
+   },
+   "t": 1240.674,
+   "tc": "20:40.674",
+   "frame": 37220,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch10_cyrus",
+   "rating": "yellow",
+   "spoken_at": {
+    "t": 1320.984,
+    "tc": "22:00.984",
+    "frame": 39630
+   },
+   "t": 1322.084,
+   "tc": "22:02.084",
+   "frame": 39663,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch11_dead_sea_scrolls",
+   "rating": "green",
+   "spoken_at": {
+    "t": 1442.924,
+    "tc": "24:02.924",
+    "frame": 43288
+   },
+   "t": 1444.124,
+   "tc": "24:04.124",
+   "frame": 43324,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch12_caiaphas",
+   "rating": "yellow",
+   "spoken_at": {
+    "t": 1512.784,
+    "tc": "25:12.784",
+    "frame": 45384
+   },
+   "t": 1513.884,
+   "tc": "25:13.884",
+   "frame": 45417,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch13_pilate",
+   "rating": "green",
+   "spoken_at": {
+    "t": 1597.204,
+    "tc": "26:37.204",
+    "frame": 47916
+   },
+   "t": 1598.404,
+   "tc": "26:38.404",
+   "frame": 47952,
+   "kind": "verdict"
+  },
+  {
+   "section": "ch14_yehohanan",
+   "rating": "green",
+   "spoken_at": {
+    "t": 1712.904,
+    "tc": "28:32.904",
+    "frame": 51387
+   },
+   "t": 1714.004,
+   "tc": "28:34.004",
+   "frame": 51420,
+   "kind": "verdict"
+  }
+ ],
+ "scripture": [
+  {
+   "section": "ch01_mesha",
+   "ref": "2 Kings 3:4",
+   "start": {
+    "t": 152.61,
+    "tc": "02:32.610",
+    "frame": 4578
+   },
+   "end": {
+    "t": 163.98,
+    "tc": "02:43.980",
+    "frame": 4919
+   },
+   "text": "And Mesha king of Moab was a sheepmaster, and rendered unto the king of Israel an hundred thousand lambs, and an hundred thousand rams, with the wool."
+  },
+  {
+   "section": "ch01_mesha",
+   "ref": "1 Kings 16:23–24",
+   "start": {
+    "t": 187.92,
+    "tc": "03:07.920",
+    "frame": 5638
+   },
+   "end": {
+    "t": 196.74,
+    "tc": "03:16.740",
+    "frame": 5902
+   }
+  },
+  {
+   "section": "ch02_black_obelisk",
+   "ref": "2 Kings 9–10",
+   "start": {
+    "t": 292.36,
+    "tc": "04:52.360",
+    "frame": 8771
+   },
+   "end": {
+    "t": 296.44,
+    "tc": "04:56.440",
+    "frame": 8893
+   }
+  },
+  {
+   "section": "ch02_black_obelisk",
+   "ref": "2 Kings 8:15",
+   "start": {
+    "t": 368.074,
+    "tc": "06:08.074",
+    "frame": 11042
+   },
+   "end": {
+    "t": 382.074,
+    "tc": "06:22.074",
+    "frame": 11462
+   },
+   "text": "he took a thick cloth, and dipped it in water, and spread it on his face, so that he died: and Hazael reigned in his stead."
+  },
+  {
+   "section": "ch03_tel_dan",
+   "ref": "2 Kings 9:24, 27",
+   "start": {
+    "t": 490.114,
+    "tc": "08:10.114",
+    "frame": 14703
+   },
+   "end": {
+    "t": 494.514,
+    "tc": "08:14.514",
+    "frame": 14835
+   }
+  },
+  {
+   "section": "ch04_hezekiah",
+   "ref": "2 Kings 18:13",
+   "start": {
+    "t": 520.154,
+    "tc": "08:40.154",
+    "frame": 15605
+   },
+   "end": {
+    "t": 530.974,
+    "tc": "08:50.974",
+    "frame": 15929
+   },
+   "text": "Now in the fourteenth year of king Hezekiah did Sennacherib king of Assyria come up against all the fenced cities of Judah, and took them."
+  },
+  {
+   "section": "ch04_hezekiah",
+   "ref": "2 Chronicles 32:30",
+   "start": {
+    "t": 548.874,
+    "tc": "09:08.874",
+    "frame": 16466
+   },
+   "end": {
+    "t": 557.874,
+    "tc": "09:17.874",
+    "frame": 16736
+   },
+   "text": "stopped the upper watercourse of Gihon, and brought it straight down to the west side of the city of David."
+  },
+  {
+   "section": "ch05_lachish_reliefs",
+   "ref": "2 Chronicles 32:9",
+   "start": {
+    "t": 669.031,
+    "tc": "11:09.031",
+    "frame": 20071
+   },
+   "end": {
+    "t": 675.764,
+    "tc": "11:15.764",
+    "frame": 20273
+   },
+   "text": "he himself laid siege against Lachish, and all his power with him."
+  },
+  {
+   "section": "ch06_sennacherib_prism",
+   "ref": "2 Kings 19:32–36",
+   "start": {
+    "t": 823.964,
+    "tc": "13:43.964",
+    "frame": 24719
+   },
+   "end": {
+    "t": 837.964,
+    "tc": "13:57.964",
+    "frame": 25139
+   },
+   "text": "He shall not come into this city, nor shoot an arrow there, nor come before it with shield, nor cast a bank against it."
+  },
+  {
+   "section": "ch06_sennacherib_prism",
+   "ref": "2 Kings 18:14",
+   "start": {
+    "t": 860.244,
+    "tc": "14:20.244",
+    "frame": 25807
+   },
+   "end": {
+    "t": 866.064,
+    "tc": "14:26.064",
+    "frame": 25982
+   }
+  },
+  {
+   "section": "ch06_sennacherib_prism",
+   "ref": "2 Kings 19:37",
+   "start": {
+    "t": 880.624,
+    "tc": "14:40.624",
+    "frame": 26419
+   },
+   "end": {
+    "t": 894.624,
+    "tc": "14:54.624",
+    "frame": 26839
+   }
+  },
+  {
+   "section": "ch07_ketef_hinnom",
+   "ref": "Numbers 6:24–26",
+   "start": {
+    "t": 961.044,
+    "tc": "16:01.044",
+    "frame": 28831
+   },
+   "end": {
+    "t": 966.904,
+    "tc": "16:06.904",
+    "frame": 29007
+   }
+  },
+  {
+   "section": "ch08_babylon_chronicle",
+   "ref": "2 Kings 24:10–17",
+   "start": {
+    "t": 1027.174,
+    "tc": "17:07.174",
+    "frame": 30815
+   },
+   "end": {
+    "t": 1041.174,
+    "tc": "17:21.174",
+    "frame": 31235
+   },
+   "text": "A king of his own choice."
+  },
+  {
+   "section": "ch08_babylon_chronicle",
+   "ref": "Jeremiah 34:7",
+   "start": {
+    "t": 1097.154,
+    "tc": "18:17.154",
+    "frame": 32915
+   },
+   "end": {
+    "t": 1111.154,
+    "tc": "18:31.154",
+    "frame": 33335
+   },
+   "text": "When the king of Babylon's army fought against Jerusalem, and against all the cities of Judah that were left, against Lachish, and against Azekah: for these defenced cities remained of the cities of Judah."
+  },
+  {
+   "section": "ch09_jehoiachin",
+   "ref": "2 Kings 25:27–30",
+   "start": {
+    "t": 1158.954,
+    "tc": "19:18.954",
+    "frame": 34769
+   },
+   "end": {
+    "t": 1167.574,
+    "tc": "19:27.574",
+    "frame": 35027
+   },
+   "text": "his allowance was a continual allowance given him of the king, a daily rate for every day, all the days of his life."
+  },
+  {
+   "section": "ch10_cyrus",
+   "ref": "Ezra 1:1–3",
+   "start": {
+    "t": 1272.484,
+    "tc": "21:12.484",
+    "frame": 38175
+   },
+   "end": {
+    "t": 1286.484,
+    "tc": "21:26.484",
+    "frame": 38595
+   },
+   "text": "Now in the first year of Cyrus king of Persia… the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom."
+  },
+  {
+   "section": "ch10_cyrus",
+   "ref": "Isaiah 45:1",
+   "start": {
+    "t": 1292.044,
+    "tc": "21:32.044",
+    "frame": 38761
+   },
+   "end": {
+    "t": 1296.044,
+    "tc": "21:36.044",
+    "frame": 38881
+   }
+  },
+  {
+   "section": "ch11_dead_sea_scrolls",
+   "ref": "Isaiah 53:5",
+   "start": {
+    "t": 1416.864,
+    "tc": "23:36.864",
+    "frame": 42506
+   },
+   "end": {
+    "t": 1426.644,
+    "tc": "23:46.644",
+    "frame": 42799
+   }
+  },
+  {
+   "section": "ch11_dead_sea_scrolls",
+   "ref": "Luke 4:16–21",
+   "start": {
+    "t": 1427.164,
+    "tc": "23:47.164",
+    "frame": 42815
+   },
+   "end": {
+    "t": 1434.764,
+    "tc": "23:54.764",
+    "frame": 43043
+   }
+  },
+  {
+   "section": "ch12_caiaphas",
+   "ref": "Matthew 26:57 · John 18:13",
+   "start": {
+    "t": 1447.364,
+    "tc": "24:07.364",
+    "frame": 43421
+   },
+   "end": {
+    "t": 1461.084,
+    "tc": "24:21.084",
+    "frame": 43833
+   },
+   "text": "Joseph, who was called Caiaphas"
+  },
+  {
+   "section": "ch13_pilate",
+   "ref": "Luke 3:1",
+   "start": {
+    "t": 1563.624,
+    "tc": "26:03.624",
+    "frame": 46909
+   },
+   "end": {
+    "t": 1571.584,
+    "tc": "26:11.584",
+    "frame": 47148
+   },
+   "text": "Pontius Pilate being governor of Judaea."
+  },
+  {
+   "section": "ch14_yehohanan",
+   "ref": "Luke 24:39",
+   "start": {
+    "t": 1697.704,
+    "tc": "28:17.704",
+    "frame": 50931
+   },
+   "end": {
+    "t": 1703.624,
+    "tc": "28:23.624",
+    "frame": 51109
+   },
+   "text": "Behold my hands and my feet, that it is I myself."
+  },
+  {
+   "section": "ch14_yehohanan",
+   "ref": "John 20:25",
+   "start": {
+    "t": 1704.964,
+    "tc": "28:24.964",
+    "frame": 51149
+   },
+   "end": {
+    "t": 1711.924,
+    "tc": "28:31.924",
+    "frame": 51358
+   },
+   "text": "Except I shall see in his hands the print of the nails… I will not believe."
+  },
+  {
+   "section": "outro",
+   "ref": "Acts 18:12",
+   "start": {
+    "t": 1732.684,
+    "tc": "28:52.684",
+    "frame": 51981
+   },
+   "end": {
+    "t": 1741.044,
+    "tc": "29:01.044",
+    "frame": 52231
+   },
+   "text": "And when Gallio was the deputy of Achaia, the Jews made insurrection with one accord against Paul, and brought him to the judgment seat."
+  },
+  {
+   "section": "outro",
+   "ref": "1 Thessalonians 5:21",
+   "start": {
+    "t": 1798.564,
+    "tc": "29:58.564",
+    "frame": 53957
+   },
+   "end": {
+    "t": 1803.324,
+    "tc": "30:03.324",
+    "frame": 54100
+   },
+   "text": "Prove all things; hold fast that which is good."
+  }
+ ],
+ "quotes": [
+  {
+   "section": "ch01_mesha",
+   "source": "Mesha Stele",
+   "stone_room_fx": true,
+   "text": "\"Omri was king of Israel, and he oppressed Moab many days… And his son succeeded him, and he also said, I will oppress Moab. But I looked down on him, and on his house… and Israel has perished forever.\"",
+   "start": {
+    "t": 171.38,
+    "tc": "02:51.380",
+    "frame": 5141
+   },
+   "end": {
+    "t": 186.74,
+    "tc": "03:06.740",
+    "frame": 5602
+   }
+  },
+  {
+   "section": "ch02_black_obelisk",
+   "source": "Black Obelisk",
+   "stone_room_fx": true,
+   "text": "\"The tribute of Jehu, son of Omri. Silver, gold, a golden bowl, golden vessels, golden buckets, tin…\"",
+   "start": {
+    "t": 282.06,
+    "tc": "04:42.060",
+    "frame": 8462
+   },
+   "end": {
+    "t": 290.98,
+    "tc": "04:50.980",
+    "frame": 8729
+   }
+  },
+  {
+   "section": "ch02_black_obelisk",
+   "source": "Shalmaneser III statue",
+   "stone_room_fx": true,
+   "text": "\"Hadad-ezer passed away. Hazael, son of a nobody, seized the throne.\"",
+   "start": {
+    "t": 355.06,
+    "tc": "05:55.060",
+    "frame": 10652
+   },
+   "end": {
+    "t": 360.22,
+    "tc": "06:00.220",
+    "frame": 10807
+   }
+  },
+  {
+   "section": "ch03_tel_dan",
+   "source": "Tel Dan Stele",
+   "stone_room_fx": true,
+   "text": "\"I killed Jehoram son of Ahab, king of Israel… and I killed Ahaziah son of Jehoram, king of the House of David.\"",
+   "start": {
+    "t": 473.794,
+    "tc": "07:53.794",
+    "frame": 14214
+   },
+   "end": {
+    "t": 481.694,
+    "tc": "08:01.694",
+    "frame": 14451
+   }
+  },
+  {
+   "section": "ch04_hezekiah",
+   "source": "Siloam Inscription",
+   "stone_room_fx": true,
+   "text": "\"…while there were still three cubits to cut, the voice of a man was heard, calling to his fellow… And on the day of the breakthrough, the stonecutters struck, each toward his fellow, axe against axe. And the water flowed from the spring to the pool… twelve hundred cubits.\"",
+   "start": {
+    "t": 585.194,
+    "tc": "09:45.194",
+    "frame": 17556
+   },
+   "end": {
+    "t": 605.294,
+    "tc": "10:05.294",
+    "frame": 18159
+   }
+  },
+  {
+   "section": "ch05_lachish_reliefs",
+   "source": "Lachish Reliefs caption",
+   "stone_room_fx": true,
+   "text": "\"Sennacherib, king of the world, king of Assyria, sat upon his throne, and the spoil of Lachish passed before him.\"",
+   "start": {
+    "t": 732.614,
+    "tc": "12:12.614",
+    "frame": 21978
+   },
+   "end": {
+    "t": 741.064,
+    "tc": "12:21.064",
+    "frame": 22232
+   }
+  },
+  {
+   "section": "ch06_sennacherib_prism",
+   "source": "Sennacherib Prism",
+   "stone_room_fx": true,
+   "text": "\"As for Hezekiah the Judean, who did not submit to my yoke… forty-six of his strong walled cities I besieged and conquered. Himself… I shut up in Jerusalem, his royal city… like a bird in a cage.\"",
+   "start": {
+    "t": 789.764,
+    "tc": "13:09.764",
+    "frame": 23693
+   },
+   "end": {
+    "t": 804.904,
+    "tc": "13:24.904",
+    "frame": 24147
+   }
+  },
+  {
+   "section": "ch07_ketef_hinnom",
+   "source": "Ketef Hinnom blessing",
+   "stone_room_fx": true,
+   "text": "\"May YHWH bless you, and keep you. May YHWH make His face shine upon you… and give you peace.\"",
+   "start": {
+    "t": 949.964,
+    "tc": "15:49.964",
+    "frame": 28499
+   },
+   "end": {
+    "t": 960.304,
+    "tc": "16:00.304",
+    "frame": 28809
+   }
+  },
+  {
+   "section": "ch08_babylon_chronicle",
+   "source": "Babylonian Chronicle",
+   "stone_room_fx": true,
+   "text": "\"In the seventh year, in the month of Kislev, the king of Akkad mustered his army, marched to the land of Hatti, and encamped against the city of Judah. On the second day of the month of Adar, he captured the city and seized its king. He appointed there a king of his own choice, took its heavy tribute, and brought it to Babylon.\"",
+   "start": {
+    "t": 1006.554,
+    "tc": "16:46.554",
+    "frame": 30197
+   },
+   "end": {
+    "t": 1026.114,
+    "tc": "17:06.114",
+    "frame": 30783
+   }
+  },
+  {
+   "section": "ch08_babylon_chronicle",
+   "source": "Lachish Letter 4",
+   "stone_room_fx": true,
+   "text": "\"…we are watching for the signals of Lachish, according to all the signs my lord has given… for we cannot see Azekah.\"",
+   "start": {
+    "t": 1087.134,
+    "tc": "18:07.134",
+    "frame": 32614
+   },
+   "end": {
+    "t": 1094.254,
+    "tc": "18:14.254",
+    "frame": 32828
+   }
+  },
+  {
+   "section": "ch09_jehoiachin",
+   "source": "Jehoiachin ration tablet",
+   "stone_room_fx": true,
+   "text": "\"…for Ya'u-kinu, king of the land of Yahudu… for the five sons of the king of Yahudu…\"",
+   "start": {
+    "t": 1194.554,
+    "tc": "19:54.554",
+    "frame": 35837
+   },
+   "end": {
+    "t": 1201.388,
+    "tc": "20:01.388",
+    "frame": 36042
+   }
+  },
+  {
+   "section": "ch10_cyrus",
+   "source": "Cyrus Cylinder",
+   "stone_room_fx": true,
+   "text": "\"I returned the gods to their dwelling places… I gathered all their people, and returned them to their settlements.\"",
+   "start": {
+    "t": 1265.104,
+    "tc": "21:05.104",
+    "frame": 37953
+   },
+   "end": {
+    "t": 1271.624,
+    "tc": "21:11.624",
+    "frame": 38149
+   }
+  },
+  {
+   "section": "ch11_dead_sea_scrolls",
+   "source": "Wall Street Journal ad (1954)",
+   "stone_room_fx": false,
+   "text": "\"The Four Dead Sea Scrolls. Biblical manuscripts dating back to at least 200 B.C. are for sale.\"",
+   "start": {
+    "t": 1363.444,
+    "tc": "22:43.444",
+    "frame": 40903
+   },
+   "end": {
+    "t": 1369.904,
+    "tc": "22:49.904",
+    "frame": 41097
+   }
+  },
+  {
+   "section": "ch12_caiaphas",
+   "source": "Caiaphas ossuary",
+   "stone_room_fx": true,
+   "text": "Joseph, son of Caiaphas.",
+   "start": {
+    "t": 1483.364,
+    "tc": "24:43.364",
+    "frame": 44501
+   },
+   "end": {
+    "t": 1488.894,
+    "tc": "24:48.894",
+    "frame": 44667
+   }
+  },
+  {
+   "section": "ch13_pilate",
+   "source": "Pilate Stone",
+   "stone_room_fx": true,
+   "text": "\"Pontius Pilatus… Prefect of Judaea.\"",
+   "start": {
+    "t": 1553.404,
+    "tc": "25:53.404",
+    "frame": 46602
+   },
+   "end": {
+    "t": 1557.064,
+    "tc": "25:57.064",
+    "frame": 46712
+   }
+  }
+ ],
+ "loudness": {
+  "target_lufs": -14.0,
+  "ceiling_dbtp": -1.5,
+  "integrated_lufs": -14.01,
+  "true_peak_dbtp": -1.7,
+  "sample_peak_dbfs": -1.71,
+  "linear_gain_db": 15.58,
+  "limiter_max_reduction_db": 7.01,
+  "limiter_active_pct_of_time": 15.468,
+  "compressor": "acompressor=threshold=-26dB:ratio=3:attack=5:release=120:knee=6",
+  "format": "48 kHz / 24-bit PCM mono",
+  "duration_s": 1815.752
+ },
+ "trim": {
+  "file": "03_Part2A_HezekiahSeal_to_KetefHinnom",
+  "cut_s": 368.255,
+  "claimed_cut_s": 368.2,
+  "silence_between_words_s": [
+   367.7,
+   368.32
+  ],
+  "removed_text": "The Babylonians kept a year by year record of their kings.",
+  "file04_starts_with": "The Babylonians kept a year -by -year record of their kings, written",
+  "cut_window_peak_dbfs": -84.3
+ },
+ "joins": [
+  {
+   "join": "01->02",
+   "existing_silence_s": 0.344,
+   "inserted_s": 0.0,
+   "total_silence_s": 0.344
+  },
+  {
+   "join": "02->03",
+   "existing_silence_s": 0.294,
+   "inserted_s": 0.456,
+   "total_silence_s": 0.75
+  },
+  {
+   "join": "03->04",
+   "existing_silence_s": 0.445,
+   "inserted_s": 0.955,
+   "total_silence_s": 1.4
+  },
+  {
+   "join": "04->05",
+   "existing_silence_s": 0.266,
+   "inserted_s": 0.484,
+   "total_silence_s": 0.75
+  },
+  {
+   "join": "05->06",
+   "existing_silence_s": 0.189,
+   "inserted_s": 0.561,
+   "total_silence_s": 0.75
+  }
+ ]
+}
