@@ -30,7 +30,7 @@ import sys
 import numpy as np
 import pyloudnorm as pyln
 import soundfile as sf
-from scipy.signal import butter, fftconvolve, sosfilt
+from scipy.signal import butter, oaconvolve, sosfilt
 
 SR = 48000
 ARGS = [a for a in sys.argv[1:]]
@@ -111,8 +111,10 @@ IR_ROOM = make_ir(1.2, 0.3)
 def reverb(x, ir, wet):
     if x.ndim == 1:
         x = np.stack([x, x], 1)
-    y = np.stack([fftconvolve(x[:, c], ir[:, c])[: len(x)] for c in range(2)], 1)
-    return x * (1 - wet) + y * wet * 2.2
+    out = x * (1 - wet)
+    for c in range(2):  # one channel at a time, overlap-add: a 31-min film fits in memory
+        out[:, c] += oaconvolve(x[:, c], ir[:, c].astype(x.dtype))[: len(x)] * (wet * 2.2)
+    return out
 
 # ───────────────────────── instruments ─────────────────────────
 NOTE = {"D2": 73.42, "A2": 110.0, "Bb2": 116.54, "C3": 130.81, "D3": 146.83, "Eb3": 155.56, "F#3": 185.0, "G3": 196.0, "A3": 220.0,
@@ -360,11 +362,11 @@ SFX = {
 }
 
 # ───────────────────────── voice ─────────────────────────
-master, msr = sf.read(MASTER, dtype="float64")
+master, msr = sf.read(MASTER, dtype="float32")
 assert msr == SR
 if master.ndim > 1:
     master = master.mean(1)
-voice = np.zeros(N)
+voice = np.zeros(N, np.float32)
 for seg in CUT["segments"]:
     m0, m1 = seg["master"]
     a = master[t2i(m0):t2i(m1)].copy()
@@ -381,24 +383,25 @@ def proof_t(m):
     return None
 
 # speech envelope (for ducking): words mapped into proof time, 0.12 s attack / 0.5 s release
-speech = np.zeros(N)
+speech = np.zeros(N, np.float32)
 for w in WORDS:
     a, b = proof_t(w["t0"]), proof_t(min(w["t1"], w["t0"] + 2))
     if a is None or b is None:
         continue
     speech[t2i(a - 0.08):t2i(b + 0.15)] = 1
 k_a, k_r = int(0.12 * SR), int(0.5 * SR)
-sm = np.zeros(N)
+sm = np.zeros(N, np.float32)
 lvl = 0.0
 step = 240
 for i in range(0, N, step):
     tgt = speech[i:i + step].max()
     lvl += (tgt - lvl) * (step / (k_a if tgt > lvl else k_r))
     sm[i:i + step] = lvl
-duck = 1 - 0.62 * sm  # music sits ~8 dB lower under the voice
+del speech
+duck = (1 - 0.62 * sm) if SYNTH_SCORE else None  # synth score only: music sits ~8 dB lower under the voice
 
 # ───────────────────────── score ─────────────────────────
-mus = np.zeros((N, 2))
+mus = np.zeros((N, 2), np.float32) if SYNTH_SCORE else None
 moods = {m["mood"]: (m["from"], m["to"]) for m in CUT["music"]}
 
 def ostinato(t0, t1, bpm, notes, gain, bright=0.45, swing=0.0, every=1):
@@ -556,7 +559,7 @@ def load_bgm(path):
         path = found[0]
     tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-ac", "2", "-ar", str(SR), "-c:a", "pcm_f32le", tmp], check=True)
-    x, _ = sf.read(tmp, dtype="float64")
+    x, _ = sf.read(tmp, dtype="float32")
     os.remove(tmp)
     if x.ndim == 1:
         x = np.stack([x, x], 1)
@@ -595,7 +598,7 @@ elif SYNTH_SCORE:
     HAS_MUSIC = True
 
 # ───────────────────────── sound effects ─────────────────────────
-fx = np.zeros((N, 2))
+fx = np.zeros((N, 2), np.float32)
 for row in CUT["sfx"]:
     t, kind, g = row[0], row[1], row[2]
     d = row[3] if len(row) > 3 else 1.0
@@ -606,17 +609,53 @@ fx = reverb(fx, IR_ROOM, 0.18)
 fx *= (1 - 0.3 * sm)[:, None]  # effects step back a little under the voice too
 
 # ───────────────────────── mix & loudness ─────────────────────────
-meter = pyln.Meter(SR)
-v2 = np.stack([voice, voice], 1) * 0.7071  # mono voice, centred (equal power)
+from scipy.signal import lfilter, lfilter_zi
+_KW = [(f.b, f.a) for f in pyln.Meter(SR)._filters.values()]
+
+class _Meter:
+    """pyloudnorm's integrated loudness (BS.1770-4: K-weighting, 400 ms blocks, 75 % overlap, -70 / -10 gates),
+    computed in chunks with carried filter state."""
+    def integrated_loudness(self, x, chunk=30 * SR):
+        hop = int(0.1 * SR)
+        e = np.zeros((2, len(x) // hop))
+        for c in range(2):
+            zs = [np.zeros(max(len(a), len(b)) - 1) for b, a in _KW]
+            tail = np.zeros(0)
+            k = 0
+            for i in range(0, len(x), chunk):
+                y = x[i:i + chunk, c].astype(np.float64)
+                for j, (b, a) in enumerate(_KW):
+                    y, zs[j] = lfilter(b, a, y, zi=zs[j])
+                y = np.concatenate([tail, y ** 2])
+                n = len(y) // hop
+                e[c, k:k + n] = y[: n * hop].reshape(n, hop).sum(1)[: e.shape[1] - k]
+                k += n
+                tail = y[n * hop:]
+        nb = int(round(((len(x) / SR) - 0.4) / 0.1)) + 1
+        z = np.array([e[:, j:j + 4].sum(1) / (0.4 * SR) for j in range(min(nb, e.shape[1] - 3))]).T
+        l = -0.691 + 10 * np.log10(z.sum(0) + 1e-30)
+        g1 = l >= -70.0
+        zg = z[:, g1].mean(1)
+        gr = -0.691 + 10 * np.log10(zg.sum()) - 10.0
+        g2 = g1 & (l > gr)
+        return -0.691 + 10 * np.log10(z[:, g2].mean(1).sum())
+
+meter = _Meter()
+v2 = np.stack([voice, voice], 1) * np.float32(0.7071)  # mono voice, centred (equal power)
 L_v = meter.integrated_loudness(v2)
 # set the beds relative to the voice: music ~11 LU under, effects ~8 LU under (measured on their own)
 def set_rel(x, rel):
     L = meter.integrated_loudness(x)
-    return x * db((L_v + rel) - L)
+    x *= np.float32(db((L_v + rel) - L))
+    return x
 if HAS_MUSIC:
     mus = set_rel(mus, BGM_LEVEL if BGM else -11.0)
 fx = set_rel(fx, -8.0)
-mix = v2 + fx + (mus if HAS_MUSIC else 0)
+mix = v2
+del v2
+mix += fx
+if HAS_MUSIC:
+    mix += mus
 # fade the very end
 fo = t2i(1.2)
 mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
@@ -624,20 +663,32 @@ mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 from scipy.signal import resample_poly
 
+def os_env(x, chunk=20 * SR, pad=256):
+    """4x-oversampled peak envelope per input sample, in chunks (a whole film fits in memory this way)."""
+    env = np.empty(len(x), np.float32)
+    for i in range(0, len(x), chunk):
+        a, b = max(0, i - pad), min(len(x), i + chunk + pad)
+        e = np.max([np.abs(resample_poly(x[a:b, c], 4, 1)).reshape(-1, 4).max(1) for c in range(2)], axis=0)
+        n = min(chunk, len(x) - i)
+        env[i:i + n] = e[i - a:i - a + n]
+    return env
+
 def true_peak(x):
-    return max(np.abs(resample_poly(x[:, c], 4, 1)).max() for c in range(2))
+    return os_env(x).max()
 
 def limit(x, ceil_db=-1.6, look_ms=1.5, rel_ms=60):
     """Gain-computer on a 4x-oversampled peak envelope; look-ahead min-hold, smoothed release."""
     ceil = db(ceil_db)
-    env = np.max([np.abs(resample_poly(x[:, c], 4, 1)).reshape(-1, 4).max(1)[: len(x)] for c in range(2)], axis=0)
-    env = np.pad(env, (0, len(x) - len(env)), mode="edge")
-    g = np.minimum(1.0, ceil / np.maximum(env, 1e-9))
+    env = os_env(x)
+    g0 = np.minimum(np.float32(1.0), np.float32(ceil) / np.maximum(env, np.float32(1e-9)))
+    del env
     la = max(1, int(look_ms * SR / 1000))
-    g = -maximum_filter1d(-g, size=2 * la + 1)                 # hold the lowest gain across the look-ahead
-    g = uniform_filter1d(g, size=max(1, int(rel_ms * SR / 1000)))  # smooth (attack happens inside the hold)
-    g = np.minimum(g, -maximum_filter1d(-np.minimum(1.0, ceil / np.maximum(env, 1e-9)), size=2 * la + 1))
-    return x * g[:, None]
+    h = -maximum_filter1d(-g0, size=2 * la + 1)                # hold the lowest gain across the look-ahead
+    g = uniform_filter1d(h, size=max(1, int(rel_ms * SR / 1000)))  # smooth (attack happens inside the hold)
+    np.minimum(g, h, out=g)
+    del h, g0
+    x *= g[:, None]
+    return x
 
 for _ in range(4):
     L = meter.integrated_loudness(mix)
@@ -650,7 +701,7 @@ if tp2 > db(-1.5):  # last-resort safety (should not trigger)
     mix *= db(-1.5) / tp2 * 0.998
 L2 = meter.integrated_loudness(mix)
 tp2 = true_peak(mix)
-sf.write(f"{OUT}/proof_mix.wav", mix.astype(np.float32), SR, subtype="PCM_24")
+sf.write(f"{OUT}/proof_mix.wav", mix, SR, subtype="PCM_24")
 if HAS_MUSIC:
     sf.write(f"{OUT}/stem_music.wav", (mus * db(-14.0 - L)).astype(np.float32), SR, subtype="PCM_24")
 elif os.path.exists(f"{OUT}/stem_music.wav"):

@@ -40,7 +40,7 @@ cut = {k: json.load(open(f"src/v2/cuts/{k}.json")) for k in BATCHES}
 off, acc = {}, 0.0
 for k in BATCHES:
     off[k] = acc
-    acc += cut[k]["duration"]
+    acc += round(cut[k]["duration"] * 30) / 30  # whole frames, exactly as the video sections are stitched
 FILM = acc
 turn = lambda b, i: off[b] + cut[b]["pauses"][i][0]  # chapter turn = start of its picture-only pause
 
@@ -104,7 +104,7 @@ sf.write(f"{OUT}/film.wav", bed.astype(np.float32), SR, subtype="FLOAT")
 
 for k in BATCHES:
     a = int(round((off[k] - F0) * SR))
-    n = int(cut[k]["duration"] * SR)
+    n = int(round(cut[k]["duration"] * 30) / 30 * SR)
     sf.write(f"{OUT}/{k}.wav", bed[a:a + n].astype(np.float32), SR, subtype="FLOAT")
 
 # ── proof: cold open on the Phrygian drone, Ancient Discovery from the Ch. 1 turn (its pause)
