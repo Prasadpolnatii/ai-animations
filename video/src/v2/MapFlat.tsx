@@ -178,14 +178,9 @@ export const MapFlat: React.FC<{
             <feColorMatrix type="saturate" values="0" />
           </filter>
         </defs>
+        {/* parchment land + soft hillshade + paper fibre + navy sea, baked into one raster (tools/make_fx_textures.py) */}
         <g transform={g}>
-          <path d={P.land} fill={MC.land} />
-        </g>
-        {/* very soft hillshade, only on land */}
-        <g clipPath="url(#landClip)" style={{ mixBlendMode: "multiply" }} opacity={0.26}>
-          <g transform={g}>
-            <image href={staticFile("map/relief_portolan.jpg")} x={relief.x} y={relief.y} width={relief.width} height={relief.height} filter="url(#mono)" preserveAspectRatio="none" />
-          </g>
+          <image href={staticFile("map/flat_land.jpg")} x={relief.x} y={relief.y} width={relief.width} height={relief.height} preserveAspectRatio="none" />
         </g>
         <g transform={g}>
           {/* territories */}
@@ -302,8 +297,6 @@ export const MapFlat: React.FC<{
           );
         })}
       </svg>
-      {/* paper grain over everything */}
-      <Img src={staticFile("fx/paper.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: 0.22 }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 60%, rgba(6,10,14,0.35) 100%)" }} />
       {title ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 72% 58% at 0% 0%, rgba(11,19,27,0.9) 0%, rgba(11,19,27,0.66) 42%, rgba(11,19,27,0) 100%)" }} /> : null}
       {title ? <MapTitle t={title} f={frame} /> : null}

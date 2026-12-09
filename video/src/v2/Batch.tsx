@@ -5,12 +5,12 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { assets } from "../data";
-import { FilmGrain } from "../components/primitives";
+
 import { BlurLine, KineticCenter, ShatterWord } from "./Kinetic";
 import { MapFlat } from "./MapFlat";
-import { Drift, Dust, LightShafts, PaperGround, TealGround, TornReveal, Vignette2 } from "./fx";
+import { Drift, Dust, FilmGrainLite as FilmGrain, LightShafts, PaperGround, TealGround, TornReveal, Vignette2, artSlug } from "./fx";
 import { CutPhoto, MatchFrame, fadeUp } from "./StyleFrames";
-import { Credit, IllusTag, Photo, Plate, Recon, WorldWipe } from "./Proof";
+import { Credit, IllusTag, Photo, Plate, Recon, TornShadow, WorldWipe } from "./Proof";
 import { F2, T, label } from "./theme2";
 
 const FPS = 30;
@@ -67,25 +67,15 @@ const Words: React.FC<{ toks: Array<{ w: string; t: number; hi: boolean }>; star
     </div>
   );
 };
-const BgLayer: React.FC<{ bg?: Props; dim?: number; backdrop?: string; seed?: string }> = ({ bg, dim = 0.82, backdrop, seed }) => {
+const BgLayer: React.FC<{ bg?: Props; dim?: number; backdrop?: string; seed?: string }> = ({ bg, backdrop, seed }) => {
   if (!bg) return <TealGround art={backdrop} seed={seed} />;
-  if (bg.lino)
-    return (
-      <AbsoluteFill>
-        <TealGround />
-        <Drift z0={1.15} z1={1.25} dx={-40}>
-          <Img src={staticFile(bg.lino)} style={{ position: "absolute", left: -100, top: 140, width: 2120, opacity: 0.16 }} />
-        </Drift>
-      </AbsoluteFill>
-    );
-  const src = bg.photo ? assets[bg.photo].src : `img/v2/scenes/${bg.plate}.jpg`;
+  // pre-baked, teal-toned and dimmed (tools/make_fx_textures.py -> fx/bg/<slug>.jpg); only the drift animates
+  const src = bg.lino ? bg.lino : bg.photo ? assets[bg.photo].src : `img/v2/scenes/${bg.plate}.jpg`;
   return (
-    <AbsoluteFill style={{ background: T.tealDeep }}>
-      <Drift z0={1.12} z1={1.22} dx={-30}>
-        <Img src={staticFile(src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(0.85) contrast(1.1) brightness(0.8)" }} />
-        <AbsoluteFill style={{ background: T.teal, mixBlendMode: "color", opacity: 0.9 }} />
+    <AbsoluteFill style={{ background: T.tealDeep, overflow: "hidden" }}>
+      <Drift z0={1.0} z1={1.08} dx={-60}>
+        <Img src={staticFile(`fx/bg/${artSlug(src)}.jpg`)} style={{ position: "absolute", left: -192, top: -108, width: 2304, height: 1296, maxWidth: "none" }} />
       </Drift>
-      <AbsoluteFill style={{ background: `rgba(8,27,33,${dim})` }} />
     </AbsoluteFill>
   );
 };
@@ -422,7 +412,8 @@ const K: Record<string, React.FC<Ctx>> = {
             <div style={{ fontFamily: F2.display, fontWeight: 800, fontSize: 72, lineHeight: 1.05, color: T.ink, marginTop: 18, ...fadeUp(f, Math.min(r, 40)) }}>{p.right.text}</div>
           </div>
         </div>
-        <div style={{ position: "absolute", inset: 0, filter: "drop-shadow(10px 0 18px rgba(0,0,0,0.45))" }}>
+        <div style={{ position: "absolute", inset: 0 }}>
+          <TornShadow p={0.51} seed="compare" amp={34} dx={0.008} />
           <TornReveal p={0.51} dir="right" seed="compare" amp={34}>
             <TealGround glow={[25, 40]} art={p.backdrop} seed="compare" />
             <div style={{ position: "absolute", left: 120, top: 200 }}>
@@ -546,7 +537,8 @@ const K: Record<string, React.FC<Ctx>> = {
           <div style={{ position: "absolute", left: 1080, top: 790, ...label(T.red) }}>{p.right.label}</div>
           <div style={{ position: "absolute", right: 48, bottom: 32, fontFamily: F2.impact, fontWeight: 500, fontSize: 15, color: "rgba(22,19,15,0.6)" }}>{ph.credit}</div>
         </div>
-        <div style={{ position: "absolute", inset: 0, filter: "drop-shadow(10px 0 18px rgba(0,0,0,0.45))" }}>
+        <div style={{ position: "absolute", inset: 0 }}>
+          <TornShadow p={0.51} seed="split" amp={34} dx={0.008} />
           <TornReveal p={0.51} dir="right" seed="split" amp={34}>
             <TealGround glow={[25, 40]} />
             <Drift z0={1.0} z1={1.05} dx={-20}>

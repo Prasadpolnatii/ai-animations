@@ -8,7 +8,7 @@ import { AbsoluteFill, Img, interpolate, random, Sequence, spring, staticFile, u
 import cut from "./proofCut.json";
 import wordsJson from "../data/words.json";
 import { assets } from "../data";
-import { FilmGrain } from "../components/primitives";
+import { FilmGrainLite as FilmGrain } from "./fx";
 import { BlurLine, KineticCenter, ShatterWord } from "./Kinetic";
 import { MapFlat } from "./MapFlat";
 import { Drift, Dust, LightShafts, PaperGround, TealGround, TornReveal, Vignette2, WindowShadow, tornOffsets } from "./fx";
@@ -64,13 +64,12 @@ export const Plate: React.FC<{ id: string; z: [number, number]; x?: [number, num
   return (
     <AbsoluteFill style={{ background: T.tealDeep, overflow: "hidden" }}>
       <Img
-        src={staticFile(`img/v2/scenes/${id}.jpg`)}
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `translate(${x[0] + (x[1] - x[0]) * e + sx}px, ${y[0] + (y[1] - y[0]) * e + sy}px) scale(${z[0] + (z[1] - z[0]) * e})` }}
+        src={staticFile(`img/v2/g/${id}.jpg`)}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `translate3d(${x[0] + (x[1] - x[0]) * e + sx}px, ${y[0] + (y[1] - y[0]) * e + sy}px, 0) scale(${z[0] + (z[1] - z[0]) * e})` }}
       />
-      {fire ? <AbsoluteFill style={{ mixBlendMode: "screen", opacity: 0.22 * flick, background: "radial-gradient(ellipse 45% 55% at 50% 72%, rgba(255,150,60,0.9) 0%, rgba(255,120,40,0) 70%)" }} /> : null}
-      {lantern ? <AbsoluteFill style={{ mixBlendMode: "screen", opacity: 0.18 * flick, background: "radial-gradient(ellipse 30% 40% at 16% 22%, rgba(255,190,110,1) 0%, rgba(255,160,80,0) 75%)" }} /> : null}
-      {/* unify with the Empire palette: teal in the shadows, warm highlights */}
-      <AbsoluteFill style={{ mixBlendMode: "soft-light", background: "linear-gradient(180deg, rgba(15,44,53,0.55) 0%, rgba(15,44,53,0.25) 60%, rgba(242,180,92,0.18) 100%)" }} />
+      {/* the Empire grade is baked into img/v2/g; fire/lantern flicker is a baked glow, opacity only */}
+      {fire ? <Img src={staticFile("fx/fire_glow.png")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.75 * flick }} /> : null}
+      {lantern ? <Img src={staticFile("fx/lantern_glow.png")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.75 * flick }} /> : null}
       {/* a soft dark edge behind small type, only where the plate is bright */}
       {scrim === "bl" ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 48% 42% at 14% 86%, rgba(5,14,18,0.72) 0%, rgba(5,14,18,0.4) 45%, rgba(5,14,18,0) 100%)" }} /> : null}
       {scrim === "top" ? <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,14,18,0.62) 0%, rgba(5,14,18,0.3) 16%, rgba(5,14,18,0) 34%)" }} /> : null}
@@ -89,9 +88,9 @@ export const Photo: React.FC<{ id: string; pos?: string; z: [number, number]; x?
   const a = assets[id];
   return (
     <AbsoluteFill style={{ background: T.tealDeep, overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `translate(${x[0] + (x[1] - x[0]) * t}px, ${y[0] + (y[1] - y[0]) * t}px) scale(${z[0] + (z[1] - z[0]) * t})` }}>
-        <Img src={staticFile(a.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter: tealTone ? "grayscale(0.85) contrast(1.15) brightness(0.95)" : raw ? "brightness(0.92) contrast(1.04)" : "brightness(1.22) contrast(1.06)" }} />
-        {tealTone ? <AbsoluteFill style={{ background: T.teal, mixBlendMode: "color", opacity: 0.85 }} /> : null}
+      <AbsoluteFill style={{ transform: `translate3d(${x[0] + (x[1] - x[0]) * t}px, ${y[0] + (y[1] - y[0]) * t}px, 0) scale(${z[0] + (z[1] - z[0]) * t})` }}>
+        {/* grades baked by tools/make_fx_textures.py: bright (default), __raw, __teal */}
+        <Img src={staticFile(`img/v2/g/${a.src.split("/").pop()!.replace(/\.jpg$/, "")}${tealTone ? "__teal" : raw ? "__raw" : ""}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos }} />
         {window ? <WindowShadow from={-700} to={250} opacity={0.42} /> : null}
       </AbsoluteFill>
       <LightShafts angle={28} strength={0.32} count={3} seed={`ph${id}`} />
@@ -133,17 +132,30 @@ export const SyncQuote: React.FC<{ toks: Array<{ w: string; t: number; hi: boole
 export const WorldWipe: React.FC<{ from: "teal" | "paper"; children: React.ReactNode; seed: string }> = ({ from, children, seed }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [0, 16], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
+  // once the tear has crossed the frame, render the shot directly: no clip, no ground underneath
+  if (p >= 1) return <>{children}</>;
   return (
     <AbsoluteFill>
       {from === "teal" ? <TealGround /> : <PaperGround />}
-      <div style={{ position: "absolute", inset: 0, filter: "drop-shadow(-12px 0 16px rgba(0,0,0,0.4))" }}>
-        <TornReveal p={p} dir="right" seed={seed} amp={40}>
-          {children}
-        </TornReveal>
-      </div>
+      <TornShadow p={p} seed={seed} />
+      <TornReveal p={p} dir="right" seed={seed} amp={40}>
+        {children}
+      </TornReveal>
     </AbsoluteFill>
   );
 };
+
+/** Hard, soft-edged shadow along a torn edge (a second torn clip a little further on, darkened): no filter. */
+export const TornShadow: React.FC<{ p: number; seed: string; amp?: number; dx?: number }> = ({ p, seed, amp = 40, dx = 0.012 }) => (
+  <>
+    <TornReveal p={Math.min(1.2, p + dx)} dir="right" seed={seed} amp={amp}>
+      <AbsoluteFill style={{ background: "rgba(0,0,0,0.22)" }} />
+    </TornReveal>
+    <TornReveal p={Math.min(1.2, p + dx * 0.5)} dir="right" seed={seed} amp={amp}>
+      <AbsoluteFill style={{ background: "rgba(0,0,0,0.18)" }} />
+    </TornReveal>
+  </>
+);
 
 /** The stele breaks: glowing cracks at crackF, then shards fly at breakF. */
 export const SteleShatter: React.FC<{ crackF: number; breakF: number }> = ({ crackF, breakF }) => {

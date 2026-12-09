@@ -5,10 +5,10 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { assets } from "../data";
-import { FilmGrain } from "../components/primitives";
+
 import { BlurLine, KineticCenter, ShatterWord } from "./Kinetic";
 import { MapPortolan } from "./MapPortolan";
-import { Drift, Dust, LightShafts, PaperGround, TealGround, TornReveal, Vignette2, WindowShadow, tornOffsets } from "./fx";
+import { Drift, Dust, FilmGrainLite as FilmGrain, LightShafts, PaperGround, TealGround, TornReveal, Vignette2, WindowShadow, tornOffsets } from "./fx";
 import { F2, T, label } from "./theme2";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -223,7 +223,10 @@ export const MatchFrame: React.FC<MatchProps> = ({
         </div>
       </div>
       {/* left: the Empire world */}
-      <div style={{ position: "absolute", inset: 0, transform: `translateX(${(1 - inL) * -300}px)`, filter: "drop-shadow(10px 0 18px rgba(0,0,0,0.45))" }}>
+      <div style={{ position: "absolute", inset: 0, transform: `translate3d(${(1 - inL) * -300}px, 0, 0)` }}>
+        <TornReveal p={0.518} dir="right" seed="match-split" amp={34}>
+          <AbsoluteFill style={{ background: "rgba(0,0,0,0.3)" }} />
+        </TornReveal>
         <TornReveal p={0.51} dir="right" seed="match-split" amp={34}>
           <TealGround glow={[25, 40]} />
           <LightShafts angle={20} strength={0.35} count={2} seed="m" />
