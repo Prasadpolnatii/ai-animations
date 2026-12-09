@@ -42,6 +42,12 @@ export const Recon: React.FC = () => (
     RECONSTRUCTION
   </div>
 );
+/** Museum replicas (assets kind "replica") always carry this tag, wherever the photo appears full-frame. */
+export const ReplicaTag: React.FC = () => (
+  <div style={{ position: "absolute", left: 48, bottom: 30, fontFamily: F2.impact, fontWeight: 800, fontSize: 13, letterSpacing: "0.2em", color: "rgba(244,238,226,0.78)", border: "1.2px solid rgba(244,238,226,0.55)", padding: "3px 8px", textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}>
+    REPLICA · ON DISPLAY, ISRAEL MUSEUM
+  </div>
+);
 export const Credit: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => (
   <div style={{ position: "absolute", right: 48, bottom: 32, fontFamily: F2.impact, fontWeight: 500, fontSize: 15, letterSpacing: "0.05em", color: dark ? "rgba(22,19,15,0.6)" : "rgba(244,238,226,0.72)", textShadow: dark ? undefined : "0 1px 3px rgba(0,0,0,0.9)" }}>{text}</div>
 );
@@ -99,6 +105,7 @@ export const Photo: React.FC<{ id: string; pos?: string; z: [number, number]; x?
       {children}
       <Vignette2 strength={0.45} />
       <Credit text={a.credit} />
+      {a.kind === "replica" ? <ReplicaTag /> : null}
     </AbsoluteFill>
   );
 };

@@ -655,5 +655,22 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "credit": "Gérard · CC BY-SA 4.0 · Wikimedia Commons"
+ },
+ "isaiah_band": {
+  "src": "img/isaiah_band.jpg",
+  "w": 3312,
+  "h": 1120,
+  "chapters": [
+   "ch11_dead_sea_scrolls"
+  ],
+  "caption": "Great Isaiah Scroll (1QIsaᵃ), section · Israel Museum, Jerusalem",
+  "kind": "photo",
+  "note": "Top band of isaiah_pan (no white background notches), for full-frame moves.",
+  "commons_file": "The Great Isaiah Scroll MS A (1QIsa) - Google Art Project-x4-y0.jpg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:The_Great_Isaiah_Scroll_MS_A_(1QIsa)_-_Google_Art_Project-x4-y0.jpg",
+  "author": "Israel Museum / Google Art Project",
+  "license": "Public domain",
+  "license_url": "",
+  "credit": "Israel Museum / Google Art Project · Public domain · Wikimedia Commons"
  }
 }

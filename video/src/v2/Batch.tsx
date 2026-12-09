@@ -178,6 +178,26 @@ const K: Record<string, React.FC<Ctx>> = {
       </Photo>
     );
   },
+  // a small real photo, never blown up full-screen: hand-cut print on the teal ground
+  frame: ({ p, rel }) => {
+    const a = assets[p.asset];
+    const z = p.z ?? [1.0, 1.07];
+    return (
+      <AbsoluteFill>
+        <TealGround glow={[72, 42]} art={p.backdrop} seed={`fr${p.asset}`} />
+        <LightShafts angle={24} strength={0.42} count={3} seed={`fr${p.asset}`} />
+        <Drift z0={z[0]} z1={z[1]} dx={-26} origin="70% 45%">
+          <div style={{ position: "absolute", left: 1010, top: 130 }}>
+            <CutPhoto src={a.src} w={700} h={740} seed={`fr${p.asset}`} objectPosition={p.pos ?? "50% 45%"} style={{ position: "relative", transform: "rotate(-1.5deg)" }} />
+          </div>
+        </Drift>
+        <Dust n={50} seed={`fr${p.asset}`} />
+        <Lower l={p.label} rel={rel} />
+        <Vignette2 strength={0.5} />
+        <Credit text={a.credit} />
+      </AbsoluteFill>
+    );
+  },
   lino: ({ p, rel }) => {
     const f = useCurrentFrame();
     const { durationInFrames } = useVideoConfig();
