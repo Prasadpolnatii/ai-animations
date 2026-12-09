@@ -14,26 +14,26 @@ import { F2, T, label } from "./theme2";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const SF = 150;
 
-const Credit: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => (
+export const Credit: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => (
   <div style={{ position: "absolute", right: 48, bottom: 34, fontFamily: F2.impact, fontWeight: 500, fontSize: 15, letterSpacing: "0.05em", color: dark ? "rgba(22,19,15,0.6)" : "rgba(244,238,226,0.72)", textShadow: dark ? undefined : "0 1px 3px rgba(0,0,0,0.9)" }}>
     {text}
   </div>
 );
 
-const Tag: React.FC<{ kind: string; text: string; dark?: boolean }> = ({ kind, text, dark }) => (
+export const Tag: React.FC<{ kind: string; text: string; dark?: boolean }> = ({ kind, text, dark }) => (
   <div style={{ position: "absolute", left: 48, bottom: 30, display: "flex", gap: 10, alignItems: "center", fontFamily: F2.impact, fontSize: 14, letterSpacing: "0.12em", textTransform: "uppercase" }}>
     <span style={{ border: `1.5px solid ${dark ? T.ink : T.cream}`, color: dark ? T.ink : T.cream, padding: "3px 8px", fontWeight: 800 }}>{kind}</span>
     <span style={{ color: dark ? T.inkSoft : T.creamDim, fontWeight: 600 }}>{text}</span>
   </div>
 );
 
-const fadeUp = (f: number, inF: number, d = 14) => {
+export const fadeUp = (f: number, inF: number, d = 14) => {
   const p = interpolate(f, [inF, inF + d], [0, 1], { ...clamp });
   return { opacity: p, transform: `translateY(${(1 - p) * 18}px)`, filter: p < 1 ? `blur(${(1 - p) * 8}px)` : undefined } as React.CSSProperties;
 };
 
 /* ───────────── 1 · Empire world: the enemy's record as a cream linocut on deep teal ───────────── */
-const SteleShape: React.FC<{ w: number; h: number; seed: string; children: React.ReactNode }> = ({ w, h, seed, children }) => {
+export const SteleShape: React.FC<{ w: number; h: number; seed: string; children: React.ReactNode }> = ({ w, h, seed, children }) => {
   // rounded-top stele silhouette with a slightly torn, hand-cut edge
   const off = tornOffsets(seed, 80, 7);
   const pts: string[] = [];
@@ -48,7 +48,7 @@ const SteleShape: React.FC<{ w: number; h: number; seed: string; children: React
   return <div style={{ position: "absolute", inset: 0, width: w, height: h, clipPath: `polygon(${pts.join(",")})` }}>{children}</div>;
 };
 
-const EmpireFrame: React.FC = () => {
+export const EmpireFrame: React.FC = () => {
   const f = useCurrentFrame();
   const reveal = interpolate(f, [4, 40], [0, 1], { ...clamp });
   const W = 640;
@@ -87,7 +87,7 @@ const EmpireFrame: React.FC = () => {
 };
 
 /* ───────────── 2 · Scroll world: the Bible's side, a bright editorial page ───────────── */
-const CutPhoto: React.FC<{ src: string; w: number; h: number; seed: string; style?: React.CSSProperties; objectPosition?: string }> = ({ src, w, h, seed, style, objectPosition }) => {
+export const CutPhoto: React.FC<{ src: string; w: number; h: number; seed: string; style?: React.CSSProperties; objectPosition?: string }> = ({ src, w, h, seed, style, objectPosition }) => {
   // an irregular hand-cut polygon, like a fresco lifted off the wall
   const o = tornOffsets(seed, 12, 44);
   const poly = [
@@ -109,7 +109,7 @@ const CutPhoto: React.FC<{ src: string; w: number; h: number; seed: string; styl
   );
 };
 
-const Quote: React.FC<{ words: Array<[string, boolean]>; inF: number; perWord?: number; style: React.CSSProperties; red?: string }> = ({ words, inF, perWord = 3, style, red = T.red }) => {
+export const Quote: React.FC<{ words: Array<[string, boolean]>; inF: number; perWord?: number; style: React.CSSProperties; red?: string }> = ({ words, inF, perWord = 3, style, red = T.red }) => {
   const f = useCurrentFrame();
   return (
     <div style={style}>
@@ -125,7 +125,7 @@ const Quote: React.FC<{ words: Array<[string, boolean]>; inF: number; perWord?: 
   );
 };
 
-const splitHi = (text: string, hi: string): Array<[string, boolean]> => {
+export const splitHi = (text: string, hi: string): Array<[string, boolean]> => {
   const i = text.indexOf(hi);
   const pre = text.slice(0, i).trim().split(" ").filter(Boolean).map((w) => [w, false] as [string, boolean]);
   const mid = hi.split(" ").map((w) => [w, true] as [string, boolean]);
@@ -133,7 +133,7 @@ const splitHi = (text: string, hi: string): Array<[string, boolean]> => {
   return [...pre, ...mid, ...post];
 };
 
-const ScrollFrame: React.FC = () => {
+export const ScrollFrame: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: f - 2, fps, config: { damping: 18, stiffness: 90 } });
@@ -164,15 +164,35 @@ const ScrollFrame: React.FC = () => {
 };
 
 /* ───────────── 3 · The Match: the same name in the enemy's stone and in the Bible ───────────── */
-const MatchFrame: React.FC = () => {
+export type MatchProps = {
+  /** frames (relative to the shot) for: left text in, right text in, both names turn red, red thread, stamp */
+  leftInF?: number;
+  rightInF?: number;
+  hitF?: number;
+  threadF?: number;
+  stampF?: number;
+  bibleRef?: string;
+  bibleText?: string;
+  enemyRef?: string;
+};
+export const MatchFrame: React.FC<MatchProps> = ({
+  leftInF = 10,
+  rightInF = 14,
+  hitF = 58,
+  threadF = 70,
+  stampF = 92,
+  bibleRef = "The Bible · 1 Kings 16:23 · KJV",
+  bibleText = "“In the thirty and first year of Asa king of Judah began Omri to reign over Israel, twelve years…”",
+  enemyRef = "The enemy · Mesha Stele, lines 4–5",
+}) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const inL = spring({ frame: f, fps, config: { damping: 20, stiffness: 120 } });
   const inR = spring({ frame: f - 6, fps, config: { damping: 20, stiffness: 120 } });
-  const hit = interpolate(f, [58, 66], [0, 1], clamp);
-  const pulse = hit * (1 + 0.06 * Math.max(0, Math.sin((f - 58) / 5)) * interpolate(f, [58, 90], [1, 0], clamp));
-  const line = interpolate(f, [70, 92], [0, 1], { ...clamp });
-  const stamp = spring({ frame: f - 92, fps, config: { damping: 9, stiffness: 220, mass: 0.6 } });
+  const hit = interpolate(f, [hitF, hitF + 8], [0, 1], clamp);
+  const pulse = hit * (1 + 0.06 * Math.max(0, Math.sin((f - hitF) / 5)) * interpolate(f, [hitF, hitF + 32], [1, 0], clamp));
+  const line = interpolate(f, [threadF, threadF + 22], [0, 1], { ...clamp });
+  const stamp = spring({ frame: f - stampF, fps, config: { damping: 9, stiffness: 220, mass: 0.6 } });
   const red = (base: string) => (hit > 0 ? `color-mix(in srgb, ${T.red} ${hit * 100}%, ${base})` : base);
   return (
     <AbsoluteFill>
@@ -181,10 +201,10 @@ const MatchFrame: React.FC = () => {
         <div style={{ position: "absolute", inset: 0, clipPath: "polygon(44% 0, 100% 0, 100% 100%, 44% 100%)" }}>
           <PaperGround />
           <div style={{ position: "absolute", left: 1090, top: 220, width: 720 }}>
-            <div style={{ ...label(T.red), ...fadeUp(f, 14) }}>The Bible · 1 Kings 16:23 · KJV</div>
+            <div style={{ ...label(T.red), ...fadeUp(f, rightInF) }}>{bibleRef}</div>
             <div style={{ height: 98 }} />
-            <div style={{ fontFamily: F2.display, fontWeight: 800, fontSize: 150, lineHeight: 1, color: red(T.ink), transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", ...fadeUp(f, 24) }}>Omri</div>
-            <Quote inF={34} perWord={2} words={splitHi("“In the thirty and first year of Asa king of Judah began Omri to reign over Israel, twelve years…”", "Omri")} red={hit > 0.5 ? T.red : T.ink} style={{ fontFamily: F2.body, fontSize: 36, lineHeight: 1.35, color: T.ink, marginTop: 22 }} />
+            <div style={{ fontFamily: F2.display, fontWeight: 800, fontSize: 150, lineHeight: 1, color: red(T.ink), transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", ...fadeUp(f, rightInF + 10) }}>Omri</div>
+            <Quote inF={rightInF + 20} perWord={2} words={splitHi(bibleText, "Omri")} red={hit > 0.5 ? T.red : T.ink} style={{ fontFamily: F2.body, fontSize: 36, lineHeight: 1.35, color: T.ink, marginTop: 22 }} />
           </div>
         </div>
       </div>
@@ -195,13 +215,13 @@ const MatchFrame: React.FC = () => {
           <LightShafts angle={20} strength={0.35} count={2} seed="m" />
           <Dust n={40} seed="m" />
           <div style={{ position: "absolute", left: 120, top: 220, width: 700 }}>
-            <div style={{ ...label(T.amber), ...fadeUp(f, 10) }}>The enemy · Mesha Stele, lines 4–5</div>
-            <div style={{ fontFamily: F2.phoenician, fontSize: 64, color: T.creamDim, marginTop: 34, direction: "rtl", textAlign: "left", ...fadeUp(f, 16) }}>𐤏𐤌𐤓𐤉</div>
-            <div style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: 150, lineHeight: 1, color: red(T.cream), marginTop: 6, transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", textShadow: hit ? `0 0 ${40 * hit}px ${T.redGlow}` : undefined, ...fadeUp(f, 20) }}>
+            <div style={{ ...label(T.amber), ...fadeUp(f, leftInF) }}>{enemyRef}</div>
+            <div style={{ fontFamily: F2.phoenician, fontSize: 64, color: T.creamDim, marginTop: 34, direction: "rtl", textAlign: "left", ...fadeUp(f, leftInF + 6) }}>𐤏𐤌𐤓𐤉</div>
+            <div style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: 150, lineHeight: 1, color: red(T.cream), marginTop: 6, transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", textShadow: hit ? `0 0 ${40 * hit}px ${T.redGlow}` : undefined, ...fadeUp(f, leftInF + 10) }}>
               OMRI
             </div>
-            <Quote inF={30} perWord={2} words={[["“", false], ["Omri", true], ...splitHi("was king of Israel, and he oppressed Moab many days.”", "Moab").map(([w]) => [w, false] as [string, boolean])]} red={hit > 0.5 ? T.red : T.cream} style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 36, lineHeight: 1.3, color: T.cream, marginTop: 22 }} />
-            <div style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 17, letterSpacing: "0.08em", color: T.creamDim, marginTop: 16, ...fadeUp(f, 40) }}>ʿMRY · typeset in the stele's own alphabet</div>
+            <Quote inF={leftInF + 20} perWord={2} words={[["“", false], ["Omri", true], ...splitHi("was king of Israel, and he oppressed Moab many days.”", "Moab").map(([w]) => [w, false] as [string, boolean])]} red={hit > 0.5 ? T.red : T.cream} style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 36, lineHeight: 1.3, color: T.cream, marginTop: 22 }} />
+            <div style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 17, letterSpacing: "0.08em", color: T.creamDim, marginTop: 16, ...fadeUp(f, leftInF + 30) }}>ʿMRY · typeset in the stele's own alphabet</div>
           </div>
         </TornReveal>
       </div>
@@ -236,7 +256,7 @@ const MatchFrame: React.FC = () => {
 };
 
 /* ───────────── 4 · The new map ───────────── */
-const MapFrame: React.FC = () => (
+export const MapFrame: React.FC = () => (
   <MapPortolan
     cams={[
       { f: 0, lon: 35.95, lat: 31.95, zoom: 5.2, tilt: 44, bearing: -8 },
@@ -259,7 +279,7 @@ const MapFrame: React.FC = () => (
 );
 
 /* ───────────── 5 · Kinetic type ───────────── */
-const KineticFrame: React.FC = () => (
+export const KineticFrame: React.FC = () => (
   <AbsoluteFill>
     <TealGround glow={[50, 45]} />
     <Drift z0={1.25} z1={1.35} dx={60}>
@@ -276,7 +296,7 @@ const KineticFrame: React.FC = () => (
 );
 
 /* ───────────── 6 · Moving photo hero ───────────── */
-const PhotoHeroFrame: React.FC = () => {
+export const PhotoHeroFrame: React.FC = () => {
   const f = useCurrentFrame();
   const a = assets["mesha_full"];
   const focus = interpolate(f, [0, 34], [9, 0], clamp);

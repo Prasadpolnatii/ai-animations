@@ -1,0 +1,52 @@
+{
+  "_doc": "v2 proof cut. Times in proof seconds. Narration: master 0–56.7 → proof 0; 3 s picture-only pause; master 125.1–197.1 → proof 59.7 (offset −65.4). Shared by Proof.tsx (picture) and tools/make_proof_audio.py (score, SFX, mix).",
+  "fps": 30,
+  "duration": 133.2,
+  "segments": [
+    { "master": [0.0, 56.7], "at": 0.0 },
+    { "master": [125.1, 197.1], "at": 59.7 }
+  ],
+  "pause": [56.7, 59.7],
+  "shots": [
+    ["A01_1869", 0.0], ["A02_map_jordan", 2.85], ["A03_fire_stone", 5.65], ["A04_stele_rises", 8.85],
+    ["A05_water", 14.05], ["A06_shatter", 18.35], ["A07_destroy", 21.5], ["A08_foreigners", 24.0],
+    ["A09_squeeze_wide", 25.85], ["A10_squeeze_close", 28.35], ["A11_flight", 31.95], ["A12_tear", 34.55],
+    ["A13_ripped", 38.25], ["A14_paper_page", 41.25], ["A15_what_it_says", 45.75], ["A16_not_friend", 48.75],
+    ["A17_enemy", 52.15], ["A18_names_king", 54.85], ["P_chapter_card", 56.7],
+    ["B01_dhiban_840", 59.7], ["B02_map_moab", 63.75], ["B03_map_rivals", 67.85], ["B04_louvre", 70.45],
+    ["B05_brown", 73.9], ["B06_black", 78.4], ["B07_paper_copy", 81.85], ["B08_bible_readers", 84.4],
+    ["B09_2kings_a", 87.05], ["B10_2kings_b", 92.25], ["B11_rebelled", 98.9], ["B12_meshas_side", 102.2],
+    ["B13_omri_quote", 105.7], ["B14_son_quote", 109.95], ["B15_forever", 115.9], ["B16_match", 122.0],
+    ["B17_own_words", 129.45], ["END", 133.2]
+  ],
+  "sfx": [
+    [0.0, "fire_bed", -16, 14.2], [0.0, "wind_bed", -24, 56.7], [5.6, "fire_bed", -14, 8.6],
+    [2.85, "whoosh", -10], [8.85, "riser", -14, 5.0], [14.05, "whoosh", -12],
+    [16.55, "steam", -9, 2.2], [18.9, "crack", -6], [19.9, "shatter", -5], [19.9, "boom", -6],
+    [21.5, "whoosh", -12], [22.2, "hit", -7], [23.55, "glitch", -12],
+    [24.0, "paper_slide", -12], [25.85, "lantern_bed", -22, 6.1],
+    [28.65, "dab", -14], [29.25, "dab", -15], [29.9, "dab", -14], [30.55, "dab", -15], [31.2, "dab", -16],
+    [31.95, "whoosh", -9], [32.3, "run", -12, 2.3], [35.25, "tear", -6],
+    [38.4, "hit", -9], [39.4, "hit", -9], [40.2, "hit", -7],
+    [41.25, "paper_slide", -12], [44.3, "paper_slide", -14], [45.75, "whoosh", -14],
+    [51.6, "scratch", -12], [52.15, "riser", -14, 1.2], [53.3, "hit", -6], [54.65, "glitch", -10],
+    [55.5, "hit_soft", -12], [56.75, "boom", -4],
+    [59.7, "whoosh", -12], [62.94, "hit", -8], [63.75, "whoosh", -11], [67.85, "whoosh", -14],
+    [70.45, "whoosh", -15], [81.85, "paper_slide", -12], [84.4, "tear", -10], [87.05, "paper_slide", -16],
+    [94.0, "hit_soft", -16], [97.0, "hit_soft", -16], [98.9, "paper_slide", -14], [100.0, "hit", -12],
+    [102.2, "tear", -9], [102.2, "whoosh", -14], [115.9, "riser", -12, 4.9], [120.82, "hit", -5], [121.5, "glitch", -10],
+    [122.0, "whoosh", -12], [122.52, "hit", -7], [125.4, "shimmer", -12, 1.6], [128.56, "stamp", -5],
+    [129.45, "whoosh", -15], [131.7, "boom", -10]
+  ],
+  "music": [
+    { "from": 0.0, "to": 14.0, "mood": "night" },
+    { "from": 14.0, "to": 21.5, "mood": "tension" },
+    { "from": 21.5, "to": 41.25, "mood": "chase" },
+    { "from": 41.25, "to": 56.7, "mood": "reveal" },
+    { "from": 56.7, "to": 59.7, "mood": "swell" },
+    { "from": 59.7, "to": 84.4, "mood": "theme" },
+    { "from": 84.4, "to": 102.2, "mood": "scroll" },
+    { "from": 102.2, "to": 122.0, "mood": "empire" },
+    { "from": 122.0, "to": 133.2, "mood": "match" }
+  ]
+}

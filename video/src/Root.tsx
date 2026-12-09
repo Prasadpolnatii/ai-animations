@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition, Folder } from "remotion";
 import { Documentary } from "./Documentary";
+import { PROOF_FRAMES, Proof } from "./v2/Proof";
 import { STYLE_FRAMES, STYLE_FRAME_LEN, StyleFrames } from "./v2/StyleFrames";
 import { chapter, FPS, TOTAL_FRAMES } from "./data";
 
@@ -14,6 +15,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Preview-ColdOpen-Intro-Ch01" component={Documentary} durationInFrames={PREVIEW_END} fps={FPS} width={1920} height={1080} />
     </Folder>
     <Folder name="V2">
+      <Composition id="V2-Proof" component={Proof} durationInFrames={PROOF_FRAMES} fps={FPS} width={1920} height={1080} />
       <Composition id="V2-StyleFrames" component={StyleFrames} durationInFrames={STYLE_FRAMES.length * STYLE_FRAME_LEN} fps={FPS} width={1920} height={1080} />
     </Folder>
   </>
