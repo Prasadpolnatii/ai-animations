@@ -10,6 +10,10 @@ FAMILIES = [
     "IBM+Plex+Mono:wght@400;500",
     "Noto+Sans+Phoenician",
     "Noto+Serif+Hebrew:wght@500",
+    # v2 "Stone & Scroll"
+    "Figtree:wght@500;700;800;900",
+    "Playfair+Display:ital,wght@0,700;0,800;1,700",
+    "Libre+Caslon+Text:ital,wght@0,400;0,700;1,400",
 ]
 KEEP = {"latin", "latin-ext", "phoenician", "hebrew"}
 os.makedirs("public/fonts", exist_ok=True)

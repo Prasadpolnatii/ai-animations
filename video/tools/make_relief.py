@@ -17,6 +17,7 @@ from shapely.geometry import box, mapping, shape
 
 Image.MAX_IMAGE_PIXELS = None
 TIF, NE = sys.argv[1], sys.argv[2]
+GRADE = sys.argv[3] if len(sys.argv) > 3 else "museum"  # "museum" (v1) or "portolan" (v2: cream land, teal sea)
 PROJ = {"scale": 2385.2184065273946, "translate": [-705.1965829230257, 1930.040569159468]}  # from d3 fitSize
 S, (TX, TY) = PROJ["scale"], PROJ["translate"]
 LON0, LON1, LAT0, LAT1 = 15.0, 60.0, 15.0, 45.0  # coverage (wider than the fitted window, for Delphi etc.)
@@ -86,11 +87,24 @@ sea_rgb = np.array([0.020, 0.050, 0.130]) + np.array([0.004, 0.010, 0.022]) * yy
 # a lighter navy shelf just off the coast
 shelf = np.asarray(Image.fromarray((land * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), dtype=np.float32) / 255.0
 sea_rgb = sea_rgb + shelf[..., None] * np.array([0.020, 0.075, 0.150])
+if GRADE == "portolan":
+    # v2 "Stone & Scroll": cream chart-paper land carved by the relief, deep teal sea with a lighter shelf
+    pr_x = np.array([0.0, 0.30, 0.55, 0.80, 1.0])
+    pr_c = np.array([[0.30, 0.25, 0.19],     # shadowed slope: warm umber
+                     [0.58, 0.51, 0.40],
+                     [0.86, 0.80, 0.68],     # flat ground: cream
+                     [0.95, 0.91, 0.82],
+                     [1.00, 0.98, 0.93]])    # sunlit ridge
+    land_rgb = np.stack([np.interp(v[..., 0], pr_x, pr_c[:, c]) for c in range(3)], -1)
+    sea_rgb = np.array([0.035, 0.150, 0.185]) + np.array([-0.010, -0.030, -0.030]) * yy
+    near = np.asarray(Image.fromarray((land * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10)), dtype=np.float32) / 255.0
+    far = np.asarray(Image.fromarray((land * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(40)), dtype=np.float32) / 255.0
+    sea_rgb = sea_rgb + near[..., None] * np.array([0.05, 0.16, 0.15]) + far[..., None] * np.array([0.01, 0.05, 0.05])
 out = land[..., None] * land_rgb + (1 - land[..., None]) * sea_rgb
 img = Image.fromarray((out.clip(0, 1) * 255).astype(np.uint8))
 import os
 os.makedirs("public/map", exist_ok=True)
-img.save("public/map/relief.jpg", quality=90, optimize=True, progressive=True)
+img.save("public/map/relief.jpg" if GRADE == "museum" else f"public/map/relief_{GRADE}.jpg", quality=90, optimize=True, progressive=True)
 json.dump({"x": X0, "y": Y0, "width": X1 - X0, "height": Y1 - Y0, "px": [W, H],
            "source": "Natural Earth I with Shaded Relief (public domain)"},
           open("src/data/relief.json", "w"), indent=1)
