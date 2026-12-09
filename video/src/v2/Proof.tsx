@@ -53,7 +53,7 @@ const IllusTag: React.FC<{ text: string }> = ({ text }) => (
 );
 
 /** A scene plate with a camera move (zoom + pan in px), optional shake, a teal/amber grade, and the RECONSTRUCTION tag. */
-const Plate: React.FC<{ id: string; z: [number, number]; x?: [number, number]; y?: [number, number]; shake?: number; fire?: boolean; lantern?: boolean; children?: React.ReactNode }> = ({ id, z, x = [0, 0], y = [0, 0], shake = 0, fire, lantern, children }) => {
+const Plate: React.FC<{ id: string; z: [number, number]; x?: [number, number]; y?: [number, number]; shake?: number; fire?: boolean; lantern?: boolean; scrim?: "bl" | "top"; children?: React.ReactNode }> = ({ id, z, x = [0, 0], y = [0, 0], shake = 0, fire, lantern, scrim, children }) => {
   const f = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const t = interpolate(f, [0, durationInFrames], [0, 1], clamp);
@@ -71,6 +71,9 @@ const Plate: React.FC<{ id: string; z: [number, number]; x?: [number, number]; y
       {lantern ? <AbsoluteFill style={{ mixBlendMode: "screen", opacity: 0.18 * flick, background: "radial-gradient(ellipse 30% 40% at 16% 22%, rgba(255,190,110,1) 0%, rgba(255,160,80,0) 75%)" }} /> : null}
       {/* unify with the Empire palette: teal in the shadows, warm highlights */}
       <AbsoluteFill style={{ mixBlendMode: "soft-light", background: "linear-gradient(180deg, rgba(15,44,53,0.55) 0%, rgba(15,44,53,0.25) 60%, rgba(242,180,92,0.18) 100%)" }} />
+      {/* a soft dark edge behind small type, only where the plate is bright */}
+      {scrim === "bl" ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 48% 42% at 14% 86%, rgba(5,14,18,0.72) 0%, rgba(5,14,18,0.4) 45%, rgba(5,14,18,0) 100%)" }} /> : null}
+      {scrim === "top" ? <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,14,18,0.62) 0%, rgba(5,14,18,0.3) 16%, rgba(5,14,18,0) 34%)" }} /> : null}
       {children}
       <Vignette2 strength={0.5} />
       <Recon />
@@ -186,11 +189,13 @@ const SteleShatter: React.FC<{ crackF: number; breakF: number }> = ({ crackF, br
           );
         })}
         {t === 0 ? (
-          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-            {tris.slice(0, 26).map((tri, k) => (
-              <path key={k} d={`M${tri[0][0]} ${tri[0][1]}L${tri[1][0]} ${tri[1][1]}`} pathLength={1} strokeDasharray={`${crack} 1`} stroke="#ff9a3c" strokeWidth={3} style={{ filter: "drop-shadow(0 0 6px #ff6a1a)" }} />
-            ))}
-          </svg>
+          <SteleShape w={W} h={H} seed="stele">
+            <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+              {tris.slice(0, 26).map((tri, k) => (
+                <path key={k} d={`M${tri[0][0]} ${tri[0][1]}L${tri[1][0]} ${tri[1][1]}`} pathLength={1} strokeDasharray={`${crack} 1`} stroke="#ff9a3c" strokeWidth={3} style={{ filter: "drop-shadow(0 0 6px #ff6a1a)" }} />
+              ))}
+            </svg>
+          </SteleShape>
         ) : null}
       </div>
       <AbsoluteFill style={{ background: "#fff3dc", opacity: flash, mixBlendMode: "screen" }} />
@@ -346,9 +351,9 @@ const SHOT_RENDER: Record<string, ShotFn> = {
   A10_squeeze_close: ({ at }) => {
     const f = useCurrentFrame();
     return (
-      <Plate id="S03_paper_squeeze" z={[1.75, 1.95]} x={[160, 20]} y={[-120, -170]} lantern>
+      <Plate id="S03_paper_squeeze" z={[1.75, 1.95]} x={[160, 20]} y={[-120, -170]} lantern scrim="bl">
         <div style={{ position: "absolute", left: 120, bottom: 120, ...fadeUp(f, at(29.6)) }}>
-          <div style={label(T.amber)}>A paper “squeeze”</div>
+          <div style={{ ...label(T.amber), textShadow: "0 1px 3px rgba(0,0,0,0.9), 0 0 14px rgba(0,0,0,0.6)" }}>A paper “squeeze”</div>
           <div style={{ fontFamily: F2.impact, fontWeight: 800, fontSize: 52, color: T.cream, marginTop: 10, textShadow: "0 4px 18px rgba(0,0,0,0.8)" }}>to copy every letter</div>
         </div>
       </Plate>
@@ -523,11 +528,11 @@ const SHOT_RENDER: Record<string, ShotFn> = {
   B01_dhiban_840: ({ at }) => {
     const f = useCurrentFrame();
     return (
-      <Plate id="S05_dhiban_840bc" z={[1.12, 1.03]} y={[-30, 10]}>
+      <Plate id="S05_dhiban_840bc" z={[1.12, 1.03]} y={[-30, 10]} scrim="top">
         <LightShafts angle={-28} strength={0.25} count={3} seed="b1" />
         <Dust n={60} seed="b1" color="255, 230, 190" />
         <AbsoluteFill style={{ alignItems: "center", paddingTop: 80 }}>
-          <div style={{ ...label(T.cream), fontSize: 22, letterSpacing: "0.4em", ...fadeUp(f, at(M(126.4))) }}>Dibon, kingdom of Moab</div>
+          <div style={{ ...label(T.cream), fontSize: 22, letterSpacing: "0.4em", textShadow: "0 1px 3px rgba(0,0,0,0.9), 0 0 16px rgba(0,0,0,0.65)", ...fadeUp(f, at(M(126.4))) }}>Dibon, kingdom of Moab</div>
           <ShatterWord text="840 BC" inF={at(M(128.3))} size={230} seed="840" />
         </AbsoluteFill>
       </Plate>
@@ -728,7 +733,7 @@ const SHOT_RENDER: Record<string, ShotFn> = {
       hitF={at(M(187.92))}
       rightInF={at(M(189.6))}
       threadF={at(M(190.6))}
-      stampF={at(M(193.96))}
+      stampF={at(M(193.25))}
       enemyRef="The enemy · Mesha Stele, lines 4–5"
       bibleRef="The Bible · 1 Kings 16:23–24 · KJV"
       bibleText="“…began Omri to reign over Israel… And he bought the hill Samaria… and built on the hill…”"
