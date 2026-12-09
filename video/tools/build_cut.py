@@ -172,9 +172,62 @@ shots = out
 sfx = []
 def add(t_, kind, g, d=None):
     sfx.append([round(t_, 3), kind, g] + ([d] if d else []))
+POLICY = SPEC.get("sfx_policy", "v2")
+
+# v2 (current): routine cuts stay clean (voice + music). Effects only on major beats: chapter cards, the first
+# hero reveal of each artifact per chapter, the first scripture page per chapter, Match stamps, Evidence Meters,
+# the Tel Dan letter reveal and fire beds under burning plates. Reveals draw from a pool of seven soft textures
+# chosen by what the object is, never the same texture twice in a row.
+TEXTURE_PREF = {
+    "scroll": ["tx_scroll", "tx_parchment", "tx_linen"], "silver": ["tx_stylus", "tx_parchment", "tx_linen"],
+    "tablet": ["tx_wood", "tx_stone", "tx_air"], "stone": ["tx_stone", "tx_wood", "tx_air"],
+    "ceramic": ["tx_stone", "tx_stylus", "tx_wood"], "site": ["tx_air", "tx_linen", "tx_wood"],
+    "page": ["tx_parchment", "tx_scroll", "tx_linen"], "card": ["tx_air", "tx_linen", "tx_wood"],
+}
+ASSET_KIND = {
+    "isaiah_53": "scroll", "isaiah_pan": "scroll", "isaiah_band": "scroll", "ketef_hinnom": "silver",
+    "lachish_letter3": "ceramic", "jehoiachin": "tablet", "bab_chronicle": "tablet", "cyrus": "tablet", "taylor_prism": "tablet",
+    "obelisk": "stone", "jehu": "stone", "mesha_full": "stone", "mesha_detail": "stone", "mesha_yhwh": "stone", "teldan_stele": "stone",
+    "pilate": "stone", "caiaphas": "stone", "heel": "stone", "gallio": "stone", "siloam_inscr": "stone", "bulla_yehozarah": "ceramic",
+    "shalmaneser_statue": "stone", "lachish_relief_a": "stone", "lachish_relief_b": "stone", "assyrian_relief": "stone", "bm_assyrian": "stone",
+    "ishtar": "ceramic", "louvre311": "site",
+}
+_last_tx = [None]
+def texture(kind):
+    for k in TEXTURE_PREF[kind]:
+        if k != _last_tx[0]:
+            _last_tx[0] = k
+            return k
+
+def sfx_v2():
+    seen_assets, seen_page = set(), False
+    for s in shots:
+        k, p, t_ = s["kind"], s["props"], s["t"]
+        if k == "card":
+            seen_assets, seen_page = set(), False
+            add(t_ + 0.05, "boom", -10)
+            add(t_ + 0.25, texture("card"), -16, 2.2)
+        elif k in ("photo", "frame") and not p.get("second"):
+            a = p.get("asset")
+            if a and a not in seen_assets:
+                seen_assets.add(a)
+                add(t_ + 0.1, texture(ASSET_KIND.get(a, "site")), -15)
+        elif k in ("sverse", "spage", "seal") and not p.get("second") and not seen_page:
+            seen_page = True
+            add(t_ + 0.05, texture("page"), -16)
+        elif k == "plate" and p.get("fire") and not p.get("second"):
+            add(t_, "fire_bed", -22, s["end"] - t_)
+        elif k == "meter":
+            for it in p["items"]:
+                add(it["at"], "stamp", -9)
+        elif k in ("match", "sealmatch", "split") and p.get("stampAt"):
+            add(p["stampAt"], "stamp", -7)
+        elif k == "letters":
+            add(p["lettersAt"], "riser", -18, 1.5)
+
 prev_world = None
 WORLD = {"stitle": "paper", "sverse": "paper", "spage": "paper", "seal": "paper", "sealmatch": "paper"}
-for s in shots:
+for s in (shots if POLICY == "v1" else []):
     k, p, t_ = s["kind"], s["props"], s["t"]
     w = WORLD.get(k) or (p.get("world") if k == "list" else "teal")
     if prev_world and w != prev_world:
@@ -215,6 +268,8 @@ for s in shots:
         add(p["lettersAt"], "riser", -15, 1.5)
     if isinstance(p.get("big"), dict) and p["big"].get("at"):
         add(p["big"]["at"], "hit", -9)
+if POLICY != "v1":
+    sfx_v2()
 for ex in SPEC.get("sfx", []):
     t_ = ex[0]
     if isinstance(t_, dict):  # {"m": master s} or {"pause": [index, offset s]}
@@ -223,6 +278,14 @@ for ex in SPEC.get("sfx", []):
         t_ = resolve(t_, 0)
     sfx.append([round(t_, 3)] + list(ex[1:]))
 sfx.sort(key=lambda r: r[0])
+# no texture twice in a row (manual cues included): swap a repeat for the next texture in the pool
+POOL = ["tx_parchment", "tx_scroll", "tx_stone", "tx_air", "tx_wood", "tx_stylus", "tx_linen"]
+prev = None
+for r in sfx:
+    if r[1] in POOL:
+        if r[1] == prev:
+            r[1] = POOL[(POOL.index(r[1]) + 3) % len(POOL)]
+        prev = r[1]
 
 # ── music moods
 music = []

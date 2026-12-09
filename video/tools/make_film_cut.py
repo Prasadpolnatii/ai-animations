@@ -20,6 +20,14 @@ for k in SECTIONS:
     film["pauses"] += [[round(a + off, 4), round(b + off, 4)] for a, b in c["pauses"]]
     film["sfx"] += [[round(r[0] + off, 4)] + r[1:] for r in c["sfx"]]
     off += frames / FPS
+# no texture twice in a row across the section joins either
+POOL = ["tx_parchment", "tx_scroll", "tx_stone", "tx_air", "tx_wood", "tx_stylus", "tx_linen"]
+prev = None
+for r in film["sfx"]:
+    if r[1] in POOL:
+        if r[1] == prev:
+            r[1] = POOL[(POOL.index(r[1]) + 3) % len(POOL)]
+        prev = r[1]
 film["duration"] = round(off, 4)
 film["frames"] = sum(s["frames"] for s in film["sections"])
 json.dump(film, open("src/v2/cuts/film.json", "w"), indent=1, ensure_ascii=False)

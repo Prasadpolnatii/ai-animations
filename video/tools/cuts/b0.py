@@ -18,8 +18,25 @@ for (sid, t) in PROOF["shots"]:
 proof_ch1_card = {"at": "pause:1", "kind": "proof", "scene": "P_chapter_card"}
 
 # the proof's own effects, moved onto this timeline (cold open as is; the card into the Ch. 1 pause; Ch. 1 shifted)
-proof_sfx = []
+# v2 effects: the cold open keeps its designed beats (fire, wind and lantern beds, the stele rising, the explosion)
+# a few dB down; routine cut sounds (whooshes, tears, page slides, hits, glitches, dabs) are gone; the hero
+# reveals get the soft texture pool; the Omri match keeps its stamp; the Ch. 1 card keeps a softened boom.
+KEEP = {"fire_bed": -4, "wind_bed": -4, "lantern_bed": -4, "steam": -6, "crack": -6, "shatter": -6, "run": -8, "stamp": -2}
+KEEP_AT = {(8.85, "riser"): -4, (19.9, "boom"): -6, (56.75, "boom"): -6}
+TEXTURE_AT = {41.25: ("tx_parchment", -15), 70.45: ("tx_stone", -15), 81.85: ("tx_linen", -16), 87.05: ("tx_scroll", -16)}
+v2 = []
 for row in PROOF["sfx"]:
+    t, kind, g = row[0], row[1], row[2]
+    if t in TEXTURE_AT:
+        v2.append([t, TEXTURE_AT[t][0], TEXTURE_AT[t][1]])
+    elif (t, kind) in KEEP_AT:
+        v2.append([t, kind, g + KEEP_AT[(t, kind)]] + row[3:])
+    elif kind in KEEP:
+        v2.append([t, kind, g + KEEP[kind]] + row[3:])
+v2.append([56.95, "tx_air", -16, 2.2])  # Ch. 1 card swell (with its boom)
+
+proof_sfx = []
+for row in v2:
     t, rest = row[0], row[1:]
     if t < COLD_END:
         proof_sfx.append([{"m": t}] + rest)
@@ -38,12 +55,7 @@ SPEC = {
     ],
     "tail": 1.0,
     "music": [{"at": 0.0, "mood": "night"}],
-    "sfx": proof_sfx + [
-        ["@for every object i'll show you", "paper_slide", -15],
-        ["@and stay to the end", "riser", -16, 2.0],
-        ["@dragged away the vessels", "stone", -13],
-        ["@now the honest part", "hit_soft", -14],
-    ],
+    "sfx": proof_sfx,
     "shots": proof_shots[:18] + [
         # ───────────────────── TITLE ─────────────────────
         {"at": "pause:0", "kind": "card", "num": "Fourteen objects · two voices", "backdrop": "img/v2/scenes/S01_night_fire.jpg", "plate": "S01_night_fire",

@@ -1,0 +1,4254 @@
+{
+ "id": "b1",
+ "fps": 30,
+ "duration": 542.644,
+ "segments": [
+  {
+   "master": [
+    245.47,
+    405.744
+   ],
+   "at": 3.0
+  },
+  {
+   "master": [
+    405.744,
+    515.164
+   ],
+   "at": 166.274
+  },
+  {
+   "master": [
+    515.164,
+    662.574
+   ],
+   "at": 278.694
+  },
+  {
+   "master": [
+    662.574,
+    774.614
+   ],
+   "at": 429.104
+  }
+ ],
+ "pauses": [
+  [
+   0.0,
+   3.0
+  ],
+  [
+   163.274,
+   166.274
+  ],
+  [
+   275.694,
+   278.694
+  ],
+  [
+   426.104,
+   429.104
+  ]
+ ],
+ "shots": [
+  {
+   "id": "000_card",
+   "kind": "card",
+   "t": 0.0,
+   "props": {
+    "num": "Chapter two",
+    "backdrop": "img/v2/lino/nimrud_restored.png",
+    "title": "The Black Obelisk",
+    "sub": "Assyria · c. 825 BC",
+    "lino": "img/v2/lino/nimrud_restored.png",
+    "tag": "after J. Fergusson's restoration of Nimrud · public domain"
+   },
+   "end": 3.13
+  },
+  {
+   "id": "001_map",
+   "kind": "map",
+   "t": 3.13,
+   "props": {
+    "cams": [
+     {
+      "t": 3.25,
+      "lon": 35.6,
+      "lat": 32.1,
+      "zoom": 4.2
+     },
+     {
+      "t": 4.93,
+      "lon": 40.0,
+      "lat": 34.6,
+      "zoom": 2.1
+     }
+    ],
+    "regions": [
+     {
+      "region": "israel",
+      "role": "secondary",
+      "inF": 3.25
+     },
+     {
+      "region": "assyria",
+      "role": "primary",
+      "inF": 3.99
+     }
+    ],
+    "labels": [
+     {
+      "text": "Assyria",
+      "lon": 42.6,
+      "lat": 36.0,
+      "inF": 3.99,
+      "size": 44
+     },
+     {
+      "text": "Nimrud",
+      "lon": 43.33,
+      "lat": 36.1,
+      "inF": 3.99,
+      "kind": "capital"
+     },
+     {
+      "text": "Samaria",
+      "lon": 35.19,
+      "lat": 32.28,
+      "inF": 3.25,
+      "kind": "city",
+      "anchor": "end"
+     }
+    ],
+    "routes": [
+     {
+      "pts": [
+       [
+        35.19,
+        32.28
+       ],
+       [
+        37.8,
+        35.6
+       ],
+       [
+        43.33,
+        36.1
+       ]
+      ],
+      "inF": 3.25,
+      "dur": 2.0,
+      "bend": 0.08
+     }
+    ],
+    "title": {
+     "title": "Assyria",
+     "sub": "The most feared empire of the age",
+     "inF": 3.99
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 4.81
+  },
+  {
+   "id": "002_kinetic",
+   "kind": "kinetic",
+   "t": 4.81,
+   "props": {
+    "word": "ASSYRIA",
+    "word_at": 4.93,
+    "post": "the most feared empire of the age",
+    "post_at": 4.93,
+    "bg": {
+     "lino": "img/v2/lino/assyrian_palaces.png"
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 8.63
+  },
+  {
+   "id": "003_plate",
+   "kind": "plate",
+   "t": 8.63,
+   "props": {
+    "id": "S06_nimrud_1846",
+    "z": [
+     1.12,
+     1.04
+    ],
+    "big": {
+     "text": "1846",
+     "at": 9.33
+    },
+    "scrim": "top",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 10.37
+  },
+  {
+   "id": "004_lino",
+   "kind": "lino",
+   "t": 10.37,
+   "props": {
+    "img": "img/v2/lino/winged_bull.png",
+    "label": {
+     "kicker": "Nimrud · northern Iraq",
+     "title": "Austen Henry Layard",
+     "sub": "British explorer",
+     "at": 11.29
+    },
+    "tag": "“Lowering the great winged bull”, Layard's Nineveh expedition · Wellcome Collection · CC BY 4.0",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 14.71
+  },
+  {
+   "id": "005_plate",
+   "kind": "plate",
+   "t": 14.71,
+   "props": {
+    "id": "S06_nimrud_1846",
+    "z": [
+     1.6,
+     1.75
+    ],
+    "x": [
+     120,
+     80
+    ],
+    "y": [
+     -40,
+     -60
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 17.37
+  },
+  {
+   "id": "006_photo",
+   "kind": "photo",
+   "t": 17.37,
+   "props": {
+    "asset": "obelisk",
+    "pos": "50% 40%",
+    "z": [
+     1.04,
+     1.12
+    ],
+    "marker": {
+     "text": "≈ 6½ ft",
+     "sub": "1.98 m",
+     "at": 17.93
+    },
+    "label": {
+     "kicker": "Enemy record · Assyria",
+     "title": "The Black Obelisk",
+     "sub": "Shalmaneser III · c. 825 BC · British Museum",
+     "at": 17.49
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 19.75
+  },
+  {
+   "id": "007_photo",
+   "kind": "photo",
+   "t": 19.75,
+   "props": {
+    "asset": "obelisk",
+    "pos": "50% 22%",
+    "z": [
+     1.55,
+     1.75
+    ],
+    "y": [
+     0,
+     70
+    ],
+    "label": {
+     "kicker": "4 sides · 5 rows",
+     "title": "Like an ancient comic strip",
+     "at": 22.09
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 25.07
+  },
+  {
+   "id": "008_plate",
+   "kind": "plate",
+   "t": 25.07,
+   "props": {
+    "id": "S07_assyrian_court",
+    "z": [
+     1.06,
+     1.14
+    ],
+    "label": {
+     "kicker": "Kalhu (Nimrud) · c. 841 BC",
+     "title": "Tribute for the emperor",
+     "at": 25.43
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 28.465
+  },
+  {
+   "id": "009_plate",
+   "kind": "plate",
+   "t": 28.465,
+   "props": {
+    "id": "S07_assyrian_court",
+    "z": [
+     1.55,
+     1.65
+    ],
+    "x": [
+     220,
+     180
+    ],
+    "y": [
+     80,
+     60
+    ],
+    "label": {
+     "kicker": "Emperor of Assyria · r. 859–824 BC",
+     "title": "Shalmaneser III",
+     "at": 28.585
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 29.89
+  },
+  {
+   "id": "010_photo",
+   "kind": "photo",
+   "t": 29.89,
+   "props": {
+    "asset": "jehu",
+    "z": [
+     1.1,
+     1.24
+    ],
+    "label": {
+     "kicker": "2nd row",
+     "title": "A man face-down at the emperor's feet",
+     "at": 31.65
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 34.63
+  },
+  {
+   "id": "011_photo",
+   "kind": "photo",
+   "t": 34.63,
+   "props": {
+    "asset": "jehu",
+    "pos": "75% 50%",
+    "z": [
+     1.35,
+     1.45
+    ],
+    "x": [
+     -40,
+     -110
+    ],
+    "label": {
+     "title": "Servants carry the gifts",
+     "at": 35.77
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 37.17
+  },
+  {
+   "id": "012_equote",
+   "kind": "equote",
+   "t": 37.17,
+   "props": {
+    "label": "Black Obelisk · the caption above him · translation",
+    "text": "“The tribute of Jehu, son of Omri. Silver, gold, a golden bowl, golden vessels, golden buckets, tin…”",
+    "m0": 282.06,
+    "m1": 292.36,
+    "hi": [
+     "Jehu,"
+    ],
+    "bg": {
+     "photo": "jehu"
+    },
+    "toks": [
+     39.59,
+     39.93,
+     40.33,
+     40.69,
+     41.65,
+     41.75,
+     42.11,
+     43.19,
+     44.03,
+     44.73,
+     44.83,
+     45.05,
+     45.93,
+     46.17,
+     47.11,
+     47.31,
+     48.51
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 43.47
+  },
+  {
+   "id": "012_equoteb",
+   "kind": "equote",
+   "t": 43.47,
+   "props": {
+    "label": "Black Obelisk · the caption above him · translation",
+    "text": "“The tribute of Jehu, son of Omri. Silver, gold, a golden bowl, golden vessels, golden buckets, tin…”",
+    "m0": 282.06,
+    "m1": 292.36,
+    "hi": [
+     "Jehu,"
+    ],
+    "bg": {
+     "photo": "jehu"
+    },
+    "toks": [
+     39.59,
+     39.93,
+     40.33,
+     40.69,
+     41.65,
+     41.75,
+     42.11,
+     43.19,
+     44.03,
+     44.73,
+     44.83,
+     45.05,
+     45.93,
+     46.17,
+     47.11,
+     47.31,
+     48.51
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png",
+    "second": true
+   },
+   "end": 49.77
+  },
+  {
+   "id": "013_match",
+   "kind": "match",
+   "t": 49.77,
+   "props": {
+    "enemyWord": "JEHU",
+    "enemyScript": "Ia-ú-a mār Ḫu-um-ri-i",
+    "enemyScriptFont": "impact",
+    "enemyNote": "Assyrian cuneiform, transliterated · “Jehu, son of Omri”",
+    "enemyRef": "The enemy · Black Obelisk · c. 825 BC",
+    "enemyQuote": "“The tribute of Jehu, son of Omri…”",
+    "enemyHi": "Jehu,",
+    "bibleRef": "The Bible · 2 Kings 10:36 · KJV",
+    "bibleWord": "Jehu",
+    "bibleText": "“And the time that Jehu reigned over Israel in Samaria was twenty and eight years.”",
+    "hitAt": 49.89,
+    "rightAt": 51.39,
+    "threadAt": 52.61,
+    "stampAt": 53.97,
+    "stampText": "SAME KING",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 54.33
+  },
+  {
+   "id": "014_photo",
+   "kind": "photo",
+   "t": 54.33,
+   "props": {
+    "asset": "jehu",
+    "pos": "45% 55%",
+    "z": [
+     1.5,
+     1.7
+    ],
+    "label": {
+     "kicker": "The only known image",
+     "title": "of a king of Israel — or his envoy",
+     "at": 54.85
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 59.63
+  },
+  {
+   "id": "015_kinetic",
+   "kind": "kinetic",
+   "t": 59.63,
+   "props": {
+    "word": "BOWING IN THE DIRT",
+    "word_at": 60.51,
+    "bg": {
+     "photo": "jehu"
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 62.21
+  },
+  {
+   "id": "016_kinetic",
+   "kind": "kinetic",
+   "t": 62.21,
+   "props": {
+    "pre": "but notice something strange",
+    "word": "“SON OF OMRI”?",
+    "word_at": 64.11,
+    "break_at": "end",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 67.09
+  },
+  {
+   "id": "017_stitle",
+   "kind": "stitle",
+   "t": 67.09,
+   "props": {
+    "kicker": "The Bible · 2 Kings 9–10",
+    "big": "Not his son.",
+    "sub": "Jehu was the army commander who wiped out Omri's entire family.",
+    "sub_at": 70.73,
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 75.01
+  },
+  {
+   "id": "018_kinetic",
+   "kind": "kinetic",
+   "t": 75.01,
+   "props": {
+    "word": "IS THE SCRIBE WRONG?",
+    "word_at": 76.43,
+    "post": "not exactly",
+    "post_at": 77.79,
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 78.95
+  },
+  {
+   "id": "019_map",
+   "kind": "map",
+   "t": 78.95,
+   "props": {
+    "cams": [
+     {
+      "t": 79.07,
+      "lon": 38.0,
+      "lat": 33.6,
+      "zoom": 2.5
+     },
+     {
+      "t": 83.19,
+      "lon": 35.6,
+      "lat": 32.4,
+      "zoom": 4.6
+     }
+    ],
+    "regions": [
+     {
+      "region": "assyria",
+      "role": "secondary",
+      "inF": 79.07
+     },
+     {
+      "region": "israel",
+      "role": "primary",
+      "inF": 80.13
+     }
+    ],
+    "labels": [
+     {
+      "text": "“House of Omri”",
+      "lon": 35.2,
+      "lat": 32.42,
+      "inF": 81.07,
+      "size": 34
+     }
+    ],
+    "title": {
+     "title": "To Assyria: “the House of Omri”",
+     "sub": "Omri's name had outlived his own dynasty",
+     "inF": 81.07
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 86.65
+  },
+  {
+   "id": "020_list",
+   "kind": "list",
+   "t": 86.65,
+   "props": {
+    "world": "teal",
+    "kicker": "Honesty check",
+    "items": [
+     {
+      "text": "The Bible never mentions Jehu paying tribute to Assyria",
+      "mark": "x",
+      "at": 87.89
+     },
+     {
+      "text": "Jehu himself — or his ambassador? Still debated",
+      "mark": "q",
+      "at": 92.63
+     }
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 91.69
+  },
+  {
+   "id": "020_listb",
+   "kind": "list",
+   "t": 91.69,
+   "props": {
+    "world": "teal",
+    "kicker": "Honesty check",
+    "items": [
+     {
+      "text": "The Bible never mentions Jehu paying tribute to Assyria",
+      "mark": "x",
+      "at": 87.89
+     },
+     {
+      "text": "Jehu himself — or his ambassador? Still debated",
+      "mark": "q",
+      "at": 92.63
+     }
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png",
+    "second": true
+   },
+   "end": 96.73
+  },
+  {
+   "id": "021_meter",
+   "kind": "meter",
+   "t": 96.73,
+   "props": {
+    "items": [
+     {
+      "rating": "yellow",
+      "label": "Jehu on the Black Obelisk",
+      "at": 97.97
+     }
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 98.23
+  },
+  {
+   "id": "022_photo",
+   "kind": "photo",
+   "t": 98.23,
+   "props": {
+    "asset": "shalmaneser_statue",
+    "pos": "50% 30%",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Enemy record · Assyria",
+     "title": "Statue of Shalmaneser III",
+     "sub": "from Assur · Istanbul Archaeology Museums",
+     "at": 101.73
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 103.87
+  },
+  {
+   "id": "023_map",
+   "kind": "map",
+   "t": 103.87,
+   "props": {
+    "cams": [
+     {
+      "t": 103.99,
+      "lon": 38.4,
+      "lat": 34.6,
+      "zoom": 2.3
+     },
+     {
+      "t": 108.31,
+      "lon": 36.4,
+      "lat": 33.3,
+      "zoom": 4.2
+     }
+    ],
+    "regions": [
+     {
+      "region": "israel",
+      "role": "secondary",
+      "inF": 103.99
+     },
+     {
+      "region": "aram",
+      "role": "primary",
+      "inF": 105.67
+     }
+    ],
+    "labels": [
+     {
+      "text": "Aram-\nDamascus",
+      "lon": 36.65,
+      "lat": 33.75,
+      "inF": 105.67,
+      "size": 34
+     },
+     {
+      "text": "Damascus",
+      "lon": 36.29,
+      "lat": 33.51,
+      "inF": 105.67,
+      "kind": "capital"
+     },
+     {
+      "text": "Kingdom\nof Israel",
+      "lon": 35.15,
+      "lat": 32.45,
+      "inF": 106.63,
+      "size": 26
+     }
+    ],
+    "title": {
+     "title": "A change of king in Damascus",
+     "sub": "Israel's neighbour to the north",
+     "inF": 105.67
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 108.19
+  },
+  {
+   "id": "024_photo",
+   "kind": "photo",
+   "t": 108.19,
+   "props": {
+    "asset": "shalmaneser_statue",
+    "pos": "50% 18%",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "tealTone": true,
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 112.47
+  },
+  {
+   "id": "025_equote",
+   "kind": "equote",
+   "t": 112.47,
+   "props": {
+    "label": "Statue of Shalmaneser III · translation",
+    "text": "“Hadad-ezer passed away. Hazael, son of a nobody, seized the throne.”",
+    "m0": 355.06,
+    "m1": 360.22,
+    "hi": [
+     "Hazael,",
+     "nobody,"
+    ],
+    "bg": {
+     "photo": "shalmaneser_statue"
+    },
+    "toks": [
+     112.59,
+     113.23,
+     113.65,
+     114.95,
+     115.83,
+     115.93,
+     116.09,
+     116.25,
+     117.13,
+     117.21,
+     117.49
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 117.63
+  },
+  {
+   "id": "026_kinetic",
+   "kind": "kinetic",
+   "t": 117.63,
+   "props": {
+    "word": "“SON OF A NOBODY”",
+    "word_at": 117.75,
+    "post": "a man with no royal blood",
+    "post_at": 123.244,
+    "break_at": "end",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 125.484
+  },
+  {
+   "id": "027_stitle",
+   "kind": "stitle",
+   "t": 125.484,
+   "props": {
+    "kicker": "The Bible",
+    "big": "2 Kings 8",
+    "sub": "The king of Damascus is sick…",
+    "sub_at": 128.344,
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 130.244
+  },
+  {
+   "id": "028_plate",
+   "kind": "plate",
+   "t": 130.244,
+   "props": {
+    "id": "S08_damascus_night",
+    "z": [
+     1.05,
+     1.12
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "Damascus · c. 842 BC",
+     "title": "The king's bedchamber",
+     "at": 130.984
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 133.184
+  },
+  {
+   "id": "029_sverse",
+   "kind": "sverse",
+   "t": 133.184,
+   "props": {
+    "ref": "The Bible · 2 Kings 8:15 · KJV",
+    "text": "“…he took a thick cloth, and dipped it in water, and spread it on his face, so that he died: and Hazael reigned in his stead.”",
+    "m0": 377.314,
+    "m1": 385.194,
+    "hi": [
+     "Hazael"
+    ],
+    "cut": {
+     "plate": "S08_damascus_night",
+     "pos": "40% 45%"
+    },
+    "toks": [
+     134.844,
+     134.864,
+     135.004,
+     135.184,
+     135.424,
+     135.764,
+     136.264,
+     136.464,
+     136.644,
+     136.844,
+     137.064,
+     137.604,
+     137.904,
+     138.064,
+     138.204,
+     138.364,
+     138.684,
+     139.204,
+     139.364,
+     139.524,
+     139.804,
+     140.564,
+     141.234,
+     141.404,
+     141.624,
+     141.804
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 137.894
+  },
+  {
+   "id": "029_sverseb",
+   "kind": "sverse",
+   "t": 137.894,
+   "props": {
+    "ref": "The Bible · 2 Kings 8:15 · KJV",
+    "text": "“…he took a thick cloth, and dipped it in water, and spread it on his face, so that he died: and Hazael reigned in his stead.”",
+    "m0": 377.314,
+    "m1": 385.194,
+    "hi": [
+     "Hazael"
+    ],
+    "cut": {
+     "plate": "S08_damascus_night",
+     "pos": "40% 45%"
+    },
+    "toks": [
+     134.844,
+     134.864,
+     135.004,
+     135.184,
+     135.424,
+     135.764,
+     136.264,
+     136.464,
+     136.644,
+     136.844,
+     137.064,
+     137.604,
+     137.904,
+     138.064,
+     138.204,
+     138.364,
+     138.684,
+     139.204,
+     139.364,
+     139.524,
+     139.804,
+     140.564,
+     141.234,
+     141.404,
+     141.624,
+     141.804
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png",
+    "second": true
+   },
+   "end": 142.604
+  },
+  {
+   "id": "030_map",
+   "kind": "map",
+   "t": 142.604,
+   "props": {
+    "cams": [
+     {
+      "t": 142.724,
+      "lon": 39.6,
+      "lat": 34.8,
+      "zoom": 2.0
+     },
+     {
+      "t": 145.284,
+      "lon": 39.0,
+      "lat": 34.6,
+      "zoom": 2.15
+     }
+    ],
+    "regions": [
+     {
+      "region": "assyria",
+      "role": "secondary",
+      "inF": 142.724
+     },
+     {
+      "region": "aram",
+      "role": "primary",
+      "inF": 142.724
+     }
+    ],
+    "labels": [
+     {
+      "text": "Nimrud",
+      "lon": 43.33,
+      "lat": 36.1,
+      "inF": 142.724,
+      "kind": "capital"
+     },
+     {
+      "text": "Damascus",
+      "lon": 36.29,
+      "lat": 33.51,
+      "inF": 142.724,
+      "kind": "capital",
+      "anchor": "end"
+     }
+    ],
+    "routes": [
+     {
+      "pts": [
+       [
+        43.33,
+        36.1
+       ],
+       [
+        40.0,
+        35.6
+       ],
+       [
+        36.29,
+        33.51
+       ]
+      ],
+      "inF": 143.784,
+      "dur": 1.6,
+      "bend": -0.1
+     }
+    ],
+    "title": {
+     "title": "Hundreds of miles apart",
+     "sub": "Assyria and the Bible tell the same story",
+     "inF": 143.784
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 145.164
+  },
+  {
+   "id": "031_match",
+   "kind": "match",
+   "t": 145.164,
+   "props": {
+    "enemyWord": "HAZAEL",
+    "enemyScript": "“son of a nobody”",
+    "enemyScriptFont": "impact",
+    "enemyNote": "Assyrian, translated · a usurper with no royal blood",
+    "enemyRef": "The enemy · Statue of Shalmaneser III",
+    "enemyQuote": "“Hazael, son of a nobody, seized the throne.”",
+    "enemyHi": "Hazael,",
+    "bibleRef": "The Bible · 2 Kings 8:15 · KJV",
+    "bibleWord": "Hazael",
+    "bibleText": "“…so that he died: and Hazael reigned in his stead.”",
+    "hitAt": 147.344,
+    "rightAt": 147.344,
+    "threadAt": 148.784,
+    "stampAt": 150.724,
+    "stampText": "SAME USURPER",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 150.324
+  },
+  {
+   "id": "032_list",
+   "kind": "list",
+   "t": 150.324,
+   "props": {
+    "world": "teal",
+    "kicker": "One small note",
+    "items": [
+     {
+      "text": "Assyria: the old king is “Hadad-ezer”",
+      "mark": "dot",
+      "at": 151.864
+     },
+     {
+      "text": "The Bible: “Ben-Hadad” — scholars still discuss why",
+      "mark": "q",
+      "at": 154.064
+     }
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 154.434
+  },
+  {
+   "id": "032_listb",
+   "kind": "list",
+   "t": 154.434,
+   "props": {
+    "world": "teal",
+    "kicker": "One small note",
+    "items": [
+     {
+      "text": "Assyria: the old king is “Hadad-ezer”",
+      "mark": "dot",
+      "at": 151.864
+     },
+     {
+      "text": "The Bible: “Ben-Hadad” — scholars still discuss why",
+      "mark": "q",
+      "at": 154.064
+     }
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png",
+    "second": true
+   },
+   "end": 158.544
+  },
+  {
+   "id": "033_kinetic",
+   "kind": "kinetic",
+   "t": 158.544,
+   "props": {
+    "pre": "remember the name",
+    "word": "HAZAEL",
+    "word_at": 159.524,
+    "red": true,
+    "post": "he left a stone of his own",
+    "post_at": 161.124,
+    "bg": {
+     "photo": "teldan_stele"
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
+   },
+   "end": 163.274
+  },
+  {
+   "id": "034_card",
+   "kind": "card",
+   "t": 163.274,
+   "props": {
+    "num": "Chapter three",
+    "backdrop": "img/teldan_stele.jpg",
+    "title": "The Tel Dan Stele",
+    "sub": "Aram-Damascus · 9th century BC",
+    "photo": "teldan_stele"
+   },
+   "end": 166.404
+  },
+  {
+   "id": "035_plate",
+   "kind": "plate",
+   "t": 166.404,
+   "props": {
+    "id": "S09_teldan_gate",
+    "z": [
+     1.12,
+     1.04
+    ],
+    "big": {
+     "text": "1993",
+     "at": 166.844
+    },
+    "scrim": "top",
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 168.684
+  },
+  {
+   "id": "036_map",
+   "kind": "map",
+   "t": 168.684,
+   "props": {
+    "cams": [
+     {
+      "t": 168.804,
+      "lon": 35.5,
+      "lat": 32.5,
+      "zoom": 4.3
+     },
+     {
+      "t": 173.004,
+      "lon": 35.62,
+      "lat": 33.15,
+      "zoom": 7.2
+     }
+    ],
+    "labels": [
+     {
+      "text": "Tel Dan",
+      "lon": 35.652,
+      "lat": 33.249,
+      "inF": 168.804,
+      "kind": "capital"
+     },
+     {
+      "text": "Mount Hermon",
+      "lon": 35.86,
+      "lat": 33.42,
+      "inF": 171.744,
+      "kind": "city"
+     },
+     {
+      "text": "Sea of Galilee",
+      "lon": 35.45,
+      "lat": 32.82,
+      "inF": 168.804,
+      "kind": "water",
+      "size": 18,
+      "anchor": "end"
+     },
+     {
+      "text": "Damascus",
+      "lon": 36.29,
+      "lat": 33.51,
+      "inF": 169.664,
+      "kind": "city"
+     }
+    ],
+    "title": {
+     "title": "Tel Dan",
+     "sub": "The far north of Israel · at the foot of Mount Hermon",
+     "tag": "Modern site",
+     "inF": 168.804
+    },
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 172.884
+  },
+  {
+   "id": "037_photo",
+   "kind": "photo",
+   "t": 172.884,
+   "props": {
+    "asset": "teldan_gate",
+    "z": [
+     1.04,
+     1.12
+    ],
+    "label": {
+     "kicker": "Tel Dan",
+     "title": "The Israelite city gate",
+     "at": 173.924
+    },
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 176.224
+  },
+  {
+   "id": "038_plate",
+   "kind": "plate",
+   "t": 176.224,
+   "props": {
+    "id": "S09_teldan_gate",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "x": [
+     -120,
+     -170
+    ],
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 179.924
+  },
+  {
+   "id": "039_photo",
+   "kind": "photo",
+   "t": 179.924,
+   "props": {
+    "asset": "teldan_stele",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Black basalt",
+     "title": "Reused as building stone",
+     "at": 181.964
+    },
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 185.324
+  },
+  {
+   "id": "040_photo",
+   "kind": "photo",
+   "t": 185.324,
+   "props": {
+    "asset": "teldan_stele",
+    "pos": "70% 50%",
+    "z": [
+     1.4,
+     1.5
+    ],
+    "label": {
+     "kicker": "The following year",
+     "title": "Two more pieces",
+     "at": 185.444
+    },
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 187.664
+  },
+  {
+   "id": "041_plate",
+   "kind": "plate",
+   "t": 187.664,
+   "props": {
+    "id": "S10_aram_victory",
+    "z": [
+     1.04,
+     1.12
+    ],
+    "label": {
+     "kicker": "Aram-Damascus · 9th century BC",
+     "title": "A victory inscription",
+     "at": 189.344
+    },
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 190.464
+  },
+  {
+   "id": "042_kinetic",
+   "kind": "kinetic",
+   "t": 190.464,
+   "props": {
+    "word": "ARAMAIC",
+    "word_at": 191.164,
+    "post": "the language of Damascus",
+    "post_at": 192.024,
+    "bg": {
+     "photo": "teldan_stele"
+    },
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 193.724
+  },
+  {
+   "id": "043_kinetic",
+   "kind": "kinetic",
+   "t": 193.724,
+   "props": {
+    "pre": "most scholars attribute it to",
+    "word": "HAZAEL",
+    "word_at": 195.304,
+    "red": true,
+    "post": "our “son of a nobody”",
+    "post_at": 196.224,
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 197.644
+  },
+  {
+   "id": "044_letters",
+   "kind": "letters",
+   "t": 197.644,
+   "props": {
+    "letters": "𐤁𐤉𐤕𐤃𐤅𐤃",
+    "latin": "B Y T D W D",
+    "lettersAt": 199.044,
+    "latin_at": 201.204,
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 206.694
+  },
+  {
+   "id": "045_match",
+   "kind": "match",
+   "t": 206.694,
+   "props": {
+    "enemyWord": "BYTDWD",
+    "enemyScript": "𐤁𐤉𐤕𐤃𐤅𐤃",
+    "enemyNote": "Aramaic · typeset in the stele's own alphabet",
+    "enemyRef": "The enemy · Tel Dan Stele, line 9",
+    "enemyQuote": "“…king of the House of David.”",
+    "enemyHi": "David.”",
+    "bibleRef": "The Bible · 1 Kings 12:19 · KJV",
+    "bibleWord": "David",
+    "bibleText": "“So Israel rebelled against the house of David unto this day.”",
+    "hitAt": 206.814,
+    "rightAt": 208.344,
+    "threadAt": 210.064,
+    "stampAt": 211.404,
+    "stampText": "SAME DYNASTY",
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 211.904
+  },
+  {
+   "id": "046_kinetic",
+   "kind": "kinetic",
+   "t": 211.904,
+   "props": {
+    "pre": "some scholars argued David was",
+    "word": "A LEGEND?",
+    "word_at": 212.964,
+    "post": "a later invention, like King Arthur",
+    "post_at": 213.844,
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 216.104
+  },
+  {
+   "id": "047_kinetic",
+   "kind": "kinetic",
+   "t": 216.104,
+   "props": {
+    "pre": "an enemy king, roughly",
+    "word": "150 YEARS",
+    "word_at": 218.492,
+    "post": "after David's time",
+    "post_at": 219.624,
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 220.864
+  },
+  {
+   "id": "048_map",
+   "kind": "map",
+   "t": 220.864,
+   "props": {
+    "cams": [
+     {
+      "t": 220.984,
+      "lon": 35.4,
+      "lat": 32.2,
+      "zoom": 4.4
+     },
+     {
+      "t": 223.904,
+      "lon": 35.2,
+      "lat": 31.7,
+      "zoom": 5.4
+     }
+    ],
+    "regions": [
+     {
+      "region": "israel",
+      "role": "secondary",
+      "inF": 220.984
+     },
+     {
+      "region": "judah",
+      "role": "primary",
+      "inF": 221.484
+     }
+    ],
+    "labels": [
+     {
+      "text": "“House\nof David”",
+      "lon": 35.05,
+      "lat": 31.35,
+      "inF": 222.224,
+      "size": 34
+     },
+     {
+      "text": "Jerusalem",
+      "lon": 35.23,
+      "lat": 31.78,
+      "inF": 221.484,
+      "kind": "capital"
+     }
+    ],
+    "title": {
+     "title": "“The House of David”",
+     "sub": "An enemy king's name for the kingdom of Judah",
+     "inF": 222.224
+    },
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 223.784
+  },
+  {
+   "id": "049_photo",
+   "kind": "photo",
+   "t": 223.784,
+   "props": {
+    "asset": "teldan_stele",
+    "z": [
+     1.2,
+     1.32
+    ],
+    "label": {
+     "kicker": "Outside the Bible",
+     "title": "The earliest widely accepted reference to David",
+     "at": 224.364
+    },
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 228.504
+  },
+  {
+   "id": "050_kinetic",
+   "kind": "kinetic",
+   "t": 228.504,
+   "props": {
+    "word": "HERE'S A PROBLEM",
+    "word_at": 228.984,
+    "post": "and I promised I'd be honest",
+    "post_at": 230.144,
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 231.724
+  },
+  {
+   "id": "051_equote",
+   "kind": "equote",
+   "t": 231.724,
+   "props": {
+    "label": "Tel Dan Stele · translation",
+    "text": "“I killed Jehoram son of Ahab, king of Israel… and I killed Ahaziah son of Jehoram, king of the House of David.”",
+    "m0": 473.794,
+    "m1": 482.474,
+    "hi": [
+     "Jehoram",
+     "Ahaziah"
+    ],
+    "bg": {
+     "photo": "teldan_stele"
+    },
+    "toks": [
+     234.324,
+     234.324,
+     234.684,
+     235.404,
+     235.664,
+     235.844,
+     236.684,
+     236.784,
+     237.004,
+     238.024,
+     238.064,
+     238.304,
+     238.914,
+     239.244,
+     239.624,
+     239.804,
+     240.704,
+     240.844,
+     241.184,
+     241.324,
+     241.584,
+     241.904
+    ],
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 237.304
+  },
+  {
+   "id": "051_equoteb",
+   "kind": "equote",
+   "t": 237.304,
+   "props": {
+    "label": "Tel Dan Stele · translation",
+    "text": "“I killed Jehoram son of Ahab, king of Israel… and I killed Ahaziah son of Jehoram, king of the House of David.”",
+    "m0": 473.794,
+    "m1": 482.474,
+    "hi": [
+     "Jehoram",
+     "Ahaziah"
+    ],
+    "bg": {
+     "photo": "teldan_stele"
+    },
+    "toks": [
+     234.324,
+     234.324,
+     234.684,
+     235.404,
+     235.664,
+     235.844,
+     236.684,
+     236.784,
+     237.004,
+     238.024,
+     238.064,
+     238.304,
+     238.914,
+     239.244,
+     239.624,
+     239.804,
+     240.704,
+     240.844,
+     241.184,
+     241.324,
+     241.584,
+     241.904
+    ],
+    "backdrop": "img/teldan_stele.jpg",
+    "second": true
+   },
+   "end": 242.884
+  },
+  {
+   "id": "052_list",
+   "kind": "list",
+   "t": 242.884,
+   "props": {
+    "world": "teal",
+    "kicker": "To be fair",
+    "items": [
+     {
+      "text": "Some of the names are broken and restored by scholars",
+      "mark": "q",
+      "at": 243.964
+     },
+     {
+      "text": "If read right, Hazael takes credit for killing both kings",
+      "mark": "dot",
+      "at": 248.184
+     }
+    ],
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 250.524
+  },
+  {
+   "id": "053_sverse",
+   "kind": "sverse",
+   "t": 250.524,
+   "props": {
+    "ref": "The Bible · 2 Kings 9:24 · KJV",
+    "static": true,
+    "big": "Jehu",
+    "text": "“And Jehu drew a bow with his full strength, and smote Jehoram between his arms, and the arrow went out at his heart, and he sunk down in his chariot.”",
+    "hi": [
+     "Jehu"
+    ],
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 255.364
+  },
+  {
+   "id": "054_compare",
+   "kind": "compare",
+   "t": 255.364,
+   "props": {
+    "title": "One victory, two claimants",
+    "left": {
+     "label": "The enemy · Tel Dan Stele",
+     "text": "Hazael: “I killed them both”"
+    },
+    "right": {
+     "label": "The Bible · 2 Kings 9",
+     "text": "Jehu killed them both"
+    },
+    "right_at": 257.204,
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 257.084
+  },
+  {
+   "id": "055_list",
+   "kind": "list",
+   "t": 257.084,
+   "props": {
+    "world": "paper",
+    "kicker": "Two explanations",
+    "items": [
+     {
+      "text": "Jehu as Hazael's ally — so Hazael claimed the win",
+      "mark": "dot",
+      "at": 258.544
+     },
+     {
+      "text": "Others: simply royal propaganda",
+      "mark": "dot",
+      "at": 266.484
+     }
+    ],
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 262.414
+  },
+  {
+   "id": "055_listb",
+   "kind": "list",
+   "t": 262.414,
+   "props": {
+    "world": "paper",
+    "kicker": "Two explanations",
+    "items": [
+     {
+      "text": "Jehu as Hazael's ally — so Hazael claimed the win",
+      "mark": "dot",
+      "at": 258.544
+     },
+     {
+      "text": "Others: simply royal propaganda",
+      "mark": "dot",
+      "at": 266.484
+     }
+    ],
+    "backdrop": "img/teldan_stele.jpg",
+    "second": true
+   },
+   "end": 267.744
+  },
+  {
+   "id": "056_kinetic",
+   "kind": "kinetic",
+   "t": 267.744,
+   "props": {
+    "pre": "an enemy king named",
+    "word": "THE HOUSE OF DAVID",
+    "word_at": 269.344,
+    "post": "and disagreed with the Bible on one detail",
+    "post_at": 270.664,
+    "bg": {
+     "photo": "teldan_stele"
+    },
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 274.044
+  },
+  {
+   "id": "057_meter",
+   "kind": "meter",
+   "t": 274.044,
+   "props": {
+    "items": [
+     {
+      "rating": "yellow",
+      "label": "The Tel Dan Stele",
+      "at": 274.964
+     }
+    ],
+    "backdrop": "img/teldan_stele.jpg"
+   },
+   "end": 275.694
+  },
+  {
+   "id": "058_card",
+   "kind": "card",
+   "t": 275.694,
+   "props": {
+    "num": "Chapter four",
+    "backdrop": "img/v2/lino/siloam_1884.png",
+    "act": "Act II — Assyria at the gates",
+    "title": "Hezekiah's Tunnel\n& the King's Seal",
+    "sub": "Jerusalem · 701 BC",
+    "plate": "S11_jerusalem_701bc"
+   },
+   "end": 278.824
+  },
+  {
+   "id": "059_map",
+   "kind": "map",
+   "t": 278.824,
+   "props": {
+    "cams": [
+     {
+      "t": 278.944,
+      "lon": 40.6,
+      "lat": 34.6,
+      "zoom": 1.9
+     },
+     {
+      "t": 283.684,
+      "lon": 37.6,
+      "lat": 33.2,
+      "zoom": 2.5
+     }
+    ],
+    "regions": [
+     {
+      "region": "assyria",
+      "role": "primary",
+      "inF": 280.524
+     },
+     {
+      "region": "judah",
+      "role": "secondary",
+      "inF": 282.464
+     }
+    ],
+    "labels": [
+     {
+      "text": "Nineveh",
+      "lon": 43.15,
+      "lat": 36.36,
+      "inF": 280.524,
+      "kind": "capital"
+     },
+     {
+      "text": "Jerusalem",
+      "lon": 35.23,
+      "lat": 31.78,
+      "inF": 282.464,
+      "kind": "capital"
+     }
+    ],
+    "routes": [
+     {
+      "pts": [
+       [
+        43.15,
+        36.36
+       ],
+       [
+        38.6,
+        35.8
+       ],
+       [
+        36.4,
+        33.6
+       ],
+       [
+        35.23,
+        31.78
+       ]
+      ],
+      "inF": 280.524,
+      "dur": 2.4,
+      "bend": 0.06
+     }
+    ],
+    "title": {
+     "title": "Assyria returns",
+     "sub": "701 BC · this time for Jerusalem",
+     "inF": 280.524
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 283.564
+  },
+  {
+   "id": "060_sverse",
+   "kind": "sverse",
+   "t": 283.564,
+   "props": {
+    "ref": "The Bible · 2 Kings 18:13 · KJV",
+    "text": "“Now in the fourteenth year of king Hezekiah did Sennacherib king of Assyria come up against all the fenced cities of Judah, and took them.”",
+    "m0": 522.714,
+    "m1": 531.534,
+    "hi": [
+     "Hezekiah",
+     "Sennacherib"
+    ],
+    "cut": {
+     "plate": "S11_jerusalem_701bc",
+     "pos": "50% 40%"
+    },
+    "toks": [
+     286.244,
+     286.444,
+     286.644,
+     287.084,
+     287.384,
+     287.524,
+     287.804,
+     287.984,
+     289.004,
+     289.504,
+     289.864,
+     290.024,
+     290.224,
+     290.764,
+     291.084,
+     291.264,
+     291.624,
+     292.044,
+     292.204,
+     292.504,
+     292.844,
+     293.124,
+     293.364,
+     294.004,
+     294.224
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 289.254
+  },
+  {
+   "id": "060_sverseb",
+   "kind": "sverse",
+   "t": 289.254,
+   "props": {
+    "ref": "The Bible · 2 Kings 18:13 · KJV",
+    "text": "“Now in the fourteenth year of king Hezekiah did Sennacherib king of Assyria come up against all the fenced cities of Judah, and took them.”",
+    "m0": 522.714,
+    "m1": 531.534,
+    "hi": [
+     "Hezekiah",
+     "Sennacherib"
+    ],
+    "cut": {
+     "plate": "S11_jerusalem_701bc",
+     "pos": "50% 40%"
+    },
+    "toks": [
+     286.244,
+     286.444,
+     286.644,
+     287.084,
+     287.384,
+     287.524,
+     287.804,
+     287.984,
+     289.004,
+     289.504,
+     289.864,
+     290.024,
+     290.224,
+     290.764,
+     291.084,
+     291.264,
+     291.624,
+     292.044,
+     292.204,
+     292.504,
+     292.844,
+     293.124,
+     293.364,
+     294.004,
+     294.224
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png",
+    "second": true
+   },
+   "end": 294.944
+  },
+  {
+   "id": "061_plate",
+   "kind": "plate",
+   "t": 294.944,
+   "props": {
+    "id": "S11_jerusalem_701bc",
+    "z": [
+     1.04,
+     1.12
+    ],
+    "label": {
+     "kicker": "Jerusalem · 701 BC",
+     "title": "Hezekiah knew they were coming",
+     "at": 296.744
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 298.244
+  },
+  {
+   "id": "062_kinetic",
+   "kind": "kinetic",
+   "t": 298.244,
+   "props": {
+    "word": "A DEADLY WEAKNESS",
+    "word_at": 299.564,
+    "bg": {
+     "plate": "S11_jerusalem_701bc"
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 300.884
+  },
+  {
+   "id": "063_photo",
+   "kind": "photo",
+   "t": 300.884,
+   "props": {
+    "asset": "gihon",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "City of David",
+     "title": "The Gihon Spring",
+     "at": 302.504
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 303.544
+  },
+  {
+   "id": "064_plate",
+   "kind": "plate",
+   "t": 303.544,
+   "props": {
+    "id": "S11_jerusalem_701bc",
+    "z": [
+     1.55,
+     1.7
+    ],
+    "y": [
+     -150,
+     -200
+    ],
+    "label": {
+     "title": "Outside the strongest walls",
+     "at": 303.904
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 306.184
+  },
+  {
+   "id": "065_kinetic",
+   "kind": "kinetic",
+   "t": 306.184,
+   "props": {
+    "pre": "in a long siege, the city would",
+    "word": "DIE OF THIRST",
+    "word_at": 308.204,
+    "break_at": "end",
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 309.644
+  },
+  {
+   "id": "066_kinetic",
+   "kind": "kinetic",
+   "t": 309.644,
+   "props": {
+    "pre": "so Hezekiah did",
+    "word": "SOMETHING INCREDIBLE",
+    "word_at": 310.744,
+    "bg": {
+     "plate": "S12_tunnel_breakthrough"
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 312.284
+  },
+  {
+   "id": "067_sverse",
+   "kind": "sverse",
+   "t": 312.284,
+   "props": {
+    "ref": "The Bible · 2 Chronicles 32:30 · KJV",
+    "text": "“…stopped the upper watercourse of Gihon, and brought it straight down to the west side of the city of David.”",
+    "m0": 551.934,
+    "m1": 558.394,
+    "hi": [
+     "Gihon,"
+    ],
+    "toks": [
+     315.564,
+     315.884,
+     316.224,
+     316.814,
+     317.104,
+     317.344,
+     317.724,
+     318.244,
+     318.444,
+     318.664,
+     318.984,
+     319.384,
+     319.584,
+     319.744,
+     319.924,
+     320.324,
+     320.544,
+     320.684,
+     320.884,
+     321.104
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 317.044
+  },
+  {
+   "id": "067_sverseb",
+   "kind": "sverse",
+   "t": 317.044,
+   "props": {
+    "ref": "The Bible · 2 Chronicles 32:30 · KJV",
+    "text": "“…stopped the upper watercourse of Gihon, and brought it straight down to the west side of the city of David.”",
+    "m0": 551.934,
+    "m1": 558.394,
+    "hi": [
+     "Gihon,"
+    ],
+    "toks": [
+     315.564,
+     315.884,
+     316.224,
+     316.814,
+     317.104,
+     317.344,
+     317.724,
+     318.244,
+     318.444,
+     318.664,
+     318.984,
+     319.384,
+     319.584,
+     319.744,
+     319.924,
+     320.324,
+     320.544,
+     320.684,
+     320.884,
+     321.104
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png",
+    "second": true
+   },
+   "end": 321.804
+  },
+  {
+   "id": "068_plate",
+   "kind": "plate",
+   "t": 321.804,
+   "props": {
+    "id": "S12_tunnel_breakthrough",
+    "z": [
+     1.05,
+     1.14
+    ],
+    "shake": 1.5,
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 324.524
+  },
+  {
+   "id": "069_photo",
+   "kind": "photo",
+   "t": 324.524,
+   "props": {
+    "asset": "tunnel",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Hezekiah's Tunnel",
+     "title": "It still exists",
+     "at": 325.284
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 326.404
+  },
+  {
+   "id": "070_spage",
+   "kind": "spage",
+   "t": 326.404,
+   "props": {
+    "img": "img/v2/engravings/E_siloam_tunnel_1884.png",
+    "caption": "The tunnel's route · Survey of Western Palestine, 1884 · Warren & Conder · public domain",
+    "big": "≈ 533 m",
+    "big_at": 326.744,
+    "sub": "curving like a snake",
+    "sub_at": 329.204,
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 331.444
+  },
+  {
+   "id": "071_photo",
+   "kind": "photo",
+   "t": 331.444,
+   "props": {
+    "asset": "tunnel",
+    "pos": "50% 60%",
+    "z": [
+     1.3,
+     1.48
+    ],
+    "label": {
+     "title": "Spring water up to your knees",
+     "at": 334.004
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 334.684
+  },
+  {
+   "id": "072_plate",
+   "kind": "plate",
+   "t": 334.684,
+   "props": {
+    "id": "S13_siloam_1880",
+    "z": [
+     1.1,
+     1.03
+    ],
+    "big": {
+     "text": "1880",
+     "at": 335.804
+    },
+    "scrim": "top",
+    "lantern": true,
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 339.484
+  },
+  {
+   "id": "073_photo",
+   "kind": "photo",
+   "t": 339.484,
+   "props": {
+    "asset": "siloam_inscr",
+    "z": [
+     1.04,
+     1.12
+    ],
+    "tag": "Replica",
+    "label": {
+     "kicker": "Judah's voice · Jerusalem",
+     "title": "The Siloam Inscription",
+     "sub": "replica · the original is in Istanbul",
+     "at": 340.084
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 342.184
+  },
+  {
+   "id": "074_plate",
+   "kind": "plate",
+   "t": 342.184,
+   "props": {
+    "id": "S12_tunnel_breakthrough",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "x": [
+     60,
+     20
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 348.604
+  },
+  {
+   "id": "075_sverse",
+   "kind": "sverse",
+   "t": 348.604,
+   "props": {
+    "ref": "Judah's voice · Siloam Inscription · translation",
+    "text": "“…while there were still three cubits to cut, the voice of a man was heard, calling to his fellow…",
+    "m0": 585.194,
+    "m1": 592.814,
+    "cut": {
+     "photo": "siloam_inscr"
+    },
+    "tag": "Replica",
+    "toks": [
+     348.724,
+     349.084,
+     349.304,
+     349.444,
+     349.824,
+     350.324,
+     350.824,
+     351.044,
+     351.924,
+     352.224,
+     352.524,
+     352.784,
+     352.964,
+     353.164,
+     353.364,
+     354.304,
+     354.484,
+     354.744,
+     354.944
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 356.224
+  },
+  {
+   "id": "076_sverse",
+   "kind": "sverse",
+   "t": 356.224,
+   "props": {
+    "ref": "Judah's voice · Siloam Inscription · translation",
+    "text": "And on the day of the breakthrough, the stonecutters struck, each toward his fellow, axe against axe, and the water flowed from the spring to the pool, twelve hundred cubits.”",
+    "m0": 592.814,
+    "m1": 606.034,
+    "hi": [
+     "axe"
+    ],
+    "cut": {
+     "plate": "S12_tunnel_breakthrough",
+     "pos": "50% 40%"
+    },
+    "toks": [
+     356.344,
+     356.544,
+     356.684,
+     356.824,
+     357.024,
+     357.184,
+     357.324,
+     358.284,
+     358.344,
+     359.084,
+     360.104,
+     360.384,
+     360.784,
+     361.044,
+     362.004,
+     362.124,
+     362.604,
+     363.664,
+     364.224,
+     364.324,
+     364.664,
+     365.044,
+     365.404,
+     365.544,
+     365.844,
+     366.084,
+     366.224,
+     366.918,
+     367.311,
+     367.704
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 362.834
+  },
+  {
+   "id": "076_sverseb",
+   "kind": "sverse",
+   "t": 362.834,
+   "props": {
+    "ref": "Judah's voice · Siloam Inscription · translation",
+    "text": "And on the day of the breakthrough, the stonecutters struck, each toward his fellow, axe against axe, and the water flowed from the spring to the pool, twelve hundred cubits.”",
+    "m0": 592.814,
+    "m1": 606.034,
+    "hi": [
+     "axe"
+    ],
+    "cut": {
+     "plate": "S12_tunnel_breakthrough",
+     "pos": "50% 40%"
+    },
+    "toks": [
+     356.344,
+     356.544,
+     356.684,
+     356.824,
+     357.024,
+     357.184,
+     357.324,
+     358.284,
+     358.344,
+     359.084,
+     360.104,
+     360.384,
+     360.784,
+     361.044,
+     362.004,
+     362.124,
+     362.604,
+     363.664,
+     364.224,
+     364.324,
+     364.664,
+     365.044,
+     365.404,
+     365.544,
+     365.844,
+     366.084,
+     366.224,
+     366.918,
+     367.311,
+     367.704
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png",
+    "second": true
+   },
+   "end": 369.444
+  },
+  {
+   "id": "077_stitle",
+   "kind": "stitle",
+   "t": 369.444,
+   "props": {
+    "kicker": "Judah's own voice",
+    "big": "Not an enemy record",
+    "sub": "the pride of the workmen who did it",
+    "sub_at": 373.804,
+    "ink": true,
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 375.984
+  },
+  {
+   "id": "078_list",
+   "kind": "list",
+   "t": 375.984,
+   "props": {
+    "world": "paper",
+    "kicker": "To be fair",
+    "items": [
+     {
+      "text": "The inscription never names Hezekiah",
+      "mark": "q",
+      "at": 377.504
+     },
+     {
+      "text": "Radiocarbon: c. 700 BC — right in Hezekiah's reign",
+      "mark": "check",
+      "at": 379.684
+     }
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 381.239
+  },
+  {
+   "id": "078_listb",
+   "kind": "list",
+   "t": 381.239,
+   "props": {
+    "world": "paper",
+    "kicker": "To be fair",
+    "items": [
+     {
+      "text": "The inscription never names Hezekiah",
+      "mark": "q",
+      "at": 377.504
+     },
+     {
+      "text": "Radiocarbon: c. 700 BC — right in Hezekiah's reign",
+      "mark": "check",
+      "at": 379.684
+     }
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png",
+    "second": true
+   },
+   "end": 386.494
+  },
+  {
+   "id": "079_kinetic",
+   "kind": "kinetic",
+   "t": 386.494,
+   "props": {
+    "word": "2015",
+    "word_at": 386.974,
+    "post": "Hezekiah himself turned up",
+    "post_at": 388.394,
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 390.574
+  },
+  {
+   "id": "080_plate",
+   "kind": "plate",
+   "t": 390.574,
+   "props": {
+    "id": "S14_sifting_seal",
+    "z": [
+     1.06,
+     1.16
+    ],
+    "label": {
+     "kicker": "Jerusalem",
+     "title": "Sifting an ancient rubbish dump",
+     "at": 392.654
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 396.294
+  },
+  {
+   "id": "081_seal",
+   "kind": "seal",
+   "t": 396.294,
+   "props": {
+    "inAt": 397.494,
+    "readAt": 399.814,
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 401.434
+  },
+  {
+   "id": "082_sealmatch",
+   "kind": "sealmatch",
+   "t": 401.434,
+   "props": {
+    "hitAt": 402.754,
+    "threadAt": 405.374,
+    "stampAt": 408.634,
+    "stampText": "SAME KING",
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 410.014
+  },
+  {
+   "id": "083_photo",
+   "kind": "photo",
+   "t": 410.014,
+   "props": {
+    "asset": "bulla_yehozarah",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Judah's voice · Jerusalem",
+     "title": "A real bulla from Hezekiah's court",
+     "sub": "“Yehozarah, servant of Hezekiah” · 8th century BC",
+     "at": 410.134
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 412.214
+  },
+  {
+   "id": "084_meter",
+   "kind": "meter",
+   "t": 412.214,
+   "props": {
+    "items": [
+     {
+      "rating": "green",
+      "label": "Hezekiah's seal",
+      "at": 414.554
+     },
+     {
+      "rating": "yellow",
+      "label": "The tunnel's link to Hezekiah — by dating, not the inscription",
+      "at": 415.314
+     }
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 420.634
+  },
+  {
+   "id": "085_plate",
+   "kind": "plate",
+   "t": 420.634,
+   "props": {
+    "id": "S11_jerusalem_701bc",
+    "z": [
+     1.25,
+     1.12
+    ],
+    "big": {
+     "text": "HEZEKIAH WAS READY",
+     "at": 420.754,
+     "size": 120
+    },
+    "scrim": "top",
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 422.774
+  },
+  {
+   "id": "086_map",
+   "kind": "map",
+   "t": 422.774,
+   "props": {
+    "cams": [
+     {
+      "t": 422.894,
+      "lon": 35.6,
+      "lat": 32.3,
+      "zoom": 3.6
+     },
+     {
+      "t": 429.354,
+      "lon": 35.1,
+      "lat": 31.7,
+      "zoom": 5.6
+     }
+    ],
+    "regions": [
+     {
+      "region": "judah",
+      "role": "secondary",
+      "inF": 422.894
+     }
+    ],
+    "labels": [
+     {
+      "text": "Jerusalem",
+      "lon": 35.23,
+      "lat": 31.78,
+      "inF": 422.894,
+      "kind": "capital"
+     },
+     {
+      "text": "Lachish",
+      "lon": 34.85,
+      "lat": 31.56,
+      "inF": 425.014,
+      "kind": "city",
+      "anchor": "end"
+     },
+     {
+      "text": "Azekah",
+      "lon": 34.94,
+      "lat": 31.7,
+      "inF": 425.014,
+      "kind": "city",
+      "anchor": "end"
+     }
+    ],
+    "routes": [
+     {
+      "pts": [
+       [
+        36.4,
+        33.8
+       ],
+       [
+        35.2,
+        32.6
+       ],
+       [
+        34.85,
+        31.62
+       ]
+      ],
+      "inF": 424.094,
+      "dur": 1.6,
+      "bend": 0.1
+     }
+    ],
+    "title": {
+     "title": "The cities around Jerusalem",
+     "sub": "701 BC",
+     "inF": 425.014
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
+   },
+   "end": 426.104
+  },
+  {
+   "id": "087_card",
+   "kind": "card",
+   "t": 426.104,
+   "props": {
+    "num": "Chapter five",
+    "backdrop": "img/v2/lino/M0004432.png",
+    "title": "The Lachish Reliefs",
+    "sub": "Nineveh · c. 700 BC",
+    "lino": "img/v2/lino/M0004432.png",
+    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0"
+   },
+   "end": 429.234
+  },
+  {
+   "id": "088_map",
+   "kind": "map",
+   "t": 429.234,
+   "props": {
+    "cams": [
+     {
+      "t": 429.354,
+      "lon": 35.3,
+      "lat": 31.9,
+      "zoom": 4.6
+     },
+     {
+      "t": 435.561,
+      "lon": 34.95,
+      "lat": 31.6,
+      "zoom": 6.4
+     }
+    ],
+    "regions": [
+     {
+      "region": "judah",
+      "role": "secondary",
+      "inF": 429.354
+     }
+    ],
+    "labels": [
+     {
+      "text": "Lachish",
+      "lon": 34.85,
+      "lat": 31.56,
+      "inF": 434.848,
+      "kind": "capital",
+      "anchor": "end",
+      "sub": "Judah's second city"
+     },
+     {
+      "text": "Jerusalem",
+      "lon": 35.23,
+      "lat": 31.78,
+      "inF": 429.354,
+      "kind": "capital"
+     }
+    ],
+    "routes": [
+     {
+      "pts": [
+       [
+        35.4,
+        32.8
+       ],
+       [
+        34.9,
+        32.2
+       ],
+       [
+        34.86,
+        31.62
+       ]
+      ],
+      "inF": 430.694,
+      "dur": 1.4,
+      "bend": 0.12
+     }
+    ],
+    "title": {
+     "title": "Lachish",
+     "sub": "Judah's second most important city",
+     "inF": 432.254
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 435.441
+  },
+  {
+   "id": "089_sverse",
+   "kind": "sverse",
+   "t": 435.441,
+   "props": {
+    "ref": "The Bible · 2 Chronicles 32:9 · KJV",
+    "text": "“…he himself laid siege against Lachish, and all his power with him.”",
+    "m0": 671.104,
+    "m1": 675.764,
+    "hi": [
+     "Lachish,"
+    ],
+    "cut": {
+     "plate": "S15_lachish_siege",
+     "pos": "55% 40%"
+    },
+    "toks": [
+     437.634,
+     438.314,
+     438.794,
+     439.154,
+     439.494,
+     440.064,
+     440.354,
+     440.674,
+     441.034,
+     441.294,
+     441.594,
+     441.914
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 442.174
+  },
+  {
+   "id": "090_lino",
+   "kind": "lino",
+   "t": 442.174,
+   "props": {
+    "img": "img/v2/lino/assyrian_palaces.png",
+    "label": {
+     "kicker": "Nineveh · 1840s",
+     "title": "The same explorer, Layard",
+     "sub": "digging Sennacherib's palace",
+     "at": 445.394
+    },
+    "tag": "Assyrian palaces, from Layard's “Monuments of Nineveh” (1853) · public domain",
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 448.834
+  },
+  {
+   "id": "091_plate",
+   "kind": "plate",
+   "t": 448.834,
+   "props": {
+    "id": "S17_nineveh_room",
+    "z": [
+     1.04,
+     1.2
+    ],
+    "label": {
+     "kicker": "Nineveh · c. 690 BC",
+     "title": "One room, covered end to end",
+     "at": 451.014
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 454.174
+  },
+  {
+   "id": "092_lino",
+   "kind": "lino",
+   "t": 454.174,
+   "props": {
+    "img": "img/v2/lino/M0004432.png",
+    "z": [
+     1.1,
+     1.2
+    ],
+    "x": [
+     80,
+     -60
+    ],
+    "label": {
+     "title": "The story of a single siege",
+     "at": 455.314
+    },
+    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0",
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 456.774
+  },
+  {
+   "id": "093_slams",
+   "kind": "slams",
+   "t": 456.774,
+   "props": {
+    "words": [
+     [
+      "Not Babylon.",
+      456.894
+     ],
+     [
+      "Not Egypt.",
+      457.994
+     ],
+     [
+      "LACHISH.",
+      459.344
+     ]
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 461.001
+  },
+  {
+   "id": "094_photo",
+   "kind": "photo",
+   "t": 461.001,
+   "props": {
+    "asset": "lachish_relief_a",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "British Museum",
+     "title": "≈ 12 m of carved panels",
+     "sub": "shown today in a gallery of roughly the same size",
+     "at": 461.121
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 467.234
+  },
+  {
+   "id": "095_lino",
+   "kind": "lino",
+   "t": 467.234,
+   "props": {
+    "img": "img/v2/lino/M0004432.png",
+    "z": [
+     1.5,
+     1.7
+    ],
+    "x": [
+     300,
+     120
+    ],
+    "label": {
+     "title": "A movie in stone",
+     "at": 468.114
+    },
+    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0",
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 470.094
+  },
+  {
+   "id": "096_plate",
+   "kind": "plate",
+   "t": 470.094,
+   "props": {
+    "id": "S15_lachish_siege",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "shake": 1.2,
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 472.674
+  },
+  {
+   "id": "097_photo",
+   "kind": "photo",
+   "t": 472.674,
+   "props": {
+    "asset": "lachish_relief_a",
+    "pos": "30% 55%",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "label": {
+     "title": "Battering rams at the gate",
+     "at": 472.794
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 474.614
+  },
+  {
+   "id": "098_plate",
+   "kind": "plate",
+   "t": 474.614,
+   "props": {
+    "id": "S15_lachish_siege",
+    "z": [
+     1.6,
+     1.75
+    ],
+    "y": [
+     -110,
+     -150
+    ],
+    "x": [
+     -120,
+     -160
+    ],
+    "fire": true,
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 478.174
+  },
+  {
+   "id": "099_lino",
+   "kind": "lino",
+   "t": 478.174,
+   "props": {
+    "img": "img/v2/lino/M0004432.png",
+    "z": [
+     2.3,
+     2.45
+    ],
+    "x": [
+     520,
+     470
+    ],
+    "y": [
+     -60,
+     -80
+    ],
+    "label": {
+     "title": "Water on the ram, so it won't catch fire",
+     "at": 480.234
+    },
+    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0",
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 483.894
+  },
+  {
+   "id": "100_kinetic",
+   "kind": "kinetic",
+   "t": 483.894,
+   "props": {
+    "word": "THE CITY FALLS",
+    "word_at": 484.194,
+    "break_at": "end",
+    "bg": {
+     "plate": "S15_lachish_siege"
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 486.074
+  },
+  {
+   "id": "101_plate",
+   "kind": "plate",
+   "t": 486.074,
+   "props": {
+    "id": "S16_lachish_exile",
+    "z": [
+     1.04,
+     1.12
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 488.714
+  },
+  {
+   "id": "102_lino",
+   "kind": "lino",
+   "t": 488.714,
+   "props": {
+    "img": "img/v2/lino/lachish_prisoners.png",
+    "z": [
+     1.05,
+     1.15
+    ],
+    "x": [
+     60,
+     -60
+    ],
+    "label": {
+     "title": "Led out of Lachish",
+     "at": 488.834
+    },
+    "tag": "after Layard, “Monuments of Nineveh” pl. 23 (Vigouroux, 1895) · public domain",
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 490.454
+  },
+  {
+   "id": "103_plate",
+   "kind": "plate",
+   "t": 490.454,
+   "props": {
+    "id": "S16_lachish_exile",
+    "z": [
+     1.5,
+     1.62
+    ],
+    "x": [
+     -160,
+     -200
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 493.534
+  },
+  {
+   "id": "104_lino",
+   "kind": "lino",
+   "t": 493.534,
+   "props": {
+    "img": "img/v2/lino/M0004431.png",
+    "z": [
+     1.7,
+     1.85
+    ],
+    "x": [
+     -330,
+     -380
+    ],
+    "y": [
+     60,
+     40
+    ],
+    "label": {
+     "kicker": "At the end",
+     "title": "The emperor on his throne",
+     "at": 495.874
+    },
+    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0",
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 496.954
+  },
+  {
+   "id": "105_equote",
+   "kind": "equote",
+   "t": 496.954,
+   "props": {
+    "label": "Lachish Reliefs · the caption · translation",
+    "text": "“Sennacherib, king of the world, king of Assyria, sat upon his throne, and the spoil of Lachish passed before him.”",
+    "m0": 732.614,
+    "m1": 741.744,
+    "hi": [
+     "Sennacherib,",
+     "Lachish"
+    ],
+    "bg": {
+     "lino": "img/v2/lino/lachish_caption.png"
+    },
+    "toks": [
+     499.144,
+     500.174,
+     500.414,
+     500.694,
+     500.834,
+     501.794,
+     501.894,
+     502.254,
+     503.254,
+     503.574,
+     503.854,
+     504.094,
+     504.494,
+     505.154,
+     505.334,
+     505.654,
+     506.144,
+     506.334,
+     506.794,
+     507.254
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 502.554
+  },
+  {
+   "id": "105_equoteb",
+   "kind": "equote",
+   "t": 502.554,
+   "props": {
+    "label": "Lachish Reliefs · the caption · translation",
+    "text": "“Sennacherib, king of the world, king of Assyria, sat upon his throne, and the spoil of Lachish passed before him.”",
+    "m0": 732.614,
+    "m1": 741.744,
+    "hi": [
+     "Sennacherib,",
+     "Lachish"
+    ],
+    "bg": {
+     "lino": "img/v2/lino/lachish_caption.png"
+    },
+    "toks": [
+     499.144,
+     500.174,
+     500.414,
+     500.694,
+     500.834,
+     501.794,
+     501.894,
+     502.254,
+     503.254,
+     503.574,
+     503.854,
+     504.094,
+     504.494,
+     505.154,
+     505.334,
+     505.654,
+     506.144,
+     506.334,
+     506.794,
+     507.254
+    ],
+    "backdrop": "img/v2/lino/M0004432.png",
+    "second": true
+   },
+   "end": 508.154
+  },
+  {
+   "id": "106_kinetic",
+   "kind": "kinetic",
+   "t": 508.154,
+   "props": {
+    "word": "CHILLING",
+    "word_at": 509.274,
+    "bg": {
+     "photo": "lachish_ramp"
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 510.294
+  },
+  {
+   "id": "107_photo",
+   "kind": "photo",
+   "t": 510.294,
+   "props": {
+    "asset": "lachish_ramp",
+    "raw": true,
+    "z": [
+     1.04,
+     1.12
+    ],
+    "label": {
+     "kicker": "Tel Lachish today",
+     "title": "The city itself",
+     "at": 512.124
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 512.954
+  },
+  {
+   "id": "108_photo",
+   "kind": "photo",
+   "t": 512.954,
+   "props": {
+    "asset": "lachish_ramp",
+    "raw": true,
+    "pos": "60% 60%",
+    "z": [
+     1.3,
+     1.45
+    ],
+    "label": {
+     "title": "The Assyrian siege ramp — still there",
+     "at": 515.194
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 516.034
+  },
+  {
+   "id": "109_list",
+   "kind": "list",
+   "t": 516.034,
+   "props": {
+    "world": "teal",
+    "kicker": "On the ground at Lachish",
+    "items": [
+     {
+      "text": "The Assyrian siege ramp",
+      "mark": "check",
+      "at": 516.154
+     },
+     {
+      "text": "A counter-ramp the defenders built",
+      "mark": "check",
+      "at": 520.294
+     },
+     {
+      "text": "Hundreds of arrowheads and sling stones",
+      "mark": "check",
+      "at": 524.774
+     }
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 521.614
+  },
+  {
+   "id": "109_listb",
+   "kind": "list",
+   "t": 521.614,
+   "props": {
+    "world": "teal",
+    "kicker": "On the ground at Lachish",
+    "items": [
+     {
+      "text": "The Assyrian siege ramp",
+      "mark": "check",
+      "at": 516.154
+     },
+     {
+      "text": "A counter-ramp the defenders built",
+      "mark": "check",
+      "at": 520.294
+     },
+     {
+      "text": "Hundreds of arrowheads and sling stones",
+      "mark": "check",
+      "at": 524.774
+     }
+    ],
+    "backdrop": "img/v2/lino/M0004432.png",
+    "second": true
+   },
+   "end": 527.194
+  },
+  {
+   "id": "110_split",
+   "kind": "split",
+   "t": 527.194,
+   "props": {
+    "left": {
+     "lino": "img/v2/lino/M0004432.png",
+     "label": "The carving · Nineveh"
+    },
+    "right": {
+     "photo": "lachish_ramp",
+     "label": "The ground · Lachish"
+    },
+    "threadAt": 528.334,
+    "stampAt": 530.214,
+    "stampText": "SAME STORY",
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 531.714
+  },
+  {
+   "id": "111_meter",
+   "kind": "meter",
+   "t": 531.714,
+   "props": {
+    "items": [
+     {
+      "rating": "green",
+      "label": "The Lachish Reliefs",
+      "at": 532.934
+     }
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 533.724
+  },
+  {
+   "id": "112_map",
+   "kind": "map",
+   "t": 533.724,
+   "props": {
+    "cams": [
+     {
+      "t": 533.844,
+      "lon": 35.0,
+      "lat": 31.65,
+      "zoom": 6.2
+     },
+     {
+      "t": 536.994,
+      "lon": 35.1,
+      "lat": 31.72,
+      "zoom": 6.8
+     }
+    ],
+    "regions": [
+     {
+      "region": "judah",
+      "role": "primary",
+      "inF": 533.844
+     }
+    ],
+    "labels": [
+     {
+      "text": "Lachish",
+      "lon": 34.85,
+      "lat": 31.56,
+      "inF": 533.844,
+      "kind": "city",
+      "anchor": "end"
+     },
+     {
+      "text": "Jerusalem",
+      "lon": 35.23,
+      "lat": 31.78,
+      "inF": 535.474,
+      "kind": "capital"
+     }
+    ],
+    "routes": [
+     {
+      "pts": [
+       [
+        34.86,
+        31.57
+       ],
+       [
+        35.2,
+        31.76
+       ]
+      ],
+      "inF": 535.474,
+      "dur": 1.0,
+      "bend": -0.2
+     }
+    ],
+    "title": {
+     "title": "Jerusalem was next",
+     "sub": "701 BC",
+     "inF": 535.474
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 536.874
+  },
+  {
+   "id": "113_kinetic",
+   "kind": "kinetic",
+   "t": 536.874,
+   "props": {
+    "pre": "so what did Sennacherib write about",
+    "word": "JERUSALEM?",
+    "word_at": 538.114,
+    "bg": {
+     "photo": "taylor_prism"
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
+   },
+   "end": 542.644
+  }
+ ],
+ "sfx": [
+  [
+   0.05,
+   "boom",
+   -6
+  ],
+  [
+   0.3,
+   "shimmer",
+   -16,
+   2.0
+  ],
+  [
+   3.13,
+   "whoosh",
+   -13
+  ],
+  [
+   4.93,
+   "hit",
+   -8
+  ],
+  [
+   8.63,
+   "whoosh",
+   -17
+  ],
+  [
+   9.33,
+   "hit",
+   -9
+  ],
+  [
+   10.37,
+   "whoosh",
+   -17
+  ],
+  [
+   14.71,
+   "whoosh",
+   -17
+  ],
+  [
+   25.07,
+   "whoosh",
+   -17
+  ],
+  [
+   28.465,
+   "whoosh",
+   -17
+  ],
+  [
+   49.89,
+   "hit",
+   -8
+  ],
+  [
+   52.61,
+   "shimmer",
+   -13,
+   1.4
+  ],
+  [
+   53.97,
+   "stamp",
+   -5
+  ],
+  [
+   60.51,
+   "hit",
+   -8
+  ],
+  [
+   64.11,
+   "hit",
+   -8
+  ],
+  [
+   67.09,
+   "tear",
+   -10
+  ],
+  [
+   67.14,
+   "paper_slide",
+   -13
+  ],
+  [
+   75.01,
+   "tear",
+   -10
+  ],
+  [
+   76.43,
+   "hit",
+   -8
+  ],
+  [
+   78.95,
+   "whoosh",
+   -13
+  ],
+  [
+   87.89,
+   "hit_soft",
+   -17
+  ],
+  [
+   87.89,
+   "hit_soft",
+   -17
+  ],
+  [
+   92.63,
+   "hit_soft",
+   -17
+  ],
+  [
+   92.63,
+   "hit_soft",
+   -17
+  ],
+  [
+   97.97,
+   "stamp",
+   -8
+  ],
+  [
+   103.87,
+   "whoosh",
+   -13
+  ],
+  [
+   117.75,
+   "hit",
+   -8
+  ],
+  [
+   125.484,
+   "tear",
+   -10
+  ],
+  [
+   125.534,
+   "paper_slide",
+   -13
+  ],
+  [
+   130.244,
+   "tear",
+   -10
+  ],
+  [
+   130.244,
+   "whoosh",
+   -17
+  ],
+  [
+   133.184,
+   "tear",
+   -10
+  ],
+  [
+   133.234,
+   "paper_slide",
+   -13
+  ],
+  [
+   137.944,
+   "paper_slide",
+   -13
+  ],
+  [
+   142.604,
+   "tear",
+   -10
+  ],
+  [
+   142.604,
+   "whoosh",
+   -13
+  ],
+  [
+   147.344,
+   "hit",
+   -8
+  ],
+  [
+   148.784,
+   "shimmer",
+   -13,
+   1.4
+  ],
+  [
+   150.724,
+   "stamp",
+   -5
+  ],
+  [
+   151.864,
+   "hit_soft",
+   -17
+  ],
+  [
+   151.864,
+   "hit_soft",
+   -17
+  ],
+  [
+   154.064,
+   "hit_soft",
+   -17
+  ],
+  [
+   154.064,
+   "hit_soft",
+   -17
+  ],
+  [
+   159.524,
+   "hit",
+   -8
+  ],
+  [
+   163.324,
+   "boom",
+   -6
+  ],
+  [
+   163.574,
+   "shimmer",
+   -16,
+   2.0
+  ],
+  [
+   166.404,
+   "whoosh",
+   -17
+  ],
+  [
+   166.844,
+   "hit",
+   -9
+  ],
+  [
+   168.684,
+   "whoosh",
+   -13
+  ],
+  [
+   176.224,
+   "whoosh",
+   -17
+  ],
+  [
+   187.664,
+   "whoosh",
+   -17
+  ],
+  [
+   191.164,
+   "hit",
+   -8
+  ],
+  [
+   195.304,
+   "hit",
+   -8
+  ],
+  [
+   199.044,
+   "riser",
+   -15,
+   1.5
+  ],
+  [
+   206.814,
+   "hit",
+   -8
+  ],
+  [
+   210.064,
+   "shimmer",
+   -13,
+   1.4
+  ],
+  [
+   211.404,
+   "stamp",
+   -5
+  ],
+  [
+   212.964,
+   "hit",
+   -8
+  ],
+  [
+   218.492,
+   "hit",
+   -8
+  ],
+  [
+   220.864,
+   "whoosh",
+   -13
+  ],
+  [
+   228.984,
+   "hit",
+   -8
+  ],
+  [
+   243.964,
+   "hit_soft",
+   -17
+  ],
+  [
+   248.184,
+   "hit_soft",
+   -17
+  ],
+  [
+   250.524,
+   "tear",
+   -10
+  ],
+  [
+   250.574,
+   "paper_slide",
+   -13
+  ],
+  [
+   255.364,
+   "tear",
+   -10
+  ],
+  [
+   257.084,
+   "tear",
+   -10
+  ],
+  [
+   258.544,
+   "hit_soft",
+   -17
+  ],
+  [
+   258.544,
+   "hit_soft",
+   -17
+  ],
+  [
+   266.484,
+   "hit_soft",
+   -17
+  ],
+  [
+   266.484,
+   "hit_soft",
+   -17
+  ],
+  [
+   267.744,
+   "tear",
+   -10
+  ],
+  [
+   269.344,
+   "hit",
+   -8
+  ],
+  [
+   274.964,
+   "stamp",
+   -8
+  ],
+  [
+   275.744,
+   "boom",
+   -6
+  ],
+  [
+   275.994,
+   "shimmer",
+   -16,
+   2.0
+  ],
+  [
+   278.824,
+   "whoosh",
+   -13
+  ],
+  [
+   283.564,
+   "tear",
+   -10
+  ],
+  [
+   283.614,
+   "paper_slide",
+   -13
+  ],
+  [
+   289.304,
+   "paper_slide",
+   -13
+  ],
+  [
+   294.944,
+   "tear",
+   -10
+  ],
+  [
+   294.944,
+   "whoosh",
+   -17
+  ],
+  [
+   299.564,
+   "hit",
+   -8
+  ],
+  [
+   303.544,
+   "whoosh",
+   -17
+  ],
+  [
+   308.204,
+   "hit",
+   -8
+  ],
+  [
+   310.744,
+   "hit",
+   -8
+  ],
+  [
+   312.284,
+   "tear",
+   -10
+  ],
+  [
+   312.334,
+   "paper_slide",
+   -13
+  ],
+  [
+   317.094,
+   "paper_slide",
+   -13
+  ],
+  [
+   321.804,
+   "tear",
+   -10
+  ],
+  [
+   321.804,
+   "whoosh",
+   -17
+  ],
+  [
+   326.404,
+   "tear",
+   -10
+  ],
+  [
+   326.454,
+   "paper_slide",
+   -13
+  ],
+  [
+   331.444,
+   "tear",
+   -10
+  ],
+  [
+   334.684,
+   "whoosh",
+   -17
+  ],
+  [
+   335.804,
+   "hit",
+   -9
+  ],
+  [
+   342.184,
+   "whoosh",
+   -17
+  ],
+  [
+   348.604,
+   "tear",
+   -10
+  ],
+  [
+   348.654,
+   "paper_slide",
+   -13
+  ],
+  [
+   356.274,
+   "paper_slide",
+   -13
+  ],
+  [
+   362.884,
+   "paper_slide",
+   -13
+  ],
+  [
+   369.494,
+   "paper_slide",
+   -13
+  ],
+  [
+   377.504,
+   "hit_soft",
+   -17
+  ],
+  [
+   377.504,
+   "hit_soft",
+   -17
+  ],
+  [
+   379.684,
+   "hit_soft",
+   -17
+  ],
+  [
+   379.684,
+   "hit_soft",
+   -17
+  ],
+  [
+   386.494,
+   "tear",
+   -10
+  ],
+  [
+   386.974,
+   "hit",
+   -8
+  ],
+  [
+   390.574,
+   "whoosh",
+   -17
+  ],
+  [
+   396.294,
+   "tear",
+   -10
+  ],
+  [
+   402.754,
+   "hit",
+   -8
+  ],
+  [
+   405.374,
+   "shimmer",
+   -13,
+   1.4
+  ],
+  [
+   408.634,
+   "stamp",
+   -5
+  ],
+  [
+   410.014,
+   "tear",
+   -10
+  ],
+  [
+   414.554,
+   "stamp",
+   -8
+  ],
+  [
+   415.314,
+   "stamp",
+   -8
+  ],
+  [
+   420.634,
+   "whoosh",
+   -17
+  ],
+  [
+   420.754,
+   "hit",
+   -9
+  ],
+  [
+   422.774,
+   "whoosh",
+   -13
+  ],
+  [
+   426.154,
+   "boom",
+   -6
+  ],
+  [
+   426.404,
+   "shimmer",
+   -16,
+   2.0
+  ],
+  [
+   429.234,
+   "whoosh",
+   -13
+  ],
+  [
+   435.441,
+   "tear",
+   -10
+  ],
+  [
+   435.491,
+   "paper_slide",
+   -13
+  ],
+  [
+   442.174,
+   "tear",
+   -10
+  ],
+  [
+   442.174,
+   "whoosh",
+   -17
+  ],
+  [
+   448.834,
+   "whoosh",
+   -17
+  ],
+  [
+   454.174,
+   "whoosh",
+   -17
+  ],
+  [
+   456.894,
+   "hit",
+   -8
+  ],
+  [
+   457.994,
+   "hit",
+   -8
+  ],
+  [
+   459.344,
+   "hit",
+   -8
+  ],
+  [
+   467.234,
+   "whoosh",
+   -17
+  ],
+  [
+   470.094,
+   "whoosh",
+   -17
+  ],
+  [
+   474.614,
+   "whoosh",
+   -17
+  ],
+  [
+   474.614,
+   "fire_bed",
+   -18,
+   3.5600000000000023
+  ],
+  [
+   478.174,
+   "whoosh",
+   -17
+  ],
+  [
+   484.194,
+   "hit",
+   -8
+  ],
+  [
+   486.074,
+   "whoosh",
+   -17
+  ],
+  [
+   488.714,
+   "whoosh",
+   -17
+  ],
+  [
+   490.454,
+   "whoosh",
+   -17
+  ],
+  [
+   493.534,
+   "whoosh",
+   -17
+  ],
+  [
+   509.274,
+   "hit",
+   -8
+  ],
+  [
+   516.154,
+   "hit_soft",
+   -17
+  ],
+  [
+   516.154,
+   "hit_soft",
+   -17
+  ],
+  [
+   520.294,
+   "hit_soft",
+   -17
+  ],
+  [
+   520.294,
+   "hit_soft",
+   -17
+  ],
+  [
+   524.774,
+   "hit_soft",
+   -17
+  ],
+  [
+   524.774,
+   "hit_soft",
+   -17
+  ],
+  [
+   528.334,
+   "shimmer",
+   -13,
+   1.4
+  ],
+  [
+   530.214,
+   "stamp",
+   -5
+  ],
+  [
+   532.934,
+   "stamp",
+   -8
+  ],
+  [
+   533.724,
+   "whoosh",
+   -13
+  ],
+  [
+   538.114,
+   "hit",
+   -8
+  ]
+ ],
+ "music": [
+  {
+   "from": 0.0,
+   "to": 3.25,
+   "mood": "swell"
+  },
+  {
+   "from": 3.25,
+   "to": 125.604,
+   "mood": "empire"
+  },
+  {
+   "from": 125.604,
+   "to": 147.344,
+   "mood": "tension"
+  },
+  {
+   "from": 147.344,
+   "to": 150.444,
+   "mood": "match"
+  },
+  {
+   "from": 150.444,
+   "to": 163.274,
+   "mood": "theme"
+  },
+  {
+   "from": 163.274,
+   "to": 166.524,
+   "mood": "swell"
+  },
+  {
+   "from": 166.524,
+   "to": 197.764,
+   "mood": "night"
+  },
+  {
+   "from": 197.764,
+   "to": 206.814,
+   "mood": "reveal"
+  },
+  {
+   "from": 206.814,
+   "to": 228.624,
+   "mood": "match"
+  },
+  {
+   "from": 228.624,
+   "to": 250.644,
+   "mood": "tension"
+  },
+  {
+   "from": 250.644,
+   "to": 267.864,
+   "mood": "scroll"
+  },
+  {
+   "from": 267.864,
+   "to": 275.694,
+   "mood": "theme"
+  },
+  {
+   "from": 275.694,
+   "to": 278.944,
+   "mood": "swell"
+  },
+  {
+   "from": 278.944,
+   "to": 312.404,
+   "mood": "empire"
+  },
+  {
+   "from": 312.404,
+   "to": 321.924,
+   "mood": "scroll"
+  },
+  {
+   "from": 321.924,
+   "to": 369.564,
+   "mood": "chase"
+  },
+  {
+   "from": 369.564,
+   "to": 386.614,
+   "mood": "scroll"
+  },
+  {
+   "from": 386.614,
+   "to": 401.554,
+   "mood": "reveal"
+  },
+  {
+   "from": 401.554,
+   "to": 420.754,
+   "mood": "match"
+  },
+  {
+   "from": 420.754,
+   "to": 426.104,
+   "mood": "tension"
+  },
+  {
+   "from": 426.104,
+   "to": 429.354,
+   "mood": "swell"
+  },
+  {
+   "from": 429.354,
+   "to": 467.354,
+   "mood": "empire"
+  },
+  {
+   "from": 467.354,
+   "to": 484.014,
+   "mood": "chase"
+  },
+  {
+   "from": 484.014,
+   "to": 508.274,
+   "mood": "tension"
+  },
+  {
+   "from": 508.274,
+   "to": 527.314,
+   "mood": "reveal"
+  },
+  {
+   "from": 527.314,
+   "to": 533.844,
+   "mood": "match"
+  },
+  {
+   "from": 533.844,
+   "to": 542.644,
+   "mood": "tension"
+  }
+ ]
+}

@@ -1,0 +1,4112 @@
+{
+ "id": "b3",
+ "fps": 30,
+ "duration": 595.548,
+ "segments": [
+  {
+   "master": [
+    1241.204,
+    1334.814
+   ],
+   "at": 3.0
+  },
+  {
+   "master": [
+    1334.814,
+    1447.114
+   ],
+   "at": 99.61
+  },
+  {
+   "master": [
+    1447.114,
+    1523.52
+   ],
+   "at": 214.91
+  },
+  {
+   "master": [
+    1523.52,
+    1599.254
+   ],
+   "at": 294.316
+  },
+  {
+   "master": [
+    1599.254,
+    1714.854
+   ],
+   "at": 373.05
+  },
+  {
+   "master": [
+    1714.854,
+    1815.752
+   ],
+   "at": 491.65
+  }
+ ],
+ "pauses": [
+  [
+   0.0,
+   3.0
+  ],
+  [
+   96.61,
+   99.61
+  ],
+  [
+   211.91,
+   214.91
+  ],
+  [
+   291.316,
+   294.316
+  ],
+  [
+   370.05,
+   373.05
+  ],
+  [
+   488.65,
+   491.65
+  ]
+ ],
+ "shots": [
+  {
+   "id": "000_card",
+   "kind": "card",
+   "t": 0.0,
+   "props": {
+    "num": "Chapter ten",
+    "act": "Act IV — Persia",
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg",
+    "title": "The Cyrus Cylinder",
+    "sub": "Babylon · 539 BC",
+    "plate": "S30_babylon_falls_539"
+   },
+   "end": 3.13
+  },
+  {
+   "id": "001_plate",
+   "kind": "plate",
+   "t": 3.13,
+   "props": {
+    "id": "S30_babylon_falls_539",
+    "z": [
+     1.12,
+     1.04
+    ],
+    "big": {
+     "text": "539 BC",
+     "at": 3.43
+    },
+    "scrim": "top",
+    "lantern": true,
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 4.99
+  },
+  {
+   "id": "002_map",
+   "kind": "map",
+   "t": 4.99,
+   "props": {
+    "cams": [
+     {
+      "t": 5.11,
+      "lon": 44.0,
+      "lat": 32.4,
+      "zoom": 2.4
+     },
+     {
+      "t": 7.73,
+      "lon": 47.5,
+      "lat": 31.4,
+      "zoom": 1.9
+     }
+    ],
+    "regions": [
+     {
+      "region": "babylonia",
+      "role": "secondary",
+      "inF": 5.11
+     },
+     {
+      "region": "persia",
+      "role": "primary",
+      "inF": 6.71
+     }
+    ],
+    "labels": [
+     {
+      "text": "Babylon",
+      "lon": 44.42,
+      "lat": 32.54,
+      "inF": 5.11,
+      "kind": "capital"
+     },
+     {
+      "text": "Persia",
+      "lon": 53.0,
+      "lat": 30.6,
+      "inF": 7.73,
+      "size": 40
+     }
+    ],
+    "routes": [
+     {
+      "pts": [
+       [
+        52.9,
+        30.2
+       ],
+       [
+        50.3,
+        31.6
+       ],
+       [
+        47.6,
+        32.6
+       ],
+       [
+        44.42,
+        32.54
+       ]
+      ],
+      "inF": 6.71,
+      "dur": 2.0,
+      "bend": 0.08
+     }
+    ],
+    "title": {
+     "title": "Babylon falls to Persia",
+     "sub": "539 BC · Cyrus the Great",
+     "inF": 6.71
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 9.2
+  },
+  {
+   "id": "003_plate",
+   "kind": "plate",
+   "t": 9.2,
+   "props": {
+    "id": "S31_rassam_1879",
+    "z": [
+     1.12,
+     1.04
+    ],
+    "big": {
+     "text": "1879",
+     "at": 9.58
+    },
+    "scrim": "top",
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 11.02
+  },
+  {
+   "id": "004_plate",
+   "kind": "plate",
+   "t": 11.02,
+   "props": {
+    "id": "S31_rassam_1879",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "x": [
+     -120,
+     -170
+    ],
+    "y": [
+     -40,
+     -60
+    ],
+    "label": {
+     "kicker": "Babylon · 1879",
+     "title": "Hormuzd Rassam's dig",
+     "at": 12.32
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 13.96
+  },
+  {
+   "id": "005_photo",
+   "kind": "photo",
+   "t": 13.96,
+   "props": {
+    "asset": "cyrus",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Enemy record · Persia",
+     "title": "A clay barrel the size of a rugby ball",
+     "sub": "covered in cuneiform · British Museum",
+     "at": 14.8
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 19.16
+  },
+  {
+   "id": "006_kinetic",
+   "kind": "kinetic",
+   "t": 19.16,
+   "props": {
+    "pre": "known today as",
+    "word": "THE CYRUS CYLINDER",
+    "word_at": 20.38,
+    "bg": {
+     "photo": "cyrus"
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 21.74
+  },
+  {
+   "id": "007_photo",
+   "kind": "photo",
+   "t": 21.74,
+   "props": {
+    "asset": "cyrus",
+    "pos": "45% 50%",
+    "z": [
+     1.5,
+     1.68
+    ],
+    "tealTone": true,
+    "label": {
+     "title": "How he treated the peoples Babylon had conquered",
+     "at": 23.52
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 26.78
+  },
+  {
+   "id": "008_equote",
+   "kind": "equote",
+   "t": 26.78,
+   "props": {
+    "label": "Cyrus Cylinder · translation",
+    "text": "“I returned the gods to their dwelling places… I gathered all their people, and returned them to their settlements.”",
+    "m0": 1265.104,
+    "m1": 1272.484,
+    "hi": [
+     "gods",
+     "settlements.”"
+    ],
+    "bg": {
+     "photo": "cyrus"
+    },
+    "toks": [
+     26.9,
+     27.0,
+     27.36,
+     27.64,
+     27.88,
+     28.18,
+     28.34,
+     28.62,
+     29.86,
+     30.14,
+     30.46,
+     30.86,
+     31.08,
+     31.42,
+     32.06,
+     32.38,
+     32.64,
+     32.82,
+     32.98
+    ],
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 34.16
+  },
+  {
+   "id": "009_sverse",
+   "kind": "sverse",
+   "t": 34.16,
+   "props": {
+    "ref": "The Bible · Ezra 1:1–3 · KJV",
+    "text": "“Now in the first year of Cyrus king of Persia… the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom.”",
+    "m0": 1274.284,
+    "m1": 1284.544,
+    "hi": [
+     "Cyrus",
+     "proclamation"
+    ],
+    "cut": {
+     "plate": "S32_exiles_return",
+     "pos": "50% 50%"
+    },
+    "toks": [
+     36.08,
+     37.14,
+     37.24,
+     37.36,
+     37.66,
+     37.96,
+     38.3,
+     38.7,
+     38.8,
+     39.0,
+     39.96,
+     39.98,
+     40.3,
+     40.72,
+     40.94,
+     41.08,
+     41.3,
+     41.52,
+     42.12,
+     42.2,
+     42.4,
+     42.94,
+     43.34,
+     43.48,
+     43.64,
+     43.8,
+     44.2,
+     44.74,
+     45.18,
+     45.42
+    ],
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 40.19
+  },
+  {
+   "id": "009_sverseb",
+   "kind": "sverse",
+   "t": 40.19,
+   "props": {
+    "ref": "The Bible · Ezra 1:1–3 · KJV",
+    "text": "“Now in the first year of Cyrus king of Persia… the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom.”",
+    "m0": 1274.284,
+    "m1": 1284.544,
+    "hi": [
+     "Cyrus",
+     "proclamation"
+    ],
+    "cut": {
+     "plate": "S32_exiles_return",
+     "pos": "50% 50%"
+    },
+    "toks": [
+     36.08,
+     37.14,
+     37.24,
+     37.36,
+     37.66,
+     37.96,
+     38.3,
+     38.7,
+     38.8,
+     39.0,
+     39.96,
+     39.98,
+     40.3,
+     40.72,
+     40.94,
+     41.08,
+     41.3,
+     41.52,
+     42.12,
+     42.2,
+     42.4,
+     42.94,
+     43.34,
+     43.48,
+     43.64,
+     43.8,
+     44.2,
+     44.74,
+     45.18,
+     45.42
+    ],
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg",
+    "second": true
+   },
+   "end": 46.22
+  },
+  {
+   "id": "010_plate",
+   "kind": "plate",
+   "t": 46.22,
+   "props": {
+    "id": "S32_exiles_return",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "The Bible · Ezra 1:3",
+     "title": "Go up to Jerusalem",
+     "at": 48.16
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 50.54
+  },
+  {
+   "id": "011_plate",
+   "kind": "plate",
+   "t": 50.54,
+   "props": {
+    "id": "S33_temple_rebuild",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Jerusalem · after 538 BC",
+     "title": "Build the house of the LORD",
+     "at": 50.74
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 53.72
+  },
+  {
+   "id": "012_match",
+   "kind": "match",
+   "t": 53.72,
+   "props": {
+    "enemyWord": "CYRUS",
+    "enemyScript": "Ku-ra-aš",
+    "enemyScriptFont": "impact",
+    "enemyNote": "Akkadian, transliterated · “king of the world”",
+    "enemyRef": "The enemy · Cyrus Cylinder · after 539 BC",
+    "enemyQuote": "“I am Cyrus, king of the world, great king, mighty king, king of Babylon…”",
+    "enemyHi": "Cyrus,",
+    "bibleRef": "The Bible · Isaiah 45:1 · KJV",
+    "bibleWord": "Cyrus",
+    "bibleText": "“Thus saith the LORD to his anointed, to Cyrus, whose right hand I have holden…”",
+    "hitAt": 54.54,
+    "rightAt": 55.5,
+    "threadAt": 55.98,
+    "stampAt": 57.22,
+    "stampText": "SAME KING",
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 57.78
+  },
+  {
+   "id": "013_kinetic",
+   "kind": "kinetic",
+   "t": 57.78,
+   "props": {
+    "pre": "now",
+    "word": "THE HONESTY CHECK",
+    "word_at": 58.14,
+    "post": "and it matters",
+    "post_at": 59.48,
+    "bg": {
+     "photo": "cyrus"
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 60.6
+  },
+  {
+   "id": "014_list",
+   "kind": "list",
+   "t": 60.6,
+   "props": {
+    "world": "teal",
+    "kicker": "What the cylinder does not say",
+    "items": [
+     {
+      "text": "No Jews · no Judah · no Jerusalem",
+      "mark": "x",
+      "at": 61.48
+     },
+     {
+      "text": "The places it names are in Mesopotamia",
+      "mark": "dot",
+      "at": 65.4
+     }
+    ],
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 67.94
+  },
+  {
+   "id": "015_slams",
+   "kind": "slams",
+   "t": 67.94,
+   "props": {
+    "words": [
+     [
+      "“It proves Ezra 1”",
+      68.06
+     ],
+     [
+      "IT DOESN'T.",
+      71.16
+     ]
+    ],
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 72.18
+  },
+  {
+   "id": "016_photo",
+   "kind": "photo",
+   "t": 72.18,
+   "props": {
+    "asset": "cyrus",
+    "pos": "35% 50%",
+    "z": [
+     1.3,
+     1.44
+    ],
+    "x": [
+     0,
+     -60
+    ],
+    "label": {
+     "kicker": "What it does show",
+     "title": "The policy",
+     "sub": "send captive peoples home · let them restore their temples",
+     "at": 73.34
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 78.7
+  },
+  {
+   "id": "017_plate",
+   "kind": "plate",
+   "t": 78.7,
+   "props": {
+    "id": "S32_exiles_return",
+    "z": [
+     1.35,
+     1.48
+    ],
+    "x": [
+     -80,
+     -140
+    ],
+    "label": {
+     "kicker": "The Bible · Ezra 1",
+     "title": "Exactly the kind of decree Ezra describes",
+     "at": 78.82
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 82.66
+  },
+  {
+   "id": "018_meter",
+   "kind": "meter",
+   "t": 82.66,
+   "props": {
+    "items": [
+     {
+      "rating": "yellow",
+      "label": "The Cyrus Cylinder",
+      "at": 83.88
+     }
+    ],
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 86.26
+  },
+  {
+   "id": "019_map",
+   "kind": "map",
+   "t": 86.26,
+   "props": {
+    "cams": [
+     {
+      "t": 86.38,
+      "lon": 41.0,
+      "lat": 33.2,
+      "zoom": 1.32
+     },
+     {
+      "t": 89.8,
+      "lon": 38.0,
+      "lat": 34.2,
+      "zoom": 1.22
+     }
+    ],
+    "regions": [
+     {
+      "region": "persia",
+      "role": "secondary",
+      "inF": 86.38
+     },
+     {
+      "region": "achaia",
+      "role": "accent",
+      "inF": 88.3
+     },
+     {
+      "region": "judaea",
+      "role": "primary",
+      "inF": 90.18
+     }
+    ],
+    "labels": [
+     {
+      "text": "Persia",
+      "lon": 53.0,
+      "lat": 30.6,
+      "inF": 86.38,
+      "size": 36
+     },
+     {
+      "text": "Greece",
+      "lon": 22.0,
+      "lat": 38.0,
+      "inF": 88.3,
+      "size": 34
+     },
+     {
+      "text": "Jerusalem",
+      "lon": 35.23,
+      "lat": 31.78,
+      "inF": 86.38,
+      "kind": "capital"
+     }
+    ],
+    "title": {
+     "title": "Persia → Greece → Rome",
+     "sub": "Five centuries",
+     "inF": 86.38
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 91.6
+  },
+  {
+   "id": "020_plate",
+   "kind": "plate",
+   "t": 91.6,
+   "props": {
+    "id": "S34_qumran_cave_1947",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "One more voice from Judah",
+     "title": "Hidden in a cave",
+     "at": 95.36
+    },
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg"
+   },
+   "end": 96.61
+  },
+  {
+   "id": "021_card",
+   "kind": "card",
+   "t": 96.61,
+   "props": {
+    "num": "Chapter eleven",
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg",
+    "title": "The Dead Sea Scrolls",
+    "sub": "Qumran · 1947 · Isaiah, 1,000 years older",
+    "photo": "isaiah_53"
+   },
+   "end": 99.74
+  },
+  {
+   "id": "022_plate",
+   "kind": "plate",
+   "t": 99.74,
+   "props": {
+    "id": "S34_qumran_cave_1947",
+    "z": [
+     1.12,
+     1.04
+    ],
+    "big": {
+     "text": "1947",
+     "at": 100.12
+    },
+    "scrim": "top",
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 101.48
+  },
+  {
+   "id": "023_plate",
+   "kind": "plate",
+   "t": 101.48,
+   "props": {
+    "id": "S34_qumran_cave_1947",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "x": [
+     -200,
+     -260
+    ],
+    "y": [
+     30,
+     10
+    ],
+    "label": {
+     "kicker": "North-west shore of the Dead Sea",
+     "title": "A shepherd enters a cave",
+     "at": 104.54
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 105.96
+  },
+  {
+   "id": "024_plate",
+   "kind": "plate",
+   "t": 105.96,
+   "props": {
+    "id": "S35_cave_jars",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "Qumran",
+     "title": "Clay jars holding ancient scrolls",
+     "at": 106.64
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 108.94
+  },
+  {
+   "id": "025_map",
+   "kind": "map",
+   "t": 108.94,
+   "props": {
+    "cams": [
+     {
+      "t": 109.06,
+      "lon": 35.3,
+      "lat": 31.7,
+      "zoom": 6.4
+     },
+     {
+      "t": 110.44,
+      "lon": 35.42,
+      "lat": 31.72,
+      "zoom": 7.4
+     }
+    ],
+    "regions": [
+     {
+      "region": "judaea",
+      "role": "secondary",
+      "inF": 109.06
+     }
+    ],
+    "labels": [
+     {
+      "text": "Qumran",
+      "lon": 35.46,
+      "lat": 31.74,
+      "inF": 110.44,
+      "kind": "city",
+      "sub": "11 caves"
+     },
+     {
+      "text": "Jerusalem",
+      "lon": 35.23,
+      "lat": 31.78,
+      "inF": 109.06,
+      "kind": "capital",
+      "anchor": "end"
+     },
+     {
+      "text": "Dead Sea",
+      "lon": 35.52,
+      "lat": 31.45,
+      "inF": 109.06,
+      "kind": "water"
+     }
+    ],
+    "title": {
+     "title": "Qumran",
+     "sub": "Hundreds of manuscripts",
+     "inF": 110.44
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 115.5
+  },
+  {
+   "id": "026_photo",
+   "kind": "photo",
+   "t": 115.5,
+   "props": {
+    "asset": "isaiah_band",
+    "pos": "20% 50%",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Four of the first scrolls",
+     "title": "Bought by an archbishop in Jerusalem",
+     "sub": "later taken to the United States",
+     "at": 117.32
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 120.92
+  },
+  {
+   "id": "027_kinetic",
+   "kind": "kinetic",
+   "t": 120.92,
+   "props": {
+    "pre": "and on",
+    "word": "1 JUNE 1954",
+    "word_at": 122.48,
+    "bg": {
+     "photo": "isaiah_53"
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 124.06
+  },
+  {
+   "id": "028_stitle",
+   "kind": "stitle",
+   "t": 124.06,
+   "props": {
+    "kicker": "The Wall Street Journal · 1 June 1954",
+    "big": "A classified ad.",
+    "sub": "“Miscellaneous — for sale”",
+    "sub_at": 125.52,
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 128.12
+  },
+  {
+   "id": "029_equote",
+   "kind": "equote",
+   "t": 128.12,
+   "props": {
+    "label": "The Wall Street Journal · classified ad · 1 June 1954",
+    "text": "“The Four Dead Sea Scrolls. Biblical manuscripts dating back to at least 200 B.C. are for sale.”",
+    "m0": 1363.444,
+    "m1": 1370.484,
+    "hi": [
+     "200",
+     "sale.”"
+    ],
+    "bg": {
+     "photo": "isaiah_53"
+    },
+    "toks": [
+     128.24,
+     128.34,
+     128.72,
+     129.04,
+     129.32,
+     130.58,
+     130.86,
+     131.44,
+     131.86,
+     132.18,
+     132.36,
+     132.5,
+     132.68,
+     133.3,
+     133.72,
+     134.28,
+     134.46
+    ],
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 135.16
+  },
+  {
+   "id": "030_kinetic",
+   "kind": "kinetic",
+   "t": 135.16,
+   "props": {
+    "pre": "the oldest biblical manuscripts in the world, listed under",
+    "word": "“MISCELLANEOUS”",
+    "word_at": 138.98,
+    "bg": {
+     "photo": "isaiah_53"
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 141.16
+  },
+  {
+   "id": "031_photo",
+   "kind": "photo",
+   "t": 141.16,
+   "props": {
+    "asset": "isaiah_band",
+    "pos": "50% 50%",
+    "z": [
+     1.3,
+     1.44
+    ],
+    "tealTone": true,
+    "label": {
+     "kicker": "Yigael Yadin saw it",
+     "title": "He bought all four — for Israel",
+     "sub": "through an American middleman",
+     "at": 146.1
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 144.935
+  },
+  {
+   "id": "031_photob",
+   "kind": "photo",
+   "t": 144.935,
+   "props": {
+    "asset": "isaiah_band",
+    "pos": "50% 50%",
+    "z": [
+     1.7568,
+     1.8719999999999999
+    ],
+    "tealTone": true,
+    "label": {
+     "kicker": "Yigael Yadin saw it",
+     "title": "He bought all four — for Israel",
+     "sub": "through an American middleman",
+     "at": 146.1
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg",
+    "x": [
+     -60,
+     -110
+    ],
+    "second": true
+   },
+   "end": 148.71
+  },
+  {
+   "id": "032_kinetic",
+   "kind": "kinetic",
+   "t": 148.71,
+   "props": {
+    "pre": "for",
+    "word": "$250,000",
+    "word_at": 148.83,
+    "bg": {
+     "photo": "isaiah_53"
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 150.36
+  },
+  {
+   "id": "033_photo",
+   "kind": "photo",
+   "t": 150.36,
+   "props": {
+    "asset": "isaiah_band",
+    "pos": "85% 50%",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Judah's voice · Israel Museum",
+     "title": "The Great Isaiah Scroll",
+     "at": 151.66
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 153.38
+  },
+  {
+   "id": "034_kinetic",
+   "kind": "kinetic",
+   "t": 153.38,
+   "props": {
+    "pre": "about 24 feet long —",
+    "word": "ALL 66 CHAPTERS",
+    "word_at": 155.48,
+    "bg": {
+     "photo": "isaiah_53"
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 157.9
+  },
+  {
+   "id": "035_plate",
+   "kind": "plate",
+   "t": 157.9,
+   "props": {
+    "id": "S36_qumran_scribe",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "Qumran",
+     "title": "Copied in the 2nd century BC",
+     "at": 159.11
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 161.5
+  },
+  {
+   "id": "036_compare",
+   "kind": "compare",
+   "t": 161.5,
+   "props": {
+    "title": "Two copies of Isaiah",
+    "left": {
+     "label": "Before Qumran · oldest complete Hebrew copies",
+     "text": "c. AD 1000"
+    },
+    "right": {
+     "label": "The Great Isaiah Scroll",
+     "text": "2nd century BC — about 1,000 years older"
+    },
+    "right_at": 166.78,
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 165.63
+  },
+  {
+   "id": "036_compareb",
+   "kind": "compare",
+   "t": 165.63,
+   "props": {
+    "title": "Two copies of Isaiah",
+    "left": {
+     "label": "Before Qumran · oldest complete Hebrew copies",
+     "text": "c. AD 1000"
+    },
+    "right": {
+     "label": "The Great Isaiah Scroll",
+     "text": "2nd century BC — about 1,000 years older"
+    },
+    "right_at": 166.78,
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg",
+    "second": true
+   },
+   "end": 169.76
+  },
+  {
+   "id": "037_kinetic",
+   "kind": "kinetic",
+   "t": 169.76,
+   "props": {
+    "pre": "did the text change over a thousand years?",
+    "word": "REMARKABLY LITTLE",
+    "word_at": 173.44,
+    "bg": {
+     "photo": "isaiah_53"
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 174.78
+  },
+  {
+   "id": "038_list",
+   "kind": "list",
+   "t": 174.78,
+   "props": {
+    "world": "paper",
+    "kicker": "Honestly",
+    "items": [
+     {
+      "text": "There are differences — mostly spelling and small wording changes",
+      "mark": "q",
+      "at": 174.9
+     },
+     {
+      "text": "But the book is the same book",
+      "mark": "check",
+      "at": 179.26
+     }
+    ],
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 181.54
+  },
+  {
+   "id": "039_sverse",
+   "kind": "sverse",
+   "t": 181.54,
+   "props": {
+    "ref": "The Bible · Isaiah 53:5 · KJV",
+    "text": "“But he was wounded for our transgressions, he was bruised for our iniquities…”",
+    "m0": 1421.304,
+    "m1": 1423.564,
+    "hi": [
+     "wounded"
+    ],
+    "cut": {
+     "photo": "isaiah_53"
+    },
+    "toks": [
+     185.35,
+     185.6,
+     185.85,
+     186.1,
+     186.34,
+     186.68,
+     186.86,
+     187.11,
+     187.36,
+     187.61,
+     187.86,
+     188.11,
+     188.36
+    ],
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 188.24
+  },
+  {
+   "id": "040_kinetic",
+   "kind": "kinetic",
+   "t": 188.24,
+   "props": {
+    "pre": "written down in full,",
+    "word": "BEFORE JESUS WAS BORN",
+    "word_at": 189.46,
+    "bg": {
+     "photo": "isaiah_53"
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 191.84
+  },
+  {
+   "id": "041_plate",
+   "kind": "plate",
+   "t": 191.84,
+   "props": {
+    "id": "S37_nazareth_synagogue",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "The Bible · Luke 4:16–21",
+     "title": "Handed the scroll of Isaiah",
+     "sub": "the synagogue at Nazareth",
+     "at": 196.4
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 195.86
+  },
+  {
+   "id": "041_plateb",
+   "kind": "plate",
+   "t": 195.86,
+   "props": {
+    "id": "S37_nazareth_synagogue",
+    "z": [
+     1.3907999999999998,
+     1.482
+    ],
+    "label": {
+     "kicker": "The Bible · Luke 4:16–21",
+     "title": "Handed the scroll of Isaiah",
+     "sub": "the synagogue at Nazareth",
+     "at": 196.4
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg",
+    "x": [
+     -60,
+     -110
+    ],
+    "second": true
+   },
+   "end": 199.88
+  },
+  {
+   "id": "042_plate",
+   "kind": "plate",
+   "t": 199.88,
+   "props": {
+    "id": "S36_qumran_scribe",
+    "z": [
+     1.3,
+     1.42
+    ],
+    "x": [
+     -60,
+     -110
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "Not an enemy record",
+     "title": "Jewish scribes guarding their scriptures",
+     "sub": "letter by letter, for centuries",
+     "at": 202.44
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 203.74
+  },
+  {
+   "id": "042_plateb",
+   "kind": "plate",
+   "t": 203.74,
+   "props": {
+    "id": "S36_qumran_scribe",
+    "z": [
+     1.7324,
+     1.8459999999999999
+    ],
+    "x": [
+     50,
+     0
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "Not an enemy record",
+     "title": "Jewish scribes guarding their scriptures",
+     "sub": "letter by letter, for centuries",
+     "at": 202.44
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg",
+    "second": true
+   },
+   "end": 207.6
+  },
+  {
+   "id": "043_meter",
+   "kind": "meter",
+   "t": 207.6,
+   "props": {
+    "items": [
+     {
+      "rating": "green",
+      "label": "The Dead Sea Scrolls",
+      "at": 208.92
+     }
+    ],
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 210.22
+  },
+  {
+   "id": "044_kinetic",
+   "kind": "kinetic",
+   "t": 210.22,
+   "props": {
+    "pre": "now,",
+    "word": "THE ROMANS",
+    "word_at": 210.98,
+    "bg": {
+     "plate": "S40_caesarea_theatre"
+    },
+    "backdrop": "img/v2/scenes/S34_qumran_cave_1947.jpg"
+   },
+   "end": 211.91
+  },
+  {
+   "id": "045_card",
+   "kind": "card",
+   "t": 211.91,
+   "props": {
+    "num": "Chapter twelve",
+    "act": "Act V — Rome",
+    "backdrop": "img/caiaphas.jpg",
+    "title": "The Caiaphas Ossuary",
+    "sub": "Jerusalem · found 1990",
+    "photo": "caiaphas"
+   },
+   "end": 215.04
+  },
+  {
+   "id": "046_sverse",
+   "kind": "sverse",
+   "t": 215.04,
+   "props": {
+    "ref": "The Bible · Matthew 26:57 · KJV",
+    "text": "“And they that had laid hold on Jesus led him away to Caiaphas the high priest…”",
+    "m0": 1447.364,
+    "m1": 1452.884,
+    "hi": [
+     "Caiaphas"
+    ],
+    "cut": {
+     "photo": "caiaphas"
+    },
+    "toks": [
+     215.48,
+     215.73,
+     215.98,
+     216.088,
+     216.196,
+     216.304,
+     216.412,
+     216.52,
+     216.77,
+     217.02,
+     217.27,
+     217.52,
+     217.77,
+     218.02,
+     218.27,
+     218.52
+    ],
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 220.56
+  },
+  {
+   "id": "047_equote",
+   "kind": "equote",
+   "t": 220.56,
+   "props": {
+    "label": "Josephus · Antiquities 18.35 · translation",
+    "text": "“…Joseph, who was called Caiaphas…”",
+    "m0": 1455.904,
+    "m1": 1458.104,
+    "hi": [
+     "Joseph,",
+     "Caiaphas…”"
+    ],
+    "bg": {
+     "photo": "caiaphas"
+    },
+    "toks": [
+     223.7,
+     224.34,
+     224.44,
+     224.6,
+     224.9
+    ],
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 225.78
+  },
+  {
+   "id": "048_kinetic",
+   "kind": "kinetic",
+   "t": 225.78,
+   "props": {
+    "pre": "high priest for roughly",
+    "word": "18 YEARS",
+    "word_at": 227.29,
+    "post": "under Roman rule",
+    "post_at": 227.86,
+    "bg": {
+     "plate": "S40_caesarea_theatre"
+    },
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 229.6
+  },
+  {
+   "id": "049_plate",
+   "kind": "plate",
+   "t": 229.6,
+   "props": {
+    "id": "S38_peace_forest_1990",
+    "z": [
+     1.12,
+     1.04
+    ],
+    "big": {
+     "text": "NOV 1990",
+     "at": 229.72
+    },
+    "scrim": "top",
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 231.78
+  },
+  {
+   "id": "050_plate",
+   "kind": "plate",
+   "t": 231.78,
+   "props": {
+    "id": "S38_peace_forest_1990",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "x": [
+     -160,
+     -220
+    ],
+    "y": [
+     -40,
+     -60
+    ],
+    "label": {
+     "kicker": "Jerusalem · Peace Forest",
+     "title": "The ground gives way",
+     "at": 234.98
+    },
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 237.04
+  },
+  {
+   "id": "051_plate",
+   "kind": "plate",
+   "t": 237.04,
+   "props": {
+    "id": "S39_tomb_ossuaries",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "A first-century family tomb",
+     "title": "Twelve limestone bone boxes",
+     "sub": "ossuaries",
+     "at": 240.12
+    },
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 244.0
+  },
+  {
+   "id": "052_photo",
+   "kind": "photo",
+   "t": 244.0,
+   "props": {
+    "asset": "caiaphas",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Israel Museum, Jerusalem",
+     "title": "Carved rosettes",
+     "at": 246.4
+    },
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 247.6
+  },
+  {
+   "id": "053_photo",
+   "kind": "photo",
+   "t": 247.6,
+   "props": {
+    "asset": "caiaphas",
+    "pos": "50% 60%",
+    "z": [
+     1.5,
+     1.7
+    ],
+    "tealTone": true,
+    "label": {
+     "title": "Scratched on it, twice — a name",
+     "at": 249.86
+    },
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 251.04
+  },
+  {
+   "id": "054_kinetic",
+   "kind": "kinetic",
+   "t": 251.04,
+   "props": {
+    "word": "YEHOSEF BAR QAYAFA",
+    "word_at": 251.16,
+    "post": "Joseph, son of Caiaphas",
+    "post_at": 253.94,
+    "bg": {
+     "photo": "caiaphas"
+    },
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 257.28
+  },
+  {
+   "id": "055_plate",
+   "kind": "plate",
+   "t": 257.28,
+   "props": {
+    "id": "S39_tomb_ossuaries",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "x": [
+     -140,
+     -200
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "Inside",
+     "title": "The bones of several people",
+     "sub": "including a man of about sixty",
+     "at": 258.12
+    },
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 262.14
+  },
+  {
+   "id": "056_match",
+   "kind": "match",
+   "t": 262.14,
+   "props": {
+    "enemyWord": "QAYAFA",
+    "enemyScript": "Yehosef bar Qayafa",
+    "enemyScriptFont": "impact",
+    "enemyNote": "Aramaic, scratched on the ossuary · transliterated",
+    "enemyRef": "The ossuary · Jerusalem · 1st century AD",
+    "enemyQuote": "“Yehosef bar Qayafa” — Joseph, son of Caiaphas",
+    "enemyHi": "Caiaphas",
+    "bibleRef": "Josephus · Antiquities 18.35",
+    "bibleWord": "Caiaphas",
+    "bibleText": "“…Joseph, who was called Caiaphas, the high priest…”",
+    "hitAt": 262.26,
+    "rightAt": 263.96,
+    "threadAt": 265.58,
+    "stampAt": 267.1,
+    "stampText": "SAME NAMES",
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 267.9
+  },
+  {
+   "id": "057_photo",
+   "kind": "photo",
+   "t": 267.9,
+   "props": {
+    "asset": "caiaphas",
+    "pos": "40% 50%",
+    "z": [
+     1.3,
+     1.44
+    ],
+    "x": [
+     0,
+     -60
+    ],
+    "label": {
+     "kicker": "Many scholars believe",
+     "title": "His family tomb — perhaps his own bones",
+     "at": 270.84
+    },
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 272.92
+  },
+  {
+   "id": "058_list",
+   "kind": "list",
+   "t": 272.92,
+   "props": {
+    "world": "teal",
+    "kicker": "But not everyone agrees",
+    "items": [
+     {
+      "text": "The inscription doesn't call him high priest",
+      "mark": "q",
+      "at": 275.24
+     },
+     {
+      "text": "The spelling of the family name is debated",
+      "mark": "q",
+      "at": 277.24
+     }
+    ],
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 280.46
+  },
+  {
+   "id": "059_meter",
+   "kind": "meter",
+   "t": 280.46,
+   "props": {
+    "items": [
+     {
+      "rating": "yellow",
+      "label": "The Caiaphas ossuary",
+      "at": 281.68
+     }
+    ],
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 282.7
+  },
+  {
+   "id": "060_plate",
+   "kind": "plate",
+   "t": 282.7,
+   "props": {
+    "id": "S39_tomb_ossuaries",
+    "z": [
+     1.2,
+     1.08
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "Whatever you believe about that trial",
+     "title": "A real name. A real family.",
+     "at": 285.64
+    },
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 288.78
+  },
+  {
+   "id": "061_kinetic",
+   "kind": "kinetic",
+   "t": 288.78,
+   "props": {
+    "pre": "now, the man who gave",
+    "word": "THE FINAL ORDER",
+    "word_at": 289.92,
+    "bg": {
+     "photo": "pilate"
+    },
+    "backdrop": "img/caiaphas.jpg"
+   },
+   "end": 291.316
+  },
+  {
+   "id": "062_card",
+   "kind": "card",
+   "t": 291.316,
+   "props": {
+    "num": "Chapter thirteen",
+    "backdrop": "img/pilate.jpg",
+    "title": "The Pilate Stone",
+    "sub": "Caesarea Maritima · found 1961",
+    "photo": "pilate"
+   },
+   "end": 294.3
+  },
+  {
+   "id": "063_plate",
+   "kind": "plate",
+   "t": 294.3,
+   "props": {
+    "id": "S40_caesarea_theatre",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "For centuries",
+     "title": "Pontius Pilate — known only from writings",
+     "sub": "the Gospels and a few ancient historians",
+     "at": 295.62
+    },
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 300.92
+  },
+  {
+   "id": "064_kinetic",
+   "kind": "kinetic",
+   "t": 300.92,
+   "props": {
+    "word": "NO PHYSICAL TRACE",
+    "word_at": 301.04,
+    "bg": {
+     "plate": "S40_caesarea_theatre"
+    },
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 302.62
+  },
+  {
+   "id": "065_plate",
+   "kind": "plate",
+   "t": 302.62,
+   "props": {
+    "id": "S41_caesarea_1961",
+    "z": [
+     1.12,
+     1.04
+    ],
+    "big": {
+     "text": "1961",
+     "at": 303.36
+    },
+    "scrim": "top",
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 305.94
+  },
+  {
+   "id": "066_photo",
+   "kind": "photo",
+   "t": 305.94,
+   "props": {
+    "asset": "caesarea",
+    "pos": "50% 80%",
+    "z": [
+     1.25,
+     1.36
+    ],
+    "label": {
+     "kicker": "Caesarea Maritima",
+     "title": "The Roman theatre",
+     "sub": "on Israel's coast",
+     "at": 307.92
+    },
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 308.52
+  },
+  {
+   "id": "067_plate",
+   "kind": "plate",
+   "t": 308.52,
+   "props": {
+    "id": "S41_caesarea_1961",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "x": [
+     -120,
+     -180
+    ],
+    "y": [
+     -50,
+     -70
+    ],
+    "label": {
+     "kicker": "A limestone block",
+     "title": "Reused in a later rebuilding — as a step",
+     "at": 311.66
+    },
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 314.58
+  },
+  {
+   "id": "068_photo",
+   "kind": "photo",
+   "t": 314.58,
+   "props": {
+    "asset": "pilate",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "On the underside · in Latin",
+     "title": "Part of a dedication",
+     "at": 316.68
+    },
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 318.26
+  },
+  {
+   "id": "069_photo",
+   "kind": "photo",
+   "t": 318.26,
+   "props": {
+    "asset": "pilate",
+    "pos": "58% 35%",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "tealTone": true,
+    "label": {
+     "kicker": "In honour of the emperor",
+     "title": "Tiberius",
+     "at": 320.54
+    },
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 324.08
+  },
+  {
+   "id": "070_kinetic",
+   "kind": "kinetic",
+   "t": 324.08,
+   "props": {
+    "word": "PONTIUS PILATUS",
+    "word_at": 324.2,
+    "post": "Prefect of Judaea",
+    "post_at": 326.42,
+    "bg": {
+     "photo": "pilate"
+    },
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 330.36
+  },
+  {
+   "id": "071_photo",
+   "kind": "photo",
+   "t": 330.36,
+   "props": {
+    "asset": "pilate",
+    "pos": "60% 55%",
+    "z": [
+     1.3,
+     1.44
+    ],
+    "x": [
+     0,
+     -50
+    ],
+    "label": {
+     "kicker": "His real official title",
+     "title": "Carved while he was in office",
+     "at": 332.36
+    },
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 334.3
+  },
+  {
+   "id": "072_match",
+   "kind": "match",
+   "t": 334.3,
+   "props": {
+    "enemyWord": "PILATUS",
+    "enemyScript": "[PONTI]VS PILATVS",
+    "enemyScriptFont": "impact",
+    "enemyNote": "Latin, carved in stone · “[PRAEF]ECTVS IVDA[EAE]”",
+    "enemyRef": "The enemy · Pilate Stone · Caesarea · AD 26–36",
+    "enemyQuote": "“…Pontius Pilatus… Prefect of Judaea…”",
+    "enemyHi": "Pilatus…",
+    "bibleRef": "The Bible · Luke 3:1 · KJV",
+    "bibleWord": "Pilate",
+    "bibleText": "“Now in the fifteenth year of the reign of Tiberius Caesar, Pontius Pilate being governor of Judaea…”",
+    "hitAt": 334.42,
+    "rightAt": 338.26,
+    "threadAt": 340.14,
+    "stampAt": 342.38,
+    "stampText": "SAME GOVERNOR",
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 342.78
+  },
+  {
+   "id": "073_kinetic",
+   "kind": "kinetic",
+   "t": 342.78,
+   "props": {
+    "pre": "an enemy record that's",
+    "word": "EASY TO FORGET",
+    "word_at": 344.68,
+    "bg": {
+     "plate": "S40_caesarea_theatre"
+    },
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 345.84
+  },
+  {
+   "id": "074_stitle",
+   "kind": "stitle",
+   "t": 345.84,
+   "props": {
+    "kicker": "Rome · c. AD 116",
+    "big": "Tacitus",
+    "sub": "He despised Christians — “a deadly superstition”",
+    "sub_at": 351.36,
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 353.08
+  },
+  {
+   "id": "075_equote",
+   "kind": "equote",
+   "t": 353.08,
+   "props": {
+    "label": "The enemy · Tacitus · Annals 15.44 · translation",
+    "text": "“Christ… suffered the extreme penalty during the reign of Tiberius at the hands of one of our procurators, Pontius Pilatus…”",
+    "m0": 1582.404,
+    "m1": 1590.384,
+    "hi": [
+     "Pontius",
+     "Pilatus…”"
+    ],
+    "bg": {
+     "photo": "pilate"
+    },
+    "toks": [
+     353.7,
+     353.98,
+     354.7,
+     354.94,
+     355.4,
+     355.88,
+     356.24,
+     356.4,
+     356.6,
+     356.76,
+     357.58,
+     357.78,
+     357.9,
+     358.12,
+     358.32,
+     358.44,
+     358.56,
+     358.7,
+     359.86,
+     360.14
+    ],
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 361.06
+  },
+  {
+   "id": "076_slams",
+   "kind": "slams",
+   "t": 361.06,
+   "props": {
+    "words": [
+     [
+      "A Roman stone.",
+      361.18
+     ],
+     [
+      "A Roman historian.",
+      362.66
+     ],
+     [
+      "THE SAME MAN.",
+      366.64
+     ]
+    ],
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 367.88
+  },
+  {
+   "id": "077_meter",
+   "kind": "meter",
+   "t": 367.88,
+   "props": {
+    "items": [
+     {
+      "rating": "green",
+      "label": "The Pilate Stone",
+      "at": 369.2
+     }
+    ],
+    "backdrop": "img/pilate.jpg"
+   },
+   "end": 370.05
+  },
+  {
+   "id": "078_card",
+   "kind": "card",
+   "t": 370.05,
+   "props": {
+    "num": "Chapter fourteen",
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg",
+    "title": "Yehohanan: The Nail",
+    "sub": "Giv'at ha-Mivtar, Jerusalem · 1968",
+    "plate": "S42_crosses_jerusalem"
+   },
+   "end": 373.18
+  },
+  {
+   "id": "079_plate",
+   "kind": "plate",
+   "t": 373.18,
+   "props": {
+    "id": "S42_crosses_jerusalem",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Rome",
+     "title": "Crucified thousands of people",
+     "at": 373.5
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 376.02
+  },
+  {
+   "id": "080_plate",
+   "kind": "plate",
+   "t": 376.02,
+   "props": {
+    "id": "S42_crosses_jerusalem",
+    "z": [
+     1.4,
+     1.55
+    ],
+    "x": [
+     -100,
+     -160
+    ],
+    "label": {
+     "kicker": "Josephus · Jewish War 5.11",
+     "title": "So many crosses the soldiers ran out of space",
+     "at": 379.96
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 381.42
+  },
+  {
+   "id": "081_kinetic",
+   "kind": "kinetic",
+   "t": 381.42,
+   "props": {
+    "pre": "for a long time, archaeology had found almost",
+    "word": "NO TRACE",
+    "word_at": 384.54,
+    "post": "of crucifixion",
+    "post_at": 385.68,
+    "bg": {
+     "plate": "S42_crosses_jerusalem"
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 386.84
+  },
+  {
+   "id": "082_list",
+   "kind": "list",
+   "t": 386.84,
+   "props": {
+    "world": "teal",
+    "kicker": "Why so little?",
+    "items": [
+     {
+      "text": "Many victims were never given a proper burial",
+      "mark": "dot",
+      "at": 386.96
+     },
+     {
+      "text": "Iron nails were valuable — pulled out and reused",
+      "mark": "dot",
+      "at": 389.56
+     },
+     {
+      "text": "Some even kept a crucifixion nail as a charm",
+      "mark": "dot",
+      "at": 395.14
+     }
+    ],
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 392.53
+  },
+  {
+   "id": "082_listb",
+   "kind": "list",
+   "t": 392.53,
+   "props": {
+    "world": "teal",
+    "kicker": "Why so little?",
+    "items": [
+     {
+      "text": "Many victims were never given a proper burial",
+      "mark": "dot",
+      "at": 386.96
+     },
+     {
+      "text": "Iron nails were valuable — pulled out and reused",
+      "mark": "dot",
+      "at": 389.56
+     },
+     {
+      "text": "Some even kept a crucifixion nail as a charm",
+      "mark": "dot",
+      "at": 395.14
+     }
+    ],
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg",
+    "second": true
+   },
+   "end": 398.22
+  },
+  {
+   "id": "083_plate",
+   "kind": "plate",
+   "t": 398.22,
+   "props": {
+    "id": "S43_givat_hamivtar_1968",
+    "z": [
+     1.12,
+     1.04
+    ],
+    "big": {
+     "text": "1968",
+     "at": 399.04
+    },
+    "scrim": "top",
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 400.3
+  },
+  {
+   "id": "084_plate",
+   "kind": "plate",
+   "t": 400.3,
+   "props": {
+    "id": "S43_givat_hamivtar_1968",
+    "z": [
+     1.45,
+     1.6
+    ],
+    "x": [
+     -100,
+     -160
+    ],
+    "y": [
+     -30,
+     -50
+    ],
+    "label": {
+     "kicker": "North-east Jerusalem · Giv'at ha-Mivtar",
+     "title": "Jewish family tombs",
+     "at": 405.66
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 406.9
+  },
+  {
+   "id": "085_plate",
+   "kind": "plate",
+   "t": 406.9,
+   "props": {
+    "id": "S39_tomb_ossuaries",
+    "z": [
+     1.3,
+     1.42
+    ],
+    "x": [
+     120,
+     60
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "Inside one ossuary",
+     "title": "A man in his twenties",
+     "at": 408.94
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 410.36
+  },
+  {
+   "id": "086_kinetic",
+   "kind": "kinetic",
+   "t": 410.36,
+   "props": {
+    "pre": "on the box, a name",
+    "word": "YEHOHANAN",
+    "word_at": 412.18,
+    "bg": {
+     "plate": "S39_tomb_ossuaries"
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 413.04
+  },
+  {
+   "id": "087_photo",
+   "kind": "photo",
+   "t": 413.04,
+   "props": {
+    "asset": "heel",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "His right heel bone",
+     "title": "Pierced by an iron nail",
+     "sub": "about 11.5 cm long",
+     "at": 414.68
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 418.44
+  },
+  {
+   "id": "088_photo",
+   "kind": "photo",
+   "t": 418.44,
+   "props": {
+    "asset": "heel",
+    "pos": "60% 45%",
+    "z": [
+     1.5,
+     1.68
+    ],
+    "x": [
+     -60,
+     -110
+    ],
+    "tealTone": true,
+    "label": {
+     "title": "The tip was bent",
+     "sub": "it probably struck a knot in the wood",
+     "at": 418.56
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 422.32
+  },
+  {
+   "id": "089_kinetic",
+   "kind": "kinetic",
+   "t": 422.32,
+   "props": {
+    "pre": "it couldn't be pulled out —",
+    "word": "BURIED WITH THE NAIL",
+    "word_at": 424.42,
+    "bg": {
+     "plate": "S43_givat_hamivtar_1968"
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 426.98
+  },
+  {
+   "id": "090_photo",
+   "kind": "photo",
+   "t": 426.98,
+   "props": {
+    "asset": "heel",
+    "pos": "30% 50%",
+    "z": [
+     1.3,
+     1.44
+    ],
+    "x": [
+     40,
+     -20
+    ],
+    "label": {
+     "kicker": "Between the nail's head and the bone",
+     "title": "Traces of wood",
+     "sub": "from a small plaque",
+     "at": 429.2
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 433.56
+  },
+  {
+   "id": "091_kinetic",
+   "kind": "kinetic",
+   "t": 433.56,
+   "props": {
+    "pre": "for decades, he was",
+    "word": "THE ONLY ONE",
+    "word_at": 435.0,
+    "bg": {
+     "plate": "S42_crosses_jerusalem"
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 435.72
+  },
+  {
+   "id": "092_slams",
+   "kind": "slams",
+   "t": 435.72,
+   "props": {
+    "words": [
+     [
+      "2017 · Fenstanton, England",
+      439.13
+     ],
+     [
+      "A NAIL THROUGH THE HEEL",
+      441.48
+     ]
+    ],
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 443.0
+  },
+  {
+   "id": "093_kinetic",
+   "kind": "kinetic",
+   "t": 443.0,
+   "props": {
+    "pre": "announced in 2021 — only the",
+    "word": "SECOND CASE EVER",
+    "word_at": 445.9,
+    "post": "with the nail still in place",
+    "post_at": 447.38,
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 449.44
+  },
+  {
+   "id": "094_stitle",
+   "kind": "stitle",
+   "t": 449.44,
+   "props": {
+    "kicker": "To be clear",
+    "big": "Yehohanan is not Jesus.",
+    "sub": "Same century · same city · same Roman punishment",
+    "sub_at": 452.1,
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 457.32
+  },
+  {
+   "id": "095_plate",
+   "kind": "plate",
+   "t": 457.32,
+   "props": {
+    "id": "S42_crosses_jerusalem",
+    "z": [
+     1.2,
+     1.08
+    ],
+    "label": {
+     "kicker": "His bones show",
+     "title": "Rome nailed its victims to the cross",
+     "sub": "first-century Jerusalem",
+     "at": 460.3
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 462.26
+  },
+  {
+   "id": "096_plate",
+   "kind": "plate",
+   "t": 462.26,
+   "props": {
+    "id": "S44_laid_to_rest",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "And a crucified man",
+     "title": "could still be laid to rest in a family tomb",
+     "at": 464.96
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 466.76
+  },
+  {
+   "id": "097_plate",
+   "kind": "plate",
+   "t": 466.76,
+   "props": {
+    "id": "S44_laid_to_rest",
+    "z": [
+     1.35,
+     1.48
+    ],
+    "x": [
+     -200,
+     -260
+    ],
+    "lantern": true,
+    "label": {
+     "kicker": "The Gospels",
+     "title": "The tomb of Joseph of Arimathea",
+     "at": 469.82
+    },
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 471.38
+  },
+  {
+   "id": "098_sverse",
+   "kind": "sverse",
+   "t": 471.38,
+   "props": {
+    "ref": "The Bible · Luke 24:39 · KJV",
+    "text": "“Behold my hands and my feet, that it is I myself.”",
+    "m0": 1698.844,
+    "m1": 1704.964,
+    "hi": [
+     "hands",
+     "feet,"
+    ],
+    "cut": {
+     "plate": "S42_crosses_jerusalem"
+    },
+    "toks": [
+     472.64,
+     473.86,
+     474.12,
+     474.5,
+     474.84,
+     475.0,
+     475.74,
+     476.06,
+     476.2,
+     476.38,
+     476.74
+    ],
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 478.64
+  },
+  {
+   "id": "099_sverse",
+   "kind": "sverse",
+   "t": 478.64,
+   "props": {
+    "ref": "The Bible · John 20:25 · KJV",
+    "text": "“Except I shall see in his hands the print of the nails… I will not believe.”",
+    "m0": 1706.544,
+    "m1": 1712.904,
+    "hi": [
+     "nails…"
+    ],
+    "cut": {
+     "photo": "heel"
+    },
+    "tag": "Replica · Israel Museum",
+    "toks": [
+     480.34,
+     481.34,
+     481.68,
+     481.84,
+     482.16,
+     482.34,
+     482.5,
+     482.82,
+     483.1,
+     483.36,
+     483.62,
+     483.78,
+     484.42,
+     484.82,
+     484.96,
+     485.26
+    ],
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 486.58
+  },
+  {
+   "id": "100_meter",
+   "kind": "meter",
+   "t": 486.58,
+   "props": {
+    "items": [
+     {
+      "rating": "green",
+      "label": "Yehohanan's heel bone",
+      "at": 487.8
+     }
+    ],
+    "backdrop": "img/v2/scenes/S42_crosses_jerusalem.jpg"
+   },
+   "end": 488.65
+  },
+  {
+   "id": "101_card",
+   "kind": "card",
+   "t": 488.65,
+   "props": {
+    "num": "One last stone",
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg",
+    "title": "The Gallio Inscription",
+    "sub": "Delphi · c. AD 52",
+    "photo": "gallio"
+   },
+   "end": 491.78
+  },
+  {
+   "id": "102_plate",
+   "kind": "plate",
+   "t": 491.78,
+   "props": {
+    "id": "S45_delphi_temple",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Delphi · Greece",
+     "title": "The temple of Apollo",
+     "at": 493.02
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 495.18
+  },
+  {
+   "id": "103_frame",
+   "kind": "frame",
+   "t": 495.18,
+   "props": {
+    "asset": "gallio",
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg",
+    "label": {
+     "kicker": "A letter of the emperor Claudius",
+     "title": "Carved into the temple of Apollo",
+     "at": 497.92
+    }
+   },
+   "end": 499.96
+  },
+  {
+   "id": "104_map",
+   "kind": "map",
+   "t": 499.96,
+   "props": {
+    "cams": [
+     {
+      "t": 500.08,
+      "lon": 23.6,
+      "lat": 38.2,
+      "zoom": 3.4
+     },
+     {
+      "t": 501.74,
+      "lon": 22.9,
+      "lat": 38.1,
+      "zoom": 4.2
+     }
+    ],
+    "regions": [
+     {
+      "region": "achaia",
+      "role": "primary",
+      "inF": 501.74
+     }
+    ],
+    "labels": [
+     {
+      "text": "Delphi",
+      "lon": 22.5,
+      "lat": 38.48,
+      "inF": 500.08,
+      "kind": "city"
+     },
+     {
+      "text": "Corinth",
+      "lon": 22.88,
+      "lat": 37.91,
+      "inF": 501.74,
+      "kind": "capital"
+     },
+     {
+      "text": "Achaia",
+      "lon": 22.2,
+      "lat": 37.45,
+      "inF": 501.74,
+      "size": 34
+     }
+    ],
+    "title": {
+     "title": "The province of Achaia",
+     "sub": "Delphi · Corinth",
+     "inF": 501.74
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 503.16
+  },
+  {
+   "id": "105_kinetic",
+   "kind": "kinetic",
+   "t": 503.16,
+   "props": {
+    "pre": "Gallio, brother of Seneca — dated to around",
+    "word": "AD 52",
+    "word_at": 507.38,
+    "bg": {
+     "plate": "S45_delphi_temple"
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 509.36
+  },
+  {
+   "id": "106_match",
+   "kind": "match",
+   "t": 509.36,
+   "props": {
+    "enemyWord": "GALLIO",
+    "enemyScript": "Iounios Gallion",
+    "enemyScriptFont": "impact",
+    "enemyNote": "Greek, transliterated · proconsul of Achaia",
+    "enemyRef": "The enemy · Gallio Inscription · Delphi · c. AD 52",
+    "enemyQuote": "“…Junius Gallio, my friend, and proconsul of Achaia…”",
+    "enemyHi": "Gallio,",
+    "bibleRef": "The Bible · Acts 18:12 · KJV",
+    "bibleWord": "Gallio",
+    "bibleText": "“And when Gallio was the deputy of Achaia, the Jews made insurrection with one accord against Paul…”",
+    "hitAt": 509.48,
+    "rightAt": 510.88,
+    "threadAt": 511.94,
+    "stampAt": 516.94,
+    "stampText": "SAME PROCONSUL",
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 518.34
+  },
+  {
+   "id": "107_plate",
+   "kind": "plate",
+   "t": 518.34,
+   "props": {
+    "id": "S46_corinth_tribunal",
+    "z": [
+     1.04,
+     1.14
+    ],
+    "label": {
+     "kicker": "Corinth · the judgment seat",
+     "title": "Paul in Corinth: c. AD 51–52",
+     "at": 522.26
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 524.52
+  },
+  {
+   "id": "108_kinetic",
+   "kind": "kinetic",
+   "t": 524.52,
+   "props": {
+    "pre": "an emperor, without knowing it, put",
+    "word": "A TIMESTAMP",
+    "word_at": 526.98,
+    "post": "on an apostle",
+    "post_at": 527.58,
+    "bg": {
+     "plate": "S46_corinth_tribunal"
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 529.48
+  },
+  {
+   "id": "109_map",
+   "kind": "map",
+   "t": 529.48,
+   "props": {
+    "cams": [
+     {
+      "t": 529.6,
+      "lon": 38.5,
+      "lat": 33.4,
+      "zoom": 1.6
+     },
+     {
+      "t": 534.68,
+      "lon": 42.0,
+      "lat": 33.0,
+      "zoom": 1.25
+     }
+    ],
+    "regions": [
+     {
+      "region": "moab",
+      "role": "primary",
+      "inF": 531.42
+     },
+     {
+      "region": "aram",
+      "role": "primary",
+      "inF": 532.24
+     },
+     {
+      "region": "assyria",
+      "role": "primary",
+      "inF": 532.84
+     },
+     {
+      "region": "babylonia",
+      "role": "primary",
+      "inF": 533.7
+     },
+     {
+      "region": "persia",
+      "role": "primary",
+      "inF": 534.68
+     },
+     {
+      "region": "judaea",
+      "role": "accent",
+      "inF": 535.3
+     }
+    ],
+    "labels": [
+     {
+      "text": "Moab",
+      "lon": 36.1,
+      "lat": 31.2,
+      "inF": 531.42,
+      "kind": "city"
+     },
+     {
+      "text": "Aram",
+      "lon": 36.6,
+      "lat": 33.7,
+      "inF": 532.24,
+      "kind": "city"
+     },
+     {
+      "text": "Assyria",
+      "lon": 43.4,
+      "lat": 36.6,
+      "inF": 532.84,
+      "size": 32
+     },
+     {
+      "text": "Babylon",
+      "lon": 44.42,
+      "lat": 32.54,
+      "inF": 533.7,
+      "kind": "capital"
+     },
+     {
+      "text": "Persia",
+      "lon": 53.0,
+      "lat": 30.6,
+      "inF": 534.68,
+      "size": 32
+     },
+     {
+      "text": "Rome",
+      "lon": 34.9,
+      "lat": 32.45,
+      "inF": 535.3,
+      "kind": "city",
+      "anchor": "end",
+      "sub": "Roman Judaea"
+     }
+    ],
+    "title": {
+     "title": "14 objects",
+     "sub": "Their enemies — and Judah's own voice",
+     "inF": 529.6
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 536.22
+  },
+  {
+   "id": "110_slams",
+   "kind": "slams",
+   "t": 536.22,
+   "props": {
+    "words": [
+     [
+      "Kings who invaded.",
+      536.34
+     ],
+     [
+      "Emperors who deported.",
+      537.62
+     ],
+     [
+      "GOVERNORS WHO EXECUTED.",
+      539.44
+     ]
+    ],
+    "lastScale": 0.88,
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 540.82
+  },
+  {
+   "id": "111_kinetic",
+   "kind": "kinetic",
+   "t": 540.82,
+   "props": {
+    "pre": "and answering them,",
+    "word": "JUDAH'S OWN VOICE",
+    "word_at": 542.72,
+    "bg": {
+     "photo": "ketef_hinnom"
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 544.02
+  },
+  {
+   "id": "112_photo",
+   "kind": "photo",
+   "t": 544.02,
+   "props": {
+    "asset": "tunnel",
+    "z": [
+     1.1,
+     1.2
+    ],
+    "label": {
+     "title": "In a tunnel",
+     "at": 544.14
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 544.9
+  },
+  {
+   "id": "113_photo",
+   "kind": "photo",
+   "t": 544.9,
+   "props": {
+    "asset": "ketef_hinnom",
+    "z": [
+     1.1,
+     1.2
+    ],
+    "label": {
+     "title": "On silver",
+     "at": 545.02
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 545.92
+  },
+  {
+   "id": "114_photo",
+   "kind": "photo",
+   "t": 545.92,
+   "props": {
+    "asset": "lachish_letter3",
+    "z": [
+     1.1,
+     1.2
+    ],
+    "label": {
+     "title": "On broken pottery",
+     "at": 546.04
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 547.14
+  },
+  {
+   "id": "115_photo",
+   "kind": "photo",
+   "t": 547.14,
+   "props": {
+    "asset": "isaiah_53",
+    "z": [
+     1.1,
+     1.2
+    ],
+    "label": {
+     "title": "In a cave",
+     "at": 547.26
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 548.54
+  },
+  {
+   "id": "116_stitle",
+   "kind": "stitle",
+   "t": 548.54,
+   "props": {
+    "kicker": "Honestly",
+    "big": "Archaeology can't prove faith.",
+    "sub": "That was never its job.",
+    "sub_at": 550.78,
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 552.1
+  },
+  {
+   "id": "117_kinetic",
+   "kind": "kinetic",
+   "t": 552.1,
+   "props": {
+    "pre": "but it can test whether the Bible's world",
+    "word": "WAS REAL",
+    "word_at": 554.3,
+    "bg": {
+     "plate": "S30_babylon_falls_539"
+    },
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 555.3
+  },
+  {
+   "id": "118_list",
+   "kind": "list",
+   "t": 555.3,
+   "props": {
+    "world": "paper",
+    "kicker": "What it can test",
+    "items": [
+     {
+      "text": "Its kings",
+      "mark": "check",
+      "at": 555.42
+     },
+     {
+      "text": "Its cities · its wars",
+      "mark": "check",
+      "at": 556.3
+     },
+     {
+      "text": "Even the details its enemies disagreed on",
+      "mark": "check",
+      "at": 558.16
+     }
+    ],
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 560.84
+  },
+  {
+   "id": "119_list",
+   "kind": "list",
+   "t": 560.84,
+   "props": {
+    "world": "teal",
+    "kicker": "What we left out — and why",
+    "items": [
+     {
+      "text": "No “Noah's Ark” rock formation — geologists say it's natural",
+      "mark": "x",
+      "at": 563.24
+     },
+     {
+      "text": "No statue claimed to be Joseph — there's no evidence it is",
+      "mark": "x",
+      "at": 567.26
+     },
+     {
+      "text": "No prophecy maps",
+      "mark": "x",
+      "at": 570.86
+     }
+    ],
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 566.56
+  },
+  {
+   "id": "119_listb",
+   "kind": "list",
+   "t": 566.56,
+   "props": {
+    "world": "teal",
+    "kicker": "What we left out — and why",
+    "items": [
+     {
+      "text": "No “Noah's Ark” rock formation — geologists say it's natural",
+      "mark": "x",
+      "at": 563.24
+     },
+     {
+      "text": "No statue claimed to be Joseph — there's no evidence it is",
+      "mark": "x",
+      "at": 567.26
+     },
+     {
+      "text": "No prophecy maps",
+      "mark": "x",
+      "at": 570.86
+     }
+    ],
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg",
+    "second": true
+   },
+   "end": 572.28
+  },
+  {
+   "id": "120_kinetic",
+   "kind": "kinetic",
+   "t": 572.28,
+   "props": {
+    "pre": "if it couldn't pass the test,",
+    "word": "IT'S NOT HERE",
+    "word_at": 573.84,
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 575.24
+  },
+  {
+   "id": "121_sverse",
+   "kind": "sverse",
+   "t": 575.24,
+   "props": {
+    "ref": "The Bible · 1 Thessalonians 5:21 · KJV",
+    "text": "“Prove all things; hold fast that which is good.”",
+    "m0": 1799.644,
+    "m1": 1804.004,
+    "hi": [
+     "Prove",
+     "good.”"
+    ],
+    "cut": {
+     "plate": "S46_corinth_tribunal"
+    },
+    "toks": [
+     576.44,
+     576.8,
+     577.08,
+     577.84,
+     578.14,
+     578.6,
+     579.0,
+     579.2,
+     579.4
+    ],
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 580.68
+  },
+  {
+   "id": "122_stitle",
+   "kind": "stitle",
+   "t": 580.68,
+   "props": {
+    "kicker": "Your turn",
+    "big": "Which object surprised you most?",
+    "sub": "Tell me in the comments",
+    "sub_at": 582.64,
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 583.86
+  },
+  {
+   "id": "123_list",
+   "kind": "list",
+   "t": 583.86,
+   "props": {
+    "world": "teal",
+    "kicker": "Vote for part 2",
+    "items": [
+     {
+      "text": "The lost Hittite empire",
+      "mark": "dot",
+      "at": 585.3
+     },
+     {
+      "text": "The cities of the apostle Paul",
+      "mark": "dot",
+      "at": 586.8
+     },
+     {
+      "text": "The printing mistakes that gave us the “Wicked Bible”",
+      "mark": "dot",
+      "at": 588.7
+     }
+    ],
+    "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
+   },
+   "end": 591.54
+  },
+  {
+   "id": "124_card",
+   "kind": "card",
+   "t": 591.54,
+   "props": {
+    "num": "Thanks for watching",
+    "backdrop": "img/v2/scenes/S30_babylon_falls_539.jpg",
+    "title": "Israel's Enemies\nWrote These —\nAnd Israel Wrote Back",
+    "sub": "Part 1 · fourteen objects"
+   },
+   "end": 595.548
+  }
+ ],
+ "sfx": [
+  [
+   0.05,
+   "boom",
+   -6
+  ],
+  [
+   0.3,
+   "shimmer",
+   -16,
+   2.0
+  ],
+  [
+   3.13,
+   "whoosh",
+   -17
+  ],
+  [
+   3.43,
+   "hit",
+   -9
+  ],
+  [
+   4.99,
+   "whoosh",
+   -13
+  ],
+  [
+   9.2,
+   "whoosh",
+   -17
+  ],
+  [
+   9.58,
+   "hit",
+   -9
+  ],
+  [
+   11.02,
+   "whoosh",
+   -17
+  ],
+  [
+   20.38,
+   "hit",
+   -8
+  ],
+  [
+   34.16,
+   "tear",
+   -10
+  ],
+  [
+   34.21,
+   "paper_slide",
+   -13
+  ],
+  [
+   40.24,
+   "paper_slide",
+   -13
+  ],
+  [
+   46.22,
+   "tear",
+   -10
+  ],
+  [
+   46.22,
+   "whoosh",
+   -17
+  ],
+  [
+   50.54,
+   "whoosh",
+   -17
+  ],
+  [
+   54.54,
+   "hit",
+   -8
+  ],
+  [
+   55.98,
+   "shimmer",
+   -13,
+   1.4
+  ],
+  [
+   57.22,
+   "stamp",
+   -5
+  ],
+  [
+   58.14,
+   "hit",
+   -8
+  ],
+  [
+   61.48,
+   "hit_soft",
+   -17
+  ],
+  [
+   65.4,
+   "hit_soft",
+   -17
+  ],
+  [
+   68.06,
+   "hit",
+   -8
+  ],
+  [
+   71.16,
+   "hit",
+   -8
+  ],
+  [
+   78.7,
+   "whoosh",
+   -17
+  ],
+  [
+   83.88,
+   "stamp",
+   -8
+  ],
+  [
+   86.26,
+   "whoosh",
+   -13
+  ],
+  [
+   91.6,
+   "whoosh",
+   -17
+  ],
+  [
+   96.66,
+   "boom",
+   -6
+  ],
+  [
+   96.91,
+   "shimmer",
+   -16,
+   2.0
+  ],
+  [
+   99.74,
+   "whoosh",
+   -17
+  ],
+  [
+   100.12,
+   "hit",
+   -9
+  ],
+  [
+   101.48,
+   "whoosh",
+   -17
+  ],
+  [
+   105.96,
+   "whoosh",
+   -17
+  ],
+  [
+   106.08,
+   "rustle",
+   -20,
+   1.6
+  ],
+  [
+   108.94,
+   "whoosh",
+   -13
+  ],
+  [
+   117.32,
+   "rustle",
+   -21,
+   1.4
+  ],
+  [
+   122.48,
+   "hit",
+   -8
+  ],
+  [
+   124.06,
+   "tear",
+   -10
+  ],
+  [
+   124.11,
+   "paper_slide",
+   -13
+  ],
+  [
+   128.12,
+   "tear",
+   -10
+  ],
+  [
+   138.98,
+   "hit",
+   -8
+  ],
+  [
+   148.83,
+   "hit",
+   -8
+  ],
+  [
+   151.66,
+   "rustle",
+   -19,
+   1.8
+  ],
+  [
+   155.48,
+   "hit",
+   -8
+  ],
+  [
+   157.9,
+   "whoosh",
+   -17
+  ],
+  [
+   158.02,
+   "rustle",
+   -21,
+   1.6
+  ],
+  [
+   173.44,
+   "hit",
+   -8
+  ],
+  [
+   174.78,
+   "tear",
+   -10
+  ],
+  [
+   174.9,
+   "hit_soft",
+   -17
+  ],
+  [
+   179.26,
+   "hit_soft",
+   -17
+  ],
+  [
+   181.59,
+   "paper_slide",
+   -13
+  ],
+  [
+   188.24,
+   "tear",
+   -10
+  ],
+  [
+   189.46,
+   "hit",
+   -8
+  ],
+  [
+   191.84,
+   "whoosh",
+   -17
+  ],
+  [
+   199.88,
+   "whoosh",
+   -17
+  ],
+  [
+   204.88,
+   "rustle",
+   -21,
+   1.4
+  ],
+  [
+   208.92,
+   "stamp",
+   -8
+  ],
+  [
+   210.98,
+   "hit",
+   -8
+  ],
+  [
+   211.96,
+   "boom",
+   -6
+  ],
+  [
+   212.21,
+   "shimmer",
+   -16,
+   2.0
+  ],
+  [
+   215.04,
+   "tear",
+   -10
+  ],
+  [
+   215.09,
+   "paper_slide",
+   -13
+  ],
+  [
+   220.56,
+   "tear",
+   -10
+  ],
+  [
+   227.29,
+   "hit",
+   -8
+  ],
+  [
+   229.6,
+   "whoosh",
+   -17
+  ],
+  [
+   229.72,
+   "hit",
+   -9
+  ],
+  [
+   231.78,
+   "whoosh",
+   -17
+  ],
+  [
+   237.04,
+   "whoosh",
+   -17
+  ],
+  [
+   240.12,
+   "stone",
+   -15
+  ],
+  [
+   244.12,
+   "stone",
+   -13
+  ],
+  [
+   251.16,
+   "hit",
+   -8
+  ],
+  [
+   251.16,
+   "stone",
+   -12
+  ],
+  [
+   257.28,
+   "whoosh",
+   -17
+  ],
+  [
+   262.26,
+   "hit",
+   -8
+  ],
+  [
+   265.58,
+   "shimmer",
+   -13,
+   1.4
+  ],
+  [
+   267.1,
+   "stamp",
+   -5
+  ],
+  [
+   275.24,
+   "hit_soft",
+   -17
+  ],
+  [
+   277.24,
+   "hit_soft",
+   -17
+  ],
+  [
+   281.68,
+   "stamp",
+   -8
+  ],
+  [
+   282.7,
+   "whoosh",
+   -17
+  ],
+  [
+   289.92,
+   "hit",
+   -8
+  ],
+  [
+   291.366,
+   "boom",
+   -6
+  ],
+  [
+   291.616,
+   "shimmer",
+   -16,
+   2.0
+  ],
+  [
+   294.3,
+   "whoosh",
+   -17
+  ],
+  [
+   301.04,
+   "hit",
+   -8
+  ],
+  [
+   302.62,
+   "whoosh",
+   -17
+  ],
+  [
+   303.36,
+   "hit",
+   -9
+  ],
+  [
+   308.52,
+   "whoosh",
+   -17
+  ],
+  [
+   308.64,
+   "stone",
+   -12
+  ],
+  [
+   314.7,
+   "stone",
+   -14
+  ],
+  [
+   324.2,
+   "hit",
+   -8
+  ],
+  [
+   324.2,
+   "stone",
+   -12
+  ],
+  [
+   334.42,
+   "hit",
+   -8
+  ],
+  [
+   340.14,
+   "shimmer",
+   -13,
+   1.4
+  ],
+  [
+   342.38,
+   "stamp",
+   -5
+  ],
+  [
+   344.68,
+   "hit",
+   -8
+  ],
+  [
+   345.84,
+   "tear",
+   -10
+  ],
+  [
+   345.89,
+   "paper_slide",
+   -13
+  ],
+  [
+   353.08,
+   "tear",
+   -10
+  ],
+  [
+   361.18,
+   "hit",
+   -8
+  ],
+  [
+   362.66,
+   "hit",
+   -8
+  ],
+  [
+   366.64,
+   "hit",
+   -8
+  ],
+  [
+   369.2,
+   "stamp",
+   -8
+  ],
+  [
+   370.1,
+   "boom",
+   -6
+  ],
+  [
+   370.35,
+   "shimmer",
+   -16,
+   2.0
+  ],
+  [
+   373.18,
+   "whoosh",
+   -17
+  ],
+  [
+   376.02,
+   "whoosh",
+   -17
+  ],
+  [
+   384.54,
+   "hit",
+   -8
+  ],
+  [
+   386.96,
+   "hit_soft",
+   -17
+  ],
+  [
+   386.96,
+   "hit_soft",
+   -17
+  ],
+  [
+   389.56,
+   "hit_soft",
+   -17
+  ],
+  [
+   389.56,
+   "hit_soft",
+   -17
+  ],
+  [
+   395.14,
+   "hit_soft",
+   -17
+  ],
+  [
+   395.14,
+   "hit_soft",
+   -17
+  ],
+  [
+   398.22,
+   "whoosh",
+   -17
+  ],
+  [
+   399.04,
+   "hit",
+   -9
+  ],
+  [
+   400.3,
+   "whoosh",
+   -17
+  ],
+  [
+   406.9,
+   "whoosh",
+   -17
+  ],
+  [
+   407.02,
+   "stone",
+   -14
+  ],
+  [
+   412.18,
+   "hit",
+   -8
+  ],
+  [
+   413.16,
+   "stone",
+   -13
+  ],
+  [
+   424.42,
+   "hit",
+   -8
+  ],
+  [
+   435.0,
+   "hit",
+   -8
+  ],
+  [
+   439.13,
+   "hit",
+   -8
+  ],
+  [
+   441.48,
+   "hit",
+   -8
+  ],
+  [
+   445.9,
+   "hit",
+   -8
+  ],
+  [
+   449.44,
+   "tear",
+   -10
+  ],
+  [
+   449.49,
+   "paper_slide",
+   -13
+  ],
+  [
+   457.32,
+   "tear",
+   -10
+  ],
+  [
+   457.32,
+   "whoosh",
+   -17
+  ],
+  [
+   462.26,
+   "whoosh",
+   -17
+  ],
+  [
+   466.76,
+   "whoosh",
+   -17
+  ],
+  [
+   471.38,
+   "tear",
+   -10
+  ],
+  [
+   471.43,
+   "paper_slide",
+   -13
+  ],
+  [
+   478.69,
+   "paper_slide",
+   -13
+  ],
+  [
+   486.58,
+   "tear",
+   -10
+  ],
+  [
+   487.8,
+   "stamp",
+   -8
+  ],
+  [
+   488.7,
+   "boom",
+   -6
+  ],
+  [
+   488.95,
+   "shimmer",
+   -16,
+   2.0
+  ],
+  [
+   491.78,
+   "whoosh",
+   -17
+  ],
+  [
+   499.96,
+   "whoosh",
+   -13
+  ],
+  [
+   500.08,
+   "clock",
+   -24,
+   6.0
+  ],
+  [
+   507.38,
+   "hit",
+   -8
+  ],
+  [
+   509.48,
+   "hit",
+   -8
+  ],
+  [
+   511.94,
+   "shimmer",
+   -13,
+   1.4
+  ],
+  [
+   516.94,
+   "stamp",
+   -5
+  ],
+  [
+   518.34,
+   "whoosh",
+   -17
+  ],
+  [
+   524.64,
+   "clock",
+   -20,
+   5.0
+  ],
+  [
+   526.98,
+   "hit",
+   -8
+  ],
+  [
+   529.48,
+   "whoosh",
+   -13
+  ],
+  [
+   536.34,
+   "hit",
+   -8
+  ],
+  [
+   537.62,
+   "hit",
+   -8
+  ],
+  [
+   539.44,
+   "hit",
+   -8
+  ],
+  [
+   542.72,
+   "hit",
+   -8
+  ],
+  [
+   548.54,
+   "tear",
+   -10
+  ],
+  [
+   548.59,
+   "paper_slide",
+   -13
+  ],
+  [
+   552.1,
+   "tear",
+   -10
+  ],
+  [
+   554.3,
+   "hit",
+   -8
+  ],
+  [
+   555.3,
+   "tear",
+   -10
+  ],
+  [
+   555.42,
+   "hit_soft",
+   -17
+  ],
+  [
+   556.3,
+   "hit_soft",
+   -17
+  ],
+  [
+   558.16,
+   "hit_soft",
+   -17
+  ],
+  [
+   560.84,
+   "tear",
+   -10
+  ],
+  [
+   563.24,
+   "hit_soft",
+   -17
+  ],
+  [
+   563.24,
+   "hit_soft",
+   -17
+  ],
+  [
+   567.26,
+   "hit_soft",
+   -17
+  ],
+  [
+   567.26,
+   "hit_soft",
+   -17
+  ],
+  [
+   570.86,
+   "hit_soft",
+   -17
+  ],
+  [
+   570.86,
+   "hit_soft",
+   -17
+  ],
+  [
+   573.84,
+   "hit",
+   -8
+  ],
+  [
+   575.24,
+   "tear",
+   -10
+  ],
+  [
+   575.29,
+   "paper_slide",
+   -13
+  ],
+  [
+   580.73,
+   "paper_slide",
+   -13
+  ],
+  [
+   583.86,
+   "tear",
+   -10
+  ],
+  [
+   585.3,
+   "hit_soft",
+   -17
+  ],
+  [
+   586.8,
+   "hit_soft",
+   -17
+  ],
+  [
+   588.7,
+   "hit_soft",
+   -17
+  ],
+  [
+   591.59,
+   "boom",
+   -6
+  ],
+  [
+   591.84,
+   "shimmer",
+   -16,
+   2.0
+  ]
+ ],
+ "music": [
+  {
+   "from": 0.0,
+   "to": 57.9,
+   "mood": "swell"
+  },
+  {
+   "from": 57.9,
+   "to": 96.61,
+   "mood": "theme"
+  },
+  {
+   "from": 96.61,
+   "to": 150.48,
+   "mood": "swell"
+  },
+  {
+   "from": 150.48,
+   "to": 211.91,
+   "mood": "reveal"
+  },
+  {
+   "from": 211.91,
+   "to": 251.16,
+   "mood": "swell"
+  },
+  {
+   "from": 251.16,
+   "to": 291.316,
+   "mood": "match"
+  },
+  {
+   "from": 291.316,
+   "to": 334.42,
+   "mood": "swell"
+  },
+  {
+   "from": 334.42,
+   "to": 370.05,
+   "mood": "match"
+  },
+  {
+   "from": 370.05,
+   "to": 449.56,
+   "mood": "night"
+  },
+  {
+   "from": 449.56,
+   "to": 488.65,
+   "mood": "theme"
+  },
+  {
+   "from": 488.65,
+   "to": 529.6,
+   "mood": "swell"
+  },
+  {
+   "from": 529.6,
+   "to": 595.548,
+   "mood": "theme"
+  }
+ ]
+}

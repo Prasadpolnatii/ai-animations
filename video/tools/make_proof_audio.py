@@ -44,6 +44,8 @@ def _flag(name, default=None, has_value=True):
 BGM = _flag("--bgm")
 BGM_LEVEL = float(_flag("--bgm-level", "-18"))
 SYNTH_SCORE = bool(_flag("--synth-score", False, has_value=False))
+SFX_REF = _flag("--sfx-ref-cut")           # level the effects against this (earlier) cue list's bus ...
+SFX_TRIM = float(_flag("--sfx-trim-db", "0"))  # ... minus this many dB, instead of normalising the new bus
 sys.argv = [sys.argv[0]] + ARGS
 CUT = json.load(open(sys.argv[3] if len(sys.argv) > 3 else "src/v2/proofCut.json"))
 BATCH = "id" in CUT
@@ -352,7 +354,72 @@ def clock(dur):
         out[j:j + pm] += np.sin(2 * np.pi * 52 * tp) * np.exp(-tp * 11) * 0.35
     return out * env_adsr(n, 0.4, 0.1, 1.0, 0.6)
 
+# ── soft texture pool (v2 effects): quiet, natural, each instance pitch/EQ-varied by vary() at placement
+def _hann_bump(n, centre, width):
+    t = np.arange(n) / SR
+    return np.exp(-((t - centre) / width) ** 2)
+
+def tx_parchment(d):
+    """gentle parchment brush"""
+    d = max(0.7, min(d, 1.2)); n = int(d * SR)
+    grain = 0.7 + 0.3 * lp(noise(n), 25) / 0.05
+    return bp(noise(n), 1800, 7000) * _hann_bump(n, 0.38 * d, 0.22 * d) * np.clip(grain, 0.2, 1.6)
+
+def tx_scroll(d):
+    """soft cloth / scroll turn"""
+    d = max(0.8, min(d, 1.3)); n = int(d * SR)
+    body = bp(noise(n), 400, 2800) * (_hann_bump(n, 0.25 * d, 0.12 * d) + 0.8 * _hann_bump(n, 0.62 * d, 0.16 * d))
+    t = np.arange(n) / SR
+    return body + 0.25 * np.sin(2 * np.pi * 120 * t) * _hann_bump(n, 0.62 * d, 0.05)
+
+def tx_stone(d):
+    """muted stone / ceramic tap"""
+    n = int(0.55 * SR); t = np.arange(n) / SR; f0 = rng.uniform(520, 760)
+    ring = sum(a * np.sin(2 * np.pi * f0 * m * t) * np.exp(-t * k) for a, m, k in ((0.5, 1.0, 26), (0.25, 2.32, 38), (0.12, 4.1, 55)))
+    click = lp(noise(n), 3000) * np.exp(-t * 300) * 0.6
+    thump = np.sin(2 * np.pi * 90 * t) * np.exp(-t * 18) * 0.5
+    return ring + click + thump
+
+def tx_air(d):
+    """subtle low air swell"""
+    d = max(1.4, min(d, 2.6)); n = int(d * SR)
+    return hp(lp(noise(n), 380), 55) * _hann_bump(n, 0.5 * d, 0.3 * d)
+
+def tx_wood(d):
+    """soft wooden / archive thud"""
+    n = int(0.6 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * rng.uniform(135, 170) * t) * np.exp(-t * 14) + bp(noise(n), 300, 1200) * np.exp(-t * 35) * 0.5
+            + np.sin(2 * np.pi * 380 * t) * np.exp(-t * 30) * 0.12)
+
+def tx_stylus(d):
+    """delicate quill / stylus scratch"""
+    n = int(0.9 * SR); out = np.zeros(n); t0 = 0.05
+    for _ in range(int(rng.integers(3, 5))):
+        m = int(rng.uniform(0.06, 0.12) * SR); i = int(t0 * SR)
+        if i + m >= n:
+            break
+        out[i:i + m] += bp(noise(m), 2500, 7000) * np.hanning(m) * rng.uniform(0.6, 1.0)
+        t0 += m / SR + rng.uniform(0.04, 0.12)
+    return out
+
+def tx_linen(d):
+    """soft linen / cloth rub"""
+    d = max(0.8, min(d, 1.4)); n = int(d * SR); t = np.arange(n) / SR
+    return bp(noise(n), 600, 3000) * (0.6 + 0.4 * np.sin(2 * np.pi * rng.uniform(3, 5) * t)) * np.hanning(n)
+
+TEXTURES = {"tx_parchment": tx_parchment, "tx_scroll": tx_scroll, "tx_stone": tx_stone, "tx_air": tx_air, "tx_wood": tx_wood, "tx_stylus": tx_stylus, "tx_linen": tx_linen}
+
+def vary(sig, cents, tilt=True):
+    """per-instance pitch (resample by up to +/- cents) and a gentle random high-frequency tilt"""
+    f = 2 ** (rng.uniform(-cents, cents) / 1200)
+    out = np.interp(np.arange(int(len(sig) / f)) * f, np.arange(len(sig)), sig)
+    if tilt:
+        w = rng.uniform(0.2, 0.6)
+        out = lp(out, rng.uniform(3500, 9000)) * w + out * (1 - w)
+    return out
+
 SFX = {
+    **{k: (lambda d, fn=fn: fn(d)) for k, fn in TEXTURES.items()},
     "rustle": lambda d: rustle(d), "stone": lambda d: stone(), "clock": lambda d: clock(d),
     "fire_bed": lambda d: fire_bed(d), "wind_bed": lambda d: wind_bed(d), "lantern_bed": lambda d: crackle(d, 8, 2500, 9000) * 0.8 + lp(noise(int(d * SR)), 300) * 0.15,
     "whoosh": lambda d: whoosh(), "riser": lambda d: riser(d), "steam": lambda d: steam(d), "crack": lambda d: crack(),
@@ -598,15 +665,23 @@ elif SYNTH_SCORE:
     HAS_MUSIC = True
 
 # ───────────────────────── sound effects ─────────────────────────
-fx = np.zeros((N, 2), np.float32)
-for row in CUT["sfx"]:
-    t, kind, g = row[0], row[1], row[2]
-    d = row[3] if len(row) > 3 else 1.0
-    sig = SFX[kind](d)
-    pan = 0.0 if kind in ("boom", "hit", "stamp", "wind_bed", "riser") else rng.uniform(-0.3, 0.3)
-    place(fx, sig / (np.abs(sig).max() + 1e-9), t, pan=pan, gain=db(g))
-fx = reverb(fx, IR_ROOM, 0.18)
-fx *= (1 - 0.3 * sm)[:, None]  # effects step back a little under the voice too
+def build_fx(rows):
+    bus = np.zeros((N, 2), np.float32)
+    for row in rows:
+        t, kind, g = row[0], row[1], row[2]
+        d = row[3] if len(row) > 3 else 1.0
+        sig = SFX[kind](d)
+        if kind in TEXTURES:
+            sig = vary(sig, 90)
+        elif kind in ("stamp", "boom"):
+            sig = vary(sig, 35, tilt=False)  # no two stamps quite identical
+        pan = 0.0 if kind in ("boom", "hit", "stamp", "wind_bed", "riser") else rng.uniform(-0.3, 0.3)
+        place(bus, sig / (np.abs(sig).max() + 1e-9), t, pan=pan, gain=db(g))
+    bus = reverb(bus, IR_ROOM, 0.18)
+    bus *= (1 - 0.3 * sm)[:, None]  # effects step back a little under the voice too
+    return bus
+
+fx = build_fx(CUT["sfx"])
 
 # ───────────────────────── mix & loudness ─────────────────────────
 from scipy.signal import lfilter, lfilter_zi
@@ -650,7 +725,15 @@ def set_rel(x, rel):
     return x
 if HAS_MUSIC:
     mus = set_rel(mus, BGM_LEVEL if BGM else -11.0)
-fx = set_rel(fx, -8.0)
+if SFX_REF:
+    # fixed gain: the earlier cue list's bus, normalised as before (-8 LU re voice), sets the gain; the new bus
+    # gets that same gain minus SFX_TRIM dB (no re-normalisation, so fewer cues never get louder)
+    ref = build_fx(json.load(open(SFX_REF))["sfx"])
+    g_ref = (L_v - 8.0) - meter.integrated_loudness(ref)
+    del ref
+    fx *= np.float32(db(g_ref - SFX_TRIM))
+else:
+    fx = set_rel(fx, -8.0)
 mix = v2
 del v2
 mix += fx
