@@ -7,3 +7,7 @@ audio/master/*.flac
 # baked from photos/plates by tools/make_fx_textures.py (regenerable; sources are not in git)
 video/public/fx/bd/
 video/public/fx/bg/
+
+# replacement music lives in Drive, not git
+audio/bgm/*
+!audio/bgm/README.md
