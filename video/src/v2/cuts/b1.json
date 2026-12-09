@@ -57,6 +57,7 @@
    "t": 0.0,
    "props": {
     "num": "Chapter two",
+    "backdrop": "img/v2/lino/nimrud_restored.png",
     "title": "The Black Obelisk",
     "sub": "Assyria · c. 825 BC",
     "lino": "img/v2/lino/nimrud_restored.png",
@@ -144,7 +145,8 @@
      "title": "Assyria",
      "sub": "The most feared empire of the age",
      "inF": 3.99
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 4.81
   },
@@ -159,7 +161,8 @@
     "post_at": 4.93,
     "bg": {
      "lino": "img/v2/lino/assyrian_palaces.png"
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 8.63
   },
@@ -177,7 +180,8 @@
      "text": "1846",
      "at": 9.33
     },
-    "scrim": "top"
+    "scrim": "top",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 10.37
   },
@@ -193,7 +197,8 @@
      "sub": "British explorer",
      "at": 11.29
     },
-    "tag": "“Lowering the great winged bull”, Layard's Nineveh expedition · Wellcome Collection · CC BY 4.0"
+    "tag": "“Lowering the great winged bull”, Layard's Nineveh expedition · Wellcome Collection · CC BY 4.0",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 14.71
   },
@@ -214,7 +219,8 @@
     "y": [
      -40,
      -60
-    ]
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 17.37
   },
@@ -239,7 +245,8 @@
      "title": "The Black Obelisk",
      "sub": "Shalmaneser III · c. 825 BC · British Museum",
      "at": 17.49
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 19.75
   },
@@ -262,7 +269,8 @@
      "kicker": "4 sides · 5 rows",
      "title": "Like an ancient comic strip",
      "at": 22.09
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 25.07
   },
@@ -280,7 +288,8 @@
      "kicker": "Kalhu (Nimrud) · c. 841 BC",
      "title": "Tribute for the emperor",
      "at": 25.43
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 28.465
   },
@@ -306,7 +315,8 @@
      "kicker": "Emperor of Assyria · r. 859–824 BC",
      "title": "Shalmaneser III",
      "at": 28.585
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 29.89
   },
@@ -324,7 +334,8 @@
      "kicker": "2nd row",
      "title": "A man face-down at the emperor's feet",
      "at": 31.65
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 34.63
   },
@@ -346,7 +357,8 @@
     "label": {
      "title": "Servants carry the gifts",
      "at": 35.77
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 37.17
   },
@@ -383,7 +395,8 @@
      47.11,
      47.31,
      48.51
-    ]
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 43.47
   },
@@ -421,6 +434,7 @@
      47.31,
      48.51
     ],
+    "backdrop": "img/v2/lino/nimrud_restored.png",
     "second": true
    },
    "end": 49.77
@@ -444,7 +458,8 @@
     "rightAt": 51.39,
     "threadAt": 52.61,
     "stampAt": 53.97,
-    "stampText": "SAME KING"
+    "stampText": "SAME KING",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 54.33
   },
@@ -463,7 +478,8 @@
      "kicker": "The only known image",
      "title": "of a king of Israel — or his envoy",
      "at": 54.85
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 59.63
   },
@@ -476,7 +492,8 @@
     "word_at": 60.51,
     "bg": {
      "photo": "jehu"
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 62.21
   },
@@ -488,7 +505,8 @@
     "pre": "but notice something strange",
     "word": "“SON OF OMRI”?",
     "word_at": 64.11,
-    "break_at": "end"
+    "break_at": "end",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 67.09
   },
@@ -500,7 +518,8 @@
     "kicker": "The Bible · 2 Kings 9–10",
     "big": "Not his son.",
     "sub": "Jehu was the army commander who wiped out Omri's entire family.",
-    "sub_at": 70.73
+    "sub_at": 70.73,
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 75.01
   },
@@ -512,7 +531,8 @@
     "word": "IS THE SCRIBE WRONG?",
     "word_at": 76.43,
     "post": "not exactly",
-    "post_at": 77.79
+    "post_at": 77.79,
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 78.95
   },
@@ -560,7 +580,8 @@
      "title": "To Assyria: “the House of Omri”",
      "sub": "Omri's name had outlived his own dynasty",
      "inF": 81.07
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 86.65
   },
@@ -582,7 +603,8 @@
       "mark": "q",
       "at": 92.63
      }
-    ]
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 91.69
   },
@@ -605,6 +627,7 @@
       "at": 92.63
      }
     ],
+    "backdrop": "img/v2/lino/nimrud_restored.png",
     "second": true
    },
    "end": 96.73
@@ -620,7 +643,8 @@
       "label": "Jehu on the Black Obelisk",
       "at": 97.97
      }
-    ]
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 98.23
   },
@@ -640,7 +664,8 @@
      "title": "Statue of Shalmaneser III",
      "sub": "from Assur · Istanbul Archaeology Museums",
      "at": 101.73
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 103.87
   },
@@ -702,7 +727,8 @@
      "title": "A change of king in Damascus",
      "sub": "Israel's neighbour to the north",
      "inF": 105.67
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 108.19
   },
@@ -717,7 +743,8 @@
      1.45,
      1.6
     ],
-    "tealTone": true
+    "tealTone": true,
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 112.47
   },
@@ -749,7 +776,8 @@
      117.13,
      117.21,
      117.49
-    ]
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 117.63
   },
@@ -762,7 +790,8 @@
     "word_at": 117.75,
     "post": "a man with no royal blood",
     "post_at": 123.244,
-    "break_at": "end"
+    "break_at": "end",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 125.484
   },
@@ -774,7 +803,8 @@
     "kicker": "The Bible",
     "big": "2 Kings 8",
     "sub": "The king of Damascus is sick…",
-    "sub_at": 128.344
+    "sub_at": 128.344,
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 130.244
   },
@@ -793,7 +823,8 @@
      "kicker": "Damascus · c. 842 BC",
      "title": "The king's bedchamber",
      "at": 130.984
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 133.184
   },
@@ -840,7 +871,8 @@
      141.404,
      141.624,
      141.804
-    ]
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 137.894
   },
@@ -888,6 +920,7 @@
      141.624,
      141.804
     ],
+    "backdrop": "img/v2/lino/nimrud_restored.png",
     "second": true
    },
    "end": 142.604
@@ -965,7 +998,8 @@
      "title": "Hundreds of miles apart",
      "sub": "Assyria and the Bible tell the same story",
      "inF": 143.784
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 145.164
   },
@@ -988,7 +1022,8 @@
     "rightAt": 147.344,
     "threadAt": 148.784,
     "stampAt": 150.724,
-    "stampText": "SAME USURPER"
+    "stampText": "SAME USURPER",
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 150.324
   },
@@ -1010,7 +1045,8 @@
       "mark": "q",
       "at": 154.064
      }
-    ]
+    ],
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 154.434
   },
@@ -1033,6 +1069,7 @@
       "at": 154.064
      }
     ],
+    "backdrop": "img/v2/lino/nimrud_restored.png",
     "second": true
    },
    "end": 158.544
@@ -1050,7 +1087,8 @@
     "post_at": 161.124,
     "bg": {
      "photo": "teldan_stele"
-    }
+    },
+    "backdrop": "img/v2/lino/nimrud_restored.png"
    },
    "end": 163.274
   },
@@ -1060,6 +1098,7 @@
    "t": 163.274,
    "props": {
     "num": "Chapter three",
+    "backdrop": "img/teldan_stele.jpg",
     "title": "The Tel Dan Stele",
     "sub": "Aram-Damascus · 9th century BC",
     "photo": "teldan_stele"
@@ -1080,7 +1119,8 @@
      "text": "1993",
      "at": 166.844
     },
-    "scrim": "top"
+    "scrim": "top",
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 168.684
   },
@@ -1140,7 +1180,8 @@
      "sub": "The far north of Israel · at the foot of Mount Hermon",
      "tag": "Modern site",
      "inF": 168.804
-    }
+    },
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 172.884
   },
@@ -1158,7 +1199,8 @@
      "kicker": "Tel Dan",
      "title": "The Israelite city gate",
      "at": 173.924
-    }
+    },
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 176.224
   },
@@ -1175,7 +1217,8 @@
     "x": [
      -120,
      -170
-    ]
+    ],
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 179.924
   },
@@ -1193,7 +1236,8 @@
      "kicker": "Black basalt",
      "title": "Reused as building stone",
      "at": 181.964
-    }
+    },
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 185.324
   },
@@ -1212,7 +1256,8 @@
      "kicker": "The following year",
      "title": "Two more pieces",
      "at": 185.444
-    }
+    },
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 187.664
   },
@@ -1230,7 +1275,8 @@
      "kicker": "Aram-Damascus · 9th century BC",
      "title": "A victory inscription",
      "at": 189.344
-    }
+    },
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 190.464
   },
@@ -1245,7 +1291,8 @@
     "post_at": 192.024,
     "bg": {
      "photo": "teldan_stele"
-    }
+    },
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 193.724
   },
@@ -1259,7 +1306,8 @@
     "word_at": 195.304,
     "red": true,
     "post": "our “son of a nobody”",
-    "post_at": 196.224
+    "post_at": 196.224,
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 197.644
   },
@@ -1271,7 +1319,8 @@
     "letters": "𐤁𐤉𐤕𐤃𐤅𐤃",
     "latin": "B Y T D W D",
     "lettersAt": 199.044,
-    "latin_at": 201.204
+    "latin_at": 201.204,
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 206.694
   },
@@ -1293,7 +1342,8 @@
     "rightAt": 208.344,
     "threadAt": 210.064,
     "stampAt": 211.404,
-    "stampText": "SAME DYNASTY"
+    "stampText": "SAME DYNASTY",
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 211.904
   },
@@ -1306,7 +1356,8 @@
     "word": "A LEGEND?",
     "word_at": 212.964,
     "post": "a later invention, like King Arthur",
-    "post_at": 213.844
+    "post_at": 213.844,
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 216.104
   },
@@ -1319,7 +1370,8 @@
     "word": "150 YEARS",
     "word_at": 218.492,
     "post": "after David's time",
-    "post_at": 219.624
+    "post_at": 219.624,
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 220.864
   },
@@ -1374,7 +1426,8 @@
      "title": "“The House of David”",
      "sub": "An enemy king's name for the kingdom of Judah",
      "inF": 222.224
-    }
+    },
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 223.784
   },
@@ -1392,7 +1445,8 @@
      "kicker": "Outside the Bible",
      "title": "The earliest widely accepted reference to David",
      "at": 224.364
-    }
+    },
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 228.504
   },
@@ -1404,7 +1458,8 @@
     "word": "HERE'S A PROBLEM",
     "word_at": 228.984,
     "post": "and I promised I'd be honest",
-    "post_at": 230.144
+    "post_at": 230.144,
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 231.724
   },
@@ -1447,7 +1502,8 @@
      241.324,
      241.584,
      241.904
-    ]
+    ],
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 237.304
   },
@@ -1491,6 +1547,7 @@
      241.584,
      241.904
     ],
+    "backdrop": "img/teldan_stele.jpg",
     "second": true
    },
    "end": 242.884
@@ -1513,7 +1570,8 @@
       "mark": "dot",
       "at": 248.184
      }
-    ]
+    ],
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 250.524
   },
@@ -1528,7 +1586,8 @@
     "text": "“And Jehu drew a bow with his full strength, and smote Jehoram between his arms, and the arrow went out at his heart, and he sunk down in his chariot.”",
     "hi": [
      "Jehu"
-    ]
+    ],
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 255.364
   },
@@ -1546,7 +1605,8 @@
      "label": "The Bible · 2 Kings 9",
      "text": "Jehu killed them both"
     },
-    "right_at": 257.204
+    "right_at": 257.204,
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 257.084
   },
@@ -1568,7 +1628,8 @@
       "mark": "dot",
       "at": 266.484
      }
-    ]
+    ],
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 262.414
   },
@@ -1591,6 +1652,7 @@
       "at": 266.484
      }
     ],
+    "backdrop": "img/teldan_stele.jpg",
     "second": true
    },
    "end": 267.744
@@ -1607,7 +1669,8 @@
     "post_at": 270.664,
     "bg": {
      "photo": "teldan_stele"
-    }
+    },
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 274.044
   },
@@ -1622,7 +1685,8 @@
       "label": "The Tel Dan Stele",
       "at": 274.964
      }
-    ]
+    ],
+    "backdrop": "img/teldan_stele.jpg"
    },
    "end": 275.694
   },
@@ -1632,6 +1696,7 @@
    "t": 275.694,
    "props": {
     "num": "Chapter four",
+    "backdrop": "img/v2/lino/siloam_1884.png",
     "act": "Act II — Assyria at the gates",
     "title": "Hezekiah's Tunnel\n& the King's Seal",
     "sub": "Jerusalem · 701 BC",
@@ -1715,7 +1780,8 @@
      "title": "Assyria returns",
      "sub": "701 BC · this time for Jerusalem",
      "inF": 280.524
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 283.564
   },
@@ -1762,7 +1828,8 @@
      293.364,
      294.004,
      294.224
-    ]
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 289.254
   },
@@ -1810,6 +1877,7 @@
      294.004,
      294.224
     ],
+    "backdrop": "img/v2/lino/siloam_1884.png",
     "second": true
    },
    "end": 294.944
@@ -1828,7 +1896,8 @@
      "kicker": "Jerusalem · 701 BC",
      "title": "Hezekiah knew they were coming",
      "at": 296.744
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 298.244
   },
@@ -1841,7 +1910,8 @@
     "word_at": 299.564,
     "bg": {
      "plate": "S11_jerusalem_701bc"
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 300.884
   },
@@ -1859,7 +1929,8 @@
      "kicker": "City of David",
      "title": "The Gihon Spring",
      "at": 302.504
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 303.544
   },
@@ -1880,7 +1951,8 @@
     "label": {
      "title": "Outside the strongest walls",
      "at": 303.904
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 306.184
   },
@@ -1892,7 +1964,8 @@
     "pre": "in a long siege, the city would",
     "word": "DIE OF THIRST",
     "word_at": 308.204,
-    "break_at": "end"
+    "break_at": "end",
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 309.644
   },
@@ -1906,7 +1979,8 @@
     "word_at": 310.744,
     "bg": {
      "plate": "S12_tunnel_breakthrough"
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 312.284
   },
@@ -1943,7 +2017,8 @@
      320.684,
      320.884,
      321.104
-    ]
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 317.044
   },
@@ -1981,6 +2056,7 @@
      320.884,
      321.104
     ],
+    "backdrop": "img/v2/lino/siloam_1884.png",
     "second": true
    },
    "end": 321.804
@@ -1995,7 +2071,8 @@
      1.05,
      1.14
     ],
-    "shake": 1.5
+    "shake": 1.5,
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 324.524
   },
@@ -2013,7 +2090,8 @@
      "kicker": "Hezekiah's Tunnel",
      "title": "It still exists",
      "at": 325.284
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 326.404
   },
@@ -2027,7 +2105,8 @@
     "big": "≈ 533 m",
     "big_at": 326.744,
     "sub": "curving like a snake",
-    "sub_at": 329.204
+    "sub_at": 329.204,
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 331.444
   },
@@ -2045,7 +2124,8 @@
     "label": {
      "title": "Spring water up to your knees",
      "at": 334.004
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 334.684
   },
@@ -2064,7 +2144,8 @@
      "at": 335.804
     },
     "scrim": "top",
-    "lantern": true
+    "lantern": true,
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 339.484
   },
@@ -2084,7 +2165,8 @@
      "title": "The Siloam Inscription",
      "sub": "replica · the original is in Istanbul",
      "at": 340.084
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 342.184
   },
@@ -2101,7 +2183,8 @@
     "x": [
      60,
      20
-    ]
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 348.604
   },
@@ -2138,7 +2221,8 @@
      354.484,
      354.744,
      354.944
-    ]
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 356.224
   },
@@ -2189,7 +2273,8 @@
      366.918,
      367.311,
      367.704
-    ]
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 362.834
   },
@@ -2241,6 +2326,7 @@
      367.311,
      367.704
     ],
+    "backdrop": "img/v2/lino/siloam_1884.png",
     "second": true
    },
    "end": 369.444
@@ -2254,7 +2340,8 @@
     "big": "Not an enemy record",
     "sub": "the pride of the workmen who did it",
     "sub_at": 373.804,
-    "ink": true
+    "ink": true,
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 375.984
   },
@@ -2276,7 +2363,8 @@
       "mark": "check",
       "at": 379.684
      }
-    ]
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 381.239
   },
@@ -2299,6 +2387,7 @@
       "at": 379.684
      }
     ],
+    "backdrop": "img/v2/lino/siloam_1884.png",
     "second": true
    },
    "end": 386.494
@@ -2311,7 +2400,8 @@
     "word": "2015",
     "word_at": 386.974,
     "post": "Hezekiah himself turned up",
-    "post_at": 388.394
+    "post_at": 388.394,
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 390.574
   },
@@ -2329,7 +2419,8 @@
      "kicker": "Jerusalem",
      "title": "Sifting an ancient rubbish dump",
      "at": 392.654
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 396.294
   },
@@ -2339,7 +2430,8 @@
    "t": 396.294,
    "props": {
     "inAt": 397.494,
-    "readAt": 399.814
+    "readAt": 399.814,
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 401.434
   },
@@ -2351,7 +2443,8 @@
     "hitAt": 402.754,
     "threadAt": 405.374,
     "stampAt": 408.634,
-    "stampText": "SAME KING"
+    "stampText": "SAME KING",
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 410.014
   },
@@ -2370,7 +2463,8 @@
      "title": "A real bulla from Hezekiah's court",
      "sub": "“Yehozarah, servant of Hezekiah” · 8th century BC",
      "at": 410.134
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 412.214
   },
@@ -2390,7 +2484,8 @@
       "label": "The tunnel's link to Hezekiah — by dating, not the inscription",
       "at": 415.314
      }
-    ]
+    ],
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 420.634
   },
@@ -2409,7 +2504,8 @@
      "at": 420.754,
      "size": 120
     },
-    "scrim": "top"
+    "scrim": "top",
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 422.774
   },
@@ -2489,7 +2585,8 @@
      "title": "The cities around Jerusalem",
      "sub": "701 BC",
      "inF": 425.014
-    }
+    },
+    "backdrop": "img/v2/lino/siloam_1884.png"
    },
    "end": 426.104
   },
@@ -2499,6 +2596,7 @@
    "t": 426.104,
    "props": {
     "num": "Chapter five",
+    "backdrop": "img/v2/lino/M0004432.png",
     "title": "The Lachish Reliefs",
     "sub": "Nineveh · c. 700 BC",
     "lino": "img/v2/lino/M0004432.png",
@@ -2575,7 +2673,8 @@
      "title": "Lachish",
      "sub": "Judah's second most important city",
      "inF": 432.254
-    }
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 435.441
   },
@@ -2608,7 +2707,8 @@
      441.294,
      441.594,
      441.914
-    ]
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 442.174
   },
@@ -2624,7 +2724,8 @@
      "sub": "digging Sennacherib's palace",
      "at": 445.394
     },
-    "tag": "Assyrian palaces, from Layard's “Monuments of Nineveh” (1853) · public domain"
+    "tag": "Assyrian palaces, from Layard's “Monuments of Nineveh” (1853) · public domain",
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 448.834
   },
@@ -2642,7 +2743,8 @@
      "kicker": "Nineveh · c. 690 BC",
      "title": "One room, covered end to end",
      "at": 451.014
-    }
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 454.174
   },
@@ -2664,7 +2766,8 @@
      "title": "The story of a single siege",
      "at": 455.314
     },
-    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0"
+    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0",
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 456.774
   },
@@ -2686,7 +2789,8 @@
       "LACHISH.",
       459.344
      ]
-    ]
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 461.001
   },
@@ -2705,7 +2809,8 @@
      "title": "≈ 12 m of carved panels",
      "sub": "shown today in a gallery of roughly the same size",
      "at": 461.121
-    }
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 467.234
   },
@@ -2727,7 +2832,8 @@
      "title": "A movie in stone",
      "at": 468.114
     },
-    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0"
+    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0",
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 470.094
   },
@@ -2741,7 +2847,8 @@
      1.04,
      1.14
     ],
-    "shake": 1.2
+    "shake": 1.2,
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 472.674
   },
@@ -2759,7 +2866,8 @@
     "label": {
      "title": "Battering rams at the gate",
      "at": 472.794
-    }
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 474.614
   },
@@ -2781,7 +2889,8 @@
      -120,
      -160
     ],
-    "fire": true
+    "fire": true,
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 478.174
   },
@@ -2807,7 +2916,8 @@
      "title": "Water on the ram, so it won't catch fire",
      "at": 480.234
     },
-    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0"
+    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0",
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 483.894
   },
@@ -2821,7 +2931,8 @@
     "break_at": "end",
     "bg": {
      "plate": "S15_lachish_siege"
-    }
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 486.074
   },
@@ -2834,7 +2945,8 @@
     "z": [
      1.04,
      1.12
-    ]
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 488.714
   },
@@ -2856,7 +2968,8 @@
      "title": "Led out of Lachish",
      "at": 488.834
     },
-    "tag": "after Layard, “Monuments of Nineveh” pl. 23 (Vigouroux, 1895) · public domain"
+    "tag": "after Layard, “Monuments of Nineveh” pl. 23 (Vigouroux, 1895) · public domain",
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 490.454
   },
@@ -2873,7 +2986,8 @@
     "x": [
      -160,
      -200
-    ]
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 493.534
   },
@@ -2900,7 +3014,8 @@
      "title": "The emperor on his throne",
      "at": 495.874
     },
-    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0"
+    "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0",
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 496.954
   },
@@ -2941,7 +3056,8 @@
      506.334,
      506.794,
      507.254
-    ]
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 502.554
   },
@@ -2983,6 +3099,7 @@
      506.794,
      507.254
     ],
+    "backdrop": "img/v2/lino/M0004432.png",
     "second": true
    },
    "end": 508.154
@@ -2996,7 +3113,8 @@
     "word_at": 509.274,
     "bg": {
      "photo": "lachish_ramp"
-    }
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 510.294
   },
@@ -3015,7 +3133,8 @@
      "kicker": "Tel Lachish today",
      "title": "The city itself",
      "at": 512.124
-    }
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 512.954
   },
@@ -3034,7 +3153,8 @@
     "label": {
      "title": "The Assyrian siege ramp — still there",
      "at": 515.194
-    }
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 516.034
   },
@@ -3061,7 +3181,8 @@
       "mark": "check",
       "at": 524.774
      }
-    ]
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 521.614
   },
@@ -3089,6 +3210,7 @@
       "at": 524.774
      }
     ],
+    "backdrop": "img/v2/lino/M0004432.png",
     "second": true
    },
    "end": 527.194
@@ -3108,7 +3230,8 @@
     },
     "threadAt": 528.334,
     "stampAt": 530.214,
-    "stampText": "SAME STORY"
+    "stampText": "SAME STORY",
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 531.714
   },
@@ -3123,7 +3246,8 @@
       "label": "The Lachish Reliefs",
       "at": 532.934
      }
-    ]
+    ],
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 533.724
   },
@@ -3191,7 +3315,8 @@
      "title": "Jerusalem was next",
      "sub": "701 BC",
      "inF": 535.474
-    }
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 536.874
   },
@@ -3205,7 +3330,8 @@
     "word_at": 538.114,
     "bg": {
      "photo": "taylor_prism"
-    }
+    },
+    "backdrop": "img/v2/lino/M0004432.png"
    },
    "end": 542.644
   }

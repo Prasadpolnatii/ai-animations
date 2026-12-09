@@ -121,6 +121,12 @@ for n, sh in enumerate(SPEC["shots"]):
             props[sub]["toks"] = token_times(props[sub]["text"], props[sub]["m0"], props[sub]["m1"])
     shots.append({"id": f"{n:03d}_{sh['kind']}", "kind": sh["kind"], "t": t0, "props": props})
 shots.sort(key=lambda s: s["t"])
+backdrop = None
+for s_ in shots:
+    if s_["kind"] == "card":
+        backdrop = s_["props"].get("backdrop", backdrop)
+    elif backdrop and "backdrop" not in s_["props"]:
+        s_["props"]["backdrop"] = backdrop
 for i, s in enumerate(shots):
     s["end"] = shots[i + 1]["t"] if i + 1 < len(shots) else DUR
     if s["end"] - s["t"] < 0.6:
@@ -131,7 +137,7 @@ SPLITTABLE = {"plate", "photo", "lino"}
 out = []
 for s in shots:
     d = s["end"] - s["t"]
-    if s["kind"] in ("sverse", "equote", "list") and d > 8.0:
+    if s["kind"] in ("sverse", "equote", "list", "compare") and d > 8.0:
         # same page, second camera framing (the text keeps revealing word by word across the cut)
         mid = round(s["t"] + d / 2, 3)
         b = json.loads(json.dumps(s))

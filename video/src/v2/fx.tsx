@@ -14,22 +14,53 @@ import { T } from "./theme2";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
-export const TealGround: React.FC<{ glow?: [number, number] }> = ({ glow = [62, 38] }) => {
+/**
+ * Deep teal ground. Living by default: the glow wanders, the paper fibre drifts, and an optional faint
+ * linocut/photo (`art`) sits behind everything with its own slow parallax move.
+ */
+export const TealGround: React.FC<{ glow?: [number, number]; art?: string; artOpacity?: number; seed?: string }> = ({ glow = [62, 38], art, artOpacity = 0.13, seed = "tg" }) => {
   const f = useCurrentFrame();
-  const gx = glow[0] + 4 * Math.sin(f / 90);
-  const gy = glow[1] + 3 * Math.cos(f / 110);
+  const gx = glow[0] + 9 * Math.sin(f / 70);
+  const gy = glow[1] + 6 * Math.cos(f / 85);
+  const dir = random(seed) > 0.5 ? 1 : -1;
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 80% at ${gx}% ${gy}%, ${T.tealLift} 0%, ${T.teal} 45%, ${T.tealDeep} 100%)` }}>
-      <Img src={staticFile("fx/paper.jpg")} style={{ position: "absolute", inset: -40, width: "calc(100% + 80px)", height: "calc(100% + 80px)", mixBlendMode: "soft-light", opacity: 0.55, transform: `translate(${-8 * Math.sin(f / 200)}px, ${-6 * Math.cos(f / 240)}px)` }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 80% at ${gx}% ${gy}%, ${T.tealLift} 0%, ${T.teal} 45%, ${T.tealDeep} 100%)`, overflow: "hidden" }}>
+      {art ? (
+        <Img
+          src={staticFile(art)}
+          style={{
+            position: "absolute", left: -260, top: -160, width: 2440, height: 1400, objectFit: "cover", opacity: artOpacity,
+            filter: art.endsWith(".png") ? undefined : "grayscale(1) contrast(1.25) brightness(1.15)", mixBlendMode: art.endsWith(".png") ? "normal" : "screen",
+            transform: `translate(${dir * (-90 + f * 1.1) % 400}px, ${-20 + 12 * Math.sin(f / 120)}px) scale(${1.08 + f * 0.0006})`,
+          }}
+        />
+      ) : null}
+      <Img src={staticFile("fx/paper.jpg")} style={{ position: "absolute", inset: -80, width: "calc(100% + 160px)", height: "calc(100% + 160px)", mixBlendMode: "soft-light", opacity: 0.6, transform: `translate(${-40 * Math.sin(f / 90)}px, ${-30 * Math.cos(f / 110)}px)` }} />
     </AbsoluteFill>
   );
 };
 
-export const PaperGround: React.FC = () => {
+/** A slow warm light sweeping diagonally across a surface (used on parchment pages). */
+export const LightSweep: React.FC<{ period?: number; strength?: number; seed?: string }> = ({ period = 240, strength = 0.16, seed = "sw" }) => {
+  const f = useCurrentFrame();
+  const ph = random(seed) * period;
+  const p = ((f + ph) % period) / period;
+  const x = -900 + p * 3700;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: x, top: -400, width: 760, height: 1900, transform: "rotate(18deg)", background: `linear-gradient(90deg, rgba(255,246,222,0) 0%, rgba(255,246,222,${strength}) 50%, rgba(255,246,222,0) 100%)`, mixBlendMode: "screen", filter: "blur(30px)" }} />
+      <div style={{ position: "absolute", left: x - 1100, top: -400, width: 900, height: 1900, transform: "rotate(18deg)", background: `linear-gradient(90deg, rgba(60,44,26,0) 0%, rgba(60,44,26,${strength * 0.55}) 50%, rgba(60,44,26,0) 100%)`, mixBlendMode: "multiply", filter: "blur(40px)" }} />
+    </AbsoluteFill>
+  );
+};
+
+/** Parchment. Living by default: the fibre drifts and a slow light sweeps across the page. */
+export const PaperGround: React.FC<{ still?: boolean; seed?: string }> = ({ still, seed = "pg" }) => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 90% at 50% 40%, ${T.paper} 0%, ${T.paper} 55%, ${T.paperShade} 100%)` }}>
-      <Img src={staticFile("fx/paper.jpg")} style={{ position: "absolute", inset: -40, width: "calc(100% + 80px)", height: "calc(100% + 80px)", mixBlendMode: "multiply", opacity: 0.22, transform: `translate(${-6 * Math.sin(f / 220)}px, 0px)` }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 90% at ${50 + (still ? 0 : 6 * Math.sin(f / 100))}% 40%, ${T.paper} 0%, ${T.paper} 55%, ${T.paperShade} 100%)`, overflow: "hidden" }}>
+      <Img src={staticFile("fx/paper.jpg")} style={{ position: "absolute", inset: -80, width: "calc(100% + 160px)", height: "calc(100% + 160px)", mixBlendMode: "multiply", opacity: still ? 0.22 : 0.3, transform: still ? undefined : `translate(${-36 * Math.sin(f / 95)}px, ${-20 * Math.cos(f / 120)}px) scale(1.04)` }} />
+      {still ? null : <LightSweep seed={seed} />}
     </AbsoluteFill>
   );
 };

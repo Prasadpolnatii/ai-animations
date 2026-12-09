@@ -67,8 +67,8 @@ const Words: React.FC<{ toks: Array<{ w: string; t: number; hi: boolean }>; star
     </div>
   );
 };
-const BgLayer: React.FC<{ bg?: Props; dim?: number }> = ({ bg, dim = 0.82 }) => {
-  if (!bg) return <TealGround />;
+const BgLayer: React.FC<{ bg?: Props; dim?: number; backdrop?: string; seed?: string }> = ({ bg, dim = 0.82, backdrop, seed }) => {
+  if (!bg) return <TealGround art={backdrop} seed={seed} />;
   if (bg.lino)
     return (
       <AbsoluteFill>
@@ -222,7 +222,7 @@ const K: Record<string, React.FC<Ctx>> = {
   },
   kinetic: ({ p, rel, dur }) => (
     <AbsoluteFill>
-      <BgLayer bg={p.bg} />
+      <BgLayer bg={p.bg} backdrop={p.backdrop} seed={p.word} />
       <LightShafts angle={26} strength={0.4} count={3} seed={`k${p.word}`} />
       <Dust n={60} seed={`k${p.word}`} />
       <KineticCenter>
@@ -239,11 +239,11 @@ const K: Record<string, React.FC<Ctx>> = {
     return (
       <AbsoluteFill>
         <AbsoluteFill style={{ transform: p.second ? "scale(1.06)" : undefined }}>
-          <BgLayer bg={p.bg} dim={0.74} />
+          <BgLayer bg={p.bg} dim={0.74} backdrop={p.backdrop} seed={p.label} />
         </AbsoluteFill>
         <LightShafts angle={22} strength={0.4} count={3} seed={`eq${p.label}`} />
         <Dust n={50} seed={`eq${p.label}`} />
-        <Drift z0={p.second ? 1.08 : 1.0} z1={p.second ? 1.12 : 1.04} dx={p.second ? -30 : -14}>
+        <Drift z0={p.second ? 1.07 : 1.0} z1={p.second ? 1.14 : 1.07} dx={p.second ? -60 : -40} dy={-12}>
           <div style={{ position: "absolute", left: 140, top: p.second ? 300 : 280, width: 1440 }}>
             <div style={label(T.amber)}>{p.label}</div>
             <Words toks={toks} start={start} style={{ fontFamily: F2.impact, fontWeight: 800, fontSize: size, lineHeight: 1.14, color: T.cream, marginTop: 22 }} />
@@ -265,7 +265,7 @@ const K: Record<string, React.FC<Ctx>> = {
     return (
       <AbsoluteFill>
         <PaperGround />
-        <Drift z0={second ? 1.04 : 1.0} z1={second ? 1.08 : 1.04} dx={-20}>
+        <Drift z0={second ? 1.06 : 1.0} z1={second ? 1.13 : 1.07} dx={second ? -60 : -40} dy={-10}>
           {hasCut ? (
             <div style={{ position: "absolute", left: 160, top: 130 }}>
               <CutPhoto src={cutSrc} w={540} h={760} seed={`sv${p.ref}`} objectPosition={cut!.pos ?? "50% 45%"} style={{ position: "relative", transform: "rotate(-2deg)" }} />
@@ -289,7 +289,7 @@ const K: Record<string, React.FC<Ctx>> = {
     return (
       <AbsoluteFill>
         <PaperGround />
-        <Drift z0={1.0} z1={1.05} dx={-24}>
+        <Drift z0={1.0} z1={1.08} dx={-50} dy={-10}>
           <AbsoluteFill style={{ justifyContent: "center", paddingLeft: 200, paddingRight: 200 }}>
             <div style={{ ...label(T.red), ...fadeUp(f, 6) }}>{p.kicker}</div>
             <div style={{ fontFamily: F2.display, fontWeight: 800, fontSize: 170, lineHeight: 1, color: p.ink ? T.ink : T.red, marginTop: 14, ...fadeUp(f, 10, 10) }}>{p.big}</div>
@@ -305,9 +305,9 @@ const K: Record<string, React.FC<Ctx>> = {
     const dark = world === "paper";
     return (
       <AbsoluteFill>
-        {dark ? <PaperGround /> : <TealGround glow={[40, 40]} />}
+        {dark ? <PaperGround seed={p.kicker} /> : <TealGround glow={[40, 40]} art={p.backdrop} seed={p.kicker} />}
         {!dark ? <LightShafts angle={22} strength={0.35} count={3} seed={`ls${p.kicker}`} /> : null}
-        <Drift z0={p.second ? 1.06 : 1.0} z1={p.second ? 1.1 : 1.04} dx={p.second ? -40 : -16}>
+        <Drift z0={p.second ? 1.07 : 1.0} z1={p.second ? 1.14 : 1.07} dx={p.second ? -70 : -40} dy={-12}>
           <div style={{ position: "absolute", left: 170, top: 300, width: 1500 }}>
             <div style={{ ...label(dark ? T.red : T.amber), ...fadeUp(f, 4) }}>{p.kicker}</div>
             {(p.items as Props[]).map((it, i) => (
@@ -328,9 +328,9 @@ const K: Record<string, React.FC<Ctx>> = {
     const RC: Record<string, [string, string, number]> = { green: ["#7fb87a", "GREEN · CONFIRMED", 0.17], yellow: ["#d8b24a", "YELLOW · ONE DETAIL DEBATED", 0.5], orange: ["#d9823a", "ORANGE · DEBATED", 0.83] };
     return (
       <AbsoluteFill>
-        <TealGround glow={[50, 50]} />
-        <LightShafts angle={22} strength={0.35} count={3} seed="meter" />
-        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+        <TealGround glow={[50, 50]} art={p.backdrop} seed="meter" />
+        <LightShafts angle={22} strength={0.45} count={4} seed="meter" />
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${1 + 0.0009 * f}) translateX(${-0.4 * f}px)` }}>
           <div style={{ width: 1180 }}>
             <div style={{ ...label(T.amber), fontSize: 22, ...fadeUp(f, 2) }}>Evidence meter</div>
             {(p.items as Props[]).map((it, i) => {
@@ -342,9 +342,9 @@ const K: Record<string, React.FC<Ctx>> = {
                   <div style={{ fontFamily: F2.impact, fontWeight: 800, fontSize: 44, color: T.cream }}>{it.label}</div>
                   <div style={{ position: "relative", display: "flex", gap: 10, marginTop: 18 }}>
                     {["#7fb87a", "#d8b24a", "#d9823a"].map((c, k) => (
-                      <div key={k} style={{ flex: 1, height: 20, background: c, opacity: (RC[it.rating][0] === c ? 0.35 + 0.65 * s : 0.28) }} />
+                      <div key={k} style={{ flex: 1, height: 20, background: c, opacity: RC[it.rating][0] === c ? (0.35 + 0.65 * s) * (0.82 + 0.18 * Math.sin(f / 7)) : 0.28, boxShadow: RC[it.rating][0] === c && s > 0.5 ? `0 0 ${18 + 14 * Math.sin(f / 7)}px ${c}` : undefined }} />
                     ))}
-                    <div style={{ position: "absolute", left: `${pos * 100}%`, top: -18, transform: `translateX(-50%) scale(${s})`, width: 0, height: 0, borderLeft: "14px solid transparent", borderRight: "14px solid transparent", borderTop: `16px solid ${T.cream}` }} />
+                    <div style={{ position: "absolute", left: `${pos * 100 + 0.8 * Math.sin(f / 9)}%`, top: -18 - 4 * Math.abs(Math.sin(f / 11)), transform: `translateX(-50%) scale(${s})`, width: 0, height: 0, borderLeft: "14px solid transparent", borderRight: "14px solid transparent", borderTop: `16px solid ${T.cream}` }} />
                   </div>
                   <div style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: 36, letterSpacing: "0.1em", color: col, marginTop: 14, opacity: s }}>{word}</div>
                 </div>
@@ -389,7 +389,7 @@ const K: Record<string, React.FC<Ctx>> = {
       <AbsoluteFill>
         <BgLayer bg={{ photo: "teldan_stele" }} dim={0.8} />
         <LightShafts angle={22} strength={0.45} count={3} seed="letters" />
-        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${1 + 0.0012 * f}) translateX(${-0.4 * f}px)` }}>
           <div style={{ ...label(T.amber), fontSize: 22, ...fadeUp(f, 4) }}>Read right to left · typeset</div>
           <div style={{ display: "flex", flexDirection: "row-reverse", gap: 34, marginTop: 40 }}>
             {L.map((ch, i) => {
@@ -424,7 +424,7 @@ const K: Record<string, React.FC<Ctx>> = {
         </div>
         <div style={{ position: "absolute", inset: 0, filter: "drop-shadow(10px 0 18px rgba(0,0,0,0.45))" }}>
           <TornReveal p={0.51} dir="right" seed="compare" amp={34}>
-            <TealGround glow={[25, 40]} />
+            <TealGround glow={[25, 40]} art={p.backdrop} seed="compare" />
             <div style={{ position: "absolute", left: 120, top: 200 }}>
               <div style={{ ...label(T.amber), fontSize: 22, ...fadeUp(f, 2) }}>Who's telling the truth?</div>
               <div style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: 78, lineHeight: 1, color: T.cream, marginTop: 14, width: 760, ...fadeUp(f, 4) }}>{p.title}</div>
@@ -487,7 +487,8 @@ const K: Record<string, React.FC<Ctx>> = {
     const red = (on: boolean) => (on && hit > 0.5 ? T.red : T.ink);
     return (
       <AbsoluteFill>
-        <PaperGround />
+        <PaperGround seed="sealmatch" />
+        <AbsoluteFill style={{ transform: `scale(${1 + 0.0011 * f}) translate(${-0.5 * f}px, ${-0.15 * f}px)` }}>
         <SealDrawing x={430} y={400} draw={1} scale={0.62} />
         <div style={{ position: "absolute", left: 150, top: 640, width: 620 }}>
           <div style={label(T.red)}>The seal · Judah's voice</div>
@@ -504,6 +505,7 @@ const K: Record<string, React.FC<Ctx>> = {
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
           <path d="M 720 700 C 860 560, 900 560, 1060 470" pathLength={1} strokeDasharray={`${line} 1`} stroke={T.red} strokeWidth={5} fill="none" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 10px ${T.redGlow})` }} />
         </svg>
+        </AbsoluteFill>
         <Stamp at={Math.min(rel(p.stampAt), dur - 26)} text={p.stampText} y={900} />
       </AbsoluteFill>
     );
@@ -514,14 +516,14 @@ const K: Record<string, React.FC<Ctx>> = {
     const words = p.words as Array<[string, number]>;
     return (
       <AbsoluteFill>
-        <TealGround glow={[50, 50]} />
+        <TealGround glow={[50, 50]} art={p.backdrop} seed="slams" />
         <LightShafts angle={24} strength={0.4} count={3} seed="slams" />
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
           {words.map(([w, at], i) => {
             const s = spring({ frame: f - rel(at), fps, config: { damping: 11, stiffness: 240, mass: 0.6 } });
             const last = i === words.length - 1;
             return (
-              <div key={i} style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: last ? 210 : 120, lineHeight: 1.05, color: last ? T.red : T.cream, opacity: interpolate(s, [0, 0.25], [0, last ? 1 : 0.85], clamp), transform: `scale(${1.6 - 0.6 * s})`, textShadow: last ? `0 0 40px ${T.redGlow}` : "0 8px 30px rgba(0,0,0,0.45)" }}>
+              <div key={i} style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: Math.min(last ? 210 : 120, 2300 / w.length), lineHeight: 1.05, whiteSpace: "nowrap", color: last ? T.red : T.cream, opacity: interpolate(s, [0, 0.25], [0, last ? 1 : 0.85], clamp), transform: `scale(${1.6 - 0.6 * s})`, textShadow: last ? `0 0 40px ${T.redGlow}` : "0 8px 30px rgba(0,0,0,0.45)" }}>
                 {w}
               </div>
             );

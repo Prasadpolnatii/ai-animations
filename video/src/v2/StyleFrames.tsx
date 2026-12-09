@@ -116,7 +116,7 @@ export const Quote: React.FC<{ words: Array<[string, boolean]>; inF: number; per
       {words.map(([w, hi], i) => {
         const p = interpolate(f, [inF + i * perWord, inF + i * perWord + 10], [0, 1], clamp);
         return (
-          <span key={i} style={{ display: "inline-block", marginRight: w === "“" ? "0.04em" : "0.26em", opacity: p, filter: p < 1 ? `blur(${(1 - p) * 8}px)` : undefined, color: hi ? red : undefined }}>
+          <span key={i} style={{ display: "inline-block", marginRight: w === "“" || /^[.,;:!?”’…]+$/.test(words[i + 1]?.[0] ?? "") ? "0.04em" : "0.26em", opacity: p, filter: p < 1 ? `blur(${(1 - p) * 8}px)` : undefined, color: hi ? red : undefined }}>
             {w}
           </span>
         );
@@ -204,7 +204,7 @@ export const MatchFrame: React.FC<MatchProps> = ({
   const inL = spring({ frame: f, fps, config: { damping: 20, stiffness: 120 } });
   const inR = spring({ frame: f - 6, fps, config: { damping: 20, stiffness: 120 } });
   const hit = interpolate(f, [hitF, hitF + 8], [0, 1], clamp);
-  const pulse = hit * (1 + 0.06 * Math.max(0, Math.sin((f - hitF) / 5)) * interpolate(f, [hitF, hitF + 32], [1, 0], clamp));
+  const pulse = hit * (1 + 0.06 * Math.max(0, Math.sin((f - hitF) / 5)) * interpolate(f, [hitF, hitF + 32], [1, 0], clamp) + 0.018 * Math.sin((f - hitF) / 11) * interpolate(f, [hitF + 20, hitF + 40], [0, 1], clamp));
   const line = interpolate(f, [threadF, threadF + 22], [0, 1], { ...clamp });
   const stamp = spring({ frame: f - stampF, fps, config: { damping: 9, stiffness: 220, mass: 0.6 } });
   const red = (base: string) => (hit > 0 ? `color-mix(in srgb, ${T.red} ${hit * 100}%, ${base})` : base);
@@ -217,7 +217,7 @@ export const MatchFrame: React.FC<MatchProps> = ({
           <div style={{ position: "absolute", left: 1090, top: 220, width: 720 }}>
             <div style={{ ...label(T.red), ...fadeUp(f, rightInF) }}>{bibleRef}</div>
             <div style={{ height: 98 }} />
-            <div style={{ fontFamily: F2.display, fontWeight: 800, fontSize: 150, lineHeight: 1, color: red(T.ink), transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", ...fadeUp(f, rightInF + 10) }}>{bibleWord}</div>
+            <div style={{ fontFamily: F2.display, fontWeight: 800, fontSize: Math.min(150, 1300 / bibleWord.length), lineHeight: 1, whiteSpace: "nowrap", color: red(T.ink), transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", ...fadeUp(f, rightInF + 10) }}>{bibleWord}</div>
             <Quote inF={rightInF + 20} perWord={2} words={splitHi(bibleText, bibleWord)} red={hit > 0.5 ? T.red : T.ink} style={{ fontFamily: F2.body, fontSize: 36, lineHeight: 1.35, color: T.ink, marginTop: 22 }} />
           </div>
         </div>
@@ -231,7 +231,7 @@ export const MatchFrame: React.FC<MatchProps> = ({
           <div style={{ position: "absolute", left: 120, top: 220, width: 700 }}>
             <div style={{ ...label(T.amber), ...fadeUp(f, leftInF) }}>{enemyRef}</div>
             <div style={{ fontFamily: enemyScriptFont, fontSize: enemyScriptFont === F2.phoenician ? 64 : 40, fontWeight: 600, color: T.creamDim, marginTop: 34, direction: enemyScriptFont === F2.phoenician ? "rtl" : "ltr", textAlign: "left", ...fadeUp(f, leftInF + 6) }}>{enemyScript}</div>
-            <div style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: 150, lineHeight: 1, color: red(T.cream), marginTop: 6, transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", textShadow: hit ? `0 0 ${40 * hit}px ${T.redGlow}` : undefined, ...fadeUp(f, leftInF + 10) }}>
+            <div style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: Math.min(150, 1000 / enemyWord.length), lineHeight: 1, whiteSpace: "nowrap", color: red(T.cream), marginTop: 6, transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", textShadow: hit ? `0 0 ${40 * hit}px ${T.redGlow}` : undefined, ...fadeUp(f, leftInF + 10) }}>
               {enemyWord}
             </div>
             <Quote inF={leftInF + 20} perWord={2} words={enemyQuote ?? [["“", false], ["Omri", true], ...splitHi("was king of Israel, and he oppressed Moab many days.”", "Moab").map(([w]) => [w, false] as [string, boolean])]} red={hit > 0.5 ? T.red : T.cream} style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 36, lineHeight: 1.3, color: T.cream, marginTop: 22 }} />
@@ -241,7 +241,7 @@ export const MatchFrame: React.FC<MatchProps> = ({
       </div>
       {/* the red thread between the two names */}
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <path d="M 520 488 C 760 380, 900 600, 1090 488" pathLength={1} strokeDasharray={`${line} 1`} stroke={T.red} strokeWidth={5} fill="none" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 10px ${T.redGlow})` }} />
+        <path d={`M 520 488 C 760 ${380 + 14 * Math.sin(f / 13)}, 900 ${600 - 14 * Math.sin(f / 13)}, 1090 488`} pathLength={1} strokeDasharray={`${line} 1`} stroke={T.red} strokeWidth={5} fill="none" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 10px ${T.redGlow})` }} />
         {line > 0.98 ? <circle cx={1090} cy={488} r={8} fill={T.red} /> : null}
         {line > 0 ? <circle cx={520} cy={488} r={8} fill={T.red} /> : null}
       </svg>

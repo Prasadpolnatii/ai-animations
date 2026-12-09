@@ -24,7 +24,7 @@ SPEC = {
     ],
     "shots": [
         # ───────────────────── CHAPTER 2 · The Black Obelisk ─────────────────────
-        {"at": "pause:0", "kind": "card", "num": "Chapter two", "title": "The Black Obelisk", "sub": "Assyria · c. 825 BC", "lino": LINO + "nimrud_restored.png", "tag": "after J. Fergusson's restoration of Nimrud · public domain"},
+        {"at": "pause:0", "kind": "card", "num": "Chapter two", "backdrop": LINO + "nimrud_restored.png", "title": "The Black Obelisk", "sub": "Assyria · c. 825 BC", "lino": LINO + "nimrud_restored.png", "tag": "after J. Fergusson's restoration of Nimrud · public domain"},
         {"at": "@now travel north east", "kind": "map",
          "cams": [{"t": "@now travel", "lon": 35.6, "lat": 32.1, "zoom": 4.2}, {"t": "@the most feared", "lon": 40.0, "lat": 34.6, "zoom": 2.1}],
          "regions": [{"region": "israel", "role": "secondary", "inF": "@now travel"}, {"region": "assyria", "role": "primary", "inF": "@north east"}],
@@ -102,7 +102,7 @@ SPEC = {
          "post": "he left a stone of his own", "post_at": "@he left a stone", "bg": {"photo": "teldan_stele"}},
 
         # ───────────────────── CHAPTER 3 · The Tel Dan Stele ─────────────────────
-        {"at": "pause:1", "kind": "card", "num": "Chapter three", "title": "The Tel Dan Stele", "sub": "Aram-Damascus · 9th century BC", "photo": "teldan_stele"},
+        {"at": "pause:1", "kind": "card", "num": "Chapter three", "backdrop": "img/teldan_stele.jpg", "title": "The Tel Dan Stele", "sub": "Aram-Damascus · 9th century BC", "photo": "teldan_stele"},
         {"at": "@july 1993", "kind": "plate", "id": "S09_teldan_gate", "z": [1.12, 1.04], "big": {"text": "1993", "at": "@1993"}, "scrim": "top"},
         {"at": "@tel dan in the far north", "kind": "map",
          "cams": [{"t": "@tel dan in", "lon": 35.5, "lat": 32.5, "zoom": 4.3}, {"t": "@gila cook", "lon": 35.62, "lat": 33.15, "zoom": 7.2}],
@@ -146,7 +146,7 @@ SPEC = {
         {"at": "@evidence meter yellow", "kind": "meter", "items": [{"rating": "yellow", "label": "The Tel Dan Stele", "at": "@yellow"}]},
 
         # ───────────────────── CHAPTER 4 · Hezekiah's Tunnel & the King's Seal ─────────────────────
-        {"at": "pause:2", "kind": "card", "num": "Chapter four", "act": "Act II — Assyria at the gates", "title": "Hezekiah's Tunnel\n& the King's Seal", "sub": "Jerusalem · 701 BC", "plate": "S11_jerusalem_701bc"},
+        {"at": "pause:2", "kind": "card", "num": "Chapter four", "backdrop": LINO + "siloam_1884.png", "act": "Act II — Assyria at the gates", "title": "Hezekiah's Tunnel\n& the King's Seal", "sub": "Jerusalem · 701 BC", "plate": "S11_jerusalem_701bc"},
         {"at": "@over a century later", "kind": "map",
          "cams": [{"t": "@over a century", "lon": 40.6, "lat": 34.6, "zoom": 1.9}, {"t": "@second kings chapter eighteen", "lon": 37.6, "lat": 33.2, "zoom": 2.5}],
          "regions": [{"region": "assyria", "role": "primary", "inF": "@assyria returns"}, {"region": "judah", "role": "secondary", "inF": "@for jerusalem"}],
@@ -202,7 +202,7 @@ SPEC = {
          "title": {"title": "The cities around Jerusalem", "sub": "701 BC", "inF": "@the cities"}},
 
         # ───────────────────── CHAPTER 5 · The Lachish Reliefs ─────────────────────
-        {"at": "pause:3", "kind": "card", "num": "Chapter five", "title": "The Lachish Reliefs", "sub": "Nineveh · c. 700 BC", "lino": LINO + "M0004432.png", "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0"},
+        {"at": "pause:3", "kind": "card", "num": "Chapter five", "backdrop": LINO + "M0004432.png", "title": "The Lachish Reliefs", "sub": "Nineveh · c. 700 BC", "lino": LINO + "M0004432.png", "tag": "after Layard's drawing · Wellcome Collection · CC BY 4.0"},
         {"at": "@before reaching jerusalem", "kind": "map",
          "cams": [{"t": "@before reaching", "lon": 35.3, "lat": 31.9, "zoom": 4.6}, {"t": "@second chronicles", "lon": 34.95, "lat": 31.6, "zoom": 6.4}],
          "regions": [{"region": "judah", "role": "secondary", "inF": "@before reaching"}],
