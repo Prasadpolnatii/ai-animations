@@ -138,8 +138,8 @@ const K: Record<string, React.FC<Ctx>> = {
         <AbsoluteFill style={{ padding: "0 0 0 150px", justifyContent: "center" }}>
           {p.act ? <div style={{ ...label(T.creamDim), fontSize: 16, ...fadeUp(f, 6) }}>{p.act}</div> : null}
           <div style={{ ...label(T.amber), marginTop: 10, ...fadeUp(f, 12) }}>{p.num}</div>
-          <div style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: 104, lineHeight: 0.98, color: T.cream, marginTop: 18, whiteSpace: "pre-line", ...fadeUp(f, 20) }}>{p.title}</div>
-          <div style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 30, color: T.creamDim, marginTop: 22, ...fadeUp(f, 34) }}>{p.sub}</div>
+          <div style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: 104, lineHeight: 0.98, color: T.cream, marginTop: 18, whiteSpace: "pre-line", maxWidth: p.lino || p.photo ? 760 : 1400, ...fadeUp(f, 20) }}>{p.title}</div>
+          <div style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 30, color: T.creamDim, marginTop: 22, maxWidth: p.lino || p.photo ? 760 : 1400, ...fadeUp(f, 34) }}>{p.sub}</div>
         </AbsoluteFill>
         <Dust n={80} seed={`card${p.num}`} />
         <Vignette2 strength={0.5} />
@@ -217,8 +217,8 @@ const K: Record<string, React.FC<Ctx>> = {
       <Dust n={60} seed={`k${p.word}`} />
       <KineticCenter>
         {p.pre ? <BlurLine text={p.pre} inF={2} perWord={3} style={{ fontFamily: F2.impact, fontWeight: 700, fontSize: 46, color: T.creamDim, marginBottom: 10, textAlign: "center" }} /> : null}
-        <ShatterWord text={p.word} inF={Math.max(0, rel(p.word_at))} breakF={p.break_at === "end" ? dur - 14 : p.break_at ? rel(p.break_at) : undefined} size={wordSize(p.word)} color={p.red ? T.red : T.cream} seed={p.word} />
-        {p.post ? <BlurLine text={p.post} inF={rel(p.post_at)} perWord={3} style={{ fontFamily: F2.impact, fontWeight: 700, fontSize: 42, color: T.creamDim, marginTop: 14, textAlign: "center" }} /> : null}
+        <ShatterWord text={p.word} inF={Math.max(0, Math.min(rel(p.word_at), dur - (2 * [...String(p.word)].length + 26)))} breakF={p.break_at === "end" ? dur - 14 : p.break_at ? rel(p.break_at) : undefined} size={wordSize(p.word)} color={p.red ? T.red : T.cream} seed={p.word} />
+        {p.post ? <BlurLine text={p.post} inF={Math.min(rel(p.post_at), dur - (3 * String(p.post).split(" ").length + 22))} perWord={3} style={{ fontFamily: F2.impact, fontWeight: 700, fontSize: 42, color: T.creamDim, marginTop: 14, textAlign: "center" }} /> : null}
       </KineticCenter>
       <Vignette2 strength={0.55} />
     </AbsoluteFill>
@@ -233,7 +233,7 @@ const K: Record<string, React.FC<Ctx>> = {
         </AbsoluteFill>
         <LightShafts angle={22} strength={0.4} count={3} seed={`eq${p.label}`} />
         <Dust n={50} seed={`eq${p.label}`} />
-        <Drift z0={p.second ? 1.07 : 1.0} z1={p.second ? 1.14 : 1.07} dx={p.second ? -60 : -40} dy={-12}>
+        <Drift z0={p.second ? 1.06 : 1.0} z1={p.second ? 1.12 : 1.06} dx={-10} dy={-12} origin="0% 45%">
           <div style={{ position: "absolute", left: 140, top: p.second ? 300 : 280, width: 1440 }}>
             <div style={label(T.amber)}>{p.label}</div>
             <Words toks={toks} start={start} style={{ fontFamily: F2.impact, fontWeight: 800, fontSize: size, lineHeight: 1.14, color: T.cream, marginTop: 22 }} />
@@ -255,7 +255,7 @@ const K: Record<string, React.FC<Ctx>> = {
     return (
       <AbsoluteFill>
         <PaperGround />
-        <Drift z0={second ? 1.06 : 1.0} z1={second ? 1.13 : 1.07} dx={second ? -60 : -40} dy={-10}>
+        <Drift z0={second ? 1.06 : 1.0} z1={second ? 1.12 : 1.06} dx={-10} dy={-10} origin="0% 45%">
           {hasCut ? (
             <div style={{ position: "absolute", left: 160, top: 130 }}>
               <CutPhoto src={cutSrc} w={540} h={760} seed={`sv${p.ref}`} objectPosition={cut!.pos ?? "50% 45%"} style={{ position: "relative", transform: "rotate(-2deg)" }} />
@@ -279,7 +279,7 @@ const K: Record<string, React.FC<Ctx>> = {
     return (
       <AbsoluteFill>
         <PaperGround />
-        <Drift z0={1.0} z1={1.08} dx={-50} dy={-10}>
+        <Drift z0={1.0} z1={1.07} dx={-10} dy={-10} origin="0% 50%">
           <AbsoluteFill style={{ justifyContent: "center", paddingLeft: 200, paddingRight: 200 }}>
             <div style={{ ...label(T.red), ...fadeUp(f, 6) }}>{p.kicker}</div>
             <div style={{ fontFamily: F2.display, fontWeight: 800, fontSize: 170, lineHeight: 1, color: p.ink ? T.ink : T.red, marginTop: 14, ...fadeUp(f, 10, 10) }}>{p.big}</div>
@@ -297,7 +297,7 @@ const K: Record<string, React.FC<Ctx>> = {
       <AbsoluteFill>
         {dark ? <PaperGround seed={p.kicker} /> : <TealGround glow={[40, 40]} art={p.backdrop} seed={p.kicker} />}
         {!dark ? <LightShafts angle={22} strength={0.35} count={3} seed={`ls${p.kicker}`} /> : null}
-        <Drift z0={p.second ? 1.07 : 1.0} z1={p.second ? 1.14 : 1.07} dx={p.second ? -70 : -40} dy={-12}>
+        <Drift z0={p.second ? 1.06 : 1.0} z1={p.second ? 1.12 : 1.06} dx={-10} dy={-12} origin="0% 45%">
           <div style={{ position: "absolute", left: 170, top: 300, width: 1500 }}>
             <div style={{ ...label(dark ? T.red : T.amber), ...fadeUp(f, 4) }}>{p.kicker}</div>
             {(p.items as Props[]).map((it, i) => (
@@ -312,7 +312,7 @@ const K: Record<string, React.FC<Ctx>> = {
       </AbsoluteFill>
     );
   },
-  meter: ({ p, rel }) => {
+  meter: ({ p, rel, dur }) => {
     const f = useCurrentFrame();
     const { fps } = useVideoConfig();
     const RC: Record<string, [string, string, number]> = { green: ["#7fb87a", "GREEN · CONFIRMED", 0.17], yellow: ["#d8b24a", "YELLOW · ONE DETAIL DEBATED", 0.5], orange: ["#d9823a", "ORANGE · DEBATED", 0.83] };
@@ -320,12 +320,13 @@ const K: Record<string, React.FC<Ctx>> = {
       <AbsoluteFill>
         <TealGround glow={[50, 50]} art={p.backdrop} seed="meter" />
         <LightShafts angle={22} strength={0.45} count={4} seed="meter" />
-        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${1 + 0.0009 * f}) translateX(${-0.4 * f}px)` }}>
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${1 + 0.06 * (f / dur)}) translateX(${-30 * (f / dur)}px)` }}>
           <div style={{ width: 1180 }}>
             <div style={{ ...label(T.amber), fontSize: 22, ...fadeUp(f, 2) }}>Evidence meter</div>
             {(p.items as Props[]).map((it, i) => {
-              const at = rel(it.at);
-              const s = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 160 } });
+              const short = dur < 90;
+              const at = Math.max(4 + i * 6, Math.min(rel(it.at), dur - 40));
+              const s = spring({ frame: f - at, fps, config: short ? { damping: 16, stiffness: 300 } : { damping: 12, stiffness: 160 } });
               const [col, word, pos] = RC[it.rating];
               return (
                 <div key={i} style={{ marginTop: 40, ...fadeUp(f, Math.max(4, at - 16)) }}>
@@ -355,7 +356,7 @@ const K: Record<string, React.FC<Ctx>> = {
         hitF={Math.max(6, rel(p.hitAt))}
         rightInF={Math.max(8, rel(p.rightAt))}
         threadF={Math.max(12, rel(p.threadAt))}
-        stampF={Math.min(Math.max(16, rel(p.stampAt)), dur - 26)}
+        stampF={rel(p.stampAt)}
         enemyRef={p.enemyRef}
         enemyWord={p.enemyWord}
         enemyScript={p.enemyScript}
@@ -474,12 +475,14 @@ const K: Record<string, React.FC<Ctx>> = {
   sealmatch: ({ p, rel, dur }) => {
     const f = useCurrentFrame();
     const hit = interpolate(f, [rel(p.hitAt), rel(p.hitAt) + 8], [0, 1], clamp);
-    const line = interpolate(f, [rel(p.threadAt), rel(p.threadAt) + 20], [0, 1], clamp);
+    const stampAt = Math.max(14, Math.min(rel(p.stampAt), dur - 36));
+    const threadAt = Math.max(8, Math.min(rel(p.threadAt), stampAt - 24));
+    const line = interpolate(f, [threadAt, threadAt + 20], [0, 1], clamp);
     const red = (on: boolean) => (on && hit > 0.5 ? T.red : T.ink);
     return (
       <AbsoluteFill>
         <PaperGround seed="sealmatch" />
-        <AbsoluteFill style={{ transform: `scale(${1 + 0.0011 * f}) translate(${-0.5 * f}px, ${-0.15 * f}px)` }}>
+        <AbsoluteFill style={{ transformOrigin: "50% 50%", transform: `translate3d(${-10 * (f / dur)}px, ${-6 * (f / dur)}px, 0) scale(${1 + 0.04 * (f / dur)})` }}>
         <SealDrawing x={430} y={400} draw={1} scale={0.62} />
         <div style={{ position: "absolute", left: 150, top: 640, width: 620 }}>
           <div style={label(T.red)}>The seal · Judah's voice</div>
@@ -497,7 +500,7 @@ const K: Record<string, React.FC<Ctx>> = {
           <path d="M 720 700 C 860 560, 900 560, 1060 470" pathLength={1} strokeDasharray={`${line} 1`} stroke={T.red} strokeWidth={5} fill="none" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 10px ${T.redGlow})` }} />
         </svg>
         </AbsoluteFill>
-        <Stamp at={Math.min(rel(p.stampAt), dur - 26)} text={p.stampText} y={900} />
+        <Stamp at={stampAt} text={p.stampText} y={900} />
       </AbsoluteFill>
     );
   },
@@ -527,7 +530,9 @@ const K: Record<string, React.FC<Ctx>> = {
   },
   split: ({ p, rel, dur }) => {
     const f = useCurrentFrame();
-    const line = interpolate(f, [rel(p.threadAt), rel(p.threadAt) + 20], [0, 1], clamp);
+    const stampAt = Math.max(14, Math.min(rel(p.stampAt), dur - 36));
+    const threadAt = Math.max(8, Math.min(rel(p.threadAt), stampAt - 24));
+    const line = interpolate(f, [threadAt, threadAt + 20], [0, 1], clamp);
     const ph = assets[p.right.photo];
     return (
       <AbsoluteFill>
@@ -551,7 +556,7 @@ const K: Record<string, React.FC<Ctx>> = {
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
           <path d="M 700 470 C 860 380, 960 560, 1100 470" pathLength={1} strokeDasharray={`${line} 1`} stroke={T.red} strokeWidth={5} fill="none" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 10px ${T.redGlow})` }} />
         </svg>
-        <Stamp at={Math.min(rel(p.stampAt), dur - 26)} text={p.stampText} y={920} />
+        <Stamp at={stampAt} text={p.stampText} y={920} />
       </AbsoluteFill>
     );
   },

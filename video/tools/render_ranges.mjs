@@ -19,7 +19,7 @@ const total = runs.reduce((s, [a, b]) => s + b - a + 1, 0);
 for (const [a, b] of runs) {
   const file = path.join(out, `seg_${a}_${b}.mp4`);
   if (fs.existsSync(file)) { done += b - a + 1; continue; }
-  await renderMedia({ serveUrl, composition, codec: "h264", crf: 12, muted: true, frameRange: [a, b], outputLocation: file + ".tmp.mp4", concurrency: 4, puppeteerInstance, browserExecutable, imageFormat: "jpeg", jpegQuality: 92 });
+  await renderMedia({ serveUrl, composition, codec: "h264", crf: 12, muted: true, frameRange: [a, b], outputLocation: file + ".tmp.mp4", concurrency: 4, puppeteerInstance, browserExecutable, imageFormat: "jpeg", jpegQuality: 95 });
   fs.renameSync(file + ".tmp.mp4", file);
   done += b - a + 1;
   const el = (Date.now() - t0) / 1000;

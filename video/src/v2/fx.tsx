@@ -185,13 +185,14 @@ const ClipBox: React.FC<{ w: number; h: number; points: string[]; children: Reac
 };
 
 /** Slow camera move on a layer: push from z0→z1, pan by (dx,dy) px, tiny roll. `depth` scales it (parallax). */
-export const Drift: React.FC<{ z0?: number; z1?: number; dx?: number; dy?: number; roll?: number; depth?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({
+export const Drift: React.FC<{ z0?: number; z1?: number; dx?: number; dy?: number; roll?: number; depth?: number; origin?: string; children: React.ReactNode; style?: React.CSSProperties }> = ({
   z0 = 1.0,
   z1 = 1.08,
   dx = -40,
   dy = 0,
   roll = 0,
   depth = 1,
+  origin,
   children,
   style,
 }) => {
@@ -200,7 +201,7 @@ export const Drift: React.FC<{ z0?: number; z1?: number; dx?: number; dy?: numbe
   const t = interpolate(f, [0, durationInFrames], [0, 1], clamp);
   const s = 1 + (z0 - 1 + (z1 - z0) * t) * depth;
   return (
-    <AbsoluteFill style={{ transform: `translate3d(${dx * t * depth}px, ${dy * t * depth}px, 0) scale(${s}) rotate(${roll * t}deg)`, ...style }}>{children}</AbsoluteFill>
+    <AbsoluteFill style={{ transform: `translate3d(${dx * t * depth}px, ${dy * t * depth}px, 0) scale(${s}) rotate(${roll * t}deg)`, transformOrigin: origin, ...style }}>{children}</AbsoluteFill>
   );
 };
 

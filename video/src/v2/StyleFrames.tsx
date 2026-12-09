@@ -182,7 +182,8 @@ export type MatchProps = {
   bibleWord?: string;
   stampText?: string;
 };
-export const MatchFrame: React.FC<MatchProps> = ({
+export const MatchFrame: React.FC<MatchProps> = (props) => {
+  let {
   leftInF = 10,
   rightInF = 14,
   hitF = 58,
@@ -198,9 +199,16 @@ export const MatchFrame: React.FC<MatchProps> = ({
   enemyQuote,
   bibleWord = "Omri",
   stampText = "SAME KING",
-}) => {
+} = props;
+  void 0;
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames: D } = useVideoConfig();
+  // timing guard: stamp starts no later than D-36 (it lands in ~10 frames, then holds >= 0.8 s);
+  // the red thread finishes before the stamp, the names turn red before the thread, the Bible text is in before both
+  stampF = Math.max(14, Math.min(stampF, D - 36));
+  threadF = Math.max(8, Math.min(threadF, stampF - 24));
+  hitF = Math.max(4, Math.min(hitF, threadF - 8));
+  rightInF = Math.max(2, Math.min(rightInF, threadF - 12));
   const inL = spring({ frame: f, fps, config: { damping: 20, stiffness: 120 } });
   const inR = spring({ frame: f - 6, fps, config: { damping: 20, stiffness: 120 } });
   const hit = interpolate(f, [hitF, hitF + 8], [0, 1], clamp);
