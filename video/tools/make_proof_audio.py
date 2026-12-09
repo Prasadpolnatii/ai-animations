@@ -9,8 +9,16 @@ Everything is driven by src/v2/proofCut.json (the same cut the picture uses):
 Score idea: D Hijaz (D Eb F# G A Bb C), the Levantine mode: a plucked oud-like line (Karplus-Strong),
 low drone, detuned-saw pads, frame drum, cinematic booms and risers. The music ducks under the voice.
 
-usage (from video/): python3 tools/make_proof_audio.py ../audio/master/written-by-the-enemy_master_48k24.wav OUT_DIR [CUT_JSON]
-(with a batch cut from tools/build_cut.py, the score is built generically from its mood sections)
+usage (from video/):
+  python3 tools/make_proof_audio.py MASTER.wav OUT_DIR [CUT_JSON] [--bgm FILE_OR_DIR] [--bgm-level -18] [--synth-score]
+
+DEFAULT MIX = narration + sound effects only (no music), -14.0 LUFS integrated, <= -1.5 dBTP.
+  --bgm FILE        add a music bed (any format ffmpeg reads): resampled to 48 kHz stereo, looped or trimmed to
+                    the cut, 2 s fade in / 3 s fade out, ducked under the voice (about -9 dB while he speaks), and
+                    set --bgm-level LU relative to the narration (default -18). Then the whole mix is re-normalised.
+  --bgm DIR         same, picking DIR/<cut id>.{wav,flac,mp3,m4a} (e.g. audio/bgm/b1.wav; the proof's id is "proof")
+  --synth-score     the earlier synthesized Hijaz score (kept for reference only; off by default)
+Writes OUT_DIR/proof_mix.wav (the mix), stem_sfx.wav, and stem_music.wav when there is music.
 """
 import json
 import math
@@ -23,6 +31,18 @@ import soundfile as sf
 from scipy.signal import butter, fftconvolve, sosfilt
 
 SR = 48000
+ARGS = [a for a in sys.argv[1:]]
+def _flag(name, default=None, has_value=True):
+    if name not in ARGS:
+        return default
+    i = ARGS.index(name)
+    v = ARGS[i + 1] if has_value else True
+    del ARGS[i:i + (2 if has_value else 1)]
+    return v
+BGM = _flag("--bgm")
+BGM_LEVEL = float(_flag("--bgm-level", "-18"))
+SYNTH_SCORE = bool(_flag("--synth-score", False, has_value=False))
+sys.argv = [sys.argv[0]] + ARGS
 CUT = json.load(open(sys.argv[3] if len(sys.argv) > 3 else "src/v2/proofCut.json"))
 BATCH = "id" in CUT
 WORDS = json.load(open("../audio/master/words.json"))
@@ -428,10 +448,10 @@ def section(a, b, mood, k):
             t += 0.85 + 0.35 * (i % 2)
             i += 1
 
-if BATCH:
+if SYNTH_SCORE and BATCH:
     for k, m in enumerate(CUT["music"]):
         section(m["from"], m["to"], m["mood"], k)
-else:
+elif SYNTH_SCORE:
     # night
     a, b = moods["night"]
     place(mus, drone(b - a + 2), a, gain=db(-6))
@@ -489,8 +509,46 @@ else:
     place(mus, drone(b - a, "D2", 700), a, gain=db(-7))
     for t, nt in [(122.6, "D5"), (123.4, "A4"), (124.2, "F#5"), (125.0, "D5"), (126.2, "A5"), (127.4, "F#5"), (128.6, "D5"), (129.6, "A4"), (130.6, "D4")]:
         place(mus, pl(nt, 2.6, 0.7), t, pan=rng.uniform(-0.5, 0.5), gain=db(-12))
-mus = reverb(mus, IR_HALL, 0.32)
-mus *= duck[:, None]
+def load_bgm(path):
+    """Any audio file -> 48 kHz stereo float, looped/trimmed to N samples, faded, ducked under the voice."""
+    import subprocess
+    import tempfile
+    if os.path.isdir(path):
+        cid = CUT.get("id", "proof")
+        cands = [os.path.join(path, f"{cid}{ext}") for ext in (".wav", ".flac", ".mp3", ".m4a", ".ogg")]
+        found = [c for c in cands if os.path.exists(c)]
+        if not found:
+            raise SystemExit(f"--bgm {path}: no {cid}.(wav|flac|mp3|m4a|ogg) in that folder")
+        path = found[0]
+    tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-ac", "2", "-ar", str(SR), "-c:a", "pcm_f32le", tmp], check=True)
+    x, _ = sf.read(tmp, dtype="float64")
+    os.remove(tmp)
+    if x.ndim == 1:
+        x = np.stack([x, x], 1)
+    if len(x) < N:  # loop with a 2 s equal-power crossfade
+        xf = int(2 * SR)
+        out = x.copy()
+        while len(out) < N:
+            fade = np.sin(np.linspace(0, np.pi / 2, xf))[:, None]
+            out[-xf:] = out[-xf:] * fade[::-1] + x[:xf] * fade
+            out = np.concatenate([out, x[xf:]])
+        x = out
+    x = x[:N].copy()
+    x[: int(2 * SR)] *= np.linspace(0, 1, int(2 * SR))[:, None]
+    x[-int(3 * SR):] *= np.linspace(1, 0, int(3 * SR))[:, None]
+    print(f"bgm: {path}")
+    return x
+
+HAS_MUSIC = False
+if BGM:
+    mus = load_bgm(BGM)
+    mus *= (1 - 0.65 * sm)[:, None]  # duck about -9 dB under the narration
+    HAS_MUSIC = True
+elif SYNTH_SCORE:
+    mus = reverb(mus, IR_HALL, 0.32)
+    mus *= duck[:, None]
+    HAS_MUSIC = True
 
 # ───────────────────────── sound effects ─────────────────────────
 fx = np.zeros((N, 2))
@@ -511,32 +569,47 @@ L_v = meter.integrated_loudness(v2)
 def set_rel(x, rel):
     L = meter.integrated_loudness(x)
     return x * db((L_v + rel) - L)
-mus = set_rel(mus, -11.0)
+if HAS_MUSIC:
+    mus = set_rel(mus, BGM_LEVEL if BGM else -11.0)
 fx = set_rel(fx, -8.0)
-mix = v2 + mus + fx
+mix = v2 + fx + (mus if HAS_MUSIC else 0)
 # fade the very end
 fo = t2i(1.2)
 mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
-L = meter.integrated_loudness(mix)
-mix *= db(-14.0 - L)
+# loudness to -14.0 LUFS with a look-ahead true-peak limiter at -1.5 dBTP (iterated: limit, re-measure, re-gain)
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
+from scipy.signal import resample_poly
 
-# true-peak safety: 4x oversampled peak, soft limit to -1.5 dBTP
 def true_peak(x):
-    from scipy.signal import resample_poly
     return max(np.abs(resample_poly(x[:, c], 4, 1)).max() for c in range(2))
-tp = true_peak(mix)
-ceil = db(-1.5)
-if tp > ceil:
-    # simple look-ahead-free soft clip on the overs only, then re-measure
-    k = 0.92 * ceil
-    over = np.abs(mix) > k
-    mix[over] = np.sign(mix[over]) * (k + (ceil - k) * np.tanh((np.abs(mix[over]) - k) / (ceil - k)))
+
+def limit(x, ceil_db=-1.6, look_ms=1.5, rel_ms=60):
+    """Gain-computer on a 4x-oversampled peak envelope; look-ahead min-hold, smoothed release."""
+    ceil = db(ceil_db)
+    env = np.max([np.abs(resample_poly(x[:, c], 4, 1)).reshape(-1, 4).max(1)[: len(x)] for c in range(2)], axis=0)
+    env = np.pad(env, (0, len(x) - len(env)), mode="edge")
+    g = np.minimum(1.0, ceil / np.maximum(env, 1e-9))
+    la = max(1, int(look_ms * SR / 1000))
+    g = -maximum_filter1d(-g, size=2 * la + 1)                 # hold the lowest gain across the look-ahead
+    g = uniform_filter1d(g, size=max(1, int(rel_ms * SR / 1000)))  # smooth (attack happens inside the hold)
+    g = np.minimum(g, -maximum_filter1d(-np.minimum(1.0, ceil / np.maximum(env, 1e-9)), size=2 * la + 1))
+    return x * g[:, None]
+
+for _ in range(4):
+    L = meter.integrated_loudness(mix)
+    mix *= db(-14.0 - L)
+    mix = limit(mix)
+    if abs(meter.integrated_loudness(mix) + 14.0) < 0.02:
+        break
 tp2 = true_peak(mix)
-if tp2 > ceil:  # any inter-sample overs left: trim the whole mix (costs a few hundredths of a LU)
-    mix *= ceil / tp2 * 0.995
+if tp2 > db(-1.5):  # last-resort safety (should not trigger)
+    mix *= db(-1.5) / tp2 * 0.998
 L2 = meter.integrated_loudness(mix)
 tp2 = true_peak(mix)
 sf.write(f"{OUT}/proof_mix.wav", mix.astype(np.float32), SR, subtype="PCM_24")
-sf.write(f"{OUT}/stem_music.wav", (mus * db(-14.0 - L)).astype(np.float32), SR, subtype="PCM_24")
+if HAS_MUSIC:
+    sf.write(f"{OUT}/stem_music.wav", (mus * db(-14.0 - L)).astype(np.float32), SR, subtype="PCM_24")
+elif os.path.exists(f"{OUT}/stem_music.wav"):
+    os.remove(f"{OUT}/stem_music.wav")
 sf.write(f"{OUT}/stem_sfx.wav", (fx * db(-14.0 - L)).astype(np.float32), SR, subtype="PCM_24")
-print(json.dumps({"integrated_lufs": round(L2, 2), "true_peak_dbtp": round(20 * math.log10(tp2), 2), "voice_lufs_raw": round(L_v, 2), "duration_s": DUR}))
+print(json.dumps({"music": (BGM or "synth-score") if HAS_MUSIC else "none", "integrated_lufs": round(L2, 2), "true_peak_dbtp": round(20 * math.log10(tp2), 2), "voice_lufs_raw": round(L_v, 2), "duration_s": DUR}))
