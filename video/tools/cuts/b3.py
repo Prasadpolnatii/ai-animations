@@ -23,6 +23,16 @@ SPEC = {
         {"at": "pause:4", "mood": "night"}, {"at": "@now yehohanan is not jesus", "mood": "theme"},
         {"at": "pause:5", "mood": "swell"}, {"at": "@fourteen objects", "mood": "theme"},
     ],
+    # extra foley on top of the auto cues: parchment for the scrolls, stone for the ossuaries / Pilate Stone / heel,
+    # and a restrained clock pulse for "The Roman Clock"
+    "sfx": [
+        ["@found clay jars", "rustle", -20, 1.6], ["@bought by an archbishop", "rustle", -21, 1.4], ["@the great isaiah scroll", "rustle", -19, 1.8],
+        ["@copied around the second", "rustle", -21, 1.6], ["@letter by letter", "rustle", -21, 1.4],
+        ["@one is beautifully decorated", "stone", -13], ["@yehosef bar", "stone", -12], ["@twelve limestone bone", "stone", -15],
+        ["@turned over a limestone", "stone", -12], ["@on the underside in latin", "stone", -14], ["@pontius pilatus prefect", "stone", -12],
+        ["@inside one ossuary", "stone", -14], ["@his right heel bone", "stone", -13],
+        ["@it names the roman governor", "clock", -24, 6.0], ["@an emperor without knowing", "clock", -20, 5.0],
+    ],
     "shots": [
         # ───────────────────── CHAPTER 10 · The Cyrus Cylinder ─────────────────────
         {"at": "pause:0", "kind": "card", "num": "Chapter ten", "act": "Act IV — Persia", "backdrop": SC + "S30_babylon_falls_539.jpg",

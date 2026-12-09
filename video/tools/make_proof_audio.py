@@ -13,10 +13,12 @@ usage (from video/):
   python3 tools/make_proof_audio.py MASTER.wav OUT_DIR [CUT_JSON] [--bgm FILE_OR_DIR] [--bgm-level -18] [--synth-score]
 
 DEFAULT MIX = narration + sound effects only (no music), -14.0 LUFS integrated, <= -1.5 dBTP.
-  --bgm FILE        add a music bed (any format ffmpeg reads): resampled to 48 kHz stereo, looped or trimmed to
-                    the cut, 2 s fade in / 3 s fade out, ducked under the voice (about -9 dB while he speaks), and
-                    set --bgm-level LU relative to the narration (default -18). Then the whole mix is re-normalised.
-  --bgm DIR         same, picking DIR/<cut id>.{wav,flac,mp3,m4a} (e.g. audio/bgm/b1.wav; the proof's id is "proof")
+  --bgm FILE        add a music bed (any format ffmpeg reads): resampled to 48 kHz stereo, trimmed to the cut
+                    (looped only if it is shorter), 2 s fade in / 3 s fade out, ducked under the voice (about
+                    -9.6 dB while he speaks), lifted ~1.5 dB through each picture-only chapter pause, and set
+                    --bgm-level LU relative to the narration (default -18). Then the whole mix is re-normalised.
+  --bgm DIR         same, picking DIR/<cut id>.{wav,flac,mp3,m4a}; tools/make_bgm_bed.py writes these to
+                    audio/bgm/beds/ (proof, b1, b2, b3) from the 12 bespoke tracks, never looped
   --synth-score     the earlier synthesized Hijaz score (kept for reference only; off by default)
 Writes OUT_DIR/proof_mix.wav (the mix), stem_sfx.wav, and stem_music.wav when there is music.
 """
@@ -317,7 +319,39 @@ def shimmer(dur):
     x = sum(np.sin(2 * np.pi * NOTE[k] * t + rng.random() * 6) for k in ("D6", "A6", "F#5")) / 3
     return x * (0.6 + 0.4 * np.sin(2 * np.pi * 6 * t)) * env_adsr(n, 0.3, 0.2, 0.8, 0.8)
 
+def rustle(dur):
+    """Parchment handled: dry crackle with two or three soft swells."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    sw = sum(np.exp(-((t - c) / (0.18 + 0.1 * rng.random())) ** 2) for c in np.linspace(0.15, dur - 0.25, max(2, int(dur / 0.6))))
+    return (crackle(dur, 70, 1400, 7000) * 0.7 + bp(noise(n), 2500, 8000) * 0.25) * (0.25 + sw) * env_adsr(n, 0.05, 0.1, 1.0, 0.3)
+
+def stone():
+    """A block of limestone set down: low knock, a little grit."""
+    n = int(1.1 * SR)
+    t = np.arange(n) / SR
+    knock = lp(noise(n), 160) * np.exp(-t * 22) * 3.0 + np.sin(2 * np.pi * 62 * t) * np.exp(-t * 9) * 0.6
+    grit = bp(noise(n), 700, 3200) * np.exp(-t * 14) * 0.45 * (0.6 + 0.4 * (rng.random(n) > 0.7))
+    return knock + grit
+
+def clock(dur):
+    """Restrained clock: soft tick/tock once a second over a low heartbeat-like pulse."""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    m = int(0.06 * SR)
+    tt = np.arange(m) / SR
+    for i, c in enumerate(np.arange(0.05, dur - 0.05, 1.0)):
+        f0 = 2600 if i % 2 == 0 else 1900
+        tk = bp(noise(m), f0 * 0.8, f0 * 1.25) * np.exp(-tt * 90) + np.sin(2 * np.pi * f0 * 0.5 * tt) * np.exp(-tt * 120) * 0.3
+        j = int(c * SR)
+        out[j:j + m] += tk[: n - j]
+        pm = min(int(0.4 * SR), n - j)
+        tp = np.arange(pm) / SR
+        out[j:j + pm] += np.sin(2 * np.pi * 52 * tp) * np.exp(-tp * 11) * 0.35
+    return out * env_adsr(n, 0.4, 0.1, 1.0, 0.6)
+
 SFX = {
+    "rustle": lambda d: rustle(d), "stone": lambda d: stone(), "clock": lambda d: clock(d),
     "fire_bed": lambda d: fire_bed(d), "wind_bed": lambda d: wind_bed(d), "lantern_bed": lambda d: crackle(d, 8, 2500, 9000) * 0.8 + lp(noise(int(d * SR)), 300) * 0.15,
     "whoosh": lambda d: whoosh(), "riser": lambda d: riser(d), "steam": lambda d: steam(d), "crack": lambda d: crack(),
     "shatter": lambda d: shatter(), "boom": lambda d: boom(3.4), "hit": lambda d: hit(), "hit_soft": lambda d: hit(True),
@@ -526,7 +560,9 @@ def load_bgm(path):
     os.remove(tmp)
     if x.ndim == 1:
         x = np.stack([x, x], 1)
-    if len(x) < N:  # loop with a 2 s equal-power crossfade
+    if len(x) < N - SR:  # (a bed built by tools/make_bgm_bed.py already covers the cut: never looped)
+        print(f"bgm: {path} is {len(x) / SR:.1f} s for a {N / SR:.1f} s cut: looping")
+    if len(x) < N - SR:  # loop with a 2 s equal-power crossfade
         xf = int(2 * SR)
         out = x.copy()
         while len(out) < N:
@@ -534,7 +570,7 @@ def load_bgm(path):
             out[-xf:] = out[-xf:] * fade[::-1] + x[:xf] * fade
             out = np.concatenate([out, x[xf:]])
         x = out
-    x = x[:N].copy()
+    x = np.pad(x, ((0, max(0, N - len(x))), (0, 0)))[:N].copy()
     x[: int(2 * SR)] *= np.linspace(0, 1, int(2 * SR))[:, None]
     x[-int(3 * SR):] *= np.linspace(1, 0, int(3 * SR))[:, None]
     print(f"bgm: {path}")
@@ -543,7 +579,15 @@ def load_bgm(path):
 HAS_MUSIC = False
 if BGM:
     mus = load_bgm(BGM)
-    mus *= (1 - 0.65 * sm)[:, None]  # duck about -9 dB under the narration
+    mus *= (1 - 0.67 * sm)[:, None]  # duck about -9.6 dB under the narration
+    # breathe up ~1.5 dB through each picture-only chapter pause (1 s ramps either side)
+    br = np.zeros(N)
+    for a_, b_ in CUT.get("pauses") or ([CUT["pause"]] if isinstance(CUT.get("pause"), list) else []):
+        br[t2i(a_):t2i(b_)] = 1
+    k = int(1.0 * SR)
+    from scipy.ndimage import uniform_filter1d as _uf
+    br = _uf(br, size=k)
+    mus *= (1 + (10 ** (1.5 / 20) - 1) * br)[:, None]
     HAS_MUSIC = True
 elif SYNTH_SCORE:
     mus = reverb(mus, IR_HALL, 0.32)
