@@ -10,7 +10,7 @@ import wordsJson from "../data/words.json";
 import { assets } from "../data";
 import { FilmGrain } from "../components/primitives";
 import { BlurLine, KineticCenter, ShatterWord } from "./Kinetic";
-import { MapPortolan } from "./MapPortolan";
+import { MapFlat } from "./MapFlat";
 import { Drift, Dust, LightShafts, PaperGround, TealGround, TornReveal, Vignette2, WindowShadow, tornOffsets } from "./fx";
 import { CutPhoto, MatchFrame, SteleShape, fadeUp } from "./StyleFrames";
 import { F2, T, label } from "./theme2";
@@ -37,15 +37,15 @@ const sync = (text: string, m0: number, m1: number, hi: string[] = []) => {
 };
 
 /* ─────────── shared building blocks ─────────── */
-const Recon: React.FC = () => (
+export const Recon: React.FC = () => (
   <div style={{ position: "absolute", left: 48, bottom: 30, fontFamily: F2.impact, fontWeight: 800, fontSize: 13, letterSpacing: "0.2em", color: "rgba(244,238,226,0.78)", border: "1.2px solid rgba(244,238,226,0.55)", padding: "3px 8px", textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}>
     RECONSTRUCTION
   </div>
 );
-const Credit: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => (
+export const Credit: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => (
   <div style={{ position: "absolute", right: 48, bottom: 32, fontFamily: F2.impact, fontWeight: 500, fontSize: 15, letterSpacing: "0.05em", color: dark ? "rgba(22,19,15,0.6)" : "rgba(244,238,226,0.72)", textShadow: dark ? undefined : "0 1px 3px rgba(0,0,0,0.9)" }}>{text}</div>
 );
-const IllusTag: React.FC<{ text: string }> = ({ text }) => (
+export const IllusTag: React.FC<{ text: string }> = ({ text }) => (
   <div style={{ position: "absolute", left: 48, bottom: 30, display: "flex", gap: 10, alignItems: "center", fontFamily: F2.impact, fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase" }}>
     <span style={{ border: `1.2px solid ${T.cream}`, color: T.cream, padding: "3px 8px", fontWeight: 800 }}>Illustration</span>
     <span style={{ color: T.creamDim, fontWeight: 600 }}>{text}</span>
@@ -53,7 +53,7 @@ const IllusTag: React.FC<{ text: string }> = ({ text }) => (
 );
 
 /** A scene plate with a camera move (zoom + pan in px), optional shake, a teal/amber grade, and the RECONSTRUCTION tag. */
-const Plate: React.FC<{ id: string; z: [number, number]; x?: [number, number]; y?: [number, number]; shake?: number; fire?: boolean; lantern?: boolean; scrim?: "bl" | "top"; children?: React.ReactNode }> = ({ id, z, x = [0, 0], y = [0, 0], shake = 0, fire, lantern, scrim, children }) => {
+export const Plate: React.FC<{ id: string; z: [number, number]; x?: [number, number]; y?: [number, number]; shake?: number; fire?: boolean; lantern?: boolean; scrim?: "bl" | "top"; children?: React.ReactNode }> = ({ id, z, x = [0, 0], y = [0, 0], shake = 0, fire, lantern, scrim, children }) => {
   const f = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const t = interpolate(f, [0, durationInFrames], [0, 1], clamp);
@@ -82,7 +82,7 @@ const Plate: React.FC<{ id: string; z: [number, number]; x?: [number, number]; y
 };
 
 /** A real photo with a camera move, moving light, and a left-side scrim for type. */
-const Photo: React.FC<{ id: string; pos?: string; z: [number, number]; x?: [number, number]; y?: [number, number]; window?: boolean; scrim?: boolean; tealTone?: boolean; children?: React.ReactNode }> = ({ id, pos = "50% 50%", z, x = [0, 0], y = [0, 0], window, scrim = true, tealTone, children }) => {
+export const Photo: React.FC<{ id: string; pos?: string; z: [number, number]; x?: [number, number]; y?: [number, number]; window?: boolean; scrim?: boolean; tealTone?: boolean; raw?: boolean; children?: React.ReactNode }> = ({ id, pos = "50% 50%", z, x = [0, 0], y = [0, 0], window, scrim = true, tealTone, raw, children }) => {
   const f = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const t = interpolate(f, [0, durationInFrames], [0, 1], clamp);
@@ -90,7 +90,7 @@ const Photo: React.FC<{ id: string; pos?: string; z: [number, number]; x?: [numb
   return (
     <AbsoluteFill style={{ background: T.tealDeep, overflow: "hidden" }}>
       <AbsoluteFill style={{ transform: `translate(${x[0] + (x[1] - x[0]) * t}px, ${y[0] + (y[1] - y[0]) * t}px) scale(${z[0] + (z[1] - z[0]) * t})` }}>
-        <Img src={staticFile(a.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter: tealTone ? "grayscale(0.85) contrast(1.15) brightness(0.95)" : "brightness(1.22) contrast(1.06)" }} />
+        <Img src={staticFile(a.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter: tealTone ? "grayscale(0.85) contrast(1.15) brightness(0.95)" : raw ? "brightness(0.92) contrast(1.04)" : "brightness(1.22) contrast(1.06)" }} />
         {tealTone ? <AbsoluteFill style={{ background: T.teal, mixBlendMode: "color", opacity: 0.85 }} /> : null}
         {window ? <WindowShadow from={-700} to={250} opacity={0.42} /> : null}
       </AbsoluteFill>
@@ -105,14 +105,14 @@ const Photo: React.FC<{ id: string; pos?: string; z: [number, number]; x?: [numb
 };
 
 /** The Lidzbarski drawing cut to the stele outline, as a cream linocut. */
-const SteleCut: React.FC<{ w: number; h: number; seed?: string }> = ({ w, h, seed = "stele" }) => (
+export const SteleCut: React.FC<{ w: number; h: number; seed?: string }> = ({ w, h, seed = "stele" }) => (
   <SteleShape w={w} h={h} seed={seed}>
     <Img src={staticFile("img/v2/mesha_drawing_lino.png")} style={{ position: "absolute", left: -0.155 * 1600 * (w / 1260), top: -0.03 * h, width: 1600 * (w / 1260) }} />
   </SteleShape>
 );
 
 /** Words timed to the narration, resolving out of a blur. */
-const SyncQuote: React.FC<{ toks: Array<{ w: string; t: number; hi: boolean }>; shotStart: number; style: React.CSSProperties; hiColor?: string }> = ({ toks, shotStart, style, hiColor = T.red }) => {
+export const SyncQuote: React.FC<{ toks: Array<{ w: string; t: number; hi: boolean }>; shotStart: number; style: React.CSSProperties; hiColor?: string }> = ({ toks, shotStart, style, hiColor = T.red }) => {
   const f = useCurrentFrame();
   return (
     <div style={style}>
@@ -130,7 +130,7 @@ const SyncQuote: React.FC<{ toks: Array<{ w: string; t: number; hi: boolean }>; 
 };
 
 /** Torn-paper change of world: the old ground underneath, the new shot torn on over it. */
-const WorldWipe: React.FC<{ from: "teal" | "paper"; children: React.ReactNode; seed: string }> = ({ from, children, seed }) => {
+export const WorldWipe: React.FC<{ from: "teal" | "paper"; children: React.ReactNode; seed: string }> = ({ from, children, seed }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [0, 16], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
   return (
@@ -146,7 +146,7 @@ const WorldWipe: React.FC<{ from: "teal" | "paper"; children: React.ReactNode; s
 };
 
 /** The stele breaks: glowing cracks at crackF, then shards fly at breakF. */
-const SteleShatter: React.FC<{ crackF: number; breakF: number }> = ({ crackF, breakF }) => {
+export const SteleShatter: React.FC<{ crackF: number; breakF: number }> = ({ crackF, breakF }) => {
   const f = useCurrentFrame();
   const W = 560;
   const H = 840;
@@ -204,7 +204,7 @@ const SteleShatter: React.FC<{ crackF: number; breakF: number }> = ({ crackF, br
 };
 
 /** A torn cream scrap that slams onto the teal with one word on it. */
-const Scrap: React.FC<{ word: string; inF: number; x: number; y: number; rot: number; seed: string; size?: number }> = ({ word, inF, x, y, rot, seed, size = 96 }) => {
+export const Scrap: React.FC<{ word: string; inF: number; x: number; y: number; rot: number; seed: string; size?: number }> = ({ word, inF, x, y, rot, seed, size = 96 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: f - inF, fps, config: { damping: 12, stiffness: 240, mass: 0.6 } });
@@ -226,7 +226,7 @@ const Scrap: React.FC<{ word: string; inF: number; x: number; y: number; rot: nu
   );
 };
 
-const ScrollLabel: React.FC<{ text: string; inF: number; color?: string }> = ({ text, inF, color = T.red }) => {
+export const ScrollLabel: React.FC<{ text: string; inF: number; color?: string }> = ({ text, inF, color = T.red }) => {
   const f = useCurrentFrame();
   return <div style={{ ...label(color), ...fadeUp(f, inF) }}>{text}</div>;
 };
@@ -245,16 +245,20 @@ const SHOT_RENDER: Record<string, ShotFn> = {
     </Plate>
   ),
   A02_map_jordan: ({ at }) => (
-    <MapPortolan
-      cams={[{ f: 0, lon: 37.2, lat: 31.2, zoom: 2.3, tilt: 32, bearing: -10 }, { f: at(5.65), lon: 35.9, lat: 31.55, zoom: 4.4, tilt: 44, bearing: 0 }]}
+    <MapFlat
+      cams={[{ f: 0, lon: 37.9, lat: 30.9, zoom: 2.3 }, { f: at(5.65), lon: 36.9, lat: 31.15, zoom: 3.2 }]}
       regions={[{ name: "Jordan", inF: at(3.6) }]}
+      title={{ title: "Jordan (modern border)", sub: "Dhiban · Dead Sea", tag: "Modern border", inF: 2 }}
       labels={[
-        { text: "Dead Sea", lon: 35.5, lat: 31.6, inF: at(3.3), kind: "water", rotate: -78 },
-        { text: "Jordan (today)", lon: 36.65, lat: 31.05, inF: at(4.75), size: 44 },
-        { text: "Dhiban", lon: 35.776, lat: 31.501, inF: at(3.0), kind: "city" },
+        { text: "Jordan", lon: 36.6, lat: 30.75, inF: at(4.75), size: 46 },
+        { text: "Syria", lon: 37.6, lat: 33.6, inF: at(3.4), kind: "country" },
+        { text: "Iraq", lon: 41.2, lat: 32.6, inF: at(3.4), kind: "country" },
+        { text: "Saudi Arabia", lon: 39.2, lat: 29.6, inF: at(3.4), kind: "country" },
+        { text: "Israel", lon: 34.85, lat: 31.15, inF: at(3.4), kind: "country", size: 24 },
+        { text: "Dhiban", lon: 35.776, lat: 31.501, inF: at(3.0), kind: "city", sub: "(ancient Dibon)" },
+        { text: "Dead Sea", lon: 35.3, lat: 31.42, inF: at(3.3), kind: "water", size: 20, anchor: "end" },
       ]}
-      roses={[[34.0, 31.0], [38.5, 30.0]]}
-      caption="Map: Natural Earth relief & vectors (public domain) · modern borders"
+      caption="Map: Natural Earth vectors & relief (public domain) · modern borders"
     />
   ),
   A03_fire_stone: () => (
@@ -539,28 +543,29 @@ const SHOT_RENDER: Record<string, ShotFn> = {
     );
   },
   B02_map_moab: ({ at }) => (
-    <MapPortolan
-      cams={[{ f: 0, lon: 36.3, lat: 31.2, zoom: 4.0, tilt: 40, bearing: 8 }, { f: at(M(133.25)), lon: 35.95, lat: 31.5, zoom: 5.6, tilt: 44, bearing: -2 }]}
-      regions={[{ region: "moab", inF: at(M(130.6)) - 16 }]}
+    <MapFlat
+      cams={[{ f: 0, lon: 36.2, lat: 31.35, zoom: 4.6 }, { f: at(M(133.25)), lon: 35.95, lat: 31.5, zoom: 6.0 }]}
+      regions={[{ region: "moab", role: "primary", inF: at(M(130.6)) - 16 }]}
+      title={{ title: "The kingdom of Moab", sub: "East of the Dead Sea · c. 840 BC", inF: 4 }}
       labels={[
-        { text: "Moab", lon: 36.0, lat: 31.32, inF: at(M(130.62)), size: 56 },
-        { text: "Dhiban", lon: 35.776, lat: 31.501, inF: at(M(129.5)), kind: "city" },
-        { text: "Dead Sea", lon: 35.5, lat: 31.6, inF: at(M(132.9)), kind: "water", rotate: -78 },
+        { text: "Kingdom\nof Moab", lon: 35.9, lat: 31.22, inF: at(M(130.62)), size: 38 },
+        { text: "Dhiban", lon: 35.776, lat: 31.501, inF: at(M(129.5)), kind: "capital", sub: "(capital)" },
+        { text: "Dead Sea", lon: 35.36, lat: 31.62, inF: at(M(132.9)), kind: "water", size: 19, anchor: "end" },
       ]}
-      roses={[[34.2, 31.2], [37.2, 32.9]]}
     />
   ),
   B03_map_rivals: ({ at }) => (
-    <MapPortolan
-      cams={[{ f: 0, lon: 35.9, lat: 31.6, zoom: 5.4, tilt: 44, bearing: -2 }, { f: at(M(135.95)), lon: 35.7, lat: 31.95, zoom: 4.3, tilt: 40, bearing: -10 }]}
-      regions={[{ region: "moab", inF: -60 }, { region: "israel", inF: at(M(133.92)) - 10 }]}
+    <MapFlat
+      cams={[{ f: 0, lon: 35.85, lat: 31.6, zoom: 5.8 }, { f: at(M(135.95)), lon: 35.75, lat: 31.85, zoom: 5.4 }]}
+      regions={[{ region: "moab", role: "primary", inF: -60 }, { region: "israel", role: "secondary", inF: at(M(133.92)) - 10 }]}
+      title={{ title: "Kingdom of Israel vs. Kingdom of Moab", sub: "Iron Age southern Levant · c. 840 BC", inF: -30 }}
       labels={[
-        { text: "Moab", lon: 36.0, lat: 31.32, inF: -30, size: 56 },
-        { text: "Israel", lon: 35.25, lat: 32.45, inF: at(M(134.0)), size: 56 },
-        { text: "Dhiban", lon: 35.776, lat: 31.501, inF: -30, kind: "city" },
-        { text: "Dead Sea", lon: 35.5, lat: 31.6, inF: -30, kind: "water", rotate: -78 },
+        { text: "Kingdom\nof Moab", lon: 35.9, lat: 31.22, inF: -30, size: 38 },
+        { text: "Kingdom\nof Israel", lon: 35.2, lat: 32.42, inF: at(M(134.0)), size: 36 },
+        { text: "Dhiban", lon: 35.776, lat: 31.501, inF: -30, kind: "capital", sub: "(capital)" },
+        { text: "Samaria", lon: 35.19, lat: 32.28, inF: at(M(134.3)), kind: "capital" },
+        { text: "Dead Sea", lon: 35.36, lat: 31.62, inF: -30, kind: "water", size: 19, anchor: "end" },
       ]}
-      roses={[[34.2, 31.2], [37.2, 32.9]]}
     />
   ),
   B04_louvre: ({ at }) => {
@@ -789,7 +794,7 @@ const TwoKings: React.FC<{ start: number; at: (p: number) => number; scale: [num
 };
 
 /** Steam: soft white plumes rising off the hot stone. */
-const Steam: React.FC = () => {
+export const Steam: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ mixBlendMode: "screen", pointerEvents: "none" }}>

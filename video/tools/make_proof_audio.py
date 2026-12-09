@@ -9,7 +9,8 @@ Everything is driven by src/v2/proofCut.json (the same cut the picture uses):
 Score idea: D Hijaz (D Eb F# G A Bb C), the Levantine mode: a plucked oud-like line (Karplus-Strong),
 low drone, detuned-saw pads, frame drum, cinematic booms and risers. The music ducks under the voice.
 
-usage (from video/): python3 tools/make_proof_audio.py ../audio/master/written-by-the-enemy_master_48k24.wav OUT_DIR
+usage (from video/): python3 tools/make_proof_audio.py ../audio/master/written-by-the-enemy_master_48k24.wav OUT_DIR [CUT_JSON]
+(with a batch cut from tools/build_cut.py, the score is built generically from its mood sections)
 """
 import json
 import math
@@ -22,7 +23,8 @@ import soundfile as sf
 from scipy.signal import butter, fftconvolve, sosfilt
 
 SR = 48000
-CUT = json.load(open("src/v2/proofCut.json"))
+CUT = json.load(open(sys.argv[3] if len(sys.argv) > 3 else "src/v2/proofCut.json"))
+BATCH = "id" in CUT
 WORDS = json.load(open("../audio/master/words.json"))
 WORDS = WORDS["words"] if isinstance(WORDS, dict) else WORDS
 MASTER, OUT = sys.argv[1], sys.argv[2]
@@ -369,64 +371,124 @@ def drums(t0, t1, bpm, pattern, gain):
 HIJAZ = ["D3", "Eb3", "F#3", "G3", "A3", "G3", "F#3", "Eb3"]
 RIFF = ["D3", None, "D3", "Eb3", "F#3", None, "Eb3", None, "D3", None, "A2", None, "Bb2", "A2", None, None]
 
-# night
-a, b = moods["night"]
-place(mus, drone(b - a + 2), a, gain=db(-6))
-place(mus, pad(["D3", "A3"], b - a + 1.5, a=4, cutoff=700), a, gain=db(-16))
-for t, nt in [(5.7, "D4"), (7.3, "A3"), (8.9, "Eb4"), (10.5, "D4"), (11.6, "F#4"), (12.4, "Eb4"), (13.2, "D4")]:
-    place(mus, pl(nt, 2.4, 0.35), t, pan=rng.uniform(-0.4, 0.4), gain=db(-10))
-# tension
-a, b = moods["tension"]
-place(mus, drone(6.4, "D2", 700), a, gain=db(-5))
-place(mus, pad(["D3", "Eb3", "A3"], 5.9, a=3.5, r=0.4, cutoff=1100), a, gain=db(-12))
-drums(a, 19.9, 104, [1, 0, 0, 0.5, 1, 0, 0.5, 0], db(-9))
-# chase
-a, b = moods["chase"]
-place(mus, drone(b - a + 1.5, "D2", 600), a, gain=db(-8))
-ostinato(a + 0.6, b, 96, RIFF, db(-11), 0.55)
-drums(a + 0.6, 31.95, 96, [1, 0, 0, 0.45, 0, 0.45, 0.8, 0], db(-11))
-drums(31.95, 38.2, 96, [1, 0.4, 0.5, 0.45, 0.9, 0.45, 0.8, 0.4], db(-9))
-place(mus, pad(["D3", "A3", "D4"], 6.5, a=2, r=1.5, cutoff=1500), 31.95, gain=db(-15))
-# reveal
-a, b = moods["reveal"]
-place(mus, pad(["D3", "F#3", "A3", "D4"], b - a + 1.0, a=2.5, r=1.2, cutoff=1600), a, gain=db(-13))
-place(mus, drone(b - a + 1, "D2", 500), a, gain=db(-9))
-ostinato(a + 0.5, 54.8, 84, ["A4", None, "F#4", None, "G4", None, "F#4", "Eb4", "D4", None, None, None], db(-13), 0.6)
-drums(48.75, 54.8, 84, [0.7, 0, 0, 0, 0.5, 0, 0, 0], db(-12))
-# swell (picture-only pause): the score breathes
-a, b = moods["swell"]
-place(mus, pad(["D3", "F#3", "A3", "D4", "F#4", "A4"], 4.2, a=0.4, r=1.8, cutoff=2600), a - 0.05, gain=db(-6))
-place(mus, drone(4.5, "D2", 800), a, gain=db(-5))
-for t, nt in [(57.1, "D5"), (57.7, "A4"), (58.3, "F#5"), (58.9, "D5")]:
-    place(mus, pl(nt, 2.4, 0.7), t, pan=rng.uniform(-0.5, 0.5), gain=db(-9))
-# theme
-a, b = moods["theme"]
-place(mus, drone(b - a + 1.5, "D2", 450), a, gain=db(-9))
-for i, ch in enumerate([["D3", "A3"], ["Bb2", "F#3", "D4"], ["C3", "G3", "Eb4"], ["D3", "A3", "D4"]] * 2):
-    place(mus, pad(ch, 3.4, a=1.2, r=1.2, cutoff=1300), a + i * 3.1, gain=db(-17))
-ostinato(a + 0.3, b - 0.3, 88, HIJAZ, db(-15), 0.45, every=1)
-drums(a + 0.3, b - 0.3, 88, [0.8, 0, 0, 0, 0.45, 0, 0, 0.3], db(-15))
-# scroll: paper world, light and open
-a, b = moods["scroll"]
-place(mus, pad(["A3", "D4", "F#4"], b - a + 1, a=2.0, r=1.5, cutoff=2200), a, gain=db(-10))
-place(mus, drone(b - a + 1, "D2", 380), a, gain=db(-13))
-for i in range(int((b - a) / 1.4)):
-    nt = ["D5", "A4", "F#5", "G4", "A4", "D5", "Eb4"][i % 7]
-    place(mus, pl(nt, 2.6, 0.75), a + 0.4 + i * 1.4 + (0.2 if i % 3 == 0 else 0), pan=rng.uniform(-0.5, 0.5), gain=db(-8))
-# empire: darker, building to FOREVER
-a, b = moods["empire"]
-place(mus, drone(b - a + 1, "D2", 600), a, gain=db(-7))
-place(mus, pad(["D3", "Eb3", "A3"], b - a - 1.0, a=3, r=0.3, cutoff=1000), a, gain=db(-14))
-ostinato(a + 0.4, 120.7, 100, RIFF, db(-12), 0.5)
-drums(a + 0.4, 115.9, 100, [1, 0, 0, 0.45, 0, 0.45, 0.8, 0], db(-12))
-drums(115.9, 120.7, 100, [1, 0.5, 0.6, 0.5, 1, 0.5, 0.8, 0.6], db(-9))
-# match: resolve to the bright chord on "Omri", hold, settle
-a, b = moods["match"]
-place(mus, pad(["D3", "F#3", "A3", "D4", "F#4"], b - 122.5, a=0.6, r=3.0, cutoff=2400), 122.5, gain=db(-9))
-place(mus, drone(b - a, "D2", 700), a, gain=db(-7))
-for t, nt in [(122.6, "D5"), (123.4, "A4"), (124.2, "F#5"), (125.0, "D5"), (126.2, "A5"), (127.4, "F#5"), (128.6, "D5"), (129.6, "A4"), (130.6, "D4")]:
-    place(mus, pl(nt, 2.6, 0.7), t, pan=rng.uniform(-0.5, 0.5), gain=db(-12))
+def section(a, b, mood, k):
+    """One mood section, generic (for batch cuts). Every section breathes in/out at its edges."""
+    d = b - a
+    if d < 0.4:
+        return
+    if mood == "swell":
+        place(mus, pad(["D3", "F#3", "A3", "D4", "F#4", "A4"], d + 1.2, a=0.4, r=1.8, cutoff=2600), a - 0.05, gain=db(-6))
+        place(mus, drone(d + 1.5, "D2", 800), a, gain=db(-5))
+        for i, nt in enumerate(["D5", "A4", "F#5", "D5"]):
+            place(mus, pl(nt, 2.4, 0.7), a + 0.4 + i * 0.6, pan=rng.uniform(-0.5, 0.5), gain=db(-9))
+    elif mood == "night":
+        place(mus, drone(d + 2, "D2", 500), a, gain=db(-6))
+        place(mus, pad(["D3", "A3"], d + 1.5, a=3, cutoff=700), a, gain=db(-16))
+        t = a + 0.8
+        while t < b - 0.5:
+            place(mus, pl(["D4", "A3", "Eb4", "D4", "F#4", "Eb4"][int(t * 7) % 6], 2.4, 0.35), t, pan=rng.uniform(-0.4, 0.4), gain=db(-11))
+            t += 1.6 + rng.random() * 0.8
+    elif mood == "tension":
+        place(mus, drone(d + 1, "D2", 700), a, gain=db(-5))
+        place(mus, pad(["D3", "Eb3", "A3"], d + 0.5, a=2.5, r=0.6, cutoff=1100), a, gain=db(-12))
+        drums(a, b, 104, [1, 0, 0, 0.5, 1, 0, 0.5, 0], db(-10))
+    elif mood == "chase":
+        place(mus, drone(d + 1.5, "D2", 600), a, gain=db(-8))
+        ostinato(a + 0.3, b, 96, RIFF, db(-11), 0.55)
+        drums(a + 0.3, b, 96, [1, 0, 0, 0.45, 0, 0.45, 0.8, 0], db(-11))
+    elif mood == "reveal":
+        place(mus, pad(["D3", "F#3", "A3", "D4"], d + 1.0, a=2.0, r=1.2, cutoff=1600), a, gain=db(-13))
+        place(mus, drone(d + 1, "D2", 500), a, gain=db(-9))
+        ostinato(a + 0.5, b, 84, ["A4", None, "F#4", None, "G4", None, "F#4", "Eb4", "D4", None, None, None], db(-13), 0.6)
+    elif mood == "theme":
+        place(mus, drone(d + 1.5, "D2", 450), a, gain=db(-9))
+        chords = [["D3", "A3"], ["Bb2", "F#3", "D4"], ["C3", "G3", "Eb4"], ["D3", "A3", "D4"]]
+        i = 0
+        while a + i * 3.1 < b:
+            place(mus, pad(chords[i % 4], min(3.4, b - a - i * 3.1 + 1.2), a=1.0, r=1.0, cutoff=1300), a + i * 3.1, gain=db(-17))
+            i += 1
+        ostinato(a + 0.3, b - 0.3, 88, HIJAZ, db(-15), 0.45)
+        drums(a + 0.3, b - 0.3, 88, [0.8, 0, 0, 0, 0.45, 0, 0, 0.3], db(-15))
+    elif mood == "scroll":
+        place(mus, pad(["A3", "D4", "F#4"], d + 1, a=1.5, r=1.5, cutoff=2200), a, gain=db(-10))
+        place(mus, drone(d + 1, "D2", 380), a, gain=db(-13))
+        for i in range(int(d / 1.4)):
+            place(mus, pl(["D5", "A4", "F#5", "G4", "A4", "D5", "Eb4"][(i + k) % 7], 2.6, 0.75), a + 0.4 + i * 1.4 + (0.2 if i % 3 == 0 else 0), pan=rng.uniform(-0.5, 0.5), gain=db(-8))
+    elif mood == "empire":
+        place(mus, drone(d + 1, "D2", 600), a, gain=db(-7))
+        place(mus, pad(["D3", "Eb3", "A3"], d, a=2.5, r=0.4, cutoff=1000), a, gain=db(-14))
+        ostinato(a + 0.4, b - 0.2, 100, RIFF, db(-12), 0.5)
+        drums(a + 0.4, b - 0.2, 100, [1, 0, 0, 0.45, 0, 0.45, 0.8, 0], db(-12))
+    elif mood == "match":
+        place(mus, pad(["D3", "F#3", "A3", "D4", "F#4"], d + 1.5, a=0.5, r=2.5, cutoff=2400), a, gain=db(-9))
+        place(mus, drone(d + 1, "D2", 700), a, gain=db(-7))
+        t, i = a + 0.4, 0
+        while t < b - 0.6:
+            place(mus, pl(["D5", "A4", "F#5", "D5", "A5", "F#5", "D5", "A4"][i % 8], 2.6, 0.7), t, pan=rng.uniform(-0.5, 0.5), gain=db(-12))
+            t += 0.85 + 0.35 * (i % 2)
+            i += 1
 
+if BATCH:
+    for k, m in enumerate(CUT["music"]):
+        section(m["from"], m["to"], m["mood"], k)
+else:
+    # night
+    a, b = moods["night"]
+    place(mus, drone(b - a + 2), a, gain=db(-6))
+    place(mus, pad(["D3", "A3"], b - a + 1.5, a=4, cutoff=700), a, gain=db(-16))
+    for t, nt in [(5.7, "D4"), (7.3, "A3"), (8.9, "Eb4"), (10.5, "D4"), (11.6, "F#4"), (12.4, "Eb4"), (13.2, "D4")]:
+        place(mus, pl(nt, 2.4, 0.35), t, pan=rng.uniform(-0.4, 0.4), gain=db(-10))
+    # tension
+    a, b = moods["tension"]
+    place(mus, drone(6.4, "D2", 700), a, gain=db(-5))
+    place(mus, pad(["D3", "Eb3", "A3"], 5.9, a=3.5, r=0.4, cutoff=1100), a, gain=db(-12))
+    drums(a, 19.9, 104, [1, 0, 0, 0.5, 1, 0, 0.5, 0], db(-9))
+    # chase
+    a, b = moods["chase"]
+    place(mus, drone(b - a + 1.5, "D2", 600), a, gain=db(-8))
+    ostinato(a + 0.6, b, 96, RIFF, db(-11), 0.55)
+    drums(a + 0.6, 31.95, 96, [1, 0, 0, 0.45, 0, 0.45, 0.8, 0], db(-11))
+    drums(31.95, 38.2, 96, [1, 0.4, 0.5, 0.45, 0.9, 0.45, 0.8, 0.4], db(-9))
+    place(mus, pad(["D3", "A3", "D4"], 6.5, a=2, r=1.5, cutoff=1500), 31.95, gain=db(-15))
+    # reveal
+    a, b = moods["reveal"]
+    place(mus, pad(["D3", "F#3", "A3", "D4"], b - a + 1.0, a=2.5, r=1.2, cutoff=1600), a, gain=db(-13))
+    place(mus, drone(b - a + 1, "D2", 500), a, gain=db(-9))
+    ostinato(a + 0.5, 54.8, 84, ["A4", None, "F#4", None, "G4", None, "F#4", "Eb4", "D4", None, None, None], db(-13), 0.6)
+    drums(48.75, 54.8, 84, [0.7, 0, 0, 0, 0.5, 0, 0, 0], db(-12))
+    # swell (picture-only pause): the score breathes
+    a, b = moods["swell"]
+    place(mus, pad(["D3", "F#3", "A3", "D4", "F#4", "A4"], 4.2, a=0.4, r=1.8, cutoff=2600), a - 0.05, gain=db(-6))
+    place(mus, drone(4.5, "D2", 800), a, gain=db(-5))
+    for t, nt in [(57.1, "D5"), (57.7, "A4"), (58.3, "F#5"), (58.9, "D5")]:
+        place(mus, pl(nt, 2.4, 0.7), t, pan=rng.uniform(-0.5, 0.5), gain=db(-9))
+    # theme
+    a, b = moods["theme"]
+    place(mus, drone(b - a + 1.5, "D2", 450), a, gain=db(-9))
+    for i, ch in enumerate([["D3", "A3"], ["Bb2", "F#3", "D4"], ["C3", "G3", "Eb4"], ["D3", "A3", "D4"]] * 2):
+        place(mus, pad(ch, 3.4, a=1.2, r=1.2, cutoff=1300), a + i * 3.1, gain=db(-17))
+    ostinato(a + 0.3, b - 0.3, 88, HIJAZ, db(-15), 0.45, every=1)
+    drums(a + 0.3, b - 0.3, 88, [0.8, 0, 0, 0, 0.45, 0, 0, 0.3], db(-15))
+    # scroll: paper world, light and open
+    a, b = moods["scroll"]
+    place(mus, pad(["A3", "D4", "F#4"], b - a + 1, a=2.0, r=1.5, cutoff=2200), a, gain=db(-10))
+    place(mus, drone(b - a + 1, "D2", 380), a, gain=db(-13))
+    for i in range(int((b - a) / 1.4)):
+        nt = ["D5", "A4", "F#5", "G4", "A4", "D5", "Eb4"][i % 7]
+        place(mus, pl(nt, 2.6, 0.75), a + 0.4 + i * 1.4 + (0.2 if i % 3 == 0 else 0), pan=rng.uniform(-0.5, 0.5), gain=db(-8))
+    # empire: darker, building to FOREVER
+    a, b = moods["empire"]
+    place(mus, drone(b - a + 1, "D2", 600), a, gain=db(-7))
+    place(mus, pad(["D3", "Eb3", "A3"], b - a - 1.0, a=3, r=0.3, cutoff=1000), a, gain=db(-14))
+    ostinato(a + 0.4, 120.7, 100, RIFF, db(-12), 0.5)
+    drums(a + 0.4, 115.9, 100, [1, 0, 0, 0.45, 0, 0.45, 0.8, 0], db(-12))
+    drums(115.9, 120.7, 100, [1, 0.5, 0.6, 0.5, 1, 0.5, 0.8, 0.6], db(-9))
+    # match: resolve to the bright chord on "Omri", hold, settle
+    a, b = moods["match"]
+    place(mus, pad(["D3", "F#3", "A3", "D4", "F#4"], b - 122.5, a=0.6, r=3.0, cutoff=2400), 122.5, gain=db(-9))
+    place(mus, drone(b - a, "D2", 700), a, gain=db(-7))
+    for t, nt in [(122.6, "D5"), (123.4, "A4"), (124.2, "F#5"), (125.0, "D5"), (126.2, "A5"), (127.4, "F#5"), (128.6, "D5"), (129.6, "A4"), (130.6, "D4")]:
+        place(mus, pl(nt, 2.6, 0.7), t, pan=rng.uniform(-0.5, 0.5), gain=db(-12))
 mus = reverb(mus, IR_HALL, 0.32)
 mus *= duck[:, None]
 

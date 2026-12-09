@@ -174,6 +174,13 @@ export type MatchProps = {
   bibleRef?: string;
   bibleText?: string;
   enemyRef?: string;
+  enemyWord?: string;
+  enemyScript?: string;
+  enemyScriptFont?: string;
+  enemyNote?: string;
+  enemyQuote?: Array<[string, boolean]>;
+  bibleWord?: string;
+  stampText?: string;
 };
 export const MatchFrame: React.FC<MatchProps> = ({
   leftInF = 10,
@@ -184,6 +191,13 @@ export const MatchFrame: React.FC<MatchProps> = ({
   bibleRef = "The Bible · 1 Kings 16:23 · KJV",
   bibleText = "“In the thirty and first year of Asa king of Judah began Omri to reign over Israel, twelve years…”",
   enemyRef = "The enemy · Mesha Stele, lines 4–5",
+  enemyWord = "OMRI",
+  enemyScript = "𐤏𐤌𐤓𐤉",
+  enemyScriptFont = F2.phoenician,
+  enemyNote = "ʿMRY · typeset in the stele's own alphabet",
+  enemyQuote,
+  bibleWord = "Omri",
+  stampText = "SAME KING",
 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -203,8 +217,8 @@ export const MatchFrame: React.FC<MatchProps> = ({
           <div style={{ position: "absolute", left: 1090, top: 220, width: 720 }}>
             <div style={{ ...label(T.red), ...fadeUp(f, rightInF) }}>{bibleRef}</div>
             <div style={{ height: 98 }} />
-            <div style={{ fontFamily: F2.display, fontWeight: 800, fontSize: 150, lineHeight: 1, color: red(T.ink), transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", ...fadeUp(f, rightInF + 10) }}>Omri</div>
-            <Quote inF={rightInF + 20} perWord={2} words={splitHi(bibleText, "Omri")} red={hit > 0.5 ? T.red : T.ink} style={{ fontFamily: F2.body, fontSize: 36, lineHeight: 1.35, color: T.ink, marginTop: 22 }} />
+            <div style={{ fontFamily: F2.display, fontWeight: 800, fontSize: 150, lineHeight: 1, color: red(T.ink), transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", ...fadeUp(f, rightInF + 10) }}>{bibleWord}</div>
+            <Quote inF={rightInF + 20} perWord={2} words={splitHi(bibleText, bibleWord)} red={hit > 0.5 ? T.red : T.ink} style={{ fontFamily: F2.body, fontSize: 36, lineHeight: 1.35, color: T.ink, marginTop: 22 }} />
           </div>
         </div>
       </div>
@@ -216,12 +230,12 @@ export const MatchFrame: React.FC<MatchProps> = ({
           <Dust n={40} seed="m" />
           <div style={{ position: "absolute", left: 120, top: 220, width: 700 }}>
             <div style={{ ...label(T.amber), ...fadeUp(f, leftInF) }}>{enemyRef}</div>
-            <div style={{ fontFamily: F2.phoenician, fontSize: 64, color: T.creamDim, marginTop: 34, direction: "rtl", textAlign: "left", ...fadeUp(f, leftInF + 6) }}>𐤏𐤌𐤓𐤉</div>
+            <div style={{ fontFamily: enemyScriptFont, fontSize: enemyScriptFont === F2.phoenician ? 64 : 40, fontWeight: 600, color: T.creamDim, marginTop: 34, direction: enemyScriptFont === F2.phoenician ? "rtl" : "ltr", textAlign: "left", ...fadeUp(f, leftInF + 6) }}>{enemyScript}</div>
             <div style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: 150, lineHeight: 1, color: red(T.cream), marginTop: 6, transform: `scale(${pulse > 0 ? pulse : 1})`, transformOrigin: "0% 50%", textShadow: hit ? `0 0 ${40 * hit}px ${T.redGlow}` : undefined, ...fadeUp(f, leftInF + 10) }}>
-              OMRI
+              {enemyWord}
             </div>
-            <Quote inF={leftInF + 20} perWord={2} words={[["“", false], ["Omri", true], ...splitHi("was king of Israel, and he oppressed Moab many days.”", "Moab").map(([w]) => [w, false] as [string, boolean])]} red={hit > 0.5 ? T.red : T.cream} style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 36, lineHeight: 1.3, color: T.cream, marginTop: 22 }} />
-            <div style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 17, letterSpacing: "0.08em", color: T.creamDim, marginTop: 16, ...fadeUp(f, leftInF + 30) }}>ʿMRY · typeset in the stele's own alphabet</div>
+            <Quote inF={leftInF + 20} perWord={2} words={enemyQuote ?? [["“", false], ["Omri", true], ...splitHi("was king of Israel, and he oppressed Moab many days.”", "Moab").map(([w]) => [w, false] as [string, boolean])]} red={hit > 0.5 ? T.red : T.cream} style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 36, lineHeight: 1.3, color: T.cream, marginTop: 22 }} />
+            <div style={{ fontFamily: F2.impact, fontWeight: 600, fontSize: 17, letterSpacing: "0.08em", color: T.creamDim, marginTop: 16, ...fadeUp(f, leftInF + 30) }}>{enemyNote}</div>
           </div>
         </TornReveal>
       </div>
@@ -249,7 +263,7 @@ export const MatchFrame: React.FC<MatchProps> = ({
           boxShadow: "0 12px 30px rgba(0,0,0,0.35)",
         }}
       >
-        SAME KING
+        {stampText}
       </div>
     </AbsoluteFill>
   );

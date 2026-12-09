@@ -20,7 +20,7 @@ export const MAP_JORDAN = (o = 0) => (
       { text: "Israel", lon: 34.85, lat: 31.15, inF: o + 20, kind: "country", size: 24 },
       { text: "Amman", lon: 35.93, lat: 31.95, inF: o + 36, kind: "city" },
       { text: "Dhiban", lon: 35.776, lat: 31.501, inF: o + 42, kind: "city", sub: "(ancient Dibon)" },
-      { text: "Dead\nSea", lon: 35.48, lat: 31.3, inF: o + 26, kind: "water", size: 20, anchor: "end" },
+      { text: "Dead Sea", lon: 35.3, lat: 31.42, inF: o + 26, kind: "water", size: 20, anchor: "end" },
       { text: "Jordan River", lon: 35.55, lat: 32.25, inF: o + 26, kind: "river", rotate: -82, size: 18 },
     ]}
     caption="Map: Natural Earth vectors & relief (public domain) · modern borders"
@@ -43,7 +43,7 @@ export const MAP_ISRAEL_MOAB = (o = 0) => (
       { text: "Samaria", lon: 35.19, lat: 32.28, inF: o + 36, kind: "capital" },
       { text: "Jerusalem", lon: 35.23, lat: 31.78, inF: o + 38, kind: "city", anchor: "end" },
       { text: "Dhiban", lon: 35.776, lat: 31.501, inF: o + 40, kind: "capital", sub: "(capital)" },
-      { text: "Dead\nSea", lon: 35.47, lat: 31.45, inF: o + 30, kind: "water", size: 20, anchor: "end" },
+      { text: "Dead Sea", lon: 35.36, lat: 31.62, inF: o + 30, kind: "water", size: 19, anchor: "end" },
       { text: "Sea of Galilee", lon: 35.62, lat: 32.95, inF: o + 30, kind: "water", size: 18, anchor: "start" },
       { text: "Jordan River", lon: 35.6, lat: 32.25, inF: o + 30, kind: "river", rotate: -84, size: 17 },
     ]}

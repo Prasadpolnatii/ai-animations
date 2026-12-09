@@ -25,6 +25,8 @@ export const MC = {
   coast: "#3d3024",
   river: "#1d2b38",
   crimson: "#C95A49",
+  accent: "#2E5A6B",
+  accentEdge: "#16323d",
   crimsonEdge: "#7f2a1f",
   hatch: "#9d3f31",
   title: "#F5F2EB",
@@ -74,7 +76,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const EASE = Easing.bezier(0.65, 0, 0.35, 1);
 
 export type FCam = { f: number; lon: number; lat: number; zoom: number };
-export type FRegion = { region?: keyof typeof TERRITORIES; name?: string; role?: "primary" | "secondary"; inF: number };
+export type FRegion = { region?: keyof typeof TERRITORIES; name?: string; role?: "primary" | "secondary" | "accent"; inF: number };
 export type FLabel = { text: string; lon: number; lat: number; inF: number; kind?: "region" | "city" | "capital" | "water" | "sea" | "river" | "country"; size?: number; rotate?: number; sub?: string; anchor?: "start" | "middle" | "end" };
 export type FRoute = { pts: Array<[number, number]>; inF: number; dur?: number; bend?: number; color?: string };
 export type FTitle = { title: string; sub?: string; tag?: string; inF?: number };
@@ -163,6 +165,9 @@ export const MapFlat: React.FC<{
           <pattern id="hatchP" width={7} height={7} patternUnits="userSpaceOnUse" patternTransform={`scale(${hatchS}) rotate(45)`}>
             <line x1={0} y1={0} x2={0} y2={7} stroke={MC.hatch} strokeWidth={1.6} strokeOpacity={0.55} />
           </pattern>
+          <pattern id="hatchA" width={7} height={7} patternUnits="userSpaceOnUse" patternTransform={`scale(${hatchS}) rotate(-45)`}>
+            <line x1={0} y1={0} x2={0} y2={7} stroke="#14303b" strokeWidth={1.6} strokeOpacity={0.5} />
+          </pattern>
           <pattern id="hatchS" width={9} height={9} patternUnits="userSpaceOnUse" patternTransform={`scale(${hatchS}) rotate(45)`}>
             <line x1={0} y1={0} x2={0} y2={9} stroke="#5d5043" strokeWidth={1.1} strokeOpacity={0.28} />
           </pattern>
@@ -190,6 +195,15 @@ export const MapFlat: React.FC<{
             const fo = ink(r.inF + 10, 22);
             const draw = ink(r.inF, 32);
             const dash = { pathLength: 1, fill: "none", vectorEffect: "non-scaling-stroke" as const, strokeLinejoin: "round" as const };
+            if (r.role === "accent") {
+              return (
+                <g key={`r${i}`}>
+                  <path d={d} fill={MC.accent} fillOpacity={0.78 * fo} />
+                  <path d={d} fill="url(#hatchA)" opacity={fo} />
+                  <path d={d} {...dash} stroke={MC.accentEdge} strokeWidth={2.2} strokeDasharray={`${draw} 1`} />
+                </g>
+              );
+            }
             if ((r.role ?? "primary") === "primary") {
               return (
                 <g key={`r${i}`}>
@@ -248,12 +262,12 @@ export const MapFlat: React.FC<{
           if (k === "city" || k === "capital") {
             return (
               <g key={`l${i}`} transform={`translate(${x} ${y})`} style={common}>
-                <text x={0} y={size * 0.36} textAnchor="middle" fontSize={size * 0.95} fill={MC.label}>★</text>
-                <text x={l.anchor === "end" ? -size * 0.7 : size * 0.7} y={size * 0.34} textAnchor={l.anchor === "end" ? "end" : "start"} fontWeight={700} fontSize={size} fill={MC.label} stroke={MC.land} strokeWidth={4} paintOrder="stroke">
+                <text x={0} y={size * 0.36} textAnchor="middle" fontSize={size * 0.95} fill={MC.label} stroke={MC.land} strokeWidth={4} strokeLinejoin="round" paintOrder="stroke">★</text>
+                <text x={l.anchor === "end" ? -size * 0.7 : size * 0.7} y={size * 0.34} textAnchor={l.anchor === "end" ? "end" : "start"} fontWeight={700} fontSize={size} fill={MC.label} stroke={MC.land} strokeWidth={7} strokeLinejoin="round" paintOrder="stroke">
                   {l.text}
                 </text>
                 {l.sub ? (
-                  <text x={l.anchor === "end" ? -size * 0.7 : size * 0.7} y={size * 1.2} textAnchor={l.anchor === "end" ? "end" : "start"} fontWeight={500} fontSize={size * 0.68} fill={MC.labelSoft} stroke={MC.land} strokeWidth={3} paintOrder="stroke">
+                  <text x={l.anchor === "end" ? -size * 0.7 : size * 0.7} y={size * 1.2} textAnchor={l.anchor === "end" ? "end" : "start"} fontWeight={500} fontSize={size * 0.68} fill={MC.labelSoft} stroke={MC.land} strokeWidth={5} strokeLinejoin="round" paintOrder="stroke">
                     {l.sub}
                   </text>
                 ) : null}
@@ -275,9 +289,10 @@ export const MapFlat: React.FC<{
                   fontSize={size}
                   letterSpacing={k === "region" || k === "country" ? size * 0.04 : 0}
                   fill={k === "sea" ? "rgba(245,242,235,0.8)" : k === "country" ? "#3b342d" : MC.label}
-                  stroke={k === "water" || k === "sea" ? "none" : MC.land}
-                  strokeWidth={k === "region" ? 5 : 3}
-                  strokeOpacity={0.7}
+                  stroke={k === "sea" ? "none" : MC.land}
+                  strokeWidth={k === "region" ? 8 : 6}
+                  strokeOpacity={k === "region" ? 0.85 : 1}
+                  strokeLinejoin="round"
                   paintOrder="stroke"
                 >
                   {k === "region" || k === "country" ? ln.toUpperCase() : ln}
@@ -290,6 +305,7 @@ export const MapFlat: React.FC<{
       {/* paper grain over everything */}
       <Img src={staticFile("fx/paper.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: 0.22 }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 60%, rgba(6,10,14,0.35) 100%)" }} />
+      {title ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 72% 58% at 0% 0%, rgba(11,19,27,0.9) 0%, rgba(11,19,27,0.66) 42%, rgba(11,19,27,0) 100%)" }} /> : null}
       {title ? <MapTitle t={title} f={frame} /> : null}
       {badge ? <Hex b={badge} f={frame} /> : null}
       <div style={{ position: "absolute", right: 40, bottom: 26, fontFamily: MAP_FONT, fontWeight: 500, fontSize: 15, letterSpacing: "0.04em", color: "rgba(245,242,235,0.8)", background: "rgba(15,26,36,0.82)", padding: "3px 10px" }}>{caption}</div>
