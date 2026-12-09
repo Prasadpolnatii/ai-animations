@@ -3,3 +3,7 @@ audio/source/
 audio/master/*.wav
 __pycache__/
 audio/master/*.flac
+
+# baked from photos/plates by tools/make_fx_textures.py (regenerable; sources are not in git)
+video/public/fx/bd/
+video/public/fx/bg/
