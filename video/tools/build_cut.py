@@ -37,6 +37,10 @@ for part in SPEC["parts"]:
 DUR = round(t + SPEC.get("tail", 1.5), 3)
 
 def m2b(m):
+    for s in segments:  # a time exactly on a boundary belongs to the segment that starts there
+        a, b = s["master"]
+        if a <= m < b:
+            return round(s["at"] + (m - a), 3)
     for s in segments:
         a, b = s["master"]
         if a - 0.05 <= m <= b + 0.05:
@@ -108,6 +112,10 @@ for n, sh in enumerate(SPEC["shots"]):
     if isinstance(at, str) and at.startswith("pause:"):
         t0 = pauses[int(at.split(":")[1])][0]
         after = cursor_m
+    elif isinstance(at, dict) and "m" in at:  # exact master time (reused proof scenes keep their own timing)
+        t0 = m2b(at["m"])
+        cursor_m = at["m"]
+        after = at["m"] - 1.0
     else:
         i, _ = find(at[1:], cursor_m)
         cursor_m = W[i]["t0"]
@@ -208,7 +216,12 @@ for s in shots:
     if isinstance(p.get("big"), dict) and p["big"].get("at"):
         add(p["big"]["at"], "hit", -9)
 for ex in SPEC.get("sfx", []):
-    sfx.append([resolve(ex[0], 0)] + list(ex[1:]))
+    t_ = ex[0]
+    if isinstance(t_, dict):  # {"m": master s} or {"pause": [index, offset s]}
+        t_ = m2b(t_["m"]) if "m" in t_ else pauses[t_["pause"][0]][0] + t_["pause"][1]
+    else:
+        t_ = resolve(t_, 0)
+    sfx.append([round(t_, 3)] + list(ex[1:]))
 sfx.sort(key=lambda r: r[0])
 
 # ── music moods

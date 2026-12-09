@@ -10,7 +10,7 @@ import { BlurLine, KineticCenter, ShatterWord } from "./Kinetic";
 import { MapFlat } from "./MapFlat";
 import { Drift, Dust, FilmGrainLite as FilmGrain, LightShafts, PaperGround, TealGround, TornReveal, Vignette2, artSlug } from "./fx";
 import { CutPhoto, MatchFrame, fadeUp } from "./StyleFrames";
-import { Credit, IllusTag, Photo, Plate, Recon, TornShadow, WorldWipe } from "./Proof";
+import { Credit, IllusTag, Photo, Plate, ProofScene, Recon, TornShadow, WorldWipe } from "./Proof";
 import { F2, T, label } from "./theme2";
 
 const FPS = 30;
@@ -178,6 +178,8 @@ const K: Record<string, React.FC<Ctx>> = {
       </Photo>
     );
   },
+  // an approved proof scene (cold open / Ch. 1), reused frame-for-frame in a longer cut
+  proof: ({ p }) => <ProofScene id={p.scene} />,
   // a small real photo, never blown up full-screen: hand-cut print on the teal ground
   frame: ({ p, rel }) => {
     const a = assets[p.asset];
@@ -438,7 +440,7 @@ const K: Record<string, React.FC<Ctx>> = {
           <TornReveal p={0.51} dir="right" seed="compare" amp={34}>
             <TealGround glow={[25, 40]} art={p.backdrop} seed="compare" />
             <div style={{ position: "absolute", left: 120, top: 200 }}>
-              <div style={{ ...label(T.amber), fontSize: 22, ...fadeUp(f, 2) }}>Who's telling the truth?</div>
+              <div style={{ ...label(T.amber), fontSize: 22, ...fadeUp(f, 2) }}>{p.kicker ?? "Who's telling the truth?"}</div>
               <div style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: 78, lineHeight: 1, color: T.cream, marginTop: 14, width: 760, ...fadeUp(f, 4) }}>{p.title}</div>
             </div>
             <div style={{ position: "absolute", left: 120, top: 520, width: 760 }}>
@@ -528,6 +530,8 @@ const K: Record<string, React.FC<Ctx>> = {
     const f = useCurrentFrame();
     const { fps } = useVideoConfig();
     const words = p.words as Array<[string, number]>;
+    // lastScale: shrink a long red last line (and soften its slam-in) so it stays inside the safe area
+    const ls: number = p.lastScale ?? 1;
     return (
       <AbsoluteFill>
         <TealGround glow={[50, 50]} art={p.backdrop} seed="slams" />
@@ -537,7 +541,7 @@ const K: Record<string, React.FC<Ctx>> = {
             const s = spring({ frame: f - rel(at), fps, config: { damping: 11, stiffness: 240, mass: 0.6 } });
             const last = i === words.length - 1;
             return (
-              <div key={i} style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: Math.min(last ? 210 : 120, 2300 / w.length), lineHeight: 1.05, whiteSpace: "nowrap", color: last ? T.red : T.cream, opacity: interpolate(s, [0, 0.25], [0, last ? 1 : 0.85], clamp), transform: `scale(${1.6 - 0.6 * s})`, textShadow: last ? `0 0 40px ${T.redGlow}` : "0 8px 30px rgba(0,0,0,0.45)" }}>
+              <div key={i} style={{ fontFamily: F2.impact, fontWeight: 900, fontSize: Math.min(last ? 210 : 120, 2300 / w.length) * (last ? ls : 1), lineHeight: 1.05, whiteSpace: "nowrap", color: last ? T.red : T.cream, opacity: interpolate(s, [0, 0.25], [0, last ? 1 : 0.85], clamp), transform: `scale(${last && p.lastScale ? 1.25 - 0.25 * s : 1.6 - 0.6 * s})`, textShadow: last ? `0 0 40px ${T.redGlow}` : "0 8px 30px rgba(0,0,0,0.45)" }}>
                 {w}
               </div>
             );

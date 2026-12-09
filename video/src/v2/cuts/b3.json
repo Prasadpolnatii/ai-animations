@@ -20,16 +20,16 @@
   {
    "master": [
     1447.114,
-    1522.814
+    1523.52
    ],
    "at": 214.91
   },
   {
    "master": [
-    1522.814,
+    1523.52,
     1599.254
    ],
-   "at": 293.61
+   "at": 294.316
   },
   {
    "master": [
@@ -60,8 +60,8 @@
    214.91
   ],
   [
-   290.61,
-   293.61
+   291.316,
+   294.316
   ],
   [
    370.05,
@@ -1685,12 +1685,12 @@
     },
     "backdrop": "img/caiaphas.jpg"
    },
-   "end": 290.61
+   "end": 291.316
   },
   {
    "id": "062_card",
    "kind": "card",
-   "t": 290.61,
+   "t": 291.316,
    "props": {
     "num": "Chapter thirteen",
     "backdrop": "img/pilate.jpg",
@@ -1698,12 +1698,12 @@
     "sub": "Caesarea Maritima · found 1961",
     "photo": "pilate"
    },
-   "end": 293.74
+   "end": 294.3
   },
   {
    "id": "063_plate",
    "kind": "plate",
-   "t": 293.74,
+   "t": 294.3,
    "props": {
     "id": "S40_caesarea_theatre",
     "z": [
@@ -1717,31 +1717,6 @@
      "at": 295.62
     },
     "backdrop": "img/pilate.jpg"
-   },
-   "end": 297.33
-  },
-  {
-   "id": "063_plateb",
-   "kind": "plate",
-   "t": 297.33,
-   "props": {
-    "id": "S40_caesarea_theatre",
-    "z": [
-     1.3907999999999998,
-     1.482
-    ],
-    "label": {
-     "kicker": "For centuries",
-     "title": "Pontius Pilate — known only from writings",
-     "sub": "the Gospels and a few ancient historians",
-     "at": 295.62
-    },
-    "backdrop": "img/pilate.jpg",
-    "x": [
-     -60,
-     -110
-    ],
-    "second": true
    },
    "end": 300.92
   },
@@ -2819,8 +2794,8 @@
      },
      {
       "text": "Rome",
-      "lon": 34.4,
-      "lat": 32.9,
+      "lon": 34.9,
+      "lat": 32.45,
       "inF": 535.3,
       "kind": "city",
       "anchor": "end",
@@ -2855,6 +2830,7 @@
       539.44
      ]
     ],
+    "lastScale": 0.88,
     "backdrop": "img/v2/scenes/S45_delphi_temple.jpg"
    },
    "end": 540.82
@@ -3573,18 +3549,18 @@
    -8
   ],
   [
-   290.66,
+   291.366,
    "boom",
    -6
   ],
   [
-   290.91,
+   291.616,
    "shimmer",
    -16,
    2.0
   ],
   [
-   293.74,
+   294.3,
    "whoosh",
    -17
   ],
@@ -4099,11 +4075,11 @@
   },
   {
    "from": 251.16,
-   "to": 290.61,
+   "to": 291.316,
    "mood": "match"
   },
   {
-   "from": 290.61,
+   "from": 291.316,
    "to": 334.42,
    "mood": "swell"
   },

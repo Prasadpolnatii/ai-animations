@@ -766,7 +766,8 @@ const SHOT_RENDER: Record<string, ShotFn> = {
   B17_own_words: () => {
     const f = useCurrentFrame();
     const { durationInFrames } = useVideoConfig();
-    const out = interpolate(f, [durationInFrames - 26, durationInFrames], [1, 0], clamp);
+    const tail = React.useContext(ProofTail);
+    const out = tail ? interpolate(f, [durationInFrames - 26, durationInFrames], [1, 0], clamp) : 1;
     return (
       <AbsoluteFill style={{ opacity: out }}>
         <TealGround glow={[50, 45]} />
@@ -847,6 +848,20 @@ export const Proof: React.FC = () => (
     <FilmGrain opacity={0.06} />
   </AbsoluteFill>
 );
+
+/** False when a proof scene is reused inside a longer cut (no fade-to-black at the proof's last shot). */
+export const ProofTail = React.createContext(true);
+
+/** One approved proof scene, timed exactly as in the proof, for reuse in a batch cut (Batch kind "proof"). */
+export const ProofScene: React.FC<{ id: string }> = ({ id }) => {
+  const t = SHOTS.find((s) => s[0] === id)![1];
+  const from = fr(t);
+  return (
+    <ProofTail.Provider value={false}>
+      <ShotBody render={SHOT_RENDER[id]} start={t} at={(p: number) => fr(p) - from} />
+    </ProofTail.Provider>
+  );
+};
 
 /** Renders a shot as a component so its hooks run inside the Sequence. */
 const ShotBody: React.FC<{ render: ShotFn; start: number; at: (p: number) => number }> = ({ render, start, at }) => <>{render({ start, at })}</>;

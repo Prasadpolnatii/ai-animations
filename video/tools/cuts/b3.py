@@ -8,8 +8,8 @@ SPEC = {
     "parts": [
         {"pause": 3.0}, {"master": [1241.204, 1334.814]},
         {"pause": 3.0}, {"master": [1334.814, 1447.114]},
-        {"pause": 3.0}, {"master": [1447.114, 1522.814]},
-        {"pause": 3.0}, {"master": [1522.814, 1599.254]},
+        {"pause": 3.0}, {"master": [1447.114, 1523.52]},
+        {"pause": 3.0}, {"master": [1523.52, 1599.254]},
         {"pause": 3.0}, {"master": [1599.254, 1714.854]},
         {"pause": 3.0}, {"master": [1714.854, 1815.752]},
     ],
@@ -173,7 +173,7 @@ SPEC = {
 
         # ───────────────────── CHAPTER 13 · The Pilate Stone ─────────────────────
         {"at": "pause:3", "kind": "card", "num": "Chapter thirteen", "backdrop": "img/pilate.jpg", "title": "The Pilate Stone", "sub": "Caesarea Maritima · found 1961", "photo": "pilate"},
-        {"at": "@for centuries pontius", "kind": "plate", "id": "S40_caesarea_theatre", "z": [1.04, 1.14],
+        {"at": "@centuries pontius pilate", "off": -0.2, "kind": "plate", "id": "S40_caesarea_theatre", "z": [1.04, 1.14],
          "label": {"kicker": "For centuries", "title": "Pontius Pilate — known only from writings", "sub": "the Gospels and a few ancient historians", "at": "@pontius pilate was known"}},
         {"at": "@no physical trace", "kind": "kinetic", "word": "NO PHYSICAL TRACE", "word_at": "@no physical trace", "bg": {"plate": "S40_caesarea_theatre"}},
         {"at": "@then in 1961", "kind": "plate", "id": "S41_caesarea_1961", "z": [1.12, 1.04], "big": {"text": "1961", "at": "@1961"}, "scrim": "top"},
@@ -270,9 +270,9 @@ SPEC = {
                      {"region": "babylonia", "role": "primary", "inF": "@babylon persia"}, {"region": "persia", "role": "primary", "inF": "@persia"}, {"region": "judaea", "role": "accent", "inF": "@rome"}],
          "labels": [{"text": "Moab", "lon": 36.1, "lat": 31.2, "inF": "@moab", "kind": "city"}, {"text": "Aram", "lon": 36.6, "lat": 33.7, "inF": "@aram", "kind": "city"},
                     {"text": "Assyria", "lon": 43.4, "lat": 36.6, "inF": "@assyria babylon", "size": 32}, {"text": "Babylon", "lon": 44.42, "lat": 32.54, "inF": "@babylon persia", "kind": "capital"},
-                    {"text": "Persia", "lon": 53.0, "lat": 30.6, "inF": "@persia", "size": 32}, {"text": "Rome", "lon": 34.4, "lat": 32.9, "inF": "@rome", "kind": "city", "anchor": "end", "sub": "Roman Judaea"}],
+                    {"text": "Persia", "lon": 53.0, "lat": 30.6, "inF": "@persia", "size": 32}, {"text": "Rome", "lon": 34.9, "lat": 32.45, "inF": "@rome", "kind": "city", "anchor": "end", "sub": "Roman Judaea"}],
          "title": {"title": "14 objects", "sub": "Their enemies — and Judah's own voice", "inF": "@fourteen objects"}},
-        {"at": "@kings who invaded", "kind": "slams", "words": [["Kings who invaded.", "@kings who invaded"], ["Emperors who deported.", "@emperors who deported"], ["GOVERNORS WHO EXECUTED.", "@governors who executed"]]},
+        {"at": "@kings who invaded", "kind": "slams", "words": [["Kings who invaded.", "@kings who invaded"], ["Emperors who deported.", "@emperors who deported"], ["GOVERNORS WHO EXECUTED.", "@governors who executed"]], "lastScale": 0.88},
         {"at": "@and answering them", "kind": "kinetic", "pre": "and answering them,", "word": "JUDAH'S OWN VOICE", "word_at": "@judah's own voice", "bg": {"photo": "ketef_hinnom"}},
         {"at": "@in a tunnel", "kind": "photo", "asset": "tunnel", "z": [1.1, 1.2], "label": {"title": "In a tunnel", "at": "@in a tunnel"}},
         {"at": "@on silver", "kind": "photo", "asset": "ketef_hinnom", "z": [1.1, 1.2], "label": {"title": "On silver", "at": "@on silver"}},

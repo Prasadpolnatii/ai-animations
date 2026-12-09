@@ -2,12 +2,12 @@
 crossfades, each track loudness-matched, crossfades placed on chapter turns (inside the 3 s picture-only pause)
 wherever the track lengths allow it.
 
-The bed is laid out once in FILM time (batch 1 + batch 2 + batch 3 back to back, exactly as they will be stitched)
-and then sliced per batch, so the review copies hear exactly what the final master will. The proof gets its own
-two-track bed (its timeline skips the intro, so it can't be a slice yet).
+The bed is laid out once in FILM time (opening + batch 1 + batch 2 + batch 3 back to back, exactly as they will be
+stitched) and then sliced per batch, so the review copies hear exactly what the final master will. The old proof
+keeps its own two-track bed.
 
-Writes audio/bgm/beds/{proof,b1,b2,b3}.wav (48 kHz stereo float, exact batch length), film_b1_b3.wav and
-cue_sheet.md (every track's in/out in film and batch time).
+Writes audio/bgm/beds/{proof,b0,b1,b2,b3}.wav (48 kHz stereo float, exact batch length), film.wav (the whole
+film) and cue_sheet.md (every track's in/out in film and batch time).
 
 usage (from video/): python3 tools/make_bgm_bed.py
 """
@@ -35,9 +35,13 @@ def load(name):
     os.remove(tmp)
     return x * 10 ** ((-20.0 - meter.integrated_loudness(x)) / 20)  # every track to -20 LUFS before the bed level is set
 
-cut = {k: json.load(open(f"src/v2/cuts/{k}.json")) for k in ("b1", "b2", "b3")}
-off = {"b1": 0.0, "b2": cut["b1"]["duration"], "b3": cut["b1"]["duration"] + cut["b2"]["duration"]}
-FILM = off["b3"] + cut["b3"]["duration"]
+BATCHES = ("b0", "b1", "b2", "b3")
+cut = {k: json.load(open(f"src/v2/cuts/{k}.json")) for k in BATCHES}
+off, acc = {}, 0.0
+for k in BATCHES:
+    off[k] = acc
+    acc += cut[k]["duration"]
+FILM = acc
 turn = lambda b, i: off[b] + cut[b]["pauses"][i][0]  # chapter turn = start of its picture-only pause
 
 T = {n: load(n) for n in [
@@ -49,10 +53,11 @@ D = {n: len(x) / SR for n, x in T.items()}
 
 # ── the schedule: (track, film start, film end); a track enters at its start (3 s fade-in) and the one before it
 #    fades out across the same 3 s, so every transition is a 3 s crossfade.
-# Ch. 1 is 2:00 of narration + its 3 s pause, and Ancient Discovery enters on the Ch. 1 turn, so at the start of
-# batch 1 the track is CH1 seconds in.
-CH1 = (245.47 - 125.1) + 3.0
 S = []
+# Opening: the Phrygian drone from the first frame of the cold open; Ancient Discovery enters on the Ch. 1 turn
+# (its picture-only pause) and carries on into the first ~20 s of Ch. 2.
+ad0 = turn("b0", 1)
+S.append(("Phrygian Desert Drone", 0.0, ad0 + XF, 0.0))
 # Ch. 2–5: three tracks are 20 s shorter than the batch, so they run back to back and end exactly on the Ch. 6
 # turn; Ancient Discovery (already playing through Ch. 1) carries the first 20 s of Ch. 2.
 end = turn("b2", 0)
@@ -60,7 +65,8 @@ chain = []
 for n in ["Brooding Duduk and Ostinato", "Underground Preparation", "Shadowy Ancient Tension"]:
     chain.append((n, end - D[n], end))
     end = end - D[n] + XF
-S.append(("Ancient Discovery Underscore", -CH1, chain[-1][1] + XF, CH1))  # (name, start, end, offset into track)
+S.append(("Ancient Discovery Underscore", ad0, chain[-1][1] + XF, 0.0))  # (name, start, end, offset into track)
+assert ad0 + D["Ancient Discovery Underscore"] >= chain[-1][1] + XF, "Ancient Discovery runs out before Shadowy enters"
 S += [(n, a, b, 0.0) for n, a, b in reversed(chain)]
 # Ch. 6–9: Cold Dawn on the Ch. 6 turn, Ancient Blessing on the Ch. 7 turn, then the cello to its natural end,
 # which lands on the Ch. 10 turn.
@@ -80,7 +86,7 @@ S.append(("First Century Gravity", g0, fin0 + XF, 0.0))
 S.append(("Timeless Prestige Finale", fin0, FILM, 0.0))
 
 # ── render the film bed
-F0 = -CH1  # film bed starts where Ancient Discovery enters (the Ch. 1 turn), so its head is in the buffer
+F0 = 0.0
 n_all = int(round((FILM - F0) * SR))
 bed = np.zeros((n_all, 2))
 xf = int(XF * SR)
@@ -94,9 +100,9 @@ for i, (n, a, b, o) in enumerate(S):
         seg[-xf:] *= up[::-1]
     j = int(round((a - F0) * SR))
     bed[j:j + len(seg)] += seg[: n_all - j]
-sf.write(f"{OUT}/film_b1_b3.wav", bed[int(round(-F0 * SR)):].astype(np.float32), SR, subtype="FLOAT")
+sf.write(f"{OUT}/film.wav", bed.astype(np.float32), SR, subtype="FLOAT")
 
-for k in ("b1", "b2", "b3"):
+for k in BATCHES:
     a = int(round((off[k] - F0) * SR))
     n = int(cut[k]["duration"] * SR)
     sf.write(f"{OUT}/{k}.wav", bed[a:a + n].astype(np.float32), SR, subtype="FLOAT")
@@ -116,18 +122,17 @@ sf.write(f"{OUT}/proof.wav", pb.astype(np.float32), SR, subtype="FLOAT")
 
 # ── cue sheet
 def where(t):
-    for k in ("b3", "b2", "b1"):
+    for k in reversed(BATCHES):
         if t >= off[k] - 1e-6:
             return f"{k} {t - off[k]:7.2f}"
-    return f"ch1 {t + CH1:7.2f}"
 mmss = lambda t: f"{int(t // 60):02d}:{t % 60:05.2f}"
-lines = ["# Music bed cue sheet", "", f"Film time starts at the top of batch 1 (Ch. 2). 3 s equal-power crossfades; every track normalised to -20 LUFS before the bed level is set (−18.5 LU re voice after ducking, in the mix).", "",
+lines = ["# Music bed cue sheet", "", f"Film time starts at the first frame of the cold open. 3 s equal-power crossfades; every track normalised to -20 LUFS before the bed level is set (−18.5 LU re voice after ducking, in the mix).", "",
          "| # | Track | length | in (film) | in (batch) | out (film) | used | note |", "|---|---|---|---|---|---|---|---|"]
 for i, (n, a, b, o) in enumerate(S):
     used = b - a
     note = "starts " + (f"{o:.1f} s in" if o else "at top") + ("; natural end" if b >= a + D[n] - o - 0.01 else f"; fades out {D[n] - o - used:.1f} s before its end")
     lines.append(f"| {i + 1} | {n} | {D[n]:.2f} s | {mmss(max(a, F0))} | {where(a)} | {mmss(b)} | {used:.1f} s | {note} |")
-lines += ["", "Chapter turns (film): " + ", ".join(f"{k} ch{j}: {mmss(turn(k, j))}" for k in ("b1", "b2", "b3") for j in range(len(cut[k]["pauses"]))),
+lines += ["", "Picture-only pauses (film): " + ", ".join(f"{k}#{j}: {mmss(turn(k, j))}" for k in BATCHES for j in range(len(cut[k]["pauses"]))),
           "", "Proof bed: Phrygian Desert Drone from 0:00, crossfade into Ancient Discovery Underscore on the Ch. 1 turn " + f"({pt:.1f} s)."]
 open(f"{OUT}/cue_sheet.md", "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))
