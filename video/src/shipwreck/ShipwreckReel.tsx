@@ -2,7 +2,7 @@ import React from 'react';
 import {Audio} from '@remotion/media';
 import {AbsoluteFill, getStaticFiles, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {MapLayer} from '../components/MapLayer';
-import {Counter, Pin, Region, Route} from '../components/MapOverlays';
+import {Pin, Region, Route} from '../components/MapOverlays';
 import {Captions, GlowSlam, SerifSlam, SpeechBubble, VerseBadge, Watermark} from '../components/Text';
 import {Paul, Sailor, Ship} from '../components/Characters';
 import {CloudWipe, LightRays, Ripples, Storm, Wake, wipeCover} from '../components/Effects';
@@ -42,19 +42,21 @@ const LEG2: LL[] = [FAIR_HAVENS, [24.6, 35.0], [24.35, 34.98], [24.12, 34.9], CA
 const DRIFT: LL[] = [CAUDA, [22.5, 35.05], [20.5, 35.4], [18.2, 35.7], [16.2, 35.95], [15.0, 36.02], ST_PAULS_BAY];
 
 // ---------- camera ----------
-const OPEN: Cam = {lon: 14.42, lat: 35.84, z: 330, tilt: 32, bank: -6}; // Malta; first frame = last frame
+const START: Cam = {lon: 15.2, lat: 36.4, z: 70, tilt: 18}; // central Med; first frame = last frame
+const OPEN: Cam = {lon: 14.41, lat: 35.86, z: 640, tilt: 34, bank: -6}; // Malta close
 const MED: Cam = {lon: 23.5, lat: 37.2, z: 34, tilt: 28};
 const EAST: Cam = {lon: 33.6, lat: 33.6, z: 120, tilt: 26, bank: 4};
 const AEGEAN: Cam = {lon: 29.5, lat: 35.6, z: 62, tilt: 26};
 const CRETE: Cam = {lon: 24.7, lat: 35.05, z: 130, tilt: 30, bank: -4};
-const CAUDA_CAM: Cam = {lon: 24.2, lat: 34.75, z: 210, tilt: 30, bank: 6};
+const CAUDA_CAM: Cam = {lon: 24.25, lat: 34.8, z: 380, tilt: 30, bank: 6};
 const SEA: Cam = {lon: 19.5, lat: 35.2, z: 70, tilt: 20};
 const STORM_SEA: Cam = {lon: 20.0, lat: 35.6, z: 150, tilt: 24}; // open Ionian Sea, no land in frame
 const DRIFT_CAM: Cam = {lon: 19.0, lat: 35.6, z: 46, tilt: 24};
-const MALTA_CAM: Cam = {lon: 14.42, lat: 35.84, z: 300, tilt: 30, bank: 8};
+const MALTA_CAM: Cam = {lon: 14.41, lat: 35.88, z: 600, tilt: 32, bank: 8};
 
 const MOVES: Move[] = [
-	{t0: at('Why') - 200, t1: at('Why') + 500, ...OPEN, z: 260, tilt: 20},
+	{t0: 0, t1: 900, ...OPEN}, // reference hook: fast eased zoom onto the subject while it is named
+	{t0: at('Why') - 200, t1: at('Why') + 500, ...OPEN, z: 420, tilt: 22},
 	{t0: at('apostle') - 400, t1: at('Paul', 1) + 300, ...EAST},
 	{t0: at('Rome', 1) - 300, t1: at('Rome', 1) + 500, ...MED},
 	{t0: at('276', 1) - 300, t1: at('276', 1) + 500, ...AEGEAN},
@@ -66,7 +68,8 @@ const MOVES: Move[] = [
 	{t0: at('14th') - 300, t1: at('land', 1), ...MALTA_CAM},
 	{t0: at('crazy') - 200, t1: at('math') + 200, ...DRIFT_CAM},
 	{t0: at('13') - 200, t1: at('13') + 500, ...DRIFT_CAM, z: 50},
-	{t0: at('So', 1) - 300, t1: DURATION_MS - 100, ...OPEN},
+	{t0: at('So', 1) - 300, t1: at('Malta', 4), ...OPEN},
+	{t0: at('shipwreck', 2) + 300, t1: DURATION_MS - 30, ...START}, // pull back out: the last frame is the first
 ];
 
 // ---------- sound ([file, ms the sound should PEAK at, volume]) ----------
@@ -126,7 +129,7 @@ const SFX: [string, number, number][] = [
 	['tick', at('36') + 60, 0.4],
 	['tick', at('476') + 60, 0.4],
 	boom(at('13'), 0.55),
-	bloom('major', at('Bible', 2), 0.45),
+	bloom('major', at('Bible', 3), 0.45),
 	// callback
 	flight(at('So', 1) - 200, 0.5),
 	['pop', at('shipwreck', 2) + 80, 0.4],
@@ -241,6 +244,33 @@ const Crates: React.FC<{frame: number; start: number; x: number; y: number}> = (
 	);
 };
 
+/** Counting number that lands on the exact value (MapOverlays' Counter rounds to tens: 276 would read 280). */
+const ExactCounter: React.FC<{x: number; y: number; to: number; suffix: string; frame: number; start: number; countEnd: number; end: number; color?: string}> = ({x, y, to, suffix, frame, start, countEnd, end, color = '#ffd35c'}) => {
+	if (frame < start || frame > end) return null;
+	const v = Math.round(interpolate(frame, [start, countEnd], [0, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (t) => 1 - (1 - t) ** 3}));
+	return (
+		<div
+			style={{
+				position: 'absolute',
+				left: x,
+				top: y,
+				translate: '-50% -50%',
+				scale: String(pop(frame, start, 8)),
+				opacity: win(frame, start, end, 5),
+				fontFamily: sans,
+				fontWeight: 900,
+				fontSize: 104,
+				color,
+				textShadow: '0 4px 14px rgba(0,0,0,.85), 0 0 3px #000',
+				whiteSpace: 'nowrap',
+				fontVariantNumeric: 'tabular-nums',
+			}}
+		>
+			{v} <span style={{fontSize: 60, color: 'white'}}>{suffix}</span>
+		</div>
+	);
+};
+
 /** Day counter during the drift: DAY 1 … DAY 14. */
 const DayCounter: React.FC<{frame: number; start: number; countEnd: number; end: number}> = ({frame, start, countEnd, end}) => {
 	if (frame < start || frame > end) return null;
@@ -258,7 +288,7 @@ const DayCounter: React.FC<{frame: number; start: number; countEnd: number; end:
 export const ShipwreckReel: React.FC = () => {
 	const frame = useCurrentFrame();
 	const ms = (frame / 30) * 1000;
-	const base = cameraAt(ms, OPEN, MOVES);
+	const base = cameraAt(ms, START, MOVES);
 	// slow "breathing" drift so even holds keep moving
 	const cam: Cam = {...base, z: base.z * Math.exp(0.012 * Math.sin(frame / 38))};
 	const shake = SHAKES.reduce((acc, [s, d, amp]) => {
@@ -280,9 +310,11 @@ export const ShipwreckReel: React.FC = () => {
 		<AbsoluteFill style={{backgroundColor: '#0b2741', overflow: 'hidden'}}>
 			<AbsoluteFill style={{translate: `${shake.x}px ${shake.y}px`}}>
 				<MapLayer cam={cam} dim={Math.max(whyDim, darkDays)} parchment={parchmentAt(frame)} />
+				{/* storm tint, rain and lightning sit under the highlights, characters and bubbles */}
+				<Storm frame={frame} start={STORM.start} end={STORM.end} flashes={[F('hurricane'), F('Euroclydon', 1, 200), F('sun', 1, -150), F('die', 1, -300)]} />
 
 				{/* HOOK: Malta (settled from frame 0 so the loop frame matches) */}
-				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={-30} end={F('apostle', 1, -300)} label="MALTA" labelAt={[14.45, 35.83]} labelDy={130} />
+				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={-30} end={F('apostle', 1, -300)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
 				<Calendar frame={frame} start={F('February', 1, -100)} end={F('Why', 1, -150)} x={790} y={560} />
 				<GlowSlam text="Shipwreck" frame={frame} start={F('shipwreck', 1)} end={F('Why', 1, -150)} y={300} size={140} color="#3fa9ff" rotate={-3} />
 				<SerifSlam text="Why?" frame={frame} start={F('Why')} end={F('Bible', 1, 300)} y={600} size={260} />
@@ -290,7 +322,7 @@ export const ShipwreckReel: React.FC = () => {
 
 				{/* THE PRISONER: Caesarea → Rome */}
 				<Pin cam={cam} at={CAESAREA} label="CAESAREA" frame={frame} start={F('Caesarea', 1, 50)} end={F('276', 1, 300)} />
-				{frame >= F('Paul', 1) && frame < F('276', 1, -100) ? (
+				{frame >= F('Paul', 1) && frame < F('Rome', 1, -300) ? (
 					<Place cam={cam} at={[CAESAREA[0] - 0.6, CAESAREA[1] - 0.9]}>
 						<div style={{scale: String(pop(frame, F('Paul', 1), 8))}}>
 							<Paul width={170} mood="neutral" />
@@ -314,10 +346,10 @@ export const ShipwreckReel: React.FC = () => {
 					color="#ffd35c"
 					head={<Ship width={150} />}
 				/>
-				<Counter x={540} y={420} to={276} suffix="people" frame={frame} start={F('276', 1)} countEnd={F('people', 1, 300)} end={F('Crete', 1, -300)} />
+				<ExactCounter x={540} y={420} to={276} suffix="people" frame={frame} start={F('276', 1)} countEnd={F('people', 1, 300)} end={F('Crete', 1, -300)} />
 				<Chip text="GRAIN SHIP" x={540} y={540} frame={frame} start={F('grain', 1)} end={F('Crete', 1, -300)} />
 				<VerseBadge text="Acts 27:37" frame={frame} start={F('276', 1)} end={F('Crete', 1, -300)} />
-				<Island cam={cam} name="Crete" color="#d9772b" frame={frame} start={F('Crete', 1)} end={F('Cauda', 1, -300)} label="CRETE" labelAt={[24.9, 35.28]} />
+				<Island cam={cam} name="Crete" color="#d9772b" frame={frame} start={F('Crete', 1)} end={F('Cauda', 1, -300)} label="CRETE" labelAt={[24.9, 35.92]} />
 				<Pin cam={cam} at={FAIR_HAVENS} label="FAIR HAVENS" frame={frame} start={F('Crete', 1, 300)} end={F('hurricane', 1, -100)} labelLift={10} />
 				{frame >= F('warns', 1, -200) && frame < F('hurricane', 1, -200) ? (
 					<div style={{position: 'absolute', left: 250, top: 1290, translate: '-50% -100%', scale: String(pop(frame, F('warns', 1, -200), 8))}}>
@@ -368,8 +400,8 @@ export const ShipwreckReel: React.FC = () => {
 						</Ship>
 					</div>
 				) : null}
-				<DayCounter frame={frame} start={F('days', 1, -100)} countEnd={F('14th', 1, -300)} end={F('sandbar', 1, -200)} />
-				<GlowSlam text="No sun. No stars." frame={frame} start={F('sun', 1, -100)} end={F('die', 1, -900)} y={560} size={96} color="#5a7cff" rotate={2} />
+				<DayCounter frame={frame} start={F('days', 1, -100)} countEnd={F('14th', 1, -300)} end={F('14th', 1, -50)} />
+				<GlowSlam text="No sun. No stars." frame={frame} start={F('sun', 1, -100)} end={F('die', 1, -900)} y={590} size={96} color="#5a7cff" rotate={2} />
 				<SpeechBubble text="We're all going to die!" x={380} y={760} frame={frame} start={F('die', 1, -700)} end={F('stands', 1, -150)} shout width={560} />
 				<LightRays frame={frame} start={F('stands')} end={F('14th', 1, -300)} />
 				<SpeechBubble text="Not one of you will die. Only the ship." x={600} y={760} frame={frame} start={F('Not', 1, -100)} end={F('14th', 1, -300)} tail="right" width={600} />
@@ -377,7 +409,7 @@ export const ShipwreckReel: React.FC = () => {
 
 				{/* LANDFALL: the 14th night, the sandbar, Malta */}
 				<Route cam={cam} path={DRIFT} frame={frame} start={F('days', 1, -100)} drawEnd={F('land', 1, -200)} end={F('crazy', 1, 200)} color="#8fd3ff" />
-				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('land', 1, -200)} end={F('crazy', 1, 200)} label="MALTA" labelAt={[14.45, 35.83]} labelDy={130} />
+				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('land', 1, -200)} end={F('crazy', 1, 200)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
 				<GlowSlam text="14th night" frame={frame} start={F('14th')} end={F('sandbar', 1, -200)} y={330} size={120} color="#ffc93c" rotate={-3} />
 				<VerseBadge text="Acts 27:27, 41" frame={frame} start={F('14th')} end={F('276', 2, -200)} />
 				{frame >= F('sandbar', 1, -300) && frame < F('Malta', 2, 600)
@@ -402,7 +434,7 @@ export const ShipwreckReel: React.FC = () => {
 						})()
 					: null}
 				<Pin cam={cam} at={ST_PAULS_BAY} label="ST PAUL'S BAY" sub="Acts 28:1 · Melita" frame={frame} start={F('Malta', 2, -100)} end={F('crazy', 1, 200)} labelLift={20} />
-				<Counter x={540} y={420} to={276} suffix="safe" frame={frame} start={F('276', 2)} countEnd={F('shore', 1, 200)} end={F('crazy', 1, 200)} color="#5fe08a" />
+				<ExactCounter x={540} y={420} to={276} suffix="safe" frame={frame} start={F('276', 2)} countEnd={F('shore', 1, 200)} end={F('crazy', 1, 200)} color="#5fe08a" />
 				<VerseBadge text="Acts 27:44 · 28:1" frame={frame} start={F('276', 2)} end={F('crazy', 1, 200)} />
 
 				{/* THE MATH (parchment): James Smith, 1848 */}
@@ -410,14 +442,13 @@ export const ShipwreckReel: React.FC = () => {
 				<Chip text="JAMES SMITH · SCOTTISH YACHTSMAN" x={540} y={650} frame={frame} start={F('Scottish', 1)} end={F('36', 1, -200)} color="#fff1c9" />
 				<Route cam={cam} path={DRIFT} frame={frame} start={F('drifting', 1)} drawEnd={F('476', 1, 600)} end={F('So', 1, -200)} color="#b8322a" head={<Ship width={130} />} />
 				<Chip text="≈ 36 MILES / DAY" x={540} y={330} frame={frame} start={F('36', 1)} end={F('13', 1, -200)} />
-				<Counter x={540} y={1150} to={476} suffix="miles" frame={frame} start={F('476', 1)} countEnd={F('miles', 2, 200)} end={F('So', 1, -200)} color="#b8322a" />
+				<ExactCounter x={540} y={1150} to={476} suffix="miles" frame={frame} start={F('476', 1)} countEnd={F('miles', 2, 200)} end={F('So', 1, -200)} color="#b8322a" />
 				<GlowSlam text="≈ 13 days" frame={frame} start={F('13')} end={F('So', 1, -200)} y={330} size={130} color="#ffc93c" rotate={-3} />
-				<Chip text="ACTS 27:27 · “THE FOURTEENTH NIGHT”" x={540} y={520} frame={frame} start={F('Bible', 2, -100)} end={F('So', 1, -200)} color="#5fe08a" />
+				<Chip text="ACTS 27:27 · “THE FOURTEENTH NIGHT”" x={540} y={520} frame={frame} start={F('Bible', 3, -100)} end={F('So', 1, -200)} color="#5fe08a" />
 
 				{/* CALLBACK: back to the opening frame */}
-				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('So', 1)} end={fr(DURATION_MS) + 5} label="MALTA" labelAt={[14.45, 35.83]} labelDy={130} />
+				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('So', 1)} end={fr(DURATION_MS) + 5} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
 
-				<Storm frame={frame} start={STORM.start} end={STORM.end} flashes={[F('hurricane'), F('Euroclydon', 1, 200), F('sun', 1, -150), F('die', 1, -300)]} />
 				{WIPES.map((w) => (
 					<CloudWipe key={w} frame={frame} at={w} />
 				))}
