@@ -25,7 +25,6 @@ export const DURATION_MS = words[words.length - 1].e + 900;
 
 // ---------- geography (approximate ancient sites) ----------
 type LL = [number, number];
-const MALTA: LL = [14.43, 35.89];
 const ST_PAULS_BAY: LL = [14.4, 35.955]; // traditional wreck site, Acts 28:1
 const CAESAREA: LL = [34.89, 32.5];
 const ROME: LL = [12.48, 41.89];
@@ -64,9 +63,9 @@ const MOVES: Move[] = [
 	{t0: at('Cauda', 1) - 400, t1: at('Cauda', 1) + 200, ...CAUDA_CAM},
 	{t0: at('cargo') - 100, t1: at('cargo') + 500, ...SEA},
 	{t0: at('sun') - 300, t1: at('die', 1) - 300, ...STORM_SEA},
-	{t0: at('fourteenth') - 300, t1: at('land', 1), ...MALTA_CAM},
+	{t0: at('14th') - 300, t1: at('land', 1), ...MALTA_CAM},
 	{t0: at('crazy') - 200, t1: at('math') + 200, ...DRIFT_CAM},
-	{t0: at('thirteen') - 200, t1: at('thirteen') + 500, ...DRIFT_CAM, z: 50},
+	{t0: at('13') - 200, t1: at('13') + 500, ...DRIFT_CAM, z: 50},
 	{t0: at('So', 1) - 300, t1: DURATION_MS - 100, ...OPEN},
 ];
 
@@ -115,7 +114,7 @@ const SFX: [string, number, number][] = [
 	boom(at('die', 1), 0.45),
 	bloom('major', at('Not') + 100, 0.4),
 	// landfall
-	flight(at('fourteenth') - 200, 0.5),
+	flight(at('14th') - 200, 0.5),
 	['tick', at('sense') + 50, 0.35],
 	boom(at('sandbar'), 0.6),
 	['earshot/thunder-1', at('apart') + 50, 0.5],
@@ -126,7 +125,7 @@ const SFX: [string, number, number][] = [
 	boom(at('1848'), 0.5),
 	['tick', at('36') + 60, 0.4],
 	['tick', at('476') + 60, 0.4],
-	boom(at('thirteen'), 0.55),
+	boom(at('13'), 0.55),
 	bloom('major', at('Bible', 2), 0.45),
 	// callback
 	flight(at('So', 1) - 200, 0.5),
@@ -134,7 +133,7 @@ const SFX: [string, number, number][] = [
 ];
 
 // Storm bed (earshot rain + wind + waves), ducked 10 dB under any spoken word, as in the Jonah reel.
-const STORM = {start: F('hurricane', 1, -200), end: F('fourteenth', 1, 400)};
+const STORM = {start: F('hurricane', 1, -200), end: F('14th', 1, 400)};
 const STORM_BED: [string, number][] = [['earshot/rain', 0.62], ['earshot/wind', 0.56], ['earshot/waves', 0.62]];
 const STORM_DUCK = 0.316;
 const SPEAKING = (() => {
@@ -148,8 +147,11 @@ const SPEAKING = (() => {
 	});
 })();
 
-// Music: the owner's "Ancient Map and Sea Storm II" cut by tools/music_cut.py (oud → storm strings → piano).
-const MUSIC_VOL = 0.138;
+// Music: the owner's "Ancient Map and Sea Storm II" cut by tools/music_cut.py, plan
+// "24@start,95@hurricane-300,140@But#2-300,60@crazy-300,148@So-300": oud groove (hook, the voyage) → storm strings
+// (Euroclydon, the drift) → piano (all 276 ashore) → the groove again (the 1848 maths) → the resolving chord.
+// −15.7 LUFS → ×0.104 sits it 18 dB under the voice as mixed (VO_VOL 0.85), like the Herod bed.
+const MUSIC_VOL = 0.104;
 const VO_VOL = 0.85;
 
 // Parchment (old-map) look only for the 1848 calculation; every switch hides under a cloud wipe.
@@ -267,11 +269,11 @@ export const ShipwreckReel: React.FC = () => {
 
 	const stormK = interpolate(frame, [STORM.start, STORM.start + 10, STORM.end - 10, STORM.end], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	const whyDim = interpolate(frame, [F('Why', 1, -100), F('Why'), F('answer') , F('Bible', 1, 300)], [0, 0.4, 0.4, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-	const darkDays = interpolate(frame, [F('days', 1, -200), F('days', 1, 200), F('fourteenth', 1, -300), F('fourteenth', 1, 300)], [0, 0.35, 0.35, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	const darkDays = interpolate(frame, [F('days', 1, -200), F('days', 1, 200), F('14th', 1, -300), F('14th', 1, 300)], [0, 0.35, 0.35, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
 	// the ship close-up on open sea (storm), screen space
 	const SHIP = {x: 540, y: 1150};
-	const shipScene = frame >= F('sun', 1, -200) && frame < F('fourteenth', 1, -300);
+	const shipScene = frame >= F('sun', 1, -200) && frame < F('14th', 1, -300);
 	const wreck = ramp(frame, F('sandbar'), F('apart', 1, 300));
 
 	return (
@@ -366,18 +368,18 @@ export const ShipwreckReel: React.FC = () => {
 						</Ship>
 					</div>
 				) : null}
-				<DayCounter frame={frame} start={F('days', 1, -100)} countEnd={F('fourteenth', 1, -300)} end={F('sandbar', 1, -200)} />
+				<DayCounter frame={frame} start={F('days', 1, -100)} countEnd={F('14th', 1, -300)} end={F('sandbar', 1, -200)} />
 				<GlowSlam text="No sun. No stars." frame={frame} start={F('sun', 1, -100)} end={F('die', 1, -900)} y={560} size={96} color="#5a7cff" rotate={2} />
 				<SpeechBubble text="We're all going to die!" x={380} y={760} frame={frame} start={F('die', 1, -700)} end={F('stands', 1, -150)} shout width={560} />
-				<LightRays frame={frame} start={F('stands')} end={F('fourteenth', 1, -300)} />
-				<SpeechBubble text="Not one of you will die. Only the ship." x={600} y={760} frame={frame} start={F('Not', 1, -100)} end={F('fourteenth', 1, -300)} tail="right" width={600} />
-				<VerseBadge text="Acts 27:22" frame={frame} start={F('stands')} end={F('fourteenth', 1, -300)} />
+				<LightRays frame={frame} start={F('stands')} end={F('14th', 1, -300)} />
+				<SpeechBubble text="Not one of you will die. Only the ship." x={600} y={760} frame={frame} start={F('Not', 1, -100)} end={F('14th', 1, -300)} tail="right" width={600} />
+				<VerseBadge text="Acts 27:22" frame={frame} start={F('stands')} end={F('14th', 1, -300)} />
 
 				{/* LANDFALL: the 14th night, the sandbar, Malta */}
 				<Route cam={cam} path={DRIFT} frame={frame} start={F('days', 1, -100)} drawEnd={F('land', 1, -200)} end={F('crazy', 1, 200)} color="#8fd3ff" />
 				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('land', 1, -200)} end={F('crazy', 1, 200)} label="MALTA" labelAt={[14.45, 35.83]} labelDy={130} />
-				<GlowSlam text="14th night" frame={frame} start={F('fourteenth')} end={F('sandbar', 1, -200)} y={330} size={120} color="#ffc93c" rotate={-3} />
-				<VerseBadge text="Acts 27:27, 41" frame={frame} start={F('fourteenth')} end={F('276', 2, -200)} />
+				<GlowSlam text="14th night" frame={frame} start={F('14th')} end={F('sandbar', 1, -200)} y={330} size={120} color="#ffc93c" rotate={-3} />
+				<VerseBadge text="Acts 27:27, 41" frame={frame} start={F('14th')} end={F('276', 2, -200)} />
 				{frame >= F('sandbar', 1, -300) && frame < F('Malta', 2, 600)
 					? (() => {
 							const b = toScreen(ST_PAULS_BAY[0], ST_PAULS_BAY[1], cam);
@@ -407,9 +409,9 @@ export const ShipwreckReel: React.FC = () => {
 				<SerifSlam text="1848" frame={frame} start={F('1848')} end={F('36', 1, -200)} y={380} size={240} />
 				<Chip text="JAMES SMITH · SCOTTISH YACHTSMAN" x={540} y={650} frame={frame} start={F('Scottish', 1)} end={F('36', 1, -200)} color="#fff1c9" />
 				<Route cam={cam} path={DRIFT} frame={frame} start={F('drifting', 1)} drawEnd={F('476', 1, 600)} end={F('So', 1, -200)} color="#b8322a" head={<Ship width={130} />} />
-				<Chip text="≈ 36 MILES / DAY" x={540} y={330} frame={frame} start={F('36', 1)} end={F('thirteen', 1, -200)} />
+				<Chip text="≈ 36 MILES / DAY" x={540} y={330} frame={frame} start={F('36', 1)} end={F('13', 1, -200)} />
 				<Counter x={540} y={1150} to={476} suffix="miles" frame={frame} start={F('476', 1)} countEnd={F('miles', 2, 200)} end={F('So', 1, -200)} color="#b8322a" />
-				<GlowSlam text="≈ 13 days" frame={frame} start={F('thirteen')} end={F('So', 1, -200)} y={330} size={130} color="#ffc93c" rotate={-3} />
+				<GlowSlam text="≈ 13 days" frame={frame} start={F('13')} end={F('So', 1, -200)} y={330} size={130} color="#ffc93c" rotate={-3} />
 				<Chip text="ACTS 27:27 · “THE FOURTEENTH NIGHT”" x={540} y={520} frame={frame} start={F('Bible', 2, -100)} end={F('So', 1, -200)} color="#5fe08a" />
 
 				{/* CALLBACK: back to the opening frame */}

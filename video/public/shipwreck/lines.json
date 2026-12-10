@@ -1,0 +1,128 @@
+[
+ {
+  "i": 0,
+  "who": "N",
+  "text": "This is Malta. Every February tenth, the whole country takes a day off, to celebrate a shipwreck.",
+  "start_ms": 0,
+  "end_ms": 4270
+ },
+ {
+  "i": 1,
+  "who": "N",
+  "text": "Why? The answer is in the Bible.",
+  "start_ms": 4520,
+  "end_ms": 6580
+ },
+ {
+  "i": 2,
+  "who": "N",
+  "text": "Around the year sixty, the apostle Paul is a prisoner, shipped from Caesarea to Rome, to stand trial before Caesar.",
+  "start_ms": 6880,
+  "end_ms": 11871
+ },
+ {
+  "i": 3,
+  "who": "N",
+  "text": "Two hundred and seventy-six people, on one grain ship.",
+  "start_ms": 12071,
+  "end_ms": 14705
+ },
+ {
+  "i": 4,
+  "who": "N",
+  "text": "At Crete, Paul warns them:",
+  "start_ms": 15005,
+  "end_ms": 16775
+ },
+ {
+  "i": 5,
+  "who": "PAUL",
+  "text": "This voyage will end in disaster!",
+  "start_ms": 16875,
+  "end_ms": 18820
+ },
+ {
+  "i": 6,
+  "who": "N",
+  "text": "Nobody listens.",
+  "start_ms": 19070,
+  "end_ms": 19985
+ },
+ {
+  "i": 7,
+  "who": "N",
+  "text": "Then a hurricane hits. The Bible even names it. Euroclydon.",
+  "start_ms": 20335,
+  "end_ms": 23174
+ },
+ {
+  "i": 8,
+  "who": "N",
+  "text": "They're blown past a tiny island called Cauda, they throw the cargo overboard, and for days, no sun, no stars.",
+  "start_ms": 23474,
+  "end_ms": 28949
+ },
+ {
+  "i": 9,
+  "who": "SAILOR",
+  "text": "We're all going to die!",
+  "start_ms": 29149,
+  "end_ms": 30783
+ },
+ {
+  "i": 10,
+  "who": "N",
+  "text": "But Paul stands up.",
+  "start_ms": 31033,
+  "end_ms": 32171
+ },
+ {
+  "i": 11,
+  "who": "PAUL",
+  "text": "Not one of you will die. Only the ship.",
+  "start_ms": 32271,
+  "end_ms": 34773
+ },
+ {
+  "i": 12,
+  "who": "N",
+  "text": "On the fourteenth night, they sense land. At dawn, they hit a sandbar, and the ship breaks apart.",
+  "start_ms": 35123,
+  "end_ms": 39742
+ },
+ {
+  "i": 13,
+  "who": "N",
+  "text": "But all two hundred and seventy-six make it to shore. On Malta.",
+  "start_ms": 39942,
+  "end_ms": 42954
+ },
+ {
+  "i": 14,
+  "who": "N",
+  "text": "And here's the crazy part. In eighteen forty-eight, a Scottish yachtsman did the math.",
+  "start_ms": 43354,
+  "end_ms": 47046
+ },
+ {
+  "i": 15,
+  "who": "N",
+  "text": "A ship drifting in a gale covers about thirty-six miles a day. And from Cauda to Malta, it's four hundred and seventy-six miles.",
+  "start_ms": 47246,
+  "end_ms": 53156
+ },
+ {
+  "i": 16,
+  "who": "N",
+  "text": "That's thirteen days. Almost exactly what the Bible says.",
+  "start_ms": 53356,
+  "end_ms": 56566
+ },
+ {
+  "i": 17,
+  "who": "N",
+  "text": "So yes. Malta celebrates a shipwreck.",
+  "start_ms": 56966,
+  "end_ms": 59300
+ }
+]

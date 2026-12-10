@@ -1,9 +1,15 @@
-import {loadFont as loadSerif} from '@remotion/google-fonts/PlayfairDisplay';
-import {loadFont as loadSans} from '@remotion/google-fonts/Inter';
-import {loadFont as loadHebrew} from '@remotion/google-fonts/FrankRuhlLibre';
+// Same three families as before (Playfair Display, Inter, Frank Ruhl Libre), bundled from npm (@fontsource) so
+// renders never depend on reaching Google Fonts at render time.
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/900.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/inter/800.css';
+import '@fontsource/inter/900.css';
+import '@fontsource/frank-ruhl-libre/hebrew-900.css';
 
-export const serif = loadSerif('normal', {weights: ['700', '900'], subsets: ['latin']}).fontFamily;
-export const sans = loadSans('normal', {weights: ['600', '700', '800', '900'], subsets: ['latin']}).fontFamily;
+export const serif = "'Playfair Display', Georgia, serif";
+export const sans = "'Inter', Arial, sans-serif";
 
 /** Classic Hebrew serif for words like בית לחם (render inside an RTL-isolated span, see HebrewWord). */
-export const hebrew = loadHebrew('normal', {weights: ['900'], subsets: ['hebrew']}).fontFamily;
+export const hebrew = "'Frank Ruhl Libre', serif";
