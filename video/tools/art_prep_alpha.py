@@ -33,7 +33,7 @@ CHARACTERS = {
 }
 PROPS = ["anchor", "bible", "caesar", "calendar", "cargo_amphora", "cargo_crate", "cargo_sack", "grain_ship",
          "islanders", "notebook", "ship_back", "ship_wreck", "skiff", "stars", "sun"]
-SCENES = ["malta_feast", "shore", "storm"]
+SCENES: list[str] = []  # full scene pictures (opaque) would go here
 
 
 def clean_alpha(rgba: np.ndarray) -> np.ndarray:

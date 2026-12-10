@@ -132,7 +132,6 @@ const SFX: [string, number, number][] = [
 	boom(at('13'), 0.55),
 	bloom('major', at('Bible', 3), 0.45),
 	// new art pops (reference density ~45 accents/min)
-	['pop', at('celebrate') - 150, 0.45],
 	['pop', at('prisoner') - 100, 0.4],
 	['pop', at('Caesar') - 100, 0.4],
 	['pop', at('276', 1) - 100, 0.35],
@@ -141,7 +140,6 @@ const SFX: [string, number, number][] = [
 	['tick', at('stars') + 30, 0.4],
 	['earshot/deep-plunge', at('sense') + 300, 0.35],
 	['tick', at('sense') - 100, 0.35],
-	['pop', at('276', 2) - 150, 0.4],
 	['pop', at('Malta', 2) - 50, 0.4],
 	['pop', at('1848') - 100, 0.4],
 	['tick', at('drifting') - 100, 0.35],
@@ -238,35 +236,6 @@ const PopArt: React.FC<{name: string; width: number; x: number; y: number; frame
 	return (
 		<div style={{position: 'absolute', left: x, top: y + Math.sin(frame / 9) * bob, translate: '-50% -100%', scale: String(pop(frame, start, 8)), opacity: win(frame, start, end, 5), rotate: `${rotate}deg`, transformOrigin: '50% 100%'}}>
 			<Art name={name} width={width} />
-		</div>
-	);
-};
-
-/** The owner's full scene pictures (public/cast/<name>.jpg) as a rounded card that pops over the map, slow push-in. */
-const SceneCard: React.FC<{name: string; x: number; y: number; width: number; frame: number; start: number; end: number; rotate?: number}> = ({name, x, y, width, frame, start, end, rotate = -2}) => {
-	if (frame < start || frame > end) return null;
-	const d = DIMS[name] ?? [3, 2];
-	const h = (width * d[1]) / d[0];
-	const push = interpolate(frame, [start, end], [1.0, 1.08], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-	return (
-		<div
-			style={{
-				position: 'absolute',
-				left: x,
-				top: y,
-				width,
-				height: h,
-				translate: '-50% -50%',
-				rotate: `${rotate}deg`,
-				scale: String(pop(frame, start, 9)),
-				opacity: win(frame, start, end, 5),
-				borderRadius: 34,
-				overflow: 'hidden',
-				border: '7px solid rgba(255,255,255,.92)',
-				boxShadow: '0 24px 50px rgba(0,0,0,.6)',
-			}}
-		>
-			<Img src={staticFile(`cast/${name}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', scale: String(push)}} />
 		</div>
 	);
 };
@@ -404,9 +373,8 @@ export const ShipwreckReel: React.FC = () => {
 
 				{/* HOOK: Malta (settled from frame 0 so the loop frame matches) */}
 				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={-30} end={F('apostle', 1, -300)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
-				<PopArt name="calendar" width={270} x={800} y={700} frame={frame} start={F('February', 1, -100)} end={F('celebrate', 1, -100)} rotate={-6} bob={4} />
-				<SceneCard name="malta_feast" x={540} y={650} width={880} frame={frame} start={F('celebrate', 1, -150)} end={F('Why', 1, -150)} />
-				<GlowSlam text="Shipwreck" frame={frame} start={F('shipwreck', 1)} end={F('Why', 1, -150)} y={175} size={130} color="#3fa9ff" rotate={-3} />
+				<PopArt name="calendar" width={270} x={800} y={800} frame={frame} start={F('February', 1, -100)} end={F('Why', 1, -150)} rotate={-6} bob={4} />
+				<GlowSlam text="Shipwreck" frame={frame} start={F('shipwreck', 1)} end={F('Why', 1, -150)} y={300} size={140} color="#3fa9ff" rotate={-3} />
 				<SerifSlam text="Why?" frame={frame} start={F('Why')} end={F('Bible', 1, -50)} y={600} size={260} />
 				<LightRays frame={frame} start={F('Bible', 1, -80)} end={F('apostle', 1, -250)} />
 				<PopArt name="bible" width={600} x={540} y={980} frame={frame} start={F('Bible', 1, -80)} end={F('apostle', 1, -250)} />
@@ -474,7 +442,6 @@ export const ShipwreckReel: React.FC = () => {
 				{/* THE STORM: Euroclydon, Cauda */}
 				<GlowSlam text="Euroclydon" sub="the northeaster" frame={frame} start={F('Euroclydon')} end={F('Cauda', 1, -300)} y={320} size={130} color="#5aa9ff" rotate={-3} />
 				<VerseBadge text="Acts 27:14" frame={frame} start={F('hurricane')} end={F('Cauda', 1, -300)} />
-				<SceneCard name="storm" x={540} y={830} width={900} frame={frame} start={F('hurricane', 1, 150)} end={F('Cauda', 1, -500)} rotate={2} />
 				<Route cam={cam} path={LEG2} frame={frame} start={F('hurricane', 1, 200)} drawEnd={F('Cauda', 1, 200)} end={F('sun', 1, -200)} color="#ff5a4e" head={<Art name="grain_ship" width={150} />} />
 				<Island cam={cam} name="Cauda" color="#d63a2c" frame={frame} start={F('Cauda', 1, -50)} end={F('sun', 1, -200)} />
 				<Pin cam={cam} at={CAUDA} label="CAUDA" sub="Acts 27:16" frame={frame} start={F('Cauda', 1, 100)} end={F('sun', 1, -200)} />
@@ -552,7 +519,6 @@ export const ShipwreckReel: React.FC = () => {
 				<Pin cam={cam} at={ST_PAULS_BAY} label="ST PAUL'S BAY" sub="Acts 28:1 · Melita" frame={frame} start={F('Malta', 2, -100)} end={F('crazy', 1, 200)} labelLift={20} />
 				<ExactCounter x={540} y={420} to={276} suffix="safe" frame={frame} start={F('276', 2)} countEnd={F('shore', 1, 200)} end={F('crazy', 1, 200)} color="#5fe08a" />
 				<VerseBadge text="Acts 27:44 · 28:1" frame={frame} start={F('276', 2)} end={F('crazy', 1, 200)} />
-				<SceneCard name="shore" x={540} y={800} width={900} frame={frame} start={F('276', 2, -150)} end={F('Malta', 2, -150)} />
 				<PopArt name="islanders" width={400} x={240} y={1300} frame={frame} start={F('Malta', 2, -50)} end={F('crazy', 1, 200)} bob={0} />
 				{frame >= F('Malta', 2, 50) && frame < F('crazy', 1, 200) ? (
 					<div style={{position: 'absolute', left: 820, top: 1300, translate: '-50% -100%', scale: String(pop(frame, F('Malta', 2, 50), 8)), opacity: win(frame, F('Malta', 2, 50), F('crazy', 1, 200), 5)}}>
@@ -579,7 +545,7 @@ export const ShipwreckReel: React.FC = () => {
 				<Pin cam={cam} at={ST_PAULS_BAY} label="MALTA" frame={frame} start={F('Malta', 3, -100)} end={F('So', 1, 200)} />
 
 				{/* CALLBACK: back to the opening frame */}
-				<SceneCard name="malta_feast" x={540} y={650} width={880} frame={frame} start={F('celebrates', 1, -150)} end={F('shipwreck', 2, 350)} />
+				<PopArt name="calendar" width={270} x={800} y={800} frame={frame} start={F('celebrates', 1, -150)} end={F('shipwreck', 2, 300)} rotate={-6} bob={4} />
 				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('So', 1)} end={fr(DURATION_MS) + 5} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
 
 				{WIPES.map((w) => (
