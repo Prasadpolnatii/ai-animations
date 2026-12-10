@@ -59,7 +59,8 @@ for g in groups:
         merged.append(g)
 groups = merged
 
-sfx = [[0.05, "boom", -10], [shots[2]["t"], "tx_stone", -14], [end_at + 0.05, "boom", -9], [end_at + 0.3, "tx_air", -15, 2.2]]
+sfx = [[0.05, "boom", -10], [shots[2]["t"], "tx_stone", -14], [end_at + 0.05, "boom", -9], [end_at + 0.3, "tx_air", -15, 2.2],
+       [round(end_at + 64 / 30, 3), "click", -9]]  # Trailer.tsx CLICK_F
 cut = {"id": "trailer", "fps": 30, "width": 1080, "height": 1920, "duration": dur, "segments": segments, "pauses": [[end_at, dur]],
        "shots": shots, "captions": groups, "sfx": sfx, "music": [], "end": {"at": end_at}}
 json.dump(cut, open("src/v2/cuts/trailer.json", "w"), indent=1, ensure_ascii=False)

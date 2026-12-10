@@ -70,15 +70,31 @@ const Caption: React.FC<{ g: Group }> = ({ g }) => {
   );
 };
 
+export const CLICK_F = 64; // end-card frame of the click (the mixer places its sound at the same moment)
+
+const Cursor: React.FC<{ f: number }> = ({ f }) => {
+  const move = interpolate(f, [44, CLICK_F - 4], [0, 1], { ...clamp, easing: (t) => 1 - Math.pow(1 - t, 3) });
+  const down = interpolate(f, [CLICK_F - 2, CLICK_F, CLICK_F + 4], [1, 0.82, 1], clamp);
+  const op = interpolate(f, [40, 46, 120, 132], [0, 1, 1, 0], clamp);
+  const x = 990 - 330 * move, y = 1500 - 420 * move;
+  return (
+    <div style={{ position: "absolute", left: x, top: y, opacity: op, transform: `scale(${down})`, transformOrigin: "0 0", filter: "drop-shadow(0 6px 10px rgba(0,0,0,0.6))" }}>
+      <svg width={64} height={84} viewBox="0 0 32 42"><path d="M2 2 L2 34 L10 26 L15 39 L21 36 L16 24 L28 24 Z" fill="#F4EEE2" stroke="#16130F" strokeWidth={2} strokeLinejoin="round" /></svg>
+    </div>
+  );
+};
+
 const EndCard: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const press = interpolate(f, [CLICK_F - 1, CLICK_F + 1, CLICK_F + 7], [1, 0.93, 1], clamp);
+  const ring = interpolate(f, [CLICK_F, CLICK_F + 14], [0, 1], clamp);
   const s1 = spring({ frame: f - 4, fps, config: { damping: 16, stiffness: 160 } });
   const s2 = spring({ frame: f - 16, fps, config: { damping: 16, stiffness: 160 } });
   const s3 = spring({ frame: f - 34, fps, config: { damping: 14, stiffness: 200 } });
   return (
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 60% at 50% 40%, #174450 0%, #0b2229 60%, #06151a 100%)" }}>
-      <Img src={staticFile("img/v2/g/mesha_full.jpg")} style={{ position: "absolute", left: 0, top: 640, width: 1080, height: 1280, objectFit: "cover", objectPosition: "50% 30%", opacity: 0.28, transform: `scale(${1.04 + 0.03 * (f / 150)})` }} />
+      <Img src={staticFile("img/v2/g/mesha_full.jpg")} style={{ position: "absolute", left: 0, top: 560, width: 1080, height: 1360, WebkitMaskImage: "linear-gradient(180deg, transparent 0%, black 28%, black 78%, transparent 100%)", maskImage: "linear-gradient(180deg, transparent 0%, black 28%, black 78%, transparent 100%)", objectFit: "cover", objectPosition: "50% 30%", opacity: 0.28, transform: `scale(${1.04 + 0.03 * (f / 150)})` }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,21,26,0.95) 0%, rgba(6,21,26,0.2) 55%, rgba(6,21,26,0.9) 100%)" }} />
       <LightShafts angle={20} strength={0.35} count={3} seed="end" />
       <div style={{ position: "absolute", left: 70, right: 70, top: 330, textAlign: "center" }}>
@@ -88,12 +104,13 @@ const EndCard: React.FC = () => {
         <div style={{ fontFamily: F2.display, fontWeight: 800, fontStyle: "italic", fontSize: 68, color: "#F4EEE2", marginTop: 26, opacity: s2, transform: `translateY(${(1 - s2) * 30}px)` }}>— and Israel wrote back.</div>
       </div>
       <div style={{ position: "absolute", left: 120, right: 120, top: 1040, textAlign: "center", opacity: s3, transform: `scale(${0.9 + 0.1 * s3})` }}>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 22, background: RED, color: "#F4EEE2", fontFamily: F2.impact, fontWeight: 900, fontSize: 58, padding: "16px 38px", letterSpacing: "0.04em" }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 22, transform: `scale(${press})`, boxShadow: `0 0 0 ${18 * ring}px rgba(224,80,60,${0.45 * (1 - ring)})`, background: RED, color: "#F4EEE2", fontFamily: F2.impact, fontWeight: 900, fontSize: 58, padding: "16px 38px", letterSpacing: "0.04em" }}>
           <svg width={58} height={42} viewBox="0 0 58 42"><rect x={0} y={0} width={58} height={42} rx={11} fill="#F4EEE2" /><path d="M23 12 L39 21 L23 30 Z" fill={RED} /></svg>
           WATCH ON YOUTUBE
         </div>
         <div style={{ fontFamily: F2.impact, fontWeight: 800, fontSize: 40, color: "#F4EEE2", marginTop: 26 }}>The full 31-minute documentary</div>
       </div>
+      <Cursor f={f} />
     </AbsoluteFill>
   );
 };

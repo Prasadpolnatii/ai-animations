@@ -407,6 +407,14 @@ def tx_linen(d):
     d = max(0.8, min(d, 1.4)); n = int(d * SR); t = np.arange(n) / SR
     return bp(noise(n), 600, 3000) * (0.6 + 0.4 * np.sin(2 * np.pi * rng.uniform(3, 5) * t)) * np.hanning(n)
 
+def click(d):
+    """a crisp UI / mouse click: press then release, ~70 ms apart"""
+    n = int(0.25 * SR); t = np.arange(n) / SR; out = np.zeros(n)
+    for c, g in ((0.0, 1.0), (0.07, 0.6)):
+        i = int(c * SR); m = int(0.03 * SR); tt = t[:m]
+        out[i:i + m] += g * (hp(noise(m), 2500) * np.exp(-tt * 900) + np.sin(2 * np.pi * 3100 * tt) * np.exp(-tt * 400) * 0.5)
+    return out
+
 TEXTURES = {"tx_parchment": tx_parchment, "tx_scroll": tx_scroll, "tx_stone": tx_stone, "tx_air": tx_air, "tx_wood": tx_wood, "tx_stylus": tx_stylus, "tx_linen": tx_linen}
 
 def vary(sig, cents, tilt=True):
@@ -420,6 +428,7 @@ def vary(sig, cents, tilt=True):
 
 SFX = {
     **{k: (lambda d, fn=fn: fn(d)) for k, fn in TEXTURES.items()},
+    "click": lambda d: click(d),
     "rustle": lambda d: rustle(d), "stone": lambda d: stone(), "clock": lambda d: clock(d),
     "fire_bed": lambda d: fire_bed(d), "wind_bed": lambda d: wind_bed(d), "lantern_bed": lambda d: crackle(d, 8, 2500, 9000) * 0.8 + lp(noise(int(d * SR)), 300) * 0.15,
     "whoosh": lambda d: whoosh(), "riser": lambda d: riser(d), "steam": lambda d: steam(d), "crack": lambda d: crack(),
