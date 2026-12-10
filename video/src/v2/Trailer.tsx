@@ -78,7 +78,7 @@ const EndCard: React.FC = () => {
   const s3 = spring({ frame: f - 34, fps, config: { damping: 14, stiffness: 200 } });
   return (
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 60% at 50% 40%, #174450 0%, #0b2229 60%, #06151a 100%)" }}>
-      <Img src={staticFile("img/v2/g/mesha_full.jpg")} style={{ position: "absolute", left: 140, top: 760, width: 800, height: 1100, objectFit: "cover", objectPosition: "50% 30%", opacity: 0.28, transform: `scale(${1.04 + 0.03 * (f / 150)})` }} />
+      <Img src={staticFile("img/v2/g/mesha_full.jpg")} style={{ position: "absolute", left: 0, top: 640, width: 1080, height: 1280, objectFit: "cover", objectPosition: "50% 30%", opacity: 0.28, transform: `scale(${1.04 + 0.03 * (f / 150)})` }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,21,26,0.95) 0%, rgba(6,21,26,0.2) 55%, rgba(6,21,26,0.9) 100%)" }} />
       <LightShafts angle={20} strength={0.35} count={3} seed="end" />
       <div style={{ position: "absolute", left: 70, right: 70, top: 330, textAlign: "center" }}>
@@ -88,8 +88,11 @@ const EndCard: React.FC = () => {
         <div style={{ fontFamily: F2.display, fontWeight: 800, fontStyle: "italic", fontSize: 68, color: "#F4EEE2", marginTop: 26, opacity: s2, transform: `translateY(${(1 - s2) * 30}px)` }}>— and Israel wrote back.</div>
       </div>
       <div style={{ position: "absolute", left: 120, right: 120, top: 1040, textAlign: "center", opacity: s3, transform: `scale(${0.9 + 0.1 * s3})` }}>
-        <div style={{ display: "inline-block", background: RED, color: "#F4EEE2", fontFamily: F2.impact, fontWeight: 900, fontSize: 54, padding: "14px 34px", letterSpacing: "0.04em" }}>TODAY · 4:30 PM IST</div>
-        <div style={{ fontFamily: F2.impact, fontWeight: 800, fontSize: 40, color: "#F4EEE2", marginTop: 26 }}>The full 31-minute documentary on YouTube</div>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 22, background: RED, color: "#F4EEE2", fontFamily: F2.impact, fontWeight: 900, fontSize: 58, padding: "16px 38px", letterSpacing: "0.04em" }}>
+          <svg width={58} height={42} viewBox="0 0 58 42"><rect x={0} y={0} width={58} height={42} rx={11} fill="#F4EEE2" /><path d="M23 12 L39 21 L23 30 Z" fill={RED} /></svg>
+          WATCH ON YOUTUBE
+        </div>
+        <div style={{ fontFamily: F2.impact, fontWeight: 800, fontSize: 40, color: "#F4EEE2", marginTop: 26 }}>The full 31-minute documentary</div>
       </div>
     </AbsoluteFill>
   );
