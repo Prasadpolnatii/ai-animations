@@ -52,7 +52,7 @@ const CRETE: Cam = {lon: 24.7, lat: 35.05, z: 130, tilt: 30, bank: -4};
 const CAUDA_CAM: Cam = {lon: 24.25, lat: 34.8, z: 380, tilt: 30, bank: 6};
 const SEA: Cam = {lon: 19.5, lat: 35.2, z: 70, tilt: 20};
 const STORM_SEA: Cam = {lon: 20.0, lat: 35.6, z: 150, tilt: 24}; // open Ionian Sea, no land in frame
-const DRIFT_CAM: Cam = {lon: 19.0, lat: 35.6, z: 46, tilt: 24};
+const DRIFT_CAM: Cam = {lon: 19.0, lat: 33.4, z: 46, tilt: 24}; // centred south so the route clears the notebook
 const MALTA_CAM: Cam = {lon: 14.41, lat: 35.88, z: 600, tilt: 32, bank: 8};
 
 const MOVES: Move[] = [
@@ -319,11 +319,11 @@ const Anchors: React.FC<{frame: number; start: number; end: number; x: number; y
 				const s0 = start + i * 4;
 				const t = interpolate(frame, [s0, s0 + 9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (k) => k * k});
 				if (frame < s0) return null;
-				const ax = x + i * 62;
+				const ax = x + i * 80;
 				return (
 					<React.Fragment key={i}>
 						<div style={{position: 'absolute', left: ax, top: y - 320 + t * 320, translate: '-50% -100%', opacity: win(frame, s0, end, 4) * (1 - ramp(frame, s0 + 9, s0 + 14))}}>
-							<Art name="anchor" width={62} />
+							<Art name="anchor" width={88} />
 						</div>
 						<Ripples frame={frame} start={s0 + 9} x={ax} y={y} size={0.45} />
 					</React.Fragment>
@@ -432,7 +432,7 @@ export const ShipwreckReel: React.FC = () => {
 				<Pin cam={cam} at={ROME} label="ROME" color="#b8322a" frame={frame} start={F('Rome', 1, 150)} end={F('276', 1, 300)} />
 				<Route cam={cam} path={[CAESAREA, ...PLAN.slice(1)]} frame={frame} start={F('Rome', 1, -100)} drawEnd={F('Rome', 1, 700)} end={F('276', 1, 200)} color="#ffffff" />
 				<Chip text="APPEALED TO CAESAR" x={540} y={330} frame={frame} start={F('Caesar', 1)} end={F('276', 1, -200)} />
-				<PopArt name="caesar" width={250} x={830} y={1290} frame={frame} start={F('Caesar', 1, -100)} end={F('276', 1, -200)} bob={0} />
+				<PopArt name="caesar" width={250} x={250} y={1290} frame={frame} start={F('Caesar', 1, -100)} end={F('276', 1, -200)} bob={0} />
 				<VerseBadge text="Acts 25:11 · 27:1" frame={frame} start={F('apostle')} end={F('276', 1, -200)} />
 
 				{/* 276 PEOPLE, ONE GRAIN SHIP: the voyage to Crete */}
@@ -553,7 +553,7 @@ export const ShipwreckReel: React.FC = () => {
 				<ExactCounter x={540} y={420} to={276} suffix="safe" frame={frame} start={F('276', 2)} countEnd={F('shore', 1, 200)} end={F('crazy', 1, 200)} color="#5fe08a" />
 				<VerseBadge text="Acts 27:44 · 28:1" frame={frame} start={F('276', 2)} end={F('crazy', 1, 200)} />
 				<SceneCard name="shore" x={540} y={800} width={900} frame={frame} start={F('276', 2, -150)} end={F('Malta', 2, -150)} />
-				<PopArt name="islanders" width={440} x={300} y={1300} frame={frame} start={F('Malta', 2, -50)} end={F('crazy', 1, 200)} bob={0} />
+				<PopArt name="islanders" width={400} x={240} y={1300} frame={frame} start={F('Malta', 2, -50)} end={F('crazy', 1, 200)} bob={0} />
 				{frame >= F('Malta', 2, 50) && frame < F('crazy', 1, 200) ? (
 					<div style={{position: 'absolute', left: 820, top: 1300, translate: '-50% -100%', scale: String(pop(frame, F('Malta', 2, 50), 8)), opacity: win(frame, F('Malta', 2, 50), F('crazy', 1, 200), 5)}}>
 						<Paul width={200} mood="happy" />
