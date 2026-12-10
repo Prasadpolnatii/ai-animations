@@ -249,6 +249,16 @@ export const Paul: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p)
 	<Character keys={['paul']} {...p} svg={<Chibi robe="#9a4a2e" beard="#4a3222" {...p} />} />
 );
 
+export const Centurion: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
+	<Character keys={['centurion']} {...p} svg={<Chibi robe="#b23a2e" helmet {...p} />} />
+);
+export const Captain: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
+	<Character keys={['captain']} {...p} svg={<Chibi robe="#3b5b7a" beard="#9a9a92" {...p} />} />
+);
+export const Smith: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
+	<Character keys={['smith']} {...p} svg={<Chibi robe="#1f2a44" blush={false} {...p} />} />
+);
+
 /** Wooden ship with sail; children (sailors) are placed on deck by the parent. */
 export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({width = 420, children, style}) => {
 	const back = castFile('ship_back');
@@ -264,13 +274,28 @@ export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?:
 		const fit: React.CSSProperties = {position: 'absolute', left: 0, bottom: 0, width, height: width * 0.8, objectFit: 'contain', objectPosition: '50% 100%'};
 		return (
 			<div style={{position: 'relative', width, height: width * 0.8, ...style}}>
-				{back ? <Img src={staticFile(back)} style={fit} /> : spec ? null : <MastAndSail width={width} hullH={hullH} />}
+				{back && spec ? (
+					<Img src={staticFile(back)} style={fit} />
+				) : back ? (
+					// separate mast-and-sail art behind a bare hull: mast foot hidden behind the hull, centred mid-ship
+					<BackOnHull file={back} width={width} hullH={hullH} />
+				) : spec ? null : (
+					<MastAndSail width={width} hullH={hullH} />
+				)}
 				<div style={{position: 'absolute', left: 0, right: 0, bottom: deck, display: 'flex', justifyContent: 'center', gap: 4}}>{children}</div>
 				<Img src={staticFile(front)} style={{...fit, filter: 'drop-shadow(0 8px 8px rgba(0,0,0,.35))'}} />
 			</div>
 		);
 	}
 	return <ShipSvg width={width} style={style}>{children}</ShipSvg>;
+};
+
+/** ship_back.png drawn on its own (not on the hull's canvas): 62 % of the hull length wide, foot behind the rail. */
+const BackOnHull: React.FC<{file: string; width: number; hullH: number}> = ({file, width: w, hullH}) => {
+	const dims = MANIFEST[file.replace(/^cast\/|\.png$/g, '')];
+	const bw = w * 0.62;
+	const bh = dims ? (bw * dims[1]) / dims[0] : bw;
+	return <Img src={staticFile(file)} style={{position: 'absolute', left: (w - bw) / 2, bottom: hullH * 0.34, width: bw, height: bh}} />;
 };
 
 /**

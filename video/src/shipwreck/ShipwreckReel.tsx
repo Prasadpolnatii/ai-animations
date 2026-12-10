@@ -1,10 +1,10 @@
 import React from 'react';
 import {Audio} from '@remotion/media';
-import {AbsoluteFill, getStaticFiles, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, getStaticFiles, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {MapLayer} from '../components/MapLayer';
 import {Pin, Region, Route} from '../components/MapOverlays';
 import {Captions, GlowSlam, SerifSlam, SpeechBubble, VerseBadge, Watermark} from '../components/Text';
-import {Paul, Sailor, Ship} from '../components/Characters';
+import {Captain, Centurion, Paul, Sailor, Ship, Smith} from '../components/Characters';
 import {CloudWipe, LightRays, Ripples, Storm, Wake, wipeCover} from '../components/Effects';
 import {cameraAt, Cam, Move, toScreen} from '../lib/camera';
 import {pop, ramp, win, wobble} from '../lib/anim';
@@ -13,6 +13,7 @@ import {sans} from '../lib/fonts';
 import {Chip, Place} from '../bethlehem/BethlehemReel';
 import wordsJson from './words.json';
 import regions from './regions.json';
+import manifest from '../cast-manifest.json';
 
 // "Why Malta celebrates a shipwreck" (Acts 27–28). Script: ./script.json, voice: Chatterbox + voice "B" EQ.
 // Every graphic is keyed to a spoken word: F('word', nth, offsetMs). The last frame equals the first (loop).
@@ -130,9 +131,23 @@ const SFX: [string, number, number][] = [
 	['tick', at('476') + 60, 0.4],
 	boom(at('13'), 0.55),
 	bloom('major', at('Bible', 3), 0.45),
+	// new art pops (reference density ~45 accents/min)
+	['pop', at('celebrate') - 150, 0.45],
+	['pop', at('prisoner') - 100, 0.4],
+	['pop', at('Caesar') - 100, 0.4],
+	['pop', at('276', 1) - 100, 0.35],
+	['pop', at('Nobody') - 150, 0.4],
+	['tick', at('sun') + 30, 0.4],
+	['tick', at('stars') + 30, 0.4],
+	['earshot/deep-plunge', at('sense') + 300, 0.35],
+	['tick', at('sense') - 100, 0.35],
+	['pop', at('276', 2) - 150, 0.4],
+	['pop', at('Malta', 2) - 50, 0.4],
+	['pop', at('1848') - 100, 0.4],
+	['tick', at('drifting') - 100, 0.35],
 	// callback
 	flight(at('So', 1) - 200, 0.5),
-	['pop', at('shipwreck', 2) + 80, 0.4],
+	['pop', at('celebrates') - 150, 0.45],
 ];
 
 // Storm bed (earshot rain + wind + waves), ducked 10 dB under any spoken word, as in the Jonah reel.
@@ -209,35 +224,109 @@ const Island: React.FC<{cam: Cam; name: keyof typeof ISL; color: string; frame: 
 	);
 };
 
-/** Calendar page "10 FEB" that flips in. */
-const Calendar: React.FC<{frame: number; start: number; end: number; x: number; y: number}> = ({frame, start, end, x, y}) => {
+const DIMS = manifest as Record<string, number[]>;
+
+/** One of the owner's prop PNGs (public/cast/<name>.png), sized by width. */
+const Art: React.FC<{name: string; width: number; style?: React.CSSProperties}> = ({name, width, style}) => {
+	const d = DIMS[name] ?? [1, 1];
+	return <Img src={staticFile(`cast/${name}.png`)} style={{display: 'block', width, height: (width * d[1]) / d[0], filter: 'drop-shadow(0 12px 14px rgba(0,0,0,.45))', ...style}} />;
+};
+
+/** Prop that scale-pops in at (x, y) = its bottom centre, with a gentle bob, and fades out at `end`. */
+const PopArt: React.FC<{name: string; width: number; x: number; y: number; frame: number; start: number; end: number; rotate?: number; bob?: number}> = ({name, width, x, y, frame, start, end, rotate = 0, bob = 6}) => {
 	if (frame < start || frame > end) return null;
-	const flip = interpolate(frame, [start + 2, start + 10], [90, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	return (
-		<div style={{position: 'absolute', left: x, top: y, translate: '-50% -50%', scale: String(pop(frame, start, 8)), opacity: win(frame, start, end, 5), rotate: '-6deg', filter: 'drop-shadow(0 16px 24px rgba(0,0,0,.55))'}}>
-			<div style={{width: 250, borderRadius: 24, overflow: 'hidden', background: 'white'}}>
-				<div style={{background: '#d63a2c', color: 'white', fontFamily: sans, fontWeight: 900, fontSize: 40, letterSpacing: 6, textAlign: 'center', padding: '10px 0'}}>FEB</div>
-				<div style={{fontFamily: sans, fontWeight: 900, fontSize: 150, lineHeight: 1.1, color: '#1f1611', textAlign: 'center', transform: `perspective(500px) rotateX(${flip}deg)`, transformOrigin: 'top'}}>10</div>
-			</div>
+		<div style={{position: 'absolute', left: x, top: y + Math.sin(frame / 9) * bob, translate: '-50% -100%', scale: String(pop(frame, start, 8)), opacity: win(frame, start, end, 5), rotate: `${rotate}deg`, transformOrigin: '50% 100%'}}>
+			<Art name={name} width={width} />
 		</div>
 	);
 };
 
-/** Wooden cargo crates tumbling off the ship into the sea (Acts 27:18). */
-const Crates: React.FC<{frame: number; start: number; x: number; y: number}> = ({frame, start, x, y}) => {
+/** The owner's full scene pictures (public/cast/<name>.jpg) as a rounded card that pops over the map, slow push-in. */
+const SceneCard: React.FC<{name: string; x: number; y: number; width: number; frame: number; start: number; end: number; rotate?: number}> = ({name, x, y, width, frame, start, end, rotate = -2}) => {
+	if (frame < start || frame > end) return null;
+	const d = DIMS[name] ?? [3, 2];
+	const h = (width * d[1]) / d[0];
+	const push = interpolate(frame, [start, end], [1.0, 1.08], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	return (
+		<div
+			style={{
+				position: 'absolute',
+				left: x,
+				top: y,
+				width,
+				height: h,
+				translate: '-50% -50%',
+				rotate: `${rotate}deg`,
+				scale: String(pop(frame, start, 9)),
+				opacity: win(frame, start, end, 5),
+				borderRadius: 34,
+				overflow: 'hidden',
+				border: '7px solid rgba(255,255,255,.92)',
+				boxShadow: '0 24px 50px rgba(0,0,0,.6)',
+			}}
+		>
+			<Img src={staticFile(`cast/${name}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', scale: String(push)}} />
+		</div>
+	);
+};
+
+/** The cargo going overboard (Acts 27:18): sack, amphora and crate tumble off the ship into the sea. */
+const Cargo: React.FC<{frame: number; start: number; x: number; y: number}> = ({frame, start, x, y}) => {
 	if (frame < start || frame > start + 40) return null;
 	return (
 		<>
-			{[0, 1, 2].map((i) => {
-				const t = interpolate(frame, [start + i * 5, start + i * 5 + 16], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+			{(['cargo_sack', 'cargo_amphora', 'cargo_crate'] as const).map((name, i) => {
+				const t = interpolate(frame, [start + i * 5, start + i * 5 + 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 				if (t <= 0) return null;
-				const cx = x + 60 + i * 70 + t * 120;
-				const cy = y - 120 + t * t * 260 - Math.sin(t * Math.PI) * 120;
+				const cx = x + 40 + i * 90 + t * 150;
+				const cy = y - 140 + t * t * 300 - Math.sin(t * Math.PI) * 150;
 				return (
-					<svg key={i} width={70} height={70} viewBox="0 0 70 70" style={{position: 'absolute', left: cx, top: cy, translate: '-50% -50%', rotate: `${t * 260 + i * 40}deg`, opacity: t < 0.95 ? 1 : 0}}>
-						<rect x={4} y={4} width={62} height={62} rx={6} fill="#b07a3e" stroke="#3a2412" strokeWidth={5} />
-						<path d="M8 8 L62 62 M62 8 L8 62" stroke="#3a2412" strokeWidth={5} />
-					</svg>
+					<div key={name} style={{position: 'absolute', left: cx, top: cy, translate: '-50% -50%', rotate: `${t * 240 + i * 50}deg`, opacity: t < 0.92 ? 1 : 0}}>
+						<Art name={name} width={[110, 80, 110][i]} />
+					</div>
+				);
+			})}
+		</>
+	);
+};
+
+/** "No sun. No stars." (Acts 27:20): the two icons pop in, each struck through in red as it is named. */
+const NoSky: React.FC<{frame: number; start: number; end: number; xSun: number; xStars: number}> = ({frame, start, end, xSun, xStars}) => {
+	if (frame < start || frame > end) return null;
+	const icon = (name: string, x: number, s: number) => (
+		<div key={name} style={{position: 'absolute', left: x, top: 620, translate: '-50% -50%', scale: String(pop(frame, start, 8)), opacity: win(frame, start, end, 5)}}>
+			<Art name={name} width={190} style={{filter: `drop-shadow(0 10px 12px rgba(0,0,0,.5)) saturate(${1 - 0.6 * ramp(frame, s, s + 6)})`}} />
+			<svg width={210} height={210} viewBox="0 0 100 100" style={{position: 'absolute', left: '50%', top: '50%', translate: '-50% -50%', opacity: frame >= s ? 1 : 0, scale: String(pop(frame, s, 6))}}>
+				<path d="M15 15 L85 85" stroke="#e23b2e" strokeWidth={11} strokeLinecap="round" />
+			</svg>
+		</div>
+	);
+	return (
+		<>
+			{icon('sun', xSun, F('sun'))}
+			{icon('stars', xStars, F('stars'))}
+		</>
+	);
+};
+
+/** Four anchors dropped from the stern (Acts 27:29), each landing with rings on the water. */
+const Anchors: React.FC<{frame: number; start: number; end: number; x: number; y: number}> = ({frame, start, end, x, y}) => {
+	if (frame < start || frame > end) return null;
+	return (
+		<>
+			{[0, 1, 2, 3].map((i) => {
+				const s0 = start + i * 4;
+				const t = interpolate(frame, [s0, s0 + 9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (k) => k * k});
+				if (frame < s0) return null;
+				const ax = x + i * 62;
+				return (
+					<React.Fragment key={i}>
+						<div style={{position: 'absolute', left: ax, top: y - 320 + t * 320, translate: '-50% -100%', opacity: win(frame, s0, end, 4) * (1 - ramp(frame, s0 + 9, s0 + 14))}}>
+							<Art name="anchor" width={62} />
+						</div>
+						<Ripples frame={frame} start={s0 + 9} x={ax} y={y} size={0.45} />
+					</React.Fragment>
 				);
 			})}
 		</>
@@ -315,24 +404,35 @@ export const ShipwreckReel: React.FC = () => {
 
 				{/* HOOK: Malta (settled from frame 0 so the loop frame matches) */}
 				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={-30} end={F('apostle', 1, -300)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
-				<Calendar frame={frame} start={F('February', 1, -100)} end={F('Why', 1, -150)} x={790} y={560} />
-				<GlowSlam text="Shipwreck" frame={frame} start={F('shipwreck', 1)} end={F('Why', 1, -150)} y={300} size={140} color="#3fa9ff" rotate={-3} />
-				<SerifSlam text="Why?" frame={frame} start={F('Why')} end={F('Bible', 1, 300)} y={600} size={260} />
+				<PopArt name="calendar" width={270} x={800} y={700} frame={frame} start={F('February', 1, -100)} end={F('celebrate', 1, -100)} rotate={-6} bob={4} />
+				<SceneCard name="malta_feast" x={540} y={650} width={880} frame={frame} start={F('celebrate', 1, -150)} end={F('Why', 1, -150)} />
+				<GlowSlam text="Shipwreck" frame={frame} start={F('shipwreck', 1)} end={F('Why', 1, -150)} y={175} size={130} color="#3fa9ff" rotate={-3} />
+				<SerifSlam text="Why?" frame={frame} start={F('Why')} end={F('Bible', 1, -50)} y={600} size={260} />
+				<LightRays frame={frame} start={F('Bible', 1, -80)} end={F('apostle', 1, -250)} />
+				<PopArt name="bible" width={600} x={540} y={980} frame={frame} start={F('Bible', 1, -80)} end={F('apostle', 1, -250)} />
 				<VerseBadge text="Acts 27–28" frame={frame} start={F('Bible', 1)} end={F('apostle', 1, -200)} />
 
 				{/* THE PRISONER: Caesarea → Rome */}
 				<Pin cam={cam} at={CAESAREA} label="CAESAREA" frame={frame} start={F('Caesarea', 1, 50)} end={F('276', 1, 300)} />
 				{frame >= F('Paul', 1) && frame < F('Rome', 1, -300) ? (
-					<Place cam={cam} at={[CAESAREA[0] - 0.6, CAESAREA[1] - 0.9]}>
-						<div style={{scale: String(pop(frame, F('Paul', 1), 8))}}>
-							<Paul width={170} mood="neutral" />
-						</div>
-					</Place>
+					<>
+						<Place cam={cam} at={[35.35, 31.95]}>
+							<div style={{scale: String(pop(frame, F('Paul', 1), 8))}}>
+								<Paul width={150} mood="neutral" />
+							</div>
+						</Place>
+						<Place cam={cam} at={[36.0, 31.9]}>
+							<div style={{scale: String(pop(frame, F('prisoner', 1, -100), 8))}}>
+								<Centurion width={150} mood="neutral" />
+							</div>
+						</Place>
+					</>
 				) : null}
 				<Chip text="PRISONER" x={540} y={330} frame={frame} start={F('prisoner', 1)} end={F('Rome', 1, -100)} color="#ff8a7a" />
 				<Pin cam={cam} at={ROME} label="ROME" color="#b8322a" frame={frame} start={F('Rome', 1, 150)} end={F('276', 1, 300)} />
 				<Route cam={cam} path={[CAESAREA, ...PLAN.slice(1)]} frame={frame} start={F('Rome', 1, -100)} drawEnd={F('Rome', 1, 700)} end={F('276', 1, 200)} color="#ffffff" />
 				<Chip text="APPEALED TO CAESAR" x={540} y={330} frame={frame} start={F('Caesar', 1)} end={F('276', 1, -200)} />
+				<PopArt name="caesar" width={250} x={830} y={1290} frame={frame} start={F('Caesar', 1, -100)} end={F('276', 1, -200)} bob={0} />
 				<VerseBadge text="Acts 25:11 · 27:1" frame={frame} start={F('apostle')} end={F('276', 1, -200)} />
 
 				{/* 276 PEOPLE, ONE GRAIN SHIP: the voyage to Crete */}
@@ -344,10 +444,11 @@ export const ShipwreckReel: React.FC = () => {
 					drawEnd={F('Crete', 1, 200)}
 					end={F('hurricane', 1, -200)}
 					color="#ffd35c"
-					head={<Ship width={150} />}
+					head={<Art name="grain_ship" width={150} />}
 				/>
 				<ExactCounter x={540} y={420} to={276} suffix="people" frame={frame} start={F('276', 1)} countEnd={F('people', 1, 300)} end={F('Crete', 1, -300)} />
-				<Chip text="GRAIN SHIP" x={540} y={540} frame={frame} start={F('grain', 1)} end={F('Crete', 1, -300)} />
+				<PopArt name="grain_ship" width={760} x={540} y={1090} frame={frame} start={F('276', 1, -100)} end={F('Crete', 1, -400)} />
+				<Chip text="GRAIN SHIP" x={540} y={1150} frame={frame} start={F('grain', 1)} end={F('Crete', 1, -400)} />
 				<VerseBadge text="Acts 27:37" frame={frame} start={F('276', 1)} end={F('Crete', 1, -300)} />
 				<Island cam={cam} name="Crete" color="#d9772b" frame={frame} start={F('Crete', 1)} end={F('Cauda', 1, -300)} label="CRETE" labelAt={[24.6, 34.62]} />
 				<Pin cam={cam} at={FAIR_HAVENS} label="FAIR HAVENS" frame={frame} start={F('Crete', 1, 300)} end={F('hurricane', 1, -100)} labelLift={10} />
@@ -359,11 +460,22 @@ export const ShipwreckReel: React.FC = () => {
 				<SpeechBubble text="This voyage will end in disaster!" x={560} y={760} frame={frame} start={F('voyage', 1, -200)} end={F('Nobody', 1, -100)} shout width={600} />
 				<VerseBadge text="Acts 27:10" frame={frame} start={F('warns')} end={F('Nobody', 1, -100)} />
 				<VerseBadge text="Acts 27:11" frame={frame} start={F('Nobody')} end={F('hurricane', 1, -200)} />
+				{frame >= F('Nobody', 1, -150) && frame < F('hurricane', 1, -200) ? (
+					<>
+						<div style={{position: 'absolute', left: 610, top: 1290, translate: '-50% -100%', scale: String(pop(frame, F('Nobody', 1, -50), 8))}}>
+							<Centurion width={190} mood="neutral" />
+						</div>
+						<div style={{position: 'absolute', left: 850, top: 1290, translate: '-50% -100%', scale: String(pop(frame, F('Nobody', 1, -150), 8))}}>
+							<Captain width={210} mood="happy" />
+						</div>
+					</>
+				) : null}
 
 				{/* THE STORM: Euroclydon, Cauda */}
 				<GlowSlam text="Euroclydon" sub="the northeaster" frame={frame} start={F('Euroclydon')} end={F('Cauda', 1, -300)} y={320} size={130} color="#5aa9ff" rotate={-3} />
 				<VerseBadge text="Acts 27:14" frame={frame} start={F('hurricane')} end={F('Cauda', 1, -300)} />
-				<Route cam={cam} path={LEG2} frame={frame} start={F('hurricane', 1, 200)} drawEnd={F('Cauda', 1, 200)} end={F('sun', 1, -200)} color="#ff5a4e" head={<Ship width={150} />} />
+				<SceneCard name="storm" x={540} y={830} width={900} frame={frame} start={F('hurricane', 1, 150)} end={F('Cauda', 1, -500)} rotate={2} />
+				<Route cam={cam} path={LEG2} frame={frame} start={F('hurricane', 1, 200)} drawEnd={F('Cauda', 1, 200)} end={F('sun', 1, -200)} color="#ff5a4e" head={<Art name="grain_ship" width={150} />} />
 				<Island cam={cam} name="Cauda" color="#d63a2c" frame={frame} start={F('Cauda', 1, -50)} end={F('sun', 1, -200)} />
 				<Pin cam={cam} at={CAUDA} label="CAUDA" sub="Acts 27:16" frame={frame} start={F('Cauda', 1, 100)} end={F('sun', 1, -200)} />
 				{frame >= F('cargo', 1, -100) && frame < F('sun', 1, -200)
@@ -371,7 +483,7 @@ export const ShipwreckReel: React.FC = () => {
 							const s = toScreen(CAUDA[0], CAUDA[1], cam);
 							return (
 								<>
-									<Crates frame={frame} start={F('cargo', 1, -100)} x={s.x - 40} y={s.y} />
+									<Cargo frame={frame} start={F('cargo', 1, -100)} x={s.x - 60} y={s.y} />
 									<Ripples frame={frame} start={F('overboard', 1, 100)} x={s.x + 200} y={s.y + 120} />
 								</>
 							);
@@ -401,7 +513,7 @@ export const ShipwreckReel: React.FC = () => {
 					</div>
 				) : null}
 				<DayCounter frame={frame} start={F('days', 1, -100)} countEnd={F('14th', 1, -300)} end={F('14th', 1, -50)} />
-				<GlowSlam text="No sun. No stars." frame={frame} start={F('sun', 1, -100)} end={F('die', 1, -900)} y={590} size={96} color="#5a7cff" rotate={2} />
+				<NoSky frame={frame} start={F('sun', 1, -150)} end={F('die', 1, -750)} xSun={330} xStars={750} />
 				<SpeechBubble text="We're all going to die!" x={380} y={760} frame={frame} start={F('die', 1, -700)} end={F('stands', 1, -150)} shout width={560} />
 				<LightRays frame={frame} start={F('stands')} end={F('14th', 1, -300)} />
 				<SpeechBubble text="Not one of you will die. Only the ship." x={600} y={760} frame={frame} start={F('Not', 1, -100)} end={F('14th', 1, -300)} tail="right" width={600} />
@@ -411,7 +523,12 @@ export const ShipwreckReel: React.FC = () => {
 				<Route cam={cam} path={DRIFT} frame={frame} start={F('days', 1, -100)} drawEnd={F('land', 1, -200)} end={F('crazy', 1, 200)} color="#8fd3ff" />
 				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('land', 1, -200)} end={F('crazy', 1, 200)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
 				<GlowSlam text="14th night" frame={frame} start={F('14th')} end={F('sandbar', 1, -200)} y={330} size={120} color="#ffc93c" rotate={-3} />
-				<VerseBadge text="Acts 27:27, 41" frame={frame} start={F('14th')} end={F('276', 2, -200)} />
+				<VerseBadge text="Acts 27:27–29" frame={frame} start={F('14th')} end={F('sandbar', 1, -300)} />
+				<VerseBadge text="Acts 27:41" frame={frame} start={F('sandbar', 1, -300)} end={F('276', 2, -200)} />
+				{(() => {
+					const b = toScreen(ST_PAULS_BAY[0], ST_PAULS_BAY[1], cam);
+					return <Anchors frame={frame} start={F('sense', 1, -100)} end={F('sandbar', 1, -300)} x={b.x + 150} y={b.y + 60} />;
+				})()}
 				{frame >= F('sandbar', 1, -300) && frame < F('Malta', 2, 600)
 					? (() => {
 							const b = toScreen(ST_PAULS_BAY[0], ST_PAULS_BAY[1], cam);
@@ -419,16 +536,15 @@ export const ShipwreckReel: React.FC = () => {
 								<div
 									style={{
 										position: 'absolute',
-										left: b.x + 40,
-										top: b.y - 10 + wreck * 30,
+										left: b.x + 70,
+										top: b.y + 30 + wreck * 12,
 										translate: '-50% -100%',
 										scale: String(pop(frame, F('sandbar', 1, -300), 8)),
-										rotate: `${wreck * 22 + wobble(frame, 0.6) * (1 - wreck) * 3}deg`,
+										rotate: `${wreck * 6 + wobble(frame, 1.4) * (1 - wreck) * 4}deg`,
 										opacity: 1 - ramp(frame, F('276', 2, 200), F('276', 2, 700)),
-										filter: `saturate(${1 - wreck * 0.5})`,
 									}}
 								>
-									<Ship width={170} />
+									<Art name="ship_wreck" width={330} />
 								</div>
 							);
 						})()
@@ -436,13 +552,26 @@ export const ShipwreckReel: React.FC = () => {
 				<Pin cam={cam} at={ST_PAULS_BAY} label="ST PAUL'S BAY" sub="Acts 28:1 · Melita" frame={frame} start={F('Malta', 2, -100)} end={F('crazy', 1, 200)} labelLift={20} />
 				<ExactCounter x={540} y={420} to={276} suffix="safe" frame={frame} start={F('276', 2)} countEnd={F('shore', 1, 200)} end={F('crazy', 1, 200)} color="#5fe08a" />
 				<VerseBadge text="Acts 27:44 · 28:1" frame={frame} start={F('276', 2)} end={F('crazy', 1, 200)} />
+				<SceneCard name="shore" x={540} y={800} width={900} frame={frame} start={F('276', 2, -150)} end={F('Malta', 2, -150)} />
+				<PopArt name="islanders" width={440} x={300} y={1300} frame={frame} start={F('Malta', 2, -50)} end={F('crazy', 1, 200)} bob={0} />
+				{frame >= F('Malta', 2, 50) && frame < F('crazy', 1, 200) ? (
+					<div style={{position: 'absolute', left: 820, top: 1300, translate: '-50% -100%', scale: String(pop(frame, F('Malta', 2, 50), 8)), opacity: win(frame, F('Malta', 2, 50), F('crazy', 1, 200), 5)}}>
+						<Paul width={200} mood="happy" />
+					</div>
+				) : null}
 
 				{/* THE MATH (parchment): James Smith, 1848 */}
 				<SerifSlam text="1848" frame={frame} start={F('1848')} end={F('36', 1, -200)} y={380} size={240} />
+				{frame >= F('1848', 1, -100) && frame < F('So', 1, 150) ? (
+					<div style={{position: 'absolute', left: 190, top: 1310, translate: '-50% -100%', scale: String(pop(frame, F('1848', 1, -100), 8)), opacity: win(frame, F('1848', 1, -100), F('So', 1, 150), 5)}}>
+						<Smith width={200} />
+					</div>
+				) : null}
 				<Chip text="JAMES SMITH · SCOTTISH YACHTSMAN" x={540} y={650} frame={frame} start={F('Scottish', 1)} end={F('36', 1, -200)} color="#fff1c9" />
-				<Route cam={cam} path={DRIFT} frame={frame} start={F('drifting', 1)} drawEnd={F('476', 1, 600)} end={F('So', 1, -200)} color="#b8322a" head={<Ship width={130} />} />
+				<Route cam={cam} path={DRIFT} frame={frame} start={F('drifting', 1)} drawEnd={F('476', 1, 600)} end={F('So', 1, -200)} color="#b8322a" head={<Art name="grain_ship" width={130} />} />
 				<Chip text="≈ 36 MILES / DAY" x={540} y={330} frame={frame} start={F('36', 1)} end={F('13', 1, -200)} />
-				<ExactCounter x={540} y={1150} to={476} suffix="miles" frame={frame} start={F('476', 1)} countEnd={F('miles', 2, 200)} end={F('So', 1, -200)} color="#b8322a" />
+				<PopArt name="notebook" width={480} x={700} y={1320} frame={frame} start={F('drifting', 1, -100)} end={F('So', 1, 150)} bob={0} />
+				<ExactCounter x={700} y={1170} to={476} suffix="miles" frame={frame} start={F('476', 1)} countEnd={F('miles', 2, 200)} end={F('So', 1, -200)} color="#b8322a" />
 				<GlowSlam text="≈ 13 days" frame={frame} start={F('13')} end={F('So', 1, 200)} y={330} size={130} color="#ffc93c" rotate={-3} />
 				<Chip text="ACTS 27:27 · “THE FOURTEENTH NIGHT”" x={540} y={520} frame={frame} start={F('almost', 1, -100)} end={F('So', 1, 200)} color="#5fe08a" />
 
@@ -450,6 +579,7 @@ export const ShipwreckReel: React.FC = () => {
 				<Pin cam={cam} at={ST_PAULS_BAY} label="MALTA" frame={frame} start={F('Malta', 3, -100)} end={F('So', 1, 200)} />
 
 				{/* CALLBACK: back to the opening frame */}
+				<SceneCard name="malta_feast" x={540} y={650} width={880} frame={frame} start={F('celebrates', 1, -150)} end={F('shipwreck', 2, 350)} />
 				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('So', 1)} end={fr(DURATION_MS) + 5} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
 
 				{WIPES.map((w) => (
