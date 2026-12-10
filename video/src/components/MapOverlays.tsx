@@ -200,7 +200,9 @@ export const Route: React.FC<{
 	end?: number;
 	color?: string;
 	head?: React.ReactNode;
-}> = ({cam, path, frame, start, drawEnd, end = 1e9, color = '#ffd35c', head}) => {
+	/** CSS translate of the head relative to the route tip; default sits it on the line ('-50% -70%') */
+	headAnchor?: string;
+}> = ({cam, path, frame, start, drawEnd, end = 1e9, color = '#ffd35c', head, headAnchor = '-50% -70%'}) => {
 	if (frame < start || frame > end) return null;
 	const p = interpolate(frame, [start, drawEnd], [0, 1], {
 		extrapolateLeft: 'clamp',
@@ -240,7 +242,7 @@ export const Route: React.FC<{
 				) : null}
 			</svg>
 			{head && p > 0.01 ? (
-				<div style={{position: 'absolute', left: tip.x, top: tip.y, translate: '-50% -70%'}}>{head}</div>
+				<div style={{position: 'absolute', left: tip.x, top: tip.y, translate: headAnchor}}>{head}</div>
 			) : null}
 		</div>
 	);
