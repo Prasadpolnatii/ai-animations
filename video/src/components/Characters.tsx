@@ -244,6 +244,11 @@ export const Micah: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p
 	<Character keys={['micah']} {...p} svg={<Chibi robe="#7a5f45" wrap="#9a9a92" beard="#c8c8c0" {...p} />} />
 );
 
+// ---------- Shipwreck reel (PNG slot: paul_<mood>.png; until then an SVG stand-in) ----------
+export const Paul: React.FC<{width?: number; mood?: Mood; flip?: boolean}> = (p) => (
+	<Character keys={['paul']} {...p} svg={<Chibi robe="#9a4a2e" beard="#4a3222" {...p} />} />
+);
+
 /** Wooden ship with sail; children (sailors) are placed on deck by the parent. */
 export const Ship: React.FC<{width?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({width = 420, children, style}) => {
 	const back = castFile('ship_back');

@@ -1,0 +1,44 @@
+{
+ "title": "Why Malta celebrates a shipwreck",
+ "sources": {
+  "Acts 25:11-12": "Paul appeals to Caesar",
+  "Acts 27:1": "Paul, a prisoner, is put on a ship for Italy",
+  "Acts 27:6, 27:38": "an Alexandrian ship carrying wheat",
+  "Acts 27:10": "this voyage will be with hurt and much damage",
+  "Acts 27:11": "the centurion believed the master and owner more than Paul",
+  "Acts 27:14": "a tempestuous wind called Euroclydon",
+  "Acts 27:16": "a certain island called Clauda (Cauda)",
+  "Acts 27:18-20": "cargo thrown overboard; no sun nor stars for many days; all hope gone",
+  "Acts 27:22": "no loss of any man's life, but of the ship",
+  "Acts 27:27, 39-41": "the fourteenth night; at day they run aground and the ship breaks apart",
+  "Acts 27:37, 44": "276 souls; all escaped safe to land",
+  "Acts 28:1": "the island was called Melita",
+  "James Smith, The Voyage and Shipwreck of St. Paul (1848)": "Cauda to Malta ~476 miles at ~36 miles a day of drift = ~13 days",
+  "Malta": "Feast of St Paul's Shipwreck, 10 February, public holiday"
+ },
+ "chatterbox": {
+  "N": {"exaggeration": 0.55, "cfg": 0.5},
+  "PAUL": {"exaggeration": 0.7, "cfg": 0.4, "pitch": -2},
+  "SAILOR": {"exaggeration": 0.9, "cfg": 0.3, "pitch": 2}
+ },
+ "lines": [
+  {"who": "N", "text": "This is Malta. Every February tenth, the whole country takes a day off, to celebrate a shipwreck.", "gap": 250},
+  {"who": "N", "text": "Why? The answer is in the Bible.", "gap": 300},
+  {"who": "N", "text": "Around AD sixty, the apostle Paul is a prisoner, shipped from Caesarea to Rome, to stand trial before Caesar.", "gap": 200},
+  {"who": "N", "text": "Two hundred and seventy-six people, on one grain ship.", "gap": 300},
+  {"who": "N", "text": "At Crete, Paul warns them:", "gap": 100},
+  {"who": "PAUL", "text": "This voyage will end in disaster!", "gap": 250},
+  {"who": "N", "text": "Nobody listens.", "gap": 350},
+  {"who": "N", "text": "Then a hurricane hits. The Bible even names it. Euroclydon.", "gap": 300},
+  {"who": "N", "text": "They're blown past a tiny island called Cauda, they throw the cargo overboard, and for days, no sun, no stars.", "gap": 200},
+  {"who": "SAILOR", "text": "We're all going to die!", "gap": 250},
+  {"who": "N", "text": "But Paul stands up.", "gap": 100},
+  {"who": "PAUL", "text": "Not one of you will die. Only the ship.", "gap": 350},
+  {"who": "N", "text": "On the fourteenth night, they sense land. At dawn, they hit a sandbar, and the ship breaks apart.", "gap": 200},
+  {"who": "N", "text": "But all two hundred and seventy-six make it to shore. On Malta.", "gap": 400},
+  {"who": "N", "text": "And here's the crazy part. In eighteen forty-eight, a Scottish yachtsman did the math.", "gap": 200},
+  {"who": "N", "text": "A ship drifting in a gale covers about thirty-six miles a day. And from Cauda to Malta, it's four hundred and seventy-six miles.", "gap": 200},
+  {"who": "N", "text": "That's thirteen days. Almost exactly what the Bible says.", "gap": 400},
+  {"who": "N", "text": "So yes. Malta celebrates a shipwreck.", "gap": 0}
+ ]
+}
