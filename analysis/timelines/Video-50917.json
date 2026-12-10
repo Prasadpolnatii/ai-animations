@@ -1,0 +1,255 @@
+{
+ "meta": {
+  "name": "Video-50917",
+  "duration_s": 20.0,
+  "language": "en",
+  "words": 0,
+  "wpm": 0,
+  "speech_ratio": 0.0,
+  "first_word_ms": null,
+  "pauses_300ms": 0,
+  "hook_0_3s": "",
+  "ending_last_6s": "",
+  "questions": 0,
+  "hard_cuts": 0,
+  "cuts_per_min": 0.0,
+  "camera_moves_per_min": 51.0,
+  "camera_share": {
+   "zoom_in": 0.21,
+   "zoom_out": 0.06,
+   "pan": 0.0,
+   "hold": 0.73
+  },
+  "hook_zoom_0_3s": 1.5,
+  "popins": 0,
+  "popins_per_min": 0.0,
+  "popins_on_sfx": 0,
+  "visual_events": 17,
+  "visual_event_gap_ms_median": 800,
+  "visual_event_gap_ms_p90": 1916,
+  "visual_events_on_word_150ms": 0.0,
+  "audio": {
+   "tempo": 89.6,
+   "onsets_per_s": 4.55,
+   "sfx_hits": 16,
+   "silence_gaps": 0,
+   "loud_first3s_db": -12.5,
+   "loud_mean_db": -12.2,
+   "centroid_hz": 1937
+  },
+  "visual": {
+   "luma_mean": 166.5,
+   "sat_mean": 66.1,
+   "motion_mean": 6.1,
+   "motion_first3s": 6.16,
+   "caption_band_mean": 0.15
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.0,
+   "cuts_on_beat_70ms": 0.0,
+   "cuts_on_hit_100ms": 0.0
+  }
+ },
+ "words": [],
+ "pauses_ms": [],
+ "segments": [],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 20000,
+   "dur_ms": 20000,
+   "motion": 6.1,
+   "luma": 166.5,
+   "sat": 66.1,
+   "palette": [
+    "#ece4dd",
+    "#437aae",
+    "#232c33"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 33,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 33,
+   "end_ms": 1000,
+   "total_zoom": 1.2,
+   "peak_zoom_rate_pct_per_frame": 1.09
+  },
+  {
+   "type": "hold",
+   "start_ms": 1000,
+   "end_ms": 1400,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 1400,
+   "end_ms": 1867,
+   "total_zoom": 1.09,
+   "peak_zoom_rate_pct_per_frame": 0.74
+  },
+  {
+   "type": "hold",
+   "start_ms": 1867,
+   "end_ms": 2733,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.4
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 2733,
+   "end_ms": 3300,
+   "total_zoom": 1.1,
+   "peak_zoom_rate_pct_per_frame": 0.73
+  },
+  {
+   "type": "hold",
+   "start_ms": 3300,
+   "end_ms": 4533,
+   "total_zoom": 1.05,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 4533,
+   "end_ms": 5267,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.67
+  },
+  {
+   "type": "hold",
+   "start_ms": 5267,
+   "end_ms": 7133,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 7133,
+   "end_ms": 8267,
+   "total_zoom": 0.78,
+   "peak_zoom_rate_pct_per_frame": 1.09
+  },
+  {
+   "type": "hold",
+   "start_ms": 8267,
+   "end_ms": 10233,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 10233,
+   "end_ms": 10567,
+   "total_zoom": 1.06,
+   "peak_zoom_rate_pct_per_frame": 0.72
+  },
+  {
+   "type": "hold",
+   "start_ms": 10567,
+   "end_ms": 11233,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.16
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 11233,
+   "end_ms": 11533,
+   "total_zoom": 1.08,
+   "peak_zoom_rate_pct_per_frame": 1.0
+  },
+  {
+   "type": "hold",
+   "start_ms": 11533,
+   "end_ms": 13767,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 13767,
+   "end_ms": 14633,
+   "total_zoom": 1.21,
+   "peak_zoom_rate_pct_per_frame": 1.45
+  },
+  {
+   "type": "hold",
+   "start_ms": 14633,
+   "end_ms": 20000,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  }
+ ],
+ "popins": [],
+ "sfx_hits_ms": [
+  870,
+  1540,
+  2550,
+  3540,
+  4210,
+  6870,
+  8210,
+  10230,
+  10540,
+  12200,
+  13210,
+  14870,
+  15880,
+  17540,
+  18880,
+  19550
+ ],
+ "silence_gaps_ms": [],
+ "loudness_db_per_500ms": [
+  -12.2,
+  -13.6,
+  -15.9,
+  -10.6,
+  -11.1,
+  -11.6,
+  -14.2,
+  -12.7,
+  -14.2,
+  -10.4,
+  -11.5,
+  -12.3,
+  -13.4,
+  -15.6,
+  -11.1,
+  -12.8,
+  -21.8,
+  -20.9,
+  -21.9,
+  -18.8,
+  -20.4,
+  -4.9,
+  -13.0,
+  -6.0,
+  -9.6,
+  -4.0,
+  -4.4,
+  -9.9,
+  -7.9,
+  -11.4,
+  -4.9,
+  -3.0,
+  -7.4,
+  -10.4,
+  -12.7,
+  -3.9,
+  -4.3,
+  -18.0,
+  -19.2,
+  -17.0,
+  -21.3
+ ]
+}

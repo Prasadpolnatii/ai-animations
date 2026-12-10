@@ -1,0 +1,141 @@
+{
+ "title": "How Rome Accidentally Fulfilled a 700-Year Prophecy",
+ "chatterbox": {
+  "N": {
+   "exaggeration": 0.55,
+   "cfg": 0.5
+  },
+  "AUGUSTUS": {
+   "exaggeration": 0.65,
+   "cfg": 0.4,
+   "pitch": -2
+  },
+  "ADVISOR": {
+   "exaggeration": 0.5,
+   "cfg": 0.5,
+   "pitch": 2
+  }
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "A prophecy said the King would be born here.",
+   "gap": 150
+  },
+  {
+   "who": "N",
+   "text": "One problem: His parents lived over a hundred kilometers away.",
+   "gap": 250
+  },
+  {
+   "who": "N",
+   "text": "So God moved them, with a pagan emperor.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Seven hundred years earlier, Micah wrote:",
+   "gap": 150
+  },
+  {
+   "who": "N",
+   "text": "Bethlehem, too small to count among Judah's clans, out of you will come a ruler.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Seven hundred years later: Rome.",
+   "gap": 250
+  },
+  {
+   "who": "AUGUSTUS",
+   "text": "Register the whole empire.",
+   "gap": 200
+  },
+  {
+   "who": "ADVISOR",
+   "text": "Even the tiny villages?",
+   "gap": 200
+  },
+  {
+   "who": "AUGUSTUS",
+   "text": "Especially the tiny villages.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "One decree, and it lands in Nazareth.",
+   "gap": 150
+  },
+  {
+   "who": "N",
+   "text": "Everyone must register in their family's town.",
+   "gap": 250
+  },
+  {
+   "who": "N",
+   "text": "Joseph's family? The line of King David.",
+   "gap": 150
+  },
+  {
+   "who": "N",
+   "text": "David's town?",
+   "gap": 400
+  },
+  {
+   "who": "N",
+   "text": "Bethlehem.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "So Joseph and Mary, nine months pregnant, set out.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "No room for them.",
+   "gap": 150
+  },
+  {
+   "who": "N",
+   "text": "So the baby is laid in a manger, a feeding trough.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "And the name of that town?",
+   "gap": 150
+  },
+  {
+   "who": "N",
+   "text": "In Hebrew, Bethlehem means...",
+   "gap": 450
+  },
+  {
+   "who": "N",
+   "text": "House of Bread.",
+   "gap": 350
+  },
+  {
+   "who": "N",
+   "text": "Born in the House of Bread. Laid where animals eat.",
+   "gap": 200
+  },
+  {
+   "who": "N",
+   "text": "Thirty years later, He'd say: I am the Bread of Life.",
+   "gap": 350
+  },
+  {
+   "who": "N",
+   "text": "Caesar thought he was counting people.",
+   "gap": 150
+  },
+  {
+   "who": "N",
+   "text": "He never knew—",
+   "gap": 100
+  }
+ ]
+}

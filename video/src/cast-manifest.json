@@ -1,0 +1,230 @@
+{
+ "advisor_neutral": [
+  389,
+  1000
+ ],
+ "augustus_happy": [
+  380,
+  1000
+ ],
+ "augustus_neutral": [
+  503,
+  1000
+ ],
+ "bethlehem": [
+  1400,
+  706
+ ],
+ "bread": [
+  1055,
+  896
+ ],
+ "citizen1_happy": [
+  599,
+  556
+ ],
+ "citizen1_sad": [
+  506,
+  556
+ ],
+ "citizen1_worried": [
+  559,
+  556
+ ],
+ "citizen2_sad": [
+  484,
+  741
+ ],
+ "citizen2_worried": [
+  401,
+  1000
+ ],
+ "city": [
+  1400,
+  790
+ ],
+ "coin": [
+  693,
+  717
+ ],
+ "decree": [
+  812,
+  761
+ ],
+ "fish_closed": [
+  1400,
+  700
+ ],
+ "fish_open": [
+  1400,
+  700
+ ],
+ "herod_angry": [
+  607,
+  943
+ ],
+ "herod_neutral": [
+  560,
+  1000
+ ],
+ "herod_worried": [
+  578,
+  962
+ ],
+ "herodium": [
+  1400,
+  906
+ ],
+ "jonah_angry": [
+  531,
+  980
+ ],
+ "jonah_happy": [
+  480,
+  1000
+ ],
+ "jonah_neutral": [
+  428,
+  1000
+ ],
+ "jonah_sad": [
+  409,
+  980
+ ],
+ "jonah_shout": [
+  651,
+  1042
+ ],
+ "jonah_worried": [
+  418,
+  1000
+ ],
+ "joseph_happy": [
+  553,
+  714
+ ],
+ "joseph_neutral": [
+  414,
+  1000
+ ],
+ "joseph_worried": [
+  519,
+  926
+ ],
+ "king_happy": [
+  680,
+  625
+ ],
+ "king_sad": [
+  542,
+  725
+ ],
+ "king_worried": [
+  549,
+  725
+ ],
+ "magi": [
+  1400,
+  915
+ ],
+ "manger": [
+  767,
+  648
+ ],
+ "mary_happy": [
+  391,
+  667
+ ],
+ "mary_neutral": [
+  346,
+  930
+ ],
+ "mary_worried": [
+  526,
+  862
+ ],
+ "micah_neutral": [
+  497,
+  1000
+ ],
+ "pig": [
+  1170,
+  1150
+ ],
+ "roman_road": [
+  1400,
+  709
+ ],
+ "sailor2_neutral": [
+  380,
+  1000
+ ],
+ "sailor2_worried": [
+  438,
+  877
+ ],
+ "sailor_neutral": [
+  402,
+  1000
+ ],
+ "sailor_shout": [
+  609,
+  943
+ ],
+ "sailor_worried": [
+  524,
+  893
+ ],
+ "ship_front": [
+  1400,
+  586
+ ],
+ "soldier": [
+  617,
+  1031
+ ],
+ "ticket": [
+  1400,
+  635
+ ],
+ "walk_1": [
+  757,
+  995
+ ],
+ "walk_2": [
+  757,
+  995
+ ],
+ "walk_3": [
+  757,
+  995
+ ],
+ "walk_4": [
+  757,
+  995
+ ],
+ "walk_5": [
+  757,
+  995
+ ],
+ "walk_egypt_1": [
+  847,
+  997
+ ],
+ "walk_egypt_2": [
+  847,
+  997
+ ],
+ "walk_egypt_3": [
+  847,
+  997
+ ],
+ "walk_egypt_4": [
+  847,
+  997
+ ],
+ "walk_egypt_5": [
+  847,
+  997
+ ]
+}

@@ -1,0 +1,2998 @@
+{
+ "meta": {
+  "name": "Video-17553",
+  "duration_s": 85.6,
+  "language": "en",
+  "words": 255,
+  "wpm": 178.7,
+  "speech_ratio": 0.73,
+  "first_word_ms": 0,
+  "pauses_300ms": 36,
+  "hook_0_3s": "In the middle of nowhere, there's a country you've probably never heard",
+  "ending_last_6s": "its citizenship, $105 ,000, and you get a brand new passport. No questions asked.",
+  "questions": 2,
+  "hard_cuts": 23,
+  "cuts_per_min": 16.1,
+  "camera_moves_per_min": 65.2,
+  "camera_share": {
+   "zoom_in": 0.16,
+   "zoom_out": 0.22,
+   "pan": 0.07,
+   "hold": 0.56
+  },
+  "hook_zoom_0_3s": 8.67,
+  "popins": 31,
+  "popins_per_min": 21.7,
+  "popins_on_sfx": 0.19,
+  "visual_events": 139,
+  "visual_event_gap_ms_median": 400,
+  "visual_event_gap_ms_p90": 1353,
+  "visual_events_on_word_150ms": 0.74,
+  "audio": {
+   "tempo": 113.2,
+   "onsets_per_s": 3.4,
+   "sfx_hits": 60,
+   "silence_gaps": 2,
+   "loud_first3s_db": -9.6,
+   "loud_mean_db": -13.7,
+   "centroid_hz": 1707
+  },
+  "visual": {
+   "luma_mean": 87.3,
+   "sat_mean": 162.6,
+   "motion_mean": 5.13,
+   "motion_first3s": 7.36,
+   "caption_band_mean": 0.11
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.52,
+   "cuts_on_beat_70ms": 0.39,
+   "cuts_on_hit_100ms": 0.09
+  }
+ },
+ "words": [
+  {
+   "w": "In",
+   "s": 0,
+   "e": 120
+  },
+  {
+   "w": "the",
+   "s": 120,
+   "e": 220
+  },
+  {
+   "w": "middle",
+   "s": 220,
+   "e": 380
+  },
+  {
+   "w": "of",
+   "s": 380,
+   "e": 520
+  },
+  {
+   "w": "nowhere,",
+   "s": 520,
+   "e": 760
+  },
+  {
+   "w": "there's",
+   "s": 1120,
+   "e": 1300
+  },
+  {
+   "w": "a",
+   "s": 1300,
+   "e": 1400
+  },
+  {
+   "w": "country",
+   "s": 1400,
+   "e": 1640
+  },
+  {
+   "w": "you've",
+   "s": 1640,
+   "e": 2080
+  },
+  {
+   "w": "probably",
+   "s": 2080,
+   "e": 2600
+  },
+  {
+   "w": "never",
+   "s": 2600,
+   "e": 2940
+  },
+  {
+   "w": "heard",
+   "s": 2940,
+   "e": 3180
+  },
+  {
+   "w": "of,",
+   "s": 3180,
+   "e": 3380
+  },
+  {
+   "w": "Nauru.",
+   "s": 3820,
+   "e": 4060
+  },
+  {
+   "w": "But",
+   "s": 4380,
+   "e": 4520
+  },
+  {
+   "w": "not",
+   "s": 4520,
+   "e": 4840
+  },
+  {
+   "w": "so",
+   "s": 4840,
+   "e": 5000
+  },
+  {
+   "w": "long",
+   "s": 5000,
+   "e": 5140
+  },
+  {
+   "w": "ago,",
+   "s": 5140,
+   "e": 5420
+  },
+  {
+   "w": "things",
+   "s": 5620,
+   "e": 5800
+  },
+  {
+   "w": "here",
+   "s": 5800,
+   "e": 6020
+  },
+  {
+   "w": "got",
+   "s": 6020,
+   "e": 6240
+  },
+  {
+   "w": "a",
+   "s": 6240,
+   "e": 6760
+  },
+  {
+   "w": "little",
+   "s": 6760,
+   "e": 6960
+  },
+  {
+   "w": "crazy.",
+   "s": 6960,
+   "e": 7300
+  },
+  {
+   "w": "Sir,",
+   "s": 7880,
+   "e": 8100
+  },
+  {
+   "w": "I",
+   "s": 8380,
+   "e": 8540
+  },
+  {
+   "w": "want",
+   "s": 8540,
+   "e": 8720
+  },
+  {
+   "w": "a",
+   "s": 8720,
+   "e": 8840
+  },
+  {
+   "w": "house.",
+   "s": 8840,
+   "e": 9240
+  },
+  {
+   "w": "Of",
+   "s": 9820,
+   "e": 9980
+  },
+  {
+   "w": "course,",
+   "s": 9980,
+   "e": 10280
+  },
+  {
+   "w": "here",
+   "s": 10700,
+   "e": 10880
+  },
+  {
+   "w": "are",
+   "s": 10880,
+   "e": 11000
+  },
+  {
+   "w": "the",
+   "s": 11000,
+   "e": 11020
+  },
+  {
+   "w": "keys.",
+   "s": 11020,
+   "e": 11320
+  },
+  {
+   "w": "And",
+   "s": 12240,
+   "e": 12420
+  },
+  {
+   "w": "I",
+   "s": 12420,
+   "e": 12620
+  },
+  {
+   "w": "want",
+   "s": 12620,
+   "e": 12960
+  },
+  {
+   "w": "a",
+   "s": 12960,
+   "e": 13360
+  },
+  {
+   "w": "Lamborghini.",
+   "s": 13360,
+   "e": 14100
+  },
+  {
+   "w": "Excellent",
+   "s": 14560,
+   "e": 14840
+  },
+  {
+   "w": "choice,",
+   "s": 14840,
+   "e": 15100
+  },
+  {
+   "w": "here's",
+   "s": 15380,
+   "e": 15580
+  },
+  {
+   "w": "the",
+   "s": 15580,
+   "e": 15660
+  },
+  {
+   "w": "money.",
+   "s": 15660,
+   "e": 15800
+  },
+  {
+   "w": "Mr.",
+   "s": 16560,
+   "e": 16840
+  },
+  {
+   "w": "President,",
+   "s": 16960,
+   "e": 17120
+  },
+  {
+   "w": "let's",
+   "s": 17480,
+   "e": 17620
+  },
+  {
+   "w": "buy",
+   "s": 17620,
+   "e": 17760
+  },
+  {
+   "w": "a",
+   "s": 17760,
+   "e": 17860
+  },
+  {
+   "w": "plane.",
+   "s": 17860,
+   "e": 18060
+  },
+  {
+   "w": "No,",
+   "s": 18700,
+   "e": 18980
+  },
+  {
+   "w": "no,",
+   "s": 19100,
+   "e": 19240
+  },
+  {
+   "w": "no,",
+   "s": 19320,
+   "e": 19460
+  },
+  {
+   "w": "let's",
+   "s": 19680,
+   "e": 19940
+  },
+  {
+   "w": "buy",
+   "s": 19940,
+   "e": 20100
+  },
+  {
+   "w": "seven.",
+   "s": 20100,
+   "e": 20640
+  },
+  {
+   "w": "Think",
+   "s": 21660,
+   "e": 21840
+  },
+  {
+   "w": "this",
+   "s": 21840,
+   "e": 22000
+  },
+  {
+   "w": "is",
+   "s": 22000,
+   "e": 22100
+  },
+  {
+   "w": "the",
+   "s": 22100,
+   "e": 22200
+  },
+  {
+   "w": "joke?",
+   "s": 22200,
+   "e": 22380
+  },
+  {
+   "w": "You",
+   "s": 22860,
+   "e": 22940
+  },
+  {
+   "w": "see,",
+   "s": 22940,
+   "e": 23080
+  },
+  {
+   "w": "in",
+   "s": 23220,
+   "e": 23340
+  },
+  {
+   "w": "the",
+   "s": 23340,
+   "e": 23400
+  },
+  {
+   "w": "1970s,",
+   "s": 23400,
+   "e": 24200
+  },
+  {
+   "w": "Nauru",
+   "s": 24320,
+   "e": 24740
+  },
+  {
+   "w": "was",
+   "s": 24740,
+   "e": 24880
+  },
+  {
+   "w": "one",
+   "s": 24880,
+   "e": 25020
+  },
+  {
+   "w": "of",
+   "s": 25020,
+   "e": 25100
+  },
+  {
+   "w": "the",
+   "s": 25100,
+   "e": 25220
+  },
+  {
+   "w": "world's",
+   "s": 25220,
+   "e": 25540
+  },
+  {
+   "w": "richest",
+   "s": 25540,
+   "e": 25860
+  },
+  {
+   "w": "countries.",
+   "s": 25860,
+   "e": 26420
+  },
+  {
+   "w": "Per",
+   "s": 26680,
+   "e": 26880
+  },
+  {
+   "w": "person,",
+   "s": 26880,
+   "e": 27220
+  },
+  {
+   "w": "twice",
+   "s": 27460,
+   "e": 27660
+  },
+  {
+   "w": "as",
+   "s": 27660,
+   "e": 27880
+  },
+  {
+   "w": "rich",
+   "s": 27880,
+   "e": 28040
+  },
+  {
+   "w": "as",
+   "s": 28040,
+   "e": 28160
+  },
+  {
+   "w": "America.",
+   "s": 28160,
+   "e": 28420
+  },
+  {
+   "w": "People",
+   "s": 28420,
+   "e": 28960
+  },
+  {
+   "w": "got",
+   "s": 28960,
+   "e": 29180
+  },
+  {
+   "w": "high",
+   "s": 29180,
+   "e": 29420
+  },
+  {
+   "w": "salaries",
+   "s": 29420,
+   "e": 29820
+  },
+  {
+   "w": "for",
+   "s": 29820,
+   "e": 30300
+  },
+  {
+   "w": "doing",
+   "s": 30300,
+   "e": 30540
+  },
+  {
+   "w": "almost",
+   "s": 30540,
+   "e": 30960
+  },
+  {
+   "w": "nothing.",
+   "s": 30960,
+   "e": 31320
+  },
+  {
+   "w": "Houses,",
+   "s": 31820,
+   "e": 32020
+  },
+  {
+   "w": "electricity,",
+   "s": 32320,
+   "e": 32520
+  },
+  {
+   "w": "hospitals,",
+   "s": 33020,
+   "e": 33240
+  },
+  {
+   "w": "schools,",
+   "s": 33600,
+   "e": 33820
+  },
+  {
+   "w": "all",
+   "s": 34080,
+   "e": 34320
+  },
+  {
+   "w": "free.",
+   "s": 34320,
+   "e": 34620
+  },
+  {
+   "w": "And",
+   "s": 35080,
+   "e": 35120
+  },
+  {
+   "w": "no",
+   "s": 35120,
+   "e": 35300
+  },
+  {
+   "w": "taxes.",
+   "s": 35300,
+   "e": 35620
+  },
+  {
+   "w": "Cars",
+   "s": 36120,
+   "e": 36360
+  },
+  {
+   "w": "came",
+   "s": 36360,
+   "e": 36620
+  },
+  {
+   "w": "from",
+   "s": 36620,
+   "e": 36800
+  },
+  {
+   "w": "across",
+   "s": 36800,
+   "e": 37020
+  },
+  {
+   "w": "the",
+   "s": 37020,
+   "e": 37260
+  },
+  {
+   "w": "world",
+   "s": 37260,
+   "e": 37520
+  },
+  {
+   "w": "to",
+   "s": 37520,
+   "e": 37800
+  },
+  {
+   "w": "an",
+   "s": 37800,
+   "e": 37940
+  },
+  {
+   "w": "island",
+   "s": 37940,
+   "e": 38240
+  },
+  {
+   "w": "with",
+   "s": 38240,
+   "e": 38500
+  },
+  {
+   "w": "one",
+   "s": 38500,
+   "e": 38820
+  },
+  {
+   "w": "road,",
+   "s": 38820,
+   "e": 39220
+  },
+  {
+   "w": "a",
+   "s": 39480,
+   "e": 39600
+  },
+  {
+   "w": "30",
+   "s": 39600,
+   "e": 39900
+  },
+  {
+   "w": "-minute",
+   "s": 39900,
+   "e": 40120
+  },
+  {
+   "w": "loop.",
+   "s": 40120,
+   "e": 40400
+  },
+  {
+   "w": "And",
+   "s": 40700,
+   "e": 40840
+  },
+  {
+   "w": "legend",
+   "s": 40840,
+   "e": 41020
+  },
+  {
+   "w": "has",
+   "s": 41020,
+   "e": 41260
+  },
+  {
+   "w": "it,",
+   "s": 41260,
+   "e": 41400
+  },
+  {
+   "w": "the",
+   "s": 41540,
+   "e": 41560
+  },
+  {
+   "w": "police",
+   "s": 41560,
+   "e": 41780
+  },
+  {
+   "w": "chief",
+   "s": 41780,
+   "e": 42080
+  },
+  {
+   "w": "bought",
+   "s": 42080,
+   "e": 42360
+  },
+  {
+   "w": "a",
+   "s": 42360,
+   "e": 42440
+  },
+  {
+   "w": "Lamborghini,",
+   "s": 42440,
+   "e": 42960
+  },
+  {
+   "w": "but",
+   "s": 43200,
+   "e": 43440
+  },
+  {
+   "w": "couldn't",
+   "s": 43440,
+   "e": 43780
+  },
+  {
+   "w": "fit",
+   "s": 43780,
+   "e": 44020
+  },
+  {
+   "w": "inside",
+   "s": 44020,
+   "e": 44440
+  },
+  {
+   "w": "it.",
+   "s": 44440,
+   "e": 44640
+  },
+  {
+   "w": "Nauru",
+   "s": 44920,
+   "e": 45200
+  },
+  {
+   "w": "even",
+   "s": 45200,
+   "e": 45400
+  },
+  {
+   "w": "launched",
+   "s": 45400,
+   "e": 45700
+  },
+  {
+   "w": "its",
+   "s": 45700,
+   "e": 45880
+  },
+  {
+   "w": "own",
+   "s": 45880,
+   "e": 46060
+  },
+  {
+   "w": "airline",
+   "s": 46060,
+   "e": 46340
+  },
+  {
+   "w": "and",
+   "s": 46340,
+   "e": 46740
+  },
+  {
+   "w": "bought",
+   "s": 46740,
+   "e": 46920
+  },
+  {
+   "w": "seven",
+   "s": 46920,
+   "e": 47320
+  },
+  {
+   "w": "planes",
+   "s": 47320,
+   "e": 47760
+  },
+  {
+   "w": "for",
+   "s": 47760,
+   "e": 48160
+  },
+  {
+   "w": "8",
+   "s": 48160,
+   "e": 48480
+  },
+  {
+   "w": ",000",
+   "s": 48480,
+   "e": 48980
+  },
+  {
+   "w": "people.",
+   "s": 48980,
+   "e": 49340
+  },
+  {
+   "w": "So",
+   "s": 49760,
+   "e": 49840
+  },
+  {
+   "w": "they",
+   "s": 49840,
+   "e": 49980
+  },
+  {
+   "w": "flew",
+   "s": 49980,
+   "e": 50200
+  },
+  {
+   "w": "almost",
+   "s": 50200,
+   "e": 50560
+  },
+  {
+   "w": "empty",
+   "s": 50560,
+   "e": 50900
+  },
+  {
+   "w": "or",
+   "s": 50900,
+   "e": 51260
+  },
+  {
+   "w": "carried",
+   "s": 51260,
+   "e": 51540
+  },
+  {
+   "w": "officials",
+   "s": 51540,
+   "e": 51860
+  },
+  {
+   "w": "on",
+   "s": 51860,
+   "e": 52060
+  },
+  {
+   "w": "shopping",
+   "s": 52060,
+   "e": 52320
+  },
+  {
+   "w": "trips",
+   "s": 52320,
+   "e": 52600
+  },
+  {
+   "w": "to",
+   "s": 52600,
+   "e": 52780
+  },
+  {
+   "w": "Australia",
+   "s": 52780,
+   "e": 53160
+  },
+  {
+   "w": "and",
+   "s": 53160,
+   "e": 53500
+  },
+  {
+   "w": "Asia.",
+   "s": 53500,
+   "e": 53740
+  },
+  {
+   "w": "So",
+   "s": 54460,
+   "e": 54620
+  },
+  {
+   "w": "where",
+   "s": 54620,
+   "e": 54760
+  },
+  {
+   "w": "did",
+   "s": 54760,
+   "e": 54900
+  },
+  {
+   "w": "all",
+   "s": 54900,
+   "e": 55000
+  },
+  {
+   "w": "this",
+   "s": 55000,
+   "e": 55140
+  },
+  {
+   "w": "money",
+   "s": 55140,
+   "e": 55340
+  },
+  {
+   "w": "come",
+   "s": 55340,
+   "e": 55560
+  },
+  {
+   "w": "from?",
+   "s": 55560,
+   "e": 55760
+  },
+  {
+   "w": "Well,",
+   "s": 56340,
+   "e": 56540
+  },
+  {
+   "w": "bird",
+   "s": 57120,
+   "e": 57300
+  },
+  {
+   "w": "poop.",
+   "s": 57300,
+   "e": 57480
+  },
+  {
+   "w": "Thousands",
+   "s": 58060,
+   "e": 58320
+  },
+  {
+   "w": "of",
+   "s": 58320,
+   "e": 58580
+  },
+  {
+   "w": "years",
+   "s": 58580,
+   "e": 58760
+  },
+  {
+   "w": "of",
+   "s": 58760,
+   "e": 58920
+  },
+  {
+   "w": "it",
+   "s": 58920,
+   "e": 58980
+  },
+  {
+   "w": "turned",
+   "s": 58980,
+   "e": 59240
+  },
+  {
+   "w": "into",
+   "s": 59240,
+   "e": 59460
+  },
+  {
+   "w": "phosphate,",
+   "s": 59460,
+   "e": 59800
+  },
+  {
+   "w": "a",
+   "s": 60160,
+   "e": 60300
+  },
+  {
+   "w": "valuable",
+   "s": 60300,
+   "e": 60580
+  },
+  {
+   "w": "fertilizer.",
+   "s": 60580,
+   "e": 61080
+  },
+  {
+   "w": "First,",
+   "s": 61460,
+   "e": 61660
+  },
+  {
+   "w": "colonizers",
+   "s": 61860,
+   "e": 62260
+  },
+  {
+   "w": "shipped",
+   "s": 62260,
+   "e": 62540
+  },
+  {
+   "w": "it",
+   "s": 62540,
+   "e": 62700
+  },
+  {
+   "w": "out.",
+   "s": 62700,
+   "e": 62860
+  },
+  {
+   "w": "But",
+   "s": 63160,
+   "e": 63240
+  },
+  {
+   "w": "once",
+   "s": 63240,
+   "e": 63380
+  },
+  {
+   "w": "independent,",
+   "s": 63380,
+   "e": 63780
+  },
+  {
+   "w": "Nauru",
+   "s": 64180,
+   "e": 64360
+  },
+  {
+   "w": "started",
+   "s": 64360,
+   "e": 64600
+  },
+  {
+   "w": "selling",
+   "s": 64600,
+   "e": 64940
+  },
+  {
+   "w": "it",
+   "s": 64940,
+   "e": 65100
+  },
+  {
+   "w": "to",
+   "s": 65100,
+   "e": 65180
+  },
+  {
+   "w": "the",
+   "s": 65180,
+   "e": 65280
+  },
+  {
+   "w": "world.",
+   "s": 65280,
+   "e": 65540
+  },
+  {
+   "w": "Only",
+   "s": 65840,
+   "e": 66100
+  },
+  {
+   "w": "the",
+   "s": 66100,
+   "e": 66460
+  },
+  {
+   "w": "phosphate",
+   "s": 66460,
+   "e": 66820
+  },
+  {
+   "w": "ran",
+   "s": 66820,
+   "e": 67140
+  },
+  {
+   "w": "out.",
+   "s": 67140,
+   "e": 67380
+  },
+  {
+   "w": "And",
+   "s": 67900,
+   "e": 67980
+  },
+  {
+   "w": "so",
+   "s": 67980,
+   "e": 68160
+  },
+  {
+   "w": "did",
+   "s": 68160,
+   "e": 68300
+  },
+  {
+   "w": "the",
+   "s": 68300,
+   "e": 68380
+  },
+  {
+   "w": "money.",
+   "s": 68380,
+   "e": 68540
+  },
+  {
+   "w": "Almost",
+   "s": 69000,
+   "e": 69180
+  },
+  {
+   "w": "80",
+   "s": 69180,
+   "e": 69500
+  },
+  {
+   "w": "%",
+   "s": 69500,
+   "e": 69780
+  },
+  {
+   "w": "of",
+   "s": 69780,
+   "e": 69920
+  },
+  {
+   "w": "the",
+   "s": 69920,
+   "e": 69980
+  },
+  {
+   "w": "island",
+   "s": 69980,
+   "e": 70240
+  },
+  {
+   "w": "became",
+   "s": 70240,
+   "e": 70580
+  },
+  {
+   "w": "a",
+   "s": 70580,
+   "e": 70780
+  },
+  {
+   "w": "rocky",
+   "s": 70780,
+   "e": 71040
+  },
+  {
+   "w": "wasteland.",
+   "s": 71040,
+   "e": 71580
+  },
+  {
+   "w": "And",
+   "s": 71860,
+   "e": 71940
+  },
+  {
+   "w": "by",
+   "s": 71940,
+   "e": 72060
+  },
+  {
+   "w": "the",
+   "s": 72060,
+   "e": 72160
+  },
+  {
+   "w": "early",
+   "s": 72160,
+   "e": 72300
+  },
+  {
+   "w": "2000s,",
+   "s": 72300,
+   "e": 73040
+  },
+  {
+   "w": "Nauru",
+   "s": 73220,
+   "e": 73620
+  },
+  {
+   "w": "was",
+   "s": 73620,
+   "e": 73920
+  },
+  {
+   "w": "broke.",
+   "s": 73920,
+   "e": 74600
+  },
+  {
+   "w": "Today,",
+   "s": 75260,
+   "e": 75420
+  },
+  {
+   "w": "Australia",
+   "s": 75700,
+   "e": 76040
+  },
+  {
+   "w": "pays",
+   "s": 76040,
+   "e": 76420
+  },
+  {
+   "w": "Nauru",
+   "s": 76420,
+   "e": 76900
+  },
+  {
+   "w": "to",
+   "s": 76900,
+   "e": 77000
+  },
+  {
+   "w": "hold",
+   "s": 77000,
+   "e": 77220
+  },
+  {
+   "w": "the",
+   "s": 77220,
+   "e": 77340
+  },
+  {
+   "w": "migrants",
+   "s": 77340,
+   "e": 77680
+  },
+  {
+   "w": "it",
+   "s": 77680,
+   "e": 77820
+  },
+  {
+   "w": "won't",
+   "s": 77820,
+   "e": 78020
+  },
+  {
+   "w": "let",
+   "s": 78020,
+   "e": 78160
+  },
+  {
+   "w": "in.",
+   "s": 78160,
+   "e": 78320
+  },
+  {
+   "w": "And",
+   "s": 78640,
+   "e": 78780
+  },
+  {
+   "w": "Nauru",
+   "s": 78780,
+   "e": 79180
+  },
+  {
+   "w": "is",
+   "s": 79180,
+   "e": 79300
+  },
+  {
+   "w": "selling",
+   "s": 79300,
+   "e": 79620
+  },
+  {
+   "w": "its",
+   "s": 79620,
+   "e": 79800
+  },
+  {
+   "w": "citizenship,",
+   "s": 79800,
+   "e": 80260
+  },
+  {
+   "w": "$105",
+   "s": 80520,
+   "e": 81240
+  },
+  {
+   "w": ",000,",
+   "s": 81240,
+   "e": 81780
+  },
+  {
+   "w": "and",
+   "s": 82260,
+   "e": 82480
+  },
+  {
+   "w": "you",
+   "s": 82480,
+   "e": 82620
+  },
+  {
+   "w": "get",
+   "s": 82620,
+   "e": 82760
+  },
+  {
+   "w": "a",
+   "s": 82760,
+   "e": 82860
+  },
+  {
+   "w": "brand",
+   "s": 82860,
+   "e": 83080
+  },
+  {
+   "w": "new",
+   "s": 83080,
+   "e": 83300
+  },
+  {
+   "w": "passport.",
+   "s": 83300,
+   "e": 83660
+  },
+  {
+   "w": "No",
+   "s": 84080,
+   "e": 84200
+  },
+  {
+   "w": "questions",
+   "s": 84200,
+   "e": 84540
+  },
+  {
+   "w": "asked.",
+   "s": 84540,
+   "e": 84980
+  }
+ ],
+ "pauses_ms": [
+  [
+   760,
+   1120
+  ],
+  [
+   3380,
+   3820
+  ],
+  [
+   4060,
+   4380
+  ],
+  [
+   7300,
+   7880
+  ],
+  [
+   9240,
+   9820
+  ],
+  [
+   10280,
+   10700
+  ],
+  [
+   11320,
+   12240
+  ],
+  [
+   14100,
+   14560
+  ],
+  [
+   15800,
+   16560
+  ],
+  [
+   17120,
+   17480
+  ],
+  [
+   18060,
+   18700
+  ],
+  [
+   20640,
+   21660
+  ],
+  [
+   22380,
+   22860
+  ],
+  [
+   31320,
+   31820
+  ],
+  [
+   32020,
+   32320
+  ],
+  [
+   32520,
+   33020
+  ],
+  [
+   33240,
+   33600
+  ],
+  [
+   34620,
+   35080
+  ],
+  [
+   35620,
+   36120
+  ],
+  [
+   40400,
+   40700
+  ],
+  [
+   49340,
+   49760
+  ],
+  [
+   53740,
+   54460
+  ],
+  [
+   55760,
+   56340
+  ],
+  [
+   56540,
+   57120
+  ],
+  [
+   57480,
+   58060
+  ],
+  [
+   59800,
+   60160
+  ],
+  [
+   61080,
+   61460
+  ],
+  [
+   62860,
+   63160
+  ],
+  [
+   63780,
+   64180
+  ],
+  [
+   65540,
+   65840
+  ],
+  [
+   67380,
+   67900
+  ],
+  [
+   68540,
+   69000
+  ],
+  [
+   74600,
+   75260
+  ],
+  [
+   78320,
+   78640
+  ],
+  [
+   81780,
+   82260
+  ],
+  [
+   83660,
+   84080
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 4060,
+   "text": "In the middle of nowhere, there's a country you've probably never heard of, Nauru."
+  },
+  {
+   "s": 4380,
+   "e": 7300,
+   "text": "But not so long ago, things here got a little crazy."
+  },
+  {
+   "s": 7880,
+   "e": 9240,
+   "text": "Sir, I want a house."
+  },
+  {
+   "s": 9820,
+   "e": 11320,
+   "text": "Of course, here are the keys."
+  },
+  {
+   "s": 12240,
+   "e": 14100,
+   "text": "And I want a Lamborghini."
+  },
+  {
+   "s": 14560,
+   "e": 15800,
+   "text": "Excellent choice, here's the money."
+  },
+  {
+   "s": 16560,
+   "e": 18060,
+   "text": "Mr. President, let's buy a plane."
+  },
+  {
+   "s": 18700,
+   "e": 20640,
+   "text": "No, no, no, let's buy seven."
+  },
+  {
+   "s": 21660,
+   "e": 22380,
+   "text": "Think this is the joke?"
+  },
+  {
+   "s": 22860,
+   "e": 26420,
+   "text": "You see, in the 1970s, Nauru was one of the world's richest countries."
+  },
+  {
+   "s": 26680,
+   "e": 28420,
+   "text": "Per person, twice as rich as America."
+  },
+  {
+   "s": 28420,
+   "e": 31320,
+   "text": "People got high salaries for doing almost nothing."
+  },
+  {
+   "s": 31820,
+   "e": 34620,
+   "text": "Houses, electricity, hospitals, schools, all free."
+  },
+  {
+   "s": 35080,
+   "e": 35620,
+   "text": "And no taxes."
+  },
+  {
+   "s": 36120,
+   "e": 40400,
+   "text": "Cars came from across the world to an island with one road, a 30-minute loop."
+  },
+  {
+   "s": 40700,
+   "e": 44640,
+   "text": "And legend has it, the police chief bought a Lamborghini, but couldn't fit inside it."
+  },
+  {
+   "s": 44920,
+   "e": 49340,
+   "text": "Nauru even launched its own airline and bought seven planes for 8,000 people."
+  },
+  {
+   "s": 49760,
+   "e": 53740,
+   "text": "So they flew almost empty or carried officials on shopping trips to Australia and Asia."
+  },
+  {
+   "s": 54460,
+   "e": 55760,
+   "text": "So where did all this money come from?"
+  },
+  {
+   "s": 56340,
+   "e": 57480,
+   "text": "Well, bird poop."
+  },
+  {
+   "s": 58080,
+   "e": 61080,
+   "text": "Thousands of years of it turned into phosphate, a valuable fertilizer."
+  },
+  {
+   "s": 61460,
+   "e": 62860,
+   "text": "First, colonizers shipped it out."
+  },
+  {
+   "s": 63160,
+   "e": 65540,
+   "text": "But once independent, Nauru started selling it to the world."
+  },
+  {
+   "s": 65840,
+   "e": 67380,
+   "text": "Only the phosphate ran out."
+  },
+  {
+   "s": 67900,
+   "e": 68540,
+   "text": "And so did the money."
+  },
+  {
+   "s": 69000,
+   "e": 71580,
+   "text": "Almost 80% of the island became a rocky wasteland."
+  },
+  {
+   "s": 71860,
+   "e": 74600,
+   "text": "And by the early 2000s, Nauru was broke."
+  },
+  {
+   "s": 75260,
+   "e": 78320,
+   "text": "Today, Australia pays Nauru to hold the migrants it won't let in."
+  },
+  {
+   "s": 78640,
+   "e": 83660,
+   "text": "And Nauru is selling its citizenship, $105,000, and you get a brand new passport."
+  },
+  {
+   "s": 84080,
+   "e": 84980,
+   "text": "No questions asked."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 3000,
+   "dur_ms": 3000,
+   "motion": 7.36,
+   "luma": 102.8,
+   "sat": 156.2,
+   "palette": [
+    "#0f3b4c",
+    "#4f7482",
+    "#716a48"
+   ]
+  },
+  {
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "dur_ms": 200,
+   "motion": 2.24,
+   "luma": 65.6,
+   "sat": 189.0,
+   "palette": [
+    "#062338",
+    "#2b4454",
+    "#c0c8d3"
+   ]
+  },
+  {
+   "start_ms": 3200,
+   "end_ms": 3967,
+   "dur_ms": 767,
+   "motion": 1.14,
+   "luma": 46.8,
+   "sat": 184.0,
+   "palette": [
+    "#0a1b29",
+    "#192a37",
+    "#bdc2cb"
+   ]
+  },
+  {
+   "start_ms": 3967,
+   "end_ms": 7100,
+   "dur_ms": 3133,
+   "motion": 3.49,
+   "luma": 37.2,
+   "sat": 225.6,
+   "palette": [
+    "#01101c",
+    "#5c615b",
+    "#d8dce1"
+   ]
+  },
+  {
+   "start_ms": 7100,
+   "end_ms": 7233,
+   "dur_ms": 133,
+   "motion": 39.24,
+   "luma": 113.6,
+   "sat": 52.5,
+   "palette": [
+    "#505641",
+    "#71735f",
+    "#c1b7a3"
+   ]
+  },
+  {
+   "start_ms": 7233,
+   "end_ms": 18767,
+   "dur_ms": 11533,
+   "motion": 3.0,
+   "luma": 151.7,
+   "sat": 112.5,
+   "palette": [
+    "#aa9079",
+    "#7e4417",
+    "#2c1e1c"
+   ]
+  },
+  {
+   "start_ms": 18767,
+   "end_ms": 21000,
+   "dur_ms": 2233,
+   "motion": 2.67,
+   "luma": 138.6,
+   "sat": 155.7,
+   "palette": [
+    "#804213",
+    "#ab9075",
+    "#271c1e"
+   ]
+  },
+  {
+   "start_ms": 21000,
+   "end_ms": 23333,
+   "dur_ms": 2333,
+   "motion": 2.51,
+   "luma": 120.9,
+   "sat": 136.1,
+   "palette": [
+    "#71431f",
+    "#988776",
+    "#341d12"
+   ]
+  },
+  {
+   "start_ms": 23333,
+   "end_ms": 34067,
+   "dur_ms": 10733,
+   "motion": 9.78,
+   "luma": 76.6,
+   "sat": 156.5,
+   "palette": [
+    "#345e54",
+    "#02141b",
+    "#bcc3b8"
+   ]
+  },
+  {
+   "start_ms": 34067,
+   "end_ms": 41100,
+   "dur_ms": 7033,
+   "motion": 4.18,
+   "luma": 51.6,
+   "sat": 173.3,
+   "palette": [
+    "#010d16",
+    "#474849",
+    "#aeada3"
+   ]
+  },
+  {
+   "start_ms": 41100,
+   "end_ms": 45333,
+   "dur_ms": 4233,
+   "motion": 5.75,
+   "luma": 149.1,
+   "sat": 51.8,
+   "palette": [
+    "#807c7e",
+    "#b4bdca",
+    "#682523"
+   ]
+  },
+  {
+   "start_ms": 45333,
+   "end_ms": 51200,
+   "dur_ms": 5867,
+   "motion": 13.11,
+   "luma": 99.3,
+   "sat": 75.3,
+   "palette": [
+    "#3e4745",
+    "#808376",
+    "#cfcac1"
+   ]
+  },
+  {
+   "start_ms": 51200,
+   "end_ms": 51333,
+   "dur_ms": 133,
+   "motion": 3.82,
+   "luma": 41.2,
+   "sat": 208.8,
+   "palette": [
+    "#081928",
+    "#b5bfca",
+    "#57645d"
+   ]
+  },
+  {
+   "start_ms": 51333,
+   "end_ms": 54700,
+   "dur_ms": 3367,
+   "motion": 7.0,
+   "luma": 96.6,
+   "sat": 191.4,
+   "palette": [
+    "#0a3c4e",
+    "#4d695c",
+    "#e9edf2"
+   ]
+  },
+  {
+   "start_ms": 54700,
+   "end_ms": 54933,
+   "dur_ms": 233,
+   "motion": 1.01,
+   "luma": 41.5,
+   "sat": 199.9,
+   "palette": [
+    "#081927",
+    "#c5cdd6",
+    "#475240"
+   ]
+  },
+  {
+   "start_ms": 54933,
+   "end_ms": 64367,
+   "dur_ms": 9433,
+   "motion": 1.71,
+   "luma": 33.9,
+   "sat": 226.4,
+   "palette": [
+    "#010c14",
+    "#474c4b",
+    "#b0afa7"
+   ]
+  },
+  {
+   "start_ms": 64367,
+   "end_ms": 64533,
+   "dur_ms": 167,
+   "motion": 1.26,
+   "luma": 41.8,
+   "sat": 196.1,
+   "palette": [
+    "#091a28",
+    "#c7cac2",
+    "#4c574d"
+   ]
+  },
+  {
+   "start_ms": 64533,
+   "end_ms": 69333,
+   "dur_ms": 4800,
+   "motion": 3.86,
+   "luma": 78.8,
+   "sat": 212.3,
+   "palette": [
+    "#042e42",
+    "#22515e",
+    "#988162"
+   ]
+  },
+  {
+   "start_ms": 69333,
+   "end_ms": 70933,
+   "dur_ms": 1600,
+   "motion": 5.97,
+   "luma": 161.0,
+   "sat": 92.2,
+   "palette": [
+    "#aec2d5",
+    "#998268",
+    "#3d3f2a"
+   ]
+  },
+  {
+   "start_ms": 70933,
+   "end_ms": 72633,
+   "dur_ms": 1700,
+   "motion": 5.81,
+   "luma": 141.7,
+   "sat": 96.5,
+   "palette": [
+    "#4f5e98",
+    "#ab9484",
+    "#463832"
+   ]
+  },
+  {
+   "start_ms": 72633,
+   "end_ms": 75500,
+   "dur_ms": 2867,
+   "motion": 3.94,
+   "luma": 35.6,
+   "sat": 222.2,
+   "palette": [
+    "#000810",
+    "#031725",
+    "#7f8275"
+   ]
+  },
+  {
+   "start_ms": 75500,
+   "end_ms": 75800,
+   "dur_ms": 300,
+   "motion": 1.22,
+   "luma": 40.4,
+   "sat": 211.6,
+   "palette": [
+    "#081927",
+    "#724435",
+    "#bfc6cd"
+   ]
+  },
+  {
+   "start_ms": 75800,
+   "end_ms": 79467,
+   "dur_ms": 3667,
+   "motion": 5.89,
+   "luma": 88.1,
+   "sat": 200.9,
+   "palette": [
+    "#0a3748",
+    "#3f6565",
+    "#e3e9f2"
+   ]
+  },
+  {
+   "start_ms": 79467,
+   "end_ms": 85600,
+   "dur_ms": 6133,
+   "motion": 0.92,
+   "luma": 42.2,
+   "sat": 224.8,
+   "palette": [
+    "#01111a",
+    "#293b4f",
+    "#8dac8e"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "pan",
+   "start_ms": 0,
+   "end_ms": 33,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.16
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 33,
+   "end_ms": 267,
+   "total_zoom": 1.06,
+   "peak_zoom_rate_pct_per_frame": 1.35
+  },
+  {
+   "type": "pan",
+   "start_ms": 267,
+   "end_ms": 967,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "hold",
+   "start_ms": 967,
+   "end_ms": 1633,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.12
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 1633,
+   "end_ms": 3167,
+   "total_zoom": 8.09,
+   "peak_zoom_rate_pct_per_frame": 18.7
+  },
+  {
+   "type": "hold",
+   "start_ms": 3167,
+   "end_ms": 5833,
+   "total_zoom": 1.13,
+   "peak_zoom_rate_pct_per_frame": 0.13
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 5833,
+   "end_ms": 8167,
+   "total_zoom": 59.77,
+   "peak_zoom_rate_pct_per_frame": 42.93
+  },
+  {
+   "type": "hold",
+   "start_ms": 8167,
+   "end_ms": 12200,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 12200,
+   "end_ms": 12567,
+   "total_zoom": 0.81,
+   "peak_zoom_rate_pct_per_frame": 3.05
+  },
+  {
+   "type": "hold",
+   "start_ms": 12567,
+   "end_ms": 15633,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 15633,
+   "end_ms": 15933,
+   "total_zoom": 1.26,
+   "peak_zoom_rate_pct_per_frame": 4.32
+  },
+  {
+   "type": "hold",
+   "start_ms": 15933,
+   "end_ms": 16400,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.02
+  },
+  {
+   "type": "pan",
+   "start_ms": 16400,
+   "end_ms": 16867,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "hold",
+   "start_ms": 16867,
+   "end_ms": 18567,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.08
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 18567,
+   "end_ms": 18933,
+   "total_zoom": 1.49,
+   "peak_zoom_rate_pct_per_frame": 7.92
+  },
+  {
+   "type": "hold",
+   "start_ms": 18933,
+   "end_ms": 20000,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 20000,
+   "end_ms": 20300,
+   "total_zoom": 0.78,
+   "peak_zoom_rate_pct_per_frame": 4.68
+  },
+  {
+   "type": "hold",
+   "start_ms": 20300,
+   "end_ms": 22933,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 22933,
+   "end_ms": 24033,
+   "total_zoom": 0.08,
+   "peak_zoom_rate_pct_per_frame": 26.12
+  },
+  {
+   "type": "hold",
+   "start_ms": 24033,
+   "end_ms": 24433,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 24433,
+   "end_ms": 25500,
+   "total_zoom": 1.62,
+   "peak_zoom_rate_pct_per_frame": 5.54
+  },
+  {
+   "type": "hold",
+   "start_ms": 25500,
+   "end_ms": 27133,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.06
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 27133,
+   "end_ms": 27900,
+   "total_zoom": 0.74,
+   "peak_zoom_rate_pct_per_frame": 4.8
+  },
+  {
+   "type": "hold",
+   "start_ms": 27900,
+   "end_ms": 29100,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.06
+  },
+  {
+   "type": "pan",
+   "start_ms": 29100,
+   "end_ms": 29533,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 29533,
+   "end_ms": 31167,
+   "total_zoom": 4.99,
+   "peak_zoom_rate_pct_per_frame": 0.68
+  },
+  {
+   "type": "hold",
+   "start_ms": 31167,
+   "end_ms": 31667,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 31667,
+   "end_ms": 32100,
+   "total_zoom": 1.32,
+   "peak_zoom_rate_pct_per_frame": 3.57
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 32100,
+   "end_ms": 33733,
+   "total_zoom": 0.3,
+   "peak_zoom_rate_pct_per_frame": 5.36
+  },
+  {
+   "type": "hold",
+   "start_ms": 33733,
+   "end_ms": 34067,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 34067,
+   "end_ms": 34600,
+   "total_zoom": 0.55,
+   "peak_zoom_rate_pct_per_frame": 7.76
+  },
+  {
+   "type": "hold",
+   "start_ms": 34600,
+   "end_ms": 36100,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 36100,
+   "end_ms": 37000,
+   "total_zoom": 0.85,
+   "peak_zoom_rate_pct_per_frame": 0.93
+  },
+  {
+   "type": "hold",
+   "start_ms": 37000,
+   "end_ms": 37667,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.09
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 37667,
+   "end_ms": 38100,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 1.05
+  },
+  {
+   "type": "hold",
+   "start_ms": 38100,
+   "end_ms": 38533,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 38533,
+   "end_ms": 39067,
+   "total_zoom": 1.53,
+   "peak_zoom_rate_pct_per_frame": 5.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 39067,
+   "end_ms": 40833,
+   "total_zoom": 0.96,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "pan",
+   "start_ms": 40833,
+   "end_ms": 41500,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.15
+  },
+  {
+   "type": "hold",
+   "start_ms": 41500,
+   "end_ms": 42167,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.4
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 42167,
+   "end_ms": 42633,
+   "total_zoom": 0.47,
+   "peak_zoom_rate_pct_per_frame": 11.46
+  },
+  {
+   "type": "hold",
+   "start_ms": 42633,
+   "end_ms": 43467,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.23
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 43467,
+   "end_ms": 43933,
+   "total_zoom": 1.19,
+   "peak_zoom_rate_pct_per_frame": 2.49
+  },
+  {
+   "type": "hold",
+   "start_ms": 43933,
+   "end_ms": 44933,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.23
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 44933,
+   "end_ms": 46233,
+   "total_zoom": 0.12,
+   "peak_zoom_rate_pct_per_frame": 22.41
+  },
+  {
+   "type": "hold",
+   "start_ms": 46233,
+   "end_ms": 47033,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.4
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 47033,
+   "end_ms": 47600,
+   "total_zoom": 1.42,
+   "peak_zoom_rate_pct_per_frame": 3.92
+  },
+  {
+   "type": "hold",
+   "start_ms": 47600,
+   "end_ms": 48233,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 48233,
+   "end_ms": 49333,
+   "total_zoom": 0.38,
+   "peak_zoom_rate_pct_per_frame": 6.43
+  },
+  {
+   "type": "pan",
+   "start_ms": 49333,
+   "end_ms": 49900,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "hold",
+   "start_ms": 49900,
+   "end_ms": 50300,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 50300,
+   "end_ms": 52667,
+   "total_zoom": 0.02,
+   "peak_zoom_rate_pct_per_frame": 20.2
+  },
+  {
+   "type": "hold",
+   "start_ms": 52667,
+   "end_ms": 52967,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.2
+  },
+  {
+   "type": "pan",
+   "start_ms": 52967,
+   "end_ms": 53333,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 53333,
+   "end_ms": 53967,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.14
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 53967,
+   "end_ms": 54833,
+   "total_zoom": 10.97,
+   "peak_zoom_rate_pct_per_frame": 26.51
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 54833,
+   "end_ms": 55200,
+   "total_zoom": 0.86,
+   "peak_zoom_rate_pct_per_frame": 2.07
+  },
+  {
+   "type": "pan",
+   "start_ms": 55200,
+   "end_ms": 55533,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "hold",
+   "start_ms": 55533,
+   "end_ms": 56267,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 56267,
+   "end_ms": 56500,
+   "total_zoom": 0.82,
+   "peak_zoom_rate_pct_per_frame": 3.96
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 56500,
+   "end_ms": 56867,
+   "total_zoom": 1.08,
+   "peak_zoom_rate_pct_per_frame": 1.04
+  },
+  {
+   "type": "hold",
+   "start_ms": 56867,
+   "end_ms": 59000,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 59000,
+   "end_ms": 59400,
+   "total_zoom": 1.23,
+   "peak_zoom_rate_pct_per_frame": 4.37
+  },
+  {
+   "type": "pan",
+   "start_ms": 59400,
+   "end_ms": 59633,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 59633,
+   "end_ms": 60667,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 60667,
+   "end_ms": 60933,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.81
+  },
+  {
+   "type": "hold",
+   "start_ms": 60933,
+   "end_ms": 61600,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 61600,
+   "end_ms": 62600,
+   "total_zoom": 0.62,
+   "peak_zoom_rate_pct_per_frame": 4.34
+  },
+  {
+   "type": "hold",
+   "start_ms": 62600,
+   "end_ms": 62900,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "pan",
+   "start_ms": 62900,
+   "end_ms": 63267,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.17
+  },
+  {
+   "type": "hold",
+   "start_ms": 63267,
+   "end_ms": 64033,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 64033,
+   "end_ms": 64267,
+   "total_zoom": 0.96,
+   "peak_zoom_rate_pct_per_frame": 0.89
+  },
+  {
+   "type": "hold",
+   "start_ms": 64267,
+   "end_ms": 64700,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.21
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 64700,
+   "end_ms": 64967,
+   "total_zoom": 0.51,
+   "peak_zoom_rate_pct_per_frame": 13.76
+  },
+  {
+   "type": "hold",
+   "start_ms": 64967,
+   "end_ms": 66533,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.18
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 66533,
+   "end_ms": 67233,
+   "total_zoom": 1.66,
+   "peak_zoom_rate_pct_per_frame": 5.52
+  },
+  {
+   "type": "hold",
+   "start_ms": 67233,
+   "end_ms": 69267,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "pan",
+   "start_ms": 69267,
+   "end_ms": 69800,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 69800,
+   "end_ms": 72267,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.1
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 72267,
+   "end_ms": 74033,
+   "total_zoom": 0.08,
+   "peak_zoom_rate_pct_per_frame": 18.36
+  },
+  {
+   "type": "hold",
+   "start_ms": 74033,
+   "end_ms": 74400,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 74400,
+   "end_ms": 74767,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 1.61
+  },
+  {
+   "type": "hold",
+   "start_ms": 74767,
+   "end_ms": 75167,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.04
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 75167,
+   "end_ms": 77100,
+   "total_zoom": 0.14,
+   "peak_zoom_rate_pct_per_frame": 5.45
+  },
+  {
+   "type": "pan",
+   "start_ms": 77100,
+   "end_ms": 77667,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 77667,
+   "end_ms": 78800,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 78800,
+   "end_ms": 79833,
+   "total_zoom": 8.86,
+   "peak_zoom_rate_pct_per_frame": 27.56
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 79833,
+   "end_ms": 80700,
+   "total_zoom": 0.85,
+   "peak_zoom_rate_pct_per_frame": 1.43
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 80700,
+   "end_ms": 81267,
+   "total_zoom": 1.31,
+   "peak_zoom_rate_pct_per_frame": 3.04
+  },
+  {
+   "type": "hold",
+   "start_ms": 81267,
+   "end_ms": 82867,
+   "total_zoom": 1.06,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "pan",
+   "start_ms": 82867,
+   "end_ms": 83200,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 83200,
+   "end_ms": 83567,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.5
+  },
+  {
+   "type": "hold",
+   "start_ms": 83567,
+   "end_ms": 85600,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  }
+ ],
+ "popins": [
+  {
+   "f": 75,
+   "ms": 2500,
+   "strength": 3.5
+  },
+  {
+   "f": 199,
+   "ms": 6633,
+   "strength": 10.7
+  },
+  {
+   "f": 217,
+   "ms": 7233,
+   "strength": 35.5
+  },
+  {
+   "f": 474,
+   "ms": 15800,
+   "strength": 211.7
+  },
+  {
+   "f": 496,
+   "ms": 16533,
+   "strength": 3.7
+  },
+  {
+   "f": 559,
+   "ms": 18633,
+   "strength": 2209.3
+  },
+  {
+   "f": 566,
+   "ms": 18867,
+   "strength": 359.2
+  },
+  {
+   "f": 601,
+   "ms": 20033,
+   "strength": 82.2
+  },
+  {
+   "f": 630,
+   "ms": 21000,
+   "strength": 198.7
+  },
+  {
+   "f": 700,
+   "ms": 23333,
+   "strength": 185.1
+  },
+  {
+   "f": 749,
+   "ms": 24967,
+   "strength": 7.1
+  },
+  {
+   "f": 808,
+   "ms": 26933,
+   "strength": 42.8
+  },
+  {
+   "f": 816,
+   "ms": 27200,
+   "strength": 37.1
+  },
+  {
+   "f": 829,
+   "ms": 27633,
+   "strength": 4.0
+  },
+  {
+   "f": 874,
+   "ms": 29133,
+   "strength": 55.8
+  },
+  {
+   "f": 881,
+   "ms": 29367,
+   "strength": 25.5
+  },
+  {
+   "f": 1057,
+   "ms": 35233,
+   "strength": 4.1
+  },
+  {
+   "f": 1087,
+   "ms": 36233,
+   "strength": 29.6
+  },
+  {
+   "f": 1233,
+   "ms": 41100,
+   "strength": 32.4
+  },
+  {
+   "f": 1270,
+   "ms": 42333,
+   "strength": 13.1
+  },
+  {
+   "f": 1302,
+   "ms": 43400,
+   "strength": 6.4
+  },
+  {
+   "f": 1309,
+   "ms": 43633,
+   "strength": 6.1
+  },
+  {
+   "f": 1360,
+   "ms": 45333,
+   "strength": 723.5
+  },
+  {
+   "f": 1632,
+   "ms": 54400,
+   "strength": 3.8
+  },
+  {
+   "f": 1768,
+   "ms": 58933,
+   "strength": 21.6
+  },
+  {
+   "f": 1939,
+   "ms": 64633,
+   "strength": 5.1
+  },
+  {
+   "f": 1947,
+   "ms": 64900,
+   "strength": 4.7
+  },
+  {
+   "f": 2079,
+   "ms": 69300,
+   "strength": 7.3
+  },
+  {
+   "f": 2128,
+   "ms": 70933,
+   "strength": 47.5
+  },
+  {
+   "f": 2179,
+   "ms": 72633,
+   "strength": 16.7
+  },
+  {
+   "f": 2382,
+   "ms": 79400,
+   "strength": 4.0
+  }
+ ],
+ "sfx_hits_ms": [
+  70,
+  1180,
+  3820,
+  4420,
+  4770,
+  6710,
+  8460,
+  9320,
+  9870,
+  12330,
+  13250,
+  14630,
+  15470,
+  16790,
+  17480,
+  19830,
+  20010,
+  20990,
+  21820,
+  22920,
+  24460,
+  26850,
+  27470,
+  28870,
+  33000,
+  33290,
+  35060,
+  36160,
+  37750,
+  39550,
+  39780,
+  40750,
+  41530,
+  43770,
+  43990,
+  44390,
+  44990,
+  46680,
+  46830,
+  48300,
+  49840,
+  56350,
+  56370,
+  57170,
+  58170,
+  60220,
+  61540,
+  62650,
+  63190,
+  65930,
+  66440,
+  67930,
+  69020,
+  70870,
+  71910,
+  74340,
+  78740,
+  80570,
+  81460,
+  82440
+ ],
+ "silence_gaps_ms": [
+  [
+   11670,
+   12250
+  ],
+  [
+   15990,
+   16580
+  ]
+ ],
+ "loudness_db_per_500ms": [
+  -7.2,
+  -10.9,
+  -11.1,
+  -8.9,
+  -13.4,
+  -6.4,
+  -16.0,
+  -15.5,
+  -22.1,
+  -11.0,
+  -7.1,
+  -14.5,
+  -13.2,
+  -13.7,
+  -15.3,
+  -29.3,
+  -17.4,
+  -8.9,
+  -14.3,
+  -28.0,
+  -6.5,
+  -15.8,
+  -8.4,
+  -50.1,
+  -44.0,
+  -4.6,
+  -18.0,
+  -4.6,
+  -34.2,
+  -14.6,
+  -15.4,
+  -10.6,
+  -72.1,
+  -19.4,
+  -17.4,
+  -7.3,
+  -23.4,
+  -15.6,
+  -8.3,
+  -16.0,
+  -10.0,
+  -14.6,
+  -28.3,
+  -20.1,
+  -8.2,
+  -28.5,
+  -8.2,
+  -8.3,
+  -15.5,
+  -6.9,
+  -8.5,
+  -11.0,
+  -14.4,
+  -16.7,
+  -13.8,
+  -9.2,
+  -9.2,
+  -18.5,
+  -7.9,
+  -11.3,
+  -14.8,
+  -7.8,
+  -15.4,
+  -17.6,
+  -10.7,
+  -10.4,
+  -8.8,
+  -11.3,
+  -11.8,
+  -20.4,
+  -7.1,
+  -20.0,
+  -16.0,
+  -8.4,
+  -9.8,
+  -14.5,
+  -8.3,
+  -9.9,
+  -17.5,
+  -9.7,
+  -11.7,
+  -14.6,
+  -9.4,
+  -9.4,
+  -9.2,
+  -8.5,
+  -14.0,
+  -10.6,
+  -9.4,
+  -19.3,
+  -6.6,
+  -9.3,
+  -9.2,
+  -12.8,
+  -10.2,
+  -14.6,
+  -11.7,
+  -11.2,
+  -13.4,
+  -18.4,
+  -8.3,
+  -9.7,
+  -10.4,
+  -7.8,
+  -8.7,
+  -12.6,
+  -8.8,
+  -16.1,
+  -20.1,
+  -5.7,
+  -8.7,
+  -17.6,
+  -20.3,
+  -25.2,
+  -9.0,
+  -28.5,
+  -10.0,
+  -5.8,
+  -10.6,
+  -14.1,
+  -14.9,
+  -9.3,
+  -20.6,
+  -9.3,
+  -8.6,
+  -10.8,
+  -9.5,
+  -10.4,
+  -9.4,
+  -9.0,
+  -10.8,
+  -15.5,
+  -10.0,
+  -9.9,
+  -12.3,
+  -24.4,
+  -8.7,
+  -23.7,
+  -7.3,
+  -9.2,
+  -9.1,
+  -10.4,
+  -12.9,
+  -17.2,
+  -6.5,
+  -9.4,
+  -13.2,
+  -8.3,
+  -20.7,
+  -19.3,
+  -15.6,
+  -9.5,
+  -8.8,
+  -11.9,
+  -7.4,
+  -10.4,
+  -14.0,
+  -14.3,
+  -8.9,
+  -10.4,
+  -19.1,
+  -8.9,
+  -10.7,
+  -6.8,
+  -18.4,
+  -8.8,
+  -8.2,
+  -20.3,
+  -7.9,
+  -10.3,
+  -26.1,
+  -29.8
+ ]
+}

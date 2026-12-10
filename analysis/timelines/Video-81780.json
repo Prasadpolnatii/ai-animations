@@ -1,0 +1,2912 @@
+{
+ "meta": {
+  "name": "Video-81780",
+  "duration_s": 85.43,
+  "language": "en",
+  "words": 277,
+  "wpm": 194.5,
+  "speech_ratio": 0.78,
+  "first_word_ms": 0,
+  "pauses_300ms": 34,
+  "hook_0_3s": "If you look in the middle of nowhere, and zoom in closer,",
+  "ending_last_6s": "their families have been intermarrying for generations. So let's just not give them any dragons.",
+  "questions": 3,
+  "hard_cuts": 12,
+  "cuts_per_min": 8.4,
+  "camera_moves_per_min": 68.8,
+  "camera_share": {
+   "zoom_in": 0.14,
+   "zoom_out": 0.17,
+   "pan": 0.07,
+   "hold": 0.61
+  },
+  "hook_zoom_0_3s": 1.01,
+  "popins": 22,
+  "popins_per_min": 15.5,
+  "popins_on_sfx": 0.14,
+  "visual_events": 130,
+  "visual_event_gap_ms_median": 367,
+  "visual_event_gap_ms_p90": 1473,
+  "visual_events_on_word_150ms": 0.85,
+  "audio": {
+   "tempo": 125.0,
+   "onsets_per_s": 4.55,
+   "sfx_hits": 65,
+   "silence_gaps": 0,
+   "loud_first3s_db": -13.5,
+   "loud_mean_db": -12.4,
+   "centroid_hz": 1697
+  },
+  "visual": {
+   "luma_mean": 96.7,
+   "sat_mean": 124.8,
+   "motion_mean": 3.44,
+   "motion_first3s": 5.58,
+   "caption_band_mean": 0.073
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.75,
+   "cuts_on_beat_70ms": 0.25,
+   "cuts_on_hit_100ms": 0.08
+  }
+ },
+ "words": [
+  {
+   "w": "If",
+   "s": 0,
+   "e": 300
+  },
+  {
+   "w": "you",
+   "s": 300,
+   "e": 400
+  },
+  {
+   "w": "look",
+   "s": 400,
+   "e": 580
+  },
+  {
+   "w": "in",
+   "s": 580,
+   "e": 720
+  },
+  {
+   "w": "the",
+   "s": 720,
+   "e": 800
+  },
+  {
+   "w": "middle",
+   "s": 800,
+   "e": 980
+  },
+  {
+   "w": "of",
+   "s": 980,
+   "e": 1160
+  },
+  {
+   "w": "nowhere,",
+   "s": 1160,
+   "e": 1480
+  },
+  {
+   "w": "and",
+   "s": 2020,
+   "e": 2140
+  },
+  {
+   "w": "zoom",
+   "s": 2140,
+   "e": 2360
+  },
+  {
+   "w": "in",
+   "s": 2360,
+   "e": 2500
+  },
+  {
+   "w": "closer,",
+   "s": 2500,
+   "e": 2880
+  },
+  {
+   "w": "you'll",
+   "s": 3420,
+   "e": 3760
+  },
+  {
+   "w": "find",
+   "s": 3760,
+   "e": 3940
+  },
+  {
+   "w": "Tristan",
+   "s": 3940,
+   "e": 4360
+  },
+  {
+   "w": "de",
+   "s": 4360,
+   "e": 4580
+  },
+  {
+   "w": "Cunia.",
+   "s": 4580,
+   "e": 4920
+  },
+  {
+   "w": "Just",
+   "s": 5420,
+   "e": 5620
+  },
+  {
+   "w": "over",
+   "s": 5620,
+   "e": 5840
+  },
+  {
+   "w": "200",
+   "s": 5840,
+   "e": 6080
+  },
+  {
+   "w": "people",
+   "s": 6080,
+   "e": 6440
+  },
+  {
+   "w": "live",
+   "s": 6440,
+   "e": 6620
+  },
+  {
+   "w": "there,",
+   "s": 6620,
+   "e": 6820
+  },
+  {
+   "w": "and",
+   "s": 7120,
+   "e": 7200
+  },
+  {
+   "w": "their",
+   "s": 7200,
+   "e": 7300
+  },
+  {
+   "w": "nearest",
+   "s": 7300,
+   "e": 7640
+  },
+  {
+   "w": "neighbors",
+   "s": 7640,
+   "e": 7960
+  },
+  {
+   "w": "are",
+   "s": 7960,
+   "e": 8260
+  },
+  {
+   "w": "almost",
+   "s": 8260,
+   "e": 8480
+  },
+  {
+   "w": "two",
+   "s": 8480,
+   "e": 8800
+  },
+  {
+   "w": "and",
+   "s": 8800,
+   "e": 8940
+  },
+  {
+   "w": "a",
+   "s": 8940,
+   "e": 8980
+  },
+  {
+   "w": "half",
+   "s": 8980,
+   "e": 9160
+  },
+  {
+   "w": "thousand",
+   "s": 9160,
+   "e": 9860
+  },
+  {
+   "w": "kilometers",
+   "s": 9860,
+   "e": 10400
+  },
+  {
+   "w": "away.",
+   "s": 10400,
+   "e": 10740
+  },
+  {
+   "w": "That",
+   "s": 11100,
+   "e": 11220
+  },
+  {
+   "w": "means",
+   "s": 11220,
+   "e": 11380
+  },
+  {
+   "w": "they're",
+   "s": 11380,
+   "e": 11640
+  },
+  {
+   "w": "alone",
+   "s": 11640,
+   "e": 11900
+  },
+  {
+   "w": "in",
+   "s": 11900,
+   "e": 12080
+  },
+  {
+   "w": "an",
+   "s": 12080,
+   "e": 12200
+  },
+  {
+   "w": "area",
+   "s": 12200,
+   "e": 12440
+  },
+  {
+   "w": "almost",
+   "s": 12440,
+   "e": 12780
+  },
+  {
+   "w": "twice",
+   "s": 12780,
+   "e": 13280
+  },
+  {
+   "w": "the",
+   "s": 13280,
+   "e": 13600
+  },
+  {
+   "w": "size",
+   "s": 13600,
+   "e": 13820
+  },
+  {
+   "w": "of",
+   "s": 13820,
+   "e": 14000
+  },
+  {
+   "w": "Europe.",
+   "s": 14000,
+   "e": 14240
+  },
+  {
+   "w": "So",
+   "s": 14760,
+   "e": 14960
+  },
+  {
+   "w": "how",
+   "s": 14960,
+   "e": 15380
+  },
+  {
+   "w": "did",
+   "s": 15380,
+   "e": 15460
+  },
+  {
+   "w": "people",
+   "s": 15460,
+   "e": 15680
+  },
+  {
+   "w": "even",
+   "s": 15680,
+   "e": 16000
+  },
+  {
+   "w": "end",
+   "s": 16000,
+   "e": 16200
+  },
+  {
+   "w": "up",
+   "s": 16200,
+   "e": 16420
+  },
+  {
+   "w": "here?",
+   "s": 16420,
+   "e": 16580
+  },
+  {
+   "w": "Well,",
+   "s": 17100,
+   "e": 17320
+  },
+  {
+   "w": "it",
+   "s": 17660,
+   "e": 17780
+  },
+  {
+   "w": "all",
+   "s": 17780,
+   "e": 18020
+  },
+  {
+   "w": "started",
+   "s": 18020,
+   "e": 18400
+  },
+  {
+   "w": "with",
+   "s": 18400,
+   "e": 18780
+  },
+  {
+   "w": "Napoleon.",
+   "s": 18780,
+   "e": 19100
+  },
+  {
+   "w": "In",
+   "s": 19680,
+   "e": 19920
+  },
+  {
+   "w": "1815,",
+   "s": 19920,
+   "e": 20680
+  },
+  {
+   "w": "Napoleon",
+   "s": 20880,
+   "e": 20980
+  },
+  {
+   "w": "lost",
+   "s": 20980,
+   "e": 21420
+  },
+  {
+   "w": "the",
+   "s": 21420,
+   "e": 21640
+  },
+  {
+   "w": "Battle",
+   "s": 21640,
+   "e": 21820
+  },
+  {
+   "w": "of",
+   "s": 21820,
+   "e": 22000
+  },
+  {
+   "w": "Waterloo,",
+   "s": 22000,
+   "e": 22360
+  },
+  {
+   "w": "and",
+   "s": 22680,
+   "e": 22760
+  },
+  {
+   "w": "the",
+   "s": 22760,
+   "e": 22840
+  },
+  {
+   "w": "British",
+   "s": 22840,
+   "e": 23020
+  },
+  {
+   "w": "exiled",
+   "s": 23020,
+   "e": 23500
+  },
+  {
+   "w": "him",
+   "s": 23500,
+   "e": 23700
+  },
+  {
+   "w": "to",
+   "s": 23700,
+   "e": 23920
+  },
+  {
+   "w": "St.",
+   "s": 23920,
+   "e": 24080
+  },
+  {
+   "w": "Helena.",
+   "s": 24180,
+   "e": 24380
+  },
+  {
+   "w": "The",
+   "s": 24800,
+   "e": 24920
+  },
+  {
+   "w": "following",
+   "s": 24920,
+   "e": 25200
+  },
+  {
+   "w": "year,",
+   "s": 25200,
+   "e": 25480
+  },
+  {
+   "w": "they",
+   "s": 25600,
+   "e": 25680
+  },
+  {
+   "w": "stationed",
+   "s": 25680,
+   "e": 25960
+  },
+  {
+   "w": "at",
+   "s": 25960,
+   "e": 26100
+  },
+  {
+   "w": "Garrison",
+   "s": 26100,
+   "e": 26460
+  },
+  {
+   "w": "on",
+   "s": 26460,
+   "e": 26740
+  },
+  {
+   "w": "Tristan",
+   "s": 26740,
+   "e": 27020
+  },
+  {
+   "w": "de",
+   "s": 27020,
+   "e": 27160
+  },
+  {
+   "w": "Cunia,",
+   "s": 27160,
+   "e": 27540
+  },
+  {
+   "w": "fearing",
+   "s": 27540,
+   "e": 28040
+  },
+  {
+   "w": "that",
+   "s": 28040,
+   "e": 28180
+  },
+  {
+   "w": "his",
+   "s": 28180,
+   "e": 28300
+  },
+  {
+   "w": "supporters",
+   "s": 28300,
+   "e": 28620
+  },
+  {
+   "w": "might",
+   "s": 28620,
+   "e": 28920
+  },
+  {
+   "w": "use",
+   "s": 28920,
+   "e": 29160
+  },
+  {
+   "w": "the",
+   "s": 29160,
+   "e": 29320
+  },
+  {
+   "w": "island",
+   "s": 29320,
+   "e": 29560
+  },
+  {
+   "w": "as",
+   "s": 29560,
+   "e": 29820
+  },
+  {
+   "w": "a",
+   "s": 29820,
+   "e": 29920
+  },
+  {
+   "w": "base",
+   "s": 29920,
+   "e": 30040
+  },
+  {
+   "w": "to",
+   "s": 30040,
+   "e": 30340
+  },
+  {
+   "w": "rescue",
+   "s": 30340,
+   "e": 30660
+  },
+  {
+   "w": "him.",
+   "s": 30660,
+   "e": 30980
+  },
+  {
+   "w": "About",
+   "s": 31260,
+   "e": 31420
+  },
+  {
+   "w": "a",
+   "s": 31420,
+   "e": 31520
+  },
+  {
+   "w": "year",
+   "s": 31520,
+   "e": 31680
+  },
+  {
+   "w": "later,",
+   "s": 31680,
+   "e": 32000
+  },
+  {
+   "w": "the",
+   "s": 32160,
+   "e": 32200
+  },
+  {
+   "w": "British",
+   "s": 32200,
+   "e": 32360
+  },
+  {
+   "w": "pulled",
+   "s": 32360,
+   "e": 32620
+  },
+  {
+   "w": "their",
+   "s": 32620,
+   "e": 32800
+  },
+  {
+   "w": "troops",
+   "s": 32800,
+   "e": 33020
+  },
+  {
+   "w": "out,",
+   "s": 33020,
+   "e": 33320
+  },
+  {
+   "w": "but",
+   "s": 33520,
+   "e": 33660
+  },
+  {
+   "w": "a",
+   "s": 33660,
+   "e": 33760
+  },
+  {
+   "w": "few",
+   "s": 33760,
+   "e": 33960
+  },
+  {
+   "w": "people",
+   "s": 33960,
+   "e": 34260
+  },
+  {
+   "w": "decided",
+   "s": 34260,
+   "e": 34560
+  },
+  {
+   "w": "to",
+   "s": 34560,
+   "e": 34800
+  },
+  {
+   "w": "stay.",
+   "s": 34800,
+   "e": 35100
+  },
+  {
+   "w": "A",
+   "s": 35520,
+   "e": 35600
+  },
+  {
+   "w": "Scottish",
+   "s": 35600,
+   "e": 35860
+  },
+  {
+   "w": "corporal,",
+   "s": 35860,
+   "e": 36360
+  },
+  {
+   "w": "his",
+   "s": 36600,
+   "e": 36780
+  },
+  {
+   "w": "wife,",
+   "s": 36780,
+   "e": 37060
+  },
+  {
+   "w": "their",
+   "s": 37420,
+   "e": 37480
+  },
+  {
+   "w": "two",
+   "s": 37480,
+   "e": 37680
+  },
+  {
+   "w": "children,",
+   "s": 37680,
+   "e": 38040
+  },
+  {
+   "w": "and",
+   "s": 38360,
+   "e": 38440
+  },
+  {
+   "w": "two",
+   "s": 38440,
+   "e": 38740
+  },
+  {
+   "w": "stone",
+   "s": 38740,
+   "e": 39120
+  },
+  {
+   "w": "masons.",
+   "s": 39120,
+   "e": 39400
+  },
+  {
+   "w": "Over",
+   "s": 39920,
+   "e": 40100
+  },
+  {
+   "w": "time,",
+   "s": 40100,
+   "e": 40360
+  },
+  {
+   "w": "the",
+   "s": 40520,
+   "e": 40580
+  },
+  {
+   "w": "couple",
+   "s": 40580,
+   "e": 40780
+  },
+  {
+   "w": "had",
+   "s": 40780,
+   "e": 40940
+  },
+  {
+   "w": "more",
+   "s": 40940,
+   "e": 41140
+  },
+  {
+   "w": "children,",
+   "s": 41140,
+   "e": 41500
+  },
+  {
+   "w": "and",
+   "s": 41840,
+   "e": 41920
+  },
+  {
+   "w": "a",
+   "s": 41920,
+   "e": 42020
+  },
+  {
+   "w": "few",
+   "s": 42020,
+   "e": 42120
+  },
+  {
+   "w": "sailors",
+   "s": 42120,
+   "e": 42440
+  },
+  {
+   "w": "joined",
+   "s": 42440,
+   "e": 42680
+  },
+  {
+   "w": "the",
+   "s": 42680,
+   "e": 42840
+  },
+  {
+   "w": "community.",
+   "s": 42840,
+   "e": 43200
+  },
+  {
+   "w": "But",
+   "s": 43660,
+   "e": 43960
+  },
+  {
+   "w": "there",
+   "s": 43960,
+   "e": 44340
+  },
+  {
+   "w": "was",
+   "s": 44340,
+   "e": 44560
+  },
+  {
+   "w": "one",
+   "s": 44560,
+   "e": 44960
+  },
+  {
+   "w": "problem.",
+   "s": 44960,
+   "e": 45340
+  },
+  {
+   "w": "Five",
+   "s": 45800,
+   "e": 46120
+  },
+  {
+   "w": "bachelors",
+   "s": 46120,
+   "e": 46640
+  },
+  {
+   "w": "and",
+   "s": 46640,
+   "e": 46980
+  },
+  {
+   "w": "just",
+   "s": 46980,
+   "e": 47160
+  },
+  {
+   "w": "one",
+   "s": 47160,
+   "e": 47600
+  },
+  {
+   "w": "married",
+   "s": 47600,
+   "e": 47960
+  },
+  {
+   "w": "woman.",
+   "s": 47960,
+   "e": 48300
+  },
+  {
+   "w": "So",
+   "s": 48660,
+   "e": 48820
+  },
+  {
+   "w": "the",
+   "s": 48820,
+   "e": 48920
+  },
+  {
+   "w": "men",
+   "s": 48920,
+   "e": 49080
+  },
+  {
+   "w": "approached",
+   "s": 49080,
+   "e": 49380
+  },
+  {
+   "w": "the",
+   "s": 49380,
+   "e": 49580
+  },
+  {
+   "w": "captain",
+   "s": 49580,
+   "e": 49780
+  },
+  {
+   "w": "of",
+   "s": 49780,
+   "e": 50020
+  },
+  {
+   "w": "a",
+   "s": 50020,
+   "e": 50080
+  },
+  {
+   "w": "passing",
+   "s": 50080,
+   "e": 50380
+  },
+  {
+   "w": "merchant",
+   "s": 50380,
+   "e": 50660
+  },
+  {
+   "w": "ship.",
+   "s": 50660,
+   "e": 51080
+  },
+  {
+   "w": "Captain,",
+   "s": 51420,
+   "e": 51660
+  },
+  {
+   "w": "you",
+   "s": 51880,
+   "e": 51960
+  },
+  {
+   "w": "see,",
+   "s": 51960,
+   "e": 52080
+  },
+  {
+   "w": "it's",
+   "s": 52240,
+   "e": 52400
+  },
+  {
+   "w": "mostly",
+   "s": 52400,
+   "e": 52760
+  },
+  {
+   "w": "men",
+   "s": 52760,
+   "e": 52980
+  },
+  {
+   "w": "here,",
+   "s": 52980,
+   "e": 53240
+  },
+  {
+   "w": "so",
+   "s": 53380,
+   "e": 53460
+  },
+  {
+   "w": "could",
+   "s": 53460,
+   "e": 53720
+  },
+  {
+   "w": "you?",
+   "s": 53720,
+   "e": 53960
+  },
+  {
+   "w": "Oh,",
+   "s": 54260,
+   "e": 54580
+  },
+  {
+   "w": "sure.",
+   "s": 54700,
+   "e": 55080
+  },
+  {
+   "w": "I",
+   "s": 55800,
+   "e": 56040
+  },
+  {
+   "w": "could",
+   "s": 56040,
+   "e": 56140
+  },
+  {
+   "w": "stay",
+   "s": 56140,
+   "e": 56360
+  },
+  {
+   "w": "for",
+   "s": 56360,
+   "e": 56540
+  },
+  {
+   "w": "a",
+   "s": 56540,
+   "e": 56660
+  },
+  {
+   "w": "few",
+   "s": 56660,
+   "e": 56780
+  },
+  {
+   "w": "nights.",
+   "s": 56780,
+   "e": 57060
+  },
+  {
+   "w": "What?",
+   "s": 57760,
+   "e": 58000
+  },
+  {
+   "w": "I",
+   "s": 58320,
+   "e": 58560
+  },
+  {
+   "w": "meant",
+   "s": 58560,
+   "e": 58680
+  },
+  {
+   "w": "bring",
+   "s": 58680,
+   "e": 58900
+  },
+  {
+   "w": "us",
+   "s": 58900,
+   "e": 59060
+  },
+  {
+   "w": "some",
+   "s": 59060,
+   "e": 59220
+  },
+  {
+   "w": "women.",
+   "s": 59220,
+   "e": 59500
+  },
+  {
+   "w": "And",
+   "s": 60100,
+   "e": 60260
+  },
+  {
+   "w": "the",
+   "s": 60260,
+   "e": 60360
+  },
+  {
+   "w": "captain",
+   "s": 60360,
+   "e": 60620
+  },
+  {
+   "w": "did.",
+   "s": 60620,
+   "e": 60920
+  },
+  {
+   "w": "He",
+   "s": 61280,
+   "e": 61360
+  },
+  {
+   "w": "sailed",
+   "s": 61360,
+   "e": 61640
+  },
+  {
+   "w": "to",
+   "s": 61640,
+   "e": 61740
+  },
+  {
+   "w": "St.",
+   "s": 61740,
+   "e": 61860
+  },
+  {
+   "w": "Helena,",
+   "s": 62000,
+   "e": 62200
+  },
+  {
+   "w": "found",
+   "s": 62580,
+   "e": 62700
+  },
+  {
+   "w": "five",
+   "s": 62700,
+   "e": 63060
+  },
+  {
+   "w": "women",
+   "s": 63060,
+   "e": 63380
+  },
+  {
+   "w": "willing",
+   "s": 63380,
+   "e": 63600
+  },
+  {
+   "w": "to",
+   "s": 63600,
+   "e": 63780
+  },
+  {
+   "w": "move,",
+   "s": 63780,
+   "e": 64000
+  },
+  {
+   "w": "and",
+   "s": 64340,
+   "e": 64420
+  },
+  {
+   "w": "brought",
+   "s": 64420,
+   "e": 64660
+  },
+  {
+   "w": "them",
+   "s": 64660,
+   "e": 64860
+  },
+  {
+   "w": "to",
+   "s": 64860,
+   "e": 65000
+  },
+  {
+   "w": "Tristan",
+   "s": 65000,
+   "e": 65320
+  },
+  {
+   "w": "de",
+   "s": 65320,
+   "e": 65480
+  },
+  {
+   "w": "Cunia.",
+   "s": 65480,
+   "e": 65800
+  },
+  {
+   "w": "According",
+   "s": 66120,
+   "e": 66300
+  },
+  {
+   "w": "to",
+   "s": 66300,
+   "e": 66480
+  },
+  {
+   "w": "legend,",
+   "s": 66480,
+   "e": 66720
+  },
+  {
+   "w": "he",
+   "s": 67020,
+   "e": 67060
+  },
+  {
+   "w": "received",
+   "s": 67060,
+   "e": 67380
+  },
+  {
+   "w": "a",
+   "s": 67380,
+   "e": 67540
+  },
+  {
+   "w": "sack",
+   "s": 67540,
+   "e": 67820
+  },
+  {
+   "w": "of",
+   "s": 67820,
+   "e": 68040
+  },
+  {
+   "w": "potatoes",
+   "s": 68040,
+   "e": 68380
+  },
+  {
+   "w": "for",
+   "s": 68380,
+   "e": 68740
+  },
+  {
+   "w": "each",
+   "s": 68740,
+   "e": 68960
+  },
+  {
+   "w": "woman.",
+   "s": 68960,
+   "e": 69300
+  },
+  {
+   "w": "From",
+   "s": 69660,
+   "e": 69780
+  },
+  {
+   "w": "that",
+   "s": 69780,
+   "e": 69940
+  },
+  {
+   "w": "point",
+   "s": 69940,
+   "e": 70120
+  },
+  {
+   "w": "on,",
+   "s": 70120,
+   "e": 70360
+  },
+  {
+   "w": "the",
+   "s": 70500,
+   "e": 70540
+  },
+  {
+   "w": "population",
+   "s": 70540,
+   "e": 70900
+  },
+  {
+   "w": "began",
+   "s": 70900,
+   "e": 71280
+  },
+  {
+   "w": "to",
+   "s": 71280,
+   "e": 71440
+  },
+  {
+   "w": "grow,",
+   "s": 71440,
+   "e": 71640
+  },
+  {
+   "w": "and",
+   "s": 71960,
+   "e": 72040
+  },
+  {
+   "w": "a",
+   "s": 72040,
+   "e": 72120
+  },
+  {
+   "w": "few",
+   "s": 72120,
+   "e": 72300
+  },
+  {
+   "w": "more",
+   "s": 72300,
+   "e": 72500
+  },
+  {
+   "w": "sailors",
+   "s": 72500,
+   "e": 72780
+  },
+  {
+   "w": "and",
+   "s": 72780,
+   "e": 73060
+  },
+  {
+   "w": "shipwreck",
+   "s": 73060,
+   "e": 73420
+  },
+  {
+   "w": "survivors",
+   "s": 73420,
+   "e": 73920
+  },
+  {
+   "w": "joined",
+   "s": 73920,
+   "e": 74260
+  },
+  {
+   "w": "the",
+   "s": 74260,
+   "e": 74420
+  },
+  {
+   "w": "community.",
+   "s": 74420,
+   "e": 74800
+  },
+  {
+   "w": "Today,",
+   "s": 75160,
+   "e": 75400
+  },
+  {
+   "w": "97",
+   "s": 75640,
+   "e": 76280
+  },
+  {
+   "w": "%",
+   "s": 76280,
+   "e": 76600
+  },
+  {
+   "w": "of",
+   "s": 76600,
+   "e": 76760
+  },
+  {
+   "w": "islanders",
+   "s": 76760,
+   "e": 77280
+  },
+  {
+   "w": "have",
+   "s": 77280,
+   "e": 77480
+  },
+  {
+   "w": "one",
+   "s": 77480,
+   "e": 77760
+  },
+  {
+   "w": "of",
+   "s": 77760,
+   "e": 77860
+  },
+  {
+   "w": "just",
+   "s": 77860,
+   "e": 78020
+  },
+  {
+   "w": "seven",
+   "s": 78020,
+   "e": 78580
+  },
+  {
+   "w": "surnames,",
+   "s": 78580,
+   "e": 79140
+  },
+  {
+   "w": "and",
+   "s": 79300,
+   "e": 79540
+  },
+  {
+   "w": "their",
+   "s": 79540,
+   "e": 79640
+  },
+  {
+   "w": "families",
+   "s": 79640,
+   "e": 80040
+  },
+  {
+   "w": "have",
+   "s": 80040,
+   "e": 80260
+  },
+  {
+   "w": "been",
+   "s": 80260,
+   "e": 80400
+  },
+  {
+   "w": "intermarrying",
+   "s": 80400,
+   "e": 80940
+  },
+  {
+   "w": "for",
+   "s": 80940,
+   "e": 81240
+  },
+  {
+   "w": "generations.",
+   "s": 81240,
+   "e": 81780
+  },
+  {
+   "w": "So",
+   "s": 82360,
+   "e": 82600
+  },
+  {
+   "w": "let's",
+   "s": 82600,
+   "e": 82860
+  },
+  {
+   "w": "just",
+   "s": 82860,
+   "e": 82960
+  },
+  {
+   "w": "not",
+   "s": 82960,
+   "e": 83180
+  },
+  {
+   "w": "give",
+   "s": 83180,
+   "e": 83340
+  },
+  {
+   "w": "them",
+   "s": 83340,
+   "e": 83520
+  },
+  {
+   "w": "any",
+   "s": 83520,
+   "e": 83720
+  },
+  {
+   "w": "dragons.",
+   "s": 83720,
+   "e": 84020
+  }
+ ],
+ "pauses_ms": [
+  [
+   1480,
+   2020
+  ],
+  [
+   2880,
+   3420
+  ],
+  [
+   4920,
+   5420
+  ],
+  [
+   6820,
+   7120
+  ],
+  [
+   10740,
+   11100
+  ],
+  [
+   14240,
+   14760
+  ],
+  [
+   16580,
+   17100
+  ],
+  [
+   17320,
+   17660
+  ],
+  [
+   19100,
+   19680
+  ],
+  [
+   22360,
+   22680
+  ],
+  [
+   24380,
+   24800
+  ],
+  [
+   35100,
+   35520
+  ],
+  [
+   37060,
+   37420
+  ],
+  [
+   38040,
+   38360
+  ],
+  [
+   39400,
+   39920
+  ],
+  [
+   41500,
+   41840
+  ],
+  [
+   43200,
+   43660
+  ],
+  [
+   45340,
+   45800
+  ],
+  [
+   48300,
+   48660
+  ],
+  [
+   51080,
+   51420
+  ],
+  [
+   53960,
+   54260
+  ],
+  [
+   55080,
+   55800
+  ],
+  [
+   57060,
+   57760
+  ],
+  [
+   58000,
+   58320
+  ],
+  [
+   59500,
+   60100
+  ],
+  [
+   60920,
+   61280
+  ],
+  [
+   62200,
+   62580
+  ],
+  [
+   64000,
+   64340
+  ],
+  [
+   65800,
+   66120
+  ],
+  [
+   66720,
+   67020
+  ],
+  [
+   69300,
+   69660
+  ],
+  [
+   71640,
+   71960
+  ],
+  [
+   74800,
+   75160
+  ],
+  [
+   81780,
+   82360
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 4920,
+   "text": "If you look in the middle of nowhere, and zoom in closer, you'll find Tristan de Cunia."
+  },
+  {
+   "s": 5420,
+   "e": 9160,
+   "text": "Just over 200 people live there, and their nearest neighbors are almost two and a half"
+  },
+  {
+   "s": 9160,
+   "e": 14240,
+   "text": "thousand kilometers away. That means they're alone in an area almost twice the size of Europe."
+  },
+  {
+   "s": 14760,
+   "e": 19100,
+   "text": "So how did people even end up here? Well, it all started with Napoleon."
+  },
+  {
+   "s": 19680,
+   "e": 24380,
+   "text": "In 1815, Napoleon lost the Battle of Waterloo, and the British exiled him to St. Helena."
+  },
+  {
+   "s": 24800,
+   "e": 27540,
+   "text": "The following year, they stationed at Garrison on Tristan de Cunia,"
+  },
+  {
+   "s": 27540,
+   "e": 30980,
+   "text": "fearing that his supporters might use the island as a base to rescue him."
+  },
+  {
+   "s": 31260,
+   "e": 35100,
+   "text": "About a year later, the British pulled their troops out, but a few people decided to stay."
+  },
+  {
+   "s": 35520,
+   "e": 39400,
+   "text": "A Scottish corporal, his wife, their two children, and two stone masons."
+  },
+  {
+   "s": 39920,
+   "e": 43200,
+   "text": "Over time, the couple had more children, and a few sailors joined the community."
+  },
+  {
+   "s": 43660,
+   "e": 48300,
+   "text": "But there was one problem. Five bachelors and just one married woman."
+  },
+  {
+   "s": 48660,
+   "e": 51080,
+   "text": "So the men approached the captain of a passing merchant ship."
+  },
+  {
+   "s": 51420,
+   "e": 53960,
+   "text": "Captain, you see, it's mostly men here, so could you?"
+  },
+  {
+   "s": 54260,
+   "e": 57060,
+   "text": "Oh, sure. I could stay for a few nights."
+  },
+  {
+   "s": 57780,
+   "e": 59500,
+   "text": "What? I meant bring us some women."
+  },
+  {
+   "s": 60100,
+   "e": 60920,
+   "text": "And the captain did."
+  },
+  {
+   "s": 61280,
+   "e": 64000,
+   "text": "He sailed to St. Helena, found five women willing to move,"
+  },
+  {
+   "s": 64340,
+   "e": 65800,
+   "text": "and brought them to Tristan de Cunia."
+  },
+  {
+   "s": 66120,
+   "e": 69300,
+   "text": "According to legend, he received a sack of potatoes for each woman."
+  },
+  {
+   "s": 69660,
+   "e": 71640,
+   "text": "From that point on, the population began to grow,"
+  },
+  {
+   "s": 71960,
+   "e": 74800,
+   "text": "and a few more sailors and shipwreck survivors joined the community."
+  },
+  {
+   "s": 75160,
+   "e": 79140,
+   "text": "Today, 97% of islanders have one of just seven surnames,"
+  },
+  {
+   "s": 79300,
+   "e": 81780,
+   "text": "and their families have been intermarrying for generations."
+  },
+  {
+   "s": 82360,
+   "e": 84020,
+   "text": "So let's just not give them any dragons."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 3300,
+   "dur_ms": 3300,
+   "motion": 5.82,
+   "luma": 99.0,
+   "sat": 108.4,
+   "palette": [
+    "#19282b",
+    "#585b5d",
+    "#e0e3e5"
+   ]
+  },
+  {
+   "start_ms": 3300,
+   "end_ms": 3633,
+   "dur_ms": 333,
+   "motion": 3.11,
+   "luma": 72.9,
+   "sat": 105.4,
+   "palette": [
+    "#32434f",
+    "#1d2e3b",
+    "#ced6dd"
+   ]
+  },
+  {
+   "start_ms": 3633,
+   "end_ms": 3800,
+   "dur_ms": 167,
+   "motion": 4.13,
+   "luma": 61.6,
+   "sat": 123.5,
+   "palette": [
+    "#182936",
+    "#313e4a",
+    "#b3c1c9"
+   ]
+  },
+  {
+   "start_ms": 3800,
+   "end_ms": 8133,
+   "dur_ms": 4333,
+   "motion": 1.26,
+   "luma": 44.2,
+   "sat": 194.5,
+   "palette": [
+    "#081926",
+    "#eaeced",
+    "#f2e50e"
+   ]
+  },
+  {
+   "start_ms": 8133,
+   "end_ms": 8467,
+   "dur_ms": 333,
+   "motion": 3.71,
+   "luma": 61.3,
+   "sat": 132.3,
+   "palette": [
+    "#1f303d",
+    "#2d3e4a",
+    "#a9af9f"
+   ]
+  },
+  {
+   "start_ms": 8467,
+   "end_ms": 34800,
+   "dur_ms": 26333,
+   "motion": 4.78,
+   "luma": 118.3,
+   "sat": 116.0,
+   "palette": [
+    "#567474",
+    "#9a8a6b",
+    "#80342a"
+   ]
+  },
+  {
+   "start_ms": 34800,
+   "end_ms": 60167,
+   "dur_ms": 25367,
+   "motion": 2.74,
+   "luma": 126.3,
+   "sat": 50.2,
+   "palette": [
+    "#574841",
+    "#918f96",
+    "#d1c4be"
+   ]
+  },
+  {
+   "start_ms": 60167,
+   "end_ms": 60533,
+   "dur_ms": 367,
+   "motion": 10.63,
+   "luma": 40.8,
+   "sat": 198.9,
+   "palette": [
+    "#081927",
+    "#454a39",
+    "#b9c4cf"
+   ]
+  },
+  {
+   "start_ms": 60533,
+   "end_ms": 60667,
+   "dur_ms": 133,
+   "motion": 1.36,
+   "luma": 46.1,
+   "sat": 191.0,
+   "palette": [
+    "#0b1f2c",
+    "#bec9d4",
+    "#545c59"
+   ]
+  },
+  {
+   "start_ms": 60667,
+   "end_ms": 67400,
+   "dur_ms": 6733,
+   "motion": 4.52,
+   "luma": 76.6,
+   "sat": 223.2,
+   "palette": [
+    "#05293d",
+    "#7c5a4a",
+    "#dbd7d3"
+   ]
+  },
+  {
+   "start_ms": 67400,
+   "end_ms": 67567,
+   "dur_ms": 167,
+   "motion": 4.13,
+   "luma": 49.3,
+   "sat": 193.3,
+   "palette": [
+    "#0a1f2d",
+    "#38404b",
+    "#e9d0c0"
+   ]
+  },
+  {
+   "start_ms": 67567,
+   "end_ms": 83600,
+   "dur_ms": 16033,
+   "motion": 1.18,
+   "luma": 42.9,
+   "sat": 198.2,
+   "palette": [
+    "#091a27",
+    "#e2dbd4",
+    "#72645c"
+   ]
+  },
+  {
+   "start_ms": 83600,
+   "end_ms": 85433,
+   "dur_ms": 1833,
+   "motion": 8.91,
+   "luma": 71.7,
+   "sat": 121.3,
+   "palette": [
+    "#293a46",
+    "#0f2230",
+    "#817f75"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 367,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.02
+  },
+  {
+   "type": "pan",
+   "start_ms": 367,
+   "end_ms": 1367,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.1
+  },
+  {
+   "type": "hold",
+   "start_ms": 1367,
+   "end_ms": 3300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 3300,
+   "end_ms": 3533,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.94
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 3533,
+   "end_ms": 4700,
+   "total_zoom": 1.46,
+   "peak_zoom_rate_pct_per_frame": 3.1
+  },
+  {
+   "type": "hold",
+   "start_ms": 4700,
+   "end_ms": 5933,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 5933,
+   "end_ms": 6267,
+   "total_zoom": 0.9,
+   "peak_zoom_rate_pct_per_frame": 1.71
+  },
+  {
+   "type": "hold",
+   "start_ms": 6267,
+   "end_ms": 7700,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 7700,
+   "end_ms": 8367,
+   "total_zoom": 0.84,
+   "peak_zoom_rate_pct_per_frame": 1.13
+  },
+  {
+   "type": "hold",
+   "start_ms": 8367,
+   "end_ms": 8633,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 8633,
+   "end_ms": 9000,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.92
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 9000,
+   "end_ms": 10167,
+   "total_zoom": 0.65,
+   "peak_zoom_rate_pct_per_frame": 3.64
+  },
+  {
+   "type": "hold",
+   "start_ms": 10167,
+   "end_ms": 12633,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 12633,
+   "end_ms": 13733,
+   "total_zoom": 0.76,
+   "peak_zoom_rate_pct_per_frame": 1.26
+  },
+  {
+   "type": "hold",
+   "start_ms": 13733,
+   "end_ms": 15200,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 15200,
+   "end_ms": 15933,
+   "total_zoom": 1.21,
+   "peak_zoom_rate_pct_per_frame": 1.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 15933,
+   "end_ms": 18267,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 18267,
+   "end_ms": 18867,
+   "total_zoom": 0.65,
+   "peak_zoom_rate_pct_per_frame": 5.58
+  },
+  {
+   "type": "hold",
+   "start_ms": 18867,
+   "end_ms": 19500,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 19500,
+   "end_ms": 20467,
+   "total_zoom": 0.7,
+   "peak_zoom_rate_pct_per_frame": 5.47
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 20467,
+   "end_ms": 21333,
+   "total_zoom": 2.44,
+   "peak_zoom_rate_pct_per_frame": 7.46
+  },
+  {
+   "type": "hold",
+   "start_ms": 21333,
+   "end_ms": 23400,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 23400,
+   "end_ms": 23667,
+   "total_zoom": 1.57,
+   "peak_zoom_rate_pct_per_frame": 8.77
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 23667,
+   "end_ms": 24067,
+   "total_zoom": 0.42,
+   "peak_zoom_rate_pct_per_frame": 10.79
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 24067,
+   "end_ms": 24467,
+   "total_zoom": 1.05,
+   "peak_zoom_rate_pct_per_frame": 0.78
+  },
+  {
+   "type": "hold",
+   "start_ms": 24467,
+   "end_ms": 25667,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "pan",
+   "start_ms": 25667,
+   "end_ms": 25933,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 25933,
+   "end_ms": 26600,
+   "total_zoom": 1.14,
+   "peak_zoom_rate_pct_per_frame": 1.16
+  },
+  {
+   "type": "pan",
+   "start_ms": 26600,
+   "end_ms": 26833,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "hold",
+   "start_ms": 26833,
+   "end_ms": 28167,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 28167,
+   "end_ms": 28767,
+   "total_zoom": 0.83,
+   "peak_zoom_rate_pct_per_frame": 1.57
+  },
+  {
+   "type": "hold",
+   "start_ms": 28767,
+   "end_ms": 29633,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "pan",
+   "start_ms": 29633,
+   "end_ms": 30000,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 30000,
+   "end_ms": 30633,
+   "total_zoom": 1.33,
+   "peak_zoom_rate_pct_per_frame": 2.5
+  },
+  {
+   "type": "hold",
+   "start_ms": 30633,
+   "end_ms": 31633,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 31633,
+   "end_ms": 32600,
+   "total_zoom": 1.58,
+   "peak_zoom_rate_pct_per_frame": 3.64
+  },
+  {
+   "type": "hold",
+   "start_ms": 32600,
+   "end_ms": 32800,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "pan",
+   "start_ms": 32800,
+   "end_ms": 33467,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 33467,
+   "end_ms": 33767,
+   "total_zoom": 1.17,
+   "peak_zoom_rate_pct_per_frame": 2.77
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 33767,
+   "end_ms": 34200,
+   "total_zoom": 0.73,
+   "peak_zoom_rate_pct_per_frame": 4.21
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 34200,
+   "end_ms": 35133,
+   "total_zoom": 7.88,
+   "peak_zoom_rate_pct_per_frame": 29.5
+  },
+  {
+   "type": "hold",
+   "start_ms": 35133,
+   "end_ms": 35800,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "pan",
+   "start_ms": 35800,
+   "end_ms": 36033,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "hold",
+   "start_ms": 36033,
+   "end_ms": 36567,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.01
+  },
+  {
+   "type": "pan",
+   "start_ms": 36567,
+   "end_ms": 36933,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.21
+  },
+  {
+   "type": "hold",
+   "start_ms": 36933,
+   "end_ms": 37300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.17
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 37300,
+   "end_ms": 37667,
+   "total_zoom": 0.71,
+   "peak_zoom_rate_pct_per_frame": 6.14
+  },
+  {
+   "type": "hold",
+   "start_ms": 37667,
+   "end_ms": 38300,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "pan",
+   "start_ms": 38300,
+   "end_ms": 38700,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.07
+  },
+  {
+   "type": "hold",
+   "start_ms": 38700,
+   "end_ms": 40400,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 40400,
+   "end_ms": 40767,
+   "total_zoom": 0.82,
+   "peak_zoom_rate_pct_per_frame": 2.93
+  },
+  {
+   "type": "hold",
+   "start_ms": 40767,
+   "end_ms": 41933,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "pan",
+   "start_ms": 41933,
+   "end_ms": 42167,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.1
+  },
+  {
+   "type": "hold",
+   "start_ms": 42167,
+   "end_ms": 45667,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.13
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 45667,
+   "end_ms": 46133,
+   "total_zoom": 1.89,
+   "peak_zoom_rate_pct_per_frame": 10.22
+  },
+  {
+   "type": "hold",
+   "start_ms": 46133,
+   "end_ms": 47167,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.1
+  },
+  {
+   "type": "pan",
+   "start_ms": 47167,
+   "end_ms": 47600,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "hold",
+   "start_ms": 47600,
+   "end_ms": 49033,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.12
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 49033,
+   "end_ms": 49433,
+   "total_zoom": 0.54,
+   "peak_zoom_rate_pct_per_frame": 9.46
+  },
+  {
+   "type": "hold",
+   "start_ms": 49433,
+   "end_ms": 49633,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.03
+  },
+  {
+   "type": "pan",
+   "start_ms": 49633,
+   "end_ms": 49833,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.07
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 49833,
+   "end_ms": 50200,
+   "total_zoom": 1.3,
+   "peak_zoom_rate_pct_per_frame": 4.44
+  },
+  {
+   "type": "pan",
+   "start_ms": 50200,
+   "end_ms": 50733,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "hold",
+   "start_ms": 50733,
+   "end_ms": 55767,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.11
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 55767,
+   "end_ms": 56200,
+   "total_zoom": 2.11,
+   "peak_zoom_rate_pct_per_frame": 10.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 56200,
+   "end_ms": 57833,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 57833,
+   "end_ms": 58167,
+   "total_zoom": 0.54,
+   "peak_zoom_rate_pct_per_frame": 11.28
+  },
+  {
+   "type": "hold",
+   "start_ms": 58167,
+   "end_ms": 59733,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 59733,
+   "end_ms": 60567,
+   "total_zoom": 0.01,
+   "peak_zoom_rate_pct_per_frame": 78.51
+  },
+  {
+   "type": "hold",
+   "start_ms": 60567,
+   "end_ms": 60867,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.17
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 60867,
+   "end_ms": 61233,
+   "total_zoom": 1.15,
+   "peak_zoom_rate_pct_per_frame": 2.84
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 61233,
+   "end_ms": 62900,
+   "total_zoom": 0.45,
+   "peak_zoom_rate_pct_per_frame": 2.93
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 62900,
+   "end_ms": 63667,
+   "total_zoom": 1.16,
+   "peak_zoom_rate_pct_per_frame": 1.47
+  },
+  {
+   "type": "hold",
+   "start_ms": 63667,
+   "end_ms": 64300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.15
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 64300,
+   "end_ms": 64500,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 1.6
+  },
+  {
+   "type": "pan",
+   "start_ms": 64500,
+   "end_ms": 64867,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 64867,
+   "end_ms": 65233,
+   "total_zoom": 0.86,
+   "peak_zoom_rate_pct_per_frame": 3.13
+  },
+  {
+   "type": "hold",
+   "start_ms": 65233,
+   "end_ms": 66500,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 66500,
+   "end_ms": 67667,
+   "total_zoom": 3.96,
+   "peak_zoom_rate_pct_per_frame": 13.01
+  },
+  {
+   "type": "pan",
+   "start_ms": 67667,
+   "end_ms": 67933,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 67933,
+   "end_ms": 68633,
+   "total_zoom": 1.22,
+   "peak_zoom_rate_pct_per_frame": 1.52
+  },
+  {
+   "type": "hold",
+   "start_ms": 68633,
+   "end_ms": 70233,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 70233,
+   "end_ms": 70767,
+   "total_zoom": 0.85,
+   "peak_zoom_rate_pct_per_frame": 2.15
+  },
+  {
+   "type": "pan",
+   "start_ms": 70767,
+   "end_ms": 71233,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "hold",
+   "start_ms": 71233,
+   "end_ms": 72733,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 72733,
+   "end_ms": 73200,
+   "total_zoom": 0.88,
+   "peak_zoom_rate_pct_per_frame": 1.72
+  },
+  {
+   "type": "hold",
+   "start_ms": 73200,
+   "end_ms": 75533,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 75533,
+   "end_ms": 75833,
+   "total_zoom": 1.32,
+   "peak_zoom_rate_pct_per_frame": 5.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 75833,
+   "end_ms": 76233,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 76233,
+   "end_ms": 76533,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.48
+  },
+  {
+   "type": "hold",
+   "start_ms": 76533,
+   "end_ms": 77800,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 77800,
+   "end_ms": 78533,
+   "total_zoom": 0.93,
+   "peak_zoom_rate_pct_per_frame": 1.63
+  },
+  {
+   "type": "hold",
+   "start_ms": 78533,
+   "end_ms": 82500,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 82500,
+   "end_ms": 83267,
+   "total_zoom": 0.83,
+   "peak_zoom_rate_pct_per_frame": 1.0
+  },
+  {
+   "type": "hold",
+   "start_ms": 83267,
+   "end_ms": 83733,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 83733,
+   "end_ms": 84633,
+   "total_zoom": 0.55,
+   "peak_zoom_rate_pct_per_frame": 5.18
+  },
+  {
+   "type": "pan",
+   "start_ms": 84633,
+   "end_ms": 84900,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.21
+  },
+  {
+   "type": "hold",
+   "start_ms": 84900,
+   "end_ms": 85433,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.02
+  }
+ ],
+ "popins": [
+  {
+   "f": 63,
+   "ms": 2100,
+   "strength": 7.9
+  },
+  {
+   "f": 79,
+   "ms": 2633,
+   "strength": 3.9
+  },
+  {
+   "f": 463,
+   "ms": 15433,
+   "strength": 6.1
+  },
+  {
+   "f": 556,
+   "ms": 18533,
+   "strength": 9.4
+  },
+  {
+   "f": 599,
+   "ms": 19967,
+   "strength": 5.5
+  },
+  {
+   "f": 606,
+   "ms": 20200,
+   "strength": 5.3
+  },
+  {
+   "f": 704,
+   "ms": 23467,
+   "strength": 15.7
+  },
+  {
+   "f": 711,
+   "ms": 23700,
+   "strength": 7.7
+  },
+  {
+   "f": 1045,
+   "ms": 34833,
+   "strength": 9.1
+  },
+  {
+   "f": 1073,
+   "ms": 35767,
+   "strength": 4.8
+  },
+  {
+   "f": 1157,
+   "ms": 38567,
+   "strength": 37.9
+  },
+  {
+   "f": 1371,
+   "ms": 45700,
+   "strength": 170.8
+  },
+  {
+   "f": 1409,
+   "ms": 46967,
+   "strength": 59.9
+  },
+  {
+   "f": 1417,
+   "ms": 47233,
+   "strength": 77.3
+  },
+  {
+   "f": 1497,
+   "ms": 49900,
+   "strength": 4.2
+  },
+  {
+   "f": 1504,
+   "ms": 50133,
+   "strength": 5.1
+  },
+  {
+   "f": 1511,
+   "ms": 50367,
+   "strength": 4.6
+  },
+  {
+   "f": 1678,
+   "ms": 55933,
+   "strength": 362.6
+  },
+  {
+   "f": 1737,
+   "ms": 57900,
+   "strength": 195.9
+  },
+  {
+   "f": 1804,
+   "ms": 60133,
+   "strength": 38.7
+  },
+  {
+   "f": 2508,
+   "ms": 83600,
+   "strength": 4.7
+  },
+  {
+   "f": 2515,
+   "ms": 83833,
+   "strength": 7.9
+  }
+ ],
+ "sfx_hits_ms": [
+  230,
+  3680,
+  5340,
+  5550,
+  5590,
+  6750,
+  7180,
+  9510,
+  11170,
+  12980,
+  13580,
+  14840,
+  14920,
+  16290,
+  17250,
+  17720,
+  17910,
+  18250,
+  18690,
+  19640,
+  24910,
+  25660,
+  25840,
+  27170,
+  30000,
+  31290,
+  35040,
+  35570,
+  36700,
+  37340,
+  37450,
+  38550,
+  39010,
+  39990,
+  41900,
+  43860,
+  44280,
+  46920,
+  48820,
+  51500,
+  51950,
+  52290,
+  52600,
+  52940,
+  53680,
+  54270,
+  56310,
+  57980,
+  58510,
+  58850,
+  59160,
+  59380,
+  62630,
+  64820,
+  66120,
+  68130,
+  69740,
+  69760,
+  73380,
+  74160,
+  75230,
+  78840,
+  79820,
+  81370,
+  82570
+ ],
+ "silence_gaps_ms": [],
+ "loudness_db_per_500ms": [
+  -15.0,
+  -6.5,
+  -8.2,
+  -33.6,
+  -8.2,
+  -9.4,
+  -17.6,
+  -10.9,
+  -9.5,
+  -11.6,
+  -38.4,
+  -7.2,
+  -7.6,
+  -16.3,
+  -10.1,
+  -8.1,
+  -8.7,
+  -11.1,
+  -19.2,
+  -9.8,
+  -10.1,
+  -15.3,
+  -11.3,
+  -4.6,
+  -7.8,
+  -14.9,
+  -14.0,
+  -8.5,
+  -16.6,
+  -26.0,
+  -15.0,
+  -8.4,
+  -9.1,
+  -29.4,
+  -19.9,
+  -21.2,
+  -7.2,
+  -10.0,
+  -22.7,
+  -18.3,
+  -8.4,
+  -10.6,
+  -7.1,
+  -9.5,
+  -14.8,
+  -13.3,
+  -7.5,
+  -12.8,
+  -12.2,
+  -23.4,
+  -5.0,
+  -7.9,
+  -6.1,
+  -11.2,
+  -7.6,
+  -19.2,
+  -8.9,
+  -8.3,
+  -10.8,
+  -11.3,
+  -12.6,
+  -18.8,
+  -20.5,
+  -6.6,
+  -9.4,
+  -9.9,
+  -14.4,
+  -10.4,
+  -9.8,
+  -11.5,
+  -19.8,
+  -9.1,
+  -11.8,
+  -13.6,
+  -19.1,
+  -8.1,
+  -14.2,
+  -11.8,
+  -13.5,
+  -22.6,
+  -6.6,
+  -7.0,
+  -11.1,
+  -17.3,
+  -6.2,
+  -10.0,
+  -20.0,
+  -21.6,
+  -7.5,
+  -7.1,
+  -14.1,
+  -21.3,
+  -7.7,
+  -13.3,
+  -12.4,
+  -7.0,
+  -16.0,
+  -14.6,
+  -8.1,
+  -9.6,
+  -13.1,
+  -11.2,
+  -25.8,
+  -8.9,
+  -15.2,
+  -6.1,
+  -8.5,
+  -12.6,
+  -13.7,
+  -12.7,
+  -6.7,
+  -19.3,
+  -9.3,
+  -10.0,
+  -21.7,
+  -21.7,
+  -19.8,
+  -6.7,
+  -7.8,
+  -20.8,
+  -12.0,
+  -6.8,
+  -17.6,
+  -7.9,
+  -13.2,
+  -12.4,
+  -6.0,
+  -8.1,
+  -16.8,
+  -8.3,
+  -10.5,
+  -13.6,
+  -7.2,
+  -8.5,
+  -8.2,
+  -10.4,
+  -7.6,
+  -12.0,
+  -16.7,
+  -14.5,
+  -7.9,
+  -8.1,
+  -12.5,
+  -17.5,
+  -7.4,
+  -7.3,
+  -8.8,
+  -12.1,
+  -14.6,
+  -15.1,
+  -13.5,
+  -7.9,
+  -8.9,
+  -7.9,
+  -11.5,
+  -10.4,
+  -15.5,
+  -8.6,
+  -20.9,
+  -8.2,
+  -9.1,
+  -7.9,
+  -14.0,
+  -13.7,
+  -22.8,
+  -6.4,
+  -5.8,
+  -2.3,
+  -7.3,
+  -13.2,
+  -17.6
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "title": "The king who was terrified of a baby",
+ "chatterbox": {
+  "N": {
+   "exaggeration": 0.55,
+   "cfg": 0.5
+  },
+  "AUGUSTUS": {
+   "exaggeration": 0.65,
+   "cfg": 0.4,
+   "pitch": -2
+  }
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "This king executed three of his own sons.",
+   "gap": 150
+  },
+  {
+   "who": "N",
+   "text": "And he was terrified of a baby.",
+   "gap": 350
+  },
+  {
+   "who": "N",
+   "text": "Herod the Great. Rome's king of Judea.",
+   "gap": 250
+  },
+  {
+   "who": "N",
+   "text": "He killed his own wife. Then two sons. Then a third, five days before he died.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Even Caesar Augustus reportedly joked:",
+   "gap": 150
+  },
+  {
+   "who": "AUGUSTUS",
+   "text": "I'd rather be Herod's pig than his son.",
+   "gap": 250
+  },
+  {
+   "who": "N",
+   "text": "Herod didn't eat pork.",
+   "gap": 400
+  },
+  {
+   "who": "N",
+   "text": "Then wise men arrive, asking: where is the one born king of the Jews?",
+   "gap": 250
+  },
+  {
+   "who": "N",
+   "text": "His scholars point to one town.",
+   "gap": 200
+  },
+  {
+   "who": "N",
+   "text": "Bethlehem.",
+   "gap": 250
+  },
+  {
+   "who": "N",
+   "text": "Five kilometers from his fortress.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "He sends soldiers to Bethlehem, targeting every boy two years and under.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "But Joseph had already left.",
+   "gap": 150
+  },
+  {
+   "who": "N",
+   "text": "By night.",
+   "gap": 100
+  },
+  {
+   "who": "N",
+   "text": "For Egypt.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Herod died soon after.",
+   "gap": 400
+  },
+  {
+   "who": "N",
+   "text": "He built a mountain so the world would never forget his name.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Today, most people know it for one reason.",
+   "gap": 400
+  },
+  {
+   "who": "N",
+   "text": "A baby born five kilometers away.",
+   "gap": 100
+  }
+ ]
+}

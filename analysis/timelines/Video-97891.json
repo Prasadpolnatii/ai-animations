@@ -1,0 +1,2510 @@
+{
+ "meta": {
+  "name": "Video-97891",
+  "duration_s": 80.77,
+  "language": "en",
+  "words": 225,
+  "wpm": 167.1,
+  "speech_ratio": 0.7,
+  "first_word_ms": 0,
+  "pauses_300ms": 43,
+  "hook_0_3s": "Why does one of the smallest countries in Europe, Denmark,",
+  "ending_last_6s": "So basically, everyone left, and I'm still stuck with you? Yep. Nuh.",
+  "questions": 6,
+  "hard_cuts": 10,
+  "cuts_per_min": 7.4,
+  "camera_moves_per_min": 56.5,
+  "camera_share": {
+   "zoom_in": 0.18,
+   "zoom_out": 0.18,
+   "pan": 0.07,
+   "hold": 0.57
+  },
+  "hook_zoom_0_3s": 4.32,
+  "popins": 12,
+  "popins_per_min": 8.9,
+  "popins_on_sfx": 0.25,
+  "visual_events": 94,
+  "visual_event_gap_ms_median": 667,
+  "visual_event_gap_ms_p90": 1620,
+  "visual_events_on_word_150ms": 0.63,
+  "audio": {
+   "tempo": 120.0,
+   "onsets_per_s": 2.59,
+   "sfx_hits": 58,
+   "silence_gaps": 8,
+   "loud_first3s_db": -12.2,
+   "loud_mean_db": -14.4,
+   "centroid_hz": 1572
+  },
+  "visual": {
+   "luma_mean": 155.0,
+   "sat_mean": 104.3,
+   "motion_mean": 4.13,
+   "motion_first3s": 8.74,
+   "caption_band_mean": 0.11
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.2,
+   "cuts_on_beat_70ms": 0.2,
+   "cuts_on_hit_100ms": 0.2
+  }
+ },
+ "words": [
+  {
+   "w": "Why",
+   "s": 0,
+   "e": 260
+  },
+  {
+   "w": "does",
+   "s": 260,
+   "e": 420
+  },
+  {
+   "w": "one",
+   "s": 420,
+   "e": 620
+  },
+  {
+   "w": "of",
+   "s": 620,
+   "e": 720
+  },
+  {
+   "w": "the",
+   "s": 720,
+   "e": 860
+  },
+  {
+   "w": "smallest",
+   "s": 860,
+   "e": 1320
+  },
+  {
+   "w": "countries",
+   "s": 1320,
+   "e": 1680
+  },
+  {
+   "w": "in",
+   "s": 1680,
+   "e": 1880
+  },
+  {
+   "w": "Europe,",
+   "s": 1880,
+   "e": 2140
+  },
+  {
+   "w": "Denmark,",
+   "s": 2560,
+   "e": 2780
+  },
+  {
+   "w": "own",
+   "s": 3320,
+   "e": 3440
+  },
+  {
+   "w": "the",
+   "s": 3440,
+   "e": 3640
+  },
+  {
+   "w": "largest",
+   "s": 3640,
+   "e": 4060
+  },
+  {
+   "w": "island",
+   "s": 4060,
+   "e": 4480
+  },
+  {
+   "w": "on",
+   "s": 4480,
+   "e": 4700
+  },
+  {
+   "w": "Earth?",
+   "s": 4700,
+   "e": 4920
+  },
+  {
+   "w": "Yeah,",
+   "s": 5600,
+   "e": 5860
+  },
+  {
+   "w": "I'm",
+   "s": 6160,
+   "e": 6340
+  },
+  {
+   "w": "kind",
+   "s": 6340,
+   "e": 6460
+  },
+  {
+   "w": "of",
+   "s": 6460,
+   "e": 6560
+  },
+  {
+   "w": "wondering",
+   "s": 6560,
+   "e": 6780
+  },
+  {
+   "w": "that,",
+   "s": 6780,
+   "e": 7060
+  },
+  {
+   "w": "too.",
+   "s": 7180,
+   "e": 7280
+  },
+  {
+   "w": "It",
+   "s": 7980,
+   "e": 8100
+  },
+  {
+   "w": "all",
+   "s": 8100,
+   "e": 8280
+  },
+  {
+   "w": "started",
+   "s": 8280,
+   "e": 8600
+  },
+  {
+   "w": "with",
+   "s": 8600,
+   "e": 8840
+  },
+  {
+   "w": "the",
+   "s": 8840,
+   "e": 8940
+  },
+  {
+   "w": "Vikings.",
+   "s": 8940,
+   "e": 9160
+  },
+  {
+   "w": "Actually,",
+   "s": 9800,
+   "e": 10060
+  },
+  {
+   "w": "there",
+   "s": 10260,
+   "e": 10440
+  },
+  {
+   "w": "were",
+   "s": 10440,
+   "e": 10540
+  },
+  {
+   "w": "already",
+   "s": 10540,
+   "e": 10800
+  },
+  {
+   "w": "people",
+   "s": 10800,
+   "e": 11060
+  },
+  {
+   "w": "living",
+   "s": 11060,
+   "e": 11260
+  },
+  {
+   "w": "on",
+   "s": 11260,
+   "e": 11440
+  },
+  {
+   "w": "the",
+   "s": 11440,
+   "e": 11540
+  },
+  {
+   "w": "island.",
+   "s": 11540,
+   "e": 11780
+  },
+  {
+   "w": "They",
+   "s": 12180,
+   "e": 12380
+  },
+  {
+   "w": "came",
+   "s": 12380,
+   "e": 12580
+  },
+  {
+   "w": "from",
+   "s": 12580,
+   "e": 12740
+  },
+  {
+   "w": "what",
+   "s": 12740,
+   "e": 12860
+  },
+  {
+   "w": "is",
+   "s": 12860,
+   "e": 12980
+  },
+  {
+   "w": "now",
+   "s": 12980,
+   "e": 13120
+  },
+  {
+   "w": "Canada",
+   "s": 13120,
+   "e": 13440
+  },
+  {
+   "w": "and",
+   "s": 13440,
+   "e": 13840
+  },
+  {
+   "w": "mostly",
+   "s": 13840,
+   "e": 14140
+  },
+  {
+   "w": "settled",
+   "s": 14140,
+   "e": 14400
+  },
+  {
+   "w": "in",
+   "s": 14400,
+   "e": 14580
+  },
+  {
+   "w": "the",
+   "s": 14580,
+   "e": 14660
+  },
+  {
+   "w": "North,",
+   "s": 14660,
+   "e": 14920
+  },
+  {
+   "w": "while",
+   "s": 15180,
+   "e": 15260
+  },
+  {
+   "w": "the",
+   "s": 15260,
+   "e": 15360
+  },
+  {
+   "w": "Vikings",
+   "s": 15360,
+   "e": 15640
+  },
+  {
+   "w": "landed",
+   "s": 15640,
+   "e": 15960
+  },
+  {
+   "w": "on",
+   "s": 15960,
+   "e": 16120
+  },
+  {
+   "w": "the",
+   "s": 16120,
+   "e": 16240
+  },
+  {
+   "w": "southwestern",
+   "s": 16240,
+   "e": 16800
+  },
+  {
+   "w": "coast.",
+   "s": 16800,
+   "e": 17040
+  },
+  {
+   "w": "Wow,",
+   "s": 18060,
+   "e": 18580
+  },
+  {
+   "w": "this",
+   "s": 18860,
+   "e": 18980
+  },
+  {
+   "w": "place",
+   "s": 18980,
+   "e": 19220
+  },
+  {
+   "w": "is",
+   "s": 19220,
+   "e": 19480
+  },
+  {
+   "w": "freezing!",
+   "s": 19480,
+   "e": 20040
+  },
+  {
+   "w": "Let's",
+   "s": 20700,
+   "e": 20900
+  },
+  {
+   "w": "call",
+   "s": 20900,
+   "e": 21040
+  },
+  {
+   "w": "it",
+   "s": 21040,
+   "e": 21140
+  },
+  {
+   "w": "Greenland.",
+   "s": 21140,
+   "e": 21500
+  },
+  {
+   "w": "Why?",
+   "s": 22240,
+   "e": 22540
+  },
+  {
+   "w": "Marketing?",
+   "s": 23320,
+   "e": 23840
+  },
+  {
+   "w": "And",
+   "s": 24540,
+   "e": 24860
+  },
+  {
+   "w": "somehow,",
+   "s": 24860,
+   "e": 25240
+  },
+  {
+   "w": "it",
+   "s": 25600,
+   "e": 25680
+  },
+  {
+   "w": "actually",
+   "s": 25680,
+   "e": 26040
+  },
+  {
+   "w": "worked.",
+   "s": 26040,
+   "e": 26400
+  },
+  {
+   "w": "New",
+   "s": 26840,
+   "e": 26960
+  },
+  {
+   "w": "settlers",
+   "s": 26960,
+   "e": 27260
+  },
+  {
+   "w": "started",
+   "s": 27260,
+   "e": 27620
+  },
+  {
+   "w": "arriving",
+   "s": 27620,
+   "e": 27900
+  },
+  {
+   "w": "on",
+   "s": 27900,
+   "e": 28140
+  },
+  {
+   "w": "the",
+   "s": 28140,
+   "e": 28240
+  },
+  {
+   "w": "island.",
+   "s": 28240,
+   "e": 28500
+  },
+  {
+   "w": "Wait,",
+   "s": 29100,
+   "e": 29380
+  },
+  {
+   "w": "did",
+   "s": 29760,
+   "e": 29880
+  },
+  {
+   "w": "I",
+   "s": 29880,
+   "e": 29980
+  },
+  {
+   "w": "just",
+   "s": 29980,
+   "e": 30120
+  },
+  {
+   "w": "get",
+   "s": 30120,
+   "e": 30280
+  },
+  {
+   "w": "scammed?",
+   "s": 30280,
+   "e": 30740
+  },
+  {
+   "w": "Later,",
+   "s": 31360,
+   "e": 31520
+  },
+  {
+   "w": "the",
+   "s": 31860,
+   "e": 31940
+  },
+  {
+   "w": "settlements",
+   "s": 31940,
+   "e": 32200
+  },
+  {
+   "w": "in",
+   "s": 32200,
+   "e": 32420
+  },
+  {
+   "w": "Greenland",
+   "s": 32420,
+   "e": 32700
+  },
+  {
+   "w": "began",
+   "s": 32700,
+   "e": 33020
+  },
+  {
+   "w": "recognizing",
+   "s": 33020,
+   "e": 33600
+  },
+  {
+   "w": "Norway's",
+   "s": 33600,
+   "e": 34140
+  },
+  {
+   "w": "authority,",
+   "s": 34140,
+   "e": 34480
+  },
+  {
+   "w": "and",
+   "s": 34780,
+   "e": 34840
+  },
+  {
+   "w": "in",
+   "s": 34840,
+   "e": 34940
+  },
+  {
+   "w": "the",
+   "s": 34940,
+   "e": 35040
+  },
+  {
+   "w": "13th",
+   "s": 35040,
+   "e": 35440
+  },
+  {
+   "w": "century,",
+   "s": 35440,
+   "e": 35740
+  },
+  {
+   "w": "Greenland",
+   "s": 36120,
+   "e": 36320
+  },
+  {
+   "w": "officially",
+   "s": 36320,
+   "e": 36700
+  },
+  {
+   "w": "became",
+   "s": 36700,
+   "e": 37020
+  },
+  {
+   "w": "part",
+   "s": 37020,
+   "e": 37280
+  },
+  {
+   "w": "of",
+   "s": 37280,
+   "e": 37460
+  },
+  {
+   "w": "the",
+   "s": 37460,
+   "e": 37540
+  },
+  {
+   "w": "Norwegian",
+   "s": 37540,
+   "e": 37860
+  },
+  {
+   "w": "crown.",
+   "s": 37860,
+   "e": 38240
+  },
+  {
+   "w": "By",
+   "s": 38640,
+   "e": 38720
+  },
+  {
+   "w": "the",
+   "s": 38720,
+   "e": 38820
+  },
+  {
+   "w": "late",
+   "s": 38820,
+   "e": 38940
+  },
+  {
+   "w": "14th",
+   "s": 38940,
+   "e": 39400
+  },
+  {
+   "w": "century,",
+   "s": 39400,
+   "e": 39740
+  },
+  {
+   "w": "Denmark,",
+   "s": 40040,
+   "e": 40160
+  },
+  {
+   "w": "Norway,",
+   "s": 40500,
+   "e": 40700
+  },
+  {
+   "w": "and",
+   "s": 40940,
+   "e": 40960
+  },
+  {
+   "w": "Sweden",
+   "s": 40960,
+   "e": 41240
+  },
+  {
+   "w": "had",
+   "s": 41240,
+   "e": 41540
+  },
+  {
+   "w": "united",
+   "s": 41540,
+   "e": 41800
+  },
+  {
+   "w": "under",
+   "s": 41800,
+   "e": 42100
+  },
+  {
+   "w": "one",
+   "s": 42100,
+   "e": 42380
+  },
+  {
+   "w": "crown,",
+   "s": 42380,
+   "e": 42680
+  },
+  {
+   "w": "and",
+   "s": 43000,
+   "e": 43100
+  },
+  {
+   "w": "over",
+   "s": 43100,
+   "e": 43260
+  },
+  {
+   "w": "time,",
+   "s": 43260,
+   "e": 43560
+  },
+  {
+   "w": "Denmark",
+   "s": 43860,
+   "e": 44020
+  },
+  {
+   "w": "became",
+   "s": 44020,
+   "e": 44400
+  },
+  {
+   "w": "the",
+   "s": 44400,
+   "e": 44620
+  },
+  {
+   "w": "dominant",
+   "s": 44620,
+   "e": 44980
+  },
+  {
+   "w": "partner",
+   "s": 44980,
+   "e": 45260
+  },
+  {
+   "w": "in",
+   "s": 45260,
+   "e": 45520
+  },
+  {
+   "w": "the",
+   "s": 45520,
+   "e": 45600
+  },
+  {
+   "w": "Union,",
+   "s": 45600,
+   "e": 45860
+  },
+  {
+   "w": "because",
+   "s": 46100,
+   "e": 46300
+  },
+  {
+   "w": "most",
+   "s": 46300,
+   "e": 46600
+  },
+  {
+   "w": "of",
+   "s": 46600,
+   "e": 46780
+  },
+  {
+   "w": "the",
+   "s": 46780,
+   "e": 46860
+  },
+  {
+   "w": "power",
+   "s": 46860,
+   "e": 47100
+  },
+  {
+   "w": "was",
+   "s": 47100,
+   "e": 47260
+  },
+  {
+   "w": "concentrated",
+   "s": 47260,
+   "e": 47720
+  },
+  {
+   "w": "in",
+   "s": 47720,
+   "e": 48000
+  },
+  {
+   "w": "Copenhagen.",
+   "s": 48000,
+   "e": 48480
+  },
+  {
+   "w": "Sweden",
+   "s": 48940,
+   "e": 49280
+  },
+  {
+   "w": "didn't",
+   "s": 49280,
+   "e": 49700
+  },
+  {
+   "w": "exactly",
+   "s": 49700,
+   "e": 49940
+  },
+  {
+   "w": "love",
+   "s": 49940,
+   "e": 50300
+  },
+  {
+   "w": "that.",
+   "s": 50300,
+   "e": 50540
+  },
+  {
+   "w": "Nuh,",
+   "s": 51060,
+   "e": 51300
+  },
+  {
+   "w": "I'm",
+   "s": 51600,
+   "e": 51760
+  },
+  {
+   "w": "out.",
+   "s": 51760,
+   "e": 51900
+  },
+  {
+   "w": "And",
+   "s": 52520,
+   "e": 53080
+  },
+  {
+   "w": "after",
+   "s": 53080,
+   "e": 53340
+  },
+  {
+   "w": "the",
+   "s": 53340,
+   "e": 53480
+  },
+  {
+   "w": "Napoleonic",
+   "s": 53480,
+   "e": 53940
+  },
+  {
+   "w": "Wars,",
+   "s": 53940,
+   "e": 54240
+  },
+  {
+   "w": "the",
+   "s": 54560,
+   "e": 54640
+  },
+  {
+   "w": "union",
+   "s": 54640,
+   "e": 54840
+  },
+  {
+   "w": "between",
+   "s": 54840,
+   "e": 55140
+  },
+  {
+   "w": "Denmark",
+   "s": 55140,
+   "e": 55460
+  },
+  {
+   "w": "and",
+   "s": 55460,
+   "e": 55740
+  },
+  {
+   "w": "Norway",
+   "s": 55740,
+   "e": 56080
+  },
+  {
+   "w": "fell",
+   "s": 56080,
+   "e": 56360
+  },
+  {
+   "w": "apart.",
+   "s": 56360,
+   "e": 56580
+  },
+  {
+   "w": "So,",
+   "s": 56580,
+   "e": 57540
+  },
+  {
+   "w": "Greenland",
+   "s": 57960,
+   "e": 58460
+  },
+  {
+   "w": "is",
+   "s": 58460,
+   "e": 58600
+  },
+  {
+   "w": "coming",
+   "s": 58600,
+   "e": 58760
+  },
+  {
+   "w": "with",
+   "s": 58760,
+   "e": 58980
+  },
+  {
+   "w": "me,",
+   "s": 58980,
+   "e": 59160
+  },
+  {
+   "w": "right?",
+   "s": 59220,
+   "e": 59340
+  },
+  {
+   "w": "Actually,",
+   "s": 59940,
+   "e": 60460
+  },
+  {
+   "w": "no.",
+   "s": 60880,
+   "e": 61140
+  },
+  {
+   "w": "Norway",
+   "s": 61980,
+   "e": 61980
+  },
+  {
+   "w": "entered",
+   "s": 61980,
+   "e": 62300
+  },
+  {
+   "w": "a",
+   "s": 62300,
+   "e": 62460
+  },
+  {
+   "w": "new",
+   "s": 62460,
+   "e": 62660
+  },
+  {
+   "w": "union",
+   "s": 62660,
+   "e": 62940
+  },
+  {
+   "w": "with",
+   "s": 62940,
+   "e": 63140
+  },
+  {
+   "w": "Sweden,",
+   "s": 63140,
+   "e": 63440
+  },
+  {
+   "w": "while",
+   "s": 63660,
+   "e": 63760
+  },
+  {
+   "w": "Denmark",
+   "s": 63760,
+   "e": 63980
+  },
+  {
+   "w": "kept",
+   "s": 63980,
+   "e": 64400
+  },
+  {
+   "w": "Greenland,",
+   "s": 64400,
+   "e": 64840
+  },
+  {
+   "w": "Iceland,",
+   "s": 65060,
+   "e": 65280
+  },
+  {
+   "w": "and",
+   "s": 65520,
+   "e": 65560
+  },
+  {
+   "w": "the",
+   "s": 65560,
+   "e": 65660
+  },
+  {
+   "w": "Faroe",
+   "s": 65660,
+   "e": 65920
+  },
+  {
+   "w": "Islands.",
+   "s": 65920,
+   "e": 66220
+  },
+  {
+   "w": "Over",
+   "s": 66580,
+   "e": 66840
+  },
+  {
+   "w": "time,",
+   "s": 66840,
+   "e": 67100
+  },
+  {
+   "w": "Iceland",
+   "s": 67460,
+   "e": 67660
+  },
+  {
+   "w": "became",
+   "s": 67660,
+   "e": 68000
+  },
+  {
+   "w": "independent,",
+   "s": 68000,
+   "e": 68500
+  },
+  {
+   "w": "the",
+   "s": 68800,
+   "e": 68860
+  },
+  {
+   "w": "Faroe",
+   "s": 68860,
+   "e": 69100
+  },
+  {
+   "w": "Islands",
+   "s": 69100,
+   "e": 69420
+  },
+  {
+   "w": "gained",
+   "s": 69420,
+   "e": 69580
+  },
+  {
+   "w": "self",
+   "s": 69580,
+   "e": 69920
+  },
+  {
+   "w": "-government,",
+   "s": 69920,
+   "e": 70360
+  },
+  {
+   "w": "and",
+   "s": 70480,
+   "e": 70560
+  },
+  {
+   "w": "Greenland",
+   "s": 70560,
+   "e": 70940
+  },
+  {
+   "w": "gained",
+   "s": 70940,
+   "e": 71220
+  },
+  {
+   "w": "autonomy,",
+   "s": 71220,
+   "e": 71700
+  },
+  {
+   "w": "and",
+   "s": 72060,
+   "e": 72140
+  },
+  {
+   "w": "even",
+   "s": 72140,
+   "e": 72460
+  },
+  {
+   "w": "the",
+   "s": 72460,
+   "e": 72600
+  },
+  {
+   "w": "right",
+   "s": 72600,
+   "e": 72800
+  },
+  {
+   "w": "to",
+   "s": 72800,
+   "e": 73000
+  },
+  {
+   "w": "declare",
+   "s": 73000,
+   "e": 73220
+  },
+  {
+   "w": "independence.",
+   "s": 73220,
+   "e": 73720
+  },
+  {
+   "w": "Someday.",
+   "s": 74340,
+   "e": 74800
+  },
+  {
+   "w": "So",
+   "s": 75520,
+   "e": 75760
+  },
+  {
+   "w": "basically,",
+   "s": 75760,
+   "e": 76160
+  },
+  {
+   "w": "everyone",
+   "s": 76300,
+   "e": 76580
+  },
+  {
+   "w": "left,",
+   "s": 76580,
+   "e": 76860
+  },
+  {
+   "w": "and",
+   "s": 77200,
+   "e": 77300
+  },
+  {
+   "w": "I'm",
+   "s": 77300,
+   "e": 77600
+  },
+  {
+   "w": "still",
+   "s": 77600,
+   "e": 77780
+  },
+  {
+   "w": "stuck",
+   "s": 77780,
+   "e": 77980
+  },
+  {
+   "w": "with",
+   "s": 77980,
+   "e": 78180
+  },
+  {
+   "w": "you?",
+   "s": 78180,
+   "e": 78420
+  },
+  {
+   "w": "Yep.",
+   "s": 78900,
+   "e": 79160
+  },
+  {
+   "w": "Nuh.",
+   "s": 79680,
+   "e": 80100
+  }
+ ],
+ "pauses_ms": [
+  [
+   2140,
+   2560
+  ],
+  [
+   2780,
+   3320
+  ],
+  [
+   4920,
+   5600
+  ],
+  [
+   5860,
+   6160
+  ],
+  [
+   7280,
+   7980
+  ],
+  [
+   9160,
+   9800
+  ],
+  [
+   11780,
+   12180
+  ],
+  [
+   17040,
+   18060
+  ],
+  [
+   20040,
+   20700
+  ],
+  [
+   21500,
+   22240
+  ],
+  [
+   22540,
+   23320
+  ],
+  [
+   23840,
+   24540
+  ],
+  [
+   25240,
+   25600
+  ],
+  [
+   26400,
+   26840
+  ],
+  [
+   28500,
+   29100
+  ],
+  [
+   29380,
+   29760
+  ],
+  [
+   30740,
+   31360
+  ],
+  [
+   31520,
+   31860
+  ],
+  [
+   34480,
+   34780
+  ],
+  [
+   35740,
+   36120
+  ],
+  [
+   38240,
+   38640
+  ],
+  [
+   39740,
+   40040
+  ],
+  [
+   40160,
+   40500
+  ],
+  [
+   42680,
+   43000
+  ],
+  [
+   43560,
+   43860
+  ],
+  [
+   48480,
+   48940
+  ],
+  [
+   50540,
+   51060
+  ],
+  [
+   51300,
+   51600
+  ],
+  [
+   51900,
+   52520
+  ],
+  [
+   54240,
+   54560
+  ],
+  [
+   57540,
+   57960
+  ],
+  [
+   59340,
+   59940
+  ],
+  [
+   60460,
+   60880
+  ],
+  [
+   61140,
+   61980
+  ],
+  [
+   66220,
+   66580
+  ],
+  [
+   67100,
+   67460
+  ],
+  [
+   68500,
+   68800
+  ],
+  [
+   71700,
+   72060
+  ],
+  [
+   73720,
+   74340
+  ],
+  [
+   74800,
+   75520
+  ],
+  [
+   76860,
+   77200
+  ],
+  [
+   78420,
+   78900
+  ],
+  [
+   79160,
+   79680
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 4920,
+   "text": "Why does one of the smallest countries in Europe, Denmark, own the largest island on Earth?"
+  },
+  {
+   "s": 5600,
+   "e": 7280,
+   "text": "Yeah, I'm kind of wondering that, too."
+  },
+  {
+   "s": 7980,
+   "e": 9160,
+   "text": "It all started with the Vikings."
+  },
+  {
+   "s": 9800,
+   "e": 11780,
+   "text": "Actually, there were already people living on the island."
+  },
+  {
+   "s": 12180,
+   "e": 15960,
+   "text": "They came from what is now Canada and mostly settled in the North, while the Vikings landed"
+  },
+  {
+   "s": 15960,
+   "e": 17040,
+   "text": "on the southwestern coast."
+  },
+  {
+   "s": 18060,
+   "e": 20040,
+   "text": "Wow, this place is freezing!"
+  },
+  {
+   "s": 20700,
+   "e": 21500,
+   "text": "Let's call it Greenland."
+  },
+  {
+   "s": 22240,
+   "e": 22540,
+   "text": "Why?"
+  },
+  {
+   "s": 23320,
+   "e": 23840,
+   "text": "Marketing?"
+  },
+  {
+   "s": 24540,
+   "e": 26400,
+   "text": "And somehow, it actually worked."
+  },
+  {
+   "s": 26840,
+   "e": 28500,
+   "text": "New settlers started arriving on the island."
+  },
+  {
+   "s": 29180,
+   "e": 30740,
+   "text": "Wait, did I just get scammed?"
+  },
+  {
+   "s": 31360,
+   "e": 35040,
+   "text": "Later, the settlements in Greenland began recognizing Norway's authority, and in the"
+  },
+  {
+   "s": 35040,
+   "e": 38240,
+   "text": "13th century, Greenland officially became part of the Norwegian crown."
+  },
+  {
+   "s": 38640,
+   "e": 43100,
+   "text": "By the late 14th century, Denmark, Norway, and Sweden had united under one crown, and"
+  },
+  {
+   "s": 43100,
+   "e": 47100,
+   "text": "over time, Denmark became the dominant partner in the Union, because most of the power"
+  },
+  {
+   "s": 47100,
+   "e": 48480,
+   "text": "was concentrated in Copenhagen."
+  },
+  {
+   "s": 48940,
+   "e": 50540,
+   "text": "Sweden didn't exactly love that."
+  },
+  {
+   "s": 51060,
+   "e": 51900,
+   "text": "Nuh, I'm out."
+  },
+  {
+   "s": 52520,
+   "e": 56580,
+   "text": "And after the Napoleonic Wars, the union between Denmark and Norway fell apart."
+  },
+  {
+   "s": 56580,
+   "e": 59340,
+   "text": "So, Greenland is coming with me, right?"
+  },
+  {
+   "s": 59940,
+   "e": 61140,
+   "text": "Actually, no."
+  },
+  {
+   "s": 61980,
+   "e": 65660,
+   "text": "Norway entered a new union with Sweden, while Denmark kept Greenland, Iceland, and the"
+  },
+  {
+   "s": 65660,
+   "e": 66220,
+   "text": "Faroe Islands."
+  },
+  {
+   "s": 66580,
+   "e": 70940,
+   "text": "Over time, Iceland became independent, the Faroe Islands gained self-government, and Greenland"
+  },
+  {
+   "s": 70940,
+   "e": 73720,
+   "text": "gained autonomy, and even the right to declare independence."
+  },
+  {
+   "s": 74340,
+   "e": 74800,
+   "text": "Someday."
+  },
+  {
+   "s": 75520,
+   "e": 78420,
+   "text": "So basically, everyone left, and I'm still stuck with you?"
+  },
+  {
+   "s": 78900,
+   "e": 79160,
+   "text": "Yep."
+  },
+  {
+   "s": 79680,
+   "e": 80100,
+   "text": "Nuh."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 8700,
+   "dur_ms": 8700,
+   "motion": 6.6,
+   "luma": 119.6,
+   "sat": 146.8,
+   "palette": [
+    "#225360",
+    "#cb5e5c",
+    "#ded9da"
+   ]
+  },
+  {
+   "start_ms": 8700,
+   "end_ms": 17667,
+   "dur_ms": 8967,
+   "motion": 4.45,
+   "luma": 165.2,
+   "sat": 79.4,
+   "palette": [
+    "#6492a3",
+    "#ada789",
+    "#6b7e7d"
+   ]
+  },
+  {
+   "start_ms": 17667,
+   "end_ms": 24867,
+   "dur_ms": 7200,
+   "motion": 4.09,
+   "luma": 161.9,
+   "sat": 29.0,
+   "palette": [
+    "#d9d9df",
+    "#494744",
+    "#9498a2"
+   ]
+  },
+  {
+   "start_ms": 24867,
+   "end_ms": 31600,
+   "dur_ms": 6733,
+   "motion": 3.25,
+   "luma": 170.9,
+   "sat": 74.1,
+   "palette": [
+    "#6392a2",
+    "#aea888",
+    "#75795f"
+   ]
+  },
+  {
+   "start_ms": 31600,
+   "end_ms": 36933,
+   "dur_ms": 5333,
+   "motion": 3.78,
+   "luma": 165.4,
+   "sat": 81.1,
+   "palette": [
+    "#6491a0",
+    "#ada787",
+    "#295287"
+   ]
+  },
+  {
+   "start_ms": 36933,
+   "end_ms": 37100,
+   "dur_ms": 167,
+   "motion": 2.83,
+   "luma": 165.7,
+   "sat": 79.5,
+   "palette": [
+    "#6491a1",
+    "#a2a6a7",
+    "#364758"
+   ]
+  },
+  {
+   "start_ms": 37100,
+   "end_ms": 53467,
+   "dur_ms": 16367,
+   "motion": 3.05,
+   "luma": 171.4,
+   "sat": 99.8,
+   "palette": [
+    "#b0aa89",
+    "#6391a0",
+    "#c52f29"
+   ]
+  },
+  {
+   "start_ms": 53467,
+   "end_ms": 55867,
+   "dur_ms": 2400,
+   "motion": 8.26,
+   "luma": 171.6,
+   "sat": 84.7,
+   "palette": [
+    "#64909f",
+    "#b0aa8c",
+    "#c57f22"
+   ]
+  },
+  {
+   "start_ms": 55867,
+   "end_ms": 66700,
+   "dur_ms": 10833,
+   "motion": 2.84,
+   "luma": 168.2,
+   "sat": 101.2,
+   "palette": [
+    "#5a859b",
+    "#afa988",
+    "#c79919"
+   ]
+  },
+  {
+   "start_ms": 66700,
+   "end_ms": 66833,
+   "dur_ms": 133,
+   "motion": 40.56,
+   "luma": 47.7,
+   "sat": 85.5,
+   "palette": [
+    "#010203",
+    "#0f2327",
+    "#535247"
+   ]
+  },
+  {
+   "start_ms": 66833,
+   "end_ms": 80767,
+   "dur_ms": 13933,
+   "motion": 4.21,
+   "luma": 123.8,
+   "sat": 168.0,
+   "palette": [
+    "#215460",
+    "#c45e5c",
+    "#d7d1d5"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 400,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 400,
+   "end_ms": 2400,
+   "total_zoom": 4.14,
+   "peak_zoom_rate_pct_per_frame": 4.87
+  },
+  {
+   "type": "hold",
+   "start_ms": 2400,
+   "end_ms": 3400,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 3400,
+   "end_ms": 4967,
+   "total_zoom": 0.18,
+   "peak_zoom_rate_pct_per_frame": 8.49
+  },
+  {
+   "type": "hold",
+   "start_ms": 4967,
+   "end_ms": 6300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.11
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 6300,
+   "end_ms": 6633,
+   "total_zoom": 0.71,
+   "peak_zoom_rate_pct_per_frame": 6.22
+  },
+  {
+   "type": "hold",
+   "start_ms": 6633,
+   "end_ms": 8267,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 8267,
+   "end_ms": 9500,
+   "total_zoom": 2.23,
+   "peak_zoom_rate_pct_per_frame": 7.39
+  },
+  {
+   "type": "pan",
+   "start_ms": 9500,
+   "end_ms": 10133,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 10133,
+   "end_ms": 11133,
+   "total_zoom": 0.69,
+   "peak_zoom_rate_pct_per_frame": 1.83
+  },
+  {
+   "type": "hold",
+   "start_ms": 11133,
+   "end_ms": 12467,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 12467,
+   "end_ms": 13233,
+   "total_zoom": 0.48,
+   "peak_zoom_rate_pct_per_frame": 5.9
+  },
+  {
+   "type": "hold",
+   "start_ms": 13233,
+   "end_ms": 13900,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 13900,
+   "end_ms": 15000,
+   "total_zoom": 0.72,
+   "peak_zoom_rate_pct_per_frame": 2.15
+  },
+  {
+   "type": "hold",
+   "start_ms": 15000,
+   "end_ms": 15400,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 15400,
+   "end_ms": 16167,
+   "total_zoom": 1.14,
+   "peak_zoom_rate_pct_per_frame": 1.84
+  },
+  {
+   "type": "pan",
+   "start_ms": 16167,
+   "end_ms": 16367,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 16367,
+   "end_ms": 16700,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.66
+  },
+  {
+   "type": "hold",
+   "start_ms": 16700,
+   "end_ms": 17367,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 17367,
+   "end_ms": 18100,
+   "total_zoom": 1.92,
+   "peak_zoom_rate_pct_per_frame": 15.18
+  },
+  {
+   "type": "hold",
+   "start_ms": 18100,
+   "end_ms": 23500,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.23
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 23500,
+   "end_ms": 23767,
+   "total_zoom": 1.49,
+   "peak_zoom_rate_pct_per_frame": 7.96
+  },
+  {
+   "type": "hold",
+   "start_ms": 23767,
+   "end_ms": 24467,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 24467,
+   "end_ms": 25867,
+   "total_zoom": 0.21,
+   "peak_zoom_rate_pct_per_frame": 12.81
+  },
+  {
+   "type": "hold",
+   "start_ms": 25867,
+   "end_ms": 27067,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 27067,
+   "end_ms": 28433,
+   "total_zoom": 1.73,
+   "peak_zoom_rate_pct_per_frame": 3.25
+  },
+  {
+   "type": "hold",
+   "start_ms": 28433,
+   "end_ms": 28867,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 28867,
+   "end_ms": 29533,
+   "total_zoom": 2.94,
+   "peak_zoom_rate_pct_per_frame": 17.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 29533,
+   "end_ms": 31233,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.17
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 31233,
+   "end_ms": 32267,
+   "total_zoom": 0.16,
+   "peak_zoom_rate_pct_per_frame": 12.16
+  },
+  {
+   "type": "hold",
+   "start_ms": 32267,
+   "end_ms": 33467,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "pan",
+   "start_ms": 33467,
+   "end_ms": 34433,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "hold",
+   "start_ms": 34433,
+   "end_ms": 35400,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.07
+  },
+  {
+   "type": "pan",
+   "start_ms": 35400,
+   "end_ms": 36700,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "hold",
+   "start_ms": 36700,
+   "end_ms": 37400,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 37400,
+   "end_ms": 38067,
+   "total_zoom": 0.61,
+   "peak_zoom_rate_pct_per_frame": 4.92
+  },
+  {
+   "type": "hold",
+   "start_ms": 38067,
+   "end_ms": 39600,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 39600,
+   "end_ms": 40500,
+   "total_zoom": 3.19,
+   "peak_zoom_rate_pct_per_frame": 11.69
+  },
+  {
+   "type": "hold",
+   "start_ms": 40500,
+   "end_ms": 40700,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.14
+  },
+  {
+   "type": "pan",
+   "start_ms": 40700,
+   "end_ms": 41500,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "hold",
+   "start_ms": 41500,
+   "end_ms": 42100,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 42100,
+   "end_ms": 42733,
+   "total_zoom": 0.8,
+   "peak_zoom_rate_pct_per_frame": 1.9
+  },
+  {
+   "type": "hold",
+   "start_ms": 42733,
+   "end_ms": 43833,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 43833,
+   "end_ms": 45300,
+   "total_zoom": 2.77,
+   "peak_zoom_rate_pct_per_frame": 4.78
+  },
+  {
+   "type": "hold",
+   "start_ms": 45300,
+   "end_ms": 47667,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 47667,
+   "end_ms": 48233,
+   "total_zoom": 1.9,
+   "peak_zoom_rate_pct_per_frame": 8.19
+  },
+  {
+   "type": "hold",
+   "start_ms": 48233,
+   "end_ms": 49100,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 49100,
+   "end_ms": 50100,
+   "total_zoom": 0.28,
+   "peak_zoom_rate_pct_per_frame": 10.07
+  },
+  {
+   "type": "hold",
+   "start_ms": 50100,
+   "end_ms": 52633,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 52633,
+   "end_ms": 53067,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.69
+  },
+  {
+   "type": "hold",
+   "start_ms": 53067,
+   "end_ms": 53300,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 53300,
+   "end_ms": 54133,
+   "total_zoom": 0.11,
+   "peak_zoom_rate_pct_per_frame": 31.75
+  },
+  {
+   "type": "hold",
+   "start_ms": 54133,
+   "end_ms": 54967,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 54967,
+   "end_ms": 56567,
+   "total_zoom": 5.07,
+   "peak_zoom_rate_pct_per_frame": 14.03
+  },
+  {
+   "type": "hold",
+   "start_ms": 56567,
+   "end_ms": 57200,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "pan",
+   "start_ms": 57200,
+   "end_ms": 57500,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.11
+  },
+  {
+   "type": "hold",
+   "start_ms": 57500,
+   "end_ms": 59767,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.04
+  },
+  {
+   "type": "pan",
+   "start_ms": 59767,
+   "end_ms": 60033,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.08
+  },
+  {
+   "type": "hold",
+   "start_ms": 60033,
+   "end_ms": 61733,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.06
+  },
+  {
+   "type": "pan",
+   "start_ms": 61733,
+   "end_ms": 62767,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "hold",
+   "start_ms": 62767,
+   "end_ms": 63467,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 63467,
+   "end_ms": 64800,
+   "total_zoom": 0.3,
+   "peak_zoom_rate_pct_per_frame": 6.05
+  },
+  {
+   "type": "hold",
+   "start_ms": 64800,
+   "end_ms": 66733,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "pan",
+   "start_ms": 66733,
+   "end_ms": 66933,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 66933,
+   "end_ms": 68367,
+   "total_zoom": 2.91,
+   "peak_zoom_rate_pct_per_frame": 4.97
+  },
+  {
+   "type": "hold",
+   "start_ms": 68367,
+   "end_ms": 68867,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 68867,
+   "end_ms": 69600,
+   "total_zoom": 1.46,
+   "peak_zoom_rate_pct_per_frame": 2.86
+  },
+  {
+   "type": "hold",
+   "start_ms": 69600,
+   "end_ms": 70533,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.16
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 70533,
+   "end_ms": 71633,
+   "total_zoom": 0.25,
+   "peak_zoom_rate_pct_per_frame": 9.31
+  },
+  {
+   "type": "hold",
+   "start_ms": 71633,
+   "end_ms": 74400,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 74400,
+   "end_ms": 74967,
+   "total_zoom": 1.45,
+   "peak_zoom_rate_pct_per_frame": 4.6
+  },
+  {
+   "type": "hold",
+   "start_ms": 74967,
+   "end_ms": 75600,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 75600,
+   "end_ms": 75967,
+   "total_zoom": 0.68,
+   "peak_zoom_rate_pct_per_frame": 6.79
+  },
+  {
+   "type": "hold",
+   "start_ms": 75967,
+   "end_ms": 77267,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 77267,
+   "end_ms": 78000,
+   "total_zoom": 0.73,
+   "peak_zoom_rate_pct_per_frame": 2.77
+  },
+  {
+   "type": "hold",
+   "start_ms": 78000,
+   "end_ms": 80767,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  }
+ ],
+ "popins": [
+  {
+   "f": 258,
+   "ms": 8600,
+   "strength": 5.3
+  },
+  {
+   "f": 530,
+   "ms": 17667,
+   "strength": 63.7
+  },
+  {
+   "f": 707,
+   "ms": 23567,
+   "strength": 11.3
+  },
+  {
+   "f": 746,
+   "ms": 24867,
+   "strength": 6.7
+  },
+  {
+   "f": 943,
+   "ms": 31433,
+   "strength": 17.2
+  },
+  {
+   "f": 1101,
+   "ms": 36700,
+   "strength": 4.9
+  },
+  {
+   "f": 1195,
+   "ms": 39833,
+   "strength": 9.7
+  },
+  {
+   "f": 1571,
+   "ms": 52367,
+   "strength": 57.1
+  },
+  {
+   "f": 1604,
+   "ms": 53467,
+   "strength": 26.0
+  },
+  {
+   "f": 1673,
+   "ms": 55767,
+   "strength": 7.6
+  },
+  {
+   "f": 1934,
+   "ms": 64467,
+   "strength": 4.0
+  },
+  {
+   "f": 2000,
+   "ms": 66667,
+   "strength": 8.8
+  }
+ ],
+ "sfx_hits_ms": [
+  3380,
+  5410,
+  5690,
+  6230,
+  6250,
+  6390,
+  8060,
+  9350,
+  9830,
+  10400,
+  12170,
+  12330,
+  13790,
+  15210,
+  20820,
+  27510,
+  29840,
+  31420,
+  33230,
+  34300,
+  34820,
+  35140,
+  35270,
+  38700,
+  40060,
+  43070,
+  43880,
+  46170,
+  47250,
+  51090,
+  51670,
+  52450,
+  53040,
+  54610,
+  55000,
+  55330,
+  57370,
+  58230,
+  60100,
+  60310,
+  61810,
+  65090,
+  66740,
+  67470,
+  68830,
+  68970,
+  70020,
+  70540,
+  72100,
+  72300,
+  72600,
+  75640,
+  75740,
+  75900,
+  77240,
+  77440,
+  79120,
+  79310
+ ],
+ "silence_gaps_ms": [
+  [
+   7510,
+   7970
+  ],
+  [
+   50720,
+   51000
+  ],
+  [
+   59590,
+   60030
+  ],
+  [
+   61270,
+   61600
+  ],
+  [
+   75030,
+   75560
+  ],
+  [
+   78590,
+   78910
+  ],
+  [
+   79380,
+   79640
+  ],
+  [
+   80480,
+   80730
+  ]
+ ],
+ "loudness_db_per_500ms": [
+  -12.4,
+  -10.4,
+  -11.3,
+  -8.4,
+  -19.0,
+  -11.9,
+  -25.4,
+  -5.4,
+  -9.5,
+  -10.0,
+  -35.1,
+  -10.5,
+  -12.7,
+  -6.3,
+  -15.0,
+  -63.3,
+  -6.8,
+  -7.0,
+  -15.0,
+  -16.6,
+  -10.3,
+  -7.8,
+  -7.9,
+  -17.3,
+  -19.7,
+  -8.9,
+  -9.8,
+  -11.3,
+  -8.6,
+  -9.0,
+  -12.0,
+  -9.4,
+  -9.9,
+  -10.5,
+  -21.7,
+  -24.1,
+  -20.8,
+  -11.3,
+  -10.5,
+  -10.7,
+  -15.6,
+  -14.2,
+  -6.4,
+  -17.1,
+  -13.2,
+  -13.6,
+  -16.9,
+  -5.6,
+  -23.9,
+  -12.0,
+  -10.5,
+  -11.2,
+  -10.3,
+  -15.1,
+  -7.7,
+  -5.6,
+  -9.2,
+  -30.6,
+  -15.3,
+  -18.2,
+  -10.8,
+  -17.2,
+  -16.2,
+  -10.8,
+  -7.8,
+  -8.9,
+  -9.3,
+  -7.7,
+  -8.4,
+  -17.2,
+  -9.9,
+  -12.1,
+  -9.7,
+  -10.8,
+  -10.3,
+  -9.1,
+  -17.0,
+  -11.1,
+  -11.0,
+  -14.5,
+  -12.1,
+  -7.5,
+  -9.7,
+  -8.7,
+  -9.5,
+  -14.7,
+  -7.1,
+  -9.8,
+  -9.5,
+  -8.9,
+  -9.1,
+  -11.0,
+  -9.8,
+  -10.2,
+  -9.7,
+  -11.8,
+  -10.3,
+  -22.2,
+  -10.3,
+  -7.5,
+  -10.4,
+  -43.5,
+  -9.3,
+  -13.3,
+  -23.4,
+  -27.0,
+  -6.5,
+  -7.7,
+  -9.1,
+  -8.0,
+  -7.6,
+  -7.8,
+  -10.1,
+  -13.2,
+  -19.4,
+  -17.2,
+  -20.1,
+  -9.7,
+  -14.8,
+  -58.2,
+  -12.0,
+  -22.2,
+  -33.0,
+  -19.3,
+  -7.3,
+  -6.7,
+  -9.7,
+  -9.0,
+  -13.0,
+  -11.5,
+  -10.8,
+  -9.9,
+  -15.5,
+  -11.9,
+  -11.1,
+  -10.2,
+  -8.2,
+  -15.5,
+  -8.2,
+  -10.2,
+  -13.1,
+  -8.5,
+  -10.1,
+  -14.2,
+  -8.4,
+  -7.7,
+  -10.3,
+  -13.0,
+  -22.9,
+  -11.9,
+  -62.6,
+  -15.3,
+  -8.3,
+  -12.5,
+  -19.8,
+  -9.5,
+  -9.8,
+  -48.0,
+  -29.3,
+  -32.9,
+  -16.2,
+  -75.0
+ ]
+}

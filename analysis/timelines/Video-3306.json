@@ -1,0 +1,2918 @@
+{
+ "meta": {
+  "name": "Video-3306",
+  "duration_s": 98.0,
+  "language": "en",
+  "words": 297,
+  "wpm": 181.8,
+  "speech_ratio": 0.78,
+  "first_word_ms": 0,
+  "pauses_300ms": 42,
+  "hook_0_3s": "Asia. Home to 48 countries. But do you",
+  "ending_last_6s": "that often includes Egypt too, even though it lies almost entirely in Africa. So, now you know.",
+  "questions": 3,
+  "hard_cuts": 4,
+  "cuts_per_min": 2.4,
+  "camera_moves_per_min": 60.0,
+  "camera_share": {
+   "zoom_in": 0.16,
+   "zoom_out": 0.17,
+   "pan": 0.14,
+   "hold": 0.53
+  },
+  "hook_zoom_0_3s": 0.41,
+  "popins": 13,
+  "popins_per_min": 8.0,
+  "popins_on_sfx": 0.31,
+  "visual_events": 111,
+  "visual_event_gap_ms_median": 833,
+  "visual_event_gap_ms_p90": 1640,
+  "visual_events_on_word_150ms": 0.73,
+  "audio": {
+   "tempo": 127.7,
+   "onsets_per_s": 4.52,
+   "sfx_hits": 78,
+   "silence_gaps": 0,
+   "loud_first3s_db": -13.5,
+   "loud_mean_db": -10.4,
+   "centroid_hz": 1698
+  },
+  "visual": {
+   "luma_mean": 123.4,
+   "sat_mean": 166.8,
+   "motion_mean": 6.61,
+   "motion_first3s": 5.23,
+   "caption_band_mean": 0.155
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.5,
+   "cuts_on_beat_70ms": 0.5,
+   "cuts_on_hit_100ms": 0.25
+  }
+ },
+ "words": [
+  {
+   "w": "Asia.",
+   "s": 0,
+   "e": 440
+  },
+  {
+   "w": "Home",
+   "s": 1020,
+   "e": 1180
+  },
+  {
+   "w": "to",
+   "s": 1180,
+   "e": 1380
+  },
+  {
+   "w": "48",
+   "s": 1380,
+   "e": 1820
+  },
+  {
+   "w": "countries.",
+   "s": 1820,
+   "e": 2240
+  },
+  {
+   "w": "But",
+   "s": 2620,
+   "e": 2800
+  },
+  {
+   "w": "do",
+   "s": 2800,
+   "e": 2940
+  },
+  {
+   "w": "you",
+   "s": 2940,
+   "e": 3000
+  },
+  {
+   "w": "know",
+   "s": 3000,
+   "e": 3200
+  },
+  {
+   "w": "where",
+   "s": 3200,
+   "e": 3440
+  },
+  {
+   "w": "the",
+   "s": 3440,
+   "e": 3560
+  },
+  {
+   "w": "Middle",
+   "s": 3560,
+   "e": 3740
+  },
+  {
+   "w": "East",
+   "s": 3740,
+   "e": 3980
+  },
+  {
+   "w": "is?",
+   "s": 3980,
+   "e": 4280
+  },
+  {
+   "w": "Which",
+   "s": 4500,
+   "e": 4640
+  },
+  {
+   "w": "countries",
+   "s": 4640,
+   "e": 5020
+  },
+  {
+   "w": "are",
+   "s": 5020,
+   "e": 5220
+  },
+  {
+   "w": "part",
+   "s": 5220,
+   "e": 5400
+  },
+  {
+   "w": "of",
+   "s": 5400,
+   "e": 5540
+  },
+  {
+   "w": "Central",
+   "s": 5540,
+   "e": 5780
+  },
+  {
+   "w": "Asia?",
+   "s": 5780,
+   "e": 6100
+  },
+  {
+   "w": "And",
+   "s": 6400,
+   "e": 6460
+  },
+  {
+   "w": "what",
+   "s": 6460,
+   "e": 6600
+  },
+  {
+   "w": "the",
+   "s": 6600,
+   "e": 6700
+  },
+  {
+   "w": "difference",
+   "s": 6700,
+   "e": 6940
+  },
+  {
+   "w": "is",
+   "s": 6940,
+   "e": 7160
+  },
+  {
+   "w": "between",
+   "s": 7160,
+   "e": 7500
+  },
+  {
+   "w": "South,",
+   "s": 7500,
+   "e": 7860
+  },
+  {
+   "w": "East,",
+   "s": 8260,
+   "e": 8540
+  },
+  {
+   "w": "and",
+   "s": 8740,
+   "e": 8820
+  },
+  {
+   "w": "Southeast",
+   "s": 8820,
+   "e": 9180
+  },
+  {
+   "w": "Asia?",
+   "s": 9180,
+   "e": 9580
+  },
+  {
+   "w": "So,",
+   "s": 10020,
+   "e": 10220
+  },
+  {
+   "w": "let's",
+   "s": 10380,
+   "e": 10620
+  },
+  {
+   "w": "figure",
+   "s": 10620,
+   "e": 10760
+  },
+  {
+   "w": "it",
+   "s": 10760,
+   "e": 10900
+  },
+  {
+   "w": "out.",
+   "s": 10900,
+   "e": 11040
+  },
+  {
+   "w": "Asia",
+   "s": 11240,
+   "e": 11420
+  },
+  {
+   "w": "is",
+   "s": 11420,
+   "e": 11640
+  },
+  {
+   "w": "the",
+   "s": 11640,
+   "e": 11780
+  },
+  {
+   "w": "largest",
+   "s": 11780,
+   "e": 12080
+  },
+  {
+   "w": "continent",
+   "s": 12080,
+   "e": 12480
+  },
+  {
+   "w": "on",
+   "s": 12480,
+   "e": 12680
+  },
+  {
+   "w": "Earth,",
+   "s": 12680,
+   "e": 12940
+  },
+  {
+   "w": "covering",
+   "s": 13240,
+   "e": 13420
+  },
+  {
+   "w": "almost",
+   "s": 13420,
+   "e": 13800
+  },
+  {
+   "w": "a",
+   "s": 13800,
+   "e": 13940
+  },
+  {
+   "w": "third",
+   "s": 13940,
+   "e": 14180
+  },
+  {
+   "w": "of",
+   "s": 14180,
+   "e": 14420
+  },
+  {
+   "w": "all",
+   "s": 14420,
+   "e": 14740
+  },
+  {
+   "w": "the",
+   "s": 14740,
+   "e": 14920
+  },
+  {
+   "w": "land",
+   "s": 14920,
+   "e": 15140
+  },
+  {
+   "w": "on",
+   "s": 15140,
+   "e": 15320
+  },
+  {
+   "w": "the",
+   "s": 15320,
+   "e": 15420
+  },
+  {
+   "w": "planet.",
+   "s": 15420,
+   "e": 15680
+  },
+  {
+   "w": "About",
+   "s": 16000,
+   "e": 16200
+  },
+  {
+   "w": "5",
+   "s": 16200,
+   "e": 16720
+  },
+  {
+   "w": "billion",
+   "s": 16720,
+   "e": 17060
+  },
+  {
+   "w": "people",
+   "s": 17060,
+   "e": 17400
+  },
+  {
+   "w": "live",
+   "s": 17400,
+   "e": 17620
+  },
+  {
+   "w": "here,",
+   "s": 17620,
+   "e": 17860
+  },
+  {
+   "w": "and",
+   "s": 18080,
+   "e": 18140
+  },
+  {
+   "w": "nearly",
+   "s": 18140,
+   "e": 18340
+  },
+  {
+   "w": "half",
+   "s": 18340,
+   "e": 18700
+  },
+  {
+   "w": "of",
+   "s": 18700,
+   "e": 18840
+  },
+  {
+   "w": "them",
+   "s": 18840,
+   "e": 19020
+  },
+  {
+   "w": "are",
+   "s": 19020,
+   "e": 19240
+  },
+  {
+   "w": "right",
+   "s": 19240,
+   "e": 19520
+  },
+  {
+   "w": "here",
+   "s": 19520,
+   "e": 19820
+  },
+  {
+   "w": "in",
+   "s": 19820,
+   "e": 20060
+  },
+  {
+   "w": "South",
+   "s": 20060,
+   "e": 20280
+  },
+  {
+   "w": "Asia.",
+   "s": 20280,
+   "e": 20620
+  },
+  {
+   "w": "This",
+   "s": 21040,
+   "e": 21280
+  },
+  {
+   "w": "region",
+   "s": 21280,
+   "e": 21540
+  },
+  {
+   "w": "includes",
+   "s": 21540,
+   "e": 21840
+  },
+  {
+   "w": "India,",
+   "s": 21840,
+   "e": 22260
+  },
+  {
+   "w": "Pakistan,",
+   "s": 22620,
+   "e": 22920
+  },
+  {
+   "w": "Afghanistan,",
+   "s": 23380,
+   "e": 23660
+  },
+  {
+   "w": "Bangladesh,",
+   "s": 24200,
+   "e": 24460
+  },
+  {
+   "w": "smaller",
+   "s": 25000,
+   "e": 25160
+  },
+  {
+   "w": "countries",
+   "s": 25160,
+   "e": 25580
+  },
+  {
+   "w": "in",
+   "s": 25580,
+   "e": 25780
+  },
+  {
+   "w": "the",
+   "s": 25780,
+   "e": 25880
+  },
+  {
+   "w": "Himalayas,",
+   "s": 25880,
+   "e": 26480
+  },
+  {
+   "w": "and",
+   "s": 26480,
+   "e": 26680
+  },
+  {
+   "w": "island",
+   "s": 26680,
+   "e": 26980
+  },
+  {
+   "w": "nations",
+   "s": 26980,
+   "e": 27340
+  },
+  {
+   "w": "like",
+   "s": 27340,
+   "e": 27580
+  },
+  {
+   "w": "Sri",
+   "s": 27580,
+   "e": 27760
+  },
+  {
+   "w": "Lanka",
+   "s": 27760,
+   "e": 28040
+  },
+  {
+   "w": "and",
+   "s": 28040,
+   "e": 28340
+  },
+  {
+   "w": "the",
+   "s": 28340,
+   "e": 28440
+  },
+  {
+   "w": "Maldives.",
+   "s": 28440,
+   "e": 28920
+  },
+  {
+   "w": "North",
+   "s": 29420,
+   "e": 29680
+  },
+  {
+   "w": "of",
+   "s": 29680,
+   "e": 29860
+  },
+  {
+   "w": "South",
+   "s": 29860,
+   "e": 30060
+  },
+  {
+   "w": "Asia",
+   "s": 30060,
+   "e": 30300
+  },
+  {
+   "w": "is",
+   "s": 30300,
+   "e": 30580
+  },
+  {
+   "w": "a",
+   "s": 30580,
+   "e": 30660
+  },
+  {
+   "w": "group",
+   "s": 30660,
+   "e": 30820
+  },
+  {
+   "w": "of",
+   "s": 30820,
+   "e": 30980
+  },
+  {
+   "w": "countries",
+   "s": 30980,
+   "e": 31280
+  },
+  {
+   "w": "whose",
+   "s": 31280,
+   "e": 31520
+  },
+  {
+   "w": "names",
+   "s": 31520,
+   "e": 31780
+  },
+  {
+   "w": "end",
+   "s": 31780,
+   "e": 32260
+  },
+  {
+   "w": "in",
+   "s": 32260,
+   "e": 32460
+  },
+  {
+   "w": "Stan,",
+   "s": 32460,
+   "e": 32820
+  },
+  {
+   "w": "such",
+   "s": 33240,
+   "e": 33380
+  },
+  {
+   "w": "as",
+   "s": 33380,
+   "e": 33500
+  },
+  {
+   "w": "Kazakhstan,",
+   "s": 33500,
+   "e": 33900
+  },
+  {
+   "w": "Uzbekistan,",
+   "s": 34280,
+   "e": 34780
+  },
+  {
+   "w": "and",
+   "s": 35000,
+   "e": 35160
+  },
+  {
+   "w": "other",
+   "s": 35160,
+   "e": 35360
+  },
+  {
+   "w": "countries.",
+   "s": 35360,
+   "e": 35720
+  },
+  {
+   "w": "So,",
+   "s": 36160,
+   "e": 36400
+  },
+  {
+   "w": "all",
+   "s": 36520,
+   "e": 36680
+  },
+  {
+   "w": "the",
+   "s": 36680,
+   "e": 36820
+  },
+  {
+   "w": "Stan",
+   "s": 36820,
+   "e": 37080
+  },
+  {
+   "w": "countries",
+   "s": 37080,
+   "e": 37500
+  },
+  {
+   "w": "except",
+   "s": 37500,
+   "e": 37980
+  },
+  {
+   "w": "Afghanistan",
+   "s": 37980,
+   "e": 38480
+  },
+  {
+   "w": "and",
+   "s": 38480,
+   "e": 38840
+  },
+  {
+   "w": "Pakistan",
+   "s": 38840,
+   "e": 39220
+  },
+  {
+   "w": "are",
+   "s": 39220,
+   "e": 39740
+  },
+  {
+   "w": "part",
+   "s": 39740,
+   "e": 40000
+  },
+  {
+   "w": "of",
+   "s": 40000,
+   "e": 40160
+  },
+  {
+   "w": "Central",
+   "s": 40160,
+   "e": 40440
+  },
+  {
+   "w": "Asia.",
+   "s": 40440,
+   "e": 40820
+  },
+  {
+   "w": "And",
+   "s": 41280,
+   "e": 41400
+  },
+  {
+   "w": "beyond",
+   "s": 41400,
+   "e": 41660
+  },
+  {
+   "w": "the",
+   "s": 41660,
+   "e": 41880
+  },
+  {
+   "w": "vast",
+   "s": 41880,
+   "e": 42140
+  },
+  {
+   "w": "mountain",
+   "s": 42140,
+   "e": 42500
+  },
+  {
+   "w": "ranges,",
+   "s": 42500,
+   "e": 42820
+  },
+  {
+   "w": "such",
+   "s": 43100,
+   "e": 43260
+  },
+  {
+   "w": "as",
+   "s": 43260,
+   "e": 43360
+  },
+  {
+   "w": "the",
+   "s": 43360,
+   "e": 43460
+  },
+  {
+   "w": "Himalayas",
+   "s": 43460,
+   "e": 43940
+  },
+  {
+   "w": "and",
+   "s": 43940,
+   "e": 44120
+  },
+  {
+   "w": "the",
+   "s": 44120,
+   "e": 44240
+  },
+  {
+   "w": "Tian",
+   "s": 44240,
+   "e": 44400
+  },
+  {
+   "w": "Shan",
+   "s": 44400,
+   "e": 44640
+  },
+  {
+   "w": "lies",
+   "s": 44640,
+   "e": 45240
+  },
+  {
+   "w": "East",
+   "s": 45240,
+   "e": 45700
+  },
+  {
+   "w": "Asia.",
+   "s": 45700,
+   "e": 45980
+  },
+  {
+   "w": "It",
+   "s": 46380,
+   "e": 46520
+  },
+  {
+   "w": "includes",
+   "s": 46520,
+   "e": 46780
+  },
+  {
+   "w": "China,",
+   "s": 46780,
+   "e": 47240
+  },
+  {
+   "w": "Mongolia,",
+   "s": 47580,
+   "e": 48000
+  },
+  {
+   "w": "North",
+   "s": 48420,
+   "e": 48560
+  },
+  {
+   "w": "and",
+   "s": 48560,
+   "e": 48680
+  },
+  {
+   "w": "South",
+   "s": 48680,
+   "e": 48900
+  },
+  {
+   "w": "Korea,",
+   "s": 48900,
+   "e": 49240
+  },
+  {
+   "w": "Japan,",
+   "s": 49620,
+   "e": 49800
+  },
+  {
+   "w": "and",
+   "s": 50140,
+   "e": 50300
+  },
+  {
+   "w": "Taiwan.",
+   "s": 50300,
+   "e": 50600
+  },
+  {
+   "w": "And",
+   "s": 51020,
+   "e": 51240
+  },
+  {
+   "w": "everything",
+   "s": 51240,
+   "e": 51600
+  },
+  {
+   "w": "located",
+   "s": 51600,
+   "e": 52140
+  },
+  {
+   "w": "right",
+   "s": 52140,
+   "e": 52420
+  },
+  {
+   "w": "here",
+   "s": 52420,
+   "e": 52800
+  },
+  {
+   "w": "is",
+   "s": 52800,
+   "e": 53240
+  },
+  {
+   "w": "Southeast",
+   "s": 53240,
+   "e": 53660
+  },
+  {
+   "w": "Asia.",
+   "s": 53660,
+   "e": 54080
+  },
+  {
+   "w": "That's",
+   "s": 54440,
+   "e": 54740
+  },
+  {
+   "w": "Vietnam,",
+   "s": 54740,
+   "e": 55020
+  },
+  {
+   "w": "Thailand,",
+   "s": 55420,
+   "e": 55720
+  },
+  {
+   "w": "their",
+   "s": 55720,
+   "e": 56140
+  },
+  {
+   "w": "neighbors",
+   "s": 56140,
+   "e": 56380
+  },
+  {
+   "w": "on",
+   "s": 56380,
+   "e": 56560
+  },
+  {
+   "w": "the",
+   "s": 56560,
+   "e": 56640
+  },
+  {
+   "w": "mainland,",
+   "s": 56640,
+   "e": 56980
+  },
+  {
+   "w": "as",
+   "s": 57260,
+   "e": 57360
+  },
+  {
+   "w": "well",
+   "s": 57360,
+   "e": 57520
+  },
+  {
+   "w": "as",
+   "s": 57520,
+   "e": 57720
+  },
+  {
+   "w": "island",
+   "s": 57720,
+   "e": 58000
+  },
+  {
+   "w": "nations",
+   "s": 58000,
+   "e": 58340
+  },
+  {
+   "w": "like",
+   "s": 58340,
+   "e": 58620
+  },
+  {
+   "w": "Indonesia,",
+   "s": 58620,
+   "e": 59100
+  },
+  {
+   "w": "the",
+   "s": 59460,
+   "e": 59540
+  },
+  {
+   "w": "Philippines,",
+   "s": 59540,
+   "e": 59880
+  },
+  {
+   "w": "and",
+   "s": 60300,
+   "e": 60400
+  },
+  {
+   "w": "others.",
+   "s": 60400,
+   "e": 60680
+  },
+  {
+   "w": "And",
+   "s": 61260,
+   "e": 61380
+  },
+  {
+   "w": "way",
+   "s": 61380,
+   "e": 61620
+  },
+  {
+   "w": "up",
+   "s": 61620,
+   "e": 61800
+  },
+  {
+   "w": "north",
+   "s": 61800,
+   "e": 62020
+  },
+  {
+   "w": "is",
+   "s": 62020,
+   "e": 62540
+  },
+  {
+   "w": "Russia.",
+   "s": 62540,
+   "e": 62880
+  },
+  {
+   "w": "The",
+   "s": 63300,
+   "e": 63380
+  },
+  {
+   "w": "UN",
+   "s": 63380,
+   "e": 63640
+  },
+  {
+   "w": "classifies",
+   "s": 63640,
+   "e": 64180
+  },
+  {
+   "w": "the",
+   "s": 64180,
+   "e": 64440
+  },
+  {
+   "w": "whole",
+   "s": 64440,
+   "e": 64640
+  },
+  {
+   "w": "country",
+   "s": 64640,
+   "e": 65020
+  },
+  {
+   "w": "as",
+   "s": 65020,
+   "e": 65200
+  },
+  {
+   "w": "part",
+   "s": 65200,
+   "e": 65360
+  },
+  {
+   "w": "of",
+   "s": 65360,
+   "e": 65500
+  },
+  {
+   "w": "Europe,",
+   "s": 65500,
+   "e": 65720
+  },
+  {
+   "w": "but",
+   "s": 66000,
+   "e": 66080
+  },
+  {
+   "w": "about",
+   "s": 66080,
+   "e": 66260
+  },
+  {
+   "w": "77",
+   "s": 66260,
+   "e": 66660
+  },
+  {
+   "w": "%",
+   "s": 66660,
+   "e": 67220
+  },
+  {
+   "w": "of",
+   "s": 67220,
+   "e": 67360
+  },
+  {
+   "w": "its",
+   "s": 67360,
+   "e": 67500
+  },
+  {
+   "w": "territory",
+   "s": 67500,
+   "e": 67920
+  },
+  {
+   "w": "lies",
+   "s": 67920,
+   "e": 68260
+  },
+  {
+   "w": "in",
+   "s": 68260,
+   "e": 68480
+  },
+  {
+   "w": "Asia.",
+   "s": 68480,
+   "e": 68740
+  },
+  {
+   "w": "So,",
+   "s": 69060,
+   "e": 69180
+  },
+  {
+   "w": "this",
+   "s": 69220,
+   "e": 69320
+  },
+  {
+   "w": "part",
+   "s": 69320,
+   "e": 69580
+  },
+  {
+   "w": "is",
+   "s": 69580,
+   "e": 69740
+  },
+  {
+   "w": "often",
+   "s": 69740,
+   "e": 70040
+  },
+  {
+   "w": "called",
+   "s": 70040,
+   "e": 70320
+  },
+  {
+   "w": "Northern",
+   "s": 70320,
+   "e": 70620
+  },
+  {
+   "w": "Asia.",
+   "s": 70620,
+   "e": 71100
+  },
+  {
+   "w": "And",
+   "s": 71600,
+   "e": 71720
+  },
+  {
+   "w": "finally,",
+   "s": 71720,
+   "e": 72080
+  },
+  {
+   "w": "the",
+   "s": 72360,
+   "e": 72440
+  },
+  {
+   "w": "Middle",
+   "s": 72440,
+   "e": 72600
+  },
+  {
+   "w": "East.",
+   "s": 72600,
+   "e": 72940
+  },
+  {
+   "w": "It's",
+   "s": 73200,
+   "e": 73380
+  },
+  {
+   "w": "funny",
+   "s": 73380,
+   "e": 73540
+  },
+  {
+   "w": "how",
+   "s": 73540,
+   "e": 73780
+  },
+  {
+   "w": "the",
+   "s": 73780,
+   "e": 73920
+  },
+  {
+   "w": "westernmost",
+   "s": 73920,
+   "e": 74500
+  },
+  {
+   "w": "part",
+   "s": 74500,
+   "e": 74760
+  },
+  {
+   "w": "of",
+   "s": 74760,
+   "e": 74920
+  },
+  {
+   "w": "Asia",
+   "s": 74920,
+   "e": 75080
+  },
+  {
+   "w": "is",
+   "s": 75080,
+   "e": 75460
+  },
+  {
+   "w": "called",
+   "s": 75460,
+   "e": 75700
+  },
+  {
+   "w": "Middle.",
+   "s": 75700,
+   "e": 76060
+  },
+  {
+   "w": "The",
+   "s": 76360,
+   "e": 76460
+  },
+  {
+   "w": "name",
+   "s": 76460,
+   "e": 76620
+  },
+  {
+   "w": "comes",
+   "s": 76620,
+   "e": 76880
+  },
+  {
+   "w": "from",
+   "s": 76880,
+   "e": 77120
+  },
+  {
+   "w": "a",
+   "s": 77120,
+   "e": 77220
+  },
+  {
+   "w": "European",
+   "s": 77220,
+   "e": 77580
+  },
+  {
+   "w": "point",
+   "s": 77580,
+   "e": 77900
+  },
+  {
+   "w": "of",
+   "s": 77900,
+   "e": 78040
+  },
+  {
+   "w": "view.",
+   "s": 78040,
+   "e": 78240
+  },
+  {
+   "w": "China",
+   "s": 78580,
+   "e": 78760
+  },
+  {
+   "w": "and",
+   "s": 78760,
+   "e": 78960
+  },
+  {
+   "w": "Japan",
+   "s": 78960,
+   "e": 79200
+  },
+  {
+   "w": "were",
+   "s": 79200,
+   "e": 79520
+  },
+  {
+   "w": "far",
+   "s": 79520,
+   "e": 79900
+  },
+  {
+   "w": "East,",
+   "s": 79900,
+   "e": 80340
+  },
+  {
+   "w": "while",
+   "s": 80520,
+   "e": 80620
+  },
+  {
+   "w": "this",
+   "s": 80620,
+   "e": 80840
+  },
+  {
+   "w": "region",
+   "s": 80840,
+   "e": 81160
+  },
+  {
+   "w": "was",
+   "s": 81160,
+   "e": 81380
+  },
+  {
+   "w": "East,",
+   "s": 81380,
+   "e": 81680
+  },
+  {
+   "w": "but",
+   "s": 81880,
+   "e": 81980
+  },
+  {
+   "w": "not",
+   "s": 81980,
+   "e": 82200
+  },
+  {
+   "w": "that",
+   "s": 82200,
+   "e": 82520
+  },
+  {
+   "w": "far.",
+   "s": 82520,
+   "e": 82840
+  },
+  {
+   "w": "This",
+   "s": 83220,
+   "e": 83380
+  },
+  {
+   "w": "region",
+   "s": 83380,
+   "e": 83680
+  },
+  {
+   "w": "includes",
+   "s": 83680,
+   "e": 84000
+  },
+  {
+   "w": "Iran,",
+   "s": 84000,
+   "e": 84400
+  },
+  {
+   "w": "Iraq,",
+   "s": 84740,
+   "e": 84960
+  },
+  {
+   "w": "Saudi",
+   "s": 85400,
+   "e": 85520
+  },
+  {
+   "w": "Arabia,",
+   "s": 85520,
+   "e": 85900
+  },
+  {
+   "w": "Israel,",
+   "s": 86300,
+   "e": 86480
+  },
+  {
+   "w": "Palestine,",
+   "s": 86920,
+   "e": 87220
+  },
+  {
+   "w": "and",
+   "s": 87560,
+   "e": 87600
+  },
+  {
+   "w": "other",
+   "s": 87600,
+   "e": 87800
+  },
+  {
+   "w": "countries.",
+   "s": 87800,
+   "e": 88120
+  },
+  {
+   "w": "Geographically,",
+   "s": 88700,
+   "e": 89280
+  },
+  {
+   "w": "this",
+   "s": 89520,
+   "e": 89680
+  },
+  {
+   "w": "is",
+   "s": 89680,
+   "e": 89900
+  },
+  {
+   "w": "western",
+   "s": 89900,
+   "e": 90260
+  },
+  {
+   "w": "Asia.",
+   "s": 90260,
+   "e": 90600
+  },
+  {
+   "w": "But",
+   "s": 90920,
+   "e": 91000
+  },
+  {
+   "w": "when",
+   "s": 91000,
+   "e": 91120
+  },
+  {
+   "w": "you",
+   "s": 91120,
+   "e": 91220
+  },
+  {
+   "w": "hear",
+   "s": 91220,
+   "e": 91460
+  },
+  {
+   "w": "Middle",
+   "s": 91460,
+   "e": 91700
+  },
+  {
+   "w": "East,",
+   "s": 91700,
+   "e": 92180
+  },
+  {
+   "w": "that",
+   "s": 92340,
+   "e": 92440
+  },
+  {
+   "w": "often",
+   "s": 92440,
+   "e": 92740
+  },
+  {
+   "w": "includes",
+   "s": 92740,
+   "e": 93040
+  },
+  {
+   "w": "Egypt",
+   "s": 93040,
+   "e": 93460
+  },
+  {
+   "w": "too,",
+   "s": 93460,
+   "e": 93780
+  },
+  {
+   "w": "even",
+   "s": 94060,
+   "e": 94220
+  },
+  {
+   "w": "though",
+   "s": 94220,
+   "e": 94360
+  },
+  {
+   "w": "it",
+   "s": 94360,
+   "e": 94500
+  },
+  {
+   "w": "lies",
+   "s": 94500,
+   "e": 94680
+  },
+  {
+   "w": "almost",
+   "s": 94680,
+   "e": 94980
+  },
+  {
+   "w": "entirely",
+   "s": 94980,
+   "e": 95560
+  },
+  {
+   "w": "in",
+   "s": 95560,
+   "e": 95880
+  },
+  {
+   "w": "Africa.",
+   "s": 95880,
+   "e": 96180
+  },
+  {
+   "w": "So,",
+   "s": 96780,
+   "e": 96980
+  },
+  {
+   "w": "now",
+   "s": 97200,
+   "e": 97380
+  },
+  {
+   "w": "you",
+   "s": 97380,
+   "e": 97500
+  },
+  {
+   "w": "know.",
+   "s": 97500,
+   "e": 97640
+  }
+ ],
+ "pauses_ms": [
+  [
+   440,
+   1020
+  ],
+  [
+   2240,
+   2620
+  ],
+  [
+   6100,
+   6400
+  ],
+  [
+   7860,
+   8260
+  ],
+  [
+   9580,
+   10020
+  ],
+  [
+   12940,
+   13240
+  ],
+  [
+   15680,
+   16000
+  ],
+  [
+   20620,
+   21040
+  ],
+  [
+   22260,
+   22620
+  ],
+  [
+   22920,
+   23380
+  ],
+  [
+   23660,
+   24200
+  ],
+  [
+   24460,
+   25000
+  ],
+  [
+   28920,
+   29420
+  ],
+  [
+   32820,
+   33240
+  ],
+  [
+   33900,
+   34280
+  ],
+  [
+   35720,
+   36160
+  ],
+  [
+   40820,
+   41280
+  ],
+  [
+   45980,
+   46380
+  ],
+  [
+   47240,
+   47580
+  ],
+  [
+   48000,
+   48420
+  ],
+  [
+   49240,
+   49620
+  ],
+  [
+   49800,
+   50140
+  ],
+  [
+   50600,
+   51020
+  ],
+  [
+   54080,
+   54440
+  ],
+  [
+   55020,
+   55420
+  ],
+  [
+   59100,
+   59460
+  ],
+  [
+   59880,
+   60300
+  ],
+  [
+   60680,
+   61260
+  ],
+  [
+   62880,
+   63300
+  ],
+  [
+   68740,
+   69060
+  ],
+  [
+   71100,
+   71600
+  ],
+  [
+   76060,
+   76360
+  ],
+  [
+   78240,
+   78580
+  ],
+  [
+   82840,
+   83220
+  ],
+  [
+   84400,
+   84740
+  ],
+  [
+   84960,
+   85400
+  ],
+  [
+   85900,
+   86300
+  ],
+  [
+   86480,
+   86920
+  ],
+  [
+   87220,
+   87560
+  ],
+  [
+   88120,
+   88700
+  ],
+  [
+   90600,
+   90920
+  ],
+  [
+   96180,
+   96780
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 6100,
+   "text": "Asia. Home to 48 countries. But do you know where the Middle East is? Which countries are part of Central Asia?"
+  },
+  {
+   "s": 6400,
+   "e": 11040,
+   "text": "And what the difference is between South, East, and Southeast Asia? So, let's figure it out."
+  },
+  {
+   "s": 11240,
+   "e": 15680,
+   "text": "Asia is the largest continent on Earth, covering almost a third of all the land on the planet."
+  },
+  {
+   "s": 16000,
+   "e": 20620,
+   "text": "About 5 billion people live here, and nearly half of them are right here in South Asia."
+  },
+  {
+   "s": 21040,
+   "e": 26480,
+   "text": "This region includes India, Pakistan, Afghanistan, Bangladesh, smaller countries in the Himalayas,"
+  },
+  {
+   "s": 26480,
+   "e": 30980,
+   "text": "and island nations like Sri Lanka and the Maldives. North of South Asia is a group of"
+  },
+  {
+   "s": 30980,
+   "e": 35720,
+   "text": "countries whose names end in Stan, such as Kazakhstan, Uzbekistan, and other countries."
+  },
+  {
+   "s": 36160,
+   "e": 40820,
+   "text": "So, all the Stan countries except Afghanistan and Pakistan are part of Central Asia."
+  },
+  {
+   "s": 41280,
+   "e": 45980,
+   "text": "And beyond the vast mountain ranges, such as the Himalayas and the Tian Shan lies East Asia."
+  },
+  {
+   "s": 46380,
+   "e": 50600,
+   "text": "It includes China, Mongolia, North and South Korea, Japan, and Taiwan."
+  },
+  {
+   "s": 51020,
+   "e": 55720,
+   "text": "And everything located right here is Southeast Asia. That's Vietnam, Thailand,"
+  },
+  {
+   "s": 55720,
+   "e": 59100,
+   "text": "their neighbors on the mainland, as well as island nations like Indonesia,"
+  },
+  {
+   "s": 59460,
+   "e": 62880,
+   "text": "the Philippines, and others. And way up north is Russia."
+  },
+  {
+   "s": 63300,
+   "e": 68740,
+   "text": "The UN classifies the whole country as part of Europe, but about 77% of its territory lies in Asia."
+  },
+  {
+   "s": 69060,
+   "e": 72940,
+   "text": "So, this part is often called Northern Asia. And finally, the Middle East."
+  },
+  {
+   "s": 73200,
+   "e": 76060,
+   "text": "It's funny how the westernmost part of Asia is called Middle."
+  },
+  {
+   "s": 76360,
+   "e": 81380,
+   "text": "The name comes from a European point of view. China and Japan were far East, while this region was"
+  },
+  {
+   "s": 81380,
+   "e": 87220,
+   "text": "East, but not that far. This region includes Iran, Iraq, Saudi Arabia, Israel, Palestine,"
+  },
+  {
+   "s": 87560,
+   "e": 92180,
+   "text": "and other countries. Geographically, this is western Asia. But when you hear Middle East,"
+  },
+  {
+   "s": 92340,
+   "e": 96180,
+   "text": "that often includes Egypt too, even though it lies almost entirely in Africa."
+  },
+  {
+   "s": 96780,
+   "e": 97640,
+   "text": "So, now you know."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 3300,
+   "dur_ms": 3300,
+   "motion": 6.12,
+   "luma": 99.6,
+   "sat": 156.7,
+   "palette": [
+    "#082e3d",
+    "#ccccc7",
+    "#3a5656"
+   ]
+  },
+  {
+   "start_ms": 3300,
+   "end_ms": 5267,
+   "dur_ms": 1967,
+   "motion": 8.99,
+   "luma": 146.4,
+   "sat": 176.0,
+   "palette": [
+    "#383c32",
+    "#dd8110",
+    "#d6c8b2"
+   ]
+  },
+  {
+   "start_ms": 5267,
+   "end_ms": 7333,
+   "dur_ms": 2067,
+   "motion": 5.2,
+   "luma": 106.0,
+   "sat": 156.0,
+   "palette": [
+    "#262c19",
+    "#b43610",
+    "#7a6753"
+   ]
+  },
+  {
+   "start_ms": 7333,
+   "end_ms": 10500,
+   "dur_ms": 3167,
+   "motion": 6.1,
+   "luma": 84.6,
+   "sat": 170.6,
+   "palette": [
+    "#0d2b32",
+    "#4d5c36",
+    "#b8ad72"
+   ]
+  },
+  {
+   "start_ms": 10500,
+   "end_ms": 98000,
+   "dur_ms": 87500,
+   "motion": 6.62,
+   "luma": 125.5,
+   "sat": 167.1,
+   "palette": [
+    "#0f4254",
+    "#5c5c30",
+    "#c7bd6b"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 67,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 67,
+   "end_ms": 1100,
+   "total_zoom": 0.41,
+   "peak_zoom_rate_pct_per_frame": 7.15
+  },
+  {
+   "type": "hold",
+   "start_ms": 1100,
+   "end_ms": 2967,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 2967,
+   "end_ms": 4367,
+   "total_zoom": 0.04,
+   "peak_zoom_rate_pct_per_frame": 36.12
+  },
+  {
+   "type": "hold",
+   "start_ms": 4367,
+   "end_ms": 5367,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "pan",
+   "start_ms": 5367,
+   "end_ms": 6033,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 6033,
+   "end_ms": 7033,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 7033,
+   "end_ms": 7933,
+   "total_zoom": 1.18,
+   "peak_zoom_rate_pct_per_frame": 0.81
+  },
+  {
+   "type": "pan",
+   "start_ms": 7933,
+   "end_ms": 8133,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 8133,
+   "end_ms": 8433,
+   "total_zoom": 1.06,
+   "peak_zoom_rate_pct_per_frame": 1.35
+  },
+  {
+   "type": "hold",
+   "start_ms": 8433,
+   "end_ms": 8700,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.15
+  },
+  {
+   "type": "pan",
+   "start_ms": 8700,
+   "end_ms": 8933,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 8933,
+   "end_ms": 9167,
+   "total_zoom": 1.06,
+   "peak_zoom_rate_pct_per_frame": 1.11
+  },
+  {
+   "type": "hold",
+   "start_ms": 9167,
+   "end_ms": 10167,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 10167,
+   "end_ms": 11733,
+   "total_zoom": 0.02,
+   "peak_zoom_rate_pct_per_frame": 41.58
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 11733,
+   "end_ms": 12000,
+   "total_zoom": 1.07,
+   "peak_zoom_rate_pct_per_frame": 1.55
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 12000,
+   "end_ms": 13367,
+   "total_zoom": 0.33,
+   "peak_zoom_rate_pct_per_frame": 4.78
+  },
+  {
+   "type": "hold",
+   "start_ms": 13367,
+   "end_ms": 14633,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "pan",
+   "start_ms": 14633,
+   "end_ms": 15067,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 15067,
+   "end_ms": 16100,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 16100,
+   "end_ms": 17400,
+   "total_zoom": 2.63,
+   "peak_zoom_rate_pct_per_frame": 4.62
+  },
+  {
+   "type": "hold",
+   "start_ms": 17400,
+   "end_ms": 19167,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 19167,
+   "end_ms": 20167,
+   "total_zoom": 1.78,
+   "peak_zoom_rate_pct_per_frame": 3.52
+  },
+  {
+   "type": "pan",
+   "start_ms": 20167,
+   "end_ms": 20433,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "hold",
+   "start_ms": 20433,
+   "end_ms": 21967,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 21967,
+   "end_ms": 23033,
+   "total_zoom": 1.29,
+   "peak_zoom_rate_pct_per_frame": 1.42
+  },
+  {
+   "type": "hold",
+   "start_ms": 23033,
+   "end_ms": 23833,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 23833,
+   "end_ms": 24733,
+   "total_zoom": 1.14,
+   "peak_zoom_rate_pct_per_frame": 0.69
+  },
+  {
+   "type": "hold",
+   "start_ms": 24733,
+   "end_ms": 26867,
+   "total_zoom": 1.05,
+   "peak_zoom_rate_pct_per_frame": 0.18
+  },
+  {
+   "type": "pan",
+   "start_ms": 26867,
+   "end_ms": 27400,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 27400,
+   "end_ms": 27833,
+   "total_zoom": 0.89,
+   "peak_zoom_rate_pct_per_frame": 2.02
+  },
+  {
+   "type": "hold",
+   "start_ms": 27833,
+   "end_ms": 29833,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 29833,
+   "end_ms": 30067,
+   "total_zoom": 0.93,
+   "peak_zoom_rate_pct_per_frame": 1.29
+  },
+  {
+   "type": "pan",
+   "start_ms": 30067,
+   "end_ms": 31033,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "hold",
+   "start_ms": 31033,
+   "end_ms": 32100,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 32100,
+   "end_ms": 33067,
+   "total_zoom": 1.78,
+   "peak_zoom_rate_pct_per_frame": 4.39
+  },
+  {
+   "type": "hold",
+   "start_ms": 33067,
+   "end_ms": 33300,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "pan",
+   "start_ms": 33300,
+   "end_ms": 33667,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.1
+  },
+  {
+   "type": "hold",
+   "start_ms": 33667,
+   "end_ms": 34267,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.11
+  },
+  {
+   "type": "pan",
+   "start_ms": 34267,
+   "end_ms": 35133,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.12
+  },
+  {
+   "type": "hold",
+   "start_ms": 35133,
+   "end_ms": 36733,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 36733,
+   "end_ms": 37100,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 1.02
+  },
+  {
+   "type": "hold",
+   "start_ms": 37100,
+   "end_ms": 38000,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "pan",
+   "start_ms": 38000,
+   "end_ms": 38733,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 38733,
+   "end_ms": 39467,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 39467,
+   "end_ms": 40733,
+   "total_zoom": 0.51,
+   "peak_zoom_rate_pct_per_frame": 3.71
+  },
+  {
+   "type": "hold",
+   "start_ms": 40733,
+   "end_ms": 41667,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "pan",
+   "start_ms": 41667,
+   "end_ms": 41900,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 41900,
+   "end_ms": 42233,
+   "total_zoom": 1.06,
+   "peak_zoom_rate_pct_per_frame": 0.83
+  },
+  {
+   "type": "hold",
+   "start_ms": 42233,
+   "end_ms": 45267,
+   "total_zoom": 1.1,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "pan",
+   "start_ms": 45267,
+   "end_ms": 46400,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.2
+  },
+  {
+   "type": "hold",
+   "start_ms": 46400,
+   "end_ms": 47300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.12
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 47300,
+   "end_ms": 47767,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.8
+  },
+  {
+   "type": "hold",
+   "start_ms": 47767,
+   "end_ms": 48467,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.21
+  },
+  {
+   "type": "pan",
+   "start_ms": 48467,
+   "end_ms": 49400,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "hold",
+   "start_ms": 49400,
+   "end_ms": 50433,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.13
+  },
+  {
+   "type": "pan",
+   "start_ms": 50433,
+   "end_ms": 50967,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "hold",
+   "start_ms": 50967,
+   "end_ms": 52000,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "pan",
+   "start_ms": 52000,
+   "end_ms": 52200,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 52200,
+   "end_ms": 52633,
+   "total_zoom": 1.04,
+   "peak_zoom_rate_pct_per_frame": 0.52
+  },
+  {
+   "type": "hold",
+   "start_ms": 52633,
+   "end_ms": 54267,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 54267,
+   "end_ms": 55367,
+   "total_zoom": 2.4,
+   "peak_zoom_rate_pct_per_frame": 5.27
+  },
+  {
+   "type": "hold",
+   "start_ms": 55367,
+   "end_ms": 57667,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.4
+  },
+  {
+   "type": "pan",
+   "start_ms": 57667,
+   "end_ms": 57867,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 57867,
+   "end_ms": 58700,
+   "total_zoom": 0.82,
+   "peak_zoom_rate_pct_per_frame": 1.79
+  },
+  {
+   "type": "hold",
+   "start_ms": 58700,
+   "end_ms": 61200,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 61200,
+   "end_ms": 62733,
+   "total_zoom": 0.37,
+   "peak_zoom_rate_pct_per_frame": 5.26
+  },
+  {
+   "type": "hold",
+   "start_ms": 62733,
+   "end_ms": 63433,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 63433,
+   "end_ms": 64267,
+   "total_zoom": 0.87,
+   "peak_zoom_rate_pct_per_frame": 2.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 64267,
+   "end_ms": 65433,
+   "total_zoom": 2.43,
+   "peak_zoom_rate_pct_per_frame": 7.19
+  },
+  {
+   "type": "hold",
+   "start_ms": 65433,
+   "end_ms": 66200,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "pan",
+   "start_ms": 66200,
+   "end_ms": 67400,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 67400,
+   "end_ms": 68900,
+   "total_zoom": 0.45,
+   "peak_zoom_rate_pct_per_frame": 3.52
+  },
+  {
+   "type": "hold",
+   "start_ms": 68900,
+   "end_ms": 70133,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.4
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 70133,
+   "end_ms": 70933,
+   "total_zoom": 1.15,
+   "peak_zoom_rate_pct_per_frame": 0.89
+  },
+  {
+   "type": "hold",
+   "start_ms": 70933,
+   "end_ms": 71867,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 71867,
+   "end_ms": 72933,
+   "total_zoom": 1.59,
+   "peak_zoom_rate_pct_per_frame": 3.09
+  },
+  {
+   "type": "hold",
+   "start_ms": 72933,
+   "end_ms": 74133,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.14
+  },
+  {
+   "type": "pan",
+   "start_ms": 74133,
+   "end_ms": 74333,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 74333,
+   "end_ms": 75400,
+   "total_zoom": 0.65,
+   "peak_zoom_rate_pct_per_frame": 2.46
+  },
+  {
+   "type": "hold",
+   "start_ms": 75400,
+   "end_ms": 76700,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 76700,
+   "end_ms": 77867,
+   "total_zoom": 1.91,
+   "peak_zoom_rate_pct_per_frame": 3.5
+  },
+  {
+   "type": "hold",
+   "start_ms": 77867,
+   "end_ms": 78467,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "pan",
+   "start_ms": 78467,
+   "end_ms": 79767,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.17
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 79767,
+   "end_ms": 80533,
+   "total_zoom": 1.12,
+   "peak_zoom_rate_pct_per_frame": 1.06
+  },
+  {
+   "type": "hold",
+   "start_ms": 80533,
+   "end_ms": 81067,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "pan",
+   "start_ms": 81067,
+   "end_ms": 82933,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "hold",
+   "start_ms": 82933,
+   "end_ms": 83500,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 83500,
+   "end_ms": 84633,
+   "total_zoom": 1.28,
+   "peak_zoom_rate_pct_per_frame": 1.05
+  },
+  {
+   "type": "hold",
+   "start_ms": 84633,
+   "end_ms": 89067,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 89067,
+   "end_ms": 90500,
+   "total_zoom": 0.56,
+   "peak_zoom_rate_pct_per_frame": 2.91
+  },
+  {
+   "type": "hold",
+   "start_ms": 90500,
+   "end_ms": 92367,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 92367,
+   "end_ms": 93467,
+   "total_zoom": 1.5,
+   "peak_zoom_rate_pct_per_frame": 2.52
+  },
+  {
+   "type": "hold",
+   "start_ms": 93467,
+   "end_ms": 95167,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 95167,
+   "end_ms": 96333,
+   "total_zoom": 0.44,
+   "peak_zoom_rate_pct_per_frame": 5.4
+  },
+  {
+   "type": "hold",
+   "start_ms": 96333,
+   "end_ms": 96533,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "pan",
+   "start_ms": 96533,
+   "end_ms": 97433,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.08
+  },
+  {
+   "type": "hold",
+   "start_ms": 97433,
+   "end_ms": 98000,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.08
+  }
+ ],
+ "popins": [
+  {
+   "f": 98,
+   "ms": 3267,
+   "strength": 4.2
+  },
+  {
+   "f": 158,
+   "ms": 5267,
+   "strength": 41.7
+  },
+  {
+   "f": 220,
+   "ms": 7333,
+   "strength": 25.0
+  },
+  {
+   "f": 246,
+   "ms": 8200,
+   "strength": 3.7
+  },
+  {
+   "f": 315,
+   "ms": 10500,
+   "strength": 401.8
+  },
+  {
+   "f": 348,
+   "ms": 11600,
+   "strength": 3.5
+  },
+  {
+   "f": 897,
+   "ms": 29900,
+   "strength": 6.1
+  },
+  {
+   "f": 1108,
+   "ms": 36933,
+   "strength": 7.1
+  },
+  {
+   "f": 1639,
+   "ms": 54633,
+   "strength": 6.6
+  },
+  {
+   "f": 1730,
+   "ms": 57667,
+   "strength": 34.1
+  },
+  {
+   "f": 1938,
+   "ms": 64600,
+   "strength": 4.1
+  },
+  {
+   "f": 2304,
+   "ms": 76800,
+   "strength": 16.6
+  },
+  {
+   "f": 2781,
+   "ms": 92700,
+   "strength": 9.4
+  }
+ ],
+ "sfx_hits_ms": [
+  2770,
+  4560,
+  4600,
+  5660,
+  6430,
+  8290,
+  8770,
+  8990,
+  10120,
+  10180,
+  10490,
+  11280,
+  13250,
+  14080,
+  14600,
+  16010,
+  16050,
+  16490,
+  18130,
+  19460,
+  20230,
+  21190,
+  24170,
+  24860,
+  26630,
+  28300,
+  29590,
+  29980,
+  33300,
+  34290,
+  34450,
+  36260,
+  36580,
+  37980,
+  41350,
+  41850,
+  41980,
+  43180,
+  45150,
+  46480,
+  48830,
+  49610,
+  51200,
+  51360,
+  54600,
+  56100,
+  57290,
+  59510,
+  60350,
+  61330,
+  63100,
+  63340,
+  66080,
+  69170,
+  71670,
+  71830,
+  73230,
+  74060,
+  75960,
+  76430,
+  78580,
+  81960,
+  82130,
+  82460,
+  83290,
+  85330,
+  86300,
+  86900,
+  87560,
+  88720,
+  89610,
+  90980,
+  91680,
+  92410,
+  94110,
+  95280,
+  96940,
+  97320
+ ],
+ "silence_gaps_ms": [],
+ "loudness_db_per_500ms": [
+  -12.6,
+  -21.9,
+  -8.8,
+  -7.5,
+  -13.8,
+  -16.4,
+  -5.7,
+  -6.2,
+  -14.0,
+  -7.4,
+  -6.9,
+  -8.1,
+  -11.0,
+  -6.0,
+  -8.7,
+  -9.1,
+  -15.3,
+  -12.9,
+  -8.1,
+  -28.6,
+  -15.1,
+  -5.9,
+  -12.4,
+  -5.9,
+  -7.9,
+  -9.2,
+  -13.9,
+  -7.8,
+  -8.6,
+  -7.9,
+  -6.7,
+  -25.0,
+  -8.9,
+  -5.8,
+  -8.4,
+  -13.2,
+  -7.3,
+  -8.2,
+  -7.3,
+  -8.8,
+  -7.8,
+  -21.7,
+  -12.4,
+  -7.4,
+  -6.9,
+  -8.7,
+  -14.0,
+  -8.6,
+  -8.1,
+  -15.2,
+  -7.4,
+  -6.1,
+  -8.3,
+  -8.7,
+  -7.5,
+  -9.0,
+  -6.1,
+  -12.4,
+  -22.8,
+  -5.3,
+  -8.0,
+  -7.5,
+  -8.4,
+  -6.5,
+  -8.8,
+  -10.8,
+  -14.3,
+  -8.8,
+  -11.5,
+  -10.9,
+  -7.9,
+  -15.8,
+  -19.5,
+  -6.7,
+  -8.5,
+  -12.0,
+  -8.4,
+  -9.1,
+  -12.3,
+  -13.1,
+  -8.2,
+  -11.9,
+  -18.1,
+  -5.2,
+  -6.3,
+  -12.2,
+  -10.4,
+  -5.8,
+  -11.0,
+  -10.7,
+  -9.3,
+  -8.6,
+  -20.2,
+  -7.5,
+  -10.5,
+  -5.8,
+  -12.5,
+  -8.6,
+  -10.1,
+  -10.8,
+  -12.6,
+  -17.0,
+  -11.4,
+  -6.8,
+  -5.4,
+  -10.9,
+  -12.1,
+  -10.5,
+  -21.0,
+  -6.7,
+  -10.7,
+  -11.8,
+  -5.9,
+  -6.6,
+  -12.0,
+  -6.1,
+  -6.8,
+  -9.3,
+  -11.5,
+  -7.3,
+  -13.6,
+  -14.5,
+  -16.9,
+  -4.3,
+  -18.6,
+  -10.5,
+  -16.1,
+  -4.9,
+  -8.4,
+  -7.3,
+  -9.6,
+  -15.9,
+  -6.9,
+  -6.3,
+  -7.7,
+  -9.7,
+  -8.1,
+  -13.6,
+  -10.0,
+  -5.9,
+  -8.7,
+  -7.7,
+  -21.2,
+  -9.1,
+  -11.6,
+  -10.3,
+  -11.9,
+  -6.1,
+  -6.7,
+  -9.2,
+  -8.2,
+  -8.5,
+  -12.6,
+  -5.3,
+  -6.4,
+  -9.4,
+  -15.5,
+  -7.7,
+  -6.4,
+  -10.1,
+  -15.4,
+  -6.6,
+  -8.8,
+  -13.9,
+  -9.0,
+  -14.3,
+  -13.8,
+  -5.6,
+  -6.7,
+  -9.2,
+  -16.5,
+  -5.4,
+  -13.6,
+  -12.3,
+  -9.3,
+  -8.1,
+  -22.3,
+  -11.1,
+  -11.5,
+  -8.4,
+  -7.5,
+  -16.4,
+  -5.2,
+  -5.3,
+  -12.8,
+  -6.9,
+  -9.4,
+  -12.9,
+  -6.2,
+  -6.4,
+  -10.1,
+  -8.8,
+  -16.8,
+  -20.2,
+  -9.8,
+  -20.5
+ ]
+}

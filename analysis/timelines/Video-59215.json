@@ -1,0 +1,2414 @@
+{
+ "meta": {
+  "name": "Video-59215",
+  "duration_s": 73.17,
+  "language": "en",
+  "words": 223,
+  "wpm": 182.9,
+  "speech_ratio": 0.72,
+  "first_word_ms": 0,
+  "pauses_300ms": 35,
+  "hook_0_3s": "This is France. It shares land borders with Spain,",
+  "ending_last_6s": "region of France, where residents hold French citizenship, use the euro, and live under French law.",
+  "questions": 3,
+  "hard_cuts": 3,
+  "cuts_per_min": 2.5,
+  "camera_moves_per_min": 72.2,
+  "camera_share": {
+   "zoom_in": 0.2,
+   "zoom_out": 0.17,
+   "pan": 0.05,
+   "hold": 0.58
+  },
+  "hook_zoom_0_3s": 4.3,
+  "popins": 27,
+  "popins_per_min": 22.1,
+  "popins_on_sfx": 0.11,
+  "visual_events": 117,
+  "visual_event_gap_ms_median": 367,
+  "visual_event_gap_ms_p90": 1350,
+  "visual_events_on_word_150ms": 0.73,
+  "audio": {
+   "tempo": 122.4,
+   "onsets_per_s": 3.91,
+   "sfx_hits": 55,
+   "silence_gaps": 2,
+   "loud_first3s_db": -12.3,
+   "loud_mean_db": -11.5,
+   "centroid_hz": 1705
+  },
+  "visual": {
+   "luma_mean": 124.2,
+   "sat_mean": 114.8,
+   "motion_mean": 4.48,
+   "motion_first3s": 8.17,
+   "caption_band_mean": 0.082
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.67,
+   "cuts_on_beat_70ms": 0.0,
+   "cuts_on_hit_100ms": 0.0
+  }
+ },
+ "words": [
+  {
+   "w": "This",
+   "s": 0,
+   "e": 260
+  },
+  {
+   "w": "is",
+   "s": 260,
+   "e": 660
+  },
+  {
+   "w": "France.",
+   "s": 660,
+   "e": 980
+  },
+  {
+   "w": "It",
+   "s": 1520,
+   "e": 1620
+  },
+  {
+   "w": "shares",
+   "s": 1620,
+   "e": 1880
+  },
+  {
+   "w": "land",
+   "s": 1880,
+   "e": 2180
+  },
+  {
+   "w": "borders",
+   "s": 2180,
+   "e": 2460
+  },
+  {
+   "w": "with",
+   "s": 2460,
+   "e": 2820
+  },
+  {
+   "w": "Spain,",
+   "s": 2820,
+   "e": 3100
+  },
+  {
+   "w": "Belgium,",
+   "s": 3460,
+   "e": 3640
+  },
+  {
+   "w": "Germany,",
+   "s": 4140,
+   "e": 4320
+  },
+  {
+   "w": "Switzerland,",
+   "s": 4800,
+   "e": 4960
+  },
+  {
+   "w": "and",
+   "s": 5280,
+   "e": 5460
+  },
+  {
+   "w": "Italy.",
+   "s": 5460,
+   "e": 5720
+  },
+  {
+   "w": "And",
+   "s": 6060,
+   "e": 6100
+  },
+  {
+   "w": "don't",
+   "s": 6100,
+   "e": 6220
+  },
+  {
+   "w": "forget",
+   "s": 6220,
+   "e": 6440
+  },
+  {
+   "w": "Andorra,",
+   "s": 6440,
+   "e": 6960
+  },
+  {
+   "w": "Luxembourg,",
+   "s": 7220,
+   "e": 7540
+  },
+  {
+   "w": "Monaco,",
+   "s": 7820,
+   "e": 8080
+  },
+  {
+   "w": "Suriname,",
+   "s": 8720,
+   "e": 9080
+  },
+  {
+   "w": "and",
+   "s": 9300,
+   "e": 9340
+  },
+  {
+   "w": "Brazil.",
+   "s": 9340,
+   "e": 9640
+  },
+  {
+   "w": "Yeah,",
+   "s": 10640,
+   "e": 11160
+  },
+  {
+   "w": "that",
+   "s": 11400,
+   "e": 11620
+  },
+  {
+   "w": "Brazil.",
+   "s": 11620,
+   "e": 11980
+  },
+  {
+   "w": "So",
+   "s": 12500,
+   "e": 12660
+  },
+  {
+   "w": "how",
+   "s": 12660,
+   "e": 12920
+  },
+  {
+   "w": "did",
+   "s": 12920,
+   "e": 13020
+  },
+  {
+   "w": "part",
+   "s": 13020,
+   "e": 13220
+  },
+  {
+   "w": "of",
+   "s": 13220,
+   "e": 13340
+  },
+  {
+   "w": "France,",
+   "s": 13340,
+   "e": 13600
+  },
+  {
+   "w": "known",
+   "s": 13800,
+   "e": 13920
+  },
+  {
+   "w": "as",
+   "s": 13920,
+   "e": 14100
+  },
+  {
+   "w": "French",
+   "s": 14100,
+   "e": 14280
+  },
+  {
+   "w": "Guiana,",
+   "s": 14280,
+   "e": 14700
+  },
+  {
+   "w": "end",
+   "s": 15000,
+   "e": 15140
+  },
+  {
+   "w": "up",
+   "s": 15140,
+   "e": 15300
+  },
+  {
+   "w": "on",
+   "s": 15300,
+   "e": 15460
+  },
+  {
+   "w": "another",
+   "s": 15460,
+   "e": 15740
+  },
+  {
+   "w": "continent?",
+   "s": 15740,
+   "e": 16120
+  },
+  {
+   "w": "While",
+   "s": 16580,
+   "e": 16760
+  },
+  {
+   "w": "the",
+   "s": 16760,
+   "e": 16880
+  },
+  {
+   "w": "answer,",
+   "s": 16880,
+   "e": 17140
+  },
+  {
+   "w": "as",
+   "s": 17440,
+   "e": 17620
+  },
+  {
+   "w": "usual,",
+   "s": 17620,
+   "e": 18000
+  },
+  {
+   "w": "Colonialism.",
+   "s": 18380,
+   "e": 19040
+  },
+  {
+   "w": "1493,",
+   "s": 19800,
+   "e": 20320
+  },
+  {
+   "w": "Christopher",
+   "s": 20540,
+   "e": 20880
+  },
+  {
+   "w": "Columbus",
+   "s": 20880,
+   "e": 21240
+  },
+  {
+   "w": "has",
+   "s": 21240,
+   "e": 21480
+  },
+  {
+   "w": "just",
+   "s": 21480,
+   "e": 21760
+  },
+  {
+   "w": "returned",
+   "s": 21760,
+   "e": 22060
+  },
+  {
+   "w": "from",
+   "s": 22060,
+   "e": 22280
+  },
+  {
+   "w": "his",
+   "s": 22280,
+   "e": 22420
+  },
+  {
+   "w": "voyage",
+   "s": 22420,
+   "e": 22660
+  },
+  {
+   "w": "and",
+   "s": 22660,
+   "e": 23000
+  },
+  {
+   "w": "tells",
+   "s": 23000,
+   "e": 23220
+  },
+  {
+   "w": "Europe",
+   "s": 23220,
+   "e": 23480
+  },
+  {
+   "w": "about",
+   "s": 23480,
+   "e": 23760
+  },
+  {
+   "w": "a",
+   "s": 23760,
+   "e": 23880
+  },
+  {
+   "w": "route",
+   "s": 23880,
+   "e": 24100
+  },
+  {
+   "w": "to",
+   "s": 24100,
+   "e": 24300
+  },
+  {
+   "w": "the",
+   "s": 24300,
+   "e": 24360
+  },
+  {
+   "w": "new",
+   "s": 24360,
+   "e": 24500
+  },
+  {
+   "w": "world.",
+   "s": 24500,
+   "e": 24880
+  },
+  {
+   "w": "And",
+   "s": 25340,
+   "e": 25460
+  },
+  {
+   "w": "then",
+   "s": 25460,
+   "e": 25620
+  },
+  {
+   "w": "it",
+   "s": 25620,
+   "e": 25760
+  },
+  {
+   "w": "begins.",
+   "s": 25760,
+   "e": 26040
+  },
+  {
+   "w": "Portugal",
+   "s": 26640,
+   "e": 26960
+  },
+  {
+   "w": "and",
+   "s": 26960,
+   "e": 27200
+  },
+  {
+   "w": "Spain",
+   "s": 27200,
+   "e": 27400
+  },
+  {
+   "w": "were",
+   "s": 27400,
+   "e": 27600
+  },
+  {
+   "w": "the",
+   "s": 27600,
+   "e": 27680
+  },
+  {
+   "w": "first",
+   "s": 27680,
+   "e": 27920
+  },
+  {
+   "w": "to",
+   "s": 27920,
+   "e": 28120
+  },
+  {
+   "w": "actively",
+   "s": 28120,
+   "e": 28480
+  },
+  {
+   "w": "colonize",
+   "s": 28480,
+   "e": 28980
+  },
+  {
+   "w": "South",
+   "s": 28980,
+   "e": 29180
+  },
+  {
+   "w": "America.",
+   "s": 29180,
+   "e": 29560
+  },
+  {
+   "w": "And",
+   "s": 29840,
+   "e": 29880
+  },
+  {
+   "w": "under",
+   "s": 29880,
+   "e": 30080
+  },
+  {
+   "w": "the",
+   "s": 30080,
+   "e": 30220
+  },
+  {
+   "w": "Treaty",
+   "s": 30220,
+   "e": 30400
+  },
+  {
+   "w": "of",
+   "s": 30400,
+   "e": 30620
+  },
+  {
+   "w": "Tordesias,",
+   "s": 30620,
+   "e": 31100
+  },
+  {
+   "w": "they",
+   "s": 31540,
+   "e": 31600
+  },
+  {
+   "w": "basically",
+   "s": 31600,
+   "e": 31980
+  },
+  {
+   "w": "split",
+   "s": 31980,
+   "e": 32200
+  },
+  {
+   "w": "almost",
+   "s": 32200,
+   "e": 32500
+  },
+  {
+   "w": "the",
+   "s": 32500,
+   "e": 32700
+  },
+  {
+   "w": "entire",
+   "s": 32700,
+   "e": 33100
+  },
+  {
+   "w": "continent",
+   "s": 33100,
+   "e": 33500
+  },
+  {
+   "w": "between",
+   "s": 33500,
+   "e": 33800
+  },
+  {
+   "w": "themselves.",
+   "s": 33800,
+   "e": 34180
+  },
+  {
+   "w": "Hey,",
+   "s": 34660,
+   "e": 34880
+  },
+  {
+   "w": "I",
+   "s": 35080,
+   "e": 35220
+  },
+  {
+   "w": "won",
+   "s": 35220,
+   "e": 35400
+  },
+  {
+   "w": "in",
+   "s": 35400,
+   "e": 35580
+  },
+  {
+   "w": "too.",
+   "s": 35580,
+   "e": 35900
+  },
+  {
+   "w": "What",
+   "s": 36280,
+   "e": 36400
+  },
+  {
+   "w": "about",
+   "s": 36400,
+   "e": 36580
+  },
+  {
+   "w": "me?",
+   "s": 36580,
+   "e": 36860
+  },
+  {
+   "w": "Am",
+   "s": 37300,
+   "e": 37480
+  },
+  {
+   "w": "I",
+   "s": 37480,
+   "e": 37640
+  },
+  {
+   "w": "a",
+   "s": 37640,
+   "e": 37760
+  },
+  {
+   "w": "joke",
+   "s": 37760,
+   "e": 37960
+  },
+  {
+   "w": "to",
+   "s": 37960,
+   "e": 38140
+  },
+  {
+   "w": "you?",
+   "s": 38140,
+   "e": 38340
+  },
+  {
+   "w": "But",
+   "s": 38820,
+   "e": 38980
+  },
+  {
+   "w": "if",
+   "s": 38980,
+   "e": 39100
+  },
+  {
+   "w": "you",
+   "s": 39100,
+   "e": 39240
+  },
+  {
+   "w": "show",
+   "s": 39240,
+   "e": 39420
+  },
+  {
+   "w": "up",
+   "s": 39420,
+   "e": 39580
+  },
+  {
+   "w": "late",
+   "s": 39580,
+   "e": 39720
+  },
+  {
+   "w": "to",
+   "s": 39720,
+   "e": 39860
+  },
+  {
+   "w": "the",
+   "s": 39860,
+   "e": 39940
+  },
+  {
+   "w": "party,",
+   "s": 39940,
+   "e": 40180
+  },
+  {
+   "w": "you",
+   "s": 40520,
+   "e": 40660
+  },
+  {
+   "w": "get",
+   "s": 40660,
+   "e": 40820
+  },
+  {
+   "w": "the",
+   "s": 40820,
+   "e": 40940
+  },
+  {
+   "w": "leftover",
+   "s": 40940,
+   "e": 41220
+  },
+  {
+   "w": "pieces",
+   "s": 41220,
+   "e": 41580
+  },
+  {
+   "w": "of",
+   "s": 41580,
+   "e": 41780
+  },
+  {
+   "w": "cake.",
+   "s": 41780,
+   "e": 41960
+  },
+  {
+   "w": "The",
+   "s": 42300,
+   "e": 42360
+  },
+  {
+   "w": "northern",
+   "s": 42360,
+   "e": 42560
+  },
+  {
+   "w": "coast",
+   "s": 42560,
+   "e": 42780
+  },
+  {
+   "w": "of",
+   "s": 42780,
+   "e": 42960
+  },
+  {
+   "w": "South",
+   "s": 42960,
+   "e": 43120
+  },
+  {
+   "w": "America",
+   "s": 43120,
+   "e": 43500
+  },
+  {
+   "w": "didn't",
+   "s": 43500,
+   "e": 43860
+  },
+  {
+   "w": "look",
+   "s": 43860,
+   "e": 44000
+  },
+  {
+   "w": "very",
+   "s": 44000,
+   "e": 44240
+  },
+  {
+   "w": "attractive.",
+   "s": 44240,
+   "e": 44660
+  },
+  {
+   "w": "No",
+   "s": 45000,
+   "e": 45120
+  },
+  {
+   "w": "rich",
+   "s": 45120,
+   "e": 45320
+  },
+  {
+   "w": "empires,",
+   "s": 45320,
+   "e": 45720
+  },
+  {
+   "w": "no",
+   "s": 46000,
+   "e": 46180
+  },
+  {
+   "w": "gold,",
+   "s": 46180,
+   "e": 46520
+  },
+  {
+   "w": "just",
+   "s": 46800,
+   "e": 46940
+  },
+  {
+   "w": "jungle,",
+   "s": 46940,
+   "e": 47320
+  },
+  {
+   "w": "heat,",
+   "s": 47700,
+   "e": 47820
+  },
+  {
+   "w": "and",
+   "s": 48140,
+   "e": 48220
+  },
+  {
+   "w": "malaria.",
+   "s": 48220,
+   "e": 48480
+  },
+  {
+   "w": "Still",
+   "s": 49380,
+   "e": 49820
+  },
+  {
+   "w": "better",
+   "s": 49820,
+   "e": 50080
+  },
+  {
+   "w": "than",
+   "s": 50080,
+   "e": 50240
+  },
+  {
+   "w": "nothing.",
+   "s": 50240,
+   "e": 50540
+  },
+  {
+   "w": "So",
+   "s": 51000,
+   "e": 51220
+  },
+  {
+   "w": "England,",
+   "s": 51220,
+   "e": 51660
+  },
+  {
+   "w": "the",
+   "s": 51900,
+   "e": 51980
+  },
+  {
+   "w": "Netherlands,",
+   "s": 51980,
+   "e": 52180
+  },
+  {
+   "w": "and",
+   "s": 52500,
+   "e": 52540
+  },
+  {
+   "w": "France",
+   "s": 52540,
+   "e": 52840
+  },
+  {
+   "w": "battled",
+   "s": 52840,
+   "e": 53460
+  },
+  {
+   "w": "over",
+   "s": 53460,
+   "e": 53700
+  },
+  {
+   "w": "the",
+   "s": 53700,
+   "e": 53820
+  },
+  {
+   "w": "region,",
+   "s": 53820,
+   "e": 54100
+  },
+  {
+   "w": "and",
+   "s": 54100,
+   "e": 54520
+  },
+  {
+   "w": "it",
+   "s": 54520,
+   "e": 54620
+  },
+  {
+   "w": "was",
+   "s": 54620,
+   "e": 54720
+  },
+  {
+   "w": "eventually",
+   "s": 54720,
+   "e": 55080
+  },
+  {
+   "w": "divided",
+   "s": 55080,
+   "e": 55420
+  },
+  {
+   "w": "into",
+   "s": 55420,
+   "e": 55700
+  },
+  {
+   "w": "three",
+   "s": 55700,
+   "e": 56080
+  },
+  {
+   "w": "territories.",
+   "s": 56080,
+   "e": 56540
+  },
+  {
+   "w": "In",
+   "s": 57100,
+   "e": 57180
+  },
+  {
+   "w": "the",
+   "s": 57180,
+   "e": 57260
+  },
+  {
+   "w": "19th",
+   "s": 57260,
+   "e": 57620
+  },
+  {
+   "w": "century,",
+   "s": 57620,
+   "e": 57920
+  },
+  {
+   "w": "after",
+   "s": 58120,
+   "e": 58340
+  },
+  {
+   "w": "the",
+   "s": 58340,
+   "e": 58460
+  },
+  {
+   "w": "Wars",
+   "s": 58460,
+   "e": 58600
+  },
+  {
+   "w": "of",
+   "s": 58600,
+   "e": 58780
+  },
+  {
+   "w": "Independence,",
+   "s": 58780,
+   "e": 59160
+  },
+  {
+   "w": "new",
+   "s": 59620,
+   "e": 59700
+  },
+  {
+   "w": "countries",
+   "s": 59700,
+   "e": 60000
+  },
+  {
+   "w": "began",
+   "s": 60000,
+   "e": 60320
+  },
+  {
+   "w": "to",
+   "s": 60320,
+   "e": 60460
+  },
+  {
+   "w": "form.",
+   "s": 60460,
+   "e": 60700
+  },
+  {
+   "w": "But",
+   "s": 60980,
+   "e": 61060
+  },
+  {
+   "w": "French",
+   "s": 61060,
+   "e": 61260
+  },
+  {
+   "w": "Guiana",
+   "s": 61260,
+   "e": 61580
+  },
+  {
+   "w": "took",
+   "s": 61580,
+   "e": 61800
+  },
+  {
+   "w": "a",
+   "s": 61800,
+   "e": 61900
+  },
+  {
+   "w": "different",
+   "s": 61900,
+   "e": 62160
+  },
+  {
+   "w": "path.",
+   "s": 62160,
+   "e": 62440
+  },
+  {
+   "w": "Instead",
+   "s": 62760,
+   "e": 62960
+  },
+  {
+   "w": "of",
+   "s": 62960,
+   "e": 63100
+  },
+  {
+   "w": "becoming",
+   "s": 63100,
+   "e": 63380
+  },
+  {
+   "w": "independent,",
+   "s": 63380,
+   "e": 63920
+  },
+  {
+   "w": "France",
+   "s": 64360,
+   "e": 64420
+  },
+  {
+   "w": "gradually",
+   "s": 64420,
+   "e": 64940
+  },
+  {
+   "w": "made",
+   "s": 64940,
+   "e": 65140
+  },
+  {
+   "w": "it",
+   "s": 65140,
+   "e": 65260
+  },
+  {
+   "w": "part",
+   "s": 65260,
+   "e": 65400
+  },
+  {
+   "w": "of",
+   "s": 65400,
+   "e": 65540
+  },
+  {
+   "w": "the",
+   "s": 65540,
+   "e": 65600
+  },
+  {
+   "w": "country.",
+   "s": 65600,
+   "e": 65900
+  },
+  {
+   "w": "And",
+   "s": 66160,
+   "e": 66240
+  },
+  {
+   "w": "later,",
+   "s": 66240,
+   "e": 66500
+  },
+  {
+   "w": "it",
+   "s": 66640,
+   "e": 66720
+  },
+  {
+   "w": "became",
+   "s": 66720,
+   "e": 66920
+  },
+  {
+   "w": "an",
+   "s": 66920,
+   "e": 67080
+  },
+  {
+   "w": "overseas",
+   "s": 67080,
+   "e": 67440
+  },
+  {
+   "w": "region",
+   "s": 67440,
+   "e": 67820
+  },
+  {
+   "w": "of",
+   "s": 67820,
+   "e": 67940
+  },
+  {
+   "w": "France,",
+   "s": 67940,
+   "e": 68240
+  },
+  {
+   "w": "where",
+   "s": 68560,
+   "e": 68680
+  },
+  {
+   "w": "residents",
+   "s": 68680,
+   "e": 69000
+  },
+  {
+   "w": "hold",
+   "s": 69000,
+   "e": 69220
+  },
+  {
+   "w": "French",
+   "s": 69220,
+   "e": 69500
+  },
+  {
+   "w": "citizenship,",
+   "s": 69500,
+   "e": 70000
+  },
+  {
+   "w": "use",
+   "s": 70340,
+   "e": 70480
+  },
+  {
+   "w": "the",
+   "s": 70480,
+   "e": 70620
+  },
+  {
+   "w": "euro,",
+   "s": 70620,
+   "e": 70860
+  },
+  {
+   "w": "and",
+   "s": 71140,
+   "e": 71200
+  },
+  {
+   "w": "live",
+   "s": 71200,
+   "e": 71420
+  },
+  {
+   "w": "under",
+   "s": 71420,
+   "e": 71740
+  },
+  {
+   "w": "French",
+   "s": 71740,
+   "e": 72020
+  },
+  {
+   "w": "law.",
+   "s": 72020,
+   "e": 72260
+  }
+ ],
+ "pauses_ms": [
+  [
+   980,
+   1520
+  ],
+  [
+   3100,
+   3460
+  ],
+  [
+   3640,
+   4140
+  ],
+  [
+   4320,
+   4800
+  ],
+  [
+   4960,
+   5280
+  ],
+  [
+   5720,
+   6060
+  ],
+  [
+   8080,
+   8720
+  ],
+  [
+   9640,
+   10640
+  ],
+  [
+   11980,
+   12500
+  ],
+  [
+   14700,
+   15000
+  ],
+  [
+   16120,
+   16580
+  ],
+  [
+   17140,
+   17440
+  ],
+  [
+   18000,
+   18380
+  ],
+  [
+   19040,
+   19800
+  ],
+  [
+   24880,
+   25340
+  ],
+  [
+   26040,
+   26640
+  ],
+  [
+   31100,
+   31540
+  ],
+  [
+   34180,
+   34660
+  ],
+  [
+   35900,
+   36280
+  ],
+  [
+   36860,
+   37300
+  ],
+  [
+   38340,
+   38820
+  ],
+  [
+   40180,
+   40520
+  ],
+  [
+   41960,
+   42300
+  ],
+  [
+   44660,
+   45000
+  ],
+  [
+   47320,
+   47700
+  ],
+  [
+   47820,
+   48140
+  ],
+  [
+   48480,
+   49380
+  ],
+  [
+   50540,
+   51000
+  ],
+  [
+   52180,
+   52500
+  ],
+  [
+   56540,
+   57100
+  ],
+  [
+   59160,
+   59620
+  ],
+  [
+   62440,
+   62760
+  ],
+  [
+   63920,
+   64360
+  ],
+  [
+   68240,
+   68560
+  ],
+  [
+   70000,
+   70340
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 5720,
+   "text": "This is France. It shares land borders with Spain, Belgium, Germany, Switzerland, and Italy."
+  },
+  {
+   "s": 6060,
+   "e": 9640,
+   "text": "And don't forget Andorra, Luxembourg, Monaco, Suriname, and Brazil."
+  },
+  {
+   "s": 10640,
+   "e": 16120,
+   "text": "Yeah, that Brazil. So how did part of France, known as French Guiana, end up on another continent?"
+  },
+  {
+   "s": 16580,
+   "e": 22420,
+   "text": "While the answer, as usual, Colonialism. 1493, Christopher Columbus has just returned from his"
+  },
+  {
+   "s": 22420,
+   "e": 27600,
+   "text": "voyage and tells Europe about a route to the new world. And then it begins. Portugal and Spain were"
+  },
+  {
+   "s": 27600,
+   "e": 31980,
+   "text": "the first to actively colonize South America. And under the Treaty of Tordesias, they basically"
+  },
+  {
+   "s": 31980,
+   "e": 38340,
+   "text": "split almost the entire continent between themselves. Hey, I won in too. What about me? Am I a joke to you?"
+  },
+  {
+   "s": 38820,
+   "e": 43120,
+   "text": "But if you show up late to the party, you get the leftover pieces of cake. The northern coast of South"
+  },
+  {
+   "s": 43120,
+   "e": 48480,
+   "text": "America didn't look very attractive. No rich empires, no gold, just jungle, heat, and malaria."
+  },
+  {
+   "s": 49380,
+   "e": 54100,
+   "text": "Still better than nothing. So England, the Netherlands, and France battled over the region,"
+  },
+  {
+   "s": 54100,
+   "e": 58460,
+   "text": "and it was eventually divided into three territories. In the 19th century, after the"
+  },
+  {
+   "s": 58460,
+   "e": 62440,
+   "text": "Wars of Independence, new countries began to form. But French Guiana took a different path."
+  },
+  {
+   "s": 62760,
+   "e": 66500,
+   "text": "Instead of becoming independent, France gradually made it part of the country. And later,"
+  },
+  {
+   "s": 66640,
+   "e": 70000,
+   "text": "it became an overseas region of France, where residents hold French citizenship,"
+  },
+  {
+   "s": 70340,
+   "e": 72260,
+   "text": "use the euro, and live under French law."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 19767,
+   "dur_ms": 19767,
+   "motion": 6.88,
+   "luma": 112.0,
+   "sat": 158.1,
+   "palette": [
+    "#225d68",
+    "#685029",
+    "#e3c399"
+   ]
+  },
+  {
+   "start_ms": 19767,
+   "end_ms": 63233,
+   "dur_ms": 43467,
+   "motion": 3.34,
+   "luma": 133.9,
+   "sat": 89.3,
+   "palette": [
+    "#70807e",
+    "#1d5c00",
+    "#9f5910"
+   ]
+  },
+  {
+   "start_ms": 63233,
+   "end_ms": 67000,
+   "dur_ms": 3767,
+   "motion": 3.05,
+   "luma": 146.5,
+   "sat": 61.9,
+   "palette": [
+    "#677d7e",
+    "#b0927b",
+    "#f0e3d7"
+   ]
+  },
+  {
+   "start_ms": 67000,
+   "end_ms": 73167,
+   "dur_ms": 6167,
+   "motion": 5.71,
+   "luma": 81.6,
+   "sat": 188.2,
+   "palette": [
+    "#38481e",
+    "#07394e",
+    "#427383"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 133,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 133,
+   "end_ms": 1467,
+   "total_zoom": 4.86,
+   "peak_zoom_rate_pct_per_frame": 8.75
+  },
+  {
+   "type": "hold",
+   "start_ms": 1467,
+   "end_ms": 2667,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 2667,
+   "end_ms": 3033,
+   "total_zoom": 0.85,
+   "peak_zoom_rate_pct_per_frame": 2.04
+  },
+  {
+   "type": "hold",
+   "start_ms": 3033,
+   "end_ms": 3467,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.3
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 3467,
+   "end_ms": 4033,
+   "total_zoom": 1.09,
+   "peak_zoom_rate_pct_per_frame": 1.42
+  },
+  {
+   "type": "pan",
+   "start_ms": 4033,
+   "end_ms": 4633,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.19
+  },
+  {
+   "type": "hold",
+   "start_ms": 4633,
+   "end_ms": 5000,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "pan",
+   "start_ms": 5000,
+   "end_ms": 5200,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "hold",
+   "start_ms": 5200,
+   "end_ms": 5500,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.16
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 5500,
+   "end_ms": 5833,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 1.1
+  },
+  {
+   "type": "hold",
+   "start_ms": 5833,
+   "end_ms": 6367,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 6367,
+   "end_ms": 7733,
+   "total_zoom": 1.38,
+   "peak_zoom_rate_pct_per_frame": 2.68
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 7733,
+   "end_ms": 8300,
+   "total_zoom": 0.85,
+   "peak_zoom_rate_pct_per_frame": 1.27
+  },
+  {
+   "type": "hold",
+   "start_ms": 8300,
+   "end_ms": 11167,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 11167,
+   "end_ms": 12200,
+   "total_zoom": 0.28,
+   "peak_zoom_rate_pct_per_frame": 12.08
+  },
+  {
+   "type": "hold",
+   "start_ms": 12200,
+   "end_ms": 12667,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.4
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 12667,
+   "end_ms": 13900,
+   "total_zoom": 4.49,
+   "peak_zoom_rate_pct_per_frame": 10.91
+  },
+  {
+   "type": "hold",
+   "start_ms": 13900,
+   "end_ms": 14967,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 14967,
+   "end_ms": 16033,
+   "total_zoom": 0.31,
+   "peak_zoom_rate_pct_per_frame": 10.05
+  },
+  {
+   "type": "hold",
+   "start_ms": 16033,
+   "end_ms": 17833,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "pan",
+   "start_ms": 17833,
+   "end_ms": 18067,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 18067,
+   "end_ms": 18900,
+   "total_zoom": 1.42,
+   "peak_zoom_rate_pct_per_frame": 4.12
+  },
+  {
+   "type": "hold",
+   "start_ms": 18900,
+   "end_ms": 19700,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.11
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 19700,
+   "end_ms": 20500,
+   "total_zoom": 0.02,
+   "peak_zoom_rate_pct_per_frame": 61.85
+  },
+  {
+   "type": "hold",
+   "start_ms": 20500,
+   "end_ms": 22433,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 22433,
+   "end_ms": 22667,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.73
+  },
+  {
+   "type": "pan",
+   "start_ms": 22667,
+   "end_ms": 22967,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "hold",
+   "start_ms": 22967,
+   "end_ms": 23833,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 23833,
+   "end_ms": 24633,
+   "total_zoom": 1.54,
+   "peak_zoom_rate_pct_per_frame": 3.98
+  },
+  {
+   "type": "hold",
+   "start_ms": 24633,
+   "end_ms": 25367,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 25367,
+   "end_ms": 26067,
+   "total_zoom": 0.7,
+   "peak_zoom_rate_pct_per_frame": 3.27
+  },
+  {
+   "type": "hold",
+   "start_ms": 26067,
+   "end_ms": 26700,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 26700,
+   "end_ms": 27533,
+   "total_zoom": 1.38,
+   "peak_zoom_rate_pct_per_frame": 1.25
+  },
+  {
+   "type": "hold",
+   "start_ms": 27533,
+   "end_ms": 29400,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 29400,
+   "end_ms": 30000,
+   "total_zoom": 0.68,
+   "peak_zoom_rate_pct_per_frame": 3.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 30000,
+   "end_ms": 30367,
+   "total_zoom": 1.14,
+   "peak_zoom_rate_pct_per_frame": 1.54
+  },
+  {
+   "type": "pan",
+   "start_ms": 30367,
+   "end_ms": 30600,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "hold",
+   "start_ms": 30600,
+   "end_ms": 34500,
+   "total_zoom": 1.11,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 34500,
+   "end_ms": 34867,
+   "total_zoom": 1.58,
+   "peak_zoom_rate_pct_per_frame": 8.04
+  },
+  {
+   "type": "hold",
+   "start_ms": 34867,
+   "end_ms": 36000,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.06
+  },
+  {
+   "type": "pan",
+   "start_ms": 36000,
+   "end_ms": 36367,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "hold",
+   "start_ms": 36367,
+   "end_ms": 37200,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.13
+  },
+  {
+   "type": "pan",
+   "start_ms": 37200,
+   "end_ms": 37433,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.05
+  },
+  {
+   "type": "hold",
+   "start_ms": 37433,
+   "end_ms": 38800,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.19
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 38800,
+   "end_ms": 39533,
+   "total_zoom": 0.55,
+   "peak_zoom_rate_pct_per_frame": 5.46
+  },
+  {
+   "type": "pan",
+   "start_ms": 39533,
+   "end_ms": 39767,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 39767,
+   "end_ms": 41000,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 41000,
+   "end_ms": 41667,
+   "total_zoom": 3.8,
+   "peak_zoom_rate_pct_per_frame": 17.98
+  },
+  {
+   "type": "hold",
+   "start_ms": 41667,
+   "end_ms": 42433,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "pan",
+   "start_ms": 42433,
+   "end_ms": 42700,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 42700,
+   "end_ms": 43867,
+   "total_zoom": 0.27,
+   "peak_zoom_rate_pct_per_frame": 6.04
+  },
+  {
+   "type": "hold",
+   "start_ms": 43867,
+   "end_ms": 45600,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 45600,
+   "end_ms": 45967,
+   "total_zoom": 1.11,
+   "peak_zoom_rate_pct_per_frame": 1.5
+  },
+  {
+   "type": "hold",
+   "start_ms": 45967,
+   "end_ms": 46933,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 46933,
+   "end_ms": 47833,
+   "total_zoom": 3.83,
+   "peak_zoom_rate_pct_per_frame": 10.51
+  },
+  {
+   "type": "hold",
+   "start_ms": 47833,
+   "end_ms": 48367,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 48367,
+   "end_ms": 48667,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.53
+  },
+  {
+   "type": "hold",
+   "start_ms": 48667,
+   "end_ms": 49033,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.4
+  },
+  {
+   "type": "pan",
+   "start_ms": 49033,
+   "end_ms": 49367,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.22
+  },
+  {
+   "type": "hold",
+   "start_ms": 49367,
+   "end_ms": 51100,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.23
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 51100,
+   "end_ms": 51833,
+   "total_zoom": 0.48,
+   "peak_zoom_rate_pct_per_frame": 7.0
+  },
+  {
+   "type": "hold",
+   "start_ms": 51833,
+   "end_ms": 53267,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 53267,
+   "end_ms": 53800,
+   "total_zoom": 1.27,
+   "peak_zoom_rate_pct_per_frame": 3.64
+  },
+  {
+   "type": "hold",
+   "start_ms": 53800,
+   "end_ms": 55700,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 55700,
+   "end_ms": 56267,
+   "total_zoom": 0.88,
+   "peak_zoom_rate_pct_per_frame": 1.09
+  },
+  {
+   "type": "hold",
+   "start_ms": 56267,
+   "end_ms": 57967,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 57967,
+   "end_ms": 58900,
+   "total_zoom": 0.52,
+   "peak_zoom_rate_pct_per_frame": 3.62
+  },
+  {
+   "type": "hold",
+   "start_ms": 58900,
+   "end_ms": 59967,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.34
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 59967,
+   "end_ms": 60867,
+   "total_zoom": 1.33,
+   "peak_zoom_rate_pct_per_frame": 1.9
+  },
+  {
+   "type": "hold",
+   "start_ms": 60867,
+   "end_ms": 63067,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 63067,
+   "end_ms": 63633,
+   "total_zoom": 1.89,
+   "peak_zoom_rate_pct_per_frame": 5.99
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 63633,
+   "end_ms": 63833,
+   "total_zoom": 0.94,
+   "peak_zoom_rate_pct_per_frame": 1.27
+  },
+  {
+   "type": "hold",
+   "start_ms": 63833,
+   "end_ms": 64567,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.24
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 64567,
+   "end_ms": 65100,
+   "total_zoom": 0.87,
+   "peak_zoom_rate_pct_per_frame": 1.22
+  },
+  {
+   "type": "pan",
+   "start_ms": 65100,
+   "end_ms": 65300,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 65300,
+   "end_ms": 66333,
+   "total_zoom": 0.65,
+   "peak_zoom_rate_pct_per_frame": 3.9
+  },
+  {
+   "type": "hold",
+   "start_ms": 66333,
+   "end_ms": 67167,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 67167,
+   "end_ms": 68167,
+   "total_zoom": 1.37,
+   "peak_zoom_rate_pct_per_frame": 2.02
+  },
+  {
+   "type": "pan",
+   "start_ms": 68167,
+   "end_ms": 68367,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "hold",
+   "start_ms": 68367,
+   "end_ms": 68733,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.27
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 68733,
+   "end_ms": 69333,
+   "total_zoom": 1.66,
+   "peak_zoom_rate_pct_per_frame": 5.63
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 69333,
+   "end_ms": 69633,
+   "total_zoom": 0.69,
+   "peak_zoom_rate_pct_per_frame": 7.51
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 69633,
+   "end_ms": 70233,
+   "total_zoom": 1.1,
+   "peak_zoom_rate_pct_per_frame": 0.93
+  },
+  {
+   "type": "pan",
+   "start_ms": 70233,
+   "end_ms": 70633,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.26
+  },
+  {
+   "type": "hold",
+   "start_ms": 70633,
+   "end_ms": 71867,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 71867,
+   "end_ms": 72400,
+   "total_zoom": 1.59,
+   "peak_zoom_rate_pct_per_frame": 6.29
+  },
+  {
+   "type": "hold",
+   "start_ms": 72400,
+   "end_ms": 73167,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  }
+ ],
+ "popins": [
+  {
+   "f": 339,
+   "ms": 11300,
+   "strength": 30.9
+  },
+  {
+   "f": 346,
+   "ms": 11533,
+   "strength": 36.9
+  },
+  {
+   "f": 550,
+   "ms": 18333,
+   "strength": 4.2
+  },
+  {
+   "f": 558,
+   "ms": 18600,
+   "strength": 3.5
+  },
+  {
+   "f": 593,
+   "ms": 19767,
+   "strength": 657.8
+  },
+  {
+   "f": 600,
+   "ms": 20000,
+   "strength": 115.0
+  },
+  {
+   "f": 657,
+   "ms": 21900,
+   "strength": 3.7
+  },
+  {
+   "f": 704,
+   "ms": 23467,
+   "strength": 3.9
+  },
+  {
+   "f": 1038,
+   "ms": 34600,
+   "strength": 11.4
+  },
+  {
+   "f": 1169,
+   "ms": 38967,
+   "strength": 344.9
+  },
+  {
+   "f": 1177,
+   "ms": 39233,
+   "strength": 31.9
+  },
+  {
+   "f": 1239,
+   "ms": 41300,
+   "strength": 86.6
+  },
+  {
+   "f": 1412,
+   "ms": 47067,
+   "strength": 4.3
+  },
+  {
+   "f": 1474,
+   "ms": 49133,
+   "strength": 7.2
+  },
+  {
+   "f": 1544,
+   "ms": 51467,
+   "strength": 164.7
+  },
+  {
+   "f": 1603,
+   "ms": 53433,
+   "strength": 5.1
+  },
+  {
+   "f": 1633,
+   "ms": 54433,
+   "strength": 8.2
+  },
+  {
+   "f": 1642,
+   "ms": 54733,
+   "strength": 3.8
+  },
+  {
+   "f": 1655,
+   "ms": 55167,
+   "strength": 8.3
+  },
+  {
+   "f": 1663,
+   "ms": 55433,
+   "strength": 7.6
+  },
+  {
+   "f": 1670,
+   "ms": 55667,
+   "strength": 8.7
+  },
+  {
+   "f": 1808,
+   "ms": 60267,
+   "strength": 5.7
+  },
+  {
+   "f": 1899,
+   "ms": 63300,
+   "strength": 7.3
+  },
+  {
+   "f": 2009,
+   "ms": 66967,
+   "strength": 21.0
+  },
+  {
+   "f": 2081,
+   "ms": 69367,
+   "strength": 3.6
+  },
+  {
+   "f": 2153,
+   "ms": 71767,
+   "strength": 4.0
+  },
+  {
+   "f": 2163,
+   "ms": 72100,
+   "strength": 5.6
+  }
+ ],
+ "sfx_hits_ms": [
+  140,
+  3030,
+  3470,
+  4110,
+  4670,
+  4700,
+  5430,
+  6070,
+  6180,
+  7200,
+  7780,
+  8770,
+  10960,
+  13490,
+  16740,
+  17170,
+  17510,
+  18390,
+  25380,
+  28220,
+  31560,
+  32180,
+  33660,
+  34770,
+  35150,
+  36160,
+  36370,
+  36740,
+  37280,
+  37450,
+  38980,
+  42330,
+  43080,
+  43690,
+  43960,
+  45080,
+  46840,
+  49330,
+  51050,
+  51170,
+  51950,
+  52730,
+  53230,
+  54520,
+  57160,
+  58190,
+  59650,
+  61040,
+  62000,
+  62790,
+  62970,
+  64310,
+  68660,
+  68810,
+  71350
+ ],
+ "silence_gaps_ms": [
+  [
+   19150,
+   19410
+  ],
+  [
+   38510,
+   38760
+  ]
+ ],
+ "loudness_db_per_500ms": [
+  -12.6,
+  -11.4,
+  -23.6,
+  -8.3,
+  -5.7,
+  -11.9,
+  -11.5,
+  -10.3,
+  -9.9,
+  -16.0,
+  -10.4,
+  -20.8,
+  -5.9,
+  -4.2,
+  -8.6,
+  -6.7,
+  -18.8,
+  -9.0,
+  -5.7,
+  -19.6,
+  -37.9,
+  -28.6,
+  -14.1,
+  -9.2,
+  -28.2,
+  -7.6,
+  -8.0,
+  -9.9,
+  -10.4,
+  -10.8,
+  -5.8,
+  -6.9,
+  -20.9,
+  -14.5,
+  -15.3,
+  -6.4,
+  -20.6,
+  -9.2,
+  -40.9,
+  -10.6,
+  -10.3,
+  -11.1,
+  -6.8,
+  -8.3,
+  -7.9,
+  -14.3,
+  -5.1,
+  -6.6,
+  -7.7,
+  -8.7,
+  -13.5,
+  -5.3,
+  -17.5,
+  -17.1,
+  -6.3,
+  -8.6,
+  -8.7,
+  -7.7,
+  -8.5,
+  -11.6,
+  -6.1,
+  -9.1,
+  -18.4,
+  -6.3,
+  -7.6,
+  -9.9,
+  -6.8,
+  -9.4,
+  -18.2,
+  -12.6,
+  -5.2,
+  -8.9,
+  -9.9,
+  -5.7,
+  -17.1,
+  -4.3,
+  -8.8,
+  -36.3,
+  -4.7,
+  -8.1,
+  -11.4,
+  -4.6,
+  -7.2,
+  -11.4,
+  -17.5,
+  -6.4,
+  -7.2,
+  -7.1,
+  -9.0,
+  -17.8,
+  -5.3,
+  -9.5,
+  -4.4,
+  -14.8,
+  -7.5,
+  -14.8,
+  -10.8,
+  -17.9,
+  -24.3,
+  -11.9,
+  -5.5,
+  -30.1,
+  -7.6,
+  -7.5,
+  -7.1,
+  -11.0,
+  -8.7,
+  -8.2,
+  -16.3,
+  -5.8,
+  -5.9,
+  -11.8,
+  -9.5,
+  -19.5,
+  -8.2,
+  -9.2,
+  -8.7,
+  -7.8,
+  -14.5,
+  -6.4,
+  -10.1,
+  -14.1,
+  -6.9,
+  -7.5,
+  -13.5,
+  -14.2,
+  -5.5,
+  -8.3,
+  -16.3,
+  -6.8,
+  -7.6,
+  -11.2,
+  -10.0,
+  -6.9,
+  -6.9,
+  -9.0,
+  -15.3,
+  -7.3,
+  -9.6,
+  -9.2,
+  -12.3,
+  -6.2,
+  -8.7,
+  -9.7,
+  -13.2,
+  -25.5,
+  -34.9
+ ]
+}

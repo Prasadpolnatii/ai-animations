@@ -1,0 +1,1880 @@
+{
+ "meta": {
+  "name": "Video-29375",
+  "duration_s": 62.1,
+  "language": "en",
+  "words": 189,
+  "wpm": 182.6,
+  "speech_ratio": 0.77,
+  "first_word_ms": 0,
+  "pauses_300ms": 21,
+  "hook_0_3s": "look at Australia. Okay, that's",
+  "ending_last_6s": "giant fence, with sheep country on one side, and much of Australia's dingo population on the other.",
+  "questions": 0,
+  "hard_cuts": 2,
+  "cuts_per_min": 1.9,
+  "camera_moves_per_min": 54.1,
+  "camera_share": {
+   "zoom_in": 0.17,
+   "zoom_out": 0.13,
+   "pan": 0.08,
+   "hold": 0.62
+  },
+  "hook_zoom_0_3s": 1.22,
+  "popins": 22,
+  "popins_per_min": 21.3,
+  "popins_on_sfx": 0.09,
+  "visual_events": 76,
+  "visual_event_gap_ms_median": 500,
+  "visual_event_gap_ms_p90": 1586,
+  "visual_events_on_word_150ms": 0.68,
+  "audio": {
+   "tempo": 120.0,
+   "onsets_per_s": 4.15,
+   "sfx_hits": 55,
+   "silence_gaps": 0,
+   "loud_first3s_db": -17.4,
+   "loud_mean_db": -11.6,
+   "centroid_hz": 1761
+  },
+  "visual": {
+   "luma_mean": 134.1,
+   "sat_mean": 151.3,
+   "motion_mean": 4.18,
+   "motion_first3s": 4.43,
+   "caption_band_mean": 0.113
+  },
+  "sync": {
+   "cuts_on_onset_70ms": 0.5,
+   "cuts_on_beat_70ms": 0.5,
+   "cuts_on_hit_100ms": 0.0
+  }
+ },
+ "words": [
+  {
+   "w": "look",
+   "s": 0,
+   "e": 280
+  },
+  {
+   "w": "at",
+   "s": 280,
+   "e": 400
+  },
+  {
+   "w": "Australia.",
+   "s": 400,
+   "e": 720
+  },
+  {
+   "w": "Okay,",
+   "s": 2020,
+   "e": 2540
+  },
+  {
+   "w": "that's",
+   "s": 2720,
+   "e": 3000
+  },
+  {
+   "w": "better.",
+   "s": 3000,
+   "e": 3180
+  },
+  {
+   "w": "And",
+   "s": 3540,
+   "e": 3680
+  },
+  {
+   "w": "if",
+   "s": 3680,
+   "e": 3760
+  },
+  {
+   "w": "we",
+   "s": 3760,
+   "e": 3840
+  },
+  {
+   "w": "take",
+   "s": 3840,
+   "e": 3960
+  },
+  {
+   "w": "a",
+   "s": 3960,
+   "e": 4080
+  },
+  {
+   "w": "closer",
+   "s": 4080,
+   "e": 4440
+  },
+  {
+   "w": "look,",
+   "s": 4440,
+   "e": 4740
+  },
+  {
+   "w": "nope,",
+   "s": 5340,
+   "e": 5560
+  },
+  {
+   "w": "not",
+   "s": 5780,
+   "e": 6000
+  },
+  {
+   "w": "there.",
+   "s": 6000,
+   "e": 6340
+  },
+  {
+   "w": "There",
+   "s": 6940,
+   "e": 7120
+  },
+  {
+   "w": "it",
+   "s": 7120,
+   "e": 7200
+  },
+  {
+   "w": "is.",
+   "s": 7200,
+   "e": 7340
+  },
+  {
+   "w": "That's",
+   "s": 7820,
+   "e": 8060
+  },
+  {
+   "w": "a",
+   "s": 8060,
+   "e": 8120
+  },
+  {
+   "w": "fence,",
+   "s": 8120,
+   "e": 8380
+  },
+  {
+   "w": "but",
+   "s": 8800,
+   "e": 9000
+  },
+  {
+   "w": "not",
+   "s": 9000,
+   "e": 9180
+  },
+  {
+   "w": "just",
+   "s": 9180,
+   "e": 9420
+  },
+  {
+   "w": "any",
+   "s": 9420,
+   "e": 9680
+  },
+  {
+   "w": "fence.",
+   "s": 9680,
+   "e": 9980
+  },
+  {
+   "w": "It's",
+   "s": 10380,
+   "e": 10520
+  },
+  {
+   "w": "the",
+   "s": 10520,
+   "e": 10680
+  },
+  {
+   "w": "longest",
+   "s": 10680,
+   "e": 11080
+  },
+  {
+   "w": "fence",
+   "s": 11080,
+   "e": 11540
+  },
+  {
+   "w": "in",
+   "s": 11540,
+   "e": 11880
+  },
+  {
+   "w": "the",
+   "s": 11880,
+   "e": 12020
+  },
+  {
+   "w": "world,",
+   "s": 12020,
+   "e": 12400
+  },
+  {
+   "w": "stretching",
+   "s": 12620,
+   "e": 12920
+  },
+  {
+   "w": "more",
+   "s": 12920,
+   "e": 13120
+  },
+  {
+   "w": "than",
+   "s": 13120,
+   "e": 13240
+  },
+  {
+   "w": "five",
+   "s": 13240,
+   "e": 13600
+  },
+  {
+   "w": "and",
+   "s": 13600,
+   "e": 13780
+  },
+  {
+   "w": "a",
+   "s": 13780,
+   "e": 13860
+  },
+  {
+   "w": "half",
+   "s": 13860,
+   "e": 14140
+  },
+  {
+   "w": "thousand",
+   "s": 14140,
+   "e": 14600
+  },
+  {
+   "w": "kilometers",
+   "s": 14600,
+   "e": 15140
+  },
+  {
+   "w": "across",
+   "s": 15140,
+   "e": 15460
+  },
+  {
+   "w": "three",
+   "s": 15460,
+   "e": 15940
+  },
+  {
+   "w": "Australian",
+   "s": 15940,
+   "e": 16420
+  },
+  {
+   "w": "states.",
+   "s": 16420,
+   "e": 16800
+  },
+  {
+   "w": "That's",
+   "s": 17280,
+   "e": 17600
+  },
+  {
+   "w": "roughly",
+   "s": 17600,
+   "e": 17780
+  },
+  {
+   "w": "the",
+   "s": 17780,
+   "e": 17960
+  },
+  {
+   "w": "distance",
+   "s": 17960,
+   "e": 18220
+  },
+  {
+   "w": "from",
+   "s": 18220,
+   "e": 18460
+  },
+  {
+   "w": "London",
+   "s": 18460,
+   "e": 18800
+  },
+  {
+   "w": "to",
+   "s": 18800,
+   "e": 19180
+  },
+  {
+   "w": "New",
+   "s": 19180,
+   "e": 19360
+  },
+  {
+   "w": "York.",
+   "s": 19360,
+   "e": 19660
+  },
+  {
+   "w": "And",
+   "s": 19980,
+   "e": 20140
+  },
+  {
+   "w": "its",
+   "s": 20140,
+   "e": 20280
+  },
+  {
+   "w": "job",
+   "s": 20280,
+   "e": 20600
+  },
+  {
+   "w": "is",
+   "s": 20600,
+   "e": 20920
+  },
+  {
+   "w": "to",
+   "s": 20920,
+   "e": 21020
+  },
+  {
+   "w": "keep",
+   "s": 21020,
+   "e": 21200
+  },
+  {
+   "w": "out",
+   "s": 21200,
+   "e": 21420
+  },
+  {
+   "w": "this",
+   "s": 21420,
+   "e": 21840
+  },
+  {
+   "w": "guy,",
+   "s": 21840,
+   "e": 22100
+  },
+  {
+   "w": "the",
+   "s": 22560,
+   "e": 22680
+  },
+  {
+   "w": "dingo.",
+   "s": 22680,
+   "e": 22940
+  },
+  {
+   "w": "It's",
+   "s": 23560,
+   "e": 23720
+  },
+  {
+   "w": "a",
+   "s": 23720,
+   "e": 23800
+  },
+  {
+   "w": "wild",
+   "s": 23800,
+   "e": 23980
+  },
+  {
+   "w": "dog,",
+   "s": 23980,
+   "e": 24320
+  },
+  {
+   "w": "about",
+   "s": 24580,
+   "e": 24760
+  },
+  {
+   "w": "the",
+   "s": 24760,
+   "e": 24900
+  },
+  {
+   "w": "size",
+   "s": 24900,
+   "e": 25120
+  },
+  {
+   "w": "of",
+   "s": 25120,
+   "e": 25240
+  },
+  {
+   "w": "a",
+   "s": 25240,
+   "e": 25340
+  },
+  {
+   "w": "medium",
+   "s": 25340,
+   "e": 25540
+  },
+  {
+   "w": "-sized",
+   "s": 25540,
+   "e": 25820
+  },
+  {
+   "w": "dog",
+   "s": 25820,
+   "e": 26200
+  },
+  {
+   "w": "you'd",
+   "s": 26200,
+   "e": 26440
+  },
+  {
+   "w": "have",
+   "s": 26440,
+   "e": 26560
+  },
+  {
+   "w": "at",
+   "s": 26560,
+   "e": 26660
+  },
+  {
+   "w": "home.",
+   "s": 26660,
+   "e": 26920
+  },
+  {
+   "w": "It",
+   "s": 26920,
+   "e": 27380
+  },
+  {
+   "w": "can",
+   "s": 27380,
+   "e": 27500
+  },
+  {
+   "w": "reach",
+   "s": 27500,
+   "e": 27680
+  },
+  {
+   "w": "speeds",
+   "s": 27680,
+   "e": 28020
+  },
+  {
+   "w": "of",
+   "s": 28020,
+   "e": 28160
+  },
+  {
+   "w": "up",
+   "s": 28160,
+   "e": 28240
+  },
+  {
+   "w": "to",
+   "s": 28240,
+   "e": 28360
+  },
+  {
+   "w": "60",
+   "s": 28360,
+   "e": 28740
+  },
+  {
+   "w": "kilometers",
+   "s": 28740,
+   "e": 29160
+  },
+  {
+   "w": "per",
+   "s": 29160,
+   "e": 29600
+  },
+  {
+   "w": "hour,",
+   "s": 29600,
+   "e": 29900
+  },
+  {
+   "w": "and",
+   "s": 30120,
+   "e": 30320
+  },
+  {
+   "w": "its",
+   "s": 30320,
+   "e": 30440
+  },
+  {
+   "w": "favorite",
+   "s": 30440,
+   "e": 30780
+  },
+  {
+   "w": "prey,",
+   "s": 30780,
+   "e": 31060
+  },
+  {
+   "w": "kangaroos,",
+   "s": 31480,
+   "e": 32260
+  },
+  {
+   "w": "and",
+   "s": 32520,
+   "e": 32860
+  },
+  {
+   "w": "other",
+   "s": 32860,
+   "e": 33100
+  },
+  {
+   "w": "smaller",
+   "s": 33100,
+   "e": 33380
+  },
+  {
+   "w": "animals.",
+   "s": 33380,
+   "e": 33740
+  },
+  {
+   "w": "But",
+   "s": 34260,
+   "e": 34420
+  },
+  {
+   "w": "in",
+   "s": 34420,
+   "e": 34560
+  },
+  {
+   "w": "the",
+   "s": 34560,
+   "e": 34620
+  },
+  {
+   "w": "late",
+   "s": 34620,
+   "e": 34820
+  },
+  {
+   "w": "18th",
+   "s": 34820,
+   "e": 35300
+  },
+  {
+   "w": "century,",
+   "s": 35300,
+   "e": 35620
+  },
+  {
+   "w": "Europeans",
+   "s": 35860,
+   "e": 36220
+  },
+  {
+   "w": "arrived",
+   "s": 36220,
+   "e": 36660
+  },
+  {
+   "w": "in",
+   "s": 36660,
+   "e": 36860
+  },
+  {
+   "w": "Australia",
+   "s": 36860,
+   "e": 37160
+  },
+  {
+   "w": "and",
+   "s": 37160,
+   "e": 37580
+  },
+  {
+   "w": "brought",
+   "s": 37580,
+   "e": 37760
+  },
+  {
+   "w": "something",
+   "s": 37760,
+   "e": 38140
+  },
+  {
+   "w": "new,",
+   "s": 38140,
+   "e": 38480
+  },
+  {
+   "w": "sheep.",
+   "s": 39000,
+   "e": 39260
+  },
+  {
+   "w": "And",
+   "s": 39760,
+   "e": 39960
+  },
+  {
+   "w": "that",
+   "s": 39960,
+   "e": 40160
+  },
+  {
+   "w": "added",
+   "s": 40160,
+   "e": 40460
+  },
+  {
+   "w": "a",
+   "s": 40460,
+   "e": 40620
+  },
+  {
+   "w": "lot",
+   "s": 40620,
+   "e": 40900
+  },
+  {
+   "w": "more",
+   "s": 40900,
+   "e": 41080
+  },
+  {
+   "w": "variety",
+   "s": 41080,
+   "e": 41500
+  },
+  {
+   "w": "to",
+   "s": 41500,
+   "e": 41700
+  },
+  {
+   "w": "the",
+   "s": 41700,
+   "e": 41800
+  },
+  {
+   "w": "dingo's",
+   "s": 41800,
+   "e": 42120
+  },
+  {
+   "w": "menu.",
+   "s": 42120,
+   "e": 42360
+  },
+  {
+   "w": "The",
+   "s": 43000,
+   "e": 43140
+  },
+  {
+   "w": "farmers",
+   "s": 43140,
+   "e": 43380
+  },
+  {
+   "w": "weren't",
+   "s": 43380,
+   "e": 43880
+  },
+  {
+   "w": "happy.",
+   "s": 43880,
+   "e": 44220
+  },
+  {
+   "w": "At",
+   "s": 44600,
+   "e": 44720
+  },
+  {
+   "w": "first,",
+   "s": 44720,
+   "e": 44940
+  },
+  {
+   "w": "they",
+   "s": 45060,
+   "e": 45120
+  },
+  {
+   "w": "fought",
+   "s": 45120,
+   "e": 45280
+  },
+  {
+   "w": "the",
+   "s": 45280,
+   "e": 45440
+  },
+  {
+   "w": "dingo's",
+   "s": 45440,
+   "e": 45800
+  },
+  {
+   "w": "with",
+   "s": 45800,
+   "e": 45880
+  },
+  {
+   "w": "traps",
+   "s": 45880,
+   "e": 46160
+  },
+  {
+   "w": "and",
+   "s": 46160,
+   "e": 46520
+  },
+  {
+   "w": "guns,",
+   "s": 46520,
+   "e": 46820
+  },
+  {
+   "w": "but",
+   "s": 47100,
+   "e": 47340
+  },
+  {
+   "w": "the",
+   "s": 47340,
+   "e": 47460
+  },
+  {
+   "w": "losses",
+   "s": 47460,
+   "e": 47720
+  },
+  {
+   "w": "on",
+   "s": 47720,
+   "e": 47920
+  },
+  {
+   "w": "farms",
+   "s": 47920,
+   "e": 48220
+  },
+  {
+   "w": "kept",
+   "s": 48220,
+   "e": 48500
+  },
+  {
+   "w": "growing,",
+   "s": 48500,
+   "e": 48860
+  },
+  {
+   "w": "so",
+   "s": 49140,
+   "e": 49440
+  },
+  {
+   "w": "they",
+   "s": 49440,
+   "e": 49540
+  },
+  {
+   "w": "decided",
+   "s": 49540,
+   "e": 49840
+  },
+  {
+   "w": "to",
+   "s": 49840,
+   "e": 50020
+  },
+  {
+   "w": "build",
+   "s": 50020,
+   "e": 50300
+  },
+  {
+   "w": "a",
+   "s": 50300,
+   "e": 50640
+  },
+  {
+   "w": "fence.",
+   "s": 50640,
+   "e": 50900
+  },
+  {
+   "w": "In",
+   "s": 51540,
+   "e": 51700
+  },
+  {
+   "w": "some",
+   "s": 51700,
+   "e": 51860
+  },
+  {
+   "w": "places,",
+   "s": 51860,
+   "e": 52120
+  },
+  {
+   "w": "fences",
+   "s": 52340,
+   "e": 52500
+  },
+  {
+   "w": "already",
+   "s": 52500,
+   "e": 52800
+  },
+  {
+   "w": "existed,",
+   "s": 52800,
+   "e": 53180
+  },
+  {
+   "w": "so",
+   "s": 53460,
+   "e": 53660
+  },
+  {
+   "w": "they",
+   "s": 53660,
+   "e": 53760
+  },
+  {
+   "w": "were",
+   "s": 53760,
+   "e": 53900
+  },
+  {
+   "w": "improved,",
+   "s": 53900,
+   "e": 54280
+  },
+  {
+   "w": "extended,",
+   "s": 54560,
+   "e": 54960
+  },
+  {
+   "w": "and",
+   "s": 55260,
+   "e": 55280
+  },
+  {
+   "w": "connected",
+   "s": 55280,
+   "e": 55600
+  },
+  {
+   "w": "into",
+   "s": 55600,
+   "e": 55880
+  },
+  {
+   "w": "one",
+   "s": 55880,
+   "e": 56240
+  },
+  {
+   "w": "giant",
+   "s": 56240,
+   "e": 56700
+  },
+  {
+   "w": "fence,",
+   "s": 56700,
+   "e": 57140
+  },
+  {
+   "w": "with",
+   "s": 57520,
+   "e": 57620
+  },
+  {
+   "w": "sheep",
+   "s": 57620,
+   "e": 57860
+  },
+  {
+   "w": "country",
+   "s": 57860,
+   "e": 58160
+  },
+  {
+   "w": "on",
+   "s": 58160,
+   "e": 58380
+  },
+  {
+   "w": "one",
+   "s": 58380,
+   "e": 58560
+  },
+  {
+   "w": "side,",
+   "s": 58560,
+   "e": 58860
+  },
+  {
+   "w": "and",
+   "s": 59160,
+   "e": 59260
+  },
+  {
+   "w": "much",
+   "s": 59260,
+   "e": 59460
+  },
+  {
+   "w": "of",
+   "s": 59460,
+   "e": 59620
+  },
+  {
+   "w": "Australia's",
+   "s": 59620,
+   "e": 60120
+  },
+  {
+   "w": "dingo",
+   "s": 60120,
+   "e": 60380
+  },
+  {
+   "w": "population",
+   "s": 60380,
+   "e": 60900
+  },
+  {
+   "w": "on",
+   "s": 60900,
+   "e": 61220
+  },
+  {
+   "w": "the",
+   "s": 61220,
+   "e": 61360
+  },
+  {
+   "w": "other.",
+   "s": 61360,
+   "e": 61520
+  }
+ ],
+ "pauses_ms": [
+  [
+   720,
+   2020
+  ],
+  [
+   3180,
+   3540
+  ],
+  [
+   4740,
+   5340
+  ],
+  [
+   6340,
+   6940
+  ],
+  [
+   7340,
+   7820
+  ],
+  [
+   8380,
+   8800
+  ],
+  [
+   9980,
+   10380
+  ],
+  [
+   16800,
+   17280
+  ],
+  [
+   19660,
+   19980
+  ],
+  [
+   22100,
+   22560
+  ],
+  [
+   22940,
+   23560
+  ],
+  [
+   31060,
+   31480
+  ],
+  [
+   33740,
+   34260
+  ],
+  [
+   38480,
+   39000
+  ],
+  [
+   39260,
+   39760
+  ],
+  [
+   42360,
+   43000
+  ],
+  [
+   44220,
+   44600
+  ],
+  [
+   50900,
+   51540
+  ],
+  [
+   54960,
+   55260
+  ],
+  [
+   57140,
+   57520
+  ],
+  [
+   58860,
+   59160
+  ]
+ ],
+ "segments": [
+  {
+   "s": 0,
+   "e": 6340,
+   "text": "look at Australia. Okay, that's better. And if we take a closer look, nope, not there."
+  },
+  {
+   "s": 6940,
+   "e": 12400,
+   "text": "There it is. That's a fence, but not just any fence. It's the longest fence in the world,"
+  },
+  {
+   "s": 12620,
+   "e": 16800,
+   "text": "stretching more than five and a half thousand kilometers across three Australian states."
+  },
+  {
+   "s": 17280,
+   "e": 22100,
+   "text": "That's roughly the distance from London to New York. And its job is to keep out this guy,"
+  },
+  {
+   "s": 22560,
+   "e": 26920,
+   "text": "the dingo. It's a wild dog, about the size of a medium-sized dog you'd have at home."
+  },
+  {
+   "s": 26920,
+   "e": 32260,
+   "text": "It can reach speeds of up to 60 kilometers per hour, and its favorite prey, kangaroos,"
+  },
+  {
+   "s": 32520,
+   "e": 37580,
+   "text": "and other smaller animals. But in the late 18th century, Europeans arrived in Australia and"
+  },
+  {
+   "s": 37580,
+   "e": 43380,
+   "text": "brought something new, sheep. And that added a lot more variety to the dingo's menu. The farmers"
+  },
+  {
+   "s": 43380,
+   "e": 48220,
+   "text": "weren't happy. At first, they fought the dingo's with traps and guns, but the losses on farms"
+  },
+  {
+   "s": 48220,
+   "e": 53760,
+   "text": "kept growing, so they decided to build a fence. In some places, fences already existed, so they"
+  },
+  {
+   "s": 53760,
+   "e": 58860,
+   "text": "were improved, extended, and connected into one giant fence, with sheep country on one side,"
+  },
+  {
+   "s": 59160,
+   "e": 61520,
+   "text": "and much of Australia's dingo population on the other."
+  }
+ ],
+ "shots": [
+  {
+   "start_ms": 0,
+   "end_ms": 11033,
+   "dur_ms": 11033,
+   "motion": 6.35,
+   "luma": 110.8,
+   "sat": 154.7,
+   "palette": [
+    "#0a2f39",
+    "#465b55",
+    "#a37c65"
+   ]
+  },
+  {
+   "start_ms": 11033,
+   "end_ms": 51967,
+   "dur_ms": 40933,
+   "motion": 3.56,
+   "luma": 149.3,
+   "sat": 140.3,
+   "palette": [
+    "#0a58a3",
+    "#ac7e5f",
+    "#ddcdc2"
+   ]
+  },
+  {
+   "start_ms": 51967,
+   "end_ms": 62100,
+   "dur_ms": 10133,
+   "motion": 4.29,
+   "luma": 98.1,
+   "sat": 191.8,
+   "palette": [
+    "#103a45",
+    "#7e745e",
+    "#326e84"
+   ]
+  }
+ ],
+ "camera_moves": [
+  {
+   "type": "hold",
+   "start_ms": 0,
+   "end_ms": 67,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 67,
+   "end_ms": 533,
+   "total_zoom": 1.19,
+   "peak_zoom_rate_pct_per_frame": 1.87
+  },
+  {
+   "type": "hold",
+   "start_ms": 533,
+   "end_ms": 1367,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "pan",
+   "start_ms": 1367,
+   "end_ms": 2100,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.16
+  },
+  {
+   "type": "hold",
+   "start_ms": 2100,
+   "end_ms": 3467,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 3467,
+   "end_ms": 4167,
+   "total_zoom": 1.63,
+   "peak_zoom_rate_pct_per_frame": 3.79
+  },
+  {
+   "type": "hold",
+   "start_ms": 4167,
+   "end_ms": 6033,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.25
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 6033,
+   "end_ms": 6267,
+   "total_zoom": 0.89,
+   "peak_zoom_rate_pct_per_frame": 2.87
+  },
+  {
+   "type": "pan",
+   "start_ms": 6267,
+   "end_ms": 6500,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 6500,
+   "end_ms": 6833,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.74
+  },
+  {
+   "type": "hold",
+   "start_ms": 6833,
+   "end_ms": 7900,
+   "total_zoom": 1.05,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 7900,
+   "end_ms": 8367,
+   "total_zoom": 1.2,
+   "peak_zoom_rate_pct_per_frame": 2.72
+  },
+  {
+   "type": "hold",
+   "start_ms": 8367,
+   "end_ms": 9767,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 9767,
+   "end_ms": 12500,
+   "total_zoom": 0.0,
+   "peak_zoom_rate_pct_per_frame": 34.93
+  },
+  {
+   "type": "hold",
+   "start_ms": 12500,
+   "end_ms": 17500,
+   "total_zoom": 1.09,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 17500,
+   "end_ms": 18233,
+   "total_zoom": 0.87,
+   "peak_zoom_rate_pct_per_frame": 0.44
+  },
+  {
+   "type": "hold",
+   "start_ms": 18233,
+   "end_ms": 20367,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.16
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 20367,
+   "end_ms": 21867,
+   "total_zoom": 2.09,
+   "peak_zoom_rate_pct_per_frame": 0.67
+  },
+  {
+   "type": "pan",
+   "start_ms": 21867,
+   "end_ms": 22133,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.39
+  },
+  {
+   "type": "hold",
+   "start_ms": 22133,
+   "end_ms": 22600,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 22600,
+   "end_ms": 23233,
+   "total_zoom": 2.58,
+   "peak_zoom_rate_pct_per_frame": 12.67
+  },
+  {
+   "type": "hold",
+   "start_ms": 23233,
+   "end_ms": 24800,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.33
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 24800,
+   "end_ms": 25333,
+   "total_zoom": 0.84,
+   "peak_zoom_rate_pct_per_frame": 1.84
+  },
+  {
+   "type": "hold",
+   "start_ms": 25333,
+   "end_ms": 27467,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.14
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 27467,
+   "end_ms": 27867,
+   "total_zoom": 1.2,
+   "peak_zoom_rate_pct_per_frame": 2.55
+  },
+  {
+   "type": "pan",
+   "start_ms": 27867,
+   "end_ms": 28300,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 28300,
+   "end_ms": 28867,
+   "total_zoom": 1.4,
+   "peak_zoom_rate_pct_per_frame": 3.76
+  },
+  {
+   "type": "hold",
+   "start_ms": 28867,
+   "end_ms": 31800,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.28
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 31800,
+   "end_ms": 32000,
+   "total_zoom": 1.07,
+   "peak_zoom_rate_pct_per_frame": 1.41
+  },
+  {
+   "type": "hold",
+   "start_ms": 32000,
+   "end_ms": 32833,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 32833,
+   "end_ms": 33400,
+   "total_zoom": 0.65,
+   "peak_zoom_rate_pct_per_frame": 5.65
+  },
+  {
+   "type": "hold",
+   "start_ms": 33400,
+   "end_ms": 34333,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "pan",
+   "start_ms": 34333,
+   "end_ms": 36033,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.38
+  },
+  {
+   "type": "hold",
+   "start_ms": 36033,
+   "end_ms": 36567,
+   "total_zoom": 1.02,
+   "peak_zoom_rate_pct_per_frame": 0.29
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 36567,
+   "end_ms": 38133,
+   "total_zoom": 2.34,
+   "peak_zoom_rate_pct_per_frame": 1.28
+  },
+  {
+   "type": "hold",
+   "start_ms": 38133,
+   "end_ms": 39033,
+   "total_zoom": 1.03,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 39033,
+   "end_ms": 39767,
+   "total_zoom": 1.38,
+   "peak_zoom_rate_pct_per_frame": 3.33
+  },
+  {
+   "type": "hold",
+   "start_ms": 39767,
+   "end_ms": 41000,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.1
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 41000,
+   "end_ms": 41767,
+   "total_zoom": 1.44,
+   "peak_zoom_rate_pct_per_frame": 2.08
+  },
+  {
+   "type": "pan",
+   "start_ms": 41767,
+   "end_ms": 42367,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.32
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 42367,
+   "end_ms": 42600,
+   "total_zoom": 0.95,
+   "peak_zoom_rate_pct_per_frame": 0.93
+  },
+  {
+   "type": "hold",
+   "start_ms": 42600,
+   "end_ms": 43567,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.31
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 43567,
+   "end_ms": 44333,
+   "total_zoom": 1.39,
+   "peak_zoom_rate_pct_per_frame": 3.5
+  },
+  {
+   "type": "hold",
+   "start_ms": 44333,
+   "end_ms": 47800,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.12
+  },
+  {
+   "type": "pan",
+   "start_ms": 47800,
+   "end_ms": 48733,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.2
+  },
+  {
+   "type": "hold",
+   "start_ms": 48733,
+   "end_ms": 50400,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.15
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 50400,
+   "end_ms": 50900,
+   "total_zoom": 0.74,
+   "peak_zoom_rate_pct_per_frame": 4.06
+  },
+  {
+   "type": "hold",
+   "start_ms": 50900,
+   "end_ms": 51600,
+   "total_zoom": 0.98,
+   "peak_zoom_rate_pct_per_frame": 0.35
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 51600,
+   "end_ms": 53200,
+   "total_zoom": 0.04,
+   "peak_zoom_rate_pct_per_frame": 37.09
+  },
+  {
+   "type": "hold",
+   "start_ms": 53200,
+   "end_ms": 55033,
+   "total_zoom": 0.99,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_in",
+   "start_ms": 55033,
+   "end_ms": 56467,
+   "total_zoom": 1.23,
+   "peak_zoom_rate_pct_per_frame": 0.92
+  },
+  {
+   "type": "hold",
+   "start_ms": 56467,
+   "end_ms": 57867,
+   "total_zoom": 1.01,
+   "peak_zoom_rate_pct_per_frame": 0.37
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 57867,
+   "end_ms": 58467,
+   "total_zoom": 0.78,
+   "peak_zoom_rate_pct_per_frame": 2.71
+  },
+  {
+   "type": "hold",
+   "start_ms": 58467,
+   "end_ms": 59467,
+   "total_zoom": 0.97,
+   "peak_zoom_rate_pct_per_frame": 0.36
+  },
+  {
+   "type": "zoom_out",
+   "start_ms": 59467,
+   "end_ms": 60067,
+   "total_zoom": 0.92,
+   "peak_zoom_rate_pct_per_frame": 0.91
+  },
+  {
+   "type": "hold",
+   "start_ms": 60067,
+   "end_ms": 62100,
+   "total_zoom": 1.0,
+   "peak_zoom_rate_pct_per_frame": 0.07
+  }
+ ],
+ "popins": [
+  {
+   "f": 50,
+   "ms": 1667,
+   "strength": 6.2
+  },
+  {
+   "f": 116,
+   "ms": 3867,
+   "strength": 6.5
+  },
+  {
+   "f": 123,
+   "ms": 4100,
+   "strength": 4.0
+  },
+  {
+   "f": 173,
+   "ms": 5767,
+   "strength": 9.7
+  },
+  {
+   "f": 181,
+   "ms": 6033,
+   "strength": 7.4
+  },
+  {
+   "f": 296,
+   "ms": 9867,
+   "strength": 15.9
+  },
+  {
+   "f": 328,
+   "ms": 10933,
+   "strength": 4.7
+  },
+  {
+   "f": 335,
+   "ms": 11167,
+   "strength": 6.6
+  },
+  {
+   "f": 535,
+   "ms": 17833,
+   "strength": 6.6
+  },
+  {
+   "f": 611,
+   "ms": 20367,
+   "strength": 5.5
+  },
+  {
+   "f": 685,
+   "ms": 22833,
+   "strength": 3.8
+  },
+  {
+   "f": 753,
+   "ms": 25100,
+   "strength": 15.3
+  },
+  {
+   "f": 826,
+   "ms": 27533,
+   "strength": 1955.7
+  },
+  {
+   "f": 836,
+   "ms": 27867,
+   "strength": 7.3
+  },
+  {
+   "f": 939,
+   "ms": 31300,
+   "strength": 3.7
+  },
+  {
+   "f": 991,
+   "ms": 33033,
+   "strength": 69.2
+  },
+  {
+   "f": 1043,
+   "ms": 34767,
+   "strength": 112.0
+  },
+  {
+   "f": 1231,
+   "ms": 41033,
+   "strength": 34.4
+  },
+  {
+   "f": 1238,
+   "ms": 41267,
+   "strength": 23.5
+  },
+  {
+   "f": 1315,
+   "ms": 43833,
+   "strength": 7.5
+  },
+  {
+   "f": 1559,
+   "ms": 51967,
+   "strength": 92.2
+  },
+  {
+   "f": 1734,
+   "ms": 57800,
+   "strength": 4.1
+  }
+ ],
+ "sfx_hits_ms": [
+  2840,
+  3060,
+  3640,
+  5130,
+  5250,
+  5480,
+  5660,
+  7010,
+  7910,
+  8970,
+  9120,
+  9320,
+  11470,
+  12840,
+  13430,
+  14370,
+  16720,
+  17460,
+  19110,
+  20110,
+  20900,
+  22630,
+  22770,
+  23630,
+  23870,
+  24140,
+  24640,
+  24730,
+  25010,
+  25770,
+  26050,
+  27340,
+  32660,
+  34390,
+  34950,
+  35100,
+  35400,
+  39010,
+  39840,
+  40040,
+  40260,
+  44690,
+  44840,
+  45100,
+  46630,
+  49720,
+  50130,
+  50820,
+  51670,
+  54610,
+  54840,
+  56500,
+  56990,
+  59400,
+  60230
+ ],
+ "silence_gaps_ms": [],
+ "loudness_db_per_500ms": [
+  -12.4,
+  -9.4,
+  -33.0,
+  -22.4,
+  -13.9,
+  -13.1,
+  -19.0,
+  -7.4,
+  -8.2,
+  -17.0,
+  -14.7,
+  -16.9,
+  -7.6,
+  -28.9,
+  -7.6,
+  -20.3,
+  -8.6,
+  -21.8,
+  -7.7,
+  -8.8,
+  -15.5,
+  -7.2,
+  -10.0,
+  -9.9,
+  -8.9,
+  -17.9,
+  -8.0,
+  -4.4,
+  -14.7,
+  -6.1,
+  -10.9,
+  -10.9,
+  -8.2,
+  -12.5,
+  -22.1,
+  -7.2,
+  -8.6,
+  -6.4,
+  -9.5,
+  -24.1,
+  -8.9,
+  -12.3,
+  -9.2,
+  -10.8,
+  -22.2,
+  -10.0,
+  -23.7,
+  -8.3,
+  -10.7,
+  -11.0,
+  -4.9,
+  -7.0,
+  -7.3,
+  -8.8,
+  -18.7,
+  -8.2,
+  -10.9,
+  -11.7,
+  -8.5,
+  -7.6,
+  -17.5,
+  -6.3,
+  -6.7,
+  -6.3,
+  -14.6,
+  -12.7,
+  -6.4,
+  -16.1,
+  -19.3,
+  -5.9,
+  -10.0,
+  -9.8,
+  -7.2,
+  -5.5,
+  -9.5,
+  -10.0,
+  -6.0,
+  -26.8,
+  -12.0,
+  -17.4,
+  -3.4,
+  -6.0,
+  -4.6,
+  -7.8,
+  -7.3,
+  -16.4,
+  -7.7,
+  -9.4,
+  -16.5,
+  -11.8,
+  -6.2,
+  -6.8,
+  -9.7,
+  -7.0,
+  -12.0,
+  -7.3,
+  -8.4,
+  -10.4,
+  -19.1,
+  -6.4,
+  -7.4,
+  -13.7,
+  -23.7,
+  -11.4,
+  -7.1,
+  -6.0,
+  -15.7,
+  -7.7,
+  -10.4,
+  -10.5,
+  -8.4,
+  -9.0,
+  -10.7,
+  -10.2,
+  -18.7,
+  -11.2,
+  -7.4,
+  -9.3,
+  -13.4,
+  -7.6,
+  -5.6,
+  -9.3,
+  -10.2,
+  -23.5,
+  -29.3
+ ]
+}
