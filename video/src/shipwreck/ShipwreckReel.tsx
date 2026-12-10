@@ -158,7 +158,7 @@ const MUSIC_VOL = 0.104;
 const VO_VOL = 0.85;
 
 // Parchment (old-map) look only for the 1848 calculation; every switch hides under a cloud wipe.
-const ERAS: [number, number][] = [[F('crazy', 1, 250), F('So', 1, -150)]];
+const ERAS: [number, number][] = [[F('crazy', 1, 250), F('So', 1, 250)]];
 const WIPES = ERAS.flat();
 const parchmentAt = (f: number) => (ERAS.some(([a, b]) => f >= a && f < b) ? 1 : 0);
 
@@ -349,7 +349,7 @@ export const ShipwreckReel: React.FC = () => {
 				<ExactCounter x={540} y={420} to={276} suffix="people" frame={frame} start={F('276', 1)} countEnd={F('people', 1, 300)} end={F('Crete', 1, -300)} />
 				<Chip text="GRAIN SHIP" x={540} y={540} frame={frame} start={F('grain', 1)} end={F('Crete', 1, -300)} />
 				<VerseBadge text="Acts 27:37" frame={frame} start={F('276', 1)} end={F('Crete', 1, -300)} />
-				<Island cam={cam} name="Crete" color="#d9772b" frame={frame} start={F('Crete', 1)} end={F('Cauda', 1, -300)} label="CRETE" labelAt={[24.9, 35.92]} />
+				<Island cam={cam} name="Crete" color="#d9772b" frame={frame} start={F('Crete', 1)} end={F('Cauda', 1, -300)} label="CRETE" labelAt={[24.6, 34.62]} />
 				<Pin cam={cam} at={FAIR_HAVENS} label="FAIR HAVENS" frame={frame} start={F('Crete', 1, 300)} end={F('hurricane', 1, -100)} labelLift={10} />
 				{frame >= F('warns', 1, -200) && frame < F('hurricane', 1, -200) ? (
 					<div style={{position: 'absolute', left: 250, top: 1290, translate: '-50% -100%', scale: String(pop(frame, F('warns', 1, -200), 8))}}>
@@ -443,8 +443,11 @@ export const ShipwreckReel: React.FC = () => {
 				<Route cam={cam} path={DRIFT} frame={frame} start={F('drifting', 1)} drawEnd={F('476', 1, 600)} end={F('So', 1, -200)} color="#b8322a" head={<Ship width={130} />} />
 				<Chip text="≈ 36 MILES / DAY" x={540} y={330} frame={frame} start={F('36', 1)} end={F('13', 1, -200)} />
 				<ExactCounter x={540} y={1150} to={476} suffix="miles" frame={frame} start={F('476', 1)} countEnd={F('miles', 2, 200)} end={F('So', 1, -200)} color="#b8322a" />
-				<GlowSlam text="≈ 13 days" frame={frame} start={F('13')} end={F('So', 1, -200)} y={330} size={130} color="#ffc93c" rotate={-3} />
-				<Chip text="ACTS 27:27 · “THE FOURTEENTH NIGHT”" x={540} y={520} frame={frame} start={F('Bible', 3, -100)} end={F('So', 1, -200)} color="#5fe08a" />
+				<GlowSlam text="≈ 13 days" frame={frame} start={F('13')} end={F('So', 1, 200)} y={330} size={130} color="#ffc93c" rotate={-3} />
+				<Chip text="ACTS 27:27 · “THE FOURTEENTH NIGHT”" x={540} y={520} frame={frame} start={F('almost', 1, -100)} end={F('So', 1, 200)} color="#5fe08a" />
+
+				<Pin cam={cam} at={CAUDA} label="CAUDA" frame={frame} start={F('drifting', 1, -200)} end={F('So', 1, 200)} />
+				<Pin cam={cam} at={ST_PAULS_BAY} label="MALTA" frame={frame} start={F('Malta', 3, -100)} end={F('So', 1, 200)} />
 
 				{/* CALLBACK: back to the opening frame */}
 				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('So', 1)} end={fr(DURATION_MS) + 5} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />

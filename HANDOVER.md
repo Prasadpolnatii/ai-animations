@@ -68,6 +68,22 @@ The owner is a React engineer. Keep chat replies short and practical.
   `king_worried` and `king_sad` as separate images; optional `citizen3–6`; optional Nineveh on a plain
   background (now shown as a rounded scene card).
 
+## Shipwreck reel "Why Malta celebrates a shipwreck" (Acts 27–28, rendered 2026-12-10)
+* Composition `ShipwreckReel` (`video/src/shipwreck/`): `script.json` (with a `sources` block citing every verse),
+  Chatterbox voice B (raw take in `assets/shipwreck-vo-chatterbox-raw.wav` → same EQ, −19 LUFS), Whisper word
+  timings via the new `tools/words.py` (hand fix: "as" → "is" at 8.44 s). 60.0 s; the last frame equals the first.
+* Island highlights (`regions.json`: Malta+Gozo, Crete, Cyprus, Cauda/Gavdos, Sicily) are real Natural Earth 10m
+  coastlines, drawn as `Region variant="slab"`. Routes: Caesarea → Fair Havens (Acts 27:1-8), the ghost plan to
+  Rome, the storm to Cauda, the 14-day drift to St Paul's Bay. The parchment look is only for the 1848 maths
+  (James Smith: Cauda → Malta ≈ 476 miles at ≈ 36 miles a day ≈ 13 days; Acts 27:27 "the fourteenth night").
+* Cast: the owner's ship hull and sailors; **Paul has no PNG yet** (SVG stand-in). Prompts:
+  `video/CAST_PROMPTS_SHIPWRECK.md` → `public/cast/paul_{neutral,shout,sad,worried}.png`.
+* Music: "Ancient Map and Sea Storm II", plan `24@start,95@hurricane-300,140@But#2-300,60@crazy-300,148@So-300`,
+  MUSIC_VOL 0.104 (bed −15.7 LUFS). Storm bed ducked under speech as in the Jonah reel.
+* Fonts now come from `@fontsource` (same families): Google Fonts was unreachable from this container.
+* The satellite mosaic is ~114 px/° around Malta; NASA GIBS was blocked, so Malta close-ups stop at z ≈ 640
+  (the gold slab covers the island, the upscaled sea stays clean).
+
 ## Herod Short "The king who was terrified of a baby" (rendered 2026-12-08)
 * Composition `HerodReel` (`video/src/herod/`), script/prompts `video/HEROD_SCRIPT_AND_PROMPTS.md`, voice B,
   owner's art (herod_*, herodium from its own alpha, magi, pig, walk_egypt_1..5 mirrored to head SW).
