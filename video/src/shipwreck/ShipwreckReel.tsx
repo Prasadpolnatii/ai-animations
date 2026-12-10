@@ -55,8 +55,11 @@ const STORM_SEA: Cam = {lon: 20.0, lat: 35.6, z: 150, tilt: 24}; // open Ionian 
 const DRIFT_CAM: Cam = {lon: 19.0, lat: 33.4, z: 46, tilt: 24}; // centred south so the route clears the notebook
 const MALTA_CAM: Cam = {lon: 14.41, lat: 35.88, z: 600, tilt: 32, bank: 8};
 
+// Orbits never sweep the bank through 0° on a steep tilt: Chrome mis-composites those frames (the map covers every
+// overlay), so each orbit turns one way only.
 const MOVES: Move[] = [
 	{t0: 0, t1: 900, ...OPEN}, // reference hook: fast eased zoom onto the subject while it is named
+	{t0: 900, t1: at('Why') - 200, ...OPEN, tilt: 36, bank: -20, z: 640}, // slow orbit around Malta as its border draws
 	{t0: at('Why') - 200, t1: at('Why') + 500, ...OPEN, z: 420, tilt: 22},
 	{t0: at('apostle') - 400, t1: at('Paul', 1) + 300, ...EAST},
 	{t0: at('Rome', 1) - 300, t1: at('Rome', 1) + 500, ...MED},
@@ -67,9 +70,11 @@ const MOVES: Move[] = [
 	{t0: at('cargo') - 100, t1: at('cargo') + 500, ...SEA},
 	{t0: at('sun') - 300, t1: at('die', 1) - 300, ...STORM_SEA},
 	{t0: at('14th') - 300, t1: at('land', 1), ...MALTA_CAM},
+	{t0: at('land', 1), t1: at('crazy') - 200, ...MALTA_CAM, tilt: 36, bank: 20, z: 620}, // orbit the other way over the wreck
 	{t0: at('crazy') - 200, t1: at('math') + 200, ...DRIFT_CAM},
 	{t0: at('13') - 200, t1: at('13') + 500, ...DRIFT_CAM, z: 50},
 	{t0: at('So', 1) - 300, t1: at('Malta', 4), ...OPEN},
+	{t0: at('Malta', 4), t1: at('shipwreck', 2) + 250, ...OPEN, tilt: 36, bank: -18, z: 640},
 	{t0: at('shipwreck', 2) + 300, t1: DURATION_MS - 30, ...START}, // pull back out: the last frame is the first
 ];
 
@@ -181,10 +186,11 @@ const SHAKES: [number, number, number][] = [
 ];
 
 /** Island highlight (reference "slab" region) with its name. */
-const Island: React.FC<{cam: Cam; name: keyof typeof ISL; color: string; frame: number; start: number; end: number; label?: string; labelAt?: LL; labelDy?: number}> = ({
+const Island: React.FC<{cam: Cam; name: keyof typeof ISL; color: string; line?: string; frame: number; start: number; end: number; label?: string; labelAt?: LL; labelDy?: number}> = ({
 	cam,
 	name,
 	color,
+	line,
 	frame,
 	start,
 	end,
@@ -196,7 +202,7 @@ const Island: React.FC<{cam: Cam; name: keyof typeof ISL; color: string; frame: 
 	const q = labelAt ? toScreen(labelAt[0], labelAt[1], cam) : null;
 	return (
 		<>
-			<Region cam={cam} rings={ISL[name]} color={color} frame={frame} start={start} end={end} opacity={0.95} variant="slab" />
+			<Region cam={cam} rings={ISL[name]} color={color} frame={frame} start={start} end={end} opacity={0.62} variant="draw" line={line} />
 			{label && q ? (
 				<div
 					style={{
@@ -372,7 +378,7 @@ export const ShipwreckReel: React.FC = () => {
 				<Storm frame={frame} start={STORM.start} end={STORM.end} flashes={[F('hurricane'), F('Euroclydon', 1, 200), F('sun', 1, -150), F('die', 1, -300)]} />
 
 				{/* HOOK: Malta (settled from frame 0 so the loop frame matches) */}
-				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={-30} end={F('apostle', 1, -300)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
+				<Island cam={cam} name="Malta" color="#f2b233" line="#ffe9a8" frame={frame} start={F('Malta', 1, 0)} end={F('apostle', 1, -300)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
 				<PopArt name="calendar" width={270} x={800} y={800} frame={frame} start={F('February', 1, -100)} end={F('Why', 1, -150)} rotate={-6} bob={4} />
 				<GlowSlam text="Shipwreck" frame={frame} start={F('shipwreck', 1)} end={F('Why', 1, -150)} y={300} size={140} color="#3fa9ff" rotate={-3} />
 				<SerifSlam text="Why?" frame={frame} start={F('Why')} end={F('Bible', 1, -50)} y={600} size={260} />
@@ -418,7 +424,7 @@ export const ShipwreckReel: React.FC = () => {
 				<PopArt name="grain_ship" width={760} x={540} y={1090} frame={frame} start={F('276', 1, -100)} end={F('Crete', 1, -400)} />
 				<Chip text="GRAIN SHIP" x={540} y={1150} frame={frame} start={F('grain', 1)} end={F('Crete', 1, -400)} />
 				<VerseBadge text="Acts 27:37" frame={frame} start={F('276', 1)} end={F('Crete', 1, -300)} />
-				<Island cam={cam} name="Crete" color="#d9772b" frame={frame} start={F('Crete', 1)} end={F('Cauda', 1, -300)} label="CRETE" labelAt={[24.6, 34.62]} />
+				<Island cam={cam} name="Crete" color="#e8873a" line="#ffd9b0" frame={frame} start={F('Crete', 1)} end={F('Cauda', 1, -300)} label="CRETE" labelAt={[24.6, 34.62]} />
 				<Pin cam={cam} at={FAIR_HAVENS} label="FAIR HAVENS" frame={frame} start={F('Crete', 1, 300)} end={F('hurricane', 1, -100)} labelLift={10} />
 				{frame >= F('warns', 1, -200) && frame < F('hurricane', 1, -200) ? (
 					<div style={{position: 'absolute', left: 250, top: 1290, translate: '-50% -100%', scale: String(pop(frame, F('warns', 1, -200), 8))}}>
@@ -443,7 +449,7 @@ export const ShipwreckReel: React.FC = () => {
 				<GlowSlam text="Euroclydon" sub="the northeaster" frame={frame} start={F('Euroclydon')} end={F('Cauda', 1, -300)} y={320} size={130} color="#5aa9ff" rotate={-3} />
 				<VerseBadge text="Acts 27:14" frame={frame} start={F('hurricane')} end={F('Cauda', 1, -300)} />
 				<Route cam={cam} path={LEG2} frame={frame} start={F('hurricane', 1, 200)} drawEnd={F('Cauda', 1, 200)} end={F('sun', 1, -200)} color="#ff5a4e" head={<Art name="grain_ship" width={150} />} />
-				<Island cam={cam} name="Cauda" color="#d63a2c" frame={frame} start={F('Cauda', 1, -50)} end={F('sun', 1, -200)} />
+				<Island cam={cam} name="Cauda" color="#e2483a" line="#ffc2b8" frame={frame} start={F('Cauda', 1, -50)} end={F('sun', 1, -200)} />
 				<Pin cam={cam} at={CAUDA} label="CAUDA" sub="Acts 27:16" frame={frame} start={F('Cauda', 1, 100)} end={F('sun', 1, -200)} />
 				{frame >= F('cargo', 1, -100) && frame < F('sun', 1, -200)
 					? (() => {
@@ -488,7 +494,7 @@ export const ShipwreckReel: React.FC = () => {
 
 				{/* LANDFALL: the 14th night, the sandbar, Malta */}
 				<Route cam={cam} path={DRIFT} frame={frame} start={F('days', 1, -100)} drawEnd={F('land', 1, -200)} end={F('crazy', 1, 200)} color="#8fd3ff" />
-				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('land', 1, -200)} end={F('crazy', 1, 200)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
+				<Island cam={cam} name="Malta" color="#f2b233" line="#ffe9a8" frame={frame} start={F('land', 1, -200)} end={F('crazy', 1, 200)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
 				<GlowSlam text="14th night" frame={frame} start={F('14th')} end={F('sandbar', 1, -200)} y={330} size={120} color="#ffc93c" rotate={-3} />
 				<VerseBadge text="Acts 27:27–29" frame={frame} start={F('14th')} end={F('sandbar', 1, -300)} />
 				<VerseBadge text="Acts 27:41" frame={frame} start={F('sandbar', 1, -300)} end={F('276', 2, -200)} />
@@ -546,7 +552,7 @@ export const ShipwreckReel: React.FC = () => {
 
 				{/* CALLBACK: back to the opening frame */}
 				<PopArt name="calendar" width={270} x={800} y={800} frame={frame} start={F('celebrates', 1, -150)} end={F('shipwreck', 2, 300)} rotate={-6} bob={4} />
-				<Island cam={cam} name="Malta" color="#e0a42a" frame={frame} start={F('So', 1)} end={fr(DURATION_MS) + 5} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
+				<Island cam={cam} name="Malta" color="#f2b233" line="#ffe9a8" frame={frame} start={F('So', 1)} end={F('shipwreck', 2, 300)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />
 
 				{WIPES.map((w) => (
 					<CloudWipe key={w} frame={frame} at={w} />

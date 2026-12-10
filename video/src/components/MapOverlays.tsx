@@ -1,5 +1,5 @@
 import React from 'react';
-import {interpolate} from 'remotion';
+import {Easing, interpolate} from 'remotion';
 import {pop} from '../lib/anim';
 import {Cam, H, toScreen, W} from '../lib/camera';
 import {sans} from '../lib/fonts';
@@ -20,9 +20,14 @@ export const Region: React.FC<{
 	start: number;
 	end?: number;
 	opacity?: number;
-	/** 'slab' = reference-reel look: solid fill, dark ink outline, thick extruded sides, deep shadow */
-	variant?: 'glow' | 'slab';
-}> = ({cam, rings, rivers = [], color, frame, start, end = 1e9, opacity = 0.62, variant = 'glow'}) => {
+	/** 'slab' = reference-reel look: solid fill, dark ink outline, thick extruded sides, deep shadow.
+	 *  'draw' = the archaeology film's highlight: a four-layer glowing border draws itself on, then the shape fills
+	 *  with colour + a halftone dot texture; the glow pulses slowly while it stays up. */
+	variant?: 'glow' | 'slab' | 'draw';
+	/** 'draw' only: the border colour (defaults to a light tint of `color`) */
+	line?: string;
+}> = ({cam, rings, rivers = [], color, frame, start, end = 1e9, opacity = 0.62, variant = 'glow', line}) => {
+	const uid = React.useId().replace(/:/g, '');
 	if (frame < start || frame > end) return null;
 	const p = pop(frame, start, 9);
 	const out = interpolate(frame, [end - 6, end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -36,6 +41,52 @@ export const Region: React.FC<{
 		return `${i ? 'L' : 'M'}${q.x.toFixed(1)},${q.y.toFixed(1)}`;
 	}).join(' '));
 	const lift = 7 * Math.min(1, p);
+	if (variant === 'draw') {
+		// 1) the glowing border draws itself on (0–36 f), 2) colour + halftone fill (18–46 f),
+		// 3) pop-up: the shape lifts into a thick 3D slab with a scale pop and a pulse ring (34–50 f), 4) glow keeps pulsing
+		const ease = Easing.bezier(0.16, 1, 0.3, 1);
+		const k = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+		const draw = interpolate(frame, [start, start + 36], [0, 1], {...k, easing: ease});
+		const fill = interpolate(frame, [start + 18, start + 46], [0, 1], {...k, easing: ease});
+		const up = interpolate(frame, [start + 34, start + 46], [0, 1], {...k, easing: ease});
+		const popS = interpolate(frame, [start + 34, start + 41, start + 50], [1, 1.14, 1], k);
+		const ring = interpolate(frame, [start + 36, start + 60], [0, 1], k);
+		const pulse = 0.85 + 0.15 * Math.sin((frame - start) / 18);
+		const depth = Math.round(14 * up);
+		const ringD = scr.map((r) => r.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' ') + 'Z');
+		const stroke = {pathLength: 1, strokeDasharray: `${draw} 1`, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const, fill: 'none'};
+		const glow = line ?? '#fff1c4';
+		const rx = Math.max(...outer.map((q) => Math.abs(q.x - cx))) + 30;
+		return (
+			<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+				<defs>
+					<pattern id={`ht${uid}`} width={11} height={11} patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+						<circle cx={5.5} cy={5.5} r={2.3} fill="rgba(40,20,5,.5)" />
+					</pattern>
+				</defs>
+				<g opacity={out}>
+					{ring > 0 && ring < 1 ? <ellipse cx={cx} cy={cy} rx={rx * (1 + ring * 1.6)} ry={rx * 0.62 * (1 + ring * 1.6)} fill="none" stroke={glow} strokeWidth={8 * (1 - ring)} opacity={1 - ring} /> : null}
+					<g style={{transformOrigin: `${cx}px ${cy}px`, scale: String(popS)}} transform={`translate(0 ${-depth})`}>
+						{/* shadow + extruded sides appear as it lifts */}
+						{depth > 0 ? <path d={d} fillRule="evenodd" fill="rgba(0,0,0,.55)" transform={`translate(5 ${depth + 10})`} style={{filter: 'blur(9px)'}} /> : null}
+						{Array.from({length: depth}, (_, i) => (
+							<path key={i} d={d} fillRule="evenodd" fill={color} transform={`translate(0 ${depth - i})`} style={{filter: 'brightness(.5)'}} />
+						))}
+						<path d={d} fillRule="evenodd" fill={color} fillOpacity={(opacity + (1 - opacity) * up) * fill} />
+						<path d={d} fillRule="evenodd" fill={`url(#ht${uid})`} opacity={0.6 * fill} />
+						{ringD.map((rd, i) => (
+							<g key={i}>
+								<path d={rd} {...stroke} stroke={glow} strokeOpacity={0.18 * pulse} strokeWidth={44} />
+								<path d={rd} {...stroke} stroke={glow} strokeOpacity={0.35 * pulse} strokeWidth={22} />
+								<path d={rd} {...stroke} stroke={glow} strokeOpacity={0.75} strokeWidth={9} />
+								<path d={rd} {...stroke} stroke="white" strokeWidth={3.5} />
+							</g>
+						))}
+					</g>
+				</g>
+			</svg>
+		);
+	}
 	if (variant === 'slab') {
 		const depth = Math.round(16 * Math.min(1, p)); // extrusion height in px
 		return (
