@@ -6,6 +6,7 @@ import {HerodCover} from './herod/HerodCover';
 import {ShipwreckReel, DURATION_MS as SHIPWRECK_MS} from './shipwreck/ShipwreckReel';
 import {ShipwreckCover} from './shipwreck/ShipwreckCover';
 import {GlobeTest} from './christmas7/GlobeTest';
+import {ChristmasReel, DURATION_MS as CHRISTMAS7_MS} from './christmas7/ChristmasReel';
 import {CastSheet} from './CastSheet';
 import {Cover} from './Cover';
 
@@ -30,6 +31,7 @@ export const RemotionRoot: React.FC = () => {
 			/>
 			<Composition id="Cover-herod" component={HerodCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="HerodReel" component={HerodReel} durationInFrames={Math.round((HEROD_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
+			<Composition id="ChristmasJan7Reel" component={ChristmasReel} durationInFrames={Math.round((CHRISTMAS7_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="GlobeTest" component={GlobeTest} durationInFrames={60} fps={30} width={1080} height={1920} />
 			<Composition id="Cover-shipwreck" component={ShipwreckCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="ShipwreckReel" component={ShipwreckReel} durationInFrames={Math.round((SHIPWRECK_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
