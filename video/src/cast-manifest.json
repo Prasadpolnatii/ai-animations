@@ -31,9 +31,33 @@
   786,
   1400
  ],
+ "caesar_julius_neutral": [
+  428,
+  1000
+ ],
+ "caesar_julius_proud": [
+  570,
+  940
+ ],
  "calendar": [
   700,
   713
+ ],
+ "calendar_blank_blue": [
+  1256,
+  1400
+ ],
+ "calendar_blank_brown": [
+  1256,
+  1400
+ ],
+ "calendar_blank_red": [
+  1256,
+  1400
+ ],
+ "calendar_pages": [
+  1400,
+  760
  ],
  "captain_happy": [
   526,
@@ -95,9 +119,17 @@
   693,
   717
  ],
+ "cover_christmas7": [
+  914,
+  1400
+ ],
  "decree": [
   812,
   761
+ ],
+ "ethiopian_priest": [
+  457,
+  800
  ],
  "fish_closed": [
   1400,
@@ -110,6 +142,14 @@
  "grain_ship": [
   1398,
   941
+ ],
+ "gregory_neutral": [
+  489,
+  1000
+ ],
+ "gregory_tear": [
+  628,
+  970
  ],
  "herod_angry": [
   607,
@@ -126,6 +166,10 @@
  "herodium": [
   1400,
   906
+ ],
+ "hourglass": [
+  778,
+  1364
  ],
  "islanders": [
   1038,
@@ -179,6 +223,10 @@
   549,
   725
  ],
+ "leap_scroll": [
+  1400,
+  1112
+ ],
  "magi": [
   1400,
   915
@@ -206,6 +254,14 @@
  "notebook": [
   1248,
   786
+ ],
+ "orthodox_church": [
+  1018,
+  1400
+ ],
+ "orthodox_priest": [
+  342,
+  970
  ],
  "paul_happy": [
   495,

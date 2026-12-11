@@ -1,5 +1,7 @@
 import React from 'react';
-import {Easing, interpolate} from 'remotion';
+import {Easing, Img, interpolate, staticFile} from 'remotion';
+import {castFile} from './Characters';
+import manifest from '../cast-manifest.json';
 import {pop, win} from '../lib/anim';
 import {fr, CaptionChunk} from '../lib/timing';
 import {sans, serif} from '../lib/fonts';
@@ -144,7 +146,33 @@ export const KeyCaptions: React.FC<{chunks: CaptionChunk[]; frame: number; keywo
 	);
 };
 
-/** A calendar page (month band + big day); `flipAt` flips it to a second date. */
+// The owner's blank 3D calendar art (public/cast/calendar_blank_<colour>.png), keyed by band colour.
+const CAL_ART: Record<string, string> = {'#d63a2c': 'calendar_blank_red', '#2f7de1': 'calendar_blank_blue', '#7a5a2e': 'calendar_blank_brown'};
+const DIMS = manifest as Record<string, number[]>;
+
+/** Month + day set on a calendar: the owner's 3D blank page when there is one for that band colour, else a CSS page. */
+const CalendarFace: React.FC<{month: string; day: string; band: string; width: number; flip: number}> = ({month, day, band, width, flip}) => {
+	const art = CAL_ART[band] ? castFile(CAL_ART[band]) : null;
+	if (art) {
+		const d = DIMS[CAL_ART[band]] ?? [1256, 1400];
+		const h = (width * d[1]) / d[0];
+		return (
+			<div style={{position: 'relative', width, height: h, transform: `perspective(700px) rotateX(${flip}deg)`, transformOrigin: '50% 30%'}}>
+				<Img src={staticFile(art)} style={{position: 'absolute', inset: 0, width, height: h}} />
+				<div style={{position: 'absolute', left: '8%', right: '1%', top: '13%', height: '17%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sans, fontWeight: 900, fontSize: width * 0.15, letterSpacing: width * 0.02, color: 'white', textShadow: '0 2px 4px rgba(0,0,0,.35)', rotate: '-2deg'}}>{month}</div>
+				<div style={{position: 'absolute', left: '2%', right: '10%', top: '36%', height: '52%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sans, fontWeight: 900, fontSize: width * 0.46, color: '#1f1611', rotate: '-2deg'}}>{day}</div>
+			</div>
+		);
+	}
+	return (
+		<div style={{width, borderRadius: width * 0.1, overflow: 'hidden', background: 'white', transform: `perspective(600px) rotateX(${flip}deg)`}}>
+			<div style={{background: band, color: 'white', fontFamily: sans, fontWeight: 900, fontSize: width * 0.16, letterSpacing: 6, textAlign: 'center', padding: `${width * 0.03}px 0`}}>{month}</div>
+			<div style={{fontFamily: sans, fontWeight: 900, fontSize: width * 0.56, lineHeight: 1.15, color: '#1f1611', textAlign: 'center'}}>{day}</div>
+		</div>
+	);
+};
+
+/** A calendar page (month band + big day); `to` flips it to a second date (and band colour). */
 export const CalendarPage: React.FC<{
 	month: string;
 	day: string;
@@ -162,14 +190,9 @@ export const CalendarPage: React.FC<{
 	if (frame < start || frame > end) return null;
 	const flipped = to && frame >= to.at + 4;
 	const flip = to ? interpolate(frame, [to.at, to.at + 4, to.at + 8], [0, 90, 0], k) : 0;
-	const m = flipped ? to.month : month;
-	const d = flipped ? to.day : day;
 	return (
 		<div style={{position: 'absolute', left: x, top: y, translate: '-50% -50%', scale: String(pop(frame, start, 8)), opacity: win(frame, start, end, 5), rotate: `${rotate}deg`, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,.6))'}}>
-			<div style={{width, borderRadius: width * 0.1, overflow: 'hidden', background: 'white', transform: `perspective(600px) rotateX(${flip}deg)`}}>
-				<div style={{background: flipped && to?.color ? to.color : band, color: 'white', fontFamily: sans, fontWeight: 900, fontSize: width * 0.16, letterSpacing: 6, textAlign: 'center', padding: `${width * 0.03}px 0`}}>{m}</div>
-				<div style={{fontFamily: sans, fontWeight: 900, fontSize: width * 0.56, lineHeight: 1.15, color: '#1f1611', textAlign: 'center'}}>{d}</div>
-			</div>
+			<CalendarFace month={flipped ? to.month : month} day={flipped ? to.day : day} band={flipped && to?.color ? to.color : band} width={width} flip={flip} />
 			{sub ? <div style={{marginTop: 12, textAlign: 'center', fontFamily: sans, fontWeight: 800, fontSize: 30, color: 'white', textShadow: OUTLINE}}>{sub}</div> : null}
 		</div>
 	);

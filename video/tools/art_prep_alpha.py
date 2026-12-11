@@ -30,10 +30,17 @@ CHARACTERS = {
     "captain_neutral": 1.0, "captain_happy": 1.0, "captain_worried": 1.1,
     "centurion_neutral": 0.95, "centurion_worried": 1.0,  # crest / staff above the head
     "smith": 1.0,
+    # Christmas-on-January-7 reel
+    "caesar_julius_neutral": 1.0, "caesar_julius_proud": 0.94,  # raised hand above the head
+    "gregory_neutral": 1.0, "gregory_tear": 0.97,
+    "orthodox_priest": 0.97,  # tall kamilavka hat
+    "ethiopian_priest": 0.8,  # ceremonial umbrella well above the head
 }
 PROPS = ["anchor", "bible", "caesar", "calendar", "cargo_amphora", "cargo_crate", "cargo_sack", "grain_ship",
-         "islanders", "notebook", "ship_back", "ship_wreck", "skiff", "stars", "sun"]
-SCENES: list[str] = []  # full scene pictures (opaque) would go here
+         "islanders", "notebook", "ship_back", "ship_wreck", "skiff", "stars", "sun",
+         "calendar_blank_red", "calendar_blank_blue", "calendar_blank_brown", "calendar_pages", "hourglass", "leap_scroll",
+         "orthodox_church"]
+SCENES: list[str] = ["cover_christmas7"]  # full scene pictures (opaque)
 
 
 def clean_alpha(rgba: np.ndarray) -> np.ndarray:

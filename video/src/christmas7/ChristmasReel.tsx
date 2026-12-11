@@ -2,7 +2,7 @@ import React from 'react';
 import {Audio} from '@remotion/media';
 import {AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {GlobeBorders, GlobeCam, GlobeCircle, GlobeCountries, GlobeMove, GlobePin, GlobeSurface, globeAt, globePoint} from '../components/Globe';
-import {CalendarPage, KeyCaptions, OrthodoxChurch, Pill, RedSlam, TitleBuild, YearCard} from '../components/Explainer';
+import {CalendarPage, KeyCaptions, Pill, RedSlam, TitleBuild, YearCard} from '../components/Explainer';
 import {Watermark} from '../components/Text';
 import {pop, win, wobble} from '../lib/anim';
 import {buildCaptions, fr, makeAt, Word} from '../lib/timing';
@@ -133,6 +133,30 @@ const OnGlobe: React.FC<{cam: GlobeCam; at: LL; children: React.ReactNode; dy?: 
 	return <div style={{position: 'absolute', left: p.x, top: p.y + dy, translate: '-50% -100%'}}>{children}</div>;
 };
 
+/** One of the owner's PNGs (public/cast/<name>.png) sized by width, standing on (x, y) = its bottom centre, scale-pop in. */
+const Cast: React.FC<{name: string; width: number; x: number; y: number; frame: number; start: number; end: number; flip?: boolean; bob?: number}> = ({name, width, x, y, frame, start, end, flip, bob = 0}) => {
+	if (frame < start || frame > end) return null;
+	const d = DIMS[name] ?? [1, 1];
+	return (
+		<div style={{position: 'absolute', left: x, top: y + Math.sin(frame / 10) * bob, translate: '-50% -100%', scale: String(pop(frame, start, 8)), opacity: win(frame, start, end, 5), transformOrigin: '50% 100%'}}>
+			<Img src={staticFile(`cast/${name}.png`)} style={{display: 'block', width, height: (width * d[1]) / d[0], transform: flip ? 'scaleX(-1)' : undefined, filter: 'drop-shadow(0 12px 16px rgba(0,0,0,.55))'}} />
+		</div>
+	);
+};
+
+/** Blank calendar pages blown across the frame (time slipping / days deleted). */
+const FlyingPages: React.FC<{frame: number; start: number; dur: number; fromX?: number; fromY?: number}> = ({frame, start, dur, fromX = -300, fromY = 900}) => {
+	if (frame < start || frame > start + dur) return null;
+	const t = (frame - start) / dur;
+	const d = DIMS.calendar_pages ?? [1400, 760];
+	const w = 900;
+	return (
+		<div style={{position: 'absolute', left: fromX + t * 1500, top: fromY - t * 260, translate: '-50% -50%', rotate: `${-8 + t * 16}deg`, opacity: Math.min(1, t * 6, (1 - t) * 4)}}>
+			<Img src={staticFile('cast/calendar_pages.png')} style={{width: w, height: (w * d[1]) / d[0], filter: 'drop-shadow(0 10px 14px rgba(0,0,0,.5))'}} />
+		</div>
+	);
+};
+
 export const ChristmasReel: React.FC = () => {
 	const frame = useCurrentFrame();
 	const ms = (frame / 30) * 1000;
@@ -183,20 +207,27 @@ export const ChristmasReel: React.FC = () => {
 			{/* CAESAR'S CALENDAR, 11 MINUTES TOO LONG */}
 			<YearCard year="45 BC" sub="Julius Caesar's calendar" frame={frame} start={F('Julius', 1, -100)} end={F('There', 1, -100)} y={140} />
 			<Pill text="1 YEAR = 365¼ DAYS" y={430} frame={frame} start={F('calendar,', 1, -100)} end={F('There', 1, -100)} />
+			<Cast name="caesar_julius_proud" width={250} x={250} y={1225} frame={frame} start={F('Julius', 1, -150)} end={F('problem.', 1, 100)} />
+			<Cast name="caesar_julius_neutral" width={250} x={250} y={1225} frame={frame} start={F('problem.', 1, 100)} end={F('Every', 1, 200)} />
+			<Cast name="hourglass" width={200} x={830} y={1215} frame={frame} start={F('11', 1, -100)} end={F('Every', 1, 200)} bob={3} />
+			<FlyingPages frame={frame} start={F('slipped', 1, -100)} dur={45} />
 			<Pill text="+11 MINUTES A YEAR" y={300} size={56} color="#ff6b5e" frame={frame} start={F('11', 1, -100)} end={F('Every', 1, -100)} />
 			<Pill text="1 DAY EVERY 128 YEARS" y={300} size={56} color="#ff6b5e" frame={frame} start={F('128', 1, -100)} end={F('By', 2, -100)} />
 
 			{/* 1582: TEN DAYS DELETED */}
 			<YearCard year="1582" sub="Pope Gregory XIII" frame={frame} start={F('1582,', 1, -100)} end={F('Italy,', 1, -400)} y={140} />
 			<GlobePin cam={cam} at={P.rome} label="Rome" frame={frame} start={F('1582,', 1)} end={F('Italy,', 1, -400)} labelBelow />
+			<Cast name="gregory_neutral" width={260} x={230} y={1225} frame={frame} start={F('Pope', 1, -150)} end={F('deleted', 1, -50)} />
+			<Cast name="gregory_tear" width={300} x={230} y={1225} frame={frame} start={F('deleted', 1, -50)} end={F('Italy,', 1, -400)} />
+			<FlyingPages frame={frame} start={F('deleted', 1)} dur={40} fromX={200} fromY={1000} />
 			<Pill text="10 DAYS OFF" y={430} color="#ff6b5e" frame={frame} start={F('10', 1, -100)} end={F('Thursday,', 1, -100)} />
 			<CalendarPage
 				month="OCT"
 				day="4"
 				sub="Thursday → Friday"
 				to={{month: 'OCT', day: '15', at: F('Friday,'), color: BLUE}}
-				x={540}
-				y={640}
+				x={680}
+				y={660}
 				width={300}
 				frame={frame}
 				start={F('Thursday,', 1, -150)}
@@ -222,11 +253,13 @@ export const ChristmasReel: React.FC = () => {
 			{frame >= F('Russian', 1, -50) && frame < F('It', 4, 200) ? (
 				<OnGlobe cam={cam} at={P.moscow}>
 					<div style={{scale: String(pop(frame, F('Russian', 1, -50), 9)), opacity: win(frame, F('Russian', 1, -50), F('It', 4, 200), 5)}}>
-						<OrthodoxChurch width={300} />
+						<Img src={staticFile('cast/orthodox_church.png')} style={{display: 'block', width: 320, height: (320 * DIMS.orthodox_church[1]) / DIMS.orthodox_church[0], filter: 'drop-shadow(0 14px 18px rgba(0,0,0,.6))'}} />
 					</div>
 				</OnGlobe>
 			) : null}
 			<GlobeCircle cam={cam} at={[P.moscow[0], P.moscow[1] + 0.9]} radius={230} frame={frame} start={F('Church.', 2, -100)} end={F('It', 4, 200)} />
+			<Cast name="orthodox_priest" width={190} x={190} y={1225} frame={frame} start={F('Church.', 2, -50)} end={F('It', 4, 200)} />
+			<Cast name="caesar_julius_proud" width={210} x={880} y={1225} frame={frame} start={F("Caesar's", 3, -150)} end={F('Serbia', 1, -300)} flip />
 			<Pill text="RUSSIAN ORTHODOX CHURCH" y={300} size={46} frame={frame} start={F('Russian', 1)} end={F('It', 4, 200)} />
 
 			{/* ITS DECEMBER 25 = OUR JANUARY 7 */}
@@ -246,19 +279,21 @@ export const ChristmasReel: React.FC = () => {
 			<GlobePin cam={cam} at={P.belgrade} flag="serbia" label="Serbia" frame={frame} start={F('Serbia', 1, 100)} end={F('In', 3, -100)} size={50} />
 			<GlobePin cam={cam} at={P.tbilisi} flag="georgia" label="Georgia" frame={frame} start={F('Georgia', 1, 100)} end={F('In', 3, -100)} size={50} />
 			<GlobePin cam={cam} at={P.addis} flag="ethiopia" label="Ethiopia" frame={frame} start={F('Ethiopia', 1, 100)} end={F('In', 3, -100)} labelBelow />
+			<Cast name="ethiopian_priest" width={250} x={880} y={1225} frame={frame} start={F('Ethiopia', 1, -50)} end={F('In', 3, -100)} />
 			<GlobePin cam={cam} at={P.cairo} label="Egypt (Copts)" frame={frame} start={F("Egypt's", 1, 100)} end={F('In', 3, -100)} size={40} labelBelow />
 
 			{/* UKRAINE SWITCHES, 2023 */}
 			<YearCard year="2023" sub="Ukraine" frame={frame} start={F('2023,', 1, -100)} end={F('twist?', 1, -800)} y={140} />
 			<GlobeCountries cam={cam} names={['Ukraine']} color={BLUE} frame={frame} start={F('Ukraine', 1, 50)} end={F('8th.', 1, 2000)} />
 			<GlobePin cam={cam} at={P.kyiv} flag="ukraine" label="Ukraine" frame={frame} start={F('Ukraine', 1, 150)} end={F('twist?', 1, -800)} />
-			<CalendarPage month="JAN" day="7" to={{month: 'DEC', day: '25', at: F('December', 3), color: BLUE}} x={800} y={1020} width={220} frame={frame} start={F('moved', 1, -100)} end={F('twist?', 1, -800)} rotate={6} />
+			<CalendarPage month="JAN" day="7" to={{month: 'DEC', day: '25', at: F('December', 3), color: BLUE}} x={820} y={980} width={270} frame={frame} start={F('moved', 1, -100)} end={F('twist?', 1, -800)} rotate={6} />
 
 			{/* THE TWIST: 2100 */}
 			<RedSlam text="The twist" frame={frame} start={F('twist?', 1, -100)} end={F('In', 4, -100)} y={150} size={110} />
 			<Pill text="+13 DAYS → +14 DAYS" y={330} size={52} color="#ffd23f" frame={frame} start={F('growing.', 1, -150)} end={F('In', 4, -100)} />
 			<YearCard year="2100" sub="the old calendar's leap day" frame={frame} start={F('2100,', 1, -100)} end={F('From', 1, -100)} y={140} />
-			<CalendarPage month="FEB" day="29" sub="old calendar only" band="#7a5a2e" x={540} y={680} width={250} frame={frame} start={F('leap', 1, -150)} end={F('From', 1, -100)} />
+			<Cast name="leap_scroll" width={560} x={540} y={980} frame={frame} start={F('adds', 1, -100)} end={F('From', 1, -100)} />
+			<Pill text="FEB 29: OLD CALENDAR ONLY" y={1060} size={42} color="#ffd23f" frame={frame} start={F('leap', 1, -50)} end={F('From', 1, -100)} />
 			<CalendarPage month="JAN" day="7" to={{month: 'JAN', day: '8', at: F('8th.', 1, -100), color: RED}} sub="from 2101" x={540} y={560} width={300} frame={frame} start={F('Christmas', 3, -150)} end={fr(DURATION_MS) + 10} />
 
 			<KeyCaptions chunks={captions} frame={frame} keywords={KEYWORDS} />
