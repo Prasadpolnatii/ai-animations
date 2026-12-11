@@ -97,7 +97,7 @@ const SFX: [string, number, number][] = [
 	['pop', at('Malta', 1) + 100, 0.45],
 	['tick', at('February') + 80, 0.45],
 	boom(at('shipwreck', 1), 0.6),
-	bloom('minor', at('Why'), 0.4),
+	bloom('minor', at('Why') - 90, 0.4), // earshot: peak ~60 ms after the slam, not 230 ms
 	['pop', at('Bible', 1) + 60, 0.4],
 	// the voyage
 	flight(at('apostle') - 100, 0.5),
@@ -150,6 +150,7 @@ const SFX: [string, number, number][] = [
 	// callback
 	flight(at('So', 1) - 200, 0.5),
 	['pop', at('celebrates') - 150, 0.45],
+	bloom('major', at('shipwreck', 2) - 100, 0.55), // earshot: end on a hit that rings into the hold, not 0.9 s of silence
 ];
 
 // Storm bed (earshot rain + wind + waves), ducked 10 dB under any spoken word, as in the Jonah reel.
@@ -377,7 +378,7 @@ export const ShipwreckReel: React.FC = () => {
 			<AbsoluteFill style={{translate: `${shake.x}px ${shake.y}px`}}>
 				<MapLayer cam={cam} dim={Math.max(whyDim, darkDays)} parchment={parchmentAt(frame)} />
 				{/* storm tint, rain and lightning sit under the highlights, characters and bubbles */}
-				<Storm frame={frame} start={STORM.start} end={STORM.end} flashes={[F('hurricane'), F('Euroclydon', 1, 200), F('sun', 1, -150), F('die', 1, -300)]} />
+				<Storm frame={frame} start={STORM.start} end={STORM.end} flashes={[F('hurricane'), F('Euroclydon', 1, -40), F('sun', 1, -150), F('die', 1, -300)]} />
 
 				{/* HOOK: Malta (settled from frame 0 so the loop frame matches) */}
 				<Island cam={cam} name="Malta" color="#f2b233" line="#ffe9a8" frame={frame} start={F('Malta', 1, 0)} end={F('apostle', 1, -300)} label="MALTA" labelAt={[14.47, 35.79]} labelDy={70} />

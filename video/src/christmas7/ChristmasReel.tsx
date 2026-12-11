@@ -48,8 +48,8 @@ const MOVES: GlobeMove[] = [
 	{t0: at('Italy,') - 600, t1: at('Italy,') + 300, lon: 2, lat: 44, r: 1500}, // western Europe
 	{t0: at('Britain') - 300, t1: at('Britain') + 400, lon: 2, lat: 48, r: 1400},
 	{t0: at('Russia', 1) - 400, t1: at('Russia', 1) + 500, lon: 58, lat: 56, r: 860},
-	{t0: at('But', 2), t1: at('Church.') - 100, lon: 40, lat: 55, r: 1100}, // slow push while the question hangs
-	{t0: at('Russian') - 150, t1: at('Church.') + 300, lon: 37.6, lat: 54.4, r: 2200}, // Moscow
+	{t0: at('But', 2), t1: at('Church.', 2) - 100, lon: 40, lat: 55, r: 1100}, // slow push while the question hangs
+	{t0: at('Russian') - 150, t1: at('Church.', 2) + 300, lon: 37.6, lat: 54.4, r: 2200}, // Moscow
 	{t0: at('Serbia') - 400, t1: at('Serbia') + 300, lon: 33, lat: 36, r: 650}, // the Orthodox world
 	{t0: at('Ukraine') - 1200, t1: at('Ukraine') + 200, lon: 31, lat: 48.5, r: 1500},
 	{t0: at('twist?') - 300, t1: at('growing.') + 300, ...WHOLE, r: 600},
@@ -99,7 +99,7 @@ const SFX: [string, number, number][] = [
 	boom(at('1918'), 0.5),
 	bloom('minor', at('never', 2) + 100, 0.45),
 	boom(at('Russian'), 0.7),
-	['pop', at('Church.') + 50, 0.45],
+	['pop', at('Church.', 2) + 50, 0.45],
 	['tick', at('December', 2) + 60, 0.4],
 	['pop', at('January', 2) + 60, 0.5],
 	flight(at('Serbia') - 200, 0.45),
@@ -226,7 +226,7 @@ export const ChristmasReel: React.FC = () => {
 					</div>
 				</OnGlobe>
 			) : null}
-			<GlobeCircle cam={cam} at={[P.moscow[0], P.moscow[1] + 0.9]} radius={230} frame={frame} start={F('Church.', 1, -100)} end={F('It', 4, 200)} />
+			<GlobeCircle cam={cam} at={[P.moscow[0], P.moscow[1] + 0.9]} radius={230} frame={frame} start={F('Church.', 2, -100)} end={F('It', 4, 200)} />
 			<Pill text="RUSSIAN ORTHODOX CHURCH" y={300} size={46} frame={frame} start={F('Russian', 1)} end={F('It', 4, 200)} />
 
 			{/* ITS DECEMBER 25 = OUR JANUARY 7 */}
@@ -249,10 +249,10 @@ export const ChristmasReel: React.FC = () => {
 			<GlobePin cam={cam} at={P.cairo} label="Egypt (Copts)" frame={frame} start={F("Egypt's", 1, 100)} end={F('In', 3, -100)} size={40} labelBelow />
 
 			{/* UKRAINE SWITCHES, 2023 */}
-			<YearCard year="2023" sub="Ukraine" frame={frame} start={F('2023,', 1, -100)} end={F('And', 4, -100)} y={140} />
+			<YearCard year="2023" sub="Ukraine" frame={frame} start={F('2023,', 1, -100)} end={F('twist?', 1, -800)} y={140} />
 			<GlobeCountries cam={cam} names={['Ukraine']} color={BLUE} frame={frame} start={F('Ukraine', 1, 50)} end={F('8th.', 1, 2000)} />
-			<GlobePin cam={cam} at={P.kyiv} flag="ukraine" label="Ukraine" frame={frame} start={F('Ukraine', 1, 150)} end={F('And', 4, -100)} />
-			<CalendarPage month="JAN" day="7" to={{month: 'DEC', day: '25', at: F('December', 3), color: BLUE}} x={800} y={1020} width={220} frame={frame} start={F('moved', 1, -100)} end={F('And', 4, -100)} rotate={6} />
+			<GlobePin cam={cam} at={P.kyiv} flag="ukraine" label="Ukraine" frame={frame} start={F('Ukraine', 1, 150)} end={F('twist?', 1, -800)} />
+			<CalendarPage month="JAN" day="7" to={{month: 'DEC', day: '25', at: F('December', 3), color: BLUE}} x={800} y={1020} width={220} frame={frame} start={F('moved', 1, -100)} end={F('twist?', 1, -800)} rotate={6} />
 
 			{/* THE TWIST: 2100 */}
 			<RedSlam text="The twist" frame={frame} start={F('twist?', 1, -100)} end={F('In', 4, -100)} y={150} size={110} />

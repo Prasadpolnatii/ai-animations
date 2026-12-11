@@ -152,10 +152,8 @@ export const GlobeSurface: React.FC<{cam: GlobeCam; dim?: number}> = ({cam, dim 
 				// inverse orthographic: rotate the view vector back to geographic coordinates
 				const lat = Math.asin(ny * cp + z * sp);
 				const lon = lam0 + Math.atan2(nx, z * cp - ny * sp);
-				let lonD = lon / D2R;
-				if (lonD > 180) lonD -= 360;
-				if (lonD < -180) lonD += 360;
-				const latD = lat / D2R;
+				const lonD = ((((lon / D2R + 180) % 360) + 360) % 360) - 180; // any number of turns (the camera may spin past 360°)
+				const latD = Math.max(-89.99, Math.min(89.99, lat / D2R));
 				const o = (py * W + px) * 4;
 				const shade = (0.5 + 0.5 * Math.pow(z, 0.6)) * (1 - dim);
 				if (!(useRegion && sample(region, lonD, latD, out, o, shade))) sample(world, lonD, latD, out, o, shade);
