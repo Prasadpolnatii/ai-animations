@@ -45,7 +45,7 @@ const MOVES: GlobeMove[] = [
 	{t0: at('Tradition', 2) - 200, t1: at('year', 1) + 300, lon: 75, lat: 11.5, r: 1750},
 	{t0: at('Then') - 300, t1: at('Chennai', 2) + 400, lon: 78.2, lat: 12.8, r: 1800}, // Chennai
 	{t0: at('Rome', 2) - 500, t1: at('Thomas', 4) + 400, ...WHOLE}, // the three together
-	{t0: at('doubter'), t1: DURATION_MS, lon: 40, lat: 28, r: 700},
+	{t0: at('doubter'), t1: DURATION_MS, lon: 44, lat: 27, r: 640},
 ];
 
 // ---------- sound ----------
@@ -257,7 +257,7 @@ export const ThomasReel: React.FC = () => {
 			<GlobePin cam={cam} at={P.muziris} label="Muziris" frame={frame} start={F('Muziris.', 1, 100)} end={F('Then', 1, -100)} size={46} labelBelow />
 
 			{/* AD 52: THOMAS LANDS (TRADITION) */}
-			<Pill text="TRADITION" y={330} size={40} frame={frame} start={F('tradition', 2, -100)} end={F('Churches', 1, -100)} />
+			<Pill text="TRADITION" y={440} size={40} frame={frame} start={F('tradition', 2, -100)} end={F('Churches', 1, -100)} />
 			<GlobeRoute cam={cam} from={P.jerusalem} to={P.muziris} frame={frame} start={F('landed', 1, -150)} dur={50} end={F('Churches', 1, -100)} color={GOLD} />
 			<YearCard year="AD 52" sub="Thomas lands at Muziris" frame={frame} start={F('around', 1, -50)} end={F('Churches', 1, -100)} y={190} />
 			<Pill text="SAINT THOMAS CHRISTIANS" y={430} size={44} frame={frame} start={F('Indian')} end={F('Then', 1, -100)} />
@@ -265,7 +265,7 @@ export const ThomasReel: React.FC = () => {
 
 			{/* AD 72: KILLED NEAR CHENNAI, BURIED AT MYLAPORE */}
 			<YearCard year="AD 72" sub="Thomas is killed" frame={frame} start={F('year', 2, -100)} end={F('Over', 2, -100)} y={190} />
-			<Pill text="TRADITION" y={330} size={40} frame={frame} start={F('tradition', 3, -100)} end={F('Over', 2, -100)} />
+			<Pill text="TRADITION" y={440} size={40} frame={frame} start={F('tradition', 3, -100)} end={F('Over', 2, -100)} />
 			<GlobeRoute cam={cam} from={P.muziris} to={P.chennai} frame={frame} start={F('near')} dur={F('Chennai', 2) - F('near') + 10} end={F('Rome', 2, -200)} color={GOLD} />
 			<GlobePin cam={cam} at={P.chennai} flag="india" label={frame >= F('Basilica,', 1, -450) ? 'San Thome Basilica' : frame >= F('Mylapore.') ? 'Mylapore' : undefined} frame={frame} start={F('Chennai', 2, 100)} end={finale} size={70} labelBelow />
 			<GlobeCircle cam={cam} at={P.chennai} radius={180} frame={frame} start={F('Over', 2)} end={finale} />
