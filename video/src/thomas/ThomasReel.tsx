@@ -1,8 +1,9 @@
 import React from 'react';
 import {Audio} from '@remotion/media';
 import {AbsoluteFill, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {GlobeBorders, GlobeCam, GlobeCircle, GlobeCountries, GlobeMove, GlobePin, GlobeRoute, GlobeSurface, globeAt, globePoint} from '../components/Globe';
-import {KeyCaptions, Pill, RedSlam, TitleBuild, YearCard} from '../components/Explainer';
+import {geoInterpolate} from 'd3-geo';
+import {aim, GlobeBorders, GlobeCam, GlobeMove, GlobeOutline, GlobeRing, GlobeRoute, GlobeSurface, globeAt, globePoint} from '../components/Globe';
+import {KeyCaptions, RedSlam, TitleBuild, YearCard} from '../components/Explainer';
 import {Watermark} from '../components/Text';
 import {pop, win, wobble} from '../lib/anim';
 import {buildCaptions, fr, makeAt, Word} from '../lib/timing';
@@ -10,9 +11,12 @@ import {serif} from '../lib/fonts';
 import manifest from '../cast-manifest.json';
 import wordsJson from './words.json';
 import peaks from '../../public/sfx/elevenlabs/norm/peaks.json';
+import {bw, GeoCallout, GOLD, LightPillar, LineLabel, PopBuilding, Tag, Triptych, Vignette, WindStreaks} from './fx';
 
 // "The apostle buried in India": only three churches stand over an apostle's tomb (Peter in Rome, James in Spain,
-// Thomas in Chennai). Told on the 3D globe. Script and sources: ./script.json. Every graphic is keyed to a spoken word.
+// Thomas in Chennai). Told on the 3D globe with a cinematic camera: oblique horizon shots, gold tomb rings lying flat
+// on the Earth, pillars of light and the basilicas springing out of the ground as each place is named.
+// Script and sources: ./script.json. Every graphic is keyed to a spoken word (ElevenLabs narration, words.json).
 const words = wordsJson as Word[];
 const at = makeAt(words);
 const F = (word: string, nth = 1, offsetMs = 0) => fr(at(word, nth) + offsetMs);
@@ -20,10 +24,7 @@ const captions = buildCaptions(words);
 export const DURATION_MS = words[words.length - 1].e + 900;
 
 type LL = [number, number];
-const BLUE = '#2f7de1'; // the two European churches
-const ORANGE = '#ff8a1f'; // the one in India
-const GOLD = '#ffd23f';
-const CYAN = '#5ad1ff';
+const CYAN = '#7fdcff';
 const P = {
 	rome: [12.45, 41.9] as LL, // St Peter's, Vatican
 	santiago: [-8.54, 42.88] as LL, // St James, Santiago de Compostela
@@ -32,75 +33,109 @@ const P = {
 	berenike: [35.47, 23.91] as LL, // Roman Red Sea port
 	muziris: [76.21, 10.18] as LL, // Kodungallur coast, Kerala
 };
+/** Points along the Kerala coast that light up on "Churches grew along the coast" (no individual claims, just the coast). */
+const COAST: LL[] = [
+	[76.21, 10.18], // Kodungallur (Muziris)
+	[76.95, 8.5],
+	[76.6, 8.9],
+	[76.33, 9.5],
+	[76.25, 9.95],
+	[76.03, 10.58],
+	[75.92, 10.77],
+	[75.77, 11.25],
+	[75.37, 11.87],
+];
 
-// ---------- globe camera (keyed to the narration) ----------
-const START: GlobeCam = {lon: -50, lat: 22, r: 760};
-const WHOLE: GlobeCam = {lon: 36, lat: 30, r: 650};
+// ---------- camera: a shot list keyed to the narration (aim = oblique horizon shot on a point) ----------
+const START = aim([-42, 26], 900, 14, 900);
+const WIDE = aim([36, 30], 600, 8, 860);
 const MOVES: GlobeMove[] = [
-	{t0: 0, t1: 2900, ...WHOLE}, // hook: the Earth spins from the Atlantic round to Europe and India
-	{t0: at('Yes,') - 300, t1: at('Thomas', 2) + 700, lon: 35.2, lat: 31.0, r: 2300}, // Jerusalem
-	{t0: at('East.') - 500, t1: at('East.') + 1300, lon: 57, lat: 22, r: 1250}, // the way east
-	{t0: at('Roman') - 500, t1: at('Roman') + 1200, lon: 55, lat: 17, r: 1100}, // the Roman monsoon route
-	{t0: at('papyrus') - 300, t1: at('papyrus') + 900, lon: 72, lat: 13, r: 1550}, // Muziris
-	{t0: at('Tradition', 2) - 200, t1: at('year', 1) + 300, lon: 75, lat: 11.5, r: 1750},
-	{t0: at('Then') - 300, t1: at('Chennai', 2) + 400, lon: 78.2, lat: 12.8, r: 1800}, // Chennai
-	{t0: at('Rome', 2) - 500, t1: at('Thomas', 4) + 400, ...WHOLE}, // the three together
-	{t0: at('doubter'), t1: DURATION_MS, lon: 44, lat: 27, r: 640},
+	{t0: 0, t1: 2700, ...WIDE}, // hook: the Earth swings round from the Atlantic; three beams of light fire up
+	{t0: 2700, t1: at("Peter's") - 600, ...aim([37, 30], 640, 9, 860)}, // slow push while "two in Europe, one in India"
+	{t0: at("Peter's") - 550, t1: at("Peter's") + 450, ...aim(P.rome, 1650, 36, 1060)}, // dive to Rome, horizon shot
+	{t0: at("James's") - 450, t1: at("James's") + 450, ...aim(P.santiago, 1650, 36, 1060)}, // pan west to Santiago
+	{t0: at('third') - 200, t1: at('belongs') + 250, ...aim([42, 30], 950, 16, 900)}, // pull out for the long flight
+	{t0: at('belongs') + 250, t1: at('Chennai.') + 200, ...aim(P.chennai, 1600, 36, 1060)}, // ...and down onto Chennai
+	{t0: at('Yes,') - 250, t1: at('Yes,') + 900, ...aim(P.jerusalem, 2000, 28, 1000)}, // Jerusalem, the doubter
+	{t0: at('Yes,') + 900, t1: at('travelling.'), ...aim([35.6, 31.5], 2250, 32, 1020)}, // slow push
+	{t0: at('East,') - 400, t1: at('East,') + 1300, ...aim([58, 22], 1050, 20, 960)}, // rise and turn east
+	{t0: at('Roman') - 450, t1: at('Roman') + 800, ...aim([52, 18], 1050, 20, 980)}, // the monsoon route
+	{t0: at('papyrus') - 300, t1: at('papyrus') + 900, ...aim([73, 13], 1500, 14, 900)}, // the papyrus over the Arabian Sea
+	{t0: at('Tradition', 2) - 300, t1: at('Tradition', 2) + 900, ...aim(P.muziris, 1800, 34, 1060)}, // Muziris, horizon
+	{t0: at('Churches', 2) - 300, t1: at('Churches', 2) + 900, ...aim([76.2, 10.1], 2150, 10, 940)}, // the Kerala coast
+	{t0: at('Then') - 200, t1: at('Then') + 1500, ...aim([79.2, 12.2], 1500, 26, 1000)}, // across to Chennai
+	{t0: at('Over', 2) - 400, t1: at('Over', 2) + 1000, ...aim(P.chennai, 1800, 42, 1100)}, // HERO: San Thome
+	{t0: at('Over', 2) + 1000, t1: at('Bengal.'), ...aim([80.6, 13.03], 1900, 43, 1100)}, // slow push
+	{t0: at('Rome', 2) - 400, t1: at('Rome', 2) + 500, ...aim([38, 28], 560, 6, 640)}, // the three together
+	{t0: at('doubter') - 100, t1: at('farthest,') + 200, ...aim([52, 26], 820, 20, 930)}, // Jerusalem → India
+	{t0: at('his') - 500, t1: DURATION_MS, ...aim(P.chennai, 1600, 40, 1080)}, // final push: his tomb is still there
 ];
 
 // ---------- sound ----------
-// Earshot kit (public/sfx/earshot) for the small hits, the owner's ElevenLabs set (public/sfx/elevenlabs/norm, peak
-// normalised, loudest moment in peaks.json) for the big ones. [name, ms the sound should PEAK at, volume].
-const PEAK_MS: Record<string, number> = {
-	'earshot/flight-1': 1050, 'earshot/flight-2': 535, 'earshot/flight-3': 895, 'earshot/flight-4': 611,
-	'earshot/bloom-major': 290, 'earshot/bloom-minor': 290,
-};
+// The owner's ElevenLabs set (public/sfx/elevenlabs/norm, peak normalised; loudest moment in peaks.json) and a few
+// earshot ticks. [name, ms the sound should PEAK at, volume]. riseAt() lines a rising sound's START up with a visual.
+const PEAK_MS: Record<string, number> = {};
 const EL = (n: string): string => `elevenlabs/norm/${n}`;
 Object.entries(peaks as Record<string, {peak_ms: number}>).forEach(([n, v]) => (PEAK_MS[EL(n)] = v.peak_ms));
 const el = (n: string, ms: number, vol: number): [string, number, number] => [EL(n), ms, vol];
+const riseAt = (n: string, startMs: number, vol: number): [string, number, number] => [EL(n), startMs + (PEAK_MS[EL(n)] ?? 0), vol];
 const SFX: [string, number, number][] = [
-	el('whoosh-airy', 600, 0.4), // the hook spin
-	el('ui-pop-click', at('three') + 350, 0.3),
-	el('ui-pop-click', at('churches') + 700, 0.3),
-	el('ui-pop-click', at('over') + 150, 0.3),
-	el('impact-sub-boom', at('tomb', 1) + 20, 0.55), // the red slam
-	el('ui-pop-click', at('Europe.') + 60, 0.3),
-	el('sparkle-reveal', at('India.', 1) + 40, 0.3),
-	el('ui-pop-click', at("Peter's") + 60, 0.3),
-	el('ui-pop-click', at("James's") + 60, 0.3),
-	el('ui-pop-click', at('Thomas', 1) + 60, 0.3),
-	['earshot/bloom-major', at('Chennai.', 1) + 100, 0.4],
-	el('whoosh-airy', at('Yes,') + 420, 0.35),
-	['tick', at('nail') + 60, 0.4],
-	el('paper-page-turn', at('week') + 220, 0.45), // eight days later
-	el('whoosh-airy', at('East.') + 300, 0.4),
+	// hook: the Earth swings round, three beams of light fire up, the slam
+	el('swoosh-flyby', 700, 0.45),
+	riseAt('light-pillar-rise', at('three') + 150, 0.32),
+	riseAt('light-pillar-rise', at('churches') + 100, 0.3),
+	riseAt('light-pillar-rise', at('earth') + 0, 0.34),
+	el('impact-sub-boom', at('tomb', 1) + 20, 0.55),
+	el('ring-pulse', at('Europe,') + 80, 0.35),
+	el('ring-pulse', at('India.', 1) + 80, 0.35),
+	// the three basilicas spring up as each is named
+	el('swoosh-flyby', at("Peter's") - 150, 0.4),
+	riseAt('basilica-rise', at("Peter's") + 150, 0.5),
+	el('swoosh-flyby', at("James's") - 100, 0.3),
+	riseAt('basilica-rise', at("James's") + 100, 0.45),
+	el('swoosh-flyby', at('belongs') + 150, 0.45),
+	riseAt('basilica-rise', at('Thomas', 1) + 150, 0.5),
+	el('sparkle-reveal', at('Chennai.', 1) + 40, 0.3),
+	// Jerusalem, the doubter
+	el('swoosh-flyby', at('Yes,') + 250, 0.4),
+	['tick', at('nail') + 60, 0.35],
+	el('paper-page-turn', at('week') + 220, 0.45),
+	// east, 5,000 km; the monsoon route
+	el('swoosh-flyby', at('East,') + 250, 0.45),
 	['tick', at('5000') + 60, 0.4],
 	el('reverse-suck-drop', at('Impossible?') - 40, 0.4),
 	el('ship-bed', at('Roman') - 200, 0.5),
-	['earshot/flight-2', at('Roman') + 100, 0.4],
-	el('paper-page-turn', at('papyrus') + 200, 0.45), // the papyrus unrolls
+	el('storm-wind-sea-loop', at('monsoon') + 600, 0.12),
+	// the papyrus and its cargo
+	el('paper-page-turn', at('papyrus') + 200, 0.5),
 	['pop', at('pepper,') + 60, 0.4],
 	['pop', at('ivory,') + 60, 0.4],
-	['pop', at('cloth') + 60, 0.4],
-	el('sparkle-reveal', at('Muziris.') + 40, 0.3),
-	['earshot/flight-3', at('landed') + 100, 0.4],
-	el('impact-sub-boom', at('year', 1) + 60, 0.4), // AD 52
-	el('church-bell', at('Churches') + 20, 0.3),
-	['pop', at('Indian') + 60, 0.4],
-	el('impact-sub-boom', at('year', 2) + 60, 0.35), // AD 72
-	['tick', at('killed') + 60, 0.4],
-	['earshot/flight-4', at('near') + 50, 0.35],
-	['pop', at('Chennai', 2) + 60, 0.4],
-	['pop', at('Mylapore.') + 60, 0.4],
-	el('church-bell', at('Basilica,') - 150, 0.55), // the basilica
-	el('choir-end', at('Rome', 2) + 30, 0.28),
-	el('ui-pop-click', at('Peter,') + 60, 0.3),
-	el('ui-pop-click', at('James,') + 60, 0.3),
-	el('sparkle-reveal', at('Thomas', 4) + 40, 0.3),
+	['pop', at('cloth,') + 60, 0.4],
+	el('ring-pulse', at('Muziris.') + 60, 0.4),
+	// AD 52, the coast lights up
+	el('swoosh-flyby', at('Tradition', 2) + 200, 0.35),
+	el('impact-sub-boom', at('year', 1) + 60, 0.4),
+	el('sparkle-reveal', at('Churches', 2) + 250, 0.35),
+	el('church-bell', at('Churches', 2) + 60, 0.28),
+	// AD 72, Mylapore, the basilica over the grave
+	el('impact-sub-boom', at('year', 2) + 60, 0.35),
+	el('ring-pulse', at('Chennai', 2) + 60, 0.4),
+	['tick', at('Mylapore.') + 60, 0.35],
+	el('swoosh-flyby', at('Over', 2) + 100, 0.4),
+	riseAt('light-pillar-rise', at('stands') - 150, 0.5),
+	riseAt('basilica-rise', at('stands'), 0.6),
+	el('church-bell', at('Basilica,') + 200, 0.45),
+	// the three together, the doubter
+	el('swoosh-flyby', at('Rome', 2) - 100, 0.4),
+	el('choir-end', at('Rome', 2) + 30, 0.26),
+	riseAt('basilica-rise', at('Rome', 2), 0.3),
+	riseAt('basilica-rise', at('Spain', 2), 0.3),
+	el('ring-pulse', at('India', 3) + 60, 0.4),
 	el('impact-sub-boom', at('farthest,') + 20, 0.5),
-	el('church-bell', at('there.', 2) - 80, 0.35),
+	el('swoosh-flyby', at('his') - 50, 0.35),
+	el('church-bell', at('there.', 2) - 80, 0.38),
 ];
-const MUSIC_VOL = 0.104; // "Ancient Map and Sea Storm II" bed, 18 dB under the voice (VO_VOL 0.85)
+const MUSIC_VOL = 0.11; // "Ancient Map and Sea Storm II" bed, under the narration (VO_VOL 0.85)
 const VO_VOL = 0.85;
 
 const KEYWORDS = new Set(
@@ -182,21 +217,79 @@ const Papyrus: React.FC<{frame: number; start: number; end: number; x: number; y
 	);
 };
 
+/** Ring + pillar + springing basilica at one of the three tombs, each with its own visibility windows (frames). */
+type Win = [number, number];
+const inWin = (f: number, ws: Win[]) => ws.find(([a, b]) => f >= a && f <= b);
+
 export const ThomasReel: React.FC = () => {
 	const frame = useCurrentFrame();
 	const ms = (frame / 30) * 1000;
 	const base = globeAt(ms, START, MOVES);
-	const cam: GlobeCam = {...base, lon: base.lon + 0.5 * wobble(frame, 0.02, 3)};
+	// a punch-in on "Impossible?" and a gentle handheld drift
+	const punch = interpolate(frame, [F('Impossible?', 1, -60), F('Impossible?', 1, 120), F('Impossible?', 1, 600)], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+	const cam: GlobeCam = {...base, r: base.r * (1 + 0.07 * punch), lon: base.lon + 0.35 * wobble(frame, 0.02, 3), lat: base.lat + 0.2 * wobble(frame + 400, 0.017, 2)};
 	const END = fr(DURATION_MS) + 10;
-	const hookEnd = F('Yes,', 1, -100);
-	const finale = F('Rome', 2, -200);
+	const ringPx = Math.max(38, Math.min(105, cam.r * 0.058));
+	const W1end = F('Roman');
+
+	const SITES: {at: LL; name: string; ring: Win[]; pillar: Win[]; build: Win[]; k: number}[] = [
+		{at: P.santiago, name: 'th_santiago', ring: [[F('three'), W1end], [F('Rome', 2, -400), END]], pillar: [[F('three'), W1end], [F('Rome', 2, -400), END]], build: [[F("James's", 1, 100), F('Yes,', 1, 200)]], k: 0.95},
+		{at: P.rome, name: 'th_st_peters', ring: [[F('churches', 1, 100), W1end], [F('Rome', 2, -400), END]], pillar: [[F('churches', 1, 100), W1end], [F('Rome', 2, -400), END]], build: [[F("Peter's", 1, 150), F('Yes,', 1, 200)]], k: 1.15},
+		{at: P.chennai, name: 'th_san_thome', ring: [[F('earth'), W1end], [F('Chennai', 2), END]], pillar: [[F('earth'), W1end], [F('stands', 1, -150), END]], build: [[F('Thomas', 1, 150), W1end], [F('stands'), F('Rome', 2, 150)], [F('doubter', 1, 0), END]], k: 1.05},
+	];
+	const sitesByDepth = [...SITES].sort((a, b) => globePoint(cam, a.at).y - globePoint(cam, b.at).y);
+
+	const routeMid = geoInterpolate(P.jerusalem, P.chennai)(0.5) as LL;
 
 	return (
 		<AbsoluteFill style={{background: '#02040a', overflow: 'hidden'}}>
-			<GlobeSurface cam={cam} />
-			<GlobeBorders cam={cam} opacity={0.22} />
+			<GlobeSurface cam={cam} stars />
+			<GlobeBorders cam={cam} opacity={0.16} />
 
-			{/* HOOK 0–3.4 s: three flag pins on the spinning Earth, the title builds, the slam lands on "tomb" */}
+			{/* gold country outlines (no fills) */}
+			<GlobeOutline cam={cam} names={['Spain', 'Italy']} frame={frame} start={F('Europe,')} end={F('Yes,', 1, -150)} />
+			<GlobeOutline cam={cam} names={['India']} frame={frame} start={F('India.', 1)} end={F('Yes,', 1, -150)} />
+			<GlobeOutline cam={cam} names={['India']} frame={frame} start={F('East,')} end={F('papyrus', 1, -100)} width={2} />
+			<GlobeOutline cam={cam} names={['Italy']} frame={frame} start={F('Rome', 2)} end={F('doubter', 1, -100)} />
+			<GlobeOutline cam={cam} names={['Spain']} frame={frame} start={F('Spain', 2)} end={F('doubter', 1, -100)} />
+			<GlobeOutline cam={cam} names={['India']} frame={frame} start={F('India', 3)} end={END} />
+
+			{/* routes */}
+			<GlobeRoute cam={cam} from={P.jerusalem} to={P.chennai} frame={frame} start={F('East,')} dur={F('India.', 2) - F('East,')} end={F('Roman', 1, -200)} color={GOLD} width={7} />
+			<GlobeRoute cam={cam} from={P.berenike} to={P.muziris} frame={frame} start={F('Roman')} dur={F('winds.') - F('Roman') + 20} end={F('papyrus', 1, -100)} color={CYAN} width={7} />
+			<WindStreaks cam={cam} frame={frame} start={F('monsoon', 1, -250)} end={F('papyrus', 1, -50)} />
+			<GlobeRoute cam={cam} from={P.jerusalem} to={P.muziris} frame={frame} start={F('landed', 1, -150)} dur={45} end={F('Churches', 2, -100)} color={GOLD} width={7} />
+			<GlobeRoute cam={cam} from={P.muziris} to={P.chennai} frame={frame} start={F('near')} dur={F('Chennai', 2) - F('near') + 10} end={F('Over', 2, 300)} color={GOLD} width={7} />
+			<GlobeRoute cam={cam} from={P.jerusalem} to={P.chennai} frame={frame} start={F('doubter')} dur={40} end={F('his', 1, -200)} color={GOLD} width={7} />
+
+			{/* rings flat on the ground: the three tombs, Jerusalem, the Red Sea port, Muziris, the Kerala coast */}
+			{SITES.map((s) => {
+				const w = inWin(frame, s.ring);
+				return w ? <GlobeRing key={s.name} cam={cam} at={s.at} frame={frame} start={w[0]} end={w[1]} px={ringPx} /> : null;
+			})}
+			<GlobeRing cam={cam} at={P.jerusalem} frame={frame} start={F('Yes,', 1, 250)} end={F('Impossible?', 1, -100)} px={ringPx * 0.8} />
+			<GlobeRing cam={cam} at={P.berenike} frame={frame} start={F('Roman', 1, 150)} end={F('papyrus', 1, -100)} px={ringPx * 0.7} color={CYAN} />
+			<GlobeRing cam={cam} at={P.muziris} frame={frame} start={F('Muziris.', 1, 50)} end={F('Churches', 2, -50)} px={ringPx * 0.8} />
+			{COAST.slice(1).map((c, i) => (
+				<GlobeRing key={i} cam={cam} at={c} frame={frame} start={F('Churches', 2, 120 + i * 110)} end={F('Then', 1, -100)} px={ringPx * 0.22} />
+			))}
+
+			{/* pillars of light, then the basilicas springing up out of the rings (back to front) */}
+			{sitesByDepth.map((s) => {
+				const w = inWin(frame, s.pillar);
+				return w ? <LightPillar key={s.name} cam={cam} at={s.at} frame={frame} start={w[0]} end={w[1]} width={bw(cam, 0.42)} strength={frame < F('Yes,') ? 1 : 0.85} /> : null;
+			})}
+			{COAST.slice(1).map((c, i) => (
+				<LightPillar key={i} cam={cam} at={c} frame={frame} start={F('Churches', 2, 120 + i * 110)} end={F('Then', 1, -100)} width={12} strength={0.8} />
+			))}
+			<PopBuilding cam={cam} at={P.chennai} name="th_tomb" frame={frame} start={F('buried', 1, -100)} end={F('stands', 1, -100)} width={bw(cam, 0.95)} />
+			{sitesByDepth.map((s) => {
+				const w = inWin(frame, s.build);
+				return w ? <PopBuilding key={s.name} cam={cam} at={s.at} name={s.name} frame={frame} start={w[0]} end={w[1]} width={bw(cam, s.k)} /> : null;
+			})}
+			<RouteShip cam={cam} from={P.berenike} to={P.muziris} frame={frame} start={F('Roman')} dur={F('winds.') - F('Roman') + 20} end={F('papyrus', 1, -100)} />
+
+			{/* HOOK 0–3.6 s */}
 			<TitleBuild
 				words={[
 					{w: 'Only', at: F('Only')},
@@ -208,81 +301,71 @@ export const ThomasReel: React.FC = () => {
 				y={200}
 			/>
 			<RedSlam text="Over an apostle's tomb" frame={frame} start={F('tomb', 1)} end={F('Two', 1, -100)} y={305} size={96} />
-			<GlobePin cam={cam} at={P.santiago} flag="spain" label={frame >= F("James's") ? 'James · Spain' : undefined} frame={frame} start={F('three', 1, 350)} end={hookEnd} size={56} />
-			<GlobePin cam={cam} at={P.rome} flag="vatican" label={frame >= F("Peter's") ? 'Peter · Rome' : undefined} frame={frame} start={F('churches', 1, 700)} end={hookEnd} size={56} labelBelow />
-			<GlobePin cam={cam} at={P.chennai} flag="india" label={frame >= F('Thomas', 1) ? 'Thomas · Chennai' : undefined} frame={frame} start={F('over', 1, 150)} end={hookEnd} size={72} labelBelow />
-			<GlobeCountries cam={cam} names={['Italy', 'Spain']} color={BLUE} frame={frame} start={F('Europe.')} end={hookEnd} />
-			<GlobeCountries cam={cam} names={['India']} color={ORANGE} frame={frame} start={F('India.', 1)} end={F('Over', 2)} />
-			<GlobeCircle cam={cam} at={P.chennai} radius={170} frame={frame} start={F('India.', 1, 200)} end={F("Peter's", 1, -100)} />
+			<GeoCallout cam={cam} at={[-4, 40.3]} title="Spain" frame={frame} start={F('Europe,', 1, 120)} end={F("Peter's", 1, -300)} dx={-30} dy={-170} run={10} size={36} />
+			<GeoCallout cam={cam} at={[13.5, 42.6]} title="Italy" frame={frame} start={F('Europe,', 1, 220)} end={F("Peter's", 1, -300)} dx={30} dy={-210} run={30} size={36} />
+			<GeoCallout cam={cam} at={[78.5, 22]} title="India" frame={frame} start={F('India.', 1, 120)} end={F("Peter's", 1, -300)} dx={-40} dy={-190} run={30} size={36} />
 
-			{/* NEW ART (all optional until supplied): th_* PNGs on their cues */}
-			<Cast name="th_thomas_doubt" width={330} x={250} y={1235} frame={frame} start={F('Yes,')} end={F('week', 1, -150)} />
-			<Cast name="th_gospel_scroll" width={440} x={780} y={1000} frame={frame} start={F('unless')} end={F('week', 1, -150)} />
-			<Cast name="th_thomas_travel" width={330} x={250} y={1235} frame={frame} start={F('tradition', 1, -100)} end={F('East.', 1, 1500)} />
-			<Cast name="th_pepper_sack" width={300} x={200} y={1245} frame={frame} start={F('pepper,')} end={F('Tradition', 2, -100)} />
-			<Cast name="th_ivory_tusks" width={330} x={540} y={1245} frame={frame} start={F('ivory,')} end={F('Tradition', 2, -100)} />
-			<Cast name="th_cloth_bolts" width={330} x={880} y={1245} frame={frame} start={F('cloth')} end={F('Tradition', 2, -100)} />
-			<Cast name="th_muziris_port" width={420} x={830} y={1235} frame={frame} start={F('Muziris.', 1, 100)} end={F('Indian', 1, -40)} />
-			<Cast name="th_thomas_travel" width={330} x={230} y={1235} frame={frame} start={F('landed', 1, -150)} end={F('Churches', 1, -100)} />
-			<Cast name="th_nasrani_cross" width={230} x={930} y={1235} frame={frame} start={F('Indian')} end={F('Then', 1, -100)} />
-			<Cast name="th_san_thome" width={420} x={220} y={1235} frame={frame} start={F('San')} end={finale} />
-			<Cast name="th_tomb" width={540} x={660} y={1235} frame={frame} start={F('tomb', 2, -150)} end={END} />
-			<Cast name="th_thomas_calm" width={210} x={175} y={1255} frame={frame} start={F('tomb', 2, -100)} end={END} />
-			<Cast name="th_st_peters" width={250} x={170} y={1225} frame={frame} start={F('Peter,', 1)} end={F('tomb', 2, -150)} />
-			<Cast name="th_santiago" width={250} x={540} y={1225} frame={frame} start={F('James,', 1)} end={F('tomb', 2, -150)} />
-			<Cast name="th_san_thome" width={250} x={910} y={1225} frame={frame} start={F('Thomas', 4)} end={F('tomb', 2, -150)} />
+			{/* THE THREE, NAMED */}
+			<GeoCallout cam={cam} at={P.rome} title="Peter · Rome" sub="St Peter's Basilica" frame={frame} start={F("Peter's", 1, 300)} end={F("James's", 1, -250)} dx={110} dy={95} run={30} size={38} dot={false} />
+			<GeoCallout cam={cam} at={P.santiago} title="James · Spain" sub="Santiago de Compostela" frame={frame} start={F("James's", 1, 300)} end={F('third', 1, -100)} dx={110} dy={95} run={30} size={38} dot={false} />
+			<GeoCallout cam={cam} at={P.chennai} title="Thomas · India" sub="San Thome · Chennai" frame={frame} start={F('Chennai.', 1, -150)} end={F('Yes,', 1, -150)} dx={110} dy={95} run={30} size={38} dot={false} />
 
 			{/* JERUSALEM: the doubter (John 20) */}
-			<GlobePin cam={cam} at={P.jerusalem} label="Jerusalem" frame={frame} start={F('Yes,', 1, 200)} end={F('Impossible?', 1, -100)} labelBelow size={46} />
-			<Pill text="JOHN 20:24–29" y={430} frame={frame} start={F('said,')} end={F('week', 1, -150)} />
-			<Pill text="8 DAYS LATER · JOHN 20:26" y={430} size={38} frame={frame} start={F('week')} end={F('East.', 1, -150)} />
-			<Pill text="TRADITION" y={330} size={40} frame={frame} start={F('tradition', 1, -100)} end={F('East.', 1, -150)} />
+			<Cast name="th_thomas_doubt" width={320} x={230} y={1240} frame={frame} start={F('Yes,', 1, 200)} end={F('tradition', 1, -150)} />
+			<Cast name="th_gospel_scroll" width={400} x={800} y={1240} frame={frame} start={F('unless')} end={F('week', 1, -150)} />
+			<GeoCallout cam={cam} at={P.jerusalem} title="Jerusalem" sub="John 20:24–29" frame={frame} start={F('Yes,', 1, 350)} end={F('week', 1, -100)} dx={60} dy={-300} run={30} size={40} />
+			<GeoCallout cam={cam} at={P.jerusalem} title="8 days later" sub="John 20:26" frame={frame} start={F('week')} end={F('tradition', 1, -100)} dx={60} dy={-300} run={30} size={40} dot={false} />
+			<Cast name="th_thomas_travel" width={320} x={230} y={1240} frame={frame} start={F('tradition', 1, -100)} end={F('East,', 1, 1400)} />
+			<Tag text="TRADITION" y={560} frame={frame} start={F('tradition', 1, -50)} end={F('East,', 1, -100)} />
 
 			{/* EAST: Jerusalem to Chennai, about 5,000 km */}
-			<GlobeRoute cam={cam} from={P.jerusalem} to={P.chennai} frame={frame} start={F('East.')} dur={F('India.', 2) - F('East.')} end={F('Roman', 1, -200)} color={GOLD} />
-			<Pill text="≈ 5,000 KM" y={430} size={64} color="#ff6b5e" frame={frame} start={F('5000', 1, -50)} end={F('Impossible?', 1, -100)} />
-			<GlobePin cam={cam} at={P.chennai} flag="india" frame={frame} start={F('India.', 2)} end={F('Roman', 1, -200)} size={56} />
+			<GeoCallout cam={cam} at={routeMid} title="≈ 5,000 km" sub="Jerusalem to Chennai" frame={frame} start={F('5000', 1, -60)} end={F('Impossible?', 1, -100)} dx={40} dy={-230} run={30} size={52} />
 
-			{/* ROMAN SHIPS ALREADY SAILED THERE, ON THE MONSOON */}
-			<GlobeRoute cam={cam} from={P.berenike} to={P.muziris} frame={frame} start={F('Roman')} dur={F('winds.') - F('Roman') + 20} end={F('papyrus', 1, -100)} color={CYAN} />
-			<RouteShip cam={cam} from={P.berenike} to={P.muziris} frame={frame} start={F('Roman')} dur={F('winds.') - F('Roman') + 20} end={F('papyrus', 1, -100)} />
-			<GlobePin cam={cam} at={P.berenike} label="Red Sea port" frame={frame} start={F('Roman', 1, 150)} end={F('papyrus', 1, -100)} size={40} labelBelow />
-			<Pill text="MONSOON WINDS" y={430} color={CYAN} frame={frame} start={F('monsoon', 1, -100)} end={F('papyrus', 1, -100)} />
+			{/* ROMAN SHIPS, THE MONSOON */}
+			<GeoCallout cam={cam} at={P.berenike} title="Red Sea port" frame={frame} start={F('Roman', 1, 250)} end={F('papyrus', 1, -100)} dx={40} dy={-170} run={20} size={34} color={CYAN} dot={false} />
+			<GeoCallout cam={cam} at={[63, 13]} title="Monsoon winds" frame={frame} start={F('monsoon', 1, -100)} end={F('papyrus', 1, -100)} dx={-40} dy={-240} run={20} size={40} color={CYAN} />
 
-			{/* THE VIENNA PAPYRUS: pepper, ivory, fine cloth from Muziris */}
-			<YearCard year="AD 100s" sub="The Muziris papyrus" frame={frame} start={F('papyrus', 1, -100)} end={F('Tradition', 2, -100)} y={190} />
-			<Papyrus frame={frame} start={F('papyrus', 1, -50)} end={F('Tradition', 2, -100)} x={540} y={640} />
-			<Pill text="PEPPER" x={200} y={915} size={48} frame={frame} start={F('pepper,')} end={F('Tradition', 2, -100)} />
-			<Pill text="IVORY" x={540} y={915} size={48} frame={frame} start={F('ivory,')} end={F('Tradition', 2, -100)} />
-			<Pill text="FINE CLOTH" x={880} y={915} size={48} frame={frame} start={F('cloth')} end={F('Tradition', 2, -100)} />
-			<GlobePin cam={cam} at={P.muziris} label="Muziris" frame={frame} start={F('Muziris.', 1, 100)} end={F('Then', 1, -100)} size={46} labelBelow />
+			{/* THE VIENNA PAPYRUS: pepper, ivory, fine cloth */}
+			<YearCard year="AD 100s" sub="The Muziris papyrus" frame={frame} start={F('papyrus', 1, -100)} end={F('Muziris.', 1, -150)} y={190} />
+			<Papyrus frame={frame} start={F('papyrus', 1, -50)} end={F('Muziris.', 1, -150)} x={540} y={640} />
+			<Cast name="th_pepper_sack" width={300} x={200} y={1245} frame={frame} start={F('pepper,')} end={F('Muziris.', 1, -150)} />
+			<Cast name="th_ivory_tusks" width={320} x={540} y={1245} frame={frame} start={F('ivory,')} end={F('Muziris.', 1, -150)} />
+			<Cast name="th_cloth_bolts" width={320} x={880} y={1245} frame={frame} start={F('cloth,')} end={F('Muziris.', 1, -150)} />
+			<LineLabel text="PEPPER" x={200} y={925} frame={frame} start={F('pepper,')} end={F('Muziris.', 1, -150)} />
+			<LineLabel text="IVORY" x={540} y={925} frame={frame} start={F('ivory,')} end={F('Muziris.', 1, -150)} />
+			<LineLabel text="FINE CLOTH" x={880} y={925} frame={frame} start={F('cloth,')} end={F('Muziris.', 1, -150)} />
+			<GeoCallout cam={cam} at={P.muziris} title="Muziris" sub="Kerala coast, India" frame={frame} start={F('Muziris.', 1, 80)} end={F('landed', 1, -150)} dx={-50} dy={-250} run={30} size={42} />
+			<Cast name="th_muziris_port" width={430} x={830} y={1240} frame={frame} start={F('Muziris.', 1, 100)} end={F('Indian', 1, -40)} />
 
-			{/* AD 52: THOMAS LANDS (TRADITION) */}
-			<Pill text="TRADITION" y={440} size={40} frame={frame} start={F('tradition', 2, -100)} end={F('Churches', 1, -100)} />
-			<GlobeRoute cam={cam} from={P.jerusalem} to={P.muziris} frame={frame} start={F('landed', 1, -150)} dur={50} end={F('Churches', 1, -100)} color={GOLD} />
-			<YearCard year="AD 52" sub="Thomas lands at Muziris" frame={frame} start={F('around', 1, -50)} end={F('Churches', 1, -100)} y={190} />
-			<Pill text="SAINT THOMAS CHRISTIANS" y={430} size={44} frame={frame} start={F('Indian')} end={F('Then', 1, -100)} />
-			<GlobeCircle cam={cam} at={[P.muziris[0] - 0.4, P.muziris[1] + 0.6]} radius={210} frame={frame} start={F('coast,', 1, 50)} end={F('Then', 1, -100)} />
+			{/* AD 52: THOMAS LANDS (TRADITION); THE COAST LIGHTS UP */}
+			<Cast name="th_thomas_travel" width={300} x={210} y={1240} frame={frame} start={F('landed', 1, -150)} end={F('Churches', 2, -100)} />
+			<YearCard year="AD 52" sub="Thomas lands at Muziris" frame={frame} start={F('around', 1, -50)} end={F('Churches', 2, -100)} y={190} />
+			<Tag text="TRADITION" y={445} frame={frame} start={F('Tradition', 2, -50)} end={F('Churches', 2, -100)} />
+			<GeoCallout cam={cam} at={[76.3, 10.4]} title="St Thomas Christians" sub="Kerala, India" frame={frame} start={F('Indian')} end={F('Then', 1, -100)} dx={-40} dy={-330} run={20} size={36} />
+			<Cast name="th_nasrani_cross" width={230} x={930} y={1240} frame={frame} start={F('Indian')} end={F('Then', 1, -100)} />
 
 			{/* AD 72: KILLED NEAR CHENNAI, BURIED AT MYLAPORE */}
 			<YearCard year="AD 72" sub="Thomas is killed" frame={frame} start={F('year', 2, -100)} end={F('Over', 2, -100)} y={190} />
-			<Pill text="TRADITION" y={440} size={40} frame={frame} start={F('tradition', 3, -100)} end={F('Over', 2, -100)} />
-			<GlobeRoute cam={cam} from={P.muziris} to={P.chennai} frame={frame} start={F('near')} dur={F('Chennai', 2) - F('near') + 10} end={F('Rome', 2, -200)} color={GOLD} />
-			<GlobePin cam={cam} at={P.chennai} flag="india" label={frame >= F('Basilica,', 1, -450) ? 'San Thome Basilica' : frame >= F('Mylapore.') ? 'Mylapore' : undefined} frame={frame} start={F('Chennai', 2, 100)} end={finale} size={70} labelBelow />
-			<GlobeCircle cam={cam} at={P.chennai} radius={180} frame={frame} start={F('Over', 2)} end={finale} />
-			<Pill text="BAY OF BENGAL" y={430} color={CYAN} frame={frame} start={F('Bay')} end={finale} />
+			<Tag text="TRADITION" y={445} frame={frame} start={F('tradition', 3, -50)} end={F('Over', 2, -100)} />
+			<GeoCallout cam={cam} at={P.chennai} title="Mylapore" sub="Chennai" frame={frame} start={F('Mylapore.', 1, -100)} end={F('Over', 2, -50)} dx={-70} dy={-330} run={30} size={42} />
 
-			{/* THE THREE TOGETHER, THEN THE DOUBTER */}
-			<GlobeCountries cam={cam} names={['Italy', 'Spain']} color={BLUE} frame={frame} start={F('Rome', 2)} end={END} />
-			<GlobeCountries cam={cam} names={['India']} color={ORANGE} frame={frame} start={F('India', 3)} end={END} />
-			<GlobePin cam={cam} at={P.rome} flag="vatican" label="Peter" frame={frame} start={F('Peter,', 1)} end={END} size={56} labelBelow />
-			<GlobePin cam={cam} at={P.santiago} flag="spain" label="James" frame={frame} start={F('James,', 1)} end={END} size={56} />
-			<GlobePin cam={cam} at={P.chennai} flag="india" label="Thomas" frame={frame} start={F('Thomas', 4)} end={END} size={72} labelBelow />
-			<GlobeRoute cam={cam} from={P.jerusalem} to={P.chennai} frame={frame} start={F('doubter')} dur={50} color={GOLD} />
+			{/* HERO: SAN THOME BASILICA, BESIDE THE BAY OF BENGAL */}
+			<GeoCallout cam={cam} at={P.chennai} title="San Thome Basilica" sub="over St Thomas's tomb" frame={frame} start={F('San', 1, 100)} end={F('Rome', 2, -350)} dx={110} dy={95} run={24} size={34} dot={false} />
+			<GeoCallout cam={cam} at={[82.6, 13.4]} title="Bay of Bengal" frame={frame} start={F('Bay', 1, -60)} end={F('Rome', 2, -350)} dx={-30} dy={-330} run={20} size={36} color={CYAN} />
+
+			{/* THE THREE TOGETHER: a row of the three basilicas, each tied by a gold line to its beam on the globe */}
+			<Triptych cam={cam} frame={frame} end={F('doubter', 1, -50)} items={[
+				{at: P.rome, name: 'th_st_peters', label: 'PETER', sub: 'Rome', x: 190, width: 290, start: F('Rome', 2)},
+				{at: P.santiago, name: 'th_santiago', label: 'JAMES', sub: 'Spain', x: 540, width: 205, start: F('Spain', 2)},
+				{at: P.chennai, name: 'th_san_thome', label: 'THOMAS', sub: 'India', x: 890, width: 225, start: F('India', 3)},
+			]} />
+
+			{/* THE DOUBTER WENT THE FARTHEST */}
 			<RedSlam text="The doubter" frame={frame} start={F('doubter')} end={END} y={230} size={112} />
 			<RedSlam text="went the farthest" frame={frame} start={F('went')} end={END} y={360} size={100} />
-			<GlobeCircle cam={cam} at={P.chennai} radius={190} frame={frame} start={F('tomb', 2)} end={END} />
+			<Cast name="th_thomas_calm" width={230} x={170} y={1250} frame={frame} start={F('tomb', 2, -100)} end={END} />
 
+			<Vignette />
 			<KeyCaptions chunks={captions} frame={frame} keywords={KEYWORDS} />
 			<Watermark placement="safe" />
 

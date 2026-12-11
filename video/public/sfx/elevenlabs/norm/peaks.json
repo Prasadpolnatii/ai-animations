@@ -86,5 +86,25 @@
  "ship-bed": {
   "peak_ms": 0,
   "dur_ms": 10000
+ },
+ "light-pillar-rise": {
+  "peak_ms": 468,
+  "dur_ms": 3000,
+  "gain_db": 9.3
+ },
+ "basilica-rise": {
+  "peak_ms": 768,
+  "dur_ms": 2480,
+  "gain_db": 16.7
+ },
+ "swoosh-flyby": {
+  "peak_ms": 603,
+  "dur_ms": 1480,
+  "gain_db": 3.9
+ },
+ "ring-pulse": {
+  "peak_ms": 196,
+  "dur_ms": 2000,
+  "gain_db": 20.1
  }
 }

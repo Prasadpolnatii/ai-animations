@@ -1,6 +1,6 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {Easing, interpolate, staticFile, useDelayRender} from 'remotion';
-import {geoDistance, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects} from 'd3-geo';
+import {geoCircle, geoDistance, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects} from 'd3-geo';
 import {feature, mesh} from 'topojson-client';
 import type {Feature, FeatureCollection, Geometry} from 'geojson';
 import type {GeometryCollection, Topology} from 'topojson-specification';
@@ -14,7 +14,7 @@ import {sans} from '../lib/fonts';
  * atmosphere glow, faint country borders, and country highlights whose glowing border draws on before they fill.
  * Camera: GlobeCam = the point under the centre of the globe (lon/lat) and its radius in px (zoom).
  */
-export type GlobeCam = {lon: number; lat: number; r: number};
+export type GlobeCam = {lon: number; lat: number; r: number; /** screen y of the globe centre (default GLOBE_C.y): push it down for a horizon shot */ cy?: number};
 export type GlobeMove = GlobeCam & {t0: number; t1: number};
 export const GLOBE_C = {x: W / 2, y: 900};
 
@@ -30,9 +30,9 @@ export const globeAt = (ms: number, start: GlobeCam, moves: GlobeMove[]): GlobeC
 		if (dLon > 180) dLon -= 360;
 		if (dLon < -180) dLon += 360;
 		const e = ease(p);
-		const next = {lon: cur.lon + dLon * e, lat: lerp(cur.lat, m.lat, e), r: Math.exp(lerp(Math.log(cur.r), Math.log(m.r), e))};
+		const next = {lon: cur.lon + dLon * e, lat: lerp(cur.lat, m.lat, e), r: Math.exp(lerp(Math.log(cur.r), Math.log(m.r), e)), cy: lerp(cur.cy ?? GLOBE_C.y, m.cy ?? GLOBE_C.y, e)};
 		if (p < 1) return next;
-		cur = {lon: m.lon, lat: m.lat, r: m.r};
+		cur = {lon: m.lon, lat: m.lat, r: m.r, cy: m.cy};
 	}
 	return cur;
 };
@@ -40,15 +40,41 @@ export const globeAt = (ms: number, start: GlobeCam, moves: GlobeMove[]): GlobeC
 export const projectionFor = (cam: GlobeCam) =>
 	geoOrthographic()
 		.scale(cam.r)
-		.translate([GLOBE_C.x, GLOBE_C.y])
+		.translate([GLOBE_C.x, cam.cy ?? GLOBE_C.y])
 		.rotate([-cam.lon, -cam.lat])
 		.clipAngle(90);
 
-/** Screen position of a point and whether it is on the visible hemisphere. */
+/** Screen position of a point, whether it is on the visible hemisphere, and z (1 = facing the camera, 0 = on the limb). */
 export const globePoint = (cam: GlobeCam, ll: [number, number]) => {
 	const p = projectionFor(cam)(ll) ?? [-9999, -9999];
-	const visible = geoDistance(ll, [cam.lon, cam.lat]) < Math.PI / 2 - 0.05;
-	return {x: p[0], y: p[1], visible};
+	const d = geoDistance(ll, [cam.lon, cam.lat]);
+	return {x: p[0], y: p[1], visible: d < Math.PI / 2 - 0.05, z: Math.cos(d)};
+};
+
+/**
+ * A camera that looks at `at` obliquely: the globe centre sits `tilt` degrees south of the target and drops down the
+ * screen, so the target stands at screen y `y` with the surface foreshortened and the horizon curving above it.
+ */
+export const aim = (at: [number, number], r: number, tilt = 0, y = GLOBE_C.y): GlobeCam => ({lon: at[0], lat: at[1] - tilt, r, cy: y + r * Math.sin(tilt * (Math.PI / 180))});
+
+/** Seeded stars that drift slowly as the globe turns (parallax). */
+const STARS = Array.from({length: 260}, (_, i) => {
+	const h = (n: number) => {
+		const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453;
+		return x - Math.floor(x);
+	};
+	return {x: h(1), y: h(2), s: 0.6 + h(3) * 2.2, a: 0.25 + h(4) * 0.75, tw: h(5) * 6.28};
+});
+const StarField: React.FC<{lon: number}> = ({lon}) => {
+	const shift = ((lon * 3) % W + W) % W;
+	return (
+		<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+			{STARS.map((st, i) => {
+				const x = (st.x * W - shift + W) % W;
+				return <circle key={i} cx={x} cy={st.y * H} r={st.s} fill="white" opacity={st.a * (0.75 + 0.25 * Math.sin(lon * 0.7 + st.tw))} />;
+			})}
+		</svg>
+	);
 };
 
 // ---------- countries ----------
@@ -111,7 +137,7 @@ const sample = (t: Tex, lon: number, lat: number, out: Uint8ClampedArray, o: num
 };
 
 /** The sphere itself (canvas), atmosphere and background. Draws synchronously every frame once the maps are loaded. */
-export const GlobeSurface: React.FC<{cam: GlobeCam; dim?: number}> = ({cam, dim = 0}) => {
+export const GlobeSurface: React.FC<{cam: GlobeCam; dim?: number; stars?: boolean}> = ({cam, dim = 0, stars = false}) => {
 	const ref = useRef<HTMLCanvasElement>(null);
 	const [tex, setTex] = useState<[Tex, Tex] | null>(null);
 	const {delayRender, continueRender, cancelRender} = useDelayRender();
@@ -133,17 +159,18 @@ export const GlobeSurface: React.FC<{cam: GlobeCam; dim?: number}> = ({cam, dim 
 		const out = img.data;
 		const [world, region] = tex;
 		const {r} = cam;
+		const CY = cam.cy ?? GLOBE_C.y;
 		const lam0 = cam.lon * D2R;
 		const phi0 = cam.lat * D2R;
 		const sp = Math.sin(phi0);
 		const cp = Math.cos(phi0);
 		const x0 = Math.max(0, Math.floor(GLOBE_C.x - r));
 		const x1 = Math.min(W, Math.ceil(GLOBE_C.x + r));
-		const y0 = Math.max(0, Math.floor(GLOBE_C.y - r));
-		const y1 = Math.min(H, Math.ceil(GLOBE_C.y + r));
+		const y0 = Math.max(0, Math.floor(CY - r));
+		const y1 = Math.min(H, Math.ceil(CY + r));
 		const useRegion = r > 900;
 		for (let py = y0; py < y1; py++) {
-			const ny = -(py + 0.5 - GLOBE_C.y) / r;
+			const ny = -(py + 0.5 - CY) / r;
 			for (let px = x0; px < x1; px++) {
 				const nx = (px + 0.5 - GLOBE_C.x) / r;
 				const rho2 = nx * nx + ny * ny;
@@ -166,16 +193,18 @@ export const GlobeSurface: React.FC<{cam: GlobeCam; dim?: number}> = ({cam, dim 
 	}, [cam, tex, dim]);
 
 	const {r} = cam;
+	const cy = cam.cy ?? GLOBE_C.y;
 	return (
 		<>
 			{/* deep-space background */}
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 47%, #0d1d3f 0%, #060c1d 55%, #02040a 100%)'}} />
+			{stars ? <StarField lon={cam.lon} /> : null}
 			{/* atmosphere glow behind the limb */}
 			<div
 				style={{
 					position: 'absolute',
 					left: GLOBE_C.x - r,
-					top: GLOBE_C.y - r,
+					top: cy - r,
 					width: 2 * r,
 					height: 2 * r,
 					borderRadius: '50%',
@@ -188,7 +217,7 @@ export const GlobeSurface: React.FC<{cam: GlobeCam; dim?: number}> = ({cam, dim 
 				style={{
 					position: 'absolute',
 					left: GLOBE_C.x - r,
-					top: GLOBE_C.y - r,
+					top: cy - r,
 					width: 2 * r,
 					height: 2 * r,
 					borderRadius: '50%',
@@ -454,6 +483,91 @@ export const GlobeRoute: React.FC<{cam: GlobeCam; from: [number, number]; to: [n
 				</g>
 			))}
 			{head && head.visible ? <circle cx={head.x} cy={head.y} r={width * 1.4} fill="white" stroke={color} strokeWidth={5} style={{filter: `drop-shadow(0 0 10px ${color})`}} /> : null}
+		</svg>
+	);
+};
+
+/**
+ * Countries outlined in a thin luminous line (no fill): a soft glow under a crisp core, drawn on along the border.
+ */
+export const GlobeOutline: React.FC<{cam: GlobeCam; names: string[]; frame: number; start: number; end?: number; color?: string; width?: number}> = ({
+	cam,
+	names,
+	frame,
+	start,
+	end = 1e9,
+	color = '#ffd27a',
+	width = 2.6,
+}) => {
+	const uid = React.useId().replace(/:/g, '');
+	const feats = useMemo(() => names.map(country), [names]);
+	if (frame < start || frame > end) return null;
+	const k = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+	const draw = interpolate(frame, [start, start + 26], [0, 1], {...k, easing: Easing.bezier(0.16, 1, 0.3, 1)});
+	const o = interpolate(frame, [end - 8, end], [1, 0], k);
+	const pulse = 0.8 + 0.2 * Math.sin((frame - start) / 9);
+	const path = geoPath(projectionFor(cam));
+	const d = feats.map((f) => path(f as GeoPermissibleObjects) ?? '').join(' ');
+	if (!d) return null;
+	const st = {pathLength: 1, strokeDasharray: `${draw} 1`, fill: 'none', strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
+	return (
+		<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}} opacity={o}>
+			<defs>
+				<filter id={`ol${uid}`} x="-20%" y="-20%" width="140%" height="140%">
+					<feGaussianBlur stdDeviation="7" />
+				</filter>
+			</defs>
+			<path d={d} fill={color} fillOpacity={0.07 * draw} stroke="none" />
+			<path d={d} {...st} stroke={color} strokeOpacity={0.9 * pulse} strokeWidth={width * 5} filter={`url(#ol${uid})`} />
+			<path d={d} {...st} stroke={color} strokeWidth={width} />
+			<path d={d} {...st} stroke="white" strokeOpacity={0.85} strokeWidth={width * 0.45} />
+		</svg>
+	);
+};
+
+/**
+ * Glowing "tomb rings" lying flat on the surface (true geodesic circles, so they foreshorten with the camera): two
+ * concentric gold rings that breathe, a soft disc of light, and a ripple that keeps rolling outward. `px` is the outer
+ * radius on screen when the point faces the camera.
+ */
+export const GlobeRing: React.FC<{cam: GlobeCam; at: [number, number]; frame: number; start: number; end?: number; px?: number; color?: string; strength?: number}> = ({
+	cam,
+	at,
+	frame,
+	start,
+	end = 1e9,
+	px = 70,
+	color = '#ffd27a',
+	strength = 1,
+}) => {
+	const uid = React.useId().replace(/:/g, '');
+	if (frame < start || frame > end) return null;
+	const p = globePoint(cam, at);
+	if (!p.visible) return null;
+	const k = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+	const grow = interpolate(frame, [start, start + 14], [0, 1], {...k, easing: Easing.out(Easing.back(1.8))});
+	const o = interpolate(frame, [end - 8, end], [1, 0], k) * Math.min(1, p.z * 3) * strength;
+	const deg = px / (cam.r * D2R);
+	const path = geoPath(projectionFor(cam));
+	const circle = (f: number) => path(geoCircle().center(at).radius(Math.max(0.001, deg * f)).precision(3)()) ?? '';
+	const t = frame - start;
+	const breathe = 1 + 0.06 * Math.sin(t / 7);
+	const ripple = (t % 40) / 40;
+	return (
+		<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible', mixBlendMode: 'screen'}} opacity={o}>
+			<defs>
+				<filter id={`rg${uid}`} x="-50%" y="-50%" width="200%" height="200%">
+					<feGaussianBlur stdDeviation="6" />
+				</filter>
+				<filter id={`rd${uid}`} x="-50%" y="-50%" width="200%" height="200%">
+					<feGaussianBlur stdDeviation="14" />
+				</filter>
+			</defs>
+			<path d={circle(0.75 * grow)} fill={color} fillOpacity={0.35} filter={`url(#rd${uid})`} />
+			<path d={circle((0.6 + 0.9 * ripple) * grow)} fill="none" stroke={color} strokeWidth={3} strokeOpacity={0.8 * (1 - ripple)} />
+			<path d={circle(breathe * grow)} fill="none" stroke={color} strokeWidth={10} strokeOpacity={0.55} filter={`url(#rg${uid})`} />
+			<path d={circle(breathe * grow)} fill="none" stroke={color} strokeWidth={3.2} />
+			<path d={circle(0.55 * (2 - breathe) * grow)} fill="none" stroke="#fff4d0" strokeWidth={2.4} strokeOpacity={0.9} />
 		</svg>
 	);
 };
