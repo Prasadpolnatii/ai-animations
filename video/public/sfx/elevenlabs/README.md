@@ -22,5 +22,9 @@ originals (mp3); the loudness column shows how much gain each needs to sit in a 
 | reverse-suck-drop.mp3 | 4.0 s | -23.0 LUFS | pre-reveal suck-in and silence |
 | orchestral-stinger.mp3 | 4.0 s | -16.5 LUFS | dramatic twist stinger |
 | clock-countdown-chime.mp3 | 5.0 s | -24.7 LUFS | countdowns, deadlines |
+| light-pillar-rise.mp3 | 3.0 s | -20.9 LUFS | a beam of light firing up (Thomas reel) |
+| basilica-rise.mp3 | 2.5 s | -34.5 LUFS | a building springing out of the ground, ends on a chime |
+| swoosh-flyby.mp3 | 1.5 s | -22.7 LUFS | deep camera fly-through whoosh |
+| ring-pulse.mp3 | 2.0 s | -33.7 LUFS | soft magical pulse (glowing rings) |
 
-Prompts that made them are in the ElevenLabs flow "calledtoserve SFX library". Not wired into any reel yet.
+Prompts that made them are in the ElevenLabs flows "calledtoserve SFX library" and "calledtoserve: Thomas reel v2". `norm/` holds peak-normalised wavs and `peaks.json` (loudest moment of each), made by `tools/sfx_norm.py`; the Thomas reel uses them.

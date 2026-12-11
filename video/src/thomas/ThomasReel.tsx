@@ -81,10 +81,10 @@ const el = (n: string, ms: number, vol: number): [string, number, number] => [EL
 const riseAt = (n: string, startMs: number, vol: number): [string, number, number] => [EL(n), startMs + (PEAK_MS[EL(n)] ?? 0), vol];
 const SFX: [string, number, number][] = [
 	// hook: the Earth swings round, three beams of light fire up, the slam
-	el('swoosh-flyby', 700, 0.45),
-	riseAt('light-pillar-rise', at('three') + 150, 0.32),
-	riseAt('light-pillar-rise', at('churches') + 100, 0.3),
-	riseAt('light-pillar-rise', at('earth') + 0, 0.34),
+	el('swoosh-flyby', 700, 0.3),
+	riseAt('light-pillar-rise', at('three'), 0.17),
+	riseAt('light-pillar-rise', at('churches') + 100, 0.15),
+	riseAt('light-pillar-rise', at('earth') + 0, 0.18),
 	el('impact-sub-boom', at('tomb', 1) + 20, 0.55),
 	el('ring-pulse', at('Europe,') + 80, 0.35),
 	el('ring-pulse', at('India.', 1) + 80, 0.35),
