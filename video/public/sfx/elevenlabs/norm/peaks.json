@@ -1,0 +1,90 @@
+{
+ "choir-swell": {
+  "peak_ms": 4496,
+  "dur_ms": 12000,
+  "gain_db": 1.4
+ },
+ "church-bell": {
+  "peak_ms": 307,
+  "dur_ms": 8000,
+  "gain_db": 6.1
+ },
+ "clock-countdown-chime": {
+  "peak_ms": 758,
+  "dur_ms": 5000,
+  "gain_db": -1.6
+ },
+ "impact-sub-boom": {
+  "peak_ms": 64,
+  "dur_ms": 5000,
+  "gain_db": -4.8
+ },
+ "orchestral-stinger": {
+  "peak_ms": 595,
+  "dur_ms": 4000,
+  "gain_db": -2.3
+ },
+ "paper-page-turn": {
+  "peak_ms": 2152,
+  "dur_ms": 3000,
+  "gain_db": 8.2
+ },
+ "paper-rip": {
+  "peak_ms": 2421,
+  "dur_ms": 3000,
+  "gain_db": 12.0
+ },
+ "reverse-suck-drop": {
+  "peak_ms": 2393,
+  "dur_ms": 4000,
+  "gain_db": -0.5
+ },
+ "riser-tension": {
+  "peak_ms": 3995,
+  "dur_ms": 4000,
+  "gain_db": -4.4
+ },
+ "ship-creak-waves": {
+  "peak_ms": 12016,
+  "dur_ms": 20000,
+  "gain_db": 16.4
+ },
+ "sparkle-reveal": {
+  "peak_ms": 772,
+  "dur_ms": 4000,
+  "gain_db": 3.5
+ },
+ "stone-slam-crash": {
+  "peak_ms": 687,
+  "dur_ms": 6000,
+  "gain_db": -2.5
+ },
+ "storm-wind-sea-loop": {
+  "peak_ms": 29995,
+  "dur_ms": 30000,
+  "gain_db": -5.1
+ },
+ "thunder-crack": {
+  "peak_ms": 706,
+  "dur_ms": 10000,
+  "gain_db": -3.2
+ },
+ "ui-pop-click": {
+  "peak_ms": 81,
+  "dur_ms": 480,
+  "gain_db": -4.3
+ },
+ "whoosh-airy": {
+  "peak_ms": 749,
+  "dur_ms": 3000,
+  "gain_db": 4.7
+ },
+ "choir-end": {
+  "peak_ms": 4496,
+  "dur_ms": 6600
+ },
+ "ship-bed": {
+  "peak_ms": 0,
+  "dur_ms": 10000
+ }
+}
