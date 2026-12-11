@@ -571,3 +571,72 @@ export const GlobeRing: React.FC<{cam: GlobeCam; at: [number, number]; frame: nu
 		</svg>
 	);
 };
+
+/** Mix a #rrggbb colour with white (t = 0..1). */
+const tint = (hex: string, t: number) => {
+	const n = parseInt(hex.slice(1), 16);
+	const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * t));
+	return `rgb(${c[0]},${c[1]},${c[2]})`;
+};
+const shade = (hex: string, k: number) => {
+	const n = parseInt(hex.slice(1), 16);
+	const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k));
+	return `rgb(${c[0]},${c[1]},${c[2]})`;
+};
+
+/**
+ * Countries raised off the globe like 3D tiles: a soft contact shadow, an extruded side wall, and the top face filled
+ * with a dark colour under a bright bevelled border. The tile rises over ~14 frames; `height` is the extrusion in px.
+ */
+export const GlobeCountry3D: React.FC<{cam: GlobeCam; names: string[]; color: string; frame: number; start: number; end?: number; height?: number; opacity?: number}> = ({
+	cam,
+	names,
+	color,
+	frame,
+	start,
+	end = 1e9,
+	height,
+	opacity = 0.9,
+}) => {
+	const uid = React.useId().replace(/:/g, '');
+	const feats = useMemo(() => names.map(country), [names]);
+	if (frame < start || frame > end) return null;
+	const k = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+	const rise = interpolate(frame, [start, start + 16], [0, 1], {...k, easing: Easing.out(Easing.back(1.6))});
+	const fade = interpolate(frame, [start, start + 6], [0, 1], k) * interpolate(frame, [end - 8, end], [1, 0], k);
+	const H3 = (height ?? Math.max(8, Math.min(18, cam.r * 0.008))) * rise;
+	const path = geoPath(projectionFor(cam));
+	const d = feats.map((f) => path(f as GeoPermissibleObjects) ?? '').join(' ');
+	if (!d) return null;
+	const steps = Math.max(1, Math.round(H3));
+	const wall = shade(color, 0.45);
+	const glint = 0.75 + 0.25 * Math.sin((frame - start) / 10);
+	return (
+		<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}} opacity={fade}>
+			<defs>
+				<filter id={`sh${uid}`} x="-20%" y="-20%" width="140%" height="140%">
+					<feGaussianBlur stdDeviation="8" />
+				</filter>
+				<filter id={`gw${uid}`} x="-20%" y="-20%" width="140%" height="140%">
+					<feGaussianBlur stdDeviation="4" />
+				</filter>
+				<linearGradient id={`tf${uid}`} x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" stopColor={tint(color, 0.18)} />
+					<stop offset="1" stopColor={shade(color, 0.8)} />
+				</linearGradient>
+			</defs>
+			{/* contact shadow on the ground */}
+			<path d={d} transform={`translate(${H3 * 0.35} ${H3 * 0.6})`} fill="black" fillOpacity={0.55} filter={`url(#sh${uid})`} />
+			{/* extruded wall: the outline stacked from the ground up */}
+			{Array.from({length: steps}, (_, i) => (
+				<path key={i} d={d} transform={`translate(0 ${-(i * H3) / steps})`} fill={wall} stroke={shade(color, 0.3)} strokeWidth={1} />
+			))}
+			{/* top face */}
+			<g transform={`translate(0 ${-H3})`}>
+				<path d={d} fill={`url(#tf${uid})`} fillOpacity={opacity} stroke="none" />
+				<path d={d} fill="none" stroke={tint(color, 0.55)} strokeWidth={7} strokeOpacity={0.55 * glint} filter={`url(#gw${uid})`} strokeLinejoin="round" />
+				<path d={d} fill="none" stroke={tint(color, 0.7)} strokeWidth={2.6} strokeLinejoin="round" />
+			</g>
+		</svg>
+	);
+};

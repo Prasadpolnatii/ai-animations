@@ -2,7 +2,7 @@ import React from 'react';
 import {Audio} from '@remotion/media';
 import {AbsoluteFill, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {geoInterpolate} from 'd3-geo';
-import {aim, GlobeBorders, GlobeCam, GlobeMove, GlobeOutline, GlobeRing, GlobeRoute, GlobeSurface, globeAt, globePoint} from '../components/Globe';
+import {aim, GlobeBorders, GlobeCam, GlobeCountry3D, GlobeMove, GlobeRing, GlobeRoute, GlobeSurface, globeAt, globePoint} from '../components/Globe';
 import {KeyCaptions, RedSlam, TitleBuild, YearCard} from '../components/Explainer';
 import {Watermark} from '../components/Text';
 import {pop, win, wobble} from '../lib/anim';
@@ -25,6 +25,8 @@ export const DURATION_MS = words[words.length - 1].e + 900;
 
 type LL = [number, number];
 const CYAN = '#7fdcff';
+// raised 3D country tiles, each its own dark colour
+const C3 = {spain: '#7a1426', italy: '#1d6a3c', india: '#9a4708', holy: '#4a2a78', egypt: '#0e5c5c'};
 const P = {
 	rome: [12.45, 41.9] as LL, // St Peter's, Vatican
 	santiago: [-8.54, 42.88] as LL, // St James, Santiago de Compostela
@@ -33,18 +35,6 @@ const P = {
 	berenike: [35.47, 23.91] as LL, // Roman Red Sea port
 	muziris: [76.21, 10.18] as LL, // Kodungallur coast, Kerala
 };
-/** Points along the Kerala coast that light up on "Churches grew along the coast" (no individual claims, just the coast). */
-const COAST: LL[] = [
-	[76.21, 10.18], // Kodungallur (Muziris)
-	[76.95, 8.5],
-	[76.6, 8.9],
-	[76.33, 9.5],
-	[76.25, 9.95],
-	[76.03, 10.58],
-	[75.92, 10.77],
-	[75.77, 11.25],
-	[75.37, 11.87],
-];
 
 // ---------- camera: a shot list keyed to the narration (aim = oblique horizon shot on a point) ----------
 const START = aim([-42, 26], 900, 14, 900);
@@ -111,15 +101,13 @@ const SFX: [string, number, number][] = [
 	['pop', at('pepper,') + 60, 0.4],
 	['pop', at('ivory,') + 60, 0.4],
 	['pop', at('cloth,') + 60, 0.4],
-	el('ring-pulse', at('Muziris.') + 60, 0.4),
+	el('ring-pulse', at('Muziris.') + 60, 0.25),
 	// AD 52, the coast lights up
 	el('swoosh-flyby', at('Tradition', 2) + 200, 0.35),
 	el('impact-sub-boom', at('year', 1) + 60, 0.4),
-	el('sparkle-reveal', at('Churches', 2) + 250, 0.35),
 	el('church-bell', at('Churches', 2) + 60, 0.28),
 	// AD 72, Mylapore, the basilica over the grave
 	el('impact-sub-boom', at('year', 2) + 60, 0.35),
-	el('ring-pulse', at('Chennai', 2) + 60, 0.4),
 	['tick', at('Mylapore.') + 60, 0.35],
 	el('swoosh-flyby', at('Over', 2) + 100, 0.4),
 	riseAt('light-pillar-rise', at('stands') - 150, 0.5),
@@ -231,11 +219,24 @@ export const ThomasReel: React.FC = () => {
 	const END = fr(DURATION_MS) + 10;
 	const ringPx = Math.max(38, Math.min(105, cam.r * 0.058));
 	const W1end = F('Roman');
+	const H3 = Math.max(8, Math.min(18, cam.r * 0.008));
+	const RAISE: Record<'spain' | 'italy' | 'india', Win[]> = {
+		spain: [[F('Europe,'), F('Yes,', 1, -150)], [F('Spain', 2), END]],
+		italy: [[F('Europe,', 1, 150), F('Yes,', 1, -150)], [F('Rome', 2), END]],
+		india: [[F('India.', 1), F('Yes,', 1, -150)], [F('East,'), END]],
+	};
+	/** how far a point on a raised country sits above the ground right now (things standing on it move up with it) */
+	const lift = (c: keyof typeof RAISE) => {
+		const w = inWin(frame, RAISE[c]);
+		if (!w) return 0;
+		const k = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+		return H3 * interpolate(frame, [w[0], w[0] + 16], [0, 1], {...k, easing: Easing.out(Easing.back(1.6))}) * interpolate(frame, [w[1] - 8, w[1]], [1, 0], k);
+	};
 
-	const SITES: {at: LL; name: string; ring: Win[]; pillar: Win[]; build: Win[]; k: number}[] = [
-		{at: P.santiago, name: 'th_santiago', ring: [[F('three'), W1end], [F('Rome', 2, -400), END]], pillar: [[F('three'), W1end], [F('Rome', 2, -400), END]], build: [[F("James's", 1, 100), F('Yes,', 1, 200)]], k: 0.95},
-		{at: P.rome, name: 'th_st_peters', ring: [[F('churches', 1, 100), W1end], [F('Rome', 2, -400), END]], pillar: [[F('churches', 1, 100), W1end], [F('Rome', 2, -400), END]], build: [[F("Peter's", 1, 150), F('Yes,', 1, 200)]], k: 1.15},
-		{at: P.chennai, name: 'th_san_thome', ring: [[F('earth'), W1end], [F('Chennai', 2), END]], pillar: [[F('earth'), W1end], [F('stands', 1, -150), END]], build: [[F('Thomas', 1, 150), W1end], [F('stands'), F('Rome', 2, 150)], [F('doubter', 1, 0), END]], k: 1.05},
+	const SITES: {at: LL; name: string; c: keyof typeof RAISE; ring: Win[]; pillar: Win[]; build: Win[]; k: number}[] = [
+		{at: P.santiago, name: 'th_santiago', c: 'spain', ring: [[F('three'), F('Yes,', 1, -150)]], pillar: [[F('three'), W1end], [F('Rome', 2, -400), END]], build: [[F("James's", 1, 100), F('Yes,', 1, 200)]], k: 0.95},
+		{at: P.rome, name: 'th_st_peters', c: 'italy', ring: [[F('churches', 1, 100), F('Yes,', 1, -150)]], pillar: [[F('churches', 1, 100), W1end], [F('Rome', 2, -400), END]], build: [[F("Peter's", 1, 150), F('Yes,', 1, 200)]], k: 1.15},
+		{at: P.chennai, name: 'th_san_thome', c: 'india', ring: [[F('earth'), F('Yes,', 1, -150)]], pillar: [[F('earth'), W1end], [F('stands', 1, -150), END]], build: [[F('Thomas', 1, 150), W1end], [F('stands'), F('Rome', 2, 150)], [F('doubter', 1, 0), END]], k: 1.05},
 	];
 	const sitesByDepth = [...SITES].sort((a, b) => globePoint(cam, a.at).y - globePoint(cam, b.at).y);
 
@@ -246,13 +247,12 @@ export const ThomasReel: React.FC = () => {
 			<GlobeSurface cam={cam} stars />
 			<GlobeBorders cam={cam} opacity={0.16} />
 
-			{/* gold country outlines (no fills) */}
-			<GlobeOutline cam={cam} names={['Spain', 'Italy']} frame={frame} start={F('Europe,')} end={F('Yes,', 1, -150)} />
-			<GlobeOutline cam={cam} names={['India']} frame={frame} start={F('India.', 1)} end={F('Yes,', 1, -150)} />
-			<GlobeOutline cam={cam} names={['India']} frame={frame} start={F('East,')} end={F('papyrus', 1, -100)} width={2} />
-			<GlobeOutline cam={cam} names={['Italy']} frame={frame} start={F('Rome', 2)} end={F('doubter', 1, -100)} />
-			<GlobeOutline cam={cam} names={['Spain']} frame={frame} start={F('Spain', 2)} end={F('doubter', 1, -100)} />
-			<GlobeOutline cam={cam} names={['India']} frame={frame} start={F('India', 3)} end={END} />
+			{/* countries raised as 3D tiles, each in its own dark colour */}
+			{(Object.keys(RAISE) as (keyof typeof RAISE)[]).map((c) =>
+				RAISE[c].map(([a, b], i) => <GlobeCountry3D key={`${c}${i}`} cam={cam} names={[c === 'spain' ? 'Spain' : c === 'italy' ? 'Italy' : 'India']} color={C3[c]} frame={frame} start={a} end={b} height={H3} />),
+			)}
+			<GlobeCountry3D cam={cam} names={['Israel', 'Palestine']} color={C3.holy} frame={frame} start={F('Yes,', 1, 200)} end={F('East,', 1, -100)} height={H3} />
+			<GlobeCountry3D cam={cam} names={['Egypt']} color={C3.egypt} frame={frame} start={F('Roman', 1, 150)} end={F('papyrus', 1, -100)} height={H3} />
 
 			{/* routes */}
 			<GlobeRoute cam={cam} from={P.jerusalem} to={P.chennai} frame={frame} start={F('East,')} dur={F('India.', 2) - F('East,')} end={F('Roman', 1, -200)} color={GOLD} width={7} />
@@ -265,27 +265,31 @@ export const ThomasReel: React.FC = () => {
 			{/* rings flat on the ground: the three tombs, Jerusalem, the Red Sea port, Muziris, the Kerala coast */}
 			{SITES.map((s) => {
 				const w = inWin(frame, s.ring);
-				return w ? <GlobeRing key={s.name} cam={cam} at={s.at} frame={frame} start={w[0]} end={w[1]} px={ringPx} /> : null;
+				return w ? (
+					<div key={s.name} style={{position: 'absolute', inset: 0, translate: `0 ${-lift(s.c)}px`}}>
+						<GlobeRing cam={cam} at={s.at} frame={frame} start={w[0]} end={w[1]} px={ringPx} />
+					</div>
+				) : null;
 			})}
-			<GlobeRing cam={cam} at={P.jerusalem} frame={frame} start={F('Yes,', 1, 250)} end={F('Impossible?', 1, -100)} px={ringPx * 0.8} />
-			<GlobeRing cam={cam} at={P.berenike} frame={frame} start={F('Roman', 1, 150)} end={F('papyrus', 1, -100)} px={ringPx * 0.7} color={CYAN} />
-			<GlobeRing cam={cam} at={P.muziris} frame={frame} start={F('Muziris.', 1, 50)} end={F('Churches', 2, -50)} px={ringPx * 0.8} />
-			{COAST.slice(1).map((c, i) => (
-				<GlobeRing key={i} cam={cam} at={c} frame={frame} start={F('Churches', 2, 120 + i * 110)} end={F('Then', 1, -100)} px={ringPx * 0.22} />
-			))}
-
 			{/* pillars of light, then the basilicas springing up out of the rings (back to front) */}
 			{sitesByDepth.map((s) => {
 				const w = inWin(frame, s.pillar);
-				return w ? <LightPillar key={s.name} cam={cam} at={s.at} frame={frame} start={w[0]} end={w[1]} width={bw(cam, 0.42)} strength={frame < F('Yes,') ? 1 : 0.85} /> : null;
+				return w ? (
+					<div key={s.name} style={{position: 'absolute', inset: 0, translate: `0 ${-lift(s.c)}px`}}>
+						<LightPillar cam={cam} at={s.at} frame={frame} start={w[0]} end={w[1]} width={bw(cam, 0.42)} strength={frame < F('Yes,') ? 1 : 0.85} />
+					</div>
+				) : null;
 			})}
-			{COAST.slice(1).map((c, i) => (
-				<LightPillar key={i} cam={cam} at={c} frame={frame} start={F('Churches', 2, 120 + i * 110)} end={F('Then', 1, -100)} width={12} strength={0.8} />
-			))}
-			<PopBuilding cam={cam} at={P.chennai} name="th_tomb" frame={frame} start={F('buried', 1, -100)} end={F('stands', 1, -100)} width={bw(cam, 0.95)} />
+			<div style={{position: 'absolute', inset: 0, translate: `0 ${-lift('india')}px`}}>
+				<PopBuilding cam={cam} at={P.chennai} name="th_tomb" frame={frame} start={F('buried', 1, -100)} end={F('stands', 1, -100)} width={bw(cam, 0.95)} />
+			</div>
 			{sitesByDepth.map((s) => {
 				const w = inWin(frame, s.build);
-				return w ? <PopBuilding key={s.name} cam={cam} at={s.at} name={s.name} frame={frame} start={w[0]} end={w[1]} width={bw(cam, s.k)} /> : null;
+				return w ? (
+					<div key={s.name} style={{position: 'absolute', inset: 0, translate: `0 ${-lift(s.c)}px`}}>
+						<PopBuilding cam={cam} at={s.at} name={s.name} frame={frame} start={w[0]} end={w[1]} width={bw(cam, s.k)} />
+					</div>
+				) : null;
 			})}
 			<RouteShip cam={cam} from={P.berenike} to={P.muziris} frame={frame} start={F('Roman')} dur={F('winds.') - F('Roman') + 20} end={F('papyrus', 1, -100)} />
 
@@ -322,7 +326,7 @@ export const ThomasReel: React.FC = () => {
 			<GeoCallout cam={cam} at={routeMid} title="≈ 5,000 km" sub="Jerusalem to Chennai" frame={frame} start={F('5000', 1, -60)} end={F('Impossible?', 1, -100)} dx={40} dy={-230} run={30} size={52} />
 
 			{/* ROMAN SHIPS, THE MONSOON */}
-			<GeoCallout cam={cam} at={P.berenike} title="Red Sea port" frame={frame} start={F('Roman', 1, 250)} end={F('papyrus', 1, -100)} dx={40} dy={-170} run={20} size={34} color={CYAN} dot={false} />
+			<GeoCallout cam={cam} at={P.berenike} title="Red Sea port" frame={frame} start={F('Roman', 1, 250)} end={F('papyrus', 1, -100)} dx={40} dy={-170} run={20} size={34} color={CYAN} />
 			<GeoCallout cam={cam} at={[63, 13]} title="Monsoon winds" frame={frame} start={F('monsoon', 1, -100)} end={F('papyrus', 1, -100)} dx={-40} dy={-240} run={20} size={40} color={CYAN} />
 
 			{/* THE VIENNA PAPYRUS: pepper, ivory, fine cloth */}
@@ -337,7 +341,7 @@ export const ThomasReel: React.FC = () => {
 			<GeoCallout cam={cam} at={P.muziris} title="Muziris" sub="Kerala coast, India" frame={frame} start={F('Muziris.', 1, 80)} end={F('landed', 1, -150)} dx={-50} dy={-250} run={30} size={42} />
 			<Cast name="th_muziris_port" width={430} x={830} y={1240} frame={frame} start={F('Muziris.', 1, 100)} end={F('Indian', 1, -40)} />
 
-			{/* AD 52: THOMAS LANDS (TRADITION); THE COAST LIGHTS UP */}
+			{/* AD 52: THOMAS LANDS (TRADITION); INDIAN CHRISTIANS */}
 			<Cast name="th_thomas_travel" width={300} x={210} y={1240} frame={frame} start={F('landed', 1, -150)} end={F('Churches', 2, -100)} />
 			<YearCard year="AD 52" sub="Thomas lands at Muziris" frame={frame} start={F('around', 1, -50)} end={F('Churches', 2, -100)} y={190} />
 			<Tag text="TRADITION" y={445} frame={frame} start={F('Tradition', 2, -50)} end={F('Churches', 2, -100)} />
