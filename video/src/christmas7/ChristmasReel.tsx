@@ -31,6 +31,7 @@ const P = {
 	bethlehem: [35.2, 31.7] as LL,
 	rome: [12.5, 41.9] as LL,
 	madrid: [-3.7, 40.4] as LL,
+	lisbon: [-10.6, 39.4] as LL, // pin sits just off Lisbon's coast so it clears Spain's
 	london: [-0.13, 51.5] as LL,
 	kyiv: [30.52, 50.45] as LL,
 };
@@ -190,9 +191,9 @@ export const ChristmasReel: React.FC = () => {
 				]}
 				frame={frame}
 				end={F('Why', 1, -100)}
-				y={140}
+				y={190}
 			/>
-			<RedSlam text="Christmas on January 7" frame={frame} start={F('January', 1)} end={F('Why', 1, -100)} y={230} size={96} />
+			<RedSlam text="Christmas on January 7" frame={frame} start={F('January', 1)} end={F('Why', 1, -100)} y={280} size={96} />
 
 			{/* WHY? No date in the Bible; Rome chose December 25 */}
 			<GlobePin cam={cam} at={P.bethlehem} label="Bethlehem" frame={frame} start={F('Bible', 1, -100)} end={F('But', 1, -100)} labelBelow />
@@ -242,6 +243,7 @@ export const ChristmasReel: React.FC = () => {
 			<GlobeCountries cam={cam} names={['Portugal']} color={BLUE} frame={frame} start={F('Portugal')} end={F('Russia', 1, -300)} />
 			<GlobePin cam={cam} at={P.rome} flag="italy" frame={frame} start={F('Italy,', 1, 100)} end={F('Russia', 1, -300)} size={50} />
 			<GlobePin cam={cam} at={P.madrid} flag="spain" frame={frame} start={F('Spain,', 1, 100)} end={F('Russia', 1, -300)} size={50} />
+			<GlobePin cam={cam} at={P.lisbon} flag="portugal" frame={frame} start={F('Portugal', 1, 100)} end={F('Russia', 1, -300)} size={50} />
 			<YearCard year="1582" sub="the same day" frame={frame} start={F('Italy,', 1)} end={F('Britain', 1, -150)} y={140} />
 			<GlobeCountries cam={cam} names={['United Kingdom']} color={BLUE} frame={frame} start={F('Britain')} end={F('Russia', 1, -300)} />
 			<GlobePin cam={cam} at={P.london} flag="uk" frame={frame} start={F('Britain', 1, 150)} end={F('Russia', 1, -300)} size={50} />
@@ -296,10 +298,10 @@ export const ChristmasReel: React.FC = () => {
 			<YearCard year="2100" sub="the old calendar's leap day" frame={frame} start={F('2100,', 1, -100)} end={F('From', 1, -100)} y={140} />
 			<Cast name="leap_scroll" width={560} x={540} y={980} frame={frame} start={F('adds', 1, -100)} end={F('From', 1, -100)} />
 			<Pill text="FEB 29: OLD CALENDAR ONLY" y={1060} size={42} color="#ffd23f" frame={frame} start={F('leap', 1, -50)} end={F('From', 1, -100)} />
-			<CalendarPage month="JAN" day="7" to={{month: 'JAN', day: '8', at: F('8th.', 1, -100), color: RED}} sub="from 2101" x={540} y={560} width={300} frame={frame} start={F('Christmas', 3, -150)} end={fr(DURATION_MS) + 10} />
+			<CalendarPage month="JAN" day="7" to={{month: 'JAN', day: '8', at: F('8th.', 1, -100), color: RED}} sub="from 2101" subPill="#ffd23f" x={540} y={560} width={300} frame={frame} start={F('Christmas', 3, -150)} end={fr(DURATION_MS) + 10} />
 
 			<KeyCaptions chunks={captions} frame={frame} keywords={KEYWORDS} />
-			<Watermark />
+			<Watermark placement="safe" />
 
 			{/* AUDIO */}
 			<Audio src={staticFile('christmas7/vo.wav')} volume={VO_VOL} />

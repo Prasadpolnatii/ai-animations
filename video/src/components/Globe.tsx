@@ -285,6 +285,17 @@ const FLAGS: Record<string, React.ReactNode> = {
 			<rect y={15} width={60} height={30} fill="#f1bf00" />
 		</>
 	),
+	portugal: (
+		<>
+			<rect width={60} height={60} fill="#da291c" />
+			<rect width={24} height={60} fill="#046a38" />
+			<circle cx={24} cy={30} r={11} fill="none" stroke="#ffe900" strokeWidth={3} />
+			<path d="M17.5 23.5 H30.5 V32 Q30.5 38 24 40 Q17.5 38 17.5 32 Z" fill="#fff" stroke="#da291c" strokeWidth={2.2} />
+			{[[24, 27], [21, 31], [27, 31], [24, 35]].map(([x, y]) => (
+				<rect key={`${x}${y}`} x={x - 1.6} y={y - 2} width={3.2} height={4} fill="#003399" />
+			))}
+		</>
+	),
 	georgia: (
 		<>
 			<rect width={60} height={60} fill="#fff" />

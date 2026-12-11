@@ -186,14 +186,22 @@ export const CalendarPage: React.FC<{
 	width?: number;
 	band?: string;
 	rotate?: number;
-}> = ({month, day, to, sub, x, y, frame, start, end, width = 260, band = '#d63a2c', rotate = -5}) => {
+	/** Draw `sub` as a dark pill (same style as Pill) so it reads over bright map colours. */
+	subPill?: string;
+}> = ({month, day, to, sub, x, y, frame, start, end, width = 260, band = '#d63a2c', rotate = -5, subPill}) => {
 	if (frame < start || frame > end) return null;
 	const flipped = to && frame >= to.at + 4;
 	const flip = to ? interpolate(frame, [to.at, to.at + 4, to.at + 8], [0, 90, 0], k) : 0;
 	return (
 		<div style={{position: 'absolute', left: x, top: y, translate: '-50% -50%', scale: String(pop(frame, start, 8)), opacity: win(frame, start, end, 5), rotate: `${rotate}deg`, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,.6))'}}>
 			<CalendarFace month={flipped ? to.month : month} day={flipped ? to.day : day} band={flipped && to?.color ? to.color : band} width={width} flip={flip} />
-			{sub ? <div style={{marginTop: 12, textAlign: 'center', fontFamily: sans, fontWeight: 800, fontSize: 30, color: 'white', textShadow: OUTLINE}}>{sub}</div> : null}
+			{sub && subPill ? (
+				<div style={{marginTop: 14, textAlign: 'center'}}>
+					<span style={{display: 'inline-block', padding: '6px 22px', borderRadius: 999, border: `4px solid ${subPill}`, background: 'rgba(12,10,20,.78)', fontFamily: sans, fontWeight: 900, fontSize: 32, letterSpacing: 1, color: subPill, whiteSpace: 'nowrap', boxShadow: '0 6px 18px rgba(0,0,0,.55)'}}>{sub}</span>
+				</div>
+			) : sub ? (
+				<div style={{marginTop: 12, textAlign: 'center', fontFamily: sans, fontWeight: 800, fontSize: 30, color: 'white', textShadow: OUTLINE}}>{sub}</div>
+			) : null}
 		</div>
 	);
 };

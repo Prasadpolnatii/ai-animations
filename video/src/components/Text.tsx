@@ -140,16 +140,18 @@ export const Captions: React.FC<{chunks: CaptionChunk[]; frame: number; scrim?: 
 	);
 };
 
-/** Subtle channel handle, bottom-right, on every frame. */
-export const Watermark: React.FC<{text?: string}> = ({text = '@calledtoserve'}) => (
+/**
+ * Subtle channel handle on every frame. `corner` (default, older reels): bottom-right.
+ * `safe`: centred above the bottom caption area and clear of the right-hand button column on Reels / Shorts / TikTok.
+ */
+export const Watermark: React.FC<{text?: string; placement?: 'corner' | 'safe'}> = ({text = '@calledtoserve', placement = 'corner'}) => (
 	<div
 		style={{
 			position: 'absolute',
-			right: 40,
-			bottom: 64,
+			...(placement === 'safe' ? {left: 0, right: 0, bottom: 430, textAlign: 'center' as const} : {right: 40, bottom: 64}),
 			fontFamily: sans,
 			fontWeight: 800,
-			fontSize: 34,
+			fontSize: placement === 'safe' ? 32 : 34,
 			letterSpacing: 0.5,
 			color: 'rgba(255,255,255,.62)',
 			textShadow: '0 2px 6px rgba(0,0,0,.6)',
