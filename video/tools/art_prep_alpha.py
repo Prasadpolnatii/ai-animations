@@ -35,12 +35,17 @@ CHARACTERS = {
     "gregory_neutral": 1.0, "gregory_tear": 0.97,
     "orthodox_priest": 0.97,  # tall kamilavka hat
     "ethiopian_priest": 0.8,  # ceremonial umbrella well above the head
+    # Thomas reel (th_*)
+    "th_thomas_doubt": 1.0, "th_thomas_travel": 1.0, "th_thomas_calm": 1.0,
 }
 PROPS = ["anchor", "bible", "caesar", "calendar", "cargo_amphora", "cargo_crate", "cargo_sack", "grain_ship",
          "islanders", "notebook", "ship_back", "ship_wreck", "skiff", "stars", "sun",
          "calendar_blank_red", "calendar_blank_blue", "calendar_blank_brown", "calendar_pages", "hourglass", "leap_scroll",
-         "orthodox_church"]
-SCENES: list[str] = ["cover_christmas7"]  # full scene pictures (opaque)
+         "orthodox_church",
+         # Thomas reel (th_*)
+         "th_gospel_scroll", "th_pepper_sack", "th_ivory_tusks", "th_cloth_bolts", "th_muziris_port", "th_nasrani_cross",
+         "th_san_thome", "th_tomb", "th_st_peters", "th_santiago", "th_roman_ship", "th_papyrus"]
+SCENES: list[str] = ["cover_christmas7", "th_cover_thomas"]  # full scene pictures (opaque)
 
 
 def clean_alpha(rgba: np.ndarray) -> np.ndarray:

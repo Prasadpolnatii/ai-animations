@@ -219,17 +219,18 @@ export const ThomasReel: React.FC = () => {
 			<Cast name="th_thomas_doubt" width={330} x={250} y={1235} frame={frame} start={F('Yes,')} end={F('week', 1, -150)} />
 			<Cast name="th_gospel_scroll" width={440} x={780} y={1000} frame={frame} start={F('unless')} end={F('week', 1, -150)} />
 			<Cast name="th_thomas_travel" width={330} x={250} y={1235} frame={frame} start={F('tradition', 1, -100)} end={F('East.', 1, 1500)} />
-			<Cast name="th_pepper_sack" width={210} x={190} y={1235} frame={frame} start={F('pepper,')} end={F('Tradition', 2, -100)} />
-			<Cast name="th_ivory_tusks" width={250} x={540} y={1235} frame={frame} start={F('ivory,')} end={F('Tradition', 2, -100)} />
-			<Cast name="th_cloth_bolts" width={230} x={880} y={1235} frame={frame} start={F('cloth')} end={F('Tradition', 2, -100)} />
-			<Cast name="th_muziris_port" width={420} x={830} y={1235} frame={frame} start={F('Muziris.', 1, 100)} end={F('Then', 1, -100)} />
+			<Cast name="th_pepper_sack" width={300} x={200} y={1245} frame={frame} start={F('pepper,')} end={F('Tradition', 2, -100)} />
+			<Cast name="th_ivory_tusks" width={330} x={540} y={1245} frame={frame} start={F('ivory,')} end={F('Tradition', 2, -100)} />
+			<Cast name="th_cloth_bolts" width={330} x={880} y={1245} frame={frame} start={F('cloth')} end={F('Tradition', 2, -100)} />
+			<Cast name="th_muziris_port" width={420} x={830} y={1235} frame={frame} start={F('Muziris.', 1, 100)} end={F('Indian', 1, -40)} />
 			<Cast name="th_thomas_travel" width={330} x={230} y={1235} frame={frame} start={F('landed', 1, -150)} end={F('Churches', 1, -100)} />
-			<Cast name="th_nasrani_cross" width={250} x={850} y={1230} frame={frame} start={F('Indian')} end={F('Then', 1, -100)} />
-			<Cast name="th_san_thome" width={560} x={540} y={1230} frame={frame} start={F('San')} end={finale} />
-			<Cast name="th_tomb" width={520} x={540} y={1140} frame={frame} start={F('tomb', 2, -150)} end={END} />
-			<Cast name="th_st_peters" width={250} x={170} y={1225} frame={frame} start={F('Peter,', 1)} end={END} />
-			<Cast name="th_santiago" width={250} x={540} y={1225} frame={frame} start={F('James,', 1)} end={END} />
-			<Cast name="th_san_thome" width={250} x={910} y={1225} frame={frame} start={F('Thomas', 4)} end={END} />
+			<Cast name="th_nasrani_cross" width={230} x={930} y={1235} frame={frame} start={F('Indian')} end={F('Then', 1, -100)} />
+			<Cast name="th_san_thome" width={420} x={220} y={1235} frame={frame} start={F('San')} end={finale} />
+			<Cast name="th_tomb" width={540} x={660} y={1235} frame={frame} start={F('tomb', 2, -150)} end={END} />
+			<Cast name="th_thomas_calm" width={210} x={175} y={1255} frame={frame} start={F('tomb', 2, -100)} end={END} />
+			<Cast name="th_st_peters" width={250} x={170} y={1225} frame={frame} start={F('Peter,', 1)} end={F('tomb', 2, -150)} />
+			<Cast name="th_santiago" width={250} x={540} y={1225} frame={frame} start={F('James,', 1)} end={F('tomb', 2, -150)} />
+			<Cast name="th_san_thome" width={250} x={910} y={1225} frame={frame} start={F('Thomas', 4)} end={F('tomb', 2, -150)} />
 
 			{/* JERUSALEM: the doubter (John 20) */}
 			<GlobePin cam={cam} at={P.jerusalem} label="Jerusalem" frame={frame} start={F('Yes,', 1, 200)} end={F('Impossible?', 1, -100)} labelBelow size={46} />
@@ -250,10 +251,10 @@ export const ThomasReel: React.FC = () => {
 
 			{/* THE VIENNA PAPYRUS: pepper, ivory, fine cloth from Muziris */}
 			<YearCard year="AD 100s" sub="The Muziris papyrus" frame={frame} start={F('papyrus', 1, -100)} end={F('Tradition', 2, -100)} y={190} />
-			<Papyrus frame={frame} start={F('papyrus', 1, -50)} end={F('Tradition', 2, -100)} x={540} y={700} />
-			<Pill text="PEPPER" x={300} y={940} size={56} frame={frame} start={F('pepper,')} end={F('Tradition', 2, -100)} />
-			<Pill text="IVORY" x={780} y={1020} size={56} frame={frame} start={F('ivory,')} end={F('Tradition', 2, -100)} />
-			<Pill text="FINE CLOTH" x={400} y={1100} size={56} frame={frame} start={F('cloth')} end={F('Tradition', 2, -100)} />
+			<Papyrus frame={frame} start={F('papyrus', 1, -50)} end={F('Tradition', 2, -100)} x={540} y={640} />
+			<Pill text="PEPPER" x={200} y={915} size={48} frame={frame} start={F('pepper,')} end={F('Tradition', 2, -100)} />
+			<Pill text="IVORY" x={540} y={915} size={48} frame={frame} start={F('ivory,')} end={F('Tradition', 2, -100)} />
+			<Pill text="FINE CLOTH" x={880} y={915} size={48} frame={frame} start={F('cloth')} end={F('Tradition', 2, -100)} />
 			<GlobePin cam={cam} at={P.muziris} label="Muziris" frame={frame} start={F('Muziris.', 1, 100)} end={F('Then', 1, -100)} size={46} labelBelow />
 
 			{/* AD 52: THOMAS LANDS (TRADITION) */}

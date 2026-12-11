@@ -343,6 +343,70 @@
   818,
   823
  ],
+ "th_cloth_bolts": [
+  1400,
+  883
+ ],
+ "th_cover_thomas": [
+  766,
+  1400
+ ],
+ "th_gospel_scroll": [
+  1400,
+  1048
+ ],
+ "th_ivory_tusks": [
+  1400,
+  1347
+ ],
+ "th_muziris_port": [
+  1400,
+  915
+ ],
+ "th_nasrani_cross": [
+  745,
+  1400
+ ],
+ "th_papyrus": [
+  1400,
+  993
+ ],
+ "th_pepper_sack": [
+  1281,
+  1400
+ ],
+ "th_roman_ship": [
+  1400,
+  934
+ ],
+ "th_san_thome": [
+  1108,
+  1400
+ ],
+ "th_santiago": [
+  968,
+  1400
+ ],
+ "th_st_peters": [
+  1400,
+  1226
+ ],
+ "th_thomas_calm": [
+  370,
+  1000
+ ],
+ "th_thomas_doubt": [
+  339,
+  1000
+ ],
+ "th_thomas_travel": [
+  495,
+  1000
+ ],
+ "th_tomb": [
+  1400,
+  1331
+ ],
  "ticket": [
   1400,
   635
