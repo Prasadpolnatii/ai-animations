@@ -100,9 +100,11 @@ const SFX: [string, number, number][] = [
 	bloom('minor', at('never', 2) + 100, 0.45),
 	boom(at('Russian'), 0.7),
 	['pop', at('Church.', 2) + 50, 0.45],
+	flight(at('It', 4) + 50, 0.35), // earshot: the church → calendars change at 0:45.17 had no sound
+	['pop', at("Caesar's", 3) - 150, 0.4],
 	['tick', at('December', 2) + 60, 0.4],
 	['pop', at('January', 2) + 60, 0.5],
-	flight(at('Serbia') - 200, 0.45),
+	flight(at('Serbia') - 100, 0.45), // earshot: the pull-out cut at 0:51.07 had no hit
 	['pop', at('Serbia') + 60, 0.4],
 	['pop', at('Georgia') + 60, 0.4],
 	['pop', at('Ethiopia') + 60, 0.4],
