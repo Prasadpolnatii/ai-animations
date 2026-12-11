@@ -1,0 +1,35 @@
+{
+ "title": "The apostle buried in India: only three churches stand over an apostle's tomb",
+ "sources": {
+  "three churches": "Atlas Obscura / Wikipedia (St. Thomas Cathedral Basilica, Chennai): one of three churches built over the tomb of an apostle, with St Peter's Basilica (Vatican) and Santiago de Compostela Cathedral (Spain)",
+  "Thomas doubts": "John 20:24-29: Thomas was absent on Easter evening, said he would not believe unless he saw the nail marks; eight days later Jesus appeared and he did",
+  "East to India": "Tradition (Saint Thomas Christians of Kerala; Acts of Thomas, early 3rd c.): Thomas went to India",
+  "distance": "Great-circle Jerusalem to Chennai about 5,030 km; Jerusalem to Muziris about 4,840 km; Rome to Chennai about 7,200 km (haversine)",
+  "Roman ships": "Periplus of the Erythraean Sea (1st c. AD) describes the monsoon route Egypt to Muziris; Muziris papyrus (P. Vindob. G 40822, 2nd c. AD, Austrian National Library, Vienna) assesses the cargo of the ship Hermapollon from Muziris (pepper, ivory, nard, cloth)",
+  "52 AD": "Tradition: Thomas landed at Muziris (Kodungallur area, Kerala) in AD 52",
+  "72 AD": "Tradition: martyred in AD 72 near Mylapore (Little Mount / St Thomas Mount), buried at Mylapore; San Thome Basilica stands on the traditional burial site (present neo-Gothic church 1893, on a Portuguese church of 1523)",
+  "caution": "All of it after John 20 is tradition, not scripture; the script says 'tradition says'. Relic claims are unverified, so the reel makes none."
+ },
+ "chatterbox": {
+  "N": {
+   "exaggeration": 0.55,
+   "cfg": 0.35
+  }
+ },
+ "lines": [
+  {"who": "N", "text": "Only three churches on Earth stand over the tomb of an apostle.", "gap": 350},
+  {"who": "N", "text": "Two are in Europe. One is in India.", "gap": 350},
+  {"who": "N", "text": "Peter's, in Rome. James's, in Spain. And the third belongs to Thomas, in Chennai.", "gap": 350},
+  {"who": "N", "text": "Yes, that Thomas. The disciple who said: unless I see the nail marks, I will not believe.", "gap": 300},
+  {"who": "N", "text": "A week later, he saw them. And tradition says he never stopped travelling.", "gap": 300},
+  {"who": "N", "text": "East. Five thousand kilometres, all the way to India.", "gap": 350},
+  {"who": "N", "text": "Impossible? Not at all. Roman ships already sailed there, riding the monsoon winds.", "gap": 300},
+  {"who": "N", "text": "A papyrus in Vienna lists the cargo of just one of them. Pepper, ivory and fine cloth, from the port of Muziris.", "gap": 350},
+  {"who": "N", "text": "Tradition says Thomas landed at that very port, around the year fifty-two.", "gap": 300},
+  {"who": "N", "text": "Churches grew along the coast, and Indian Christians still trace their faith to him.", "gap": 300},
+  {"who": "N", "text": "Then, in the year seventy-two, tradition says he was killed near today's Chennai, and buried at Mylapore.", "gap": 300},
+  {"who": "N", "text": "Over that grave stands San Thome Basilica, right beside the Bay of Bengal.", "gap": 350},
+  {"who": "N", "text": "Rome has Peter. Spain has James. India has Thomas.", "gap": 350},
+  {"who": "N", "text": "The doubter went the farthest. And his tomb is still there.", "gap": 200}
+ ]
+}

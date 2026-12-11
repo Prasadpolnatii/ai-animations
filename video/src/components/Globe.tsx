@@ -1,6 +1,6 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {Easing, interpolate, staticFile, useDelayRender} from 'remotion';
-import {geoDistance, geoOrthographic, geoPath, type GeoPermissibleObjects} from 'd3-geo';
+import {geoDistance, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects} from 'd3-geo';
 import {feature, mesh} from 'topojson-client';
 import type {Feature, FeatureCollection, Geometry} from 'geojson';
 import type {GeometryCollection, Topology} from 'topojson-specification';
@@ -296,6 +296,22 @@ const FLAGS: Record<string, React.ReactNode> = {
 			))}
 		</>
 	),
+	india: (
+		<>
+			<rect width={60} height={20} fill="#ff9933" />
+			<rect y={20} width={60} height={20} fill="#fff" />
+			<rect y={40} width={60} height={20} fill="#138808" />
+			<circle cx={30} cy={30} r={7} fill="none" stroke="#000080" strokeWidth={1.6} />
+			<circle cx={30} cy={30} r={1.4} fill="#000080" />
+		</>
+	),
+	vatican: (
+		<>
+			<rect width={30} height={60} fill="#ffe000" />
+			<rect x={30} width={30} height={60} fill="#fff" />
+			<path d="M38 18 L48 38 M48 18 L38 38" stroke="#b8860b" strokeWidth={3} strokeLinecap="round" />
+		</>
+	),
 	georgia: (
 		<>
 			<rect width={60} height={60} fill="#fff" />
@@ -394,6 +410,50 @@ export const GlobeCircle: React.FC<{cam: GlobeCam; at: [number, number]; radius:
 	return (
 		<svg width={W} height={H} style={{position: 'absolute', inset: 0}} opacity={o}>
 			<ellipse cx={p.x} cy={p.y} rx={radius} ry={radius * 0.82} fill="none" stroke={color} strokeWidth={8} pathLength={1} strokeDasharray={`${draw} 1`} transform={`rotate(-20 ${p.x} ${p.y})`} strokeLinecap="round" style={{filter: 'drop-shadow(0 0 6px rgba(0,0,0,.6))'}} />
+		</svg>
+	);
+};
+
+/** A route drawn on the globe along the great circle from `from` to `to` (draws on over `dur` frames), with a glowing head. */
+export const GlobeRoute: React.FC<{cam: GlobeCam; from: [number, number]; to: [number, number]; frame: number; start: number; dur: number; end?: number; color?: string; width?: number}> = ({
+	cam,
+	from,
+	to,
+	frame,
+	start,
+	dur,
+	end = 1e9,
+	color = '#ffd23f',
+	width = 9,
+}) => {
+	if (frame < start || frame > end) return null;
+	const k = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+	const t = interpolate(frame, [start, start + dur], [0, 1], {...k, easing: Easing.inOut(Easing.cubic)});
+	const o = interpolate(frame, [end - 8, end], [1, 0], k);
+	const interp = geoInterpolate(from, to);
+	const n = 90;
+	const pts: {x: number; y: number; visible: boolean}[] = [];
+	for (let i = 0; i <= Math.round(n * t); i++) pts.push(globePoint(cam, interp(i / n) as [number, number]));
+	const segs: string[] = [];
+	let cur = '';
+	for (const p of pts) {
+		if (p.visible) cur += `${cur ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+		else if (cur) {
+			segs.push(cur);
+			cur = '';
+		}
+	}
+	if (cur) segs.push(cur);
+	const head = pts[pts.length - 1];
+	return (
+		<svg width={W} height={H} style={{position: 'absolute', inset: 0}} opacity={o}>
+			{segs.map((d, i) => (
+				<g key={i}>
+					<path d={d} fill="none" stroke="rgba(0,0,0,.55)" strokeWidth={width + 6} strokeLinecap="round" strokeLinejoin="round" />
+					<path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${width * 2.2} ${width * 1.4}`} style={{filter: `drop-shadow(0 0 8px ${color})`}} />
+				</g>
+			))}
+			{head && head.visible ? <circle cx={head.x} cy={head.y} r={width * 1.4} fill="white" stroke={color} strokeWidth={5} style={{filter: `drop-shadow(0 0 10px ${color})`}} /> : null}
 		</svg>
 	);
 };
