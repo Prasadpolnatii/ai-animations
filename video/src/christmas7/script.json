@@ -1,0 +1,38 @@
+{
+ "title": "Why 250 million Christians celebrate Christmas on January 7",
+ "sources": {
+  "250 million": "Al Jazeera, 7 Jan 2026: 'Why do 250 million Christians celebrate Christmas on January 7?' (other estimates ~260 million)",
+  "Bible gives no date": "Luke 2; Matthew 1-2 name no day or month",
+  "Rome, 300s": "Chronograph of 354 records the Nativity on 25 December at Rome (for AD 336)",
+  "Julian calendar": "Julius Caesar, 45 BC; year of 365.25 days, about 11 minutes longer than the solar year: one day every ~128 years",
+  "1582": "Pope Gregory XIII: Thursday 4 October 1582 followed by Friday 15 October 1582 (Italy, Spain, Portugal)",
+  "1752": "Britain: Wednesday 2 September 1752 followed by Thursday 14 September (11 days)",
+  "1918": "Soviet Russia: 31 January 1918 followed by 14 February",
+  "Julian Christmas": "25 December Julian = 7 January Gregorian (1900-2099): Russian, Serbian, Georgian Orthodox; Ethiopian and Coptic churches keep the same day",
+  "Ukraine 2023": "Law signed July 2023 moved the state Christmas holiday to 25 December; first observed 25 Dec 2023",
+  "2101": "Julian 2100 is a leap year, Gregorian 2100 is not: the gap becomes 14 days, Julian Christmas = 8 January from 2101"
+ },
+ "chatterbox": {
+  "N": {"exaggeration": 0.5, "cfg": 0.35}
+ },
+ "lines": [
+  {"who": "N", "text": "Two hundred and fifty million Christians celebrate Christmas on January seventh.", "gap": 400},
+  {"who": "N", "text": "Why? The Bible never gives a date for Jesus' birth.", "gap": 300},
+  {"who": "N", "text": "But by the three hundreds, the church in Rome celebrated it on December twenty-fifth.", "gap": 300},
+  {"who": "N", "text": "Back then, the Roman world ran on one calendar. Julius Caesar's.", "gap": 300},
+  {"who": "N", "text": "There was just one problem. Caesar's year was eleven minutes too long.", "gap": 250},
+  {"who": "N", "text": "Every hundred and twenty-eight years, it slipped a whole day.", "gap": 300},
+  {"who": "N", "text": "By 1582, it was ten days off. So Pope Gregory the thirteenth simply deleted them.", "gap": 250},
+  {"who": "N", "text": "Thursday, October fourth, was followed by Friday, October fifteenth.", "gap": 300},
+  {"who": "N", "text": "Italy, Spain and Portugal switched that same day. Britain waited until 1752.", "gap": 250},
+  {"who": "N", "text": "Russia, only in 1918, after the revolution.", "gap": 350},
+  {"who": "N", "text": "But do you know who never switched?", "gap": 450},
+  {"who": "N", "text": "The Russian Orthodox Church.", "gap": 300},
+  {"who": "N", "text": "It still keeps Caesar's calendar. So its December twenty-fifth now lands on our January seventh.", "gap": 300},
+  {"who": "N", "text": "So do Serbia and Georgia. And Ethiopia and Egypt's Coptic Christians celebrate the same day.", "gap": 300},
+  {"who": "N", "text": "In 2023, Ukraine moved its Christmas to December twenty-fifth.", "gap": 400},
+  {"who": "N", "text": "And the twist? The gap is still growing.", "gap": 300},
+  {"who": "N", "text": "In 2100, the old calendar keeps a leap day ours skips.", "gap": 250},
+  {"who": "N", "text": "From then on, their Christmas falls on January eighth.", "gap": 0}
+ ]
+}
