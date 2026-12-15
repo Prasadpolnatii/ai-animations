@@ -77,7 +77,8 @@ const DELIV: [string, string, number, string, string, LL, 1 | -1][] = [
 	['Colossians', 'Colossae', 11, 'Colossae,', 'Colossae,', P.colossae, 1],
 	['Thessalonians', 'Thessalonica', 12, 'Thessalonica.', 'Thessalonica.', P.thessalonica, -1],
 ];
-const SFX: [string, number, number][] = [
+type Sfx = [string, number, number] | [string, number, number, number];
+const SFX: Sfx[] = [
 	el('swoosh-flyby', 300, 0.35),
 	el('ui-pop-click', 150, 0.25),
 	el('ui-pop-click', 500, 0.25),
@@ -94,7 +95,7 @@ const SFX: [string, number, number][] = [
 	el('wax-seal-stamp', at('not') + 60, 0.6),
 	el('reverse-suck-drop', at('So') - 300, 0.35),
 	['tick', at('Friends,') + 60, 0.4],
-	el('ship-bed', at('ship.') - 400, 0.45),
+	[EL('ship-bed'), at('foot,') + 200, 0.45, at('Phoebe,') + 900 - (at('foot,') + 200)], // only while the ship is on screen
 	el('swoosh-flyby', at('Phoebe,') - 100, 0.35),
 	el('ring-pulse', at('kilometres.') + 50, 0.35),
 	el('swoosh-flyby', at('Tychicus') - 100, 0.35),
@@ -113,6 +114,9 @@ const SFX: [string, number, number][] = [
 ];
 const MUSIC_VOL = 0.1;
 const VO_VOL = 0.85;
+// the ship sails across the Aegean for ~2.5 s; its sea sound plays exactly as long
+const SHIP_IN = fr(at('foot,') + 200);
+const SHIP_OUT = fr(at('Phoebe,') + 900);
 const KEYWORDS = new Set('mail letters thirteen paul rome corinth galatia ephesus philippi colossae thessalonica government friends ship phoebe romans thousand tychicus epaphroditus aloud swap copied empire you'.split(' '));
 
 export const LettersReel: React.FC = () => {
@@ -194,12 +198,13 @@ export const LettersReel: React.FC = () => {
 			{/* SO WHO DELIVERED THEM? FRIENDS. ON FOOT, AND BY SHIP. */}
 			<RedSlam text="Who delivered them?" frame={frame} start={F('So')} end={F('Phoebe,', 1, -150)} y={230} size={80} />
 			<GeoTrail cam={cam} pts={[P.corinth, [22.6, 38.6], [22.4, 39.6], P.thessalonica]} frame={frame} start={F('foot,', 1, -150)} dur={22} end={F('Phoebe,', 1, -150)} color="#ffe9a8" />
-			{frame >= F('ship.', 1, -250) && frame < F('Phoebe,', 1, -150)
+			{frame >= SHIP_IN && frame < SHIP_OUT
 				? (() => {
-						const t = interpolate(frame, [F('ship.', 1, -250), F('Phoebe,', 1, -150)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+						const t = interpolate(frame, [SHIP_IN, SHIP_OUT], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+						const fade = interpolate(frame, [SHIP_IN, SHIP_IN + 6, SHIP_OUT - 8, SHIP_OUT], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 						const q = globePoint(cam, [23.8 + 2.6 * t, 37.6 + 0.25 * t]);
 						return q.visible ? (
-							<div style={{position: 'absolute', left: q.x, top: q.y, translate: '-50% -85%', rotate: `${Math.sin(frame / 8) * 2.5}deg`}}>
+							<div style={{position: 'absolute', left: q.x, top: q.y, translate: '-50% -85%', rotate: `${Math.sin(frame / 8) * 2.5}deg`, opacity: fade}}>
 								<Ship width={190} />
 							</div>
 						) : null;
@@ -275,11 +280,13 @@ export const LettersReel: React.FC = () => {
 			{/* AUDIO */}
 			<Audio src={staticFile('letters/vo.wav')} volume={VO_VOL} />
 			<Audio src={staticFile('music/letters-bed.wav')} volume={MUSIC_VOL} />
-			{SFX.map(([name, t, vol], i) => {
+			{SFX.map(([name, t, vol, len], i) => {
 				const start = fr(t - (PEAK_MS[name] ?? 0));
+				const dur = len ? fr(len) : undefined;
+				const volume = dur ? (f: number) => vol * interpolate(f, [0, 8, dur - 10, dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : vol;
 				return (
-					<Sequence key={i} from={Math.max(0, start)} layout="none">
-						<Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} trimBefore={start < 0 ? -start : undefined} />
+					<Sequence key={i} from={Math.max(0, start)} durationInFrames={dur} layout="none">
+						<Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} trimBefore={start < 0 ? -start : undefined} />
 					</Sequence>
 				);
 			})}
