@@ -1,0 +1,34 @@
+{
+ "title": "Where did the 12 apostles go? Tradition says only one died of old age",
+ "sources": {
+  "only John not martyred": "Common tradition: all the apostles were martyred except John (e.g. National Catholic Register 'Where are the 12 apostles now?'; churchleaders.com 'How did the apostles die')",
+  "Judas, Matthias": "SCRIPTURE: Matthew 27:3-8, Acts 1:18-26 (Matthias chosen by lot)",
+  "James son of Zebedee": "SCRIPTURE: Acts 12:1-2, killed with the sword by Herod (Agrippa I), Jerusalem, about AD 44",
+  "Peter": "Tradition: martyred in Rome, buried at the Vatican",
+  "Andrew": "Tradition: crucified at Patras, Greece (relics returned to Patras 1964)",
+  "Thomas": "Tradition: India; tomb at San Thome, Chennai (see the Thomas reel)",
+  "Philip": "Tradition: died at Hierapolis (Pamukkale, Turkey); F. D'Andria 2011 identified a tomb there, found empty (Biblical Archaeology Society)",
+  "Bartholomew": "Tradition: martyred in Armenia (Albanopolis), accounts vary",
+  "Simon and Jude": "Tradition: preached and died in Persia together",
+  "Matthew": "Traditions disagree: Ethiopia or Persia/Parthia",
+  "James son of Alphaeus": "Very little known; traditions conflict",
+  "Matthias": "Tradition: relics at St Matthias' Abbey, Trier, Germany, found 1127, described as the only apostle's tomb north of the Alps (legend: sent by Helena); a rival Georgian tradition exists, so the script says 'said to'",
+  "John": "SCRIPTURE: on Patmos (Revelation 1:9). Tradition: died old at Ephesus (Basilica of St John, Selcuk)",
+  "two billion": "Pew Research: about 2.3-2.4 billion Christians worldwide (2020), so 'more than two billion'"
+ },
+ "chatterbox": {"N": {"exaggeration": 0.55, "cfg": 0.35}},
+ "lines": [
+  {"who": "N", "text": "Jesus chose twelve men. Tradition says only one of them died of old age.", "gap": 400},
+  {"who": "N", "text": "Judas died first, in Jerusalem. Matthias was chosen to take his place.", "gap": 300},
+  {"who": "N", "text": "James was next. Herod had him killed, in Jerusalem. That one is in the Bible.", "gap": 350},
+  {"who": "N", "text": "The rest scattered across three continents.", "gap": 300},
+  {"who": "N", "text": "Peter, to Rome. Andrew, to Greece.", "gap": 250},
+  {"who": "N", "text": "Thomas sailed to India. Philip died in Hierapolis, in today's Turkey.", "gap": 250},
+  {"who": "N", "text": "Bartholomew went to Armenia. Simon and Jude, to Persia.", "gap": 250},
+  {"who": "N", "text": "Matthew? Ethiopia, or Persia. The traditions disagree.", "gap": 250},
+  {"who": "N", "text": "James, son of Alphaeus, left almost no trace at all.", "gap": 300},
+  {"who": "N", "text": "Matthias is said to rest in Germany, the only apostle north of the Alps.", "gap": 400},
+  {"who": "N", "text": "And the one who lived? John. Exiled to Patmos, he died an old man in Ephesus.", "gap": 400},
+  {"who": "N", "text": "Twelve ordinary men. And today, more than two billion people follow the One they followed.", "gap": 0}
+ ]
+}
