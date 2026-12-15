@@ -121,5 +121,20 @@
   "peak_ms": 1683,
   "dur_ms": 3000,
   "gain_db": 8.5
+ },
+ "medallion-chime": {
+  "peak_ms": 20,
+  "dur_ms": 680,
+  "gain_db": 5.1
+ },
+ "comet-streak": {
+  "peak_ms": 180,
+  "dur_ms": 1000,
+  "gain_db": 2.9
+ },
+ "stone-tile-rise": {
+  "peak_ms": 39,
+  "dur_ms": 800,
+  "gain_db": -2.9
  }
 }

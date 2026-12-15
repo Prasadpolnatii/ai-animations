@@ -88,28 +88,53 @@ const JOURNEYS: J[] = [
 	['matthias', 'Matthias', 'Trier, Germany', P.trier, 'TRADITION', undefined, ['Matthias', 2], ['Germany,', 1], 1],
 ];
 const SFX: [string, number, number][] = [
-	el('swoosh-flyby', 200, 0.3),
-	el('ui-pop-click', 300, 0.25),
-	el('ui-pop-click', 650, 0.25),
-	el('ring-pulse', at('only') + 60, 0.4),
+	// hook: the group appears, the twelve portraits chime into a ring, eleven go grey, the "?" glows
+	el('swoosh-flyby', 200, 0.25),
+	...[0, 3, 6, 9].map((k, i): [string, number, number] => el('medallion-chime', at('Tradition') - 150 + k * 40, 0.16 + i * 0.03)),
+	el('reverse-suck-drop', at('only') - 200, 0.3),
+	el('sparkle-reveal', at('only') + 250, 0.3),
 	el('impact-sub-boom', at('old') + 40, 0.5),
-	el('reverse-suck-drop', at('Judas') - 300, 0.35),
-	el('wax-seal-stamp', at('Matthias') + 100, 0.45),
+	// Jerusalem: Judas, Matthias, James (scripture)
+	el('ring-pulse', at('Judas') + 60, 0.35),
+	el('medallion-chime', at('Matthias') + 30, 0.4),
+	el('medallion-chime', at('James') + 30, 0.4),
 	el('impact-sub-boom', at('killed') + 40, 0.45),
 	el('wax-seal-stamp', at('Bible.') + 60, 0.5),
-	el('swoosh-flyby', at('rest') + 100, 0.45),
-	...JOURNEYS.flatMap(([, , , , , , s, l]): [string, number, number][] => [el('scroll-flutter', at(s[0], s[1]) + 50, 0.35), el('wax-seal-stamp', at(l[0], l[1]) + 100, 0.4)]),
-	el('scroll-flutter', at('Persia.', 2) - 400, 0.3),
+	// the rest scatter: each line streaks out, the portrait chimes as it lands, the country tile thuds up
+	el('swoosh-flyby', at('rest') + 100, 0.4),
+	...JOURNEYS.flatMap(([, , , , , , s, l]): [string, number, number][] => [
+		el('comet-streak', at(s[0], s[1]) - 100, 0.32),
+		el('medallion-chime', at(l[0], l[1]) + 20, 0.38),
+		el('stone-tile-rise', at(l[0], l[1]) + 60, 0.42),
+	]),
+	el('comet-streak', at('or') - 100, 0.28),
+	el('medallion-chime', at('Persia.', 2) + 20, 0.3),
 	el('ring-pulse', at('disagree.') + 60, 0.3),
-	el('reverse-suck-drop', at('James', 2) - 200, 0.3),
+	el('medallion-chime', at('James', 2) + 30, 0.35),
+	el('reverse-suck-drop', at('trace') - 150, 0.35),
+	// the one who lived: John
 	el('swoosh-flyby', at('And', 2) - 100, 0.35),
+	el('ring-pulse', at('lived,') + 60, 0.3),
 	el('sparkle-reveal', at('John.') + 40, 0.45),
-	el('wax-seal-stamp', at('Patmos,') + 100, 0.4),
+	el('medallion-chime', at('John.') + 60, 0.45),
+	el('comet-streak', at('Exiled') - 100, 0.28),
+	el('medallion-chime', at('Patmos,') + 20, 0.35),
 	el('choir-swell', at('Exiled') + 200, 0.22),
+	el('comet-streak', at('he') - 50, 0.25),
+	el('medallion-chime', at('Ephesus.') + 20, 0.38),
+	// finale: all the lines burst out again; two billion
 	el('swoosh-flyby', at('Twelve', 2) - 100, 0.35),
+	el('comet-streak', at('Twelve', 2) + 50, 0.3),
+	el('comet-streak', at('Twelve', 2) + 250, 0.25),
+	el('comet-streak', at('ordinary') + 100, 0.22),
 	el('impact-sub-boom', at('billion') + 40, 0.45),
 	el('church-bell', at('followed.') + 500, 0.32),
 ];
+/** label positions that keep each name clear of the neighbouring medallions (checked on stills) */
+const LABEL_POS: Record<string, {side?: 1 | -1; dx?: number; dy?: number}> = {
+	philip: {side: 1, dx: 40, dy: -290}, // up and right, over the Black Sea, clear of Andrew in Greece
+	simon: {side: -1, dx: -30, dy: 130}, // below-left of the Iran slab (clear of the right-edge buttons)
+};
 const MUSIC_VOL = 0.1;
 const VO_VOL = 0.85;
 const KEYWORDS = new Set('twelve only old judas matthias james herod bible three continents peter rome andrew greece thomas india philip turkey bartholomew armenia simon jude persia matthew ethiopia alphaeus trace germany alps john patmos ephesus billion'.split(' '));
@@ -209,29 +234,35 @@ export const ApostlesReel: React.FC = () => {
 			<RedSlam text="3 continents" frame={frame} start={F('three')} end={F('Peter', 1, -100)} y={230} size={84} />
 
 			{/* THE JOURNEYS */}
-			{JOURNEYS.map(([id, name, place, to, kind, refText, s, l, side], i) => {
-				const start = F(s[0], s[1], -150);
-				const next = JOURNEYS[i + 1];
-				return (
-					<Journey
-						key={id}
-						cam={cam}
-						frame={frame}
-						start={start}
-						dur={Math.max(12, land(l) - start)}
-						end={finale - 4}
-						from={P.jerusalem}
-						to={to}
-						id={id}
-						name={name}
-						place={place}
-						kind={kind}
-						refText={refText}
-						side={side}
-						labelEnd={id === 'matthew' ? F('James', 2, -100) : next ? F(next[6][0], next[6][1], -150) + 10 : F('And', 2, -100)}
-					/>
-				);
-			})}
+			{(['body', 'label'] as const).map((layer) =>
+				JOURNEYS.map(([id, name, place, to, kind, refText, s, l, side], i) => {
+					const start = F(s[0], s[1], -150);
+					const next = JOURNEYS[i + 1];
+					const pos = LABEL_POS[id] ?? {};
+					return (
+						<Journey
+							key={`${layer}${id}`}
+							layer={layer}
+							cam={cam}
+							frame={frame}
+							start={start}
+							dur={Math.max(12, land(l) - start)}
+							end={finale - 4}
+							from={P.jerusalem}
+							to={to}
+							id={id}
+							name={name}
+							place={place}
+							kind={kind}
+							refText={refText}
+							side={pos.side ?? side}
+							dy={pos.dy}
+							labelDx={pos.dx}
+							labelEnd={id === 'matthew' ? F('James', 2, -100) : next ? F(next[6][0], next[6][1], -150) + 10 : F('And', 2, -100)}
+						/>
+					);
+				}),
+			)}
 			{/* Jude rides with Simon; Matthew's second tradition (Persia / Parthia) */}
 			<Journey cam={cam} frame={frame} start={F('Simon', 1, 0)} dur={Math.max(12, F('Persia.') - F('Simon'))} end={finale - 4} from={P.jerusalem} to={[P.persia[0] + 1.6, P.persia[1] - 1.2]} id="jude" name="" place="" kind="TRADITION" labelEnd={0} />
 			<Journey cam={cam} frame={frame} start={F('or', 1, -150)} dur={Math.max(12, F('Persia.', 2) - F('or', 1, -150))} end={F('James', 2, -100)} from={P.jerusalem} to={P.parthia} id="matthew" name="Matthew" place="Persia?" kind="TRADITION" side={1} labelEnd={F('James', 2, -100)} color="#ffb35c" />
@@ -281,19 +312,19 @@ export const ApostlesReel: React.FC = () => {
 						const flip = frame < F('John.') ? 1 : Math.abs(Math.cos(Math.min(1, reveal) * Math.PI));
 						const mystery = frame < F('John.') || reveal < 0.5;
 						return (
-							<div style={{position: 'absolute', left: 540, top: 470, translate: '-50% -50%', scale: `${flip} 1`}}>
+							<div style={{position: 'absolute', left: 300, top: 470, translate: '-50% -50%', scale: `${flip} 1`}}>
 								<Medallion id="john" name="John" size={240} glow={0.9} mystery={mystery} />
 							</div>
 						);
 				  })()
 				: null}
 			{frame >= F('John.') && frame < finale ? (
-				<div style={{position: 'absolute', left: 0, right: 0, top: 610, textAlign: 'center', fontFamily: serif, fontWeight: 900, fontSize: 80, color: GOLD, textShadow: '0 4px 14px rgba(0,0,0,.95)', opacity: interpolate(frame - F('John.'), [6, 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
+				<div style={{position: 'absolute', left: 300, top: 610, translate: '-50% 0', textAlign: 'center', fontFamily: serif, fontWeight: 900, fontSize: 80, color: GOLD, textShadow: '0 4px 14px rgba(0,0,0,.95)', opacity: interpolate(frame - F('John.'), [6, 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
 					John
 				</div>
 			) : null}
 			<Journey cam={cam} frame={frame} start={F('Exiled', 1, -100)} dur={Math.max(12, F('Patmos,') - F('Exiled', 1, -100))} end={finale - 4} from={P.jerusalem} to={P.patmos} id="john" name="Patmos" place="exiled here" kind="SCRIPTURE" refText="Rev 1:9" side={-1} dy={40} labelEnd={F('he', 1, 400)} />
-			<Journey cam={cam} frame={frame} start={F('he', 1, 0)} dur={Math.max(12, F('Ephesus.') - F('he'))} end={finale - 4} from={P.patmos} to={P.ephesus} id="john" name="Ephesus" place="died an old man" kind="TRADITION" side={1} dy={-60} color="#ffe9a8" />
+			<Journey cam={cam} frame={frame} start={F('he', 1, 0)} dur={Math.max(12, F('Ephesus.') - F('he'))} end={finale - 4} from={P.patmos} to={P.ephesus} id="john" name="Ephesus" place="died an old man" kind="TRADITION" side={1} dy={-190} labelDx={40} color="#ffe9a8" />
 			<Art name="ap_john_old" width={330} x={210} y={1245} frame={frame} start={F('died', 4, -200)} end={finale} />
 
 			{/* FINALE: twelve ordinary men; more than two billion people */}
@@ -313,7 +344,7 @@ export const ApostlesReel: React.FC = () => {
 						);
 				  })()
 				: null}
-			<Art name="ap_world_believers" width={980} x={540} y={1250} frame={frame} start={F('today,', 1, -100)} end={END} />
+			<Art name="ap_world_believers" width={980} x={540} y={1250} frame={frame} start={F('today,', 1, -100)} end={END} fadeBottom={82} />
 
 			<Vignette />
 			<KeyCaptions chunks={captions} frame={frame} keywords={KEYWORDS} />

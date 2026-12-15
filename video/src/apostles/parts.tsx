@@ -129,7 +129,11 @@ export const Journey: React.FC<{
 	labelEnd?: number;
 	dashed?: boolean;
 	color?: string;
-}> = ({cam, frame, start, dur, end, from, to, id, name, place, kind, refText, side = 1, dy = -40, labelEnd = 1e9, dashed = true, color = GOLD}) => {
+	/** extra label offset in px (moves the label clear of other medallions; a leader line joins it to the pin) */
+	labelDx?: number;
+	/** 'body' = line, medallion and pin; 'label' = only the label (drawn in a top layer above every medallion) */
+	layer?: 'all' | 'body' | 'label';
+}> = ({cam, frame, start, dur, end, from, to, id, name, place, kind, refText, side = 1, dy = -40, labelEnd = 1e9, dashed = true, color = GOLD, labelDx = 0, layer = 'all'}) => {
 	if (frame < start || frame > end) return null;
 	const t = interpolate(frame, [start, start + dur], [0, 1], {...K, easing: Easing.inOut(Easing.cubic)});
 	const ip = geoInterpolate(from, to);
@@ -149,23 +153,52 @@ export const Journey: React.FC<{
 	const lab = landed >= 0 ? interpolate(landed, [0, 8], [0, 1], K) * interpolate(frame, [labelEnd - 6, labelEnd], [1, 0], K) : 0;
 	const pin = globePoint(cam, to);
 	const ms = landed >= 0 ? 0.62 : 0.8;
+	const body = layer !== 'label';
+	const label = layer !== 'body';
+	const lx = pin.x + side * 70 + labelDx;
+	const ly = pin.y + dy - 60;
+	const lead = Math.hypot(lx - pin.x, ly + 60 - pin.y) > 140;
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o}}>
-			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+			{body ? <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
 				<path d={d} fill="none" stroke="rgba(0,0,0,.55)" strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" />
 				<path d={d} fill="none" stroke={color} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dashed ? '16 10' : undefined} style={{filter: `drop-shadow(0 0 8px ${color})`}} />
-			</svg>
-			{head && head.visible ? (
+			</svg> : null}
+			{body && head && head.visible ? (
 				<div style={{position: 'absolute', left: landed >= 0 ? pin.x : head.x, top: (landed >= 0 ? pin.y : head.y) - 70 * ms, translate: '-50% -50%'}}>
 					<Medallion id={id} name={name} size={130 * ms} glow={landed >= 0 ? 0.3 : 0.7} />
 				</div>
 			) : null}
-			{landed >= 0 && pin.visible ? (
+			{body && landed >= 0 && pin.visible ? (
+				<div style={{position: 'absolute', left: pin.x, top: pin.y, translate: '-50% -50%', width: 18, height: 18, borderRadius: '50%', background: '#fff6d8', border: `4px solid ${kind === 'SCRIPTURE' ? SCRIPTURE : TRADITION}`, boxShadow: '0 0 12px rgba(0,0,0,.6)'}} />
+			) : null}
+			{label && landed >= 0 && pin.visible && name && lab > 0 ? (
 				<>
-					<div style={{position: 'absolute', left: pin.x, top: pin.y, translate: '-50% -50%', width: 18, height: 18, borderRadius: '50%', background: '#fff6d8', border: `4px solid ${kind === 'SCRIPTURE' ? SCRIPTURE : TRADITION}`, boxShadow: '0 0 12px rgba(0,0,0,.6)'}} />
-					<div style={{position: 'absolute', left: pin.x + side * 70, top: pin.y + dy - 60, translate: side > 0 ? '0 0' : '-100% 0', textAlign: side > 0 ? 'left' : 'right', opacity: lab, whiteSpace: 'nowrap'}}>
-						<div style={{fontFamily: serif, fontWeight: 900, fontSize: 50, color: GOLD, lineHeight: 1.05, textShadow: '0 3px 10px rgba(0,0,0,.95), 0 0 2px #000'}}>{name}</div>
-						<div style={{fontFamily: sans, fontWeight: 900, fontSize: 32, letterSpacing: 2, color: 'white', textShadow: '0 2px 8px rgba(0,0,0,.95)', margin: '2px 0 8px'}}>{place.toUpperCase()}</div>
+					{lead ? (
+						<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: lab}}>
+							<line x1={pin.x} y1={pin.y} x2={lx} y2={ly + 60} stroke="rgba(0,0,0,.55)" strokeWidth={5} />
+							<line x1={pin.x} y1={pin.y} x2={lx} y2={ly + 60} stroke={GOLD} strokeWidth={2.4} style={{filter: `drop-shadow(0 0 4px ${GOLD})`}} />
+						</svg>
+					) : null}
+					{/* label on a soft dark backing pill so it reads over any slab, sea or medallion */}
+					<div
+						style={{
+							position: 'absolute',
+							left: lx,
+							top: ly,
+							translate: side > 0 ? '0 0' : '-100% 0',
+							textAlign: side > 0 ? 'left' : 'right',
+							opacity: lab,
+							whiteSpace: 'nowrap',
+							padding: '8px 16px 10px',
+							borderRadius: 16,
+							background: 'rgba(4,8,18,.66)',
+							border: '1.5px solid rgba(255,210,122,.4)',
+							boxShadow: '0 8px 20px rgba(0,0,0,.45)',
+						}}
+					>
+						<div style={{fontFamily: serif, fontWeight: 900, fontSize: 48, color: GOLD, lineHeight: 1.05, textShadow: '0 3px 10px rgba(0,0,0,.95), 0 0 2px #000'}}>{name}</div>
+						<div style={{fontFamily: sans, fontWeight: 900, fontSize: 30, letterSpacing: 2, color: 'white', textShadow: '0 2px 8px rgba(0,0,0,.95)', margin: '2px 0 8px'}}>{place.toUpperCase()}</div>
 						<KindTag kind={kind} refText={refText} size={22} />
 					</div>
 				</>

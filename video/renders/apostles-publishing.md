@@ -6,7 +6,8 @@ Series: episode 2 after the Thomas reel ("Only 3 churches stand over an apostle'
 ## YouTube (high-CTR package)
 
 **Title (pick one, A/B the top two):**
-1. Only 1 of the 12 Apostles Died of Old Age… Guess Who 🤔
+1. Only 1 of the 12 Apostles Died of Old Age
+   (alternate: Only 1 of the 12 Apostles Died of Old Age… Guess Who 🤔)
 2. Where Did Jesus' 12 Apostles Go? (Mapped)
 3. Jesus Sent 12 Men. They Reached 3 Continents 🌍
 4. The Apostle Who Survived (and Where the Other 11 Went)

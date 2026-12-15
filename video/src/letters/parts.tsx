@@ -245,14 +245,26 @@ export const GeoTrail: React.FC<{cam: GlobeCam; pts: LL[]; frame: number; start:
 };
 
 /** One of the owner's pl_* PNGs standing on (x, y) = its bottom centre, scale-pop in; nothing until the file exists. */
-export const Art: React.FC<{name: string; width: number; x: number; y: number; frame: number; start: number; end: number; flip?: boolean; slideFrom?: number}> = ({name, width, x, y, frame, start, end, flip, slideFrom}) => {
+export const Art: React.FC<{name: string; width: number; x: number; y: number; frame: number; start: number; end: number; flip?: boolean; slideFrom?: number; fadeBottom?: number}> = ({name, width, x, y, frame, start, end, flip, slideFrom, fadeBottom}) => {
 	if (frame < start || frame > end || !DIMS[name]) return null;
 	const d = DIMS[name];
 	const s = spring({frame: frame - start, fps: 30, config: {damping: 11, stiffness: 160}});
 	const dx = slideFrom !== undefined ? (1 - Math.min(1, s)) * slideFrom : 0;
 	return (
 		<div style={{position: 'absolute', left: x + dx, top: y, translate: '-50% -100%', transformOrigin: '50% 100%', scale: String(slideFrom !== undefined ? 1 : s), opacity: vis(frame, start, end, 4, 8)}}>
-			<Img src={staticFile(`cast/${name}.png`)} style={{display: 'block', width, height: (width * d[1]) / d[0], transform: flip ? 'scaleX(-1)' : undefined, filter: 'drop-shadow(0 12px 16px rgba(0,0,0,.55))'}} />
+			<Img
+				src={staticFile(`cast/${name}.png`)}
+				style={{
+					display: 'block',
+					width,
+					height: (width * d[1]) / d[0],
+					transform: flip ? 'scaleX(-1)' : undefined,
+					filter: 'drop-shadow(0 12px 16px rgba(0,0,0,.55))',
+					// soft bottom-edge fade for cut-outs cropped flat at the bottom (e.g. a crowd)
+					maskImage: fadeBottom ? `linear-gradient(to bottom, black ${fadeBottom}%, transparent 100%)` : undefined,
+					WebkitMaskImage: fadeBottom ? `linear-gradient(to bottom, black ${fadeBottom}%, transparent 100%)` : undefined,
+				}}
+			/>
 		</div>
 	);
 };
