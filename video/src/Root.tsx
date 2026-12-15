@@ -12,6 +12,7 @@ import {ThomasCover} from './thomas/ThomasCover';
 import {JesusMapCover} from './covers/JesusMapCover';
 import {MosesMapCover} from './covers/MosesMapCover';
 import {LettersCover} from './covers/LettersCover';
+import {ApostlesCover} from './covers/ApostlesCover';
 import {LettersReel, DURATION_MS as LETTERS_MS} from './letters/LettersReel';
 import {ApostlesReel, DURATION_MS as APOSTLES_MS} from './apostles/ApostlesReel';
 import {ThomasReel, DURATION_MS as THOMAS_MS} from './thomas/ThomasReel';
@@ -44,6 +45,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="Cover-jesus-map" component={JesusMapCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="Cover-moses-map" component={MosesMapCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="Cover-letters" component={LettersCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+			<Composition id="Cover-apostles" component={ApostlesCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="ApostlesReel" component={ApostlesReel} durationInFrames={Math.round((APOSTLES_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="LettersReel" component={LettersReel} durationInFrames={Math.round((LETTERS_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="ThomasReel" component={ThomasReel} durationInFrames={Math.round((THOMAS_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
