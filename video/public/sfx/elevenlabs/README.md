@@ -28,3 +28,22 @@ originals (mp3); the loudness column shows how much gain each needs to sit in a 
 | ring-pulse.mp3 | 2.0 s | -33.7 LUFS | soft magical pulse (glowing rings) |
 
 Prompts that made them are in the ElevenLabs flows "calledtoserve SFX library" and "calledtoserve: Thomas reel v2". `norm/` holds peak-normalised wavs and `peaks.json` (loudest moment of each), made by `tools/sfx_norm.py`; the Thomas reel uses them.
+
+### Added for the jailer reel (Acts 16), flow "calledtoserve: Jailer reel SFX"
+
+| file | length | use for |
+|---|---|---|
+| earthquake-prison.mp3 | 5.0 s | earthquake hit, stones grinding, doors bursting (reads as a deep boom) |
+| chains-fall.mp3 | 3.0 s | shackles snapping open and clattering on stone |
+| sword-draw.mp3 | 1.5 s | short sword drawn from a scabbard |
+| hymn-hum-cell.mp3 | 8.0 s | two men singing a slow chant on "ah" in a stone room |
+| dungeon-night-bed.mp3 | 10 s | prison ambience: drips, distant chain, wind |
+| pin-drop-tick.mp3 | 0.6 s | map pins landing (pin rain) |
+| odometer-roll.mp3 | 1.2 s | year badge rolling to a new date |
+| bubble-pop.mp3 | 0.6 s | speech bubbles popping on |
+| number-stamp.mp3 | 1.0 s | number boxes and stamps slamming in |
+| torch-whoosh.mp3 | 1.5 s | torch swung, flame whoosh |
+| coin-spill.mp3 | 2.0 s | money, income, coins spilling |
+| sail-pass.mp3 | 3.0 s | sailing ship passing (sail snap, waves on hull) |
+| heartbeat-tension.mp3 | 3.0 s | three slow heartbeats before a twist |
+| water-basin.mp3 | 2.5 s | water poured into a basin, cloth wrung |
