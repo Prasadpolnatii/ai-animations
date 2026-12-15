@@ -46,3 +46,43 @@ business, so friends carried them on foot and by ship: Phoebe (Romans 16:1), Tyc
 - Swapping letters: Colossians 4:16; reading aloud: 1 Thessalonians 5:27.
 
 Imagery: NASA Blue Marble / Natural Earth (public domain). Music: "Imperial Tension to Peace".
+
+## YouTube (high-CTR package)
+
+**Title (pick one, A/B the top two):**
+1. Most of the New Testament Is Actually MAIL 📜
+2. 21 of 27 New Testament Books Are Letters… Who Delivered Them?
+3. Rome's Post Office Refused Paul's Letters. So Who Carried Them?
+4. The Bible's Secret Mail Route (Paul's Letters on a Map)
+5. Phoebe Carried Romans 1,000+ km. Here's the Route 🗺️
+
+**Description:**
+
+Most of the New Testament is somebody else's mail. 📜
+
+21 of its 27 books are letters, and 13 of them carry one name: Paul. They went to Rome, Corinth, Galatia, Ephesus,
+Philippi, Colossae and Thessalonica. But Rome's state courier service carried government post, not letters like
+these. So who delivered them?
+
+✉️ Phoebe, from Corinth's port, most likely carried Romans more than 1,000 km (Romans 16:1)
+✉️ Tychicus brought letters to Ephesus and Colossae (Colossians 4:7; Ephesians 6:21)
+✉️ Epaphroditus carried Philippians home to Philippi (Philippians 2:25)
+✉️ Paul told the churches to read them aloud and swap them (Colossians 4:16)
+
+Copied, carried and copied again, they crossed the whole Roman Empire. Two thousand years later, that mail is still
+being delivered… to you.
+
+Which of Paul's letters means the most to you? Tell me in the comments 👇
+Follow @calledtoserve for more Bible history on the map.
+
+Sources: Encyclopedia of the Bible ("Epistle"); World History Encyclopedia ("Letters & Post in the Ancient World");
+Wikipedia ("Cursus publicus"); Romans 16:1-2; Colossians 4:7-16; Ephesians 6:21-22; Philippians 2:25-30.
+Map imagery: NASA Blue Marble / Natural Earth.
+
+#Shorts #Bible #ApostlePaul
+
+**Tags:**
+bible history, new testament, apostle paul, paul's letters, epistles, letters of paul, bible facts, bible map,
+book of romans, phoebe bible, tychicus, epaphroditus, colossians 4 16, ancient mail, roman empire, cursus publicus,
+early church, church history, bible study, christian shorts, bible shorts, how the bible was written,
+new testament history, bible explained, calledtoserve
