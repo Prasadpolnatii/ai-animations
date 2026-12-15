@@ -287,6 +287,58 @@
   1170,
   1150
  ],
+ "pl_bible_glow": [
+  932,
+  684
+ ],
+ "pl_cover_letters": [
+  766,
+  1400
+ ],
+ "pl_epaphroditus": [
+  451,
+  1000
+ ],
+ "pl_house_church": [
+  1400,
+  921
+ ],
+ "pl_imperial_courier": [
+  1144,
+  933
+ ],
+ "pl_letter_open": [
+  1035,
+  825
+ ],
+ "pl_letter_sealed": [
+  803,
+  730
+ ],
+ "pl_merchant_ship": [
+  1349,
+  907
+ ],
+ "pl_paul_dictating": [
+  616,
+  1000
+ ],
+ "pl_paul_writing": [
+  949,
+  1316
+ ],
+ "pl_phoebe": [
+  349,
+  1000
+ ],
+ "pl_scribe_copying": [
+  907,
+  895
+ ],
+ "pl_tychicus": [
+  537,
+  1000
+ ],
  "roman_road": [
   1400,
   709

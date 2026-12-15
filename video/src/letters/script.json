@@ -1,0 +1,87 @@
+{
+ "title": "Most of the New Testament was mail: 21 of its 27 books are letters, and nobody's post office delivered them",
+ "sources": {
+  "21 of 27": "21 of the 27 New Testament books are epistles, Romans to Jude (Encyclopedia of the Bible / encyclopedia.com 'Epistles, New Testament'); the other six: four Gospels, Acts, Revelation",
+  "13 Paul": "13 letters carry Paul's name (Romans to Philemon); authorship of some is debated by scholars, so the script says 'carry one name'",
+  "destinations": "Romans (Rome), 1-2 Corinthians (Corinth), Galatians (churches of Galatia, Gal 1:2), Ephesians (Ephesus, Eph 1:1), Philippians (Philippi), Colossians (Colossae), 1-2 Thessalonians (Thessalonica)",
+  "cursus publicus": "Augustus's state courier service (cursus publicus) was for official business and needed an imperial permit (diploma); private letters went with slaves, friends, merchants and travellers (Wikipedia 'Cursus publicus'; World History Encyclopedia 'Letters & Post in the Ancient World')",
+  "Phoebe": "Romans 16:1-2 commends Phoebe of Cenchreae (Corinth's port); widely read as the bearer of Romans; Romans written from Corinth",
+  "distance": "Corinth to Rome about 990 km in a straight line (haversine); the real route by sea and road is longer, so 'more than a thousand kilometres'",
+  "Tychicus": "Ephesians 6:21-22, Colossians 4:7-9 (with Onesimus)",
+  "Epaphroditus": "Philippians 2:25-30: Paul sends Epaphroditus back to Philippi",
+  "swap": "Colossians 4:16: read this letter, then have it read in the church of the Laodiceans, and read the one from Laodicea; 1 Thessalonians 5:27: have this letter read to all"
+ },
+ "chatterbox": {
+  "N": {
+   "exaggeration": 0.55,
+   "cfg": 0.35
+  }
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "Most of the New Testament... is somebody else's mail.",
+   "gap": 350
+  },
+  {
+   "who": "N",
+   "text": "Twenty-one of its twenty-seven books are letters.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "And thirteen of them carry one name. Paul.",
+   "gap": 350
+  },
+  {
+   "who": "N",
+   "text": "Romans, sent to Rome. Corinthians, to Corinth. Galatians, to the churches of Galatia.",
+   "gap": 250
+  },
+  {
+   "who": "N",
+   "text": "Ephesus. Philippi. Colossae. Thessalonica.",
+   "gap": 350
+  },
+  {
+   "who": "N",
+   "text": "But Rome's courier service carried government post, not letters like these.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "So who delivered them? Friends. On foot, and by ship.",
+   "gap": 350
+  },
+  {
+   "who": "N",
+   "text": "Phoebe, from the port of Corinth, most likely carried Romans, more than a thousand kilometres.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Tychicus brought the letters to Ephesus and Colossae.",
+   "gap": 250
+  },
+  {
+   "who": "N",
+   "text": "Epaphroditus carried Philippians home to Philippi.",
+   "gap": 350
+  },
+  {
+   "who": "N",
+   "text": "And Paul told the churches to read them aloud, and swap them with each other.",
+   "gap": 350
+  },
+  {
+   "who": "N",
+   "text": "Copied, carried, and copied again, they crossed the whole empire.",
+   "gap": 400
+  },
+  {
+   "who": "N",
+   "text": "Two thousand years later, that mail is still being delivered... to you.",
+   "gap": 0
+  }
+ ]
+}

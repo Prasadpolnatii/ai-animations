@@ -219,7 +219,7 @@ export const Tag: React.FC<{text: string; x?: number; y: number; frame: number; 
 	return (
 		<div style={{position: 'absolute', left: x, top: y, translate: '-50% -50%', opacity: vis(frame, start, end, 4), display: 'flex', alignItems: 'center', gap: 14}}>
 			<div style={{width: 60 * w, height: 2, background: color, boxShadow: `0 0 6px ${color}`}} />
-			<div style={{padding: '6px 18px', border: `2px solid ${color}`, borderRadius: 4, background: 'rgba(5,10,25,.35)', fontFamily: sans, fontWeight: 800, fontSize: size, letterSpacing: size * 0.22, color, textShadow: '0 2px 6px rgba(0,0,0,.9)', boxShadow: `0 0 12px rgba(255,210,122,.35)`}}>
+			<div style={{padding: '6px 18px', border: `2px solid ${color}`, borderRadius: 4, background: 'rgba(5,10,25,.35)', fontFamily: sans, fontWeight: 800, fontSize: size, letterSpacing: size * 0.22, color, whiteSpace: 'nowrap', textShadow: '0 2px 6px rgba(0,0,0,.9)', boxShadow: `0 0 12px rgba(255,210,122,.35)`}}>
 				{text}
 			</div>
 			<div style={{width: 60 * w, height: 2, background: color, boxShadow: `0 0 6px ${color}`}} />
