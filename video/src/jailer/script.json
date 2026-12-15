@@ -1,0 +1,37 @@
+{
+ "title": "Why did a Roman jailer beg his own prisoners to save him? (Acts 16)",
+ "sources": {
+  "vision of the man of Macedonia": "SCRIPTURE: Acts 16:9-10",
+  "route Troas - Samothrace - Neapolis - Philippi": "SCRIPTURE: Acts 16:11-12; Philippi 'a Roman colony and a leading city of that district of Macedonia'",
+  "date around AD 49-50": "Second missionary journey, usually dated AD 49-52 (so the badge says c. AD 50)",
+  "Lydia": "SCRIPTURE: Acts 16:14-15, seller of purple goods from Thyatira; commonly called the first recorded convert in Europe",
+  "slave girl, owners lose income": "SCRIPTURE: Acts 16:16-19",
+  "magistrates, rods, inner prison, stocks": "SCRIPTURE: Acts 16:20-24",
+  "midnight hymns": "SCRIPTURE: Acts 16:25",
+  "earthquake, doors opened, bonds unfastened": "SCRIPTURE: Acts 16:26",
+  "jailer draws his sword": "SCRIPTURE: Acts 16:27",
+  "losing prisoners could cost his life": "CONTEXT: Acts 12:19 (Herod executed the guards after Peter's escape); Roman practice (later codified, Justinian's Digest 48.3.12) punished guards who let prisoners escape",
+  "'Do not harm yourself, for we are all here'": "SCRIPTURE: Acts 16:28",
+  "'Sirs, what must I do to be saved?'": "SCRIPTURE: Acts 16:29-30",
+  "'Believe in the Lord Jesus...'": "SCRIPTURE: Acts 16:31",
+  "washed wounds, household baptised": "SCRIPTURE: Acts 16:33-34",
+  "letter from another prison, joy": "SCRIPTURE: Philippians 1:13 (imprisonment), 4:4 'Rejoice in the Lord always'; joy/rejoice is the letter's recurring theme"
+ },
+ "chatterbox": {"N": {"exaggeration": 0.55, "cfg": 0.35}},
+ "lines": [
+  {"who": "N", "text": "Why would a Roman jailer beg two of his own prisoners to save him?", "gap": 450},
+  {"who": "N", "text": "Around the year fifty, Paul sees a vision. A man of Macedonia, calling: come over and help us.", "gap": 300},
+  {"who": "N", "text": "So he sails from Troas, across the sea, to Philippi. A proud Roman colony, in Europe.", "gap": 300},
+  {"who": "N", "text": "There, a businesswoman named Lydia believes. The first recorded convert in Europe.", "gap": 550},
+  {"who": "N", "text": "But when Paul frees a slave girl from a spirit, her owners lose their income.", "gap": 250},
+  {"who": "N", "text": "Paul and Silas are beaten with rods, and thrown into the inner prison. Feet in the stocks.", "gap": 400},
+  {"who": "N", "text": "At midnight, they are singing hymns.", "gap": 600},
+  {"who": "N", "text": "Then, an earthquake. Every door flies open. Every chain falls loose.", "gap": 300},
+  {"who": "N", "text": "The jailer wakes, sees the open doors, and draws his sword. Losing prisoners could cost him his life.", "gap": 550},
+  {"who": "N", "text": "But Paul shouts: Don't harm yourself! We are all here!", "gap": 300},
+  {"who": "N", "text": "Trembling, he falls at their feet. Sirs, what must I do to be saved?", "gap": 300},
+  {"who": "N", "text": "Believe in the Lord Jesus, and you will be saved. You, and your household.", "gap": 350},
+  {"who": "N", "text": "That night, he washed their wounds. And his whole family was baptised.", "gap": 500},
+  {"who": "N", "text": "Years later, Paul wrote this church a letter. From another prison. Its theme? Joy.", "gap": 0}
+ ]
+}
