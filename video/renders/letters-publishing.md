@@ -52,7 +52,7 @@ Imagery: NASA Blue Marble / Natural Earth (public domain). Music: "Imperial Tens
 **Title (pick one, A/B the top two):**
 1. Most of the New Testament Is Actually MAIL 📜
 2. 21 of 27 New Testament Books Are Letters… Who Delivered Them?
-3. Rome's Post Office Refused Paul's Letters. So Who Carried Them?
+3. Rome's Post Office Wasn't for Paul's Letters. So Who Carried Them?
 4. The Bible's Secret Mail Route (Paul's Letters on a Map)
 5. Phoebe Carried Romans 1,000+ km. Here's the Route 🗺️
 
