@@ -153,8 +153,9 @@ export const Watermark: React.FC<{text?: string; placement?: 'corner' | 'safe'}>
 			fontWeight: 800,
 			fontSize: placement === 'safe' ? 32 : 34,
 			letterSpacing: 0.5,
-			color: 'rgba(255,255,255,.62)',
-			textShadow: '0 2px 6px rgba(0,0,0,.6)',
+			color: 'rgba(255,255,255,.72)',
+			// a dark halo so it stays readable over bright desert and sand
+			textShadow: '0 0 6px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.65), 0 2px 4px rgba(0,0,0,.9)',
 		}}
 	>
 		{text}
