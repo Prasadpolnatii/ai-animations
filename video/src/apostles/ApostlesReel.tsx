@@ -142,7 +142,7 @@ const Spot: React.FC<{cam: GlobeCam; at: LL; frame: number; start: number; end: 
 			<div style={{position: 'absolute', left: p.x, top: p.y - 150, translate: '-50% -50%', scale: String(s)}}>
 				<Medallion id={id} name={name} size={190} dim={dim} ring={ring} />
 			</div>
-			<div style={{position: 'absolute', left: p.x + side * 120, top: p.y - 230, translate: side > 0 ? '0 0' : '-100% 0', textAlign: side > 0 ? 'left' : 'right', whiteSpace: 'nowrap', opacity: interpolate(frame - start, [4, 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
+			<div style={{position: 'absolute', left: p.x + side * 120, top: p.y - 380, translate: side > 0 ? '0 0' : '-100% 0', textAlign: side > 0 ? 'left' : 'right', whiteSpace: 'nowrap', opacity: interpolate(frame - start, [4, 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
 				<div style={{fontFamily: serif, fontWeight: 900, fontSize: 58, color: GOLD, textShadow: '0 3px 10px rgba(0,0,0,.95), 0 0 2px #000'}}>{name}</div>
 				<div style={{fontFamily: sans, fontWeight: 900, fontSize: 32, letterSpacing: 2, color: 'white', textShadow: '0 2px 8px rgba(0,0,0,.95)', margin: '2px 0 8px'}}>{line.toUpperCase()}</div>
 				<KindTag kind={kind} refText={refText} size={22} />
@@ -191,12 +191,16 @@ export const ApostlesReel: React.FC = () => {
 				JESUS CHOSE <span style={{color: GOLD, fontSize: 84}}>12</span> MEN
 			</div>
 			<RedSlam text="Only 1 died of old age" frame={frame} start={F('only')} end={hookEnd} y={270} size={84} />
-			<Ring frame={frame} start={0} dimAt={F('only', 1, 100)} end={hookEnd} people={TWELVE} mysteryIndex={3} cy={780} radius={330} />
+			<Art name="ap_twelve_group" width={980} x={540} y={1180} frame={frame} start={0} end={F('Tradition', 1, 100)} />
+			<Ring frame={frame} start={F('Tradition', 1, -150)} dimAt={F('only', 1, 100)} end={hookEnd} people={TWELVE} mysteryIndex={3} cy={780} radius={330} />
 
 			{/* JUDAS, MATTHIAS, JAMES: Jerusalem, all in scripture */}
 			<Spot cam={cam} at={P.jerusalem} frame={frame} start={F('Judas')} end={F('Matthias', 1, -100)} id="judas" name="Judas" line="Died in Jerusalem" kind="SCRIPTURE" refText="Acts 1:18" dim={0.8} ring="#666" side={-1} />
 			<Spot cam={cam} at={P.jerusalem} frame={frame} start={F('Matthias')} end={F('James', 1, -100)} id="matthias" name="Matthias" line="Replaced Judas" kind="SCRIPTURE" refText="Acts 1:26" side={-1} />
 			<Spot cam={cam} at={P.jerusalem} frame={frame} start={F('James')} end={F('rest', 1, -100)} id="james" name="James" line={frame >= F('Herod') ? 'Killed by Herod' : 'Son of Zebedee'} kind="SCRIPTURE" refText="Acts 12:2" side={-1} />
+			<Art name="ap_matthias" width={430} x={250} y={1235} frame={frame} start={F('Matthias')} end={F('James', 1, -100)} />
+			<Art name="ap_james" width={430} x={250} y={1235} frame={frame} start={F('James')} end={F('rest', 1, -100)} />
+			<Art name="ap_james_alphaeus" width={430} x={250} y={1235} frame={frame} start={F('James', 2)} end={F('trace', 1, 200)} />
 			{frame >= F('Bible.') && frame < F('rest', 1, -100) ? (
 				<div style={{position: 'absolute', left: 540, top: 1080, translate: '-50% -50%', rotate: '-6deg', scale: String(2 - spring({frame: frame - F('Bible.'), fps: 30, config: {damping: 10, stiffness: 240}})), padding: '8px 26px', border: '6px solid #7fdcff', borderRadius: 12, background: 'rgba(4,12,24,.6)', fontFamily: sans, fontWeight: 900, fontSize: 56, letterSpacing: 4, color: '#7fdcff', whiteSpace: 'nowrap'}}>IN THE BIBLE</div>
 			) : null}
@@ -248,7 +252,7 @@ export const ApostlesReel: React.FC = () => {
 								<div style={{position: 'absolute', left: p.x, top: p.y - 150 - fade * 60, translate: '-50% -50%', opacity: 1 - fade * 0.85, filter: `blur(${fade * 10}px)`}}>
 									<Medallion id="james_alphaeus" name="James Alphaeus" size={190} />
 								</div>
-								<div style={{position: 'absolute', left: p.x - 120, top: p.y - 230, translate: '-100% 0', textAlign: 'right', whiteSpace: 'nowrap'}}>
+								<div style={{position: 'absolute', left: p.x - 120, top: p.y - 380, translate: '-100% 0', textAlign: 'right', whiteSpace: 'nowrap'}}>
 									<div style={{fontFamily: serif, fontWeight: 900, fontSize: 52, color: GOLD, textShadow: '0 3px 10px rgba(0,0,0,.95)'}}>James</div>
 									<div style={{fontFamily: sans, fontWeight: 900, fontSize: 30, letterSpacing: 2, color: 'white', textShadow: '0 2px 8px rgba(0,0,0,.95)', margin: '2px 0 8px'}}>SON OF ALPHAEUS</div>
 									{frame >= F('no') ? <KindTag kind="TRADITION" refText="no trace" size={22} /> : null}
@@ -290,7 +294,7 @@ export const ApostlesReel: React.FC = () => {
 			) : null}
 			<Journey cam={cam} frame={frame} start={F('Exiled', 1, -100)} dur={Math.max(12, F('Patmos,') - F('Exiled', 1, -100))} end={finale - 4} from={P.jerusalem} to={P.patmos} id="john" name="Patmos" place="exiled here" kind="SCRIPTURE" refText="Rev 1:9" side={-1} dy={40} labelEnd={F('he', 1, 400)} />
 			<Journey cam={cam} frame={frame} start={F('he', 1, 0)} dur={Math.max(12, F('Ephesus.') - F('he'))} end={finale - 4} from={P.patmos} to={P.ephesus} id="john" name="Ephesus" place="died an old man" kind="TRADITION" side={1} dy={-60} color="#ffe9a8" />
-			<Art name="ap_john_old" width={300} x={200} y={1240} frame={frame} start={F('died', 4, -200)} end={finale} />
+			<Art name="ap_john_old" width={330} x={210} y={1245} frame={frame} start={F('died', 4, -200)} end={finale} />
 
 			{/* FINALE: twelve ordinary men; more than two billion people */}
 			{frame >= finale
@@ -309,7 +313,7 @@ export const ApostlesReel: React.FC = () => {
 						);
 				  })()
 				: null}
-			<Art name="ap_world_believers" width={760} x={540} y={1240} frame={frame} start={F('today,', 1, -100)} end={END} />
+			<Art name="ap_world_believers" width={980} x={540} y={1250} frame={frame} start={F('today,', 1, -100)} end={END} />
 
 			<Vignette />
 			<KeyCaptions chunks={captions} frame={frame} keywords={KEYWORDS} />

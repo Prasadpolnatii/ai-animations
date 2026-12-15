@@ -35,7 +35,13 @@ export const Medallion: React.FC<{id: string; name: string; size: number; dim?: 
 				filter: `grayscale(${dim}) brightness(${1 - dim * 0.55})`,
 			}}
 		>
-			{mystery ? (
+			{id === 'judas' && !art ? (
+				<svg viewBox="0 0 100 100" width="100%" height="100%" style={{position: 'absolute', inset: 0}}>
+					<rect width="100" height="100" fill="#1a1410" />
+					<path d="M50 18 C36 18 30 30 31 42 C32 52 38 58 42 60 C30 63 20 72 16 100 L84 100 C80 72 70 63 58 60 C62 58 68 52 69 42 C70 30 64 18 50 18 Z" fill="#050403" />
+					<path d="M50 14 C30 14 24 34 26 50 L20 100 L80 100 L74 50 C76 34 70 14 50 14 Z" fill="none" stroke="#3a2e22" strokeWidth="3" />
+				</svg>
+			) : mystery ? (
 				<div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: serif, fontWeight: 900, fontSize: size * 0.6, color: GOLD, textShadow: '0 0 20px rgba(255,210,122,.8)'}}>?</div>
 			) : art ? (
 				<Img src={staticFile(`cast/ap_${id}.png`)} style={{position: 'absolute', left: '50%', top: '6%', width: size * 1.15, translate: '-50% 0'}} />

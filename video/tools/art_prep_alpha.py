@@ -49,8 +49,10 @@ PROPS = ["anchor", "bible", "caesar", "calendar", "cargo_amphora", "cargo_crate"
          "th_san_thome", "th_tomb", "th_st_peters", "th_santiago", "th_roman_ship", "th_papyrus",
          # letters reel (pl_*)
          "pl_letter_sealed", "pl_letter_open", "pl_paul_writing", "pl_imperial_courier", "pl_merchant_ship",
-         "pl_house_church", "pl_scribe_copying", "pl_bible_glow"]
-SCENES: list[str] = ["cover_christmas7", "th_cover_thomas", "pl_cover_letters"]  # full scene pictures (opaque)
+         "pl_house_church", "pl_scribe_copying", "pl_bible_glow",
+         # apostles reel (ap_*): the scene cut-outs (the 12 portraits stay square, untrimmed, for the medallions)
+         "ap_john_old", "ap_twelve_group", "ap_world_believers"]
+SCENES: list[str] = ["cover_christmas7", "th_cover_thomas", "pl_cover_letters", "ap_cover"]  # full scene pictures (opaque)
 
 
 def clean_alpha(rgba: np.ndarray) -> np.ndarray:
