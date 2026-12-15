@@ -1,6 +1,6 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {Easing, interpolate, staticFile, useDelayRender} from 'remotion';
-import {geoCircle, geoDistance, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects} from 'd3-geo';
+import {geoArea, geoCircle, geoDistance, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects} from 'd3-geo';
 import {feature, mesh} from 'topojson-client';
 import type {Feature, FeatureCollection, Geometry} from 'geojson';
 import type {GeometryCollection, Topology} from 'topojson-specification';
@@ -82,6 +82,21 @@ const topo = world50 as unknown as Topology<{countries: GeometryCollection<{name
 const COUNTRIES = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, {name: string}>;
 const BORDERS = mesh(topo, topo.objects.countries, (a, b) => a !== b);
 const byName = new Map(COUNTRIES.features.map((f) => [f.properties.name, f]));
+/** Historic regions drawn by hand (approximate), usable anywhere a country name is. Rings are fixed to d3's winding. */
+const REGION_RINGS: Record<string, [number, number][]> = {
+	// Roman Macedonia around AD 50 (simplified): Albania's coast to the Nestos, Olympus to the Balkan hills
+	'Ancient Macedonia': [
+		[19.5, 41.0], [19.9, 41.6], [20.5, 42.05], [21.5, 42.3], [22.6, 42.3], [23.6, 41.85], [24.7, 41.55], [24.95, 41.1],
+		[24.85, 40.93], [24.4, 40.9], [23.9, 40.76], [23.72, 40.68], [23.85, 40.38], [23.4, 40.25], [23.15, 40.3],
+		[22.95, 40.6], [22.62, 40.45], [22.55, 40.05], [21.8, 39.85], [21.0, 40.0], [20.4, 40.35], [19.8, 40.55],
+	],
+};
+for (const [name, ring] of Object.entries(REGION_RINGS)) {
+	const closed = [...ring, ring[0]];
+	let f: Feature<Geometry, {name: string}> = {type: 'Feature', properties: {name}, geometry: {type: 'Polygon', coordinates: [closed]}};
+	if (geoArea(f) > 2 * Math.PI) f = {...f, geometry: {type: 'Polygon', coordinates: [[...closed].reverse()]}};
+	byName.set(name, f);
+}
 export const country = (name: string): Feature<Geometry, {name: string}> => {
 	const f = byName.get(name);
 	if (!f) throw new Error(`No country "${name}" in world-atlas 50m`);
