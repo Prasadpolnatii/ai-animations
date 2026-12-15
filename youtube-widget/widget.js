@@ -1,37 +1,41 @@
-// YouTube channel: live subscriber estimate with its curve, and the latest video's views, likes and comments. 8 colour themes (4 neon), changed by a tap.
+// YouTube channel: live subscriber estimate with its curve, and the latest video's views, likes and comments. 8 colour themes, changed by a tap.
 const CHANNEL = "UCTNbVngqCsgjuXpLqzameHA", API = "https://api.socialcounts.org/";   // Called to Serve, @calledtoserve_18
-const START = 0;   // MY CHOICE: the theme the widget starts with (0 Neon Cyan, 1 Neon Pink, 2 Neon Lime, 3 Neon Violet, 4 Red, 5 Dark, 6 Light, 7 Stone)
+// The channel's own picture, as YouTube serves it. If you change the channel picture, paste its new address here.
+const AVATAR = "https://yt3.googleusercontent.com/WJyp8ElwuViS9HjZFTZF0XvGHQ9qzV_DPm7wEo7hZBSC7R2-3yuItKJieN7aDOCGHIun2Vakqmg=s176-c-k-c0x00ffffff-no-rj";
+// MY CHOICE: the theme the widget starts with. 0 Obsidian, 1 Frost, 2 Neon Cyan, 3 Neon Pink, 4 Neon Lime, 5 Neon Violet, 6 Red, 7 Stone. The palette button cycles them.
+const START = 0;
 const M = Modifier, { Normal, Medium, SemiBold } = FontWeight, middle = Alignment.CenterVertically, gap = Arrangement.spacedBy;
-const P = (d, n) => ColorProvider(d, n);
-// Neon: a near-black ground, a tinted box, one glowing accent that also draws the outline.
-const neon = (name, ground, box, ink, soft, accent, track) => ({ name, ground: P(ground, ground), ink: P(ink, ink), soft: P(soft, soft), muted: P(soft, soft), box: P(box, box), accent: P(accent, accent), onAccent: P(ground, ground), track: P(track, track), edge: P(accent, accent) });
+const P = (d, n) => ColorProvider(d, n), same = c => P(c, c);
+const RIM = P(Color(0x14000000), Color(0x33FFFFFF));   // the glass edge: a faint line, dark by day, light by night
+// Glass, after the dark and light glass of the Gemini design: grey glass, a pink accent, a green live dot, a faint rim.
+const OBSIDIAN = { ground: "#1C1C1E", box: "#2C2C2E", ink: "#F5F5F7", soft: "#A1A1A6", accent: "#FF6482", live: "#30D158", track: "#3A3A3C" };
+const glass = (name, day) => { const n = OBSIDIAN, two = k => P(day[k], n[k]);
+  return { name, ground: two("ground"), box: two("box"), ink: two("ink"), soft: two("soft"), muted: two("soft"), accent: two("accent"), onAccent: two("ground"), live: two("live"), track: two("track"), key: two("track"), rim: RIM }; };
+// Neon: a near-black ground, a tinted box, one glowing accent that also draws the outlines.
+const neon = (name, ground, box, ink, soft, accent, track) => ({ name, neon: true, ground: same(ground), ink: same(ink), soft: same(soft), muted: same(soft), box: same(box), accent: same(accent), onAccent: same(ground), live: same(accent), track: same(track), key: same(track), rim: same(accent) });
 const THEMES = [
+  glass("Obsidian", OBSIDIAN),
+  glass("Frost", { ground: "#F2F2F7", box: "#DEDEE5", ink: "#1D1D1F", soft: "#55555A", accent: "#B00033", live: "#1E7A34", track: "#C7C7CC" }),
   neon("Neon Cyan", "#060B18", "#142845", "#EAFBFF", "#A7BFDA", "#22E5FF", "#1E3350"),
   neon("Neon Pink", "#12061A", "#30164A", "#FFEAF8", "#D9B3D2", "#FF4FD0", "#43205E"),
   neon("Neon Lime", "#07140A", "#143320", "#F0FFE8", "#B2D1A9", "#B6FF2E", "#1E4126"),
   neon("Neon Violet", "#0C0820", "#231A56", "#F0EAFF", "#BDB3E3", "#B890FF", "#34276B"),
-  { name: "Red", ground: P("#CC0000", "#6B0A0A"), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#FFE6E6", "#F3D2D2"), muted: P("#FFE6E6", "#F3D2D2"), box: P("#A30000", "#4A0707"), accent: P("#FFFFFF", "#FFFFFF"), onAccent: P("#CC0000", "#6B0A0A"), track: P("#E25555", "#8E2A2A") },
-  { name: "Dark", ground: P("#0F0F0F", "#0F0F0F"), ink: P("#F1F1F1", "#F1F1F1"), soft: P("#AAAAAA", "#AAAAAA"), muted: P("#9A9A9A", "#9A9A9A"), box: P("#272727", "#272727"), accent: P("#FF4E45", "#FF4E45"), onAccent: P("#0F0F0F", "#0F0F0F"), track: P("#3F3F3F", "#3F3F3F") },
-  { name: "Light", ground: P("#FFFFFF", "#181818"), ink: P("#0F0F0F", "#F1F1F1"), soft: P("#5F5F5F", "#AAAAAA"), muted: P("#5F5F5F", "#9A9A9A"), box: P("#EBEBEB", "#2A2A2A"), accent: P("#CC0000", "#FF4E45"), onAccent: P("#FFFFFF", "#181818"), track: P("#D6D6D6", "#3A3A3A") },
-  { name: "Stone", ground: P("#EEEFEA", "#252722"), ink: P("#171815", "#F3F4F0"), soft: P("#585955", "#BBBCB8"), muted: P("#6B6C68", "#A3A4A0"), box: P("#FFFFFF", "#393A36"), accent: P("#0B6B4B", "#8FE0BC"), onAccent: P("#EEEFEA", "#252722"), track: P("#C9CAC6", "#484A45") },
+  { name: "Red", ground: P("#CC0000", "#6B0A0A"), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#FFE6E6", "#F3D2D2"), muted: P("#FFE6E6", "#F3D2D2"), box: P("#A30000", "#4A0707"), accent: P("#FFFFFF", "#FFFFFF"), onAccent: P("#CC0000", "#6B0A0A"), live: P("#FFFFFF", "#FFFFFF"), track: P("#E25555", "#8E2A2A") },
+  { name: "Stone", ground: P("#EEEFEA", "#252722"), ink: P("#171815", "#F3F4F0"), soft: P("#585955", "#BBBCB8"), muted: P("#6B6C68", "#A3A4A0"), box: P("#FFFFFF", "#393A36"), accent: P("#0B6B4B", "#8FE0BC"), onAccent: P("#EEEFEA", "#252722"), live: P("#0B6B4B", "#8FE0BC"), track: P("#C9CAC6", "#484A45") },
 ];
 
 // SYSTEM
 const edge = ctx => (ctx.width < 150 || ctx.height < 130 ? 16 : 20);
 const say = (text, size, weight, color, m = M, more) => Text(String(text), m, { fontSize: size, fontWeight: weight, color, letterSpacing: 0, maxLines: 1, overflow: TextOverflow.Ellipsis, ...(more?.maxLines > 1 && size < 20 ? { lineHeight: size * 1.3 } : {}), ...more });
-const label = (K, text, icon, m = M) => Row(m, { verticalAlignment: Alignment.CenterVertically, horizontalArrangement: Arrangement.spacedBy(6) }, icon ? Icon(icon, M.size(20), { tint: K.edge ? K.accent : K.ink }) : null, say(text, 15, FontWeight.Normal, K.soft, M.weight(1, false)));
+const label = (K, text, m = M) => say(text, 15, FontWeight.Normal, K.soft, m);   // the channel's name; its picture stands beside the count
 const heroSize = (value, room, most = 34) => [48, 34, 28].find(s => s <= most && [...String(value)].reduce((w, c) => w + (/[a-z .,:]/.test(c) ? 0.52 : c > '⹿' ? 1 : 0.6), 0) * s <= room * 0.92) ?? 20;
 const hero = (K, value, room, m = M, most = 34) => say(value, heroSize(value, room, most), FontWeight.Bold, K.ink, m, { maxLines: 2 });
 const disc = (icon, says, onClick, fill, ink, m = M, size = 40, enabled = true) => FilledIconButton(m.size(size), { onClick, enabled, colors: IconButtonDefaults.filledIconButtonColors({ containerColor: fill, contentColor: ink }) }, Icon(icon, M.size(20), { bold: true, contentDescription: says }));
-// The play mark. Neon themes draw it as a glowing tube (halo, two soft rings, a bright ring and triangle); the others as a filled disc.
-const play = (K, s) => Canvas(M.size(s), { viewport: [48, 48] }, d => {
-  if (K.edge) {
-    d.drawCircle({ color: K.accent, radius: 23, center: Offset(24, 24), alpha: 0.14 });
-    d.drawCircle({ color: K.accent, radius: 21, center: Offset(24, 24), alpha: 0.3, style: Stroke({ width: 5 }) });
-    d.drawCircle({ color: K.accent, radius: 20, center: Offset(24, 24), style: Stroke({ width: 2.5 }) });
-    d.drawPath({ path: Path("M20 16L33 24L20 32Z"), color: K.accent });
-  } else { d.drawCircle({ color: K.accent, radius: 24, center: Offset(24, 24) }); d.drawPath({ path: Path("M19 14.5L35 24L19 33.5Z"), color: K.onAccent }); }
-});
+// The channel's logo: its own picture in a circle. Neon themes ring it in the glowing accent, glass in a faint rim.
+const avatar = (K, s) => Box(M.size(s).clip(CircleShape).background(K.box).border(K.neon ? 2 : 1, K.rim ?? K.track, CircleShape),
+  Image(AVATAR, M.size(s), { contentScale: ContentScale.Crop, contentDescription: s >= 32 ? "Channel picture" : null }));
+// The live mark: a dot in the live colour before its words, a muted one when the count is old.
+const dot = c => Box(M.size(8).clip(CircleShape).background(c));
 
 // DATES
 const DAY = 86400000;
@@ -92,35 +96,35 @@ widget = {
   },
   render(ctx) {
     const s = ctx.state, E = edge(ctx), W = ctx.width, H = ctx.height, f = ctx.size, L = ctx.locale, small = f === "small", flat = H < 190 && W >= 250;
-    const skin = (s.skin ?? START) % THEMES.length, K = THEMES[skin], nextName = THEMES[(skin + 1) % THEMES.length].name, glyph = K.edge ? K.accent : K.ink;
+    const skin = (s.skin ?? START) % THEMES.length, K = THEMES[skin], nextName = THEMES[(skin + 1) % THEMES.length].name, glyph = K.neon ? K.accent : K.ink;
     const has = s.count >= 0 && s.count !== null, v = s.latest, url = v ? "https://www.youtube.com/watch?v=" + v.id : null, title = s.channel || "Called to Serve";
     const today = dayOf(ctx.now, ctx.timeZone), todays = s.history.filter(p => dayOf(p[0], ctx.timeZone) === today);
     const gain = todays.length > 1 ? todays[todays.length - 1][1] - todays[0][1] : null;
-    const gainText = gain == null ? "Live estimate" : (gain >= 0 ? "+" : "−") + short(Math.abs(gain), L) + " today";
+    const gainText = gain == null ? "Live" : (gain >= 0 ? "+" : "−") + short(Math.abs(gain), L) + " today";
     const stale = s.seen && ctx.now - s.seen > 2 * 5 * 60000 * 6 ? ago(s.seen, ctx.now, L) : null;
     const curveOk = s.history.length >= 3;
     const root = x => Surface({ color: K.ground, contentColor: K.ink }, x);
     const slim = W - 2 * E < 150, ds = slim ? 32 : 36;
-    const keyFill = K.edge ? K.track : K.box;   // neon buttons use the lighter track tone so they stand off the near-black ground
+    const keyFill = K.key ?? K.box;   // glass and neon buttons use the lighter track tone so they stand off the dark ground
     const refresh = disc("arrowClockwise", "Refresh", action("refresh"), keyFill, glyph, M, ds);
     const swatch = (size = ds) => disc("palette", K.name + " colours, change to " + nextName, action("theme"), keyFill, glyph, M, size);
     const tight = W - 2 * E - 2 * ds - 16 < 180, markTop = false, roomy = f === "tall" && slim && W - 2 * E >= 136;   // a roomy tall cell keeps the colour button up top and the mark beside the hero
     const top = markTop ? Column(M.fillMaxWidth(), { verticalArrangement: gap(8) },
-        Row(M.fillMaxWidth(), { verticalAlignment: middle, horizontalArrangement: gap(8) }, play(K, 56), Spacer(M.weight(1)), swatch(), refresh),
+        Row(M.fillMaxWidth(), { verticalAlignment: middle, horizontalArrangement: gap(8) }, avatar(K, 56), Spacer(M.weight(1)), swatch(), refresh),
         say(title, 15, Normal, K.soft, M, { maxLines: 2 }))
       : Row(M.fillMaxWidth(), { verticalAlignment: middle, horizontalArrangement: gap(8) },
-      slim || tight ? say(title, 13, Normal, K.soft, M.weight(1), { maxLines: 2 }) : label(K, title, "users", M.weight(1)), slim && !roomy ? null : swatch(), refresh);
+      slim || tight ? say(title, 13, Normal, K.soft, M.weight(1), { maxLines: 2 }) : label(K, title, M.weight(1)), slim && !roomy ? null : swatch(), refresh);
     const big = (room, most = 34) => has ? hero(K, short(s.count, L), room, M, most) : say(ctx.loadError || s.failed ? "No count now" : "Counting…", 20, SemiBold, K.ink, M, { maxLines: 2 });
     const headline = (room, mark, most = 34) => markTop ? big(room, most) : slim && !small && !roomy ? Row(M.fillMaxWidth(), { verticalAlignment: middle, horizontalArrangement: gap(8) }, Box(M.weight(1), big(room - 40, most)), swatch())
-      : has && room - mark - 12 >= 70 ? Row(M.fillMaxWidth(), { verticalAlignment: middle, horizontalArrangement: gap(12) }, Box(M.weight(1), big(room - mark - 12, most)), play(K, mark)) : big(room, most);
+      : has && room - mark - 12 >= 70 ? Row(M.fillMaxWidth(), { verticalAlignment: middle, horizontalArrangement: gap(12) }, Box(M.weight(1), big(room - mark - 12, most)), avatar(K, mark)) : big(room, most);
     const noun = room => say(has && room >= 230 && s.count >= 10000 ? full(s.count, L) + " subscribers" : "subscribers", 15, Normal, K.soft, M, { fontFeatureSettings: "tnum" });
-    const lift = (m = M) => say(stale || gainText, 15, Medium, stale ? K.muted : K.accent, m);
+    const lift = (m = M) => Row(m, { horizontalArrangement: gap(6), verticalAlignment: middle }, dot(stale ? K.muted : K.live), say(stale || gainText, 15, Medium, stale ? K.muted : K.accent));
     const facts = room => !has ? null
       : room >= 260 ? Row({ horizontalArrangement: gap(8), verticalAlignment: middle }, noun(room - 120), lift())
       : Column({ verticalArrangement: gap(4) }, noun(room), lift());
     // The curve. Neon themes lay a wide soft copy of the line under the sharp one, so it glows like a tube.
     const trace = (m, o) => Chart(m, { type: "line", data: s.history.map(p => p[1]), color: K.accent, xAxis: false, yAxis: false, smooth: true, ...o });
-    const curve = m => K.edge
+    const curve = m => K.neon
       ? Box(m, trace(M.fillMaxSize().alpha(0.22), { lineWidth: 9, mark: { at: -1, dot: 22 } }), trace(M.fillMaxSize(), { lineWidth: 2.5, fill: { from: 0.18, to: 0 }, mark: { at: -1, dot: 10 } }))
       : trace(m, { lineWidth: 2.5, fill: { from: 0.3, to: 0 }, mark: { at: -1, dot: 10 } });
     // The latest video: real title, then views, likes, comments.
@@ -133,7 +137,7 @@ widget = {
       : Column({ verticalArrangement: gap(4) }, stat("eye", v.views, "views", size, false), stat("chat", v.comments, "comments", size, false));
     const statsH = (size, room) => !v ? 0 : room >= 150 ? size * 1.4 : size * 2.8 + 4;
     const need = (t, size, room) => Math.ceil([...t].length * 0.57 * size / (room * 0.94)) + 1;   // lines a title needs, with a spare one for wrapping
-    const head = (size, room) => say(v && v.at && room >= 150 ? "Latest · " + ago(v.at, ctx.now, L) : room >= 100 ? "Latest video" : "Latest", size, Normal, K.soft);
+    const head = (size, room) => say(v && v.at && room >= 150 ? "Latest · " + ago(v.at, ctx.now, L) : room >= 100 ? "Latest video" : "Latest", size, Medium, K.accent);
     // Tiles: a value large, its word under it.
     const ALL = v ? [[v.views, "views"], [v.likes, "likes"], [v.comments, "comments"]] : [], PAIR = [ALL[0], ALL[2]];
     const STEP = { 28: 20, 20: 17, 17: 15, 15: 13, 13: 13 };
@@ -142,8 +146,8 @@ widget = {
     const tileH = vs => (vs * 1.2 + 4 + STEP[vs] * 1.2) * Math.min(ctx.fontScale, 1.3);
     const rowOf = (list, room) => { const vs = fitSize((room - 12 * (list.length - 1)) / list.length); if ((room - 12 * (list.length - 1)) / list.length < 80) return null; return Row(M.fillMaxWidth(), { horizontalArrangement: gap(12) }, list.map(t => Box(M.weight(1), tile(t, vs)))); };
     const stackOf = (list, vs) => Column({ verticalArrangement: gap(10) }, list.map(t => tile(t, vs)));
-    // The video card: a box, with a neon outline on the neon themes.
-    const shell = m => { const b = m.clip(RoundedCornerShape(16)).background(K.box); return K.edge ? b.border(1.5, K.edge, RoundedCornerShape(16)) : b; };
+    // The video card: a box with a rim, faint on glass, glowing on neon.
+    const shell = m => { const b = m.clip(RoundedCornerShape(16)).background(K.box); return K.rim ? b.border(K.neon ? 1.5 : 1, K.rim, RoundedCornerShape(16)) : b; };
     // block: a node for the numbers; grow: the card takes the slack.
     const card = (m, room, most, block, size = room < 120 ? 13 : 15, tight = false, grow = true) => { const n = v ? need(v.title, size, room) : 1, named = v && n <= most;
       return Column(shell(m).clickable(openUrl(url)).padding({ horizontal: 14, vertical: tight ? 8 : 12 }), { verticalArrangement: gap(tight ? 4 : 6) },
@@ -174,7 +178,7 @@ widget = {
     const cblkH = !cblk ? statsH(15, cr) : cr >= 230 ? tileH(fitSize((cr - 24) / 3)) : 2 * tileH(cvs) + 10;
     if (curveOk && H - 2 * E - headH - cardTop - cblkH - 76 >= 0) {   // the curve needs about 52 dp above the card, else the tiles card below takes the room
       const blk = cblk, blkH = cblkH;
-      const most = Math.min(3, lines(H - 2 * E - headH - cardTop - blkH - 100, 15));
+      const most = Math.min(4, lines(H - 2 * E - headH - cardTop - blkH - 76, 15));   // the video's title gets up to 4 lines; the curve keeps 52 dp or more
       return root(Column(M.fillMaxSize().padding(E), top, Spacer(M.height(4)), headline(room, mark), facts(room),
         curve(M.weight(1).fillMaxWidth().padding({ vertical: 12 })), card(M.fillMaxWidth(), cr, most, blk, 15, false, false)));
     }
