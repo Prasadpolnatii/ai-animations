@@ -1,0 +1,33 @@
+{
+ "title": "Lost in the Bible, part 1: Where did the Ark of the Covenant go?",
+ "sources": {
+  "Ark contents and look": "SCRIPTURE: Exodus 25:10-22 (acacia wood overlaid with gold, cherubim, about 1.1 x 0.7 x 0.7 m); Hebrews 9:4 (tablets, manna jar, Aaron's staff)",
+  "idol fell on its face": "SCRIPTURE: 1 Samuel 5:1-4 (Dagon fell face down before the Ark, twice, in Ashdod)",
+  "one man touched it and died": "SCRIPTURE: 2 Samuel 6:6-7 (Uzzah)",
+  "last time the Bible places the Ark": "SCRIPTURE: 2 Chronicles 35:3 (Josiah: 'Put the holy ark in the house'). Jeremiah 3:16 mentions it only in prophecy",
+  "Babylon burned the temple, c. 586 BC": "SCRIPTURE: 2 Kings 25:8-9",
+  "the list of treasures has no Ark": "SCRIPTURE: 2 Kings 25:13-17 (pillars, stands, the sea, pots, shovels, basins); Ezra 1:7-11 (returned vessels) - no Ark in either list",
+  "theory 1 Babylon": "TRADITION: Talmud Yoma 53b, Rabbi Eliezer: 'The Ark went into exile to Babylonia'",
+  "theory 2 under the temple": "TRADITION: Talmud Yoma 52b-53b (Josiah hid it in a chamber beneath the Holy of Holies)",
+  "theory 3 Mount Nebo": "2 MACCABEES 2:4-8 (in Catholic and Orthodox Bibles, not Protestant; the USCCB note calls it a legendary account): Jeremiah hid the tent, the ark and the altar of incense in a cave on the mountain Moses climbed (Nebo); those following could not find the way",
+  "theory 4 Aksum": "TRADITION: Ethiopian Orthodox Church, Church of Our Lady Mary of Zion, Aksum (Chapel of the Tablet); only one guardian monk, appointed for life, may see it; never verified (Smithsonian 'Keepers of the Lost Ark'; Live Science)",
+  "ark seen in heaven": "SCRIPTURE: Revelation 11:19 'God's temple in heaven was opened, and the ark of his covenant was seen within his temple'"
+ },
+ "chatterbox": {"N": {"exaggeration": 0.55, "cfg": 0.35}},
+ "lines": [
+  {"who": "N", "text": "The most powerful object in the Bible vanished. And the Bible never says where it went.", "gap": 450},
+  {"who": "N", "text": "The Ark of the Covenant. Gold, with the stone tablets of the law inside.", "gap": 300},
+  {"who": "N", "text": "When enemies captured it, their idol fell on its face. Twice.", "gap": 300},
+  {"who": "N", "text": "One man touched it, and died on the spot.", "gap": 550},
+  {"who": "N", "text": "Then, around five eighty-six B.C., Babylon burned the temple in Jerusalem.", "gap": 250},
+  {"who": "N", "text": "The Bible lists every treasure they carried away. The Ark is not on the list.", "gap": 550},
+  {"who": "N", "text": "So where did it go? There are four theories.", "gap": 300},
+  {"who": "N", "text": "One. Babylon took it anyway.", "gap": 250},
+  {"who": "N", "text": "Two. King Josiah hid it deep under the temple. If so, it could still be there today.", "gap": 300},
+  {"who": "N", "text": "Three. The prophet Jeremiah sealed it in a cave on Mount Nebo, and nobody could find the path again.", "gap": 450},
+  {"who": "N", "text": "And four, the strangest. A church in Ethiopia says it has the Ark right now. And only one man alive is allowed to see it.", "gap": 450},
+  {"who": "N", "text": "Which one do you believe? One, two, three, or four?", "gap": 600},
+  {"who": "N", "text": "But the Bible has one last surprise. In its final book, John looks into heaven, and sees the Ark of his covenant.", "gap": 500},
+  {"who": "N", "text": "Next time: the Garden of Eden. The Bible gives directions. Follow, so you don't miss it.", "gap": 0}
+ ]
+}
