@@ -14,9 +14,11 @@ import {MosesMapCover} from './covers/MosesMapCover';
 import {LettersCover} from './covers/LettersCover';
 import {ApostlesCover} from './covers/ApostlesCover';
 import {JailerCover} from './covers/JailerCover';
+import {ArkCover} from './covers/ArkCover';
 import {LettersReel, DURATION_MS as LETTERS_MS} from './letters/LettersReel';
 import {ApostlesReel, DURATION_MS as APOSTLES_MS} from './apostles/ApostlesReel';
 import {JailerReel, DURATION_MS as JAILER_MS} from './jailer/JailerReel';
+import {ArkReel, DURATION_MS as ARK_MS} from './ark/ArkReel';
 import {ThomasReel, DURATION_MS as THOMAS_MS} from './thomas/ThomasReel';
 import {CastSheet} from './CastSheet';
 import {Cover} from './Cover';
@@ -49,8 +51,10 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="Cover-letters" component={LettersCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="Cover-apostles" component={ApostlesCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="Cover-jailer" component={JailerCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+			<Composition id="Cover-ark" component={ArkCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="ApostlesReel" component={ApostlesReel} durationInFrames={Math.round((APOSTLES_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="JailerReel" component={JailerReel} durationInFrames={Math.round((JAILER_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
+			<Composition id="ArkReel" component={ArkReel} durationInFrames={Math.round((ARK_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="LettersReel" component={LettersReel} durationInFrames={Math.round((LETTERS_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="ThomasReel" component={ThomasReel} durationInFrames={Math.round((THOMAS_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="ChristmasJan7Reel" component={ChristmasReel} durationInFrames={Math.round((CHRISTMAS7_MS / 1000) * 30)} fps={30} width={1080} height={1920} />

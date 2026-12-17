@@ -206,5 +206,45 @@
   "peak_ms": 212,
   "dur_ms": 2480,
   "gain_db": 12.3
+ },
+ "temple-fire": {
+  "peak_ms": 1250,
+  "dur_ms": 4000,
+  "gain_db": 0.3
+ },
+ "idol-topple": {
+  "peak_ms": 1108,
+  "dur_ms": 2480,
+  "gain_db": 15.1
+ },
+ "holy-flash": {
+  "peak_ms": 59,
+  "dur_ms": 2000,
+  "gain_db": 5.4
+ },
+ "boulder-seal": {
+  "peak_ms": 476,
+  "dur_ms": 3000,
+  "gain_db": -4.3
+ },
+ "heaven-doors": {
+  "peak_ms": 1668,
+  "dur_ms": 5000,
+  "gain_db": 0.4
+ },
+ "tunnel-steps": {
+  "peak_ms": 312,
+  "dur_ms": 3000,
+  "gain_db": 2.7
+ },
+ "iron-gate-lock": {
+  "peak_ms": 344,
+  "dur_ms": 3000,
+  "gain_db": -4.6
+ },
+ "mystery-drone": {
+  "peak_ms": 1694,
+  "dur_ms": 6000,
+  "gain_db": 7.0
  }
 }
