@@ -1,0 +1,30 @@
+{
+ "title": "Eden A (reference style): The Bible gives directions to Eden. Where do they lead?",
+ "style": "REFERENCE_HEZEKIAH.md: one question, one exact answer, real photos, no music, 1 s black silent beat, VO +12% speed",
+ "sources": {
+  "river out of Eden, four heads": "SCRIPTURE: Genesis 2:10",
+  "Tigris and Euphrates": "SCRIPTURE: Genesis 2:14 (Hiddekel = Tigris)",
+  "Pishon, land of Havilah, gold": "SCRIPTURE: Genesis 2:11-12",
+  "Gihon": "SCRIPTURE: Genesis 2:13",
+  "dry river under Arabian sand seen from space": "THEORY: Farouk El-Baz (Boston University), satellite images and 1994 Space Shuttle radar, the 'Kuwait River' (Wadi al-Rummah / Wadi al-Batin, about 600 miles NE across Arabia to the Gulf); James Sauer linked it to the Pishon (Biblical Archaeology Review 1996; Christianity Today 7 Oct 1996)",
+  "starts in the Hijaz mountains": "Wadi al-Rummah begins in the Hijaz Mountains near Medina (Wikipedia: Wadi al-Rummah)",
+  "Cradle of Gold": "Mahd adh-Dhahab ('Cradle of Gold'), Hijaz, Medina Province, worked c. 950 BC and later (USGS reports; Wikipedia). Not claimed to be at the exact head of the wadi, only in the same mountains",
+  "Eden at the head of the Gulf, now under water": "THEORY: Juris Zarins (Smithsonian 1987; National Geographic); critics note Genesis has the rivers flowing OUT of Eden",
+  "photos": "NASA ISS067-E-169929 (Al-Qurnah, Tigris-Euphrates confluence), ISS059-E-113878 (Shatt al-Arab, Karun), ISS059-E-34555 (Kuwait): public domain. Wadi al-Rummah photos: Slayym, CC BY-SA 4.0; Abdulrahman S alharbi, CC BY-SA 4.0. Pishon map: Gurdjieff, CC BY-SA 4.0"
+ },
+ "chatterbox": {"N": {"exaggeration": 0.55, "cfg": 0.35}},
+ "lines": [
+  {"who": "N", "text": "The Bible gives directions to the Garden of Eden.", "gap": 350},
+  {"who": "N", "text": "A river flowed out of Eden, and split into four.", "gap": 350},
+  {"who": "N", "text": "Two still flow today. The Tigris, and the Euphrates.", "gap": 350},
+  {"who": "N", "text": "The other two vanished.", "gap": 350},
+  {"who": "N", "text": "So where is the lost river, the Pishon?", "gap": 350},
+  {"who": "N", "text": "From space, satellites found a dry river, buried under the sands of Arabia.", "gap": 350},
+  {"who": "N", "text": "Hundreds of kilometres long, running to the Gulf.", "gap": 350},
+  {"who": "N", "text": "Genesis says the Pishon flowed through a land of gold.", "gap": 350},
+  {"who": "N", "text": "And in the mountains where this dead river begins, there is an ancient gold mine.", "gap": 350},
+  {"who": "N", "text": "Its name?", "gap": 1000},
+  {"who": "N", "text": "The Cradle of Gold.", "gap": 350},
+  {"who": "N", "text": "If the four rivers met, Eden lay here, at the head of the Persian Gulf. Where the sea now covers the land.", "gap": 0}
+ ]
+}
