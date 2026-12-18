@@ -36,9 +36,7 @@ export const EdenBCover: React.FC = () => (
 				rotate: '-2deg',
 			}}
 		>
-			where was
-			<br />
-			it?
+			where was it?
 		</div>
 		<div style={{position: 'absolute', top: 630, left: '50%', translate: '-50% 0', padding: '10px 30px', borderRadius: 999, border: '4px solid #e8b94a', background: 'rgba(24,16,6,.85)', fontFamily: sans, fontWeight: 800, fontSize: 42, color: '#f6d27a', whiteSpace: 'nowrap'}}>
 			4 theories · Lost in the Bible #2
