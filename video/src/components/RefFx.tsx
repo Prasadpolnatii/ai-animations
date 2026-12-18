@@ -18,12 +18,13 @@ const vis = (frame: number, start: number, end: number, fin = 6, fout = 8) =>
  * Persistent date badge, top centre, that rolls like an odometer when the value changes.
  * steps: [frame, text] in time order; the badge appears at the first step and leaves at `end`.
  */
-export const YearBadge: React.FC<{steps: [number, string][]; frame: number; end: number; y?: number; color?: string}> = ({
+export const YearBadge: React.FC<{steps: [number, string][]; frame: number; end: number; y?: number; color?: string; /** pin to the right edge (px from it) instead of centring */ right?: number}> = ({
 	steps,
 	frame,
 	end,
 	y = 200,
 	color = '#ffd27a',
+	right,
 }) => {
 	if (!steps.length || frame < steps[0][0] || frame > end) return null;
 	let i = 0;
@@ -39,7 +40,7 @@ export const YearBadge: React.FC<{steps: [number, string][]; frame: number; end:
 		</div>
 	);
 	return (
-		<div style={{position: 'absolute', left: W / 2, top: y, translate: '-50% 0', scale: String(s), opacity: o}}>
+		<div style={{position: 'absolute', ...(right !== undefined ? {right, transformOrigin: '100% 50%'} : {left: W / 2, translate: '-50% 0'}), top: y, scale: String(s), opacity: o}}>
 			<div
 				style={{
 					position: 'relative',
@@ -258,15 +259,15 @@ export const GroundLabel: React.FC<{cam: GlobeCam; at: LL; text: string; frame: 
 };
 
 /** Black slab with a big white number/word, stamps in (reference: "470 MILLION"). */
-export const NumberBox: React.FC<{text: string; sub?: string; x: number; y: number; frame: number; start: number; end: number; rot?: number}> = ({text, sub, x, y, frame, start, end, rot = -3}) => {
+export const NumberBox: React.FC<{text: string; sub?: string; x: number; y: number; frame: number; start: number; end: number; rot?: number; size?: number}> = ({text, sub, x, y, frame, start, end, rot = -3, size = 84}) => {
 	if (frame < start || frame > end) return null;
 	const s = interpolate(frame, [start, start + 4, start + 8], [1.8, 0.94, 1], {...K, easing: Easing.out(Easing.quad)});
 	const o = vis(frame, start, end, 2, 8);
 	return (
 		<div style={{position: 'absolute', left: x, top: y, translate: '-50% -50%', rotate: `${rot}deg`, scale: String(s), opacity: o}}>
 			<div style={{background: '#0a0a0c', padding: '14px 34px 18px', borderRadius: 10, boxShadow: '0 14px 0 rgba(0,0,0,.35)', textAlign: 'center'}}>
-				<div style={{fontFamily: sans, fontWeight: 900, fontSize: 84, color: 'white', lineHeight: 1, whiteSpace: 'nowrap'}}>{text}</div>
-				{sub ? <div style={{fontFamily: sans, fontWeight: 800, fontSize: 32, color: '#ffd27a', marginTop: 8, letterSpacing: 3}}>{sub}</div> : null}
+				<div style={{fontFamily: sans, fontWeight: 900, fontSize: size, color: 'white', lineHeight: 1, whiteSpace: 'nowrap'}}>{text}</div>
+				{sub ? <div style={{fontFamily: sans, fontWeight: 800, fontSize: Math.round(size * 0.38), color: '#ffd27a', marginTop: 8, letterSpacing: 3}}>{sub}</div> : null}
 			</div>
 		</div>
 	);

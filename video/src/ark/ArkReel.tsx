@@ -1,7 +1,7 @@
 import React from 'react';
 import {Audio} from '@remotion/media';
-import {AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
-import {aim, GlobeBorders, GlobeCam, GlobeCountry3D, GlobeMove, GlobeSurface, globeAt, globePoint} from '../components/Globe';
+import {AbsoluteFill, Easing, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
+import {aim, GlobeBorders, GlobeCam, GlobeCountry3D, GlobeSurface, globePoint} from '../components/Globe';
 import {KeyCaptions} from '../components/Explainer';
 import {Watermark} from '../components/Text';
 import {Arrow3D, ChapterBadge, GroundLabel, NumberBox, OneWord, quake, TiltShift, YearBadge} from '../components/RefFx';
@@ -39,24 +39,47 @@ const P = {
 };
 
 // ---------- camera: one continuous move ----------
-const WIDE = aim([38.4, 24.5], 1250, 8, 900);
-const START = aim(P.jerusalem, 2200, 18, 960);
-const MOVES: GlobeMove[] = [
-	{t0: 0, t1: at('The', 4), ...aim(P.jerusalem, 3200, 22, 980)}, // hook: slow push, grey
-	{t0: at('The', 4), t1: at('When'), ...aim(P.jerusalem, 5200, 24, 1000)},
-	{t0: at('When') - 100, t1: at('idol'), ...aim(P.ashdod, 9500, 28, 600)}, // Ashdod: the idol falls
-	{t0: at('One') - 200, t1: at('touched'), ...aim([35.0, 31.8], 9500, 28, 560)}, // the road to Jerusalem
-	{t0: at('Then') - 100, t1: at('Babylon'), ...aim([40.2, 32.4], 1700, 14, 960)}, // Babylon → Jerusalem
-	{t0: at('lists') - 200, t1: at('list.'), ...aim([40.2, 32.4], 1900, 14, 960)},
-	{t0: at('So') - 200, t1: at('theories.'), ...WIDE}, // all four places
-	{t0: at('One', 2) - 150, t1: at('anyway.'), ...aim([40.0, 32.6], 1800, 14, 960)}, // 1 Babylon
-	{t0: at('Two') - 150, t1: at('hid'), ...aim(P.jerusalem, 13000, 32, 520)}, // 2 under the temple
-	{t0: at('Three') - 150, t1: at('Jeremiah') + 300, ...aim([35.5, 31.78], 14000, 32, 540)}, // 3 Mount Nebo
-	{t0: at('And', 4) - 100, t1: at('church') - 100, ...aim([37.3, 23.5], 1250, 10, 940)}, // 4 down to Ethiopia
-	{t0: at('church') - 100, t1: at('now'), ...aim(P.aksum, 7000, 26, 520)},
+// Each shot is "this place, at this zoom and tilt, at this screen height" (what aim() takes). Moves blend those
+// four numbers (place along the straight lon/lat line, zoom on a log scale) and rebuild the camera with aim() every
+// frame, so the place being flown to stays on its screen height the whole way. Blending the raw camera instead
+// (centre latitude and globe-centre height linearly, zoom logarithmically) lets them drift apart mid-move when a
+// shot also zooms in a lot and tilts, which swung the view north over the Black Sea before landing.
+type Shot = {at: LL; r: number; tilt: number; y: number};
+type ShotMove = Shot & {t0: number; t1: number};
+const shot = (ll: LL, r: number, tilt = 0, y = 900): Shot => ({at: ll, r, tilt, y});
+const EASE = Easing.bezier(0.65, 0, 0.35, 1);
+const camAt = (ms: number, start: Shot, moves: ShotMove[]): GlobeCam => {
+	const toCam = (s: Shot) => aim(s.at, s.r, s.tilt, s.y);
+	let cur = start;
+	for (const m of moves) {
+		if (ms <= m.t0) return toCam(cur);
+		const e = EASE(Math.min(1, (ms - m.t0) / Math.max(1, m.t1 - m.t0)));
+		const l = (a: number, b: number) => a + (b - a) * e;
+		const next: Shot = {at: [l(cur.at[0], m.at[0]), l(cur.at[1], m.at[1])], r: Math.exp(l(Math.log(cur.r), Math.log(m.r))), tilt: l(cur.tilt, m.tilt), y: l(cur.y, m.y)};
+		if (e < 1) return toCam(next);
+		cur = m;
+	}
+	return toCam(cur);
+};
+const WIDE = shot([38.4, 24.5], 1250, 8, 900);
+const FOUR = shot([39.0, 26.0], 2000, 0, 700); // top-down: all four places on screen, none under the captions
+const START = shot(P.jerusalem, 2200, 18, 960);
+const MOVES: ShotMove[] = [
+	{t0: 0, t1: at('The', 4), ...shot(P.jerusalem, 3200, 22, 980)}, // hook: slow push, grey
+	{t0: at('The', 4), t1: at('When'), ...shot(P.jerusalem, 5200, 24, 1000)},
+	{t0: at('When') - 100, t1: at('idol'), ...shot(P.ashdod, 9500, 28, 600)}, // Ashdod: the idol falls
+	{t0: at('One') - 200, t1: at('touched'), ...shot([35.0, 31.8], 9500, 28, 560)}, // the road to Jerusalem
+	{t0: at('Then') - 100, t1: at('Babylon'), ...shot([40.2, 32.4], 1700, 14, 960)}, // Babylon → Jerusalem
+	{t0: at('lists') - 200, t1: at('list.'), ...shot([40.2, 32.4], 1900, 14, 960)},
+	{t0: at('So') - 200, t1: at('theories.'), ...FOUR}, // all four places
+	{t0: at('One', 2) - 150, t1: at('anyway.'), ...shot([40.0, 32.6], 1800, 14, 960)}, // 1 Babylon
+	{t0: at('Two') - 150, t1: at('hid'), ...shot(P.jerusalem, 13000, 32, 520)}, // 2 under the temple
+	{t0: at('Three') - 150, t1: at('Jeremiah') + 300, ...shot([35.5, 31.78], 14000, 32, 540)}, // 3 Mount Nebo
+	{t0: at('And', 4) - 100, t1: at('church') - 100, ...shot([37.3, 23.5], 1250, 10, 940)}, // 4 down to Ethiopia
+	{t0: at('church') - 100, t1: at('Ethiopia') + 300, ...shot(P.aksum, 7000, 26, 520)},
 	{t0: at('Which') - 200, t1: at('believe?'), ...WIDE},
-	{t0: at('But') - 100, t1: at('surprise.') + 300, ...{lon: 33, lat: 20, r: 330, cy: 1520}}, // up into the stars
-	{t0: at('Next') - 200, t1: at('Eden.') + 200, ...aim([45.5, 31.3], 2200, 16, 980)}, // part 2: Eden
+	{t0: at('But') - 100, t1: at('surprise.') + 300, ...shot([33, 20], 330, 0, 1520)}, // up into the stars
+	{t0: at('Next') - 200, t1: at('Eden.') + 200, ...shot([45.5, 31.3], 2200, 16, 980)}, // part 2: Eden
 ];
 
 // ---------- sound ----------
@@ -93,7 +116,7 @@ const SFX: S[] = [
 	el('number-stamp', at('not') + 60, 0.55),
 	// four theories
 	el('swoosh-flyby', at('So') - 80, 0.3),
-	...[0, 1, 2, 3].map((i): S => el('pin-drop-tick', at('four') + i * 110, 0.42)),
+	...[0, 1, 2, 3].map((i): S => el('pin-drop-tick', at('There') + 100 + i * 130, 0.42)),
 	el('comet-streak', at('One', 2) + 50, 0.32),
 	el('tunnel-steps', at('hid') + 200, 0.55),
 	el('mystery-drone', at('today.') - 300, 0.3, 1600),
@@ -139,22 +162,31 @@ const BookTag: React.FC<{text: string}> = ({text}) => (
 	</div>
 );
 
-/** Numbered gold map pin. */
-const NumPin: React.FC<{cam: GlobeCam; at: LL; n: number; frame: number; start: number; end: number; label?: string; dx?: number; dy?: number; hot?: boolean}> = ({cam, at: ll, n, frame, start, end, label, dx = 0, dy = 0, hot}) => {
+/**
+ * Numbered map pin: a dot exactly on the place, a short leader line to a compact numbered head set off by (dx, dy)
+ * so places close together (Jerusalem and Nebo are 50 km apart) never stack, and the label beside the head.
+ */
+const NumPin: React.FC<{cam: GlobeCam; at: LL; n: number; frame: number; start: number; end: number; label?: string; dx?: number; dy?: number; side?: 'left' | 'right'; hot?: boolean}> = ({cam, at: ll, n, frame, start, end, label, dx = 0, dy = -100, side = 'right', hot}) => {
 	if (frame < start || frame > end) return null;
 	const p = globePoint(cam, ll);
 	if (!p.visible) return null;
-	const drop = interpolate(frame, [start, start + 6, start + 9, start + 12], [-220, 0, -14, 0], K);
 	const o = Math.min(interpolate(frame, [start, start + 3], [0, 1], K), interpolate(frame, [end - 6, end], [1, 0], K));
-	const s = hot ? 1.25 : 1;
+	const grow = interpolate(frame, [start, start + 6], [0, 1], {...K, easing: Easing.out(Easing.cubic)});
+	const s = spring({frame: frame - start - 3, fps: 30, config: {damping: 11, stiffness: 190}}) * (hot ? 1.2 : 1);
+	const hx = p.x + dx * grow;
+	const hy = p.y + dy * grow;
+	const R0 = 30;
 	return (
-		<div style={{position: 'absolute', left: p.x + dx, top: p.y + dy + drop, opacity: o, scale: String(s), transformOrigin: '50% 100%'}}>
-			<div style={{position: 'absolute', left: -dx, top: -dy - drop, width: 14, height: 14, translate: '-50% -50%', borderRadius: 7, background: '#fff6d8', border: '3px solid #1a1f2b'}} />
-			<div style={{translate: '-50% -100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-				<div style={{width: 76, height: 76, borderRadius: 38, background: hot ? 'radial-gradient(circle at 35% 30%,#fff2c2,#ffcf4a 55%,#c08a12)' : 'radial-gradient(circle at 35% 30%,#ffe7a8,#e0a632 60%,#9c6a12)', border: '4px solid #1a1f2b', boxShadow: hot ? '0 0 30px rgba(255,210,90,.9)' : '0 6px 0 rgba(0,0,0,.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sans, fontWeight: 900, fontSize: 46, color: '#1d1305'}}>{n}</div>
-				<div style={{width: 6, height: 26, background: '#1a1f2b'}} />
-				{label ? <div style={{marginTop: 4, fontFamily: sans, fontWeight: 900, fontSize: 28, letterSpacing: 2, color: 'white', textShadow: '0 2px 8px rgba(0,0,0,.95)', whiteSpace: 'nowrap'}}>{label}</div> : null}
-			</div>
+		<div style={{position: 'absolute', inset: 0, opacity: o}}>
+			<svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+				<line x1={p.x} y1={p.y} x2={hx} y2={hy} stroke="#1a1f2b" strokeWidth={7} strokeLinecap="round" />
+				<line x1={p.x} y1={p.y} x2={hx} y2={hy} stroke="#ffd27a" strokeWidth={3} strokeLinecap="round" />
+				<circle cx={p.x} cy={p.y} r={8} fill="#fff6d8" stroke="#1a1f2b" strokeWidth={3} />
+			</svg>
+			<div style={{position: 'absolute', left: hx, top: hy, translate: '-50% -50%', scale: String(s), width: R0 * 2, height: R0 * 2, borderRadius: R0, background: hot ? 'radial-gradient(circle at 35% 30%,#fff2c2,#ffcf4a 55%,#c08a12)' : 'radial-gradient(circle at 35% 30%,#ffe7a8,#e0a632 60%,#9c6a12)', border: '4px solid #1a1f2b', boxShadow: hot ? '0 0 30px rgba(255,210,90,.9)' : '0 5px 0 rgba(0,0,0,.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sans, fontWeight: 900, fontSize: 36, color: '#1d1305'}}>{n}</div>
+			{label ? (
+				<div style={{position: 'absolute', top: hy, ...(side === 'right' ? {left: hx + R0 + 12} : {left: hx - R0 - 12, translate: '-100% 0'}), marginTop: -18, opacity: interpolate(frame, [start + 5, start + 10], [0, 1], K), padding: '2px 12px', borderRadius: 8, background: 'rgba(8,12,22,.7)', fontFamily: sans, fontWeight: 900, fontSize: 28, letterSpacing: 2, color: 'white', whiteSpace: 'nowrap'}}>{label}</div>
+			) : null}
 		</div>
 	);
 };
@@ -231,14 +263,14 @@ const TheoryBoard: React.FC<{frame: number; start: number; end: number; lit: num
 export const ArkReel: React.FC = () => {
 	const frame = useCurrentFrame();
 	const ms = (frame / 30) * 1000;
-	const base = globeAt(ms, START, MOVES);
+	const base = camAt(ms, START, MOVES);
 	const cam: GlobeCam = {...base, lon: base.lon + 0.25 * wobble(frame, 0.02, 3), lat: base.lat + 0.12 * wobble(frame + 400, 0.017, 2)};
 	const END = fr(DURATION_MS) + 10;
 
 	const B = {
 		ark: F('The', 4, -100),
 		idol: F('When', 1, -100),
-		uzzah: F('One', 1, -150),
+		uzzah: F('One', 1, -50),
 		babylon: F('Then', 1, -100),
 		list: F('lists', 1, -250),
 		four: F('So', 1, -150),
@@ -264,6 +296,7 @@ export const ArkReel: React.FC = () => {
 	const ash = geoXY(cam, P.ashdod);
 	const aks = geoXY(cam, P.aksum);
 	const neb = geoXY(cam, P.nebo);
+	const bab = geoXY(cam, P.babylon);
 	const eden = geoXY(cam, P.eden);
 	const arkHook = frame < B.idol + 6;
 
@@ -293,9 +326,13 @@ export const ArkReel: React.FC = () => {
 				</Fade>
 
 				{/* POWER: the idol falls (Ashdod), Uzzah */}
-				<GroundLabel cam={cam} at={[34.75, 32.2]} text="ASHDOD" frame={frame} start={B.idol + 4} end={B.uzzah} size={72} color="#e8eef8" />
-				{ash.visible ? <Art name="ak_idol_fallen" width={720} x={540} y={1170} frame={frame} start={F('idol', 1, -100)} end={B.uzzah + 4} /> : null}
-				<NumberBox text="×2" sub="FELL ON ITS FACE" x={780} y={520} frame={frame} start={F('twice', 1, 0)} end={B.uzzah + 2} />
+				<GroundLabel cam={cam} at={[34.75, 32.2]} text="ASHDOD" frame={frame} start={B.idol + 4} end={B.uzzah + 6} size={72} color="#e8eef8" />
+				{ash.visible ? (
+					<div style={{position: 'absolute', inset: 0, transform: `translateY(${interpolate(frame, [F('twice') - 3, F('twice'), F('twice') + 3, F('twice') + 6], [0, -60, 8, 0], K)}px) rotate(${interpolate(frame, [F('twice') - 3, F('twice'), F('twice') + 6], [0, -2.5, 0], K)}deg)`, transformOrigin: '540px 1100px'}}>
+						<Art name="ak_idol_fallen" width={720} x={540} y={1170} frame={frame} start={F('idol', 1, -100)} end={B.uzzah + 6} />
+					</div>
+				) : null}
+				<NumberBox text="×2" sub="FELL ON ITS FACE" x={800} y={690} frame={frame} start={F('twice', 1, 0)} end={B.uzzah + 6} />
 				<Fade frame={frame} start={F('idol', 1, 300)} end={B.uzzah} style={{left: 540, top: 1200, translate: '-50% 0'}}>
 					<KindTag kind="SCRIPTURE" refText="1 Samuel 5:3-4" size={22} />
 				</Fade>
@@ -306,8 +343,9 @@ export const ArkReel: React.FC = () => {
 
 				{/* BABYLON BURNS THE TEMPLE */}
 				<Arrow3D cam={cam} via={[P.babylon, P.jerusalem]} frame={frame} start={F('Babylon', 1, -60)} dur={16} end={B.list + 6} color="#ff5a3c" width={22} bow={0.15} />
-				<GroundLabel cam={cam} at={[44.4, 33.4]} text="BABYLON" frame={frame} start={F('Babylon', 1, -100)} end={B.list + 4} size={64} color="#ffd0c4" />
-				{jer.visible ? <Art name="ak_temple_burning" width={520} x={jer.x} y={jer.y + 60} frame={frame} start={F('burned', 1, -150)} end={B.list + 4} /> : null}
+				<GroundLabel cam={cam} at={[44.4, 33.4]} text="BABYLON" frame={frame} start={F('Babylon', 1, -100)} end={F('burned', 1, 0)} size={64} color="#ffd0c4" />
+				<GroundLabel cam={cam} at={P.jerusalem} text="JERUSALEM" frame={frame} start={F('burned', 1, 100)} end={B.list + 4} size={56} color="#ffe2c4" dy={120} />
+				{jer.visible ? <Art name="ak_temple_burning" width={460} x={jer.x - 90} y={jer.y + 60} frame={frame} start={F('burned', 1, -150)} end={B.list + 4} /> : null}
 				<Fade frame={frame} start={F('Jerusalem', 1, 0)} end={B.list} style={{left: 540, top: 1200, translate: '-50% 0'}}>
 					<KindTag kind="SCRIPTURE" refText="2 Kings 25:8-9" size={22} />
 				</Fade>
@@ -323,14 +361,15 @@ export const ArkReel: React.FC = () => {
 				</Fade>
 
 				{/* FOUR THEORIES: numbered pins */}
-				<NumPin cam={cam} at={P.babylon} n={1} frame={frame} start={F('four', 1, 0)} end={B.t2} label="BABYLON" hot={frame >= B.t1 && frame < B.t2} />
-				<NumPin cam={cam} at={P.jerusalem} n={2} frame={frame} start={F('four', 1, 110)} end={B.t1} dx={-85} label="TEMPLE" />
-				<NumPin cam={cam} at={P.nebo} n={3} frame={frame} start={F('four', 1, 220)} end={B.t1} dx={85} label="NEBO" />
-				<NumPin cam={cam} at={P.aksum} n={4} frame={frame} start={F('four', 1, 330)} end={B.t1} label="AKSUM" />
+				<NumPin cam={cam} at={P.babylon} n={1} frame={frame} start={F('There', 1, 0)} end={F('One', 2, 300) + 4} dx={50} dy={-110} label="BABYLON" hot={frame >= B.t1} />
+				<NumPin cam={cam} at={P.jerusalem} n={2} frame={frame} start={F('There', 1, 130)} end={B.t1} dx={-60} dy={-120} side="left" label="TEMPLE MOUNT" />
+				<NumPin cam={cam} at={P.nebo} n={3} frame={frame} start={F('There', 1, 260)} end={B.t1} dx={30} dy={115} label="MOUNT NEBO" />
+				<NumPin cam={cam} at={P.aksum} n={4} frame={frame} start={F('There', 1, 390)} end={B.t1} dx={0} dy={-110} label="ETHIOPIA" />
 
 				{/* 1 BABYLON */}
 				<ChapterBadge n={1} label="Babylon" frame={frame} start={B.t1} end={B.t2} y={330} />
-				<Arrow3D cam={cam} via={[P.jerusalem, P.babylon]} frame={frame} start={F('Babylon', 2, -150)} dur={16} end={B.t2 + 4} color={GOLD} width={20} dashed bow={0.15} />
+				<Arrow3D cam={cam} via={[P.jerusalem, P.babylon]} frame={frame} start={F('One', 2, -100)} dur={12} end={B.t2 + 4} color={GOLD} width={20} dashed bow={0.15} />
+				{bab.visible ? <Art name="ak_babylon_soldiers" width={460} x={bab.x - 20} y={bab.y + 70} frame={frame} start={F('One', 2, 300)} end={B.t2 + 4} /> : null}
 				<Fade frame={frame} start={F('took', 1, 0)} end={B.t2} style={{left: 540, top: 1200, translate: '-50% 0'}}>
 					<KindTag kind="TRADITION" refText="Talmud, Yoma 53b" size={22} />
 				</Fade>
@@ -342,7 +381,7 @@ export const ArkReel: React.FC = () => {
 				<Fade frame={frame} start={F('deep', 1, 0)} end={B.t3} style={{left: 540, top: 1200, translate: '-50% 0'}}>
 					<KindTag kind="TRADITION" refText="Talmud, Yoma 52b-53b" size={22} />
 				</Fade>
-				<NumberBox text="TODAY?" x={800} y={560} frame={frame} start={F('today', 1, -80)} end={B.t3} />
+				<NumberBox text="TODAY?" x={800} y={790} frame={frame} start={F('today', 1, -80)} end={B.t3} />
 
 				{/* 3 MOUNT NEBO */}
 				<ChapterBadge n={3} label="Mount Nebo" frame={frame} start={B.t3} end={B.t4} y={330} />
@@ -356,10 +395,10 @@ export const ArkReel: React.FC = () => {
 				{/* 4 ETHIOPIA */}
 				<ChapterBadge n={4} label="Ethiopia" frame={frame} start={B.t4} end={B.which} y={330} />
 				<Arrow3D cam={cam} via={[P.jerusalem, P.aksum]} frame={frame} start={F('strangest', 1, -100)} dur={22} end={B.which} color={GOLD} width={22} bow={0.08} />
-				<GroundLabel cam={cam} at={[38.72, 14.5]} text="AKSUM" frame={frame} start={F('church', 1, -50)} end={B.which} size={72} color="#e8eef8" />
-				{aks.visible ? <Art name="ak_aksum_chapel" width={760} x={540} y={1150} frame={frame} start={F('church', 1, 0)} end={F('only', 1, 100)} /> : null}
-				<Art name="ak_guardian_monk" width={420} x={540} y={1180} frame={frame} start={F('only', 1, -100)} end={B.which + 4} />
-				<NumberBox text="1 MAN" sub="MAY SEE IT" x={820} y={470} frame={frame} start={F('one', 3, -60)} end={B.which} rot={4} />
+				<GroundLabel cam={cam} at={[38.72, 14.5]} text="AKSUM" frame={frame} start={F('Ethiopia', 1, 300)} end={B.which} size={72} color="#e8eef8" />
+				{aks.visible ? <Art name="ak_aksum_chapel" width={760} x={540} y={1150} frame={frame} start={F('church', 1, 0)} end={F('only', 1, -60)} /> : null}
+				<Art name="ak_guardian_monk" width={420} x={540} y={1180} frame={frame} start={F('only', 1, -60)} end={B.which + 4} />
+				<NumberBox text="1 MAN" sub="MAY SEE IT" x={845} y={730} size={64} frame={frame} start={F('one', 3, -60)} end={B.which} rot={4} />
 				<Fade frame={frame} start={F('Ark', 3, 0)} end={B.which} style={{left: 540, top: 1200, translate: '-50% 0'}}>
 					<KindTag kind="TRADITION" refText="Ethiopian Orthodox · never verified" size={22} />
 				</Fade>
@@ -410,7 +449,7 @@ export const ArkReel: React.FC = () => {
 			<Fade frame={frame} start={B.ark} end={B.next} style={{left: 50, top: 200, padding: '6px 16px', borderRadius: 8, background: 'rgba(8,12,22,.75)', border: '2px solid rgba(255,210,122,.6)', fontFamily: sans, fontWeight: 900, fontSize: 24, letterSpacing: 3, color: GOLD, whiteSpace: 'nowrap'}}>
 				LOST IN THE BIBLE · 1
 			</Fade>
-			<YearBadge steps={[[F('586', 1, 0), 'c. 586 BC']]} frame={frame} end={B.four} y={190} />
+			<YearBadge steps={[[F('586', 1, 0), 'c. 586 BC']]} frame={frame} end={B.four} y={176} right={50} />
 			<OneWord words={words.filter((w) => w.s < HOOK_END).map((w) => [fr(w.s), w.w.replace(/[?,.]/g, '').toUpperCase()] as [number, string])} frame={frame} end={fr(HOOK_END) + 2} y={1330} hot={['powerful', 'vanished', 'never', 'where']} />
 			<KeyCaptions chunks={captions} frame={frame} keywords={KEYWORDS} />
 			<Watermark placement="safe" />
