@@ -92,6 +92,127 @@ const SFX: S[] = [
 ];
 const VO_VOL = 0.9;
 
+
+// ---------- the split: one river out of the spring, four streams along the garden's own channels ----------
+type Pt = {x: number; y: number};
+/** Points along a Catmull-Rom spline through pts (dense polyline), with cumulative length. */
+const spline = (pts: Pt[], per = 14) => {
+	const out: Pt[] = [];
+	for (let i = 0; i + 1 < pts.length; i++) {
+		const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+		for (let k = i === 0 ? 0 : 1; k <= per; k++) {
+			const t = k / per, t2 = t * t, t3 = t2 * t;
+			const f = (a: number, b: number, c: number, d: number) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+			out.push({x: f(p0.x, p1.x, p2.x, p3.x), y: f(p0.y, p1.y, p2.y, p3.y)});
+		}
+	}
+	const len = [0];
+	for (let i = 1; i < out.length; i++) len.push(len[i - 1] + Math.hypot(out[i].x - out[i - 1].x, out[i].y - out[i - 1].y));
+	return {pts: out, len, total: len[len.length - 1]};
+};
+const pointAt = (sp: ReturnType<typeof spline>, u: number): Pt => {
+	const d = Math.max(0, Math.min(1, u)) * sp.total;
+	let i = 1;
+	while (i < sp.len.length - 1 && sp.len[i] < d) i++;
+	const a = sp.pts[i - 1], b = sp.pts[i], seg = sp.len[i] - sp.len[i - 1] || 1, f = (d - sp.len[i - 1]) / seg;
+	return {x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f};
+};
+// art pixel → screen (ea_garden_rivers at width 900, bottom-centre at 540, 1240)
+const G = (sx: number, sy: number): Pt => ({x: 90 + sx * 0.6912, y: 623 + sy * 0.6912});
+const SPRING = G(720, 300);
+const STREAMS: {n: string; name: string; ref: string; path: Pt[]; label: Pt; align: 'center'}[] = [
+	{n: '01', name: 'PISHON', ref: 'GEN 2:11', path: [SPRING, G(620, 330), G(520, 400), G(470, 500), G(440, 600), G(430, 770)], label: {x: 380, y: 1172}, align: 'center'},
+	{n: '02', name: 'GIHON', ref: 'GEN 2:13', path: [SPRING, G(600, 300), G(420, 330), G(250, 420), G(110, 440), G(75, 560)], label: {x: 175, y: 1040}, align: 'center'},
+	{n: '03', name: 'TIGRIS', ref: 'GEN 2:14', path: [SPRING, G(820, 330), G(1000, 380), G(1150, 400), G(1215, 430), G(1225, 580)], label: {x: 900, y: 1050}, align: 'center'},
+	{n: '04', name: 'EUPHRATES', ref: 'GEN 2:14', path: [SPRING, G(800, 380), G(870, 470), G(930, 560), G(965, 610), G(975, 770)], label: {x: 770, y: 1172}, align: 'center'},
+];
+const SPLINES = STREAMS.map((s) => spline(s.path));
+
+const RiverSplit: React.FC<{frame: number; rise: number; split: number; tag: number; end: number}> = ({frame, rise, split, tag, end}) => {
+	const KK = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+	const fadeOut = interpolate(frame, [end - 8, end], [1, 0], KK);
+	// the spring wakes up: ripples and a glow
+	const spring = interpolate(frame, [rise, rise + 8], [0, 1], KK);
+	return (
+		<div style={{position: 'absolute', inset: 0, opacity: fadeOut}}>
+			<svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+				<defs>
+					<radialGradient id="springGlow">
+						<stop offset="0" stopColor="#e9fbff" stopOpacity={0.95} />
+						<stop offset="0.35" stopColor="#7fe0ff" stopOpacity={0.55} />
+						<stop offset="1" stopColor="#7fe0ff" stopOpacity={0} />
+					</radialGradient>
+				</defs>
+				{spring > 0 ? (
+					<g>
+						<circle cx={SPRING.x} cy={SPRING.y} r={70 * spring} fill="url(#springGlow)" />
+						{[0, 1, 2].map((k) => {
+							const ph = ((frame - rise) / 24 + k / 3) % 1;
+							return <ellipse key={k} cx={SPRING.x} cy={SPRING.y} rx={20 + ph * 90} ry={(20 + ph * 90) * 0.45} fill="none" stroke="#bff3ff" strokeWidth={3 * (1 - ph)} opacity={spring * (1 - ph)} />;
+						})}
+					</g>
+				) : null}
+				{SPLINES.map((sp, i) => {
+					const t0 = split + i * 4;
+					const t = interpolate(frame, [t0, t0 + 14], [0, 1], {...KK, easing: Easing.out(Easing.cubic)});
+					if (t <= 0) return null;
+					const n = Math.max(2, Math.round(sp.pts.length * t));
+					const d = sp.pts.slice(0, n).map((p, k) => `${k ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('');
+					const head = sp.pts[n - 1];
+					// light pulses travelling down the stream (only on the drawn part)
+					const pulses = [0, 1, 2, 3].map((k) => ((frame - t0) / 40 + k / 4) % 1).filter((u) => u < t);
+					return (
+						<g key={i}>
+							<path d={d} fill="none" stroke="#38c8ff" strokeOpacity={0.32} strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" style={{filter: 'blur(8px)'}} />
+							<path d={d} fill="none" stroke="#6fd8ff" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+							<path d={d} fill="none" stroke="white" strokeOpacity={0.9} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+							{pulses.map((u, k) => {
+								const p = pointAt(sp, u);
+								return <circle key={k} cx={p.x} cy={p.y} r={6} fill="white" style={{filter: 'drop-shadow(0 0 8px #9fe8ff)'}} />;
+							})}
+							{t < 1 ? <circle cx={head.x} cy={head.y} r={9} fill="white" style={{filter: 'drop-shadow(0 0 12px #9fe8ff)'}} /> : <circle cx={head.x} cy={head.y} r={7 + 2 * Math.sin(frame / 4 + i)} fill="#e9fbff" style={{filter: 'drop-shadow(0 0 10px #9fe8ff)'}} />}
+						</g>
+					);
+				})}
+			</svg>
+			{/* numbered glass labels at the four waterfalls */}
+			{STREAMS.map((st, i) => {
+				const t0 = tag + i * 4;
+				const s = interpolate(frame, [t0, t0 + 6, t0 + 9], [0.6, 1.06, 1], KK);
+				const o = interpolate(frame, [t0, t0 + 4], [0, 1], KK);
+				if (o <= 0) return null;
+				return (
+					<div key={st.n} style={{position: 'absolute', left: st.label.x, top: st.label.y, translate: '-50% 0', scale: String(s), opacity: o, display: 'flex', alignItems: 'center', gap: 10, padding: '8px 16px 8px 10px', borderRadius: 16, background: 'rgba(8,16,28,.58)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1.5px solid rgba(190,240,255,.45)', boxShadow: '0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18)', whiteSpace: 'nowrap'}}>
+						<div style={{width: 46, height: 46, borderRadius: 12, background: 'linear-gradient(160deg,#ffe2a6,#d79a2b)', color: '#2a1a05', fontFamily: condensed, fontWeight: 700, fontSize: 28, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{st.n}</div>
+						<div style={{lineHeight: 1}}>
+							<div style={{fontFamily: condensed, fontWeight: 700, fontSize: 40, letterSpacing: 1.5, color: 'white'}}>{st.name}</div>
+							<div style={{fontFamily: sans, fontWeight: 700, fontSize: 16, letterSpacing: 2.5, color: 'rgba(190,240,255,.85)', marginTop: 4}}>{st.ref}</div>
+						</div>
+					</div>
+				);
+			})}
+		</div>
+	);
+};
+
+/** "1 RIVER" → "4 RIVERS": the number flips over like a split-flap counter. */
+const SplitCounter: React.FC<{frame: number; start: number; flip: number; end: number}> = ({frame, start, flip, end}) => {
+	if (frame < start || frame > end) return null;
+	const KK = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+	const o = Math.min(interpolate(frame, [start, start + 6], [0, 1], KK), interpolate(frame, [end - 6, end], [1, 0], KK));
+	const ft = interpolate(frame, [flip, flip + 8], [0, 1], {...KK, easing: Easing.inOut(Easing.cubic)});
+	const showFour = ft >= 0.5;
+	const angle = showFour ? (1 - ft) * 90 : ft * 90;
+	return (
+		<div style={{position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', opacity: o}}>
+			<div style={{display: 'inline-block', perspective: 600}}>
+				<div style={{fontFamily: serif, fontWeight: 900, fontSize: 190, lineHeight: 1, color: DOC_GOLD, textShadow: '0 0 40px rgba(242,196,107,.35), 0 8px 24px rgba(0,0,0,.85)', transform: `rotateX(${angle}deg)`}}>{showFour ? '4' : '1'}</div>
+			</div>
+			<div style={{fontFamily: condensed, fontWeight: 700, fontSize: 54, letterSpacing: 10, color: 'white', marginTop: 4, textShadow: '0 3px 12px rgba(0,0,0,.9)'}}>{showFour ? 'RIVERS' : 'RIVER'}</div>
+		</div>
+	);
+};
+
 const Dim: React.FC<{o: number}> = ({o}) => <div style={{position: 'absolute', inset: 0, background: '#03050a', opacity: o}} />;
 
 export const EdenAReel: React.FC = () => {
@@ -117,13 +238,6 @@ export const EdenAReel: React.FC = () => {
 		const t = interpolate(frame, [S1[0], S1[1]], [0, 1], K);
 		return {s: 1 + 0.08 * t};
 	})();
-	const center = {x: 540, y: 930};
-	const RIVERS: [string, number, number][] = [
-		['PISHON', 170, 1180],
-		['GIHON', 910, 1180],
-		['TIGRIS', 190, 640],
-		['EUPHRATES', 890, 640],
-	];
 	const mine = globePoint(cam, MINE);
 	const head = globePoint(cam, GULF_HEAD);
 
@@ -139,30 +253,13 @@ export const EdenAReel: React.FC = () => {
 				<div style={{position: 'absolute', inset: 0, opacity: interpolate(frame, [S1[1] - 6, S1[1] + 8], [1, 0], K), transform: `scale(${garden.s})`, transformOrigin: '540px 930px'}}>
 					<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 52%, rgba(60,90,60,.35), transparent 60%)'}} />
 					<Art name="ea_garden_rivers" width={900} x={540} y={1240} frame={frame} start={0} end={S1[1] + 8} />
-					<svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-						{RIVERS.map(([name, x, y], i) => {
-							const t0 = F('split', 1, 100 + i * 160);
-							const t = interpolate(frame, [t0, t0 + 10], [0, 1], {...K, easing: Easing.out(Easing.cubic)});
-							if (t <= 0) return null;
-							const ex = center.x + (x - center.x) * t;
-							const ey = center.y + (y - center.y) * t;
-							return (
-								<g key={name}>
-									<line x1={center.x} y1={center.y} x2={ex} y2={ey} stroke="#59d2ff" strokeWidth={14} strokeOpacity={0.35} strokeLinecap="round" style={{filter: 'blur(5px)'}} />
-									<line x1={center.x} y1={center.y} x2={ex} y2={ey} stroke="#bff0ff" strokeWidth={4} strokeLinecap="round" />
-									<circle cx={ex} cy={ey} r={9} fill="white" />
-									<text x={ex} y={ey + (y > center.y ? 58 : -24)} textAnchor="middle" fontFamily={condensed} fontWeight={700} fontSize={46} letterSpacing={2} fill="white" stroke="rgba(0,0,0,.8)" strokeWidth={7} paintOrder="stroke" opacity={t}>
-										{name}
-									</text>
-								</g>
-							);
-						})}
-					</svg>
+					<RiverSplit frame={frame} rise={F('river', 1, -100)} split={F('split', 1, 0)} tag={F('four', 1, 0)} end={S1[1] + 8} />
 				</div>
 			) : null}
-			<ChapterTitle kicker="THE BIBLE GIVES" title="Directions to Eden" frame={frame} start={0} end={F('split', 1, -100)} y={250} size={108} color={DOC_GOLD} />
-			{frame >= F('split', 1, 400) && frame < S1[1] ? (
-				<div style={{position: 'absolute', left: 540, top: 300, translate: '-50% 0', opacity: interpolate(frame, [F('split', 1, 400), F('split', 1, 600)], [0, 1], K)}}>
+			<ChapterTitle kicker="THE BIBLE GIVES" title="Directions to Eden" frame={frame} start={0} end={F('river', 1, -150)} y={250} size={108} color={DOC_GOLD} />
+			<SplitCounter frame={frame} start={F('river', 1, -150)} flip={F('split', 1, 0)} end={S1[1]} />
+			{frame >= F('four', 1, 200) && frame < S1[1] ? (
+				<div style={{position: 'absolute', left: 540, top: 530, translate: '-50% 0', opacity: interpolate(frame, [F('four', 1, 200), F('four', 1, 400)], [0, 1], K)}}>
 					<KindTag kind="SCRIPTURE" refText="Genesis 2:10-14" size={26} />
 				</div>
 			) : null}
