@@ -80,58 +80,76 @@ const MOVES: ShotMove[] = [
 ];
 
 // ---------- sound ----------
-const PEAK_MS: Record<string, number> = {};
-const EL = (n: string): string => `elevenlabs/norm/${n}`;
-Object.entries(peaks as Record<string, {peak_ms: number}>).forEach(([n, v]) => (PEAK_MS[EL(n)] = v.peak_ms));
-type S = [string, number, number, number?];
-const el = (n: string, ms: number, vol: number, cap?: number): S => [EL(n), ms, vol, cap];
-const bed = (n: string, startMs: number, vol: number, len: number): S => [EL(n), startMs + (PEAK_MS[EL(n)] ?? 0), vol, len];
-const SFX: S[] = [
+// Every effect is clamped to its scene: it reaches exactly zero at the first scene cut after its peak (with a fade),
+// is muted inside the music's silent drops, and never rings into the next scene.
+const PEAKS = peaks as Record<string, {peak_ms: number; dur_ms: number}>;
+const CUTS = [at('Genesis') - 150, at('Two') - 100, at('And', 4) - 100, 18000, at('One', 2) - 100, 24500, 28000, 33600, 39400, 52100, DURATION_MS - 300];
+const DROPS: [number, number][] = [[10580, 10960], [33260, 33680], [42790, 43240]]; // music stop-downs: keep them silent
+type Fx = {n: string; peak: number; vol: number; cap?: number; fade?: number; endAt?: number; pre?: number};
+const fx = (n: string, peak: number, vol: number, o: Partial<Fx> = {}): Fx => ({n, peak, vol, ...o});
+/** a bed placed by its start time instead of its loudest moment */
+const bedFx = (n: string, startMs: number, vol: number, o: Partial<Fx> = {}): Fx => ({n, peak: startMs + PEAKS[n].peak_ms, vol, ...o});
+const DB = (db: number) => Math.pow(10, db / 20);
+const SFX: Fx[] = [
 	// hook
-	bed('garden-river', 0, 0.22, at('Genesis') + 400),
-	el('sparkle-reveal', at('directions') + 100, 0.3),
-	el('reverse-suck-drop', at('found') - 250, 0.35),
-	el('impact-sub-boom', at('found') + 80, 0.45),
+	bedFx('garden-river', 0, 0.22, {cap: at('Genesis') + 200}),
+	fx('sparkle-reveal', at('directions') + 100, 0.3),
+	fx('reverse-suck-drop', at('found') - 250, 0.35),
+	fx('impact-sub-boom', at('found') + 80, 0.45),
 	// rivers out of Eden, two known, two vanished
-	el('swoosh-flyby', at('Genesis') - 120, 0.28),
-	...[0, 1, 2, 3].map((i): S => el('pin-drop-tick', at('split') + 120 + i * 140, 0.35)),
-	el('medallion-chime', at('Tigris') + 40, 0.32),
-	el('medallion-chime', at('Euphrates') + 40, 0.32),
-	el('radar-sweep', at('vanished') + 60, 0.3),
-	el('number-stamp', at('Gihon') + 120, 0.45),
-	// guarded
-	el('angel-wings', at('placed') + 150, 0.55),
-	el('flaming-sword', at('cherubim') + 250, 0.55),
+	fx('swoosh-flyby', at('Genesis') - 120, 0.28 * DB(-4)),
+	...[0, 1, 2, 3].map((i) => fx('pin-drop-tick', at('split') + 120 + i * 140, 0.35 * DB(-5), {pre: 300})),
+	fx('medallion-chime', at('Tigris') + 40, 0.32 * DB(-4)),
+	fx('medallion-chime', at('Euphrates') + 40, 0.32 * DB(-4)),
+	fx('radar-sweep', at('vanished') + 60, 0.3, {cap: 1600}),
+	fx('number-stamp', at('Gihon') + 120, 0.45),
+	// guarded: wings and the flaming sword, gone by the map at 18.0 s
+	fx('angel-wings', at('placed') + 150, 0.5, {fade: 500}),
+	fx('flaming-sword', at('cherubim') + 250, 0.55 * DB(-4), {fade: 600}),
 	// four theories
-	el('swoosh-flyby', at('So', 2) - 100, 0.3),
-	...[0, 1, 2, 3].map((i): S => el('pin-drop-tick', at('There') + 100 + i * 130, 0.42)),
-	el('comet-streak', at('One', 2) + 50, 0.3),
-	el('flood-surge', at('sea') + 800, 0.45),
-	el('comet-streak', at('Two', 3) + 50, 0.3),
-	bed('mountain-spring', at('mountains') - 200, 0.35, 2600),
-	el('comet-streak', at('Three') + 50, 0.3),
-	el('scroll-flutter', at('historian') + 60, 0.45),
-	el('pin-drop-tick', at('Nile') + 40, 0.42),
-	el('pin-drop-tick', at('Ganges') + 40, 0.42),
-	// (stop-down before "And four")
-	el('reverse-suck-drop', at('strangest') - 300, 0.35),
-	el('impact-sub-boom', at('strangest') + 300, 0.4),
-	el('comet-streak', at('Jerusalem') - 200, 0.3),
-	el('garden-river', at('spring') + 600, 0.25, 2200),
-	el('number-stamp', at('Gihon', 3) + 80, 0.5),
+	fx('swoosh-flyby', at('So', 2) - 100, 0.3 * DB(-4)),
+	...[0, 1, 2, 3].map((i) => fx('pin-drop-tick', at('There') + 100 + i * 130, 0.42 * DB(-3))),
+	fx('comet-streak', at('One', 2) + 50, 0.3 * DB(-5), {cap: 900, pre: 300}),
+	fx('flood-surge', at('sea') + 800, 0.45 * DB(-9.5), {endAt: 24500, fade: 700}), // −9.5 dB, faded out 23.8→24.5
+	fx('comet-streak', at('Two', 3) + 50, 0.3 * DB(-5), {cap: 900, pre: 300}),
+	bedFx('mountain-spring', at('mountains') - 200, 0.35 * DB(-5), {pre: 300, fade: 500}),
+	fx('comet-streak', at('Three') + 50, 0.3 * DB(-5), {cap: 900, pre: 300}),
+	fx('scroll-flutter', at('historian') + 60, 0.45 * DB(-4), {cap: 900, pre: 300}),
+	fx('pin-drop-tick', at('Nile') + 40, 0.42 * DB(-5), {pre: 300}),
+	fx('pin-drop-tick', at('Ganges') + 40, 0.42 * DB(-5), {pre: 300}),
+	// (silent drop before "And four") — no riser crossing it
+	fx('impact-sub-boom', at('strangest') + 300, 0.4),
+	fx('comet-streak', at('Jerusalem') - 200, 0.3 * DB(-5), {cap: 900}),
+	bedFx('garden-river', at('spring'), 0.2, {endAt: 39400, fade: 600}), // the Gihon spring's water, out 38.8→39.4
+	fx('number-stamp', at('Gihon', 3) + 80, 0.5),
 	// comment bait
-	...['One', 'two', 'three', 'four'].map((w, i): S => el('bubble-pop', at(w, [4, 4, 2, 4][i]) + 30, 0.4)),
-	// (stop-down before "But the Bible's last page") the surprise
-	el('swoosh-flyby', at('But', 2) + 100, 0.35),
-	el('heaven-doors', at('throne') + 700, 0.55),
-	el('choir-swell', at('Tree') + 400, 0.25),
-	el('sparkle-reveal', at('coming') + 200, 0.4),
+	...['One', 'two', 'three', 'four'].map((w, i) => fx('bubble-pop', at(w, [4, 4, 2, 4][i]) + 30, 0.4)),
+	// (silent drop before "But the Bible's last page") the surprise; all of it out 51.3→52.1
+	fx('swoosh-flyby', at('But', 2) + 100, 0.35),
+	fx('heaven-doors', at('throne') + 700, 0.55, {endAt: 52100, fade: 800}),
+	fx('choir-swell', at('Tree') + 400, 0.25, {endAt: 52100, fade: 800}),
+	fx('sparkle-reveal', at('coming') + 200, 0.4, {endAt: 52100, fade: 800}),
 	// part 3 teaser
-	el('comet-streak', at('Next') - 100, 0.3),
-	el('stone-tile-rise', at('Ark') + 60, 0.4),
-	el('bubble-pop', at('Follow') + 40, 0.5),
-	el('ui-pop-click', at('Follow') + 420, 0.5),
+	fx('comet-streak', at('Next') - 100, 0.3),
+	fx('stone-tile-rise', at('Ark') + 60, 0.4),
+	fx('bubble-pop', at('Follow') + 40, 0.5),
+	fx('ui-pop-click', at('Follow') + 420, 0.5),
 ];
+/** Start, end and gain curve of one effect (all ms on the reel clock). */
+const plan = (e: Fx) => {
+	const p = PEAKS[e.n];
+	const start = e.peak - p.peak_ms;
+	const cut = CUTS.find((c) => c > e.peak) ?? DURATION_MS;
+	const end = Math.min(start + p.dur_ms, e.cap !== undefined ? start + e.cap : Infinity, e.endAt ?? Infinity, cut - (e.pre ?? 0));
+	const fade = Math.min(e.fade ?? 400, Math.max(60, (end - start) * 0.5));
+	const gain = (t: number) => {
+		let g = e.vol * Math.max(0, Math.min(1, (end - t) / fade));
+		for (const [a, b] of DROPS) if (t > a - 150 && t < b) g *= Math.max(0, Math.min(1, (a - t) / 150));
+		return g;
+	};
+	return {start, end, gain};
+};
+export const SFX_PLAN = SFX.map((e) => ({name: e.n, ...plan(e)}));
 const MUSIC_VOL = 0.12;
 const VO_VOL = 0.85;
 const KEYWORDS = new Set('directions eden found river four tigris euphrates vanished pishon gihon cherubim guard theories sea gulf turkey mountains josephus nile ganges jerusalem spring temple believe surprise throne tree life lost back noahs ark follow'.split(' '));
@@ -202,7 +220,7 @@ const TheoryBoard: React.FC<{frame: number; start: number; end: number; lit: num
 	);
 };
 
-export const EdenBReel: React.FC = () => {
+export const EdenBReel: React.FC<{stems?: 'all' | 'sfx' | 'voice'}> = ({stems = 'all'}) => {
 	const frame = useCurrentFrame();
 	const ms = (frame / 30) * 1000;
 	const base = camAt(ms, START, MOVES);
@@ -266,9 +284,9 @@ export const EdenBReel: React.FC = () => {
 			<NumberBox text="2 LOST" sub="PISHON · GIHON" x={540} y={430} frame={frame} start={F('vanished', 1, -60)} end={B.guard} rot={3} />
 
 			{/* GUARDED: Adam and Eve leave, cherubim and the flaming sword */}
-			<Art name="eb_adam_eve_leaving" width={380} x={250} y={1190} frame={frame} start={B.guard} end={F('placed', 1, 300)} />
+			<Art name="eb_adam_eve_leaving" width={380} x={250} y={1190} frame={frame} start={B.guard} end={F('placed', 1, -500)} />
 			<Art name="eb_cherubim_gate" width={900} x={540} y={1180} frame={frame} start={F('placed', 1, -100)} end={B.four + 6} />
-			<Fade frame={frame} start={F('cherubim', 1, 200)} end={B.four} style={{left: 540, top: 330, translate: '-50% 0', textAlign: 'center'}}>
+			<Fade frame={frame} start={F('cherubim', 1, 200)} end={B.four} style={{left: 540, top: 270, translate: '-50% 0', textAlign: 'center'}}>
 				<div style={{fontFamily: serif, fontWeight: 900, fontSize: 66, lineHeight: 1.1, color: GOLD, textShadow: '0 4px 14px rgba(0,0,0,.95)'}}>“cherubim, and a flaming sword…<br />to guard the way”</div>
 				<div style={{marginTop: 12}}>
 					<KindTag kind="SCRIPTURE" refText="Genesis 3:24" size={22} />
@@ -276,7 +294,7 @@ export const EdenBReel: React.FC = () => {
 			</Fade>
 
 			{/* FOUR THEORIES */}
-			<NumPin cam={cam} at={P.gulf} n={1} frame={frame} start={F('There', 1, 0)} end={B.t2} dx={30} dy={-120} side="left" label="PERSIAN GULF" hot={frame >= B.t1} />
+			<NumPin cam={cam} at={P.gulf} n={1} frame={frame} start={F('There', 1, 0)} end={F('sea', 1, -100)} dx={30} dy={-120} side="left" label="PERSIAN GULF" />
 			<NumPin cam={cam} at={P.turkey} n={2} frame={frame} start={F('There', 1, 130)} end={B.t1} dx={40} dy={-110} label="TURKEY" />
 			<NumPin cam={cam} at={P.cairo} n={3} frame={frame} start={F('There', 1, 260)} end={B.t1} dx={-50} dy={110} side="left" label="THE NILE" />
 			<NumPin cam={cam} at={P.jerusalem} n={4} frame={frame} start={F('There', 1, 390)} end={B.t1} dx={-80} dy={-110} side="left" label="JERUSALEM" />
@@ -285,7 +303,7 @@ export const EdenBReel: React.FC = () => {
 			<ChapterBadge n={1} label="Under the sea" frame={frame} start={B.t1} end={B.t2} y={330} />
 			<RiverBloom cam={cam} at={P.gulf} frame={frame} start={F('met', 1, -300)} end={B.t2 + 4} />
 			<Art name="eb_gulf_flooded" width={820} x={540} y={1180} frame={frame} start={F('sea', 1, -100)} end={B.t2 + 4} />
-			<Fade frame={frame} start={F('Persian', 1, 0)} end={B.t2} style={{left: 540, top: 1200, translate: '-50% 0'}}>
+			<Fade frame={frame} start={F('Persian', 1, 0)} end={B.t2} style={{left: 60, top: 440}}>
 				<TheoryTag text="J. Zarins" />
 			</Fade>
 
@@ -293,8 +311,8 @@ export const EdenBReel: React.FC = () => {
 			<ChapterBadge n={2} label="Mountains of Turkey" frame={frame} start={B.t2} end={B.t3} y={330} />
 			<LivingRiver id="t2" cam={cam} pts={TIGRIS} frame={frame} start={F('Tigris', 2, -250)} dur={18} end={B.t3 + 4} label="TIGRIS" w0={5} w1={18} labelSize={36} />
 			<LivingRiver id="e2" cam={cam} pts={EUPHRATES} frame={frame} start={F('Euphrates', 2, -250)} dur={18} end={B.t3 + 4} label="EUPHRATES" w0={5} w1={20} labelSize={36} labelSide={-1} />
-			<Art name="eb_turkey_mountains" width={720} x={540} y={1190} frame={frame} start={F('mountains', 1, -100)} end={B.t3 + 4} />
-			<Fade frame={frame} start={F('begin', 1, -200)} end={B.t3} style={{left: 540, top: 1200, translate: '-50% 0'}}>
+			<Art name="eb_turkey_mountains" width={520} x={745} y={735} frame={frame} start={F('mountains', 1, -100)} end={B.t3 + 4} />
+			<Fade frame={frame} start={F('begin', 1, -200)} end={B.t3} style={{left: 60, top: 440}}>
 				<TheoryTag text="where both rivers begin" />
 			</Fade>
 
@@ -307,23 +325,34 @@ export const EdenBReel: React.FC = () => {
 				if (frame < (t0 as number) || frame > B.t4 || !p.visible) return null;
 				const o = interpolate(frame, [t0 as number, (t0 as number) + 6], [0, 1], K);
 				return (
-					<div key={a as string} style={{position: 'absolute', left: p.x + (side as number) * 20, top: p.y - 140, translate: (side as number) < 0 ? '-100% 0' : '0 0', opacity: o, scale: String(interpolate(frame, [t0 as number, (t0 as number) + 6], [0.7, 1], K)), padding: '8px 16px', borderRadius: 14, background: 'rgba(8,12,22,.8)', border: '2px solid rgba(255,210,122,.7)', textAlign: 'center', whiteSpace: 'nowrap'}}>
-						<div style={{fontFamily: sans, fontWeight: 900, fontSize: 38, color: 'white', letterSpacing: 2}}>{a as string}</div>
-						<div style={{fontFamily: sans, fontWeight: 900, fontSize: 26, color: GOLD, letterSpacing: 2}}>= {b as string}</div>
+					<div key={a as string} style={{position: 'absolute', left: p.x + (side as number) * 20, top: p.y - 120, translate: (side as number) < 0 ? '-100% 0' : '0 0', opacity: o, rotate: `${(side as number) * -3}deg`, scale: String(interpolate(frame, [t0 as number, (t0 as number) + 6], [0.7, 1], K)), padding: '8px 18px', borderRadius: 12, background: 'rgba(8,12,22,.88)', border: '2px solid rgba(255,210,122,.8)', boxShadow: '0 10px 0 rgba(0,0,0,.35)', whiteSpace: 'nowrap', fontFamily: sans, fontWeight: 900, fontSize: 34, letterSpacing: 1.5}}>
+						<span style={{color: 'white'}}>{a as string}</span>
+						<span style={{color: GOLD}}> = {b as string}</span>
 					</div>
 				);
 			})}
 			<Art name="eb_josephus" width={380} x={540} y={1190} frame={frame} start={F('historian', 1, -100)} end={B.t4 + 4} />
-			<Fade frame={frame} start={F('Josephus', 1, 200)} end={B.t4} style={{left: 540, top: 1200, translate: '-50% 0'}}>
+			<Fade frame={frame} start={F('Josephus', 1, 200)} end={B.t4} style={{left: 60, top: 440}}>
 				<KindTag kind="TRADITION" refText="Josephus, Antiquities 1.1.3" size={22} />
 			</Fade>
 
 			{/* 4 · Jerusalem: the spring called Gihon */}
 			<ChapterBadge n={4} label="Jerusalem" frame={frame} start={B.t4} end={B.which} y={330} />
-			<GroundLabel cam={cam} at={[35.236, 31.79]} text="TEMPLE MOUNT" frame={frame} start={F('Jerusalem', 1, 400)} end={B.which} size={60} color="#e8eef8" />
+			{(() => {
+				const j = globePoint(cam, P.jerusalem);
+				const t0 = F('Jerusalem', 1, 400);
+				if (frame < t0 || frame > B.which || !j.visible) return null;
+				const o = Math.min(interpolate(frame, [t0, t0 + 6], [0, 1], K), interpolate(frame, [B.which - 6, B.which], [1, 0], K));
+				return (
+					<div style={{position: 'absolute', inset: 0, opacity: o}}>
+						<div style={{position: 'absolute', left: j.x, top: j.y, translate: '-50% -50%', width: 18, height: 18, borderRadius: 9, background: GOLD, border: '3px solid #1a1f2b', boxShadow: '0 0 16px rgba(255,210,122,.9)'}} />
+						<div style={{position: 'absolute', left: j.x, top: j.y - 26, translate: '-50% -100%', padding: '6px 18px', borderRadius: 10, background: 'rgba(8,12,22,.82)', border: '2px solid rgba(255,210,122,.6)', fontFamily: sans, fontWeight: 900, fontSize: 34, letterSpacing: 3, color: 'white', whiteSpace: 'nowrap'}}>TEMPLE MOUNT</div>
+					</div>
+				);
+			})()}
 			<Art name="eb_gihon_spring" width={760} x={540} y={1190} frame={frame} start={F('spring', 1, -150)} end={B.which + 4} />
-			<NumberBox text="“GIHON”" sub="THE SAME NAME" x={800} y={760} frame={frame} start={F('Gihon', 3, -60)} end={B.which} rot={4} size={64} />
-			<Fade frame={frame} start={F('called', 1, 0)} end={B.which} style={{left: 540, top: 1200, translate: '-50% 0'}}>
+			<NumberBox text="“GIHON”" sub="THE SAME NAME" x={820} y={760} frame={frame} start={F('Gihon', 3, -60)} end={B.which} rot={4} size={64} />
+			<Fade frame={frame} start={F('called', 1, 0)} end={B.which} style={{left: 60, top: 440}}>
 				<KindTag kind="SCRIPTURE" refText="Gihon Spring · 1 Kings 1:33" size={22} />
 			</Fade>
 
@@ -363,10 +392,10 @@ export const EdenBReel: React.FC = () => {
 			{frame >= F('Follow', 1, -100)
 				? (() => {
 						const f0 = F('Follow', 1, -100);
-						const s = spring({frame: frame - f0, fps: 30, config: {damping: 10, stiffness: 180}});
+						const s = 0.6 + 0.4 * spring({frame: frame - f0, fps: 30, config: {damping: 10, stiffness: 180}});
 						const tap = frame >= F('Follow', 1, 400);
 						return (
-							<div style={{position: 'absolute', left: 540, top: 620, translate: '-50% -50%', scale: String(s)}}>
+							<div style={{position: 'absolute', left: 540, top: 595, translate: '-50% -50%', scale: String(s), opacity: interpolate(frame - f0, [0, 4], [0, 1], K)}}>
 								<div style={{padding: '18px 54px', borderRadius: 999, background: tap ? '#2b2f3a' : '#e8242f', border: '4px solid white', fontFamily: sans, fontWeight: 900, fontSize: 56, color: 'white', boxShadow: '0 12px 0 rgba(0,0,0,.35)', whiteSpace: 'nowrap'}}>{tap ? '✓ FOLLOWING' : '+ FOLLOW'}</div>
 								<div style={{position: 'absolute', right: -40, bottom: -70, fontSize: 90, translate: `0 ${tap ? 0 : interpolate(frame - f0, [0, 12], [60, 0], K)}px`}}>👆</div>
 							</div>
@@ -384,14 +413,15 @@ export const EdenBReel: React.FC = () => {
 			<Watermark placement="safe" />
 
 			{/* AUDIO */}
-			<Audio src={staticFile('edenB/vo.wav')} volume={VO_VOL} />
-			<Audio src={staticFile('music/edenB-bed.wav')} volume={MUSIC_VOL} />
-			{SFX.map(([name, t, vol, cap], i) => {
-				const start = fr(t - (PEAK_MS[name] ?? 0));
-				const len = cap ? fr(cap) : undefined;
+			<Audio src={staticFile('edenB/vo.wav')} volume={stems === 'sfx' ? 0 : VO_VOL} />
+			<Audio src={staticFile('music/edenB-bed.wav')} volume={stems === 'sfx' ? 0 : MUSIC_VOL} />
+			{SFX.map((e, i) => {
+				const {start, end, gain} = plan(e);
+				const from = fr(start);
+				const len = Math.max(1, fr(end) - from);
 				return (
-					<Sequence key={i} from={Math.max(0, start)} durationInFrames={len} layout="none">
-						<Audio src={staticFile(`sfx/${name}.wav`)} volume={(f) => (len ? vol * Math.min(interpolate(f, [0, 10], [0, 1], K), interpolate(f, [len - 12, len], [1, 0], K)) : vol)} trimBefore={start < 0 ? -start : undefined} />
+					<Sequence key={i} from={Math.max(0, from)} durationInFrames={len} layout="none">
+						<Audio src={staticFile(`sfx/elevenlabs/norm/${e.n}.wav`)} volume={(f) => (stems === 'voice' ? 0 : gain(((Math.max(0, from) + f) / 30) * 1000))} trimBefore={from < 0 ? -from : undefined} />
 					</Sequence>
 				);
 			})}
