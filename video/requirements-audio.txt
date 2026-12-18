@@ -1,0 +1,10 @@
+# Audio pipeline (SFX pre-normalisation, stem mixing with sidechain ducking, mastering, audit).
+# Install into the project venv:
+#   uv pip install --python /home/user/tools/tts-venv/bin/python -r requirements-audio.txt
+# ffmpeg (with the sidechaincompress, alimiter and loudnorm filters) must be on PATH.
+numpy
+scipy
+soundfile
+pyloudnorm
+pedalboard
+ffmpeg-normalize

@@ -9,6 +9,7 @@ import {LivingRiver, RadarRiver, RiverBloom} from '../components/RiverFx';
 import {wobble} from '../lib/anim';
 import {buildCaptions, fr, makeAt, Word} from '../lib/timing';
 import {sans, serif} from '../lib/fonts';
+import {cueSheet, sfxRole, Stem, stemHas} from '../lib/sfxMix';
 import wordsJson from './words.json';
 import peaks from '../../public/sfx/elevenlabs/norm/peaks.json';
 import manifest from '../cast-manifest.json';
@@ -85,10 +86,10 @@ const MOVES: ShotMove[] = [
 const PEAKS = peaks as Record<string, {peak_ms: number; dur_ms: number}>;
 const CUTS = [at('Genesis') - 150, at('Two') - 100, at('And', 4) - 100, 18000, at('One', 2) - 100, 24500, 28000, 33600, 39400, 52100, DURATION_MS - 300];
 const DROPS: [number, number][] = [[10580, 10960], [33260, 33680], [42790, 43240]]; // music stop-downs: keep them silent
-type Fx = {n: string; peak: number; vol: number; cap?: number; fade?: number; endAt?: number; pre?: number};
+type Fx = {n: string; peak: number; vol: number; cap?: number; fade?: number; endAt?: number; pre?: number; ref?: number};
 const fx = (n: string, peak: number, vol: number, o: Partial<Fx> = {}): Fx => ({n, peak, vol, ...o});
 /** a bed placed by its start time instead of its loudest moment */
-const bedFx = (n: string, startMs: number, vol: number, o: Partial<Fx> = {}): Fx => ({n, peak: startMs + PEAKS[n].peak_ms, vol, ...o});
+const bedFx = (n: string, startMs: number, vol: number, o: Partial<Fx> = {}): Fx => ({n, peak: startMs + PEAKS[n].peak_ms, vol, ref: startMs, ...o});
 const DB = (db: number) => Math.pow(10, db / 20);
 const SFX: Fx[] = [
 	// hook
@@ -139,8 +140,9 @@ const SFX: Fx[] = [
 const plan = (e: Fx) => {
 	const p = PEAKS[e.n];
 	const start = e.peak - p.peak_ms;
-	const cut = CUTS.find((c) => c > e.peak) ?? DURATION_MS;
-	const prev = [...CUTS].reverse().find((c) => c <= e.peak) ?? -Infinity; // nothing leaks back across the previous cut
+	const ref = e.ref ?? e.peak; // the moment that decides the effect's scene: its peak, or a bed's start
+	const cut = CUTS.find((c) => c > ref) ?? DURATION_MS;
+	const prev = [...CUTS].reverse().find((c) => c <= ref) ?? -Infinity; // nothing leaks back across the previous cut
 	const end = Math.min(start + p.dur_ms, e.cap !== undefined ? start + e.cap : Infinity, (e.endAt ?? Infinity) - 150, cut - Math.max(150, e.pre ?? 0));
 	const fade = Math.min(e.fade ?? 400, Math.max(60, (end - start) * 0.5));
 	const gain = (t: number) => {
@@ -151,6 +153,16 @@ const plan = (e: Fx) => {
 	return {start, end, gain};
 };
 export const SFX_PLAN = SFX.map((e) => ({name: e.n, ...plan(e)}));
+/** Cue sheet for tools/audio_audit.py (written by tools/cuesheet.mjs). */
+export const AUDIO_CUES = cueSheet(
+	SFX.map((e) => {
+		const {start, end} = plan(e);
+		return {n: e.n, role: sfxRole(e.n, PEAKS[e.n].dur_ms), start, end, fadeOut: Math.min(e.fade ?? 400, Math.max(60, (end - start) * 0.5)), db: 0, sceneStart: [...CUTS].reverse().find((c) => c <= (e.ref ?? e.peak)) ?? 0};
+	}),
+	CUTS,
+	DROPS,
+	DURATION_MS,
+);
 const MUSIC_VOL = 0.12;
 const VO_VOL = 0.85;
 const KEYWORDS = new Set('directions eden found river four tigris euphrates vanished pishon gihon cherubim guard theories sea gulf turkey mountains josephus nile ganges jerusalem spring temple believe surprise throne tree life lost back noahs ark follow'.split(' '));
@@ -221,7 +233,7 @@ const TheoryBoard: React.FC<{frame: number; start: number; end: number; lit: num
 	);
 };
 
-export const EdenBReel: React.FC<{stems?: 'all' | 'sfx' | 'voice'}> = ({stems = 'all'}) => {
+export const EdenBReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 	const frame = useCurrentFrame();
 	const ms = (frame / 30) * 1000;
 	const base = camAt(ms, START, MOVES);
@@ -414,15 +426,16 @@ export const EdenBReel: React.FC<{stems?: 'all' | 'sfx' | 'voice'}> = ({stems = 
 			<Watermark placement="safe" />
 
 			{/* AUDIO */}
-			<Audio src={staticFile('edenB/vo.wav')} volume={stems === 'sfx' ? 0 : VO_VOL} />
-			<Audio src={staticFile('music/edenB-bed.wav')} volume={stems === 'sfx' ? 0 : MUSIC_VOL} />
+			{(stems === 'all' || stems === 'voice') && <Audio src={staticFile('edenB/vo.wav')} volume={VO_VOL} />}
+			{(stems === 'all' || stems === 'music') && <Audio src={staticFile('music/edenB-bed.wav')} volume={MUSIC_VOL} />}
 			{SFX.map((e, i) => {
+				if (!stemHas(stems, sfxRole(e.n, PEAKS[e.n].dur_ms))) return null;
 				const {start, end, gain} = plan(e);
 				const from = fr(start);
 				const len = Math.max(1, fr(end) - from);
 				return (
 					<Sequence key={i} from={Math.max(0, from)} durationInFrames={len} layout="none">
-						<Audio src={staticFile(`sfx/elevenlabs/norm/${e.n}.wav`)} volume={(f) => (stems === 'voice' ? 0 : gain(((Math.max(0, from) + f) / 30) * 1000))} trimBefore={from < 0 ? -from : undefined} />
+						<Audio src={staticFile(`sfx/elevenlabs/norm/${e.n}.wav`)} volume={(f) => gain(((Math.max(0, from) + f) / 30) * 1000)} trimBefore={from < 0 ? -from : undefined} />
 					</Sequence>
 				);
 			})}
