@@ -21,6 +21,7 @@ import {ApostlesReel, DURATION_MS as APOSTLES_MS} from './apostles/ApostlesReel'
 import {JailerReel, DURATION_MS as JAILER_MS} from './jailer/JailerReel';
 import {ArkReel, DURATION_MS as ARK_MS} from './ark/ArkReel';
 import {EdenAReel, DURATION_MS as EDENA_MS} from './edenA/EdenAReel';
+import {EdenBReel, DURATION_MS as EDENB_MS} from './edenB/EdenBReel';
 import {ThomasReel, DURATION_MS as THOMAS_MS} from './thomas/ThomasReel';
 import {CastSheet} from './CastSheet';
 import {Cover} from './Cover';
@@ -59,6 +60,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="JailerReel" component={JailerReel} durationInFrames={Math.round((JAILER_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="ArkReel" component={ArkReel} durationInFrames={Math.round((ARK_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="EdenAReel" component={EdenAReel} durationInFrames={Math.round((EDENA_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
+			<Composition id="EdenBReel" component={EdenBReel} durationInFrames={Math.round((EDENB_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="LettersReel" component={LettersReel} durationInFrames={Math.round((LETTERS_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="ThomasReel" component={ThomasReel} durationInFrames={Math.round((THOMAS_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="ChristmasJan7Reel" component={ChristmasReel} durationInFrames={Math.round((CHRISTMAS7_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
