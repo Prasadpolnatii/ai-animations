@@ -266,5 +266,25 @@
   "peak_ms": 2266,
   "dur_ms": 8000,
   "gain_db": 2.0
+ },
+ "flaming-sword": {
+  "peak_ms": 408,
+  "dur_ms": 3000,
+  "gain_db": -4.6
+ },
+ "angel-wings": {
+  "peak_ms": 584,
+  "dur_ms": 2480,
+  "gain_db": 1.5
+ },
+ "flood-surge": {
+  "peak_ms": 2412,
+  "dur_ms": 4000,
+  "gain_db": -2.5
+ },
+ "mountain-spring": {
+  "peak_ms": 1650,
+  "dur_ms": 5000,
+  "gain_db": 28.1
  }
 }

@@ -56,3 +56,12 @@ Prompts that made them are in the ElevenLabs flows "calledtoserve SFX library" a
 | desert-wind.mp3 | 8 s | wind over dunes, sand hiss |
 | radar-sweep.mp3 | 3 s | satellite/radar scan sweep with a soft ping |
 | sea-shore.mp3 | 8 s | calm waves on a flat shore |
+
+### Added for Eden B (Lost in the Bible #2), flow "calledtoserve: Eden B SFX"
+
+| file | length | use for |
+|---|---|---|
+| flaming-sword.mp3 | 3 s | flaming sword igniting and spinning |
+| angel-wings.mp3 | 2.5 s | huge wings unfolding and beating once |
+| flood-surge.mp3 | 4 s | sea water rushing over low land |
+| mountain-spring.mp3 | 5 s | spring bubbling from rocks, alpine wind, eagle |
