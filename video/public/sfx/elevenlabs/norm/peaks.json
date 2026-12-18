@@ -246,5 +246,25 @@
   "peak_ms": 1694,
   "dur_ms": 6000,
   "gain_db": 7.0
+ },
+ "garden-river": {
+  "peak_ms": 6533,
+  "dur_ms": 8000,
+  "gain_db": 26.4
+ },
+ "desert-wind": {
+  "peak_ms": 2699,
+  "dur_ms": 8000,
+  "gain_db": 19.3
+ },
+ "radar-sweep": {
+  "peak_ms": 40,
+  "dur_ms": 3000,
+  "gain_db": -3.2
+ },
+ "sea-shore": {
+  "peak_ms": 2266,
+  "dur_ms": 8000,
+  "gain_db": 2.0
  }
 }

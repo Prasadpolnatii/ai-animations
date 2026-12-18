@@ -47,3 +47,12 @@ Prompts that made them are in the ElevenLabs flows "calledtoserve SFX library" a
 | sail-pass.mp3 | 3.0 s | sailing ship passing (sail snap, waves on hull) |
 | heartbeat-tension.mp3 | 3.0 s | three slow heartbeats before a twist |
 | water-basin.mp3 | 2.5 s | water poured into a basin, cloth wrung |
+
+### Added for Eden A (reference style, no music), flow "calledtoserve: Eden A SFX"
+
+| file | length | use for |
+|---|---|---|
+| garden-river.mp3 | 8 s | river over stones + birdsong (garden scenes) |
+| desert-wind.mp3 | 8 s | wind over dunes, sand hiss |
+| radar-sweep.mp3 | 3 s | satellite/radar scan sweep with a soft ping |
+| sea-shore.mp3 | 8 s | calm waves on a flat shore |
