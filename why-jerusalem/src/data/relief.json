@@ -1,0 +1,38 @@
+[
+ {
+  "name": "med_z6",
+  "file": "relief/med_z6.png",
+  "z": 6,
+  "x0": 29,
+  "y0": 20,
+  "w": 3072,
+  "h": 2048
+ },
+ {
+  "name": "levant_z8",
+  "file": "relief/levant_z8.png",
+  "z": 8,
+  "x0": 148,
+  "y0": 100,
+  "w": 2304,
+  "h": 2048
+ },
+ {
+  "name": "judea_z10",
+  "file": "relief/judea_z10.png",
+  "z": 10,
+  "x0": 609,
+  "y0": 412,
+  "w": 1536,
+  "h": 2048
+ },
+ {
+  "name": "jerusalem_z12",
+  "file": "relief/jerusalem_z12.png",
+  "z": 12,
+  "x0": 2446,
+  "y0": 1664,
+  "w": 2048,
+  "h": 1280
+ }
+]

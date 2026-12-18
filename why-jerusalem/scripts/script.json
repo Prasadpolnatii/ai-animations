@@ -1,0 +1,14 @@
+{
+  "title": "Why Jerusalem? — Cold Open (style test)",
+  "voice": "am_michael",
+  "segments": [
+    {"id": "s1", "text": "Around the year thirty-three, on a rocky hill just outside the walls of Jerusalem, Rome executed a man from Galilee."},
+    {"id": "s2", "text": "To the empire, it was nothing. Rome crucified thousands of people. Nobody in the capital would have noticed."},
+    {"id": "s3", "text": "But within three hundred years, the empire that killed him would bow to his name."},
+    {"id": "s4", "text": "Even Rome's own historian, Tacitus, wrote it down. Christus... executed by Pontius Pilate."},
+    {"id": "s5", "text": "And here's the thing I can't stop thinking about."},
+    {"id": "s6", "text": "He grew up here. Nazareth. A village of maybe a few hundred people, more than a hundred kilometers to the north."},
+    {"id": "s7", "text": "So why did it end here? Why at Passover? Why Pilate? Why this hill?"},
+    {"id": "s8", "text": "To answer that, we have to look at the map."}
+  ]
+}
