@@ -140,10 +140,11 @@ const plan = (e: Fx) => {
 	const p = PEAKS[e.n];
 	const start = e.peak - p.peak_ms;
 	const cut = CUTS.find((c) => c > e.peak) ?? DURATION_MS;
-	const end = Math.min(start + p.dur_ms, e.cap !== undefined ? start + e.cap : Infinity, e.endAt ?? Infinity, cut - (e.pre ?? 0));
+	const prev = [...CUTS].reverse().find((c) => c <= e.peak) ?? -Infinity; // nothing leaks back across the previous cut
+	const end = Math.min(start + p.dur_ms, e.cap !== undefined ? start + e.cap : Infinity, (e.endAt ?? Infinity) - 150, cut - Math.max(150, e.pre ?? 0));
 	const fade = Math.min(e.fade ?? 400, Math.max(60, (end - start) * 0.5));
 	const gain = (t: number) => {
-		let g = e.vol * Math.max(0, Math.min(1, (end - t) / fade));
+		let g = e.vol * Math.max(0, Math.min(1, (end - t) / fade)) * Math.max(0, Math.min(1, (t - prev) / 60));
 		for (const [a, b] of DROPS) if (t > a - 150 && t < b) g *= Math.max(0, Math.min(1, (a - t) / 150));
 		return g;
 	};
