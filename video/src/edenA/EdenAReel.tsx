@@ -3,7 +3,8 @@ import {Audio} from '@remotion/media';
 import {AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {aim, GlobeBorders, GlobeCam, GlobeSurface, globePoint} from '../components/Globe';
 import {Watermark} from '../components/Text';
-import {BlackBeat, ChapterTitle, condensed, CountUp, DOC_GOLD, DocCaptions, docChunks, GlowRiver, PhotoCard, PhotoReveal} from '../components/DocFx';
+import {BlackBeat, ChapterTitle, condensed, CountUp, DOC_GOLD, DocCaptions, docChunks, PhotoCard, PhotoReveal} from '../components/DocFx';
+import {LivingRiver, RadarRiver, RiverBloom} from '../components/RiverFx';
 import {fr, makeAt, Word} from '../lib/timing';
 import {sans, serif} from '../lib/fonts';
 import wordsJson from './words.json';
@@ -265,8 +266,8 @@ export const EdenAReel: React.FC = () => {
 			) : null}
 
 			{/* S3 · the two that still flow: drawn on the globe, then the real place they meet */}
-			<GlowRiver cam={cam} pts={TIGRIS} frame={frame} start={F('Tigris', 1, -250)} dur={18} end={F('Euphrates', 1, 500)} label="TIGRIS" labelAt={0.45} labelDx={-80} />
-			<GlowRiver cam={cam} pts={EUPHRATES} frame={frame} start={F('Euphrates', 1, -300)} dur={18} end={F('Euphrates', 1, 500)} label="EUPHRATES" labelAt={0.4} labelDx={70} labelDy={50} />
+			<LivingRiver id="t1" cam={cam} pts={TIGRIS} frame={frame} start={F('Tigris', 1, -300)} dur={20} end={F('Euphrates', 1, 500)} label="TIGRIS" w0={6} w1={22} labelSize={42} />
+			<LivingRiver id="e1" cam={cam} pts={EUPHRATES} frame={frame} start={F('Euphrates', 1, -350)} dur={20} end={F('Euphrates', 1, 500)} label="EUPHRATES" w0={6} w1={24} labelSize={42} labelSide={-1} />
 			<PhotoReveal
 				src="edenA/photos/confluence.jpg"
 				frame={frame}
@@ -329,7 +330,7 @@ export const EdenAReel: React.FC = () => {
 			) : null}
 
 			{/* S6 · the dry river across Arabia, with its length */}
-			<GlowRiver cam={cam} pts={KUWAIT_RIVER} frame={frame} start={S6[0] + 6} dur={40} end={S8[1]} color="#ffcf6a" dashed width={8} label="THE DRY RIVER" labelAt={0.55} labelDy={-40} />
+			<RadarRiver id="k1" cam={cam} pts={KUWAIT_RIVER} frame={frame} start={S6[0] + 6} dur={40} end={S8[1]} width={12} label="THE DRY RIVER" labelSize={40} />
 			<CountUp to={600} suffix=" km" sub="WADI AL-RUMMAH → THE GULF" frame={frame} start={S6[0] + 6} dur={40} end={S6[1]} y={230} plus />
 			<PhotoCard src="edenA/photos/rummah_valley.jpg" frame={frame} start={F('running', 1, -150)} end={S6[1]} x={790} y={1010} w={320} h={300} label="WADI AL-RUMMAH TODAY" credit="Photo: Slayym, CC BY-SA 4.0" rot={3} />
 			{frame >= S6[0] + 20 && frame < S6[1] ? (
@@ -377,11 +378,12 @@ export const EdenAReel: React.FC = () => {
 			{/* S11 · if the four met: the head of the Gulf; the sea now covers the land */}
 			{frame >= S11[0] ? (
 				<>
-					<GlowRiver cam={cam} pts={TIGRIS} frame={frame} start={S11[0]} dur={16} end={F('sea', 1, -150)} label="TIGRIS" labelAt={0.3} labelDx={-70} />
-					<GlowRiver cam={cam} pts={EUPHRATES} frame={frame} start={S11[0] + 3} dur={16} end={F('sea', 1, -150)} label="EUPHRATES" labelAt={0.35} labelDy={60} />
-					<GlowRiver cam={cam} pts={KARUN} frame={frame} start={S11[0] + 6} dur={14} end={F('sea', 1, -150)} color="#8fe39a" label="GIHON?" labelAt={0.2} labelDx={40} />
-					<GlowRiver cam={cam} pts={KUWAIT_RIVER} frame={frame} start={S11[0] + 9} dur={16} end={F('sea', 1, -150)} color="#ffcf6a" dashed label="PISHON?" labelAt={0.62} labelDx={-40} labelDy={50} />
-					<GlowRiver cam={cam} pts={SHATT} frame={frame} start={S11[0] + 14} dur={8} end={F('sea', 1, -150)} />
+					<LivingRiver id="t2" cam={cam} pts={TIGRIS} frame={frame} start={S11[0]} dur={18} end={F('sea', 1, -150)} label="TIGRIS" w0={5} w1={20} labelSize={36} />
+					<LivingRiver id="e2" cam={cam} pts={EUPHRATES} frame={frame} start={S11[0] + 3} dur={18} end={F('sea', 1, -150)} label="EUPHRATES" w0={5} w1={22} labelSize={36} labelSide={-1} />
+					<LivingRiver id="g2" cam={cam} pts={KARUN} frame={frame} start={S11[0] + 6} dur={16} end={F('sea', 1, -150)} color="#9ff0b4" deep="#1f8f6a" label="GIHON?" w0={4} w1={16} labelSize={34} />
+					<RadarRiver id="k2" cam={cam} pts={KUWAIT_RIVER} frame={frame} start={S11[0] + 6} dur={20} end={F('sea', 1, -150)} label="PISHON?" labelSize={34} width={11} scan={false} />
+					<LivingRiver id="s2" cam={cam} pts={SHATT} frame={frame} start={S11[0] + 18} dur={8} end={F('sea', 1, -150)} w0={20} w1={30} />
+					<RiverBloom cam={cam} at={GULF_HEAD} frame={frame} start={F('here', 1, -300)} end={F('sea', 1, -150)} />
 					{head.visible && frame >= F('here', 1, -150) && frame < F('sea', 1, -150) ? (
 						<div style={{position: 'absolute', left: head.x, top: head.y, translate: '-50% -50%'}}>
 							<div style={{width: 40, height: 40, borderRadius: 20, background: 'rgba(242,196,107,.9)', boxShadow: `0 0 ${30 + 14 * Math.sin(frame / 3)}px ${DOC_GOLD}`, border: '4px solid white'}} />
