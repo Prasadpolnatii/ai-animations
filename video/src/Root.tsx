@@ -16,6 +16,7 @@ import {ApostlesCover} from './covers/ApostlesCover';
 import {JailerCover} from './covers/JailerCover';
 import {ArkCover} from './covers/ArkCover';
 import {EdenACover} from './covers/EdenACover';
+import {EdenBCover} from './covers/EdenBCover';
 import {LettersReel, DURATION_MS as LETTERS_MS} from './letters/LettersReel';
 import {ApostlesReel, DURATION_MS as APOSTLES_MS} from './apostles/ApostlesReel';
 import {JailerReel, DURATION_MS as JAILER_MS} from './jailer/JailerReel';
@@ -56,6 +57,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="Cover-jailer" component={JailerCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="Cover-ark" component={ArkCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="Cover-edenA" component={EdenACover} durationInFrames={1} fps={30} width={1080} height={1920} />
+			<Composition id="Cover-edenB" component={EdenBCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="ApostlesReel" component={ApostlesReel} durationInFrames={Math.round((APOSTLES_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="JailerReel" component={JailerReel} durationInFrames={Math.round((JAILER_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="ArkReel" component={ArkReel} durationInFrames={Math.round((ARK_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
