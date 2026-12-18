@@ -1,0 +1,35 @@
+{
+ "title": "Lost in the Bible, part 2: Where was the Garden of Eden?",
+ "style": "Our usual flow: hook ladder every ~8 s, four numbered theories, comment bait, music bed with stop-downs, part 3 teaser",
+ "sources": {
+  "God planted a garden in Eden, in the east": "SCRIPTURE: Genesis 2:8",
+  "a river out of Eden split into four": "SCRIPTURE: Genesis 2:10",
+  "Pishon, Havilah, gold": "SCRIPTURE: Genesis 2:11-12",
+  "Gihon, land of Cush": "SCRIPTURE: Genesis 2:13",
+  "Tigris and Euphrates": "SCRIPTURE: Genesis 2:14",
+  "theory 1, head of the Persian Gulf, now under the sea": "THEORY: Juris Zarins (Smithsonian 1987; National Geographic)",
+  "theory 2, eastern Turkey, where the Tigris and Euphrates both begin": "Both rivers rise in the Armenian Highlands of eastern Turkey (Euphrates: Karasu and Murat; Tigris: near Lake Hazar). THEORY: highland Eden (e.g. David Rohl places it near Tabriz)",
+  "theory 3, Josephus: Pishon = Ganges, Gihon = Nile": "TRADITION: Josephus, Antiquities of the Jews 1.1.3",
+  "theory 4, Jerusalem's spring is called Gihon": "SCRIPTURE: the Gihon Spring of Jerusalem, 1 Kings 1:33-38, 2 Chronicles 32:30. TRADITION: Jewish and Christian writers linked Eden and the temple mount (cf. Ezekiel 28:13-14, 47:1-12)",
+  "cherubim guard the way back": "SCRIPTURE: Genesis 3:24",
+  "river of life and tree of life": "SCRIPTURE: Revelation 22:1-2",
+  "part 3": "Next: Noah's Ark, 'the mountains of Ararat' (Genesis 8:4)"
+ },
+ "chatterbox": {"N": {"exaggeration": 0.55, "cfg": 0.35}},
+ "lines": [
+  {"who": "N", "text": "God gave directions to the Garden of Eden. So why has no one ever found it?", "gap": 450},
+  {"who": "N", "text": "Genesis says a river flowed out of Eden, and split into four.", "gap": 300},
+  {"who": "N", "text": "Two we know. The Tigris, and the Euphrates.", "gap": 500},
+  {"who": "N", "text": "But two have vanished. The Pishon, and the Gihon.", "gap": 300},
+  {"who": "N", "text": "And after Adam and Eve left, God placed cherubim to guard the way back.", "gap": 500},
+  {"who": "N", "text": "So where was Eden? There are four theories.", "gap": 300},
+  {"who": "N", "text": "One. Under the sea, at the head of the Persian Gulf, where the rivers once met.", "gap": 300},
+  {"who": "N", "text": "Two. The mountains of Turkey, where the Tigris and the Euphrates both begin.", "gap": 300},
+  {"who": "N", "text": "Three. The historian Josephus said the Gihon was the Nile, and the Pishon was the Ganges.", "gap": 450},
+  {"who": "N", "text": "And four, the strangest. Jerusalem. Because the spring beside the temple mount is called the Gihon.", "gap": 450},
+  {"who": "N", "text": "Which one do you believe? One, two, three, or four?", "gap": 600},
+  {"who": "N", "text": "But the Bible's last page has a surprise. A river flowing from the throne of God, and beside it, the tree of life.", "gap": 400},
+  {"who": "N", "text": "Eden is not only lost. It is coming back.", "gap": 500},
+  {"who": "N", "text": "Next time: where did Noah's Ark land? Follow, so you don't miss it.", "gap": 0}
+ ]
+}
