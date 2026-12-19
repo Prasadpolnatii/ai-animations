@@ -1,0 +1,28 @@
+{
+  "name": "antikythera-mechanism",
+  "version": "1.0.0",
+  "description": "A 9:16 cinematic history short built entirely from code: C++ (WebAssembly geometry + native audio synth) and Three.js",
+  "scripts": {
+    "build:cpp": "./build.sh",
+    "build:geo": "node scripts/prep-geo.mjs",
+    "dev": "vite",
+    "build": "npm run build:cpp && npm run build:geo && vite build",
+    "preview": "vite preview",
+    "render": "node scripts/render.mjs",
+    "stills": "node scripts/render.mjs --stills"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/playfair-display": "^5.3.1",
+    "three": "^0.170.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "private": true,
+  "type": "module"
+}
