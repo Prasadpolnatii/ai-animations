@@ -249,8 +249,8 @@ export const C7: ChapterDef = {
           region="jerusalem"
           mood="dusk"
           keys={[
-            { t: s("c7_11", 0.3), target: "golgotha", dist: 2.6, az: 70, el: 24 },
-            { t: B("c7_11").end + 0.5, target: "golgotha", dist: 1.7, az: 55, el: 18 },
+            { t: s("c7_11", 0.3), target: "golgotha", dist: 1.6, az: 70, el: 22 },
+            { t: B("c7_11").end + 0.5, target: "golgotha", dist: 0.9, az: 50, el: 17 },
           ]}
           fog={[3, 14]}
           routes={ROADS_OUT.map((r, i) => ({ at: W("c7_11", "roads") + i * 0.25, dur: 1.2, pts: r, color: colors.paper, width: 6, lift: 0.02 }))}
@@ -304,8 +304,8 @@ export const C7: ChapterDef = {
           region="jerusalem"
           mood="dusk"
           keys={[
-            { t: s("c7_15", 0.4), target: "golgotha", dist: 2.0, az: 250, el: 18, fov: 34 },
-            { t: B("c7_15").end + 2, target: "golgotha", dist: 3.4, az: 230, el: 20, fov: 36 },
+            { t: s("c7_15", 0.4), target: "golgotha", dist: 1.0, az: 250, el: 16, fov: 34 },
+            { t: B("c7_15").end + 2, target: "golgotha", dist: 2.6, az: 228, el: 20, fov: 36 },
           ]}
           spin={0.2}
           fog={[3, 16]}

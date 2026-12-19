@@ -140,9 +140,9 @@ export const C1: ChapterDef = {
         <TerrainShot
           region="jerusalem"
           keys={[
-            { t: s("c1_09", 0.4), target: "templeMount", dist: 9, az: 70, el: 34 },
-            { t: W("c1_09", "platform"), target: "templeMount", dist: 4.2, az: 40, el: 30 },
-            { t: B("c1_09").end + 0.5, target: "templeMount", dist: 2.9, az: 20, el: 26 },
+            { t: s("c1_09", 0.4), target: "templeMount", dist: 6, az: 70, el: 34 },
+            { t: W("c1_09", "platform"), target: "templeMount", dist: 2.2, az: 40, el: 28 },
+            { t: B("c1_09").end + 0.5, target: "templeMount", dist: 1.1, az: 15, el: 22 },
           ]}
           areas={[{ at: W("c1_09", "platform"), poly: TEMPLE_PLATFORM, fill: "rgba(201,154,46,0.45)", stroke: "#f2c55c" }]}
           beacons={[{ at: W("c1_09", "masterpiece"), p: "templeMount", height: 1.1 }]}

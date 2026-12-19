@@ -2,6 +2,7 @@ import React from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
 import { CityPin, MapLabel, MarkerRoute, smooth } from "../../components/Annotations";
+import { JerusalemCity } from "../../components/JerusalemCity";
 import { Mood, Orbit, orbitCamera, project2D, regionPoint, RegionName, TerrainRegion } from "../../components/TerrainRegion";
 import { LonLat } from "../../lib/geo";
 import { colors, fonts } from "../../theme";
@@ -86,7 +87,9 @@ export const TerrainShot: React.FC<{
   beacons?: TBeacon[];
   children?: React.ReactNode;
   overlay?: (project: (p: Place, lift?: number) => [number, number] | null, t: number) => React.ReactNode;
-}> = ({ region, keys, mood = "day", fog, spin = 0.6, pins = [], routes = [], areas = [], labels = [], beacons = [], children, overlay }) => {
+  /** Show the 3D model of Jerusalem c. AD 30 (default: on for the "jerusalem" region). */
+  city?: boolean;
+}> = ({ region, keys, mood = "day", fog, spin = 0.6, pins = [], routes = [], areas = [], labels = [], beacons = [], children, overlay, city }) => {
   const t = useT();
   const { start } = useShot();
   const lf = useLocalFrame();
@@ -97,6 +100,7 @@ export const TerrainShot: React.FC<{
   return (
     <AbsoluteFill>
       <TerrainRegion name={region} cam={cam} mood={mood} fog={fog}>
+        {(city ?? region === "jerusalem") ? <JerusalemCity mood={mood} /> : null}
         {beacons.map((b, i) => <Beacon key={i} region={region} b={b} t={t} />)}
       </TerrainRegion>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>

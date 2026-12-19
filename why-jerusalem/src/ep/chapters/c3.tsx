@@ -209,9 +209,9 @@ export const C3: ChapterDef = {
           region="jerusalem"
           mood="dusk"
           keys={[
-            { t: s("c3_13", 0.4), target: "templeMount", dist: 2.0, az: 268, el: 13, fov: 30 },
-            { t: W("c3_13", "there"), target: "templeMount", dist: 2.4, az: 270, el: 17, fov: 36 },
-            { t: B("c3_14").end + 2.0, target: "templeMount", dist: 3.0, az: 262, el: 24, fov: 38 },
+            { t: s("c3_13", 0.4), target: "templeMount", dist: 1.2, az: 266, el: 11, fov: 34 },
+            { t: W("c3_13", "there"), target: "templeMount", dist: 1.45, az: 270, el: 14, fov: 38 },
+            { t: B("c3_14").end + 2.0, target: "templeMount", dist: 2.0, az: 260, el: 21, fov: 40 },
           ]}
           spin={0.15}
           fog={[3, 16]}

@@ -112,9 +112,9 @@ export const C4: ChapterDef = {
         <TerrainShot
           region="jerusalem"
           keys={[
-            { t: s("c4_07", 0.35), target: "templeMount", dist: 3.2, az: 200, el: 32 },
-            { t: W("c4_07", "Antonia"), target: "antonia", dist: 1.9, az: 210, el: 30 },
-            { t: B("c4_08").end + 0.5, target: "antonia", dist: 1.5, az: 225, el: 26 },
+            { t: s("c4_07", 0.35), target: "templeMount", dist: 2.0, az: 200, el: 30 },
+            { t: W("c4_07", "Antonia"), target: "antonia", dist: 0.95, az: 212, el: 26 },
+            { t: B("c4_08").end + 0.5, target: "antonia", dist: 0.7, az: 228, el: 22 },
           ]}
           areas={[{ at: s("c4_07", 0.1), poly: TEMPLE_PLATFORM, fill: "rgba(201,154,46,0.35)", stroke: "#f2c55c" }]}
           pins={[
