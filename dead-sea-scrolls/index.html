@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Dead Sea Scrolls — C++ × Three.js</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+      body { display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; }
+      #out { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; background: #000; }
+      #start {
+        position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        padding: 18px 34px; border-radius: 999px; border: 2px solid #f4b942; background: rgba(0, 0, 0, 0.6);
+        color: #f4b942; font: 700 22px system-ui, sans-serif; letter-spacing: 2px; cursor: pointer;
+      }
+      #start[hidden] { display: none; }
+      #status { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; color: #b9a98a; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <canvas id="out"></canvas>
+    <button id="start" hidden>▶ PLAY</button>
+    <div id="status">Loading…</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
