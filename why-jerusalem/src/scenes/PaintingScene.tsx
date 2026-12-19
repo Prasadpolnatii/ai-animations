@@ -11,7 +11,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const S = "painting" as const;
 
 // Painting box on screen (before the scene camera is applied).
-const BOX = { x: 960, y: 560, w: 700, h: 1000 };
+const BOX = { x: 960, y: 542, w: 500, h: 785 }; // painting aspect (1331x2090), inside the letterbox
 const at = (fx: number, fy: number): [number, number] => [BOX.x - BOX.w / 2 + fx * BOX.w, BOX.y - BOX.h / 2 + fy * BOX.h];
 const CITY = at(0.7, 0.835);
 const FACE = at(0.52, 0.24);
@@ -32,11 +32,11 @@ export const PaintingScene: React.FC = () => {
   // Scene camera: (scale, focus point) keyframes, eased.
   const keys = [
     { t: tPaint, s: 1.0, p: [960, 560] },
-    { t: tWalls - 8, s: 1.12, p: [960, 600] },
-    { t: tWalls + 22, s: 1.95, p: CITY },
-    { t: tRome, s: 1.95, p: CITY },
-    { t: tRome + 34, s: 1.55, p: FACE },
-    { t: tGal + 40, s: 1.68, p: FACE },
+    { t: tWalls - 8, s: 1.1, p: [960, 560] },
+    { t: tWalls + 22, s: 2.5, p: CITY },
+    { t: tRome, s: 2.5, p: CITY },
+    { t: tRome + 34, s: 2.0, p: FACE },
+    { t: tGal + 40, s: 2.15, p: FACE },
   ];
   const ts = keys.map((k) => k.t);
   const ease = Easing.bezier(0.6, 0, 0.25, 1);
@@ -68,9 +68,9 @@ export const PaintingScene: React.FC = () => {
           seed="murillo"
           imgStyle={{ filter: `contrast(1.08) brightness(${lightFlicker})` }}
         />
-        <HandCircle x={CITY[0]} y={CITY[1]} rx={130} ry={44} width={4.5}
+        <HandCircle x={CITY[0]} y={CITY[1]} rx={95} ry={32} width={3.6}
           progress={interpolate(frame, [tJeru - 4, tJeru + 16], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) })} />
-        <HandNote x={CITY[0] - 60} y={CITY[1] + 36} text="Jerusalem" size={46} at={tJeru + 10} rotate={-6} />
+        <HandNote x={CITY[0] - 45} y={CITY[1] + 26} text="Jerusalem" size={36} at={tJeru + 10} rotate={-6} />
       </AbsoluteFill>
 
       {/* Lower-third: who */}

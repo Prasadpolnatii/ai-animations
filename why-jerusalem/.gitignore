@@ -5,3 +5,9 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+whisper.cpp
+
+# Generated masters / placeholder test voice (regenerate with scripts/)
+public/music/c[0-9].wav
+public/vo/ep/
+.stills.mjs

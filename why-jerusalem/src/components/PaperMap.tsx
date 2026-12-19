@@ -22,6 +22,7 @@ const FADE: Record<string, [number, number]> = {
   levant_z8: [6.6, 7.2],
   judea_z10: [9.0, 9.6],
   jerusalem_z12: [11.0, 11.6],
+  city_z15: [13.6, 14.4],
 };
 
 const ReliefLayer: React.FC<{ cam: Camera; w: number; h: number }> = ({ cam, w, h }) => {
@@ -33,7 +34,7 @@ const ReliefLayer: React.FC<{ cam: Camera; w: number; h: number }> = ({ cam, w, 
     const top = h / 2 + (r.y0 / n - my(cam.lat)) * size;
     const width = (r.w / 256 / n) * size;
     const height = (r.h / 256 / n) * size;
-    const [a, b] = FADE[r.name];
+    const [a, b] = FADE[r.name] ?? [r.z - 1.4, r.z - 0.6];
     const opacity = i === 0 ? 1 : interpolate(cam.zoom, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     return { r, i, left, top, width, height, opacity };
   });

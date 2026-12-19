@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NE = pathlib.Path(sys.argv[1])
+NE = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/claude-0/s/247676481356/scratchpad/geo")
 CACHE = pathlib.Path("/tmp/claude-0/s/247676481356/scratchpad/tiles")
 CACHE.mkdir(parents=True, exist_ok=True)
 
@@ -149,27 +149,32 @@ def build(name, z, bbox, exag, land_src, smooth=0.0, contour=0, shade_k=0.22):
             "w": w, "h": h}, dem
 
 
-meta = []
-ne_land50 = NE / "ne_50m_land.geojson"
-ne_land10 = ROOT / "src/data/land_levant.json"  # 10m land, pre-clipped
-# Lakes file for the mask: reuse the clipped one written by mapshaper.
-(NE / "lakes.json").write_text((ROOT / "src/data/lakes.json").read_text())
+def main():
+    meta = []
+    ne_land50 = NE / "ne_50m_land.geojson"
+    ne_land10 = ROOT / "src/data/land_levant.json"  # 10m land, pre-clipped
+    # Lakes file for the mask: reuse the clipped one written by mapshaper.
+    (NE / "lakes.json").write_text((ROOT / "src/data/lakes.json").read_text())
 
-m, _ = build("med_z6", 6, (-12, 22, 46, 54), 12, ne_land50); meta.append(m)
-m, _ = build("levant_z8", 8, (29.5, 28.0, 40.5, 36.0), 6, ne_land10); meta.append(m)
-m, _ = build("judea_z10", 10, (34.4, 30.9, 36.1, 32.85), 3, ne_land10, contour=100); meta.append(m)
-m, dem = build("jerusalem_z12", 12, (35.0, 31.6, 35.6, 31.95), 1.5, ne_land10, contour=50); meta.append(m)
+    m, _ = build("med_z6", 6, (-12, 22, 46, 54), 12, ne_land50); meta.append(m)
+    m, _ = build("levant_z8", 8, (29.5, 28.0, 40.5, 36.0), 6, ne_land10); meta.append(m)
+    m, _ = build("judea_z10", 10, (34.4, 30.9, 36.1, 32.85), 3, ne_land10, contour=100); meta.append(m)
+    m, dem = build("jerusalem_z12", 12, (35.0, 31.6, 35.6, 31.95), 1.5, ne_land10, contour=50); meta.append(m)
 
-(ROOT / "src/data/relief.json").write_text(json.dumps(meta, indent=1))
+    (ROOT / "src/data/relief.json").write_text(json.dumps(meta, indent=1))
 
-# High-detail city raster + DEM for the three.js terrain (not part of the 2D
-# map stack, so it is not added to relief.json).
-m14, dem14 = build("jerusalem_z14", 14, (35.17, 31.735, 35.31, 31.83), 1.6, ne_land10, smooth=2.5, contour=20, shade_k=0.3)
-step = 3
-d = dem14[::step, ::step]
-(ROOT / "src/data/jerusalem_dem.json").write_text(json.dumps({
-    "z": m14["z"], "x0": m14["x0"], "y0": m14["y0"], "w": m14["w"], "h": m14["h"], "step": step,
-    "cols": d.shape[1], "rows": d.shape[0],
-    "heights": [int(round(v)) for v in d.flatten()],
-}))
-print("dem", d.shape, d.min(), d.max())
+    # High-detail city raster + DEM for the three.js terrain (not part of the 2D
+    # map stack, so it is not added to relief.json).
+    m14, dem14 = build("jerusalem_z14", 14, (35.17, 31.735, 35.31, 31.83), 1.6, ne_land10, smooth=2.5, contour=20, shade_k=0.3)
+    step = 3
+    d = dem14[::step, ::step]
+    (ROOT / "src/data/jerusalem_dem.json").write_text(json.dumps({
+        "z": m14["z"], "x0": m14["x0"], "y0": m14["y0"], "w": m14["w"], "h": m14["h"], "step": step,
+        "cols": d.shape[1], "rows": d.shape[0],
+        "heights": [int(round(v)) for v in d.flatten()],
+    }))
+    print("dem", d.shape, d.min(), d.max())
+
+
+if __name__ == "__main__":
+    main()

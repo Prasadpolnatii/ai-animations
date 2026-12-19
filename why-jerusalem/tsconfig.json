@@ -16,6 +16,9 @@
     "resolveJsonModule": true
   },
   "exclude": [
-    "remotion.config.ts"
+    "remotion.config.ts",
+    "whisper.cpp",
+    "node_modules",
+    "out"
   ]
 }

@@ -4,57 +4,65 @@
  "lines": [
   {
    "id": "s1",
+   "beat": "c0_01",
    "text": "Around the year thirty-three, on a rocky hill just outside the walls of Jerusalem, Rome executed a man from Galilee.",
-   "file": "vo/s1.wav",
+   "file": "vo/ep/c0_01.wav",
    "start": 1.4,
    "duration": 8.32
   },
   {
    "id": "s2",
+   "beat": "c0_02",
    "text": "To the empire, it was nothing. Rome crucified thousands of people. Nobody in the capital would have noticed.",
-   "file": "vo/s2.wav",
+   "file": "vo/ep/c0_02.wav",
    "start": 10.52,
    "duration": 7.125
   },
   {
    "id": "s3",
+   "beat": "c0_03",
    "text": "But within three hundred years, the empire that killed him would bow to his name.",
-   "file": "vo/s3.wav",
+   "file": "vo/ep/c0_03.wav",
    "start": 18.145,
    "duration": 4.779
   },
   {
    "id": "s4",
+   "beat": "c0_04",
    "text": "Even Rome's own historian, Tacitus, wrote it down. Christus... executed by Pontius Pilate.",
-   "file": "vo/s4.wav",
+   "file": "vo/ep/c0_04.wav",
    "start": 23.624,
    "duration": 7.104
   },
   {
    "id": "s5",
+   "beat": "c0_05",
    "text": "And here's the thing I can't stop thinking about.",
-   "file": "vo/s5.wav",
+   "file": "vo/ep/c0_05.wav",
    "start": 31.428,
    "duration": 2.816
   },
   {
    "id": "s6",
+   "beat": "c0_06",
    "text": "He grew up here. Nazareth. A village of maybe a few hundred people, more than a hundred kilometers to the north.",
-   "file": "vo/s6.wav",
+   "file": "vo/ep/c0_06.wav",
    "start": 34.594,
    "duration": 7.275
   },
   {
    "id": "s7",
+   "beat": "c0_07",
    "text": "So why did it end here? Why at Passover? Why Pilate? Why this hill?",
-   "file": "vo/s7.wav",
+   "file": "vo/ep/c0_07.wav",
    "start": 42.469,
    "duration": 4.48
   },
   {
    "id": "s8",
+   "beat": "c0_08",
    "text": "To answer that, we have to look at the map.",
-   "file": "vo/s8.wav",
+   "file": "vo/ep/c0_08.wav",
    "start": 47.649,
    "duration": 2.496
   }

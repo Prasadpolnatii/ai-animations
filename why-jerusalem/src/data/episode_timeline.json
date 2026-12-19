@@ -1,0 +1,917 @@
+{
+ "fps": 30,
+ "chapters": [
+  {
+   "id": "c0",
+   "number": 0,
+   "title": "Cold Open",
+   "dur": 51.545,
+   "card": 0,
+   "beats": [
+    {
+     "id": "c0_01",
+     "file": "vo/ep/c0_01.wav",
+     "start": 1.4,
+     "dur": 8.32
+    },
+    {
+     "id": "c0_02",
+     "file": "vo/ep/c0_02.wav",
+     "start": 10.52,
+     "dur": 7.125
+    },
+    {
+     "id": "c0_03",
+     "file": "vo/ep/c0_03.wav",
+     "start": 18.145,
+     "dur": 4.779
+    },
+    {
+     "id": "c0_04",
+     "file": "vo/ep/c0_04.wav",
+     "start": 23.624,
+     "dur": 7.104
+    },
+    {
+     "id": "c0_05",
+     "file": "vo/ep/c0_05.wav",
+     "start": 31.428,
+     "dur": 2.816
+    },
+    {
+     "id": "c0_06",
+     "file": "vo/ep/c0_06.wav",
+     "start": 34.594,
+     "dur": 7.275
+    },
+    {
+     "id": "c0_07",
+     "file": "vo/ep/c0_07.wav",
+     "start": 42.469,
+     "dur": 4.48
+    },
+    {
+     "id": "c0_08",
+     "file": "vo/ep/c0_08.wav",
+     "start": 47.649,
+     "dur": 2.496
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "number": 1,
+   "title": "A Powder Keg",
+   "dur": 252.58,
+   "card": 4.6,
+   "beats": [
+    {
+     "id": "c1_01",
+     "file": "vo/ep/c1_01.wav",
+     "start": 5.15,
+     "dur": 3.52
+    },
+    {
+     "id": "c1_02",
+     "file": "vo/ep/c1_02.wav",
+     "start": 9.07,
+     "dur": 10.197
+    },
+    {
+     "id": "c1_03",
+     "file": "vo/ep/c1_03.wav",
+     "start": 19.817,
+     "dur": 7.872
+    },
+    {
+     "id": "c1_04",
+     "file": "vo/ep/c1_04.wav",
+     "start": 28.489,
+     "dur": 8.939
+    },
+    {
+     "id": "c1_05",
+     "file": "vo/ep/c1_05.wav",
+     "start": 39.028,
+     "dur": 16.277
+    },
+    {
+     "id": "c1_06",
+     "file": "vo/ep/c1_06.wav",
+     "start": 55.705,
+     "dur": 1.749
+    },
+    {
+     "id": "c1_07",
+     "file": "vo/ep/c1_07.wav",
+     "start": 58.454,
+     "dur": 6.293
+    },
+    {
+     "id": "c1_08",
+     "file": "vo/ep/c1_08.wav",
+     "start": 65.297,
+     "dur": 17.643
+    },
+    {
+     "id": "c1_09",
+     "file": "vo/ep/c1_09.wav",
+     "start": 83.74,
+     "dur": 16.085
+    },
+    {
+     "id": "c1_10",
+     "file": "vo/ep/c1_10.wav",
+     "start": 101.375,
+     "dur": 14.699
+    },
+    {
+     "id": "c1_11",
+     "file": "vo/ep/c1_11.wav",
+     "start": 116.974,
+     "dur": 6.592
+    },
+    {
+     "id": "c1_12",
+     "file": "vo/ep/c1_12.wav",
+     "start": 124.266,
+     "dur": 11.179
+    },
+    {
+     "id": "c1_13",
+     "file": "vo/ep/c1_13.wav",
+     "start": 135.995,
+     "dur": 10.987
+    },
+    {
+     "id": "c1_14",
+     "file": "vo/ep/c1_14.wav",
+     "start": 147.532,
+     "dur": 11.584
+    },
+    {
+     "id": "c1_15",
+     "file": "vo/ep/c1_15.wav",
+     "start": 160.016,
+     "dur": 4.075
+    },
+    {
+     "id": "c1_16",
+     "file": "vo/ep/c1_16.wav",
+     "start": 164.641,
+     "dur": 14.848
+    },
+    {
+     "id": "c1_17",
+     "file": "vo/ep/c1_17.wav",
+     "start": 180.289,
+     "dur": 11.221
+    },
+    {
+     "id": "c1_18",
+     "file": "vo/ep/c1_18.wav",
+     "start": 192.06,
+     "dur": 17.408
+    },
+    {
+     "id": "c1_19",
+     "file": "vo/ep/c1_19.wav",
+     "start": 210.018,
+     "dur": 8.235
+    },
+    {
+     "id": "c1_20",
+     "file": "vo/ep/c1_20.wav",
+     "start": 218.803,
+     "dur": 14.869
+    },
+    {
+     "id": "c1_21",
+     "file": "vo/ep/c1_21.wav",
+     "start": 234.672,
+     "dur": 9.493
+    },
+    {
+     "id": "c1_22",
+     "file": "vo/ep/c1_22.wav",
+     "start": 244.865,
+     "dur": 6.315
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "number": 2,
+   "title": "The Man from Galilee",
+   "dur": 200.549,
+   "card": 4.6,
+   "beats": [
+    {
+     "id": "c2_01",
+     "file": "vo/ep/c2_01.wav",
+     "start": 5.15,
+     "dur": 7.019
+    },
+    {
+     "id": "c2_02",
+     "file": "vo/ep/c2_02.wav",
+     "start": 12.719,
+     "dur": 14.933
+    },
+    {
+     "id": "c2_03",
+     "file": "vo/ep/c2_03.wav",
+     "start": 28.452,
+     "dur": 12.8
+    },
+    {
+     "id": "c2_04",
+     "file": "vo/ep/c2_04.wav",
+     "start": 41.802,
+     "dur": 16.917
+    },
+    {
+     "id": "c2_05",
+     "file": "vo/ep/c2_05.wav",
+     "start": 59.619,
+     "dur": 5.333
+    },
+    {
+     "id": "c2_06",
+     "file": "vo/ep/c2_06.wav",
+     "start": 65.552,
+     "dur": 15.061
+    },
+    {
+     "id": "c2_07",
+     "file": "vo/ep/c2_07.wav",
+     "start": 81.163,
+     "dur": 7.339
+    },
+    {
+     "id": "c2_08",
+     "file": "vo/ep/c2_08.wav",
+     "start": 89.052,
+     "dur": 13.248
+    },
+    {
+     "id": "c2_09",
+     "file": "vo/ep/c2_09.wav",
+     "start": 103.9,
+     "dur": 17.685
+    },
+    {
+     "id": "c2_10",
+     "file": "vo/ep/c2_10.wav",
+     "start": 122.135,
+     "dur": 15.061
+    },
+    {
+     "id": "c2_11",
+     "file": "vo/ep/c2_11.wav",
+     "start": 138.196,
+     "dur": 12.565
+    },
+    {
+     "id": "c2_12",
+     "file": "vo/ep/c2_12.wav",
+     "start": 151.311,
+     "dur": 15.317
+    },
+    {
+     "id": "c2_13",
+     "file": "vo/ep/c2_13.wav",
+     "start": 167.178,
+     "dur": 6.379
+    },
+    {
+     "id": "c2_14",
+     "file": "vo/ep/c2_14.wav",
+     "start": 174.557,
+     "dur": 13.632
+    },
+    {
+     "id": "c2_15",
+     "file": "vo/ep/c2_15.wav",
+     "start": 189.089,
+     "dur": 4.864
+    },
+    {
+     "id": "c2_16",
+     "file": "vo/ep/c2_16.wav",
+     "start": 195.053,
+     "dur": 4.096
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "number": 3,
+   "title": "The Road South",
+   "dur": 162.414,
+   "card": 4.6,
+   "beats": [
+    {
+     "id": "c3_01",
+     "file": "vo/ep/c3_01.wav",
+     "start": 5.15,
+     "dur": 4.779
+    },
+    {
+     "id": "c3_02",
+     "file": "vo/ep/c3_02.wav",
+     "start": 10.479,
+     "dur": 5.909
+    },
+    {
+     "id": "c3_03",
+     "file": "vo/ep/c3_03.wav",
+     "start": 16.938,
+     "dur": 19.264
+    },
+    {
+     "id": "c3_04",
+     "file": "vo/ep/c3_04.wav",
+     "start": 37.002,
+     "dur": 8.576
+    },
+    {
+     "id": "c3_05",
+     "file": "vo/ep/c3_05.wav",
+     "start": 46.128,
+     "dur": 15.083
+    },
+    {
+     "id": "c3_06",
+     "file": "vo/ep/c3_06.wav",
+     "start": 62.111,
+     "dur": 2.517
+    },
+    {
+     "id": "c3_07",
+     "file": "vo/ep/c3_07.wav",
+     "start": 65.528,
+     "dur": 16.192
+    },
+    {
+     "id": "c3_08",
+     "file": "vo/ep/c3_08.wav",
+     "start": 84.12,
+     "dur": 7.637
+    },
+    {
+     "id": "c3_09",
+     "file": "vo/ep/c3_09.wav",
+     "start": 92.557,
+     "dur": 14.891
+    },
+    {
+     "id": "c3_10",
+     "file": "vo/ep/c3_10.wav",
+     "start": 107.998,
+     "dur": 17.771
+    },
+    {
+     "id": "c3_11",
+     "file": "vo/ep/c3_11.wav",
+     "start": 126.669,
+     "dur": 6.528
+    },
+    {
+     "id": "c3_12",
+     "file": "vo/ep/c3_12.wav",
+     "start": 133.747,
+     "dur": 9.557
+    },
+    {
+     "id": "c3_13",
+     "file": "vo/ep/c3_13.wav",
+     "start": 144.304,
+     "dur": 3.435
+    },
+    {
+     "id": "c3_14",
+     "file": "vo/ep/c3_14.wav",
+     "start": 150.539,
+     "dur": 5.611
+    },
+    {
+     "id": "c3_15",
+     "file": "vo/ep/c3_15.wav",
+     "start": 157.75,
+     "dur": 3.264
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "number": 4,
+   "title": "Passover",
+   "dur": 201.947,
+   "card": 4.6,
+   "beats": [
+    {
+     "id": "c4_01",
+     "file": "vo/ep/c4_01.wav",
+     "start": 5.15,
+     "dur": 4.203
+    },
+    {
+     "id": "c4_02",
+     "file": "vo/ep/c4_02.wav",
+     "start": 9.903,
+     "dur": 9.664
+    },
+    {
+     "id": "c4_03",
+     "file": "vo/ep/c4_03.wav",
+     "start": 20.467,
+     "dur": 4.715
+    },
+    {
+     "id": "c4_04",
+     "file": "vo/ep/c4_04.wav",
+     "start": 25.732,
+     "dur": 17.835
+    },
+    {
+     "id": "c4_05",
+     "file": "vo/ep/c4_05.wav",
+     "start": 44.117,
+     "dur": 11.136
+    },
+    {
+     "id": "c4_06",
+     "file": "vo/ep/c4_06.wav",
+     "start": 55.803,
+     "dur": 8.597
+    },
+    {
+     "id": "c4_07",
+     "file": "vo/ep/c4_07.wav",
+     "start": 65.3,
+     "dur": 12.352
+    },
+    {
+     "id": "c4_08",
+     "file": "vo/ep/c4_08.wav",
+     "start": 78.202,
+     "dur": 10.517
+    },
+    {
+     "id": "c4_09",
+     "file": "vo/ep/c4_09.wav",
+     "start": 89.619,
+     "dur": 6.869
+    },
+    {
+     "id": "c4_10",
+     "file": "vo/ep/c4_10.wav",
+     "start": 97.488,
+     "dur": 5.76
+    },
+    {
+     "id": "c4_11",
+     "file": "vo/ep/c4_11.wav",
+     "start": 103.798,
+     "dur": 12.587
+    },
+    {
+     "id": "c4_12",
+     "file": "vo/ep/c4_12.wav",
+     "start": 117.385,
+     "dur": 19.264
+    },
+    {
+     "id": "c4_13",
+     "file": "vo/ep/c4_13.wav",
+     "start": 137.649,
+     "dur": 1.685
+    },
+    {
+     "id": "c4_14",
+     "file": "vo/ep/c4_14.wav",
+     "start": 139.734,
+     "dur": 10.453
+    },
+    {
+     "id": "c4_15",
+     "file": "vo/ep/c4_15.wav",
+     "start": 151.087,
+     "dur": 17.323
+    },
+    {
+     "id": "c4_16",
+     "file": "vo/ep/c4_16.wav",
+     "start": 169.31,
+     "dur": 10.624
+    },
+    {
+     "id": "c4_17",
+     "file": "vo/ep/c4_17.wav",
+     "start": 180.484,
+     "dur": 6.251
+    },
+    {
+     "id": "c4_18",
+     "file": "vo/ep/c4_18.wav",
+     "start": 187.635,
+     "dur": 10.091
+    },
+    {
+     "id": "c4_19",
+     "file": "vo/ep/c4_19.wav",
+     "start": 198.926,
+     "dur": 1.621
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "number": 5,
+   "title": "The Longest Night",
+   "dur": 269.732,
+   "card": 4.6,
+   "beats": [
+    {
+     "id": "c5_01",
+     "file": "vo/ep/c5_01.wav",
+     "start": 5.15,
+     "dur": 5.013
+    },
+    {
+     "id": "c5_02",
+     "file": "vo/ep/c5_02.wav",
+     "start": 10.663,
+     "dur": 1.621
+    },
+    {
+     "id": "c5_03",
+     "file": "vo/ep/c5_03.wav",
+     "start": 13.084,
+     "dur": 13.632
+    },
+    {
+     "id": "c5_04",
+     "file": "vo/ep/c5_04.wav",
+     "start": 27.266,
+     "dur": 11.499
+    },
+    {
+     "id": "c5_05",
+     "file": "vo/ep/c5_05.wav",
+     "start": 39.565,
+     "dur": 3.371
+    },
+    {
+     "id": "c5_06",
+     "file": "vo/ep/c5_06.wav",
+     "start": 43.936,
+     "dur": 11.755
+    },
+    {
+     "id": "c5_07",
+     "file": "vo/ep/c5_07.wav",
+     "start": 56.691,
+     "dur": 16.299
+    },
+    {
+     "id": "c5_08",
+     "file": "vo/ep/c5_08.wav",
+     "start": 74.39,
+     "dur": 5.675
+    },
+    {
+     "id": "c5_09",
+     "file": "vo/ep/c5_09.wav",
+     "start": 81.065,
+     "dur": 8.725
+    },
+    {
+     "id": "c5_10",
+     "file": "vo/ep/c5_10.wav",
+     "start": 91.49,
+     "dur": 1.536
+    },
+    {
+     "id": "c5_11",
+     "file": "vo/ep/c5_11.wav",
+     "start": 94.026,
+     "dur": 13.419
+    },
+    {
+     "id": "c5_12",
+     "file": "vo/ep/c5_12.wav",
+     "start": 108.445,
+     "dur": 17.856
+    },
+    {
+     "id": "c5_13",
+     "file": "vo/ep/c5_13.wav",
+     "start": 127.301,
+     "dur": 10.795
+    },
+    {
+     "id": "c5_14",
+     "file": "vo/ep/c5_14.wav",
+     "start": 138.646,
+     "dur": 7.723
+    },
+    {
+     "id": "c5_15",
+     "file": "vo/ep/c5_15.wav",
+     "start": 147.269,
+     "dur": 9.877
+    },
+    {
+     "id": "c5_16",
+     "file": "vo/ep/c5_16.wav",
+     "start": 158.146,
+     "dur": 3.179
+    },
+    {
+     "id": "c5_17",
+     "file": "vo/ep/c5_17.wav",
+     "start": 162.325,
+     "dur": 16.704
+    },
+    {
+     "id": "c5_18",
+     "file": "vo/ep/c5_18.wav",
+     "start": 179.829,
+     "dur": 5.12
+    },
+    {
+     "id": "c5_19",
+     "file": "vo/ep/c5_19.wav",
+     "start": 185.499,
+     "dur": 7.211
+    },
+    {
+     "id": "c5_20",
+     "file": "vo/ep/c5_20.wav",
+     "start": 193.71,
+     "dur": 9.664
+    },
+    {
+     "id": "c5_21",
+     "file": "vo/ep/c5_21.wav",
+     "start": 203.924,
+     "dur": 11.477
+    },
+    {
+     "id": "c5_22",
+     "file": "vo/ep/c5_22.wav",
+     "start": 215.951,
+     "dur": 4.181
+    },
+    {
+     "id": "c5_23",
+     "file": "vo/ep/c5_23.wav",
+     "start": 221.132,
+     "dur": 12.8
+    },
+    {
+     "id": "c5_24",
+     "file": "vo/ep/c5_24.wav",
+     "start": 235.532,
+     "dur": 1.493
+    },
+    {
+     "id": "c5_25",
+     "file": "vo/ep/c5_25.wav",
+     "start": 238.225,
+     "dur": 8.853
+    },
+    {
+     "id": "c5_26",
+     "file": "vo/ep/c5_26.wav",
+     "start": 248.478,
+     "dur": 2.091
+    },
+    {
+     "id": "c5_27",
+     "file": "vo/ep/c5_27.wav",
+     "start": 252.569,
+     "dur": 12.16
+    },
+    {
+     "id": "c5_28",
+     "file": "vo/ep/c5_28.wav",
+     "start": 265.729,
+     "dur": 2.603
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "number": 6,
+   "title": "Golgotha",
+   "dur": 193.93,
+   "card": 4.6,
+   "beats": [
+    {
+     "id": "c6_01",
+     "file": "vo/ep/c6_01.wav",
+     "start": 5.15,
+     "dur": 10.453
+    },
+    {
+     "id": "c6_02",
+     "file": "vo/ep/c6_02.wav",
+     "start": 16.503,
+     "dur": 7.787
+    },
+    {
+     "id": "c6_03",
+     "file": "vo/ep/c6_03.wav",
+     "start": 24.84,
+     "dur": 13.205
+    },
+    {
+     "id": "c6_04",
+     "file": "vo/ep/c6_04.wav",
+     "start": 38.945,
+     "dur": 16.043
+    },
+    {
+     "id": "c6_05",
+     "file": "vo/ep/c6_05.wav",
+     "start": 55.988,
+     "dur": 3.797
+    },
+    {
+     "id": "c6_06",
+     "file": "vo/ep/c6_06.wav",
+     "start": 60.335,
+     "dur": 11.456
+    },
+    {
+     "id": "c6_07",
+     "file": "vo/ep/c6_07.wav",
+     "start": 72.341,
+     "dur": 15.531
+    },
+    {
+     "id": "c6_08",
+     "file": "vo/ep/c6_08.wav",
+     "start": 88.872,
+     "dur": 16.96
+    },
+    {
+     "id": "c6_09",
+     "file": "vo/ep/c6_09.wav",
+     "start": 106.382,
+     "dur": 10.176
+    },
+    {
+     "id": "c6_10",
+     "file": "vo/ep/c6_10.wav",
+     "start": 117.558,
+     "dur": 13.525
+    },
+    {
+     "id": "c6_11",
+     "file": "vo/ep/c6_11.wav",
+     "start": 132.083,
+     "dur": 18.048
+    },
+    {
+     "id": "c6_12",
+     "file": "vo/ep/c6_12.wav",
+     "start": 150.931,
+     "dur": 4.501
+    },
+    {
+     "id": "c6_13",
+     "file": "vo/ep/c6_13.wav",
+     "start": 156.432,
+     "dur": 17.301
+    },
+    {
+     "id": "c6_14",
+     "file": "vo/ep/c6_14.wav",
+     "start": 175.333,
+     "dur": 2.389
+    },
+    {
+     "id": "c6_15",
+     "file": "vo/ep/c6_15.wav",
+     "start": 180.122,
+     "dur": 6.763
+    },
+    {
+     "id": "c6_16",
+     "file": "vo/ep/c6_16.wav",
+     "start": 188.285,
+     "dur": 4.245
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "number": 7,
+   "title": "Why Jerusalem?",
+   "dur": 181.653,
+   "card": 4.6,
+   "beats": [
+    {
+     "id": "c7_01",
+     "file": "vo/ep/c7_01.wav",
+     "start": 5.15,
+     "dur": 11.349
+    },
+    {
+     "id": "c7_02",
+     "file": "vo/ep/c7_02.wav",
+     "start": 17.499,
+     "dur": 7.189
+    },
+    {
+     "id": "c7_03",
+     "file": "vo/ep/c7_03.wav",
+     "start": 25.588,
+     "dur": 16.768
+    },
+    {
+     "id": "c7_04",
+     "file": "vo/ep/c7_04.wav",
+     "start": 42.906,
+     "dur": 6.528
+    },
+    {
+     "id": "c7_05",
+     "file": "vo/ep/c7_05.wav",
+     "start": 50.234,
+     "dur": 12.651
+    },
+    {
+     "id": "c7_06",
+     "file": "vo/ep/c7_06.wav",
+     "start": 63.435,
+     "dur": 10.347
+    },
+    {
+     "id": "c7_07",
+     "file": "vo/ep/c7_07.wav",
+     "start": 74.782,
+     "dur": 15.893
+    },
+    {
+     "id": "c7_08",
+     "file": "vo/ep/c7_08.wav",
+     "start": 92.075,
+     "dur": 1.6
+    },
+    {
+     "id": "c7_09",
+     "file": "vo/ep/c7_09.wav",
+     "start": 94.875,
+     "dur": 7.872
+    },
+    {
+     "id": "c7_10",
+     "file": "vo/ep/c7_10.wav",
+     "start": 103.747,
+     "dur": 10.432
+    },
+    {
+     "id": "c7_11",
+     "file": "vo/ep/c7_11.wav",
+     "start": 115.179,
+     "dur": 7.381
+    },
+    {
+     "id": "c7_12",
+     "file": "vo/ep/c7_12.wav",
+     "start": 123.56,
+     "dur": 11.499
+    },
+    {
+     "id": "c7_13",
+     "file": "vo/ep/c7_13.wav",
+     "start": 136.259,
+     "dur": 13.781
+    },
+    {
+     "id": "c7_14",
+     "file": "vo/ep/c7_14.wav",
+     "start": 151.04,
+     "dur": 4.309
+    },
+    {
+     "id": "c7_15",
+     "file": "vo/ep/c7_15.wav",
+     "start": 156.549,
+     "dur": 4.885
+    },
+    {
+     "id": "c7_16",
+     "file": "vo/ep/c7_16.wav",
+     "start": 163.434,
+     "dur": 10.219
+    }
+   ]
+  }
+ ]
+}

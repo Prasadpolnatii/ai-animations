@@ -7,8 +7,14 @@ scene, sound effect and music cue re-times itself from this file.
 import json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-segs = json.loads((ROOT / "public/vo/segments.json").read_text())
-by_id = {s["id"]: s for s in segs}
+# Narration: the cold-open beats c0_01..c0_08 of the episode (public/vo/ep).
+import soundfile as sf
+by_id = {}
+ep = json.loads((ROOT / "scripts/episode.json").read_text())
+for i, b in enumerate(ep["chapters"][0]["beats"]):
+    info = sf.info(ROOT / "public/vo/ep" / f"{b['id']}.wav")
+    by_id[f"s{i + 1}"] = {"text": b["text"], "file": f"vo/ep/{b['id']}.wav", "beat": b["id"],
+                          "durationSec": round(info.frames / info.samplerate, 3)}
 
 # Pause (seconds) BEFORE each narration line. Pauses are part of the pacing:
 # a beat of silence before a reveal is a hook in itself.
@@ -19,7 +25,7 @@ lines = []
 for sid in ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]:
     t += GAPS[sid]
     s = by_id[sid]
-    lines.append({"id": sid, "text": s["text"], "file": s["file"], "start": round(t, 3), "duration": s["durationSec"]})
+    lines.append({"id": sid, "beat": s["beat"], "text": s["text"], "file": s["file"], "start": round(t, 3), "duration": s["durationSec"]})
     t += s["durationSec"]
 
 L = {l["id"]: l for l in lines}
