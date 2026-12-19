@@ -12,7 +12,7 @@ Usage:
   python tools/audio_audit.py STEMDIR            # STEMDIR holds voice.wav music.wav sfx.wav master.wav cues.json
                                                  # (+ optional sfx_bed.wav: then beds are judged on their own stem)
   python tools/audio_audit.py --voice v.wav --music m.wav --sfx s.wav --master final.mp4 --cues cues.json
-  options: --report out.json  --target -14.5  --tol 0.5  --tp -1.0  --floor -45
+  options: --report out.json  --target -14.5  --tol 0.5  --tp -1.0  --floor -45  --gate 15
 
 cues.json:
   {"duration_s": 57.4, "cuts_s": [18.0, 24.5], "drops_s": [[10.58, 10.96]],
@@ -33,6 +33,7 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 EPS = 1e-10
+FRAME = 1 / 30 + 0.005  # clip starts are quantised to video frames
 
 
 def load(path, sr=None):
@@ -153,7 +154,7 @@ def check_bleed(sfx, sr, clips, cuts, floor):
     t, pk = peak_blocks(sfx, sr)
     covered = np.zeros(len(t), bool)
     for c in clips:
-        covered[(t + 0.01 > c["start_s"]) & (t < c["end_s"] + 0.1)] = True
+        covered[(t + 0.01 > c["start_s"] - FRAME) & (t < c["end_s"] + 0.1)] = True  # Remotion starts clips on a frame
     loud = pk > floor
 
     def blame(r):
@@ -211,6 +212,7 @@ def main():
     ap.add_argument("--tol", type=float, default=0.5)
     ap.add_argument("--tp", type=float, default=-1.0)
     ap.add_argument("--floor", type=float, default=-45.0)
+    ap.add_argument("--gate", type=float, default=15.0, help="speaking = voice window within this many dB of loud speech (p90)")
     a = ap.parse_args()
     if a.dir:
         for k, f in (("voice", "voice.wav"), ("music", "music.wav"), ("sfx", "sfx.wav"), ("sfx_bed", "sfx_bed.wav"),
@@ -234,9 +236,9 @@ def main():
     sb = mono(sb[:n]) if sb is not None else None
     master, msr = load(a.master)
 
-    # speech gate: windows within 20 dB of the loud speech level, never below -50 dBFS
+    # speech gate: 0.3 s windows within --gate dB of the loud speech level (p90), never below -50 dBFS
     _, vw = rms_windows(v, sr, 0.3, 0.1)
-    gate = max(-50.0, float(np.percentile(vw, 90)) - 20)
+    gate = max(-50.0, float(np.percentile(vw, 90)) - a.gate)
 
     report = {"inputs": {k: getattr(a, k) for k in ("voice", "music", "sfx", "sfx_bed", "master", "cues")},
               "speech_gate_dbfs": round(gate, 1)}

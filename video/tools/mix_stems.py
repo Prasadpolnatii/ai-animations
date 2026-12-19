@@ -61,14 +61,26 @@ def ff(args):
     subprocess.run(["ffmpeg", "-v", "error", "-y", *args], check=True)
 
 
-def duck(src, key, out, depth_db, speech_db, release):
-    """sidechaincompress src under key: ~depth_db gain reduction at typical speech level."""
-    thr_db = speech_db - 12  # threshold 12 dB under loud speech; typical speech sits ~10 dB over it
-    ratio = max(1.05, 10 / max(0.1, 10 - depth_db))  # over * (1 - 1/ratio) = depth
-    thr = 10 ** (thr_db / 20)
-    ff(["-i", src, "-i", key, "-filter_complex",
-        f"[0:a][1:a]sidechaincompress=threshold={thr:.5f}:ratio={ratio:.2f}:attack=20:release={release}:knee=4:detection=rms:link=average:makeup=1[o]",
-        "-map", "[o]", "-ar", str(SR), "-c:a", "pcm_f32le", out])
+def duck(src, key, out, depth_db, speech_db, release, talk):
+    """sidechaincompress src under key, recalibrated until the median gain reduction while the narrator speaks
+    (the `talk` mask of 50 ms windows) is within 0.75 dB of depth_db. Returns the achieved median reduction."""
+    thr_db = speech_db - 12  # threshold 12 dB under loud speech
+    over = 10.0  # first guess of how far speech sits over the threshold
+    pre = win_rms_db(read(src))
+    gr = 0.0
+    for _ in range(4):
+        ratio = max(1.05, min(20.0, 1 / max(0.05, 1 - depth_db / over)))  # over * (1 - 1/ratio) = depth
+        ff(["-i", src, "-i", key, "-filter_complex",
+            f"[0:a][1:a]sidechaincompress=threshold={10 ** (thr_db / 20):.5f}:ratio={ratio:.3f}:attack=20:release={release}"
+            ":knee=4:detection=rms:link=average:makeup=1[o]", "-map", "[o]", "-ar", str(SR), "-c:a", "pcm_f32le", out])
+        post = win_rms_db(read(out))
+        k = min(len(talk), len(pre), len(post))
+        sel = talk[:k] & (pre[:k] > -60)
+        gr = float(np.median((pre[:k] - post[:k])[sel])) if sel.any() else 0.0
+        if abs(gr - depth_db) <= 0.75 or gr <= 0:
+            break
+        over = max(depth_db + 0.5, gr / max(1e-3, 1 - 1 / ratio))  # effective overshoot implied by this pass
+    return gr
 
 
 def master(mix_path, out, fade_out):
@@ -123,22 +135,16 @@ def main():
 
     vr = win_rms_db(v)
     speech = float(np.percentile(vr[vr > vr.max() - 40], 75))  # loud-ish speech level, 50 ms windows
-    duck(p("music_lev.wav"), p("voice.wav"), p("music.wav"), a.music_duck, speech, 350)
-    duck(p("sfx_bed_raw.wav"), p("voice.wav"), p("sfx_bed.wav"), a.bed_duck, speech, 400)
+    talk = vr > speech - 10
+    gm = duck(p("music_lev.wav"), p("voice.wav"), p("music.wav"), a.music_duck, speech, 350, talk)
+    gb = duck(p("sfx_bed_raw.wav"), p("voice.wav"), p("sfx_bed.wav"), a.bed_duck, speech, 400, talk)
     os.remove(p("music_lev.wav"))
 
     mu, bed, hit = pad(read(p("music.wav"))), pad(read(p("sfx_bed.wav"))), pad(read(p("sfx_hit.wav")))
     sfx = bed + hit
     sf.write(p("sfx.wav"), sfx, SR, subtype="FLOAT")
     sf.write(p("mix.wav"), v + mu + sfx, SR, subtype="FLOAT")
-
-    # report the duck depth actually achieved while the narrator speaks
-    talk = vr > speech - 10
-    pre, post = win_rms_db(m), win_rms_db(mu)
-    k = min(len(talk), len(pre), len(post))
-    gr = (pre[:k] - post[:k])[talk[:k] & (pre[:k] > -60)]
-    print(f"  voice {lufs(v):.1f} LUFS (speech {speech:.1f} dBFS) | music duck under speech: median {np.median(gr):.1f} dB, "
-          f"p90 {np.percentile(gr, 90):.1f} dB")
+    print(f"  voice {lufs(v):.1f} LUFS (speech {speech:.1f} dBFS) | duck under speech: music {gm:.1f} dB, beds {gb:.1f} dB")
     L, tp = master(p("mix.wav"), p("master.wav"), a.fade_out)
     print(f"  -> {p('master.wav')}: {L:.2f} LUFS, {tp:.2f} dBTP")
     return 0

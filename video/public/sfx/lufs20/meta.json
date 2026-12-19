@@ -1,0 +1,182 @@
+{
+ "angel-wings": {
+  "dur_ms": 2480,
+  "gain_db": 4.7,
+  "lufs": -20.0,
+  "lufs_in": -24.7,
+  "peak_ms": 541,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/angel-wings.mp3"
+ },
+ "bubble-pop": {
+  "dur_ms": 600,
+  "gain_db": -3.1,
+  "lufs": -20.0,
+  "lufs_in": -16.9,
+  "peak_ms": 122,
+  "role": "hit",
+  "src": "public/sfx/elevenlabs/bubble-pop.mp3"
+ },
+ "choir-swell": {
+  "dur_ms": 12000,
+  "gain_db": -5.2,
+  "lufs": -20.0,
+  "lufs_in": -14.8,
+  "peak_ms": 5780,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/choir-swell.mp3"
+ },
+ "comet-streak": {
+  "dur_ms": 1000,
+  "gain_db": -2.7,
+  "lufs": -20.0,
+  "lufs_in": -17.3,
+  "peak_ms": 181,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/comet-streak.mp3"
+ },
+ "flaming-sword": {
+  "dur_ms": 3000,
+  "gain_db": -2.8,
+  "lufs": -20.0,
+  "lufs_in": -17.2,
+  "peak_ms": 374,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/flaming-sword.mp3"
+ },
+ "flood-surge": {
+  "dur_ms": 4000,
+  "gain_db": -3.9,
+  "lufs": -20.0,
+  "lufs_in": -16.1,
+  "peak_ms": 2412,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/flood-surge.mp3"
+ },
+ "garden-river": {
+  "dur_ms": 8000,
+  "gain_db": 22.1,
+  "lufs": -20.0,
+  "lufs_in": -42.1,
+  "peak_ms": 7062,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/garden-river.mp3"
+ },
+ "heaven-doors": {
+  "dur_ms": 5000,
+  "gain_db": -6.3,
+  "lufs": -20.0,
+  "lufs_in": -13.7,
+  "peak_ms": 1668,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/heaven-doors.mp3"
+ },
+ "impact-sub-boom": {
+  "dur_ms": 5000,
+  "gain_db": -1.0,
+  "lufs": -20.0,
+  "lufs_in": -19.0,
+  "peak_ms": 220,
+  "role": "hit",
+  "src": "public/sfx/elevenlabs/impact-sub-boom.mp3"
+ },
+ "medallion-chime": {
+  "dur_ms": 680,
+  "gain_db": 4.1,
+  "lufs": -20.0,
+  "lufs_in": -24.1,
+  "peak_ms": 20,
+  "role": "hit",
+  "src": "public/sfx/elevenlabs/medallion-chime.mp3"
+ },
+ "mountain-spring": {
+  "dur_ms": 5000,
+  "gain_db": 22.5,
+  "lufs": -20.0,
+  "lufs_in": -42.5,
+  "peak_ms": 1653,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/mountain-spring.mp3"
+ },
+ "number-stamp": {
+  "dur_ms": 1000,
+  "gain_db": 0.8,
+  "lufs": -20.0,
+  "lufs_in": -20.8,
+  "peak_ms": 136,
+  "role": "hit",
+  "src": "public/sfx/elevenlabs/number-stamp.mp3"
+ },
+ "pin-drop-tick": {
+  "dur_ms": 600,
+  "gain_db": 9.0,
+  "lufs": -20.0,
+  "lufs_in": -29.0,
+  "peak_ms": 5,
+  "role": "hit",
+  "src": "public/sfx/elevenlabs/pin-drop-tick.mp3"
+ },
+ "radar-sweep": {
+  "dur_ms": 3000,
+  "gain_db": -3.9,
+  "lufs": -20.0,
+  "lufs_in": -16.1,
+  "peak_ms": 195,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/radar-sweep.mp3"
+ },
+ "reverse-suck-drop": {
+  "dur_ms": 4000,
+  "gain_db": 3.0,
+  "lufs": -19.6,
+  "lufs_in": -23.0,
+  "peak_ms": 2280,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/reverse-suck-drop.mp3"
+ },
+ "scroll-flutter": {
+  "dur_ms": 1000,
+  "gain_db": 1.4,
+  "lufs": -20.0,
+  "lufs_in": -21.4,
+  "peak_ms": 305,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/scroll-flutter.mp3"
+ },
+ "sparkle-reveal": {
+  "dur_ms": 4000,
+  "gain_db": -2.0,
+  "lufs": -19.8,
+  "lufs_in": -18.0,
+  "peak_ms": 772,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/sparkle-reveal.mp3"
+ },
+ "stone-tile-rise": {
+  "dur_ms": 800,
+  "gain_db": 3.1,
+  "lufs": -20.0,
+  "lufs_in": -23.1,
+  "peak_ms": 150,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/stone-tile-rise.mp3"
+ },
+ "swoosh-flyby": {
+  "dur_ms": 1480,
+  "gain_db": 3.4,
+  "lufs": -20.0,
+  "lufs_in": -23.4,
+  "peak_ms": 603,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/swoosh-flyby.mp3"
+ },
+ "ui-pop-click": {
+  "dur_ms": 480,
+  "gain_db": 6.7,
+  "lufs": -20.0,
+  "lufs_in": -26.7,
+  "peak_ms": 77,
+  "role": "hit",
+  "src": "public/sfx/elevenlabs/ui-pop-click.mp3"
+ }
+}

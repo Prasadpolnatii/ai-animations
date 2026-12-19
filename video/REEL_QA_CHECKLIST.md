@@ -44,3 +44,6 @@ Run through this before every final render. Each item comes from a real miss in 
 - [ ] Hedges in the script ("most likely", "tradition says", "carry one name") survive into titles and captions.
 - [ ] Counts that viewers can argue about (e.g. "the 12 apostles": Judas → Matthias, plus Paul) are decided and
       shown explicitly before the script is written.
+- [ ] **Audio audit passes** (mandatory, like the test stills): `tools/render_stems.sh` → `tools/audio_audit.py STEMDIR`
+      prints PASS, and the final MP4 is made only by `tools/mux_final.py`. Rules: `CLAUDE.md` → "Audio mixing rules",
+      workflow: `.claude/skills/reel-audio-mix/SKILL.md`.
