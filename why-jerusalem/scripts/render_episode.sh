@@ -15,6 +15,7 @@ CONC=${CONCURRENCY:-4}
 mkdir -p out/parts
 
 if [ -z "${JOIN_ONLY:-}" ]; then
+  node scripts/scan_broll.mjs
   npx remotion bundle src/index.ts --out-dir out/bundle >/dev/null
   for p in "${PARTS[@]}"; do
     id=$p; [ "$p" != ColdOpen ] && id="Chapter-$p"

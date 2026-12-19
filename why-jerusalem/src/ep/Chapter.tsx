@@ -3,6 +3,8 @@ import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile } from "remotion";
 import { FilmLook } from "../components/FilmLook";
 import { Sfx } from "../components/Sfx";
+import { BROLL } from "./broll";
+import { BrollLayer } from "./shots/Broll";
 import { ChapterCard } from "./shots/ChapterCard";
 import { Enter, ENTER_DUR, ENTER_SFX, ShotCtx, ShotEnter } from "./shot";
 import { chapter, ChapterId, F } from "./time";
@@ -57,6 +59,7 @@ export const Chapter: React.FC<{ def: ChapterDef }> = ({ def }) => {
             </Sequence>
           );
         })}
+        <BrollLayer inserts={BROLL()[def.id] ?? []} />
       </AbsoluteFill>
       {info.beats.map((b) => (
         <Sequence key={b.id} from={F(b.start)} durationInFrames={F(b.dur) + 15} name={`vo ${b.id}`} layout="none">

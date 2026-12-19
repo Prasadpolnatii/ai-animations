@@ -11,3 +11,7 @@ whisper.cpp
 public/music/c[0-9].wav
 public/vo/ep/
 .stills.mjs
+
+# User-generated AI b-roll (see BROLL_PROMPTS.md); scan_broll.mjs rebuilds the manifest
+public/broll/*
+!public/broll/.gitkeep
