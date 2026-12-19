@@ -96,6 +96,7 @@ export const MapShot: React.FC<{
           const toXY = (p: Place) => project(P(p));
           return (
             <>
+              {nightV > 0 ? <AbsoluteFill style={{ background: `rgba(12,20,50,${0.8 * nightV})`, mixBlendMode: "multiply" }} /> : null}
               {under ? under(project, cam, t) : null}
               <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
                 <defs>
@@ -194,9 +195,6 @@ export const MapShot: React.FC<{
           );
         }}
       />
-      {nightV > 0 ? (
-        <AbsoluteFill style={{ background: `rgba(12,20,50,${0.8 * nightV})`, mixBlendMode: "multiply" }} />
-      ) : null}
       {counters.map((c, i) => {
         const v = Math.min(prog(t, c.at, 0.3), c.out === undefined ? 1 : 1 - prog(t, c.out, 0.3));
         if (v <= 0) return null;

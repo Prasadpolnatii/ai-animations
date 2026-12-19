@@ -3,12 +3,14 @@
 A long-form (~30 min) documentary built as code with **Remotion (React)**, **Three.js** (3D terrain)
 and a hand-made "paper atlas" look: torn-paper collage, marker routes, typewriter labels, film grain.
 
-This folder currently holds the **cold-open style test** (~58 s).
+This folder holds the **full episode**: cold open + 7 chapters (~25 min with the test voice;
+expect ~28–30 min with a human-paced ElevenLabs read).
 
 ```
 npm i
-npm run dev            # Remotion Studio: scrub, tweak, preview
-npx remotion render ColdOpen out/coldopen.mp4 --gl=swangle --concurrency=4
+python3 scripts/tts_episode.py <kokoro_model_dir>   # placeholder voice -> public/vo/ep/*.wav (not in git)
+npm run dev                                          # Remotion Studio: Episode, ColdOpen, Chapters/Chapter-c1…c7
+scripts/render_episode.sh                            # renders every part, joins, -14 LUFS -> out/why-jerusalem.mp4
 ```
 
 > `--gl=swangle` = software WebGL (works on servers without a GPU). On your own machine with a GPU,
@@ -37,15 +39,42 @@ src/scenes/                one file per beat (each also registered as its own St
 Because every animation is keyed to a narration line or word (`wordAt("s6", "Nazareth")`),
 **changing the voiceover re-times the whole edit automatically.**
 
+### The full episode
+
+```
+scripts/episode.json             the script: chapters c0 (cold open) … c7, one entry per beat
+scripts/tts_episode.py           TEST voice per beat -> public/vo/ep/<beat>.wav
+scripts/align_words.mjs          whisper.cpp word timestamps -> src/data/words.json
+scripts/build_episode_timeline.py  beat starts + chapter lengths -> src/data/episode_timeline.json
+scripts/build_score_episode.py   original procedural score per chapter, ducked under the VO -> public/music/c1-7.mp3
+scripts/build_terrain3d.py       3D relief regions (wilderness, Galilee, Levant), globe texture, ascent profile
+scripts/build_city_relief.py     z15 city-scale relief for the night maps of Jerusalem
+scripts/render_episode.sh        render parts -> join -> loudness-normalise
+
+src/ep/time.ts                   B(beat), W(beat, word) — every cue is keyed to a spoken word
+src/ep/Chapter.tsx               chapter card + shots + VO + score
+src/ep/chapters/c1…c7.tsx        the edit, shot by shot
+src/ep/shots/                    MapShot, TerrainShot (3D), GlobeShot (3D), PhotoShot (safe framing),
+                                 Evidence (3D artefacts / blueprints), Graphics (kinetic type, quotes,
+                                 timeline, dossier, ascent chart, night clock…), ChapterCard
+```
+
 ## Swapping in the final ElevenLabs narration
 
-1. Keep the line ids in `scripts/script.json` (s1, s2…) — edit the text to match your final script.
-2. Export one file per line from ElevenLabs and save as `public/vo/s1.wav`, `s2.wav`, …
-3. `python3 scripts/import_vo.py` — measures each file and rewrites `public/vo/segments.json`.
-4. `python3 scripts/build_timeline.py && python3 scripts/build_audio.py` — scenes, SFX and music re-time.
-5. (Recommended for the full episode) get **word-level timestamps** with whisper.cpp
-   (`@remotion/install-whisper-cpp`) and replace the estimate in `wordAt()` with the real times —
-   then highlights, pins and stamps land on the exact syllable.
+Read from **`ELEVENLABS_SCRIPT.md`** — one clip per beat, named by beat id (`c1_01.mp3` …), with
+suggested v3 audio tags. Then:
+
+```
+python3 scripts/import_vo_episode.py <folder_with_your_clips>
+node scripts/align_words.mjs <tmp_dir>      # word timings (whisper.cpp small.en)
+python3 scripts/build_episode_timeline.py
+python3 scripts/build_timeline.py
+python3 scripts/build_score_episode.py
+scripts/render_episode.sh
+```
+
+Every pin, route, caption and highlight is keyed to a spoken word, so the whole film re-times itself
+to the new voice.
 
 ## Retention hooks used in the cold open
 
@@ -64,6 +93,7 @@ Because every animation is keyed to a narration line or word (`wordAt("s6", "Naz
 
 ## Credits & licensing
 
+- Paintings, prints and sculpture: The Metropolitan Museum of Art, Open Access (CC0) — artist and date shown on screen
 - Painting: Bartolomé Esteban Murillo, *The Crucifixion* (c. 1675) — The Met, Open Access (CC0)
 - Photo: Auguste Salzmann, *Jérusalem, Côté Est* (1854) — The Met, Open Access (CC0)
 - Print: Wenceslaus Hollar, *Prospect of Jerusalem* (1660) — The Met, Open Access (CC0)

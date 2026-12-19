@@ -4,6 +4,7 @@ import { AscentChart, Kinetic, LowerThird, QuoteShot } from "../shots/Graphics";
 import { MapShot } from "../shots/MapShot";
 import { PhotoShot } from "../shots/PhotoShot";
 import { Hud, TerrainShot } from "../shots/TerrainShot";
+import { TEMPLE_PLATFORM, WALLS } from "../geoData";
 import { B, W } from "../time";
 import ascent from "../../data/ascent.json";
 import { LonLat } from "../../lib/geo";
@@ -214,7 +215,12 @@ export const C3: ChapterDef = {
           ]}
           spin={0.15}
           fog={[3, 16]}
-          beacons={[{ at: W("c3_14", "Temple"), p: "templeMount", height: 1.0 }]}
+          beacons={[{ at: W("c3_14", "Temple"), p: "templeMount", height: 0.7, width: 0.6 }]}
+          areas={[
+            { at: W("c3_13", "there"), poly: WALLS, fill: "rgba(59,49,40,0.22)", stroke: colors.paper },
+            { at: W("c3_13", "there") + 0.3, poly: TEMPLE_PLATFORM, fill: "rgba(201,154,46,0.45)", stroke: "#f2c55c" },
+          ]}
+          labels={[{ at: W("c3_14", "city"), p: [35.2305, 31.7745], text: "the city", size: 34, color: colors.paper }]}
           pins={[{ at: W("c3_14", "Temple") + 0.2, p: "templeMount", label: "THE TEMPLE", side: "top" }]}
         />
       ),

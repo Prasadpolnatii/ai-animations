@@ -340,8 +340,8 @@ export const C5: ChapterDef = {
         <Kinetic
           tone="dark"
           items={[
-            { at: W("c5_23", "custom"), text: "A FESTIVAL CUSTOM", size: 64, y: 330, color: colors.gold, out: W("c5_23", "choice") - 0.15 },
-            { at: W("c5_23", "releasing"), text: "RELEASE ONE PRISONER", size: 120, y: 520, out: W("c5_23", "choice") - 0.15 },
+            { at: W("c5_23", "custom"), text: "A FESTIVAL CUSTOM", size: 64, y: 400, color: colors.gold, out: W("c5_23", "choice") - 0.15 },
+            { at: W("c5_23", "releasing"), text: "RELEASE ONE PRISONER", size: 120, y: 550, out: W("c5_23", "choice") - 0.15 },
             { at: W("c5_23", "choice"), text: "THE CHOICE", size: 64, y: 230, color: colors.gold },
             { at: W("c5_23", "Jesus"), text: "JESUS", size: 150, x: 560, y: 520, strike: W("c5_24", "Barabbas") - 0.1 },
             { at: W("c5_23", "Barabbas"), text: "BARABBAS", size: 150, x: 1360, y: 520, color: "#ff8a7e" },

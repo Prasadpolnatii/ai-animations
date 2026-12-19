@@ -204,7 +204,7 @@ export const C2: ChapterDef = {
             { t: B("c2_11").end, lon: 35.35, lat: 32.3, zoom: 9.25 },
           ]}
           areas={[
-            { at: W("c2_11", "Galilee"), poly: GALILEE, fill: "rgba(47,111,95,0.38)", stroke: "#2f6f5f", label: "HEROD ANTIPAS", labelAt: [35.36, 32.88], labelColor: "#1f4f43" },
+            { at: W("c2_11", "Galilee"), poly: GALILEE, fill: "rgba(47,111,95,0.38)", stroke: "#2f6f5f", label: "HEROD ANTIPAS", labelAt: [35.42, 33.06], labelColor: "#1f4f43" },
             { at: W("c2_11", "Rome"), poly: ARCHELAUS, hatch: true, label: "ROME · PILATE", labelAt: [35.0, 31.7] },
           ]}
           pins={[
@@ -212,7 +212,7 @@ export const C2: ChapterDef = {
             { at: W("c2_11", "split") + 0.4, p: "capernaum", label: "CAPERNAUM", side: "right", size: 0.7 },
             { at: W("c2_11", "Jerusalem"), p: "jerusalem", label: "JERUSALEM", side: "right", size: 0.75 },
           ]}
-          notes={[{ at: W("c2_11", "public"), p: "nazareth", text: "most of his ministry: here", dx: -540, dy: -120, size: 52 }]}
+          notes={[{ at: W("c2_11", "public"), p: "nazareth", text: "most of his ministry: here", dx: -560, dy: 70, size: 52 }]}
         />
       ),
     },
