@@ -55,7 +55,8 @@ export const planMix = ({cues, meta, cuts, drops, durationMs}: MixSpec): Clip[] 
 		if (db < lo || db > hi) throw new Error(`SFX "${c.n}" at ${db} dB is outside the ${role} tier ${lo}..${hi} dB`);
 		for (const [a, b] of drops) if (c.at >= a && c.at < b) throw new Error(`SFX "${c.n}" is cued inside the silent drop ${a}-${b} ms`);
 		const start = c.anchor === 'start' ? c.at : c.at - m.peak_ms;
-		const sceneStart = [...sorted].reverse().find((x) => x <= c.at) ?? 0;
+		// a scene starts at a cut or where a silent drop ends; nothing may sound before it
+		const sceneStart = Math.max(0, ...sorted.filter((x) => x <= c.at), ...drops.map(([, b]) => b).filter((b) => b <= c.at));
 		const sceneEnd = sorted.find((x) => x > c.at) ?? durationMs;
 		const from = Math.max(start, sceneStart);
 		const dropAfter = drops.filter(([a]) => a > from).map(([a]) => a);

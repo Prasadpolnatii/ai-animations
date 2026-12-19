@@ -1,6 +1,5 @@
 import React from 'react';
-import {Audio} from '@remotion/media';
-import {AbsoluteFill, Easing, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
 import {aim, GlobeBorders, GlobeCam, GlobeSurface, globePoint} from '../components/Globe';
 import {KeyCaptions} from '../components/Explainer';
 import {Watermark} from '../components/Text';
@@ -9,9 +8,10 @@ import {LivingRiver, RadarRiver, RiverBloom} from '../components/RiverFx';
 import {wobble} from '../lib/anim';
 import {buildCaptions, fr, makeAt, Word} from '../lib/timing';
 import {sans, serif} from '../lib/fonts';
-import {cueSheet, sfxRole, Stem, stemHas} from '../lib/sfxMix';
+import {Cue, cueSheet, planMix, SfxMeta, Stem} from '../lib/sfxMix';
+import {MixAudio} from '../components/MixAudio';
 import wordsJson from './words.json';
-import peaks from '../../public/sfx/elevenlabs/norm/peaks.json';
+import sfxMeta from '../../public/sfx/lufs20/meta.json';
 import manifest from '../cast-manifest.json';
 import {Vignette} from '../thomas/fx';
 import {Art} from '../letters/parts';
@@ -81,90 +81,58 @@ const MOVES: ShotMove[] = [
 ];
 
 // ---------- sound ----------
-// Every effect is clamped to its scene: it reaches exactly zero at the first scene cut after its peak (with a fade),
-// is muted inside the music's silent drops, and never rings into the next scene.
-const PEAKS = peaks as Record<string, {peak_ms: number; dur_ms: number}>;
+// Mixing standard (CLAUDE.md, src/lib/sfxMix.ts): -20 LUFS assets, role tiers below the -16 LUFS voice, every clip
+// clamped to its scene with a 0.3-0.6 s fade 100 ms before the cut, silent drops kept silent. Stems are ducked and
+// mastered by tools/mix_stems.py and gated by tools/audio_audit.py.
 const CUTS = [at('Genesis') - 150, at('Two') - 100, at('And', 4) - 100, 18000, at('One', 2) - 100, 24500, 28000, 33600, 39400, 52100, DURATION_MS - 300];
 const DROPS: [number, number][] = [[10580, 10960], [33260, 33680], [42790, 43240]]; // music stop-downs: keep them silent
-type Fx = {n: string; peak: number; vol: number; cap?: number; fade?: number; endAt?: number; pre?: number; ref?: number};
-const fx = (n: string, peak: number, vol: number, o: Partial<Fx> = {}): Fx => ({n, peak, vol, ...o});
-/** a bed placed by its start time instead of its loudest moment */
-const bedFx = (n: string, startMs: number, vol: number, o: Partial<Fx> = {}): Fx => ({n, peak: startMs + PEAKS[n].peak_ms, vol, ref: startMs, ...o});
-const DB = (db: number) => Math.pow(10, db / 20);
-const SFX: Fx[] = [
+const CUES: Cue[] = [
 	// hook
-	bedFx('garden-river', 0, 0.22, {cap: at('Genesis') + 200}),
-	fx('sparkle-reveal', at('directions') + 100, 0.3),
-	fx('reverse-suck-drop', at('found') - 250, 0.35),
-	fx('impact-sub-boom', at('found') + 80, 0.45),
+	{n: 'garden-river', at: 0, anchor: 'start'},
+	{n: 'sparkle-reveal', at: at('directions') + 100, cap: 1500},
+	{n: 'reverse-suck-drop', at: at('found') - 250, db: -14},
+	{n: 'impact-sub-boom', at: at('found') + 80, db: -10},
 	// rivers out of Eden, two known, two vanished
-	fx('swoosh-flyby', at('Genesis') - 120, 0.28 * DB(-4)),
-	...[0, 1, 2, 3].map((i) => fx('pin-drop-tick', at('split') + 120 + i * 140, 0.35 * DB(-5), {pre: 300})),
-	fx('medallion-chime', at('Tigris') + 40, 0.32 * DB(-4)),
-	fx('medallion-chime', at('Euphrates') + 40, 0.32 * DB(-4)),
-	fx('radar-sweep', at('vanished') + 60, 0.3, {cap: 1600}),
-	fx('number-stamp', at('Gihon') + 120, 0.45),
+	{n: 'swoosh-flyby', at: at('Genesis') - 120},
+	...[0, 1, 2, 3].map((i): Cue => ({n: 'pin-drop-tick', at: at('split') + 120 + i * 140, db: -10})),
+	{n: 'medallion-chime', at: at('Tigris') + 40},
+	{n: 'medallion-chime', at: at('Euphrates') + 40},
+	{n: 'radar-sweep', at: at('vanished') + 60, cap: 1000, db: -14},
+	{n: 'number-stamp', at: at('Gihon') + 120},
 	// guarded: wings and the flaming sword, gone by the map at 18.0 s
-	fx('angel-wings', at('placed') + 150, 0.5, {fade: 500}),
-	fx('flaming-sword', at('cherubim') + 250, 0.55 * DB(-4), {fade: 600}),
+	{n: 'angel-wings', at: at('placed') + 150, db: -14, fadeOut: 500},
+	{n: 'flaming-sword', at: at('cherubim') + 250, fadeOut: 600},
 	// four theories
-	fx('swoosh-flyby', at('So', 2) - 100, 0.3 * DB(-4)),
-	...[0, 1, 2, 3].map((i) => fx('pin-drop-tick', at('There') + 100 + i * 130, 0.42 * DB(-3))),
-	fx('comet-streak', at('One', 2) + 50, 0.3 * DB(-5), {cap: 900, pre: 300}),
-	fx('flood-surge', at('sea') + 800, 0.45 * DB(-9.5), {endAt: 24500, fade: 700}), // −9.5 dB, faded out 23.8→24.5
-	fx('comet-streak', at('Two', 3) + 50, 0.3 * DB(-5), {cap: 900, pre: 300}),
-	bedFx('mountain-spring', at('mountains') - 200, 0.35 * DB(-5), {pre: 300, fade: 500}),
-	fx('comet-streak', at('Three') + 50, 0.3 * DB(-5), {cap: 900, pre: 300}),
-	fx('scroll-flutter', at('historian') + 60, 0.45 * DB(-4), {cap: 900, pre: 300}),
-	fx('pin-drop-tick', at('Nile') + 40, 0.42 * DB(-5), {pre: 300}),
-	fx('pin-drop-tick', at('Ganges') + 40, 0.42 * DB(-5), {pre: 300}),
-	// (silent drop before "And four") — no riser crossing it
-	fx('impact-sub-boom', at('strangest') + 300, 0.4),
-	fx('comet-streak', at('Jerusalem') - 200, 0.3 * DB(-5), {cap: 900}),
-	bedFx('garden-river', at('spring'), 0.2, {endAt: 39400, fade: 600}), // the Gihon spring's water, out 38.8→39.4
-	fx('number-stamp', at('Gihon', 3) + 80, 0.5),
+	{n: 'swoosh-flyby', at: at('So', 2) - 100},
+	...[0, 1, 2, 3].map((i): Cue => ({n: 'pin-drop-tick', at: at('There') + 100 + i * 130})),
+	{n: 'comet-streak', at: at('One', 2) + 50, cap: 900, fadeOut: 300},
+	{n: 'flood-surge', at: at('sea') + 800, db: -19, endAt: 24500, fadeOut: 600}, // out 23.8 -> 24.4
+	{n: 'comet-streak', at: at('Two', 3) + 50, cap: 900, fadeOut: 300},
+	{n: 'mountain-spring', at: at('mountains') - 200, anchor: 'start', fadeOut: 500},
+	{n: 'comet-streak', at: at('Three') + 50, cap: 900, fadeOut: 300},
+	{n: 'scroll-flutter', at: at('historian') + 60, cap: 900, fadeOut: 300},
+	{n: 'pin-drop-tick', at: at('Nile') + 40},
+	{n: 'pin-drop-tick', at: at('Ganges') + 40},
+	{n: 'impact-sub-boom', at: at('strangest') + 300, db: -10},
+	{n: 'comet-streak', at: at('Jerusalem') - 200, cap: 900, fadeOut: 300},
+	{n: 'garden-river', at: at('spring'), anchor: 'start', endAt: 39400, fadeOut: 500}, // the Gihon spring, out 38.8 -> 39.3
+	{n: 'number-stamp', at: at('Gihon', 3) + 80},
 	// comment bait
-	...['One', 'two', 'three', 'four'].map((w, i) => fx('bubble-pop', at(w, [4, 4, 2, 4][i]) + 30, 0.4)),
-	// (silent drop before "But the Bible's last page") the surprise; all of it out 51.3→52.1
-	fx('swoosh-flyby', at('But', 2) + 100, 0.35),
-	fx('heaven-doors', at('throne') + 700, 0.55, {endAt: 52100, fade: 800}),
-	fx('choir-swell', at('Tree') + 400, 0.25, {endAt: 52100, fade: 800}),
-	fx('sparkle-reveal', at('coming') + 200, 0.4, {endAt: 52100, fade: 800}),
+	...['One', 'two', 'three', 'four'].map((w, i): Cue => ({n: 'bubble-pop', at: at(w, [4, 4, 2, 4][i]) + 30})),
+	// the surprise; all of it out 51.4 -> 52.0
+	{n: 'swoosh-flyby', at: at('But', 2) + 100},
+	{n: 'heaven-doors', at: at('throne') + 700, db: -14, endAt: 52100, fadeOut: 600},
+	{n: 'choir-swell', at: at('Tree') + 400, db: -20, endAt: 52100, fadeOut: 600},
+	{n: 'sparkle-reveal', at: at('coming') + 200, db: -14, endAt: 52100, fadeOut: 600},
 	// part 3 teaser
-	fx('comet-streak', at('Next') - 100, 0.3),
-	fx('stone-tile-rise', at('Ark') + 60, 0.4),
-	fx('bubble-pop', at('Follow') + 40, 0.5),
-	fx('ui-pop-click', at('Follow') + 420, 0.5),
+	{n: 'comet-streak', at: at('Next') - 100},
+	{n: 'stone-tile-rise', at: at('Ark') + 60},
+	{n: 'bubble-pop', at: at('Follow') + 40},
+	{n: 'ui-pop-click', at: at('Follow') + 420},
 ];
-/** Start, end and gain curve of one effect (all ms on the reel clock). */
-const plan = (e: Fx) => {
-	const p = PEAKS[e.n];
-	const start = e.peak - p.peak_ms;
-	const ref = e.ref ?? e.peak; // the moment that decides the effect's scene: its peak, or a bed's start
-	const cut = CUTS.find((c) => c > ref) ?? DURATION_MS;
-	const prev = [...CUTS].reverse().find((c) => c <= ref) ?? -Infinity; // nothing leaks back across the previous cut
-	const end = Math.min(start + p.dur_ms, e.cap !== undefined ? start + e.cap : Infinity, (e.endAt ?? Infinity) - 150, cut - Math.max(150, e.pre ?? 0));
-	const fade = Math.min(e.fade ?? 400, Math.max(60, (end - start) * 0.5));
-	const gain = (t: number) => {
-		let g = e.vol * Math.max(0, Math.min(1, (end - t) / fade)) * Math.max(0, Math.min(1, (t - prev) / 60));
-		for (const [a, b] of DROPS) if (t > a - 150 && t < b) g *= Math.max(0, Math.min(1, (a - t) / 150));
-		return g;
-	};
-	return {start, end, gain};
-};
-export const SFX_PLAN = SFX.map((e) => ({name: e.n, ...plan(e)}));
+export const CLIPS = planMix({cues: CUES, meta: sfxMeta as Record<string, SfxMeta>, cuts: CUTS, drops: DROPS, durationMs: DURATION_MS});
 /** Cue sheet for tools/audio_audit.py (written by tools/cuesheet.mjs). */
-export const AUDIO_CUES = cueSheet(
-	SFX.map((e) => {
-		const {start, end} = plan(e);
-		return {n: e.n, role: sfxRole(e.n, PEAKS[e.n].dur_ms), start, end, fadeOut: Math.min(e.fade ?? 400, Math.max(60, (end - start) * 0.5)), db: 0, sceneStart: [...CUTS].reverse().find((c) => c <= (e.ref ?? e.peak)) ?? 0};
-	}),
-	CUTS,
-	DROPS,
-	DURATION_MS,
-);
-const MUSIC_VOL = 0.12;
-const VO_VOL = 0.85;
+export const AUDIO_CUES = cueSheet(CLIPS, CUTS, DROPS, DURATION_MS);
 const KEYWORDS = new Set('directions eden found river four tigris euphrates vanished pishon gihon cherubim guard theories sea gulf turkey mountains josephus nile ganges jerusalem spring temple believe surprise throne tree life lost back noahs ark follow'.split(' '));
 
 const Fade: React.FC<{frame: number; start: number; end: number; children: React.ReactNode; style?: React.CSSProperties}> = ({frame, start, end, children, style}) => {
@@ -426,19 +394,7 @@ export const EdenBReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 			<Watermark placement="safe" />
 
 			{/* AUDIO */}
-			{(stems === 'all' || stems === 'voice') && <Audio src={staticFile('edenB/vo.wav')} volume={VO_VOL} />}
-			{(stems === 'all' || stems === 'music') && <Audio src={staticFile('music/edenB-bed.wav')} volume={MUSIC_VOL} />}
-			{SFX.map((e, i) => {
-				if (!stemHas(stems, sfxRole(e.n, PEAKS[e.n].dur_ms))) return null;
-				const {start, end, gain} = plan(e);
-				const from = fr(start);
-				const len = Math.max(1, fr(end) - from);
-				return (
-					<Sequence key={i} from={Math.max(0, from)} durationInFrames={len} layout="none">
-						<Audio src={staticFile(`sfx/elevenlabs/norm/${e.n}.wav`)} volume={(f) => gain(((Math.max(0, from) + f) / 30) * 1000)} trimBefore={from < 0 ? -from : undefined} />
-					</Sequence>
-				);
-			})}
+			<MixAudio clips={CLIPS} stem={stems} voice="edenB/vo16.wav" music="music/edenB-bed.wav" />
 		</AbsoluteFill>
 	);
 };
