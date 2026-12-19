@@ -1,8 +1,9 @@
 """Audio QA gate for a reel. Run it before every final MP4 (tools/mux_final.py refuses to mux without a pass).
 
 Inspects the three clean stems, the mastered mix and the reel's cue sheet, and FAILS with exact timestamps on:
-  1. Voice masking   while the narrator speaks (0.3 s windows), sfx louder than voice - 10 dB (continuous beds)
-                     or voice - 6 dB (impacts / ticks / whooshes).
+  1. Voice masking   in any 0.3 s window with >= 0.15 s of speech, sfx louder than voice - 10 dB (continuous beds)
+                     or voice - 6 dB (impacts / ticks / whooshes), both measured over the voiced 20 ms slices only
+                     (a hit in a pause is not judged against a word tail).
   2. Scene bleed     a clip that spans a scene cut, SFX energy above -45 dBFS more than 0.1 s past a clip's end_s,
                      or SFX still sounding in the last 50 ms before a cut.
   3. Dirty drop      music or sfx above -45 dBFS inside a marked silent-drop window.
@@ -102,11 +103,32 @@ def active(clips, a, b, roles=None):
     return [c for c in clips if c["start_s"] < b and c["end_s"] > a and (roles is None or c["role"] in roles)]
 
 
+def voiced_windows(voice, others, sr, gate, win=0.3, hop=0.1, sub=0.02, min_voiced=0.15):
+    """Per 0.3 s window, RMS of the voice and of each other stem over only the 20 ms slices where the voice is above
+    the gate, so a hit sitting in a pause is not compared against a word tail. A window counts as speech when at
+    least min_voiced seconds of it are voiced."""
+    n = int(sub * sr)
+    m = len(voice) // n
+    pw = lambda x: (x[: m * n].reshape(m, n) ** 2).mean(axis=1)
+    pv, po = pw(voice), [pw(x) if x is not None else None for x in others]
+    on = 10 * np.log10(pv + EPS) > gate
+    per, step = int(round(win / sub)), int(round(hop / sub))
+    starts = np.arange(0, max(1, m - per + 1), step)
+    t, v, speaking, outs = starts * sub, np.full(len(starts), -200.0), np.zeros(len(starts), bool), [np.full(len(starts), -200.0) if x is not None else None for x in po]
+    for i, st in enumerate(starts):
+        sel = on[st:st + per]
+        if sel.sum() * sub < min_voiced:
+            continue
+        speaking[i] = True
+        v[i] = 10 * np.log10(pv[st:st + per][sel].mean() + EPS)
+        for o, x in zip(outs, po):
+            if x is not None:
+                o[i] = 10 * np.log10(x[st:st + per][sel].mean() + EPS)
+    return t, v, speaking, outs
+
+
 def check_masking(voice, sfx, sfx_bed, sr, clips, gate):
-    t, v = rms_windows(voice, sr, 0.3, 0.1)
-    _, s = rms_windows(sfx, sr, 0.3, 0.1)
-    b = rms_windows(sfx_bed, sr, 0.3, 0.1)[1] if sfx_bed is not None else None
-    speaking = v > gate
+    t, v, speaking, (s, b) = voiced_windows(voice, [sfx, sfx_bed], sr, gate)
     fails = []
     for i in np.where(speaking)[0]:
         a, e = t[i], t[i] + 0.3

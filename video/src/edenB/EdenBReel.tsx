@@ -86,25 +86,30 @@ const MOVES: ShotMove[] = [
 // mastered by tools/mix_stems.py and gated by tools/audio_audit.py.
 const CUTS = [at('Genesis') - 150, at('Two') - 100, at('And', 4) - 100, 18000, at('One', 2) - 100, 24500, 28000, 33600, 39400, 52100, DURATION_MS - 300];
 const DROPS: [number, number][] = [[10580, 10960], [33260, 33680], [42790, 43240]]; // music stop-downs: keep them silent
+/** ms when the nth occurrence of a word finishes */
+const endOf = (word: string, nth = 1) => {
+	const s = at(word, nth);
+	return words.find((w) => w.s === s)!.e;
+};
 const CUES: Cue[] = [
 	// hook
 	{n: 'garden-river', at: 0, anchor: 'start'},
 	{n: 'sparkle-reveal', at: at('directions') + 100, cap: 1500},
-	{n: 'reverse-suck-drop', at: at('found') - 250, db: -14},
-	{n: 'impact-sub-boom', at: at('found') + 80, db: -10},
+	{n: 'impact-sub-boom', at: 1880, anchor: 'start', db: -10, cap: 360}, // builds and peaks (2.10 s) in the silent gap 1.88-2.19 s: "...Garden of Eden, [BOOM] so why"
+	{n: 'reverse-suck-drop', at: endOf('it?') + 190, db: -14}, // riser peaking in the pause after "found it?"
 	// rivers out of Eden, two known, two vanished
 	{n: 'swoosh-flyby', at: at('Genesis') - 120},
 	...[0, 1, 2, 3].map((i): Cue => ({n: 'pin-drop-tick', at: at('split') + 120 + i * 140, db: -10})),
 	{n: 'medallion-chime', at: at('Tigris') + 40},
 	{n: 'medallion-chime', at: at('Euphrates') + 40},
 	{n: 'radar-sweep', at: at('vanished') + 60, cap: 1000, db: -14},
-	{n: 'number-stamp', at: at('Gihon') + 120},
+	{n: 'pin-drop-tick', at: 13950, anchor: 'start', db: -9}, // the voice is silent from 13.94 s; 80 ms before the cut
 	// guarded: wings and the flaming sword, gone by the map at 18.0 s
 	{n: 'angel-wings', at: at('placed') + 150, db: -14, fadeOut: 500},
 	{n: 'flaming-sword', at: at('cherubim') + 250, fadeOut: 600},
 	// four theories
 	{n: 'swoosh-flyby', at: at('So', 2) - 100},
-	...[0, 1, 2, 3].map((i): Cue => ({n: 'pin-drop-tick', at: at('There') + 100 + i * 130})),
+	...[0, 1, 2, 3].map((i): Cue => ({n: 'pin-drop-tick', at: at('There') + 100 + i * 130, db: -10})),
 	{n: 'comet-streak', at: at('One', 2) + 50, cap: 900, fadeOut: 300},
 	{n: 'flood-surge', at: at('sea') + 800, db: -19, endAt: 24500, fadeOut: 600}, // out 23.8 -> 24.4
 	{n: 'comet-streak', at: at('Two', 3) + 50, cap: 900, fadeOut: 300},
@@ -113,22 +118,22 @@ const CUES: Cue[] = [
 	{n: 'scroll-flutter', at: at('historian') + 60, cap: 900, fadeOut: 300},
 	{n: 'pin-drop-tick', at: at('Nile') + 40},
 	{n: 'pin-drop-tick', at: at('Ganges') + 40},
-	{n: 'impact-sub-boom', at: at('strangest') + 300, db: -10},
-	{n: 'comet-streak', at: at('Jerusalem') - 200, cap: 900, fadeOut: 300},
+	{n: 'impact-sub-boom', at: endOf('strangest.') + 30, anchor: 'start', db: -10, cap: 500}, // in the pause, not under "Jerusalem"
+	{n: 'comet-streak', at: at('Jerusalem') - 120, cap: 500, fadeOut: 300, db: -14},
 	{n: 'garden-river', at: at('spring'), anchor: 'start', endAt: 39400, fadeOut: 500}, // the Gihon spring, out 38.8 -> 39.3
-	{n: 'number-stamp', at: at('Gihon', 3) + 80},
+	{n: 'pin-drop-tick', at: endOf('Gihon', 3) + 30, db: -9}, // instant tick: no room before the cut for a stamp's build-up
 	// comment bait
-	...['One', 'two', 'three', 'four'].map((w, i): Cue => ({n: 'bubble-pop', at: at(w, [4, 4, 2, 4][i]) + 30})),
+	...['One', 'two', 'three', 'four'].map((w, i): Cue => ({n: 'bubble-pop', at: at(w, [4, 4, 2, 4][i]) + (i === 0 ? -110 : 30), db: -10})), // first pop leads its word
 	// the surprise; all of it out 51.4 -> 52.0
 	{n: 'swoosh-flyby', at: at('But', 2) + 100},
 	{n: 'heaven-doors', at: at('throne') + 700, db: -14, endAt: 52100, fadeOut: 600},
 	{n: 'choir-swell', at: at('Tree') + 400, db: -20, endAt: 52100, fadeOut: 600},
 	{n: 'sparkle-reveal', at: at('coming') + 200, db: -14, endAt: 52100, fadeOut: 600},
 	// part 3 teaser
-	{n: 'comet-streak', at: at('Next') - 100},
+	{n: 'comet-streak', at: at('Next') - 100, db: -14},
 	{n: 'stone-tile-rise', at: at('Ark') + 60},
-	{n: 'bubble-pop', at: at('Follow') + 40},
-	{n: 'ui-pop-click', at: at('Follow') + 420},
+	{n: 'bubble-pop', at: at('Follow') - 90, db: -10}, // in the gap before "Follow"
+	{n: 'ui-pop-click', at: at('Follow') + 420, db: -10},
 ];
 export const CLIPS = planMix({cues: CUES, meta: sfxMeta as Record<string, SfxMeta>, cuts: CUTS, drops: DROPS, durationMs: DURATION_MS});
 /** Cue sheet for tools/audio_audit.py (written by tools/cuesheet.mjs). */
