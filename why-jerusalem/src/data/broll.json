@@ -1,1 +1,82 @@
-{}
+{
+  "br_c1_standards": {
+    "file": "broll/br_c1_standards.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c1_temple_build": {
+    "file": "broll/br_c1_temple_build.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c2_nets": {
+    "file": "broll/br_c2_nets.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c3_pilgrims": {
+    "file": "broll/br_c3_pilgrims.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c4_camps": {
+    "file": "broll/br_c4_camps.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c4_cavalry": {
+    "file": "broll/br_c4_cavalry.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c4_palms": {
+    "file": "broll/br_c4_palms.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c4_rooftop_guard": {
+    "file": "broll/br_c4_rooftop_guard.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c4_tables": {
+    "file": "broll/br_c4_tables.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c5_bread": {
+    "file": "broll/br_c5_bread.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c5_fire": {
+    "file": "broll/br_c5_fire.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c5_torches": {
+    "file": "broll/br_c5_torches.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c6_beam": {
+    "file": "broll/br_c6_beam.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c6_stone": {
+    "file": "broll/br_c6_stone.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c7_empty": {
+    "file": "broll/br_c7_empty.mp4",
+    "kind": "video",
+    "dur": 10.027
+  },
+  "br_c7_ship": {
+    "file": "broll/br_c7_ship.mp4",
+    "kind": "video",
+    "dur": 10.027
+  }
+}

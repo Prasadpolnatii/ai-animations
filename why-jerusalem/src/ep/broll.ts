@@ -19,16 +19,20 @@ export const BROLL = (): Partial<Record<ChapterId, BrollInsert[]>> => ({
     { id: "br_c4_rooftop_guard", at: W("c4_08", "soldiers") - 0.3, until: W("c4_08", "stop") - 0.1, drift: [0.2, 0.4] },
     { id: "br_c4_palms", at: W("c4_11", "riding") - 0.2, until: B("c4_11").end + 0.3, drift: [0, -0.3] },
     { id: "br_c4_cavalry", at: W("c4_12", "pilate") - 0.2, until: W("c4_12", "two") - 0.1, drift: [-0.5, 0] },
-    { id: "br_c4_tables", at: W("c4_14", "money") - 0.2, until: B("c4_14").end + 0.6, drift: [0.3, 0.3] },
+    // The tables go over in the clip's first 2 s: land that on "Jesus overturns", in slow motion.
+    { id: "br_c4_tables", at: W("c4_14", "jesus") - 0.25, until: B("c4_14").end + 1.4, rate: 0.7, drift: [0.3, 0.3] },
   ],
   c5: [
     { id: "br_c5_bread", at: W("c5_04", "breaks") - 0.3, until: W("c5_04", "christians") - 0.1, drift: [0, 0] },
     { id: "br_c5_torches", at: W("c5_09", "torches") - 0.2, until: W("c5_09", "identifies") - 0.1, drift: [0.3, 0] },
-    { id: "br_c5_fire", at: W("c5_13", "courtyard") - 0.2, until: B("c5_13").end + 0.4, drift: [0.4, -0.2] },
+    // The fire clip morphs at ~4–6 s: use its clean opening, then its clean rooster ending.
+    { id: "br_c5_fire", at: W("c5_13", "courtyard") - 0.2, until: W("c5_13", "three", 1) - 0.1, rate: 0.65, drift: [0.4, -0.2] },
+    { id: "br_c5_fire_rooster", clip: "br_c5_fire", offset: 6.6, at: W("c5_13", "then") - 0.15, until: B("c5_13").end + 0.6, drift: [-0.3, 0] },
   ],
   c6: [
     { id: "br_c6_beam", at: W("c6_03", "soldiers") - 0.2, until: B("c6_03").end + 0.3, drift: [0, -0.4] },
-    { id: "br_c6_stone", at: B("c6_14").start - 0.2, until: B("c6_14").end + 1.5, drift: [0.4, 0] },
+    // Let the stone keep rolling under "To Rome, the matter was closed."
+    { id: "br_c6_stone", offset: 1, rate: 1.15, at: B("c6_14").start - 0.2, until: B("c6_15").start + 2.2, drift: [0.4, 0] },
   ],
   c7: [
     { id: "br_c7_empty", at: B("c7_01").start - 0.1, until: W("c7_01", "empty") - 0.15, drift: [0, 0] },

@@ -9,6 +9,12 @@ const MANIFEST = manifestJson as Record<string, Entry>;
 
 export type BrollInsert = {
   id: string;
+  /** Manifest id of the file to play, when one clip feeds two inserts. Defaults to id. */
+  clip?: string;
+  /** Seconds into the clip to start from (skip a bad stretch). */
+  offset?: number;
+  /** Fixed playback rate; default stretches the clip over the slot (never below 0.6×). */
+  rate?: number;
   /** Chapter seconds. */
   at: number;
   until: number;
@@ -22,14 +28,18 @@ export type BrollInsert = {
 const MIN_RATE = 0.6;
 const FADE = 0.25;
 
-export const brollAvailable = (id: string) => Boolean(MANIFEST[id]);
-
 /** The time span an insert really covers, given the clip the user supplied. */
+const entry = (b: BrollInsert) => MANIFEST[b.clip ?? b.id];
+
+/** Playback rate for a video insert over `want` seconds. */
+const rateFor = (b: BrollInsert, m: Entry, want: number) =>
+  b.rate ?? Math.max(MIN_RATE, Math.min(1, (m.dur - (b.offset ?? 0)) / want));
+
 export const brollSpan = (b: BrollInsert): [number, number] | null => {
-  const m = MANIFEST[b.id];
+  const m = entry(b);
   if (!m) return null;
   const want = b.until - b.at;
-  const dur = m.kind === "video" ? Math.min(want, m.dur / MIN_RATE) : want;
+  const dur = m.kind === "video" ? Math.min(want, (m.dur - (b.offset ?? 0)) / rateFor(b, m, want)) : want;
   return [b.at, b.at + dur];
 };
 
@@ -58,7 +68,8 @@ const Body: React.FC<{ b: BrollInsert; m: Entry; dur: number }> = ({ b, m, dur }
         <OffthreadVideo
           src={staticFile(m.file)}
           muted
-          playbackRate={Math.max(MIN_RATE, Math.min(1, m.dur / dur))}
+          trimBefore={Math.round((b.offset ?? 0) * FPS)}
+          playbackRate={rateFor(b, m, dur)}
           style={media}
         />
       ) : (
@@ -79,7 +90,7 @@ export const BrollLayer: React.FC<{ inserts: BrollInsert[] }> = ({ inserts }) =>
     {inserts.map((b) => {
       const span = brollSpan(b);
       if (!span) return null;
-      const m = MANIFEST[b.id];
+      const m = entry(b)!;
       const dur = span[1] - span[0];
       return (
         <Sequence key={b.id} from={F(span[0])} durationInFrames={F(dur)} name={b.id} premountFor={30}>
