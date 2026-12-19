@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
 import { CityPin, HandCircle, HandNote, MapLabel, MarkerRoute, smooth } from "../../components/Annotations";
 import { PaperMap } from "../../components/PaperMap";
+import { SatelliteMap } from "../../components/SatelliteMap";
 import { SfxName } from "../../components/Sfx";
 import { Camera, cameraAt, CamKey, distanceKm, LonLat, PLACES, Projector } from "../../lib/geo";
 import { colors, fonts } from "../../theme";
@@ -77,7 +78,13 @@ export const MapShot: React.FC<{
   under?: (project: Projector, cam: Camera, t: number) => React.ReactNode;
   children?: React.ReactNode;
   paper?: number;
-}> = ({ cam: keys, pins = [], routes = [], areas = [], labels = [], notes = [], circles = [], counters = [], night, drift = 0.01, overlay, under, children, paper = 0.32 }) => {
+  /** "satellite": real Sentinel-2 imagery instead of the paper map (same overlays). */
+  base?: "paper" | "satellite";
+  /** Satellite only: slow roll of the whole frame, degrees per second. */
+  roll?: number;
+}> = ({ cam: keys, pins = [], routes = [], areas = [], labels = [], notes = [], circles = [], counters = [], night, drift = 0.01, overlay, under, children, paper, base: baseKind = "paper", roll = 0 }) => {
+  const sat = baseKind === "satellite";
+  const Base = sat ? SatelliteMap : PaperMap;
   const t = useT();
   const { start } = useShot();
   const lf = useLocalFrame();
@@ -89,14 +96,15 @@ export const MapShot: React.FC<{
 
   return (
     <AbsoluteFill>
-      <PaperMap
+      <AbsoluteFill style={roll ? { transform: `rotate(${((t - start) * roll).toFixed(3)}deg)` } : undefined}>
+      <Base
         cam={cam}
-        paper={paper}
+        paper={paper ?? (sat ? 0.16 : 0.32)}
         overlay={(project) => {
           const toXY = (p: Place) => project(P(p));
           return (
             <>
-              {nightV > 0 ? <AbsoluteFill style={{ background: `rgba(12,20,50,${0.8 * nightV})`, mixBlendMode: "multiply" }} /> : null}
+              {nightV > 0 && !sat ? <AbsoluteFill style={{ background: `rgba(12,20,50,${0.8 * nightV})`, mixBlendMode: "multiply" }} /> : null}
               {under ? under(project, cam, t) : null}
               <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
                 <defs>
@@ -194,7 +202,9 @@ export const MapShot: React.FC<{
             </>
           );
         }}
+        {...(sat ? { night: nightV } : {})}
       />
+      </AbsoluteFill>
       {counters.map((c, i) => {
         const v = Math.min(prog(t, c.at, 0.3), c.out === undefined ? 1 : 1 - prog(t, c.out, 0.3));
         if (v <= 0) return null;

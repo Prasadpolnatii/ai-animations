@@ -17,20 +17,30 @@ export const C2: ChapterDef = {
     {
       from: s("c2_01", 0.5),
       enter: "burn",
+      name: "sat-dive-nazareth",
       el: (
-        <TerrainShot
-          region="galilee"
-          keys={[
-            { t: s("c2_01", 0.5), target: [35.42, 32.76], dist: 46, az: 20, el: 42 },
-            { t: W("c2_01", "Nazareth"), target: "nazareth", dist: 18, az: 5, el: 34 },
-            { t: B("c2_01").end + 0.6, target: "nazareth", dist: 13, az: 355, el: 30 },
+        <MapShot
+          base="satellite"
+          drift={0}
+          roll={-0.2}
+          cam={[
+            { t: s("c2_01", 0.5), lon: 35.3, lat: 32.22, zoom: 9.55 },
+            { t: W("c2_01", "north"), lon: 35.3, lat: 32.3, zoom: 9.65 },
+            { t: W("c2_01", "Nazareth") + 0.5, lon: 35.3035, lat: 32.6996, zoom: 12.6 },
+            { t: B("c2_01").end + 0.6, lon: 35.3035, lat: 32.6996, zoom: 13.5 },
           ]}
-          labels={[{ at: s("c2_01", 0.2), p: [35.59, 32.82], text: "Sea of Galilee", size: 34, out: W("c2_01", "Nazareth") }]}
-          pins={[{ at: W("c2_01", "Nazareth"), p: "nazareth", label: "NAZARETH", side: "right" }]}
-          beacons={[{ at: W("c2_01", "Nazareth") - 0.2, p: "nazareth", height: 0.9 }]}
+          pins={[
+            { at: s("c2_01", 0.2), p: "jerusalem", label: "JERUSALEM", side: "right", out: W("c2_01", "Galilee") },
+            { at: W("c2_01", "Nazareth"), p: "nazareth", label: "NAZARETH", side: "right" },
+          ]}
+          routes={[{ at: W("c2_01", "hundred") - 0.1, dur: 1.4, pts: ["jerusalem", [35.27, 32.2], "nazareth"], dashed: true, color: colors.gold, width: 7, out: W("c2_01", "Galilee") + 0.3 }]}
+          labels={[
+            { at: s("c2_01", 0.2), p: [35.59, 32.82], text: "Sea of Galilee", size: 34, color: "#f6efe2", out: W("c2_01", "Nazareth") },
+            { at: W("c2_01", "Galilee"), p: [35.38, 32.76], text: "LOWER GALILEE", italic: false, size: 40, color: "#f6efe2", out: W("c2_01", "Nazareth") + 0.4 },
+          ]}
         >
           <Hud label="TO JERUSALEM" value="≈ 105 KM SOUTH" at={W("c2_01", "north")} corner="tr" />
-        </TerrainShot>
+        </MapShot>
       ),
     },
     {

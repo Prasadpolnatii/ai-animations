@@ -64,27 +64,31 @@ export const C3: ChapterDef = {
     {
       from: s("c3_04", 0.35),
       enter: "zoom",
+      name: "sat-jordan-valley",
       el: (
-        <TerrainShot
-          region="levant"
-          keys={[
-            { t: s("c3_04", 0.35), target: [35.45, 32.3], dist: 95, az: 200, el: 40 },
-            { t: B("c3_04").end + 0.5, target: [35.47, 32.0], dist: 80, az: 195, el: 34 },
+        <MapShot
+          base="satellite"
+          drift={0}
+          cam={[
+            { t: s("c3_04", 0.35), lon: 35.42, lat: 32.32, zoom: 9.75 },
+            { t: W("c3_04", "Jordan"), lon: 35.5, lat: 32.25, zoom: 10.0 },
+            { t: B("c3_04").end + 0.5, lon: 35.48, lat: 31.93, zoom: 10.45 },
           ]}
-          spin={0}
-          fog={[8, 45]}
           pins={[
             { at: s("c3_04", 0.2), p: "nazareth", label: "GALILEE", side: "left" },
             { at: W("c3_04", "Jericho"), p: "jericho", label: "JERICHO", side: "right" },
           ]}
           routes={[
-            { at: s("c3_04", 0), dur: 0.01, pts: VIA_SAMARIA, color: "rgba(200,48,42,0.35)", lift: 0.08 },
-            { at: W("c3_04", "long"), dur: 2.8, pts: VIA_JORDAN, color: colors.gold, lift: 0.08 },
+            { at: s("c3_04", 0), dur: 0.01, pts: VIA_SAMARIA, color: "rgba(200,48,42,0.55)", width: 6, arrow: false, sfx: null },
+            { at: W("c3_04", "long"), dur: 2.8, pts: VIA_JORDAN, color: colors.gold, width: 8 },
           ]}
-          labels={[{ at: W("c3_04", "Jordan"), p: [35.57, 32.25], text: "Jordan River", size: 32 }]}
+          labels={[
+            { at: W("c3_04", "Jordan"), p: [35.6, 32.3], text: "Jordan River", size: 34, color: "#f6efe2" },
+            { at: s("c3_04", 0.1), p: [35.12, 32.18], text: "SAMARIA", italic: false, size: 34, color: "#ff8a7e" },
+          ]}
         >
           <LowerThird at={W("c3_04", "long")} text="THE LONG WAY" sub="down the Jordan valley" />
-        </TerrainShot>
+        </MapShot>
       ),
     },
     {

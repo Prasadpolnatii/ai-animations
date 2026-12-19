@@ -22,31 +22,55 @@ const TEMPLE_PLATFORM: LonLat[] = [[35.2338, 31.7808], [35.2369, 31.7804], [35.2
 
 const s = (id: string, lead = 0.3) => B(id).start - lead;
 
+/** Region labels used by both halves of the opener (satellite, then paper map). */
+const C1_LABELS: { at: number; p: LonLat; text: string; size: number; italic?: boolean; color?: string }[] = [
+  { at: W("c1_02", "Mediterranean"), p: [30.5, 34.0], text: "Mediterranean Sea", size: 38 },
+  { at: W("c1_02", "desert"), p: [39.5, 30.0], text: "ARABIAN DESERT", italic: false, size: 34, color: "rgba(59,49,40,0.7)" },
+  { at: W("c1_02", "Egypt"), p: [30.8, 27.6], text: "EGYPT", italic: false, size: 46, color: colors.inkSoft },
+  { at: W("c1_02", "Syria"), p: [38.2, 35.3], text: "SYRIA", italic: false, size: 46, color: colors.inkSoft },
+  { at: W("c1_02", "Mesopotamia"), p: [43.8, 33.4], text: "MESOPOTAMIA", italic: false, size: 46, color: colors.inkSoft },
+];
+
 export const C1: ChapterDef = {
   id: "c1",
   kicker: "JUDEA · 63 BC – AD 26",
   shots: [
-    // 1. Where it sits: pull out from Jerusalem to the whole eastern Mediterranean.
+    // 1. Where it sits: a satellite pull-out from Jerusalem to the whole eastern Mediterranean.
     {
       from: s("c1_01", 0.5),
       enter: "burn",
+      name: "sat-pullout",
+      el: (
+        <MapShot
+          base="satellite"
+          drift={0}
+          roll={0.22}
+          cam={[
+            { t: s("c1_01", 0.5), lon: 35.2353, lat: 31.778, zoom: 13.9 },
+            { t: B("c1_01").end, lon: 35.24, lat: 31.775, zoom: 12.4 },
+            { t: W("c1_02", "strip") + 0.2, lon: 35.6, lat: 31.6, zoom: 6.5 },
+            { t: B("c1_02").end + 0.5, lon: 35.8, lat: 31.7, zoom: 6.2 },
+          ]}
+          pins={[{ at: s("c1_01", 0.1), p: "jerusalem", label: "JERUSALEM", sub: "today", side: "right" }]}
+          areas={[{ at: W("c1_02", "strip"), poly: LAND_BRIDGE, fill: "rgba(201,154,46,0.18)", stroke: "#f2c55c" }]}
+          labels={C1_LABELS.map((l) => (l.color === undefined ? { ...l, color: "rgba(246,239,226,0.92)" } : { ...l, color: "rgba(40,30,22,0.85)" }))}
+        />
+      ),
+    },
+    {
+      from: s("c1_03", 0.3),
+      enter: "fade",
       el: (
         <MapShot
           cam={[
-            { t: s("c1_01", 0.5), lon: 35.23, lat: 31.78, zoom: 10.2 },
-            { t: W("c1_02", "strip"), lon: 35.6, lat: 31.6, zoom: 6.0 },
+            { t: s("c1_03", 0.3), lon: 35.8, lat: 31.7, zoom: 6.2 },
             { t: W("c1_03", "Africa"), lon: 36.0, lat: 31.8, zoom: 5.7 },
             { t: W("c1_04", "Assyrians") - 0.4, lon: 36.5, lat: 33.0, zoom: 5.45 },
             { t: B("c1_04").end, lon: 36.0, lat: 33.2, zoom: 5.5 },
           ]}
-          pins={[{ at: s("c1_01", 0.1), p: "jerusalem", label: "JERUSALEM", side: "right" }]}
-          areas={[{ at: W("c1_02", "strip"), poly: LAND_BRIDGE, hatch: true, out: W("c1_04", "Assyrians") - 0.3 }]}
+          areas={[{ at: s("c1_03", 0.6), poly: LAND_BRIDGE, hatch: true, out: W("c1_04", "Assyrians") - 0.3 }]}
           labels={[
-            { at: W("c1_02", "Mediterranean"), p: [30.5, 34.0], text: "Mediterranean Sea", size: 38 },
-            { at: W("c1_02", "desert"), p: [39.5, 30.0], text: "ARABIAN DESERT", italic: false, size: 34, color: "rgba(59,49,40,0.7)" },
-            { at: W("c1_02", "Egypt"), p: [30.8, 27.6], text: "EGYPT", italic: false, size: 46, color: colors.inkSoft },
-            { at: W("c1_02", "Syria"), p: [38.2, 35.3], text: "SYRIA", italic: false, size: 46, color: colors.inkSoft },
-            { at: W("c1_02", "Mesopotamia"), p: [43.8, 33.4], text: "MESOPOTAMIA", italic: false, size: 46, color: colors.inkSoft },
+            ...C1_LABELS.map((l) => ({ ...l, at: s("c1_03", 0.6) })),
             { at: W("c1_03", "Africa"), p: [27.5, 25.0], text: "AFRICA", italic: false, size: 64, color: "rgba(143,29,24,0.75)" },
             { at: W("c1_03", "Asia"), p: [44.5, 37.8], text: "ASIA", italic: false, size: 64, color: "rgba(143,29,24,0.75)" },
           ]}

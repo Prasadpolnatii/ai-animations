@@ -15,3 +15,6 @@ public/vo/ep/
 # User-generated AI b-roll (see BROLL_PROMPTS.md); scan_broll.mjs rebuilds the manifest
 public/broll/*
 !public/broll/.gitkeep
+
+# Satellite tiles (Sentinel-2 cloudless 2016, EOX, CC BY 4.0); scripts/fetch_sat.sh re-downloads them
+public/sat/
