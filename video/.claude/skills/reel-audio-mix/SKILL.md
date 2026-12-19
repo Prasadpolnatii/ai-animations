@@ -76,7 +76,7 @@ Keep the reel file's import-time code free of side effects, because `tools/cuesh
 
 | Check | Fails when |
 | --- | --- |
-| Voice masking | In a 0.3 s window while the narrator speaks, sfx is louder than voice − 10 dB (beds; judged on `sfx_bed.wav` when present) or voice − 6 dB (hits and whooshes). |
+| Voice masking | In a 0.3 s window with at least 0.15 s of speech, sfx is louder than voice − 10 dB (beds; judged on `sfx_bed.wav` when present) or voice − 6 dB (hits and whooshes). Both are measured over the voiced 20 ms slices only, so a hit in a real pause passes and a hit on a syllable fails. |
 | Scene bleed | A clip spans a cut; SFX is above −45 dBFS more than 0.1 s past a clip's `end_s`; or SFX is above −45 dBFS in the last 50 ms before a cut. |
 | Silent drops | Music or SFX is above −45 dBFS inside a drop window. |
 | Loudness | The master is outside −14.5 ± 0.5 LUFS, or its true peak is above −1.0 dBTP. |
@@ -86,6 +86,9 @@ Every failure prints its time range, levels and the clips involved. `STEMDIR/aud
 ## Fixing failures
 
 - **Masking:** lower that cue's `db` within its tier, move the cue off the spoken word, or cap its length.
+  - Put hits in **measured** silence, not Whisper's word gaps. Word end times run 50–150 ms early; read the voice stem in 20 ms slices to find the real gap.
+  - Allow for the asset's build-up (`peak_ms` in `meta.json`). For a 220 ms build, anchor it with `anchor: 'start'` at the start of the silence so the peak lands inside it.
+  - A gap shorter than the build-up needs an instant-attack hit instead (pin-drop-tick, 5 ms).
   - Never raise the voice above −16 LUFS to win.
 - **Bleed:** add the missing cut to `CUTS`, add `cap` or `endAt`, or re-anchor a bed with `anchor: 'start'`.
 - **Drop:** a cue sits too close to the drop; move it, or fix the music cut so the drop is truly silent.

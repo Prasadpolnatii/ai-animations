@@ -67,3 +67,18 @@ FAIL (23 issues)
 - master at −14.50 LUFS and −1.39 dBTP
 
 The audit then showed 15 masking issues, so ducking alone is not enough: the SFX gains must move to the role tiers. `tools/mux_final.py` refused to mux the failing mix.
+
+## Conversion to the new standard: PASS
+
+Eden B's sound now runs on `planMix` cues. It uses the −20 LUFS `public/sfx/lufs20` assets, a −16 LUFS voice
+(`public/edenB/vo16.wav`), `<MixAudio>` stems and `tools/mix_stems.py --music-rel -14`.
+
+| Round | Change | Audit |
+| --- | --- | --- |
+| 1 | Role tiers and ducking | 11 masking failures, all hits; every bed passes |
+| 2 | Long booms capped; pops and stamps moved off their words | 9 |
+| 3 | Masking measured over voiced slices only; a 0.3 s window counted a word tail as speech and judged a hit in the pause against it | 4 (real overlaps) |
+| 4 | Hits placed by the real voice energy (Whisper word ends run early); the hook boom moved into the silent pause after "Garden of Eden," (1.88–2.19 s) | 1 |
+| 5 | Hook boom anchored at the start of that silence so its 220 ms build stays inside it | **PASS** |
+
+Final master: −14.50 LUFS, −2.44 dBTP. Music is ducked 7.0 dB and beds 3.0 dB under speech. There is no bleed at any cut, and all three drops are silent.

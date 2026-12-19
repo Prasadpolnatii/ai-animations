@@ -27,7 +27,7 @@ Python libraries: `video/requirements-audio.txt`, installed into `/home/user/too
    - It then masters to −14.5 LUFS with a −1.0 dBTP true-peak ceiling.
 
 **The audit is mandatory before every final MP4**, the same as the test-still visual checks.
-- Run `tools/audio_audit.py STEMDIR`. It checks voice masking, scene bleed, dirty silent drops, loudness and true peak, and fails with timestamps.
+- Run `tools/audio_audit.py STEMDIR`. It checks voice masking (measured over the voiced slices of each 0.3 s window), scene bleed, dirty silent drops, loudness and true peak, and fails with timestamps.
 - Final MP4s are made only by `tools/mux_final.py`. It runs the audit and refuses to mux on any failure. It then re-audits the encoded MP4.
 
 ## Other standing rules
