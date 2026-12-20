@@ -19,9 +19,11 @@ export const DEFAULT_DB: Record<Role, number> = {hit: -9, whoosh: -13, bed: -18}
 export const GUARD_MS = 100; // fades complete this long before a cut or a silent drop
 export const FADE_MS: [number, number] = [300, 600]; // fade-out range for any clip shortened by a cut, drop, cap or endAt
 
-const BED_RE = /river|spring|stream|water|flood|surge|sea|shore|wave|rain|storm|wind|fire|flame|sword|torch|crowd|choir|drone|ambien|bed|hum|crackle|desert/;
-const HIT_RE = /impact|boom|hit|stamp|pop|click|tick|chime|thud|slam|knock|clap/;
-const WHOOSH_RE = /whoosh|swoosh|swish|comet|streak|flyby|riser|sweep|wings|flutter|transition|rise/;
+// whole hyphen-separated words, so "boulder-seal" is not a "sea" bed
+const W = (words: string) => new RegExp(`(^|-)(${words})(-|$)`);
+const BED_RE = W('river|spring|stream|water|flood|surge|sea|shore|waves?|rain|storm|wind|fire|flame|sword|torch|crowd|choir|drone|ambien\\w*|bed|hum|crackle|desert');
+const HIT_RE = W('impact|boom|hit|stamp|pop|click|tick|chime|thud|slam|knock|clap|seal|crash|shutter');
+const WHOOSH_RE = W('whoosh|swoosh|swish|comet|streak|flyby|riser|sweep|wings|flutter|transition|rise');
 /** Default role from the asset's name and length; meta.json (or the cue) can override it. */
 export const sfxRole = (name: string, durMs: number): Role =>
 	BED_RE.test(name) ? 'bed' : HIT_RE.test(name) ? 'hit' : WHOOSH_RE.test(name) ? 'whoosh' : durMs < 800 ? 'hit' : 'whoosh';

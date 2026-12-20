@@ -8,6 +8,15 @@
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/angel-wings.mp3"
  },
+ "boulder-seal": {
+  "dur_ms": 3000,
+  "gain_db": -0.6,
+  "lufs": -20.0,
+  "lufs_in": -19.4,
+  "peak_ms": 396,
+  "role": "hit",
+  "src": "public/sfx/elevenlabs/boulder-seal.mp3"
+ },
  "bubble-pop": {
   "dur_ms": 600,
   "gain_db": -3.1,
@@ -16,6 +25,15 @@
   "peak_ms": 122,
   "role": "hit",
   "src": "public/sfx/elevenlabs/bubble-pop.mp3"
+ },
+ "camera-shutter": {
+  "dur_ms": 299,
+  "gain_db": -0.8,
+  "lufs": -20.0,
+  "lufs_in": -19.2,
+  "peak_ms": 100,
+  "role": "hit",
+  "src": "public/sfx/earshot/camera-shutter.wav"
  },
  "choir-swell": {
   "dur_ms": 12000,
@@ -34,6 +52,15 @@
   "peak_ms": 181,
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/comet-streak.mp3"
+ },
+ "desert-wind": {
+  "dur_ms": 8000,
+  "gain_db": 20.5,
+  "lufs": -20.0,
+  "lufs_in": -40.5,
+  "peak_ms": 2376,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/desert-wind.mp3"
  },
  "flaming-sword": {
   "dur_ms": 3000,
@@ -71,6 +98,15 @@
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/heaven-doors.mp3"
  },
+ "holy-flash": {
+  "dur_ms": 2000,
+  "gain_db": 2.2,
+  "lufs": -19.4,
+  "lufs_in": -22.2,
+  "peak_ms": 62,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/holy-flash.mp3"
+ },
  "impact-sub-boom": {
   "dur_ms": 5000,
   "gain_db": -1.0,
@@ -79,6 +115,15 @@
   "peak_ms": 220,
   "role": "hit",
   "src": "public/sfx/elevenlabs/impact-sub-boom.mp3"
+ },
+ "light-pillar-rise": {
+  "dur_ms": 3000,
+  "gain_db": 0.9,
+  "lufs": -20.0,
+  "lufs_in": -20.9,
+  "peak_ms": 998,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/light-pillar-rise.mp3"
  },
  "medallion-chime": {
   "dur_ms": 680,
@@ -97,6 +142,15 @@
   "peak_ms": 1653,
   "role": "bed",
   "src": "public/sfx/elevenlabs/mountain-spring.mp3"
+ },
+ "mystery-drone": {
+  "dur_ms": 6000,
+  "gain_db": 10.4,
+  "lufs": -19.9,
+  "lufs_in": -30.4,
+  "peak_ms": 1588,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/mystery-drone.mp3"
  },
  "number-stamp": {
   "dur_ms": 1000,
@@ -134,6 +188,15 @@
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/reverse-suck-drop.mp3"
  },
+ "riser-tension": {
+  "dur_ms": 4000,
+  "gain_db": -2.5,
+  "lufs": -20.0,
+  "lufs_in": -17.5,
+  "peak_ms": 3995,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/riser-tension.mp3"
+ },
  "scroll-flutter": {
   "dur_ms": 1000,
   "gain_db": 1.4,
@@ -142,6 +205,15 @@
   "peak_ms": 305,
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/scroll-flutter.mp3"
+ },
+ "ship-creak-waves": {
+  "dur_ms": 20000,
+  "gain_db": 17.7,
+  "lufs": -20.0,
+  "lufs_in": -37.7,
+  "peak_ms": 12613,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/ship-creak-waves.mp3"
  },
  "sparkle-reveal": {
   "dur_ms": 4000,
@@ -161,6 +233,15 @@
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/stone-tile-rise.mp3"
  },
+ "storm-wind-sea-loop": {
+  "dur_ms": 30000,
+  "gain_db": -2.8,
+  "lufs": -20.0,
+  "lufs_in": -17.2,
+  "peak_ms": 29995,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/storm-wind-sea-loop.mp3"
+ },
  "swoosh-flyby": {
   "dur_ms": 1480,
   "gain_db": 3.4,
@@ -170,6 +251,15 @@
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/swoosh-flyby.mp3"
  },
+ "thunder-crack": {
+  "dur_ms": 10000,
+  "gain_db": 0.8,
+  "lufs": -19.9,
+  "lufs_in": -20.8,
+  "peak_ms": 784,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/thunder-crack.mp3"
+ },
  "ui-pop-click": {
   "dur_ms": 480,
   "gain_db": 6.7,
@@ -178,5 +268,14 @@
   "peak_ms": 77,
   "role": "hit",
   "src": "public/sfx/elevenlabs/ui-pop-click.mp3"
+ },
+ "whoosh-airy": {
+  "dur_ms": 3000,
+  "gain_db": 0.5,
+  "lufs": -20.0,
+  "lufs_in": -20.5,
+  "peak_ms": 669,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/whoosh-airy.mp3"
  }
 }

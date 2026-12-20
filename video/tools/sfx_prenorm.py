@@ -26,9 +26,10 @@ from pedalboard import HighpassFilter, Limiter, LowpassFilter, Pedalboard
 SR = 48000
 TARGET = -20.0
 OUT = "public/sfx/lufs20"
-BED_RE = re.compile(r"river|spring|stream|water|flood|surge|sea|shore|wave|rain|storm|wind|fire|flame|sword|torch|crowd|choir|drone|ambien|bed|hum|crackle|desert")
-HIT_RE = re.compile(r"impact|boom|hit|stamp|pop|click|tick|chime|thud|slam|knock|clap")
-WHOOSH_RE = re.compile(r"whoosh|swoosh|swish|comet|streak|flyby|riser|sweep|wings|flutter|transition|rise")
+W = lambda words: re.compile(r"(^|-)(" + words + r")(-|$)")  # whole hyphen-separated words: "seal" is not "sea"
+BED_RE = W(r"river|spring|stream|water|flood|surge|sea|shore|waves?|rain|storm|wind|fire|flame|sword|torch|crowd|choir|drone|ambien\w*|bed|hum|crackle|desert")
+HIT_RE = W(r"impact|boom|hit|stamp|pop|click|tick|chime|thud|slam|knock|clap|seal|crash|shutter")
+WHOOSH_RE = W(r"whoosh|swoosh|swish|comet|streak|flyby|riser|sweep|wings|flutter|transition|rise")
 
 
 def role_of(name, dur_ms):  # keep in step with sfxRole() in src/lib/sfxMix.ts

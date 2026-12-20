@@ -1,0 +1,31 @@
+{
+ "title": "Lost in the Bible, part 3: Where did Noah's Ark land?",
+ "style": "Our usual flow: hook ladder every ~8 s, four numbered theories, comment bait, music bed with stop-downs, part 4 teaser",
+ "sources": {
+  "the Ark came to rest on the mountains of Ararat": "SCRIPTURE: Genesis 8:4 ('in the seventh month, on the seventeenth day of the month, on the mountains of Ararat')",
+  "mountains, plural; Ararat was a whole ancient land": "Hebrew 'harei Ararat' (plural). Ararat = Urartu, the Iron Age kingdom of the Armenian Highlands around Lake Van (Assyrian inscriptions); the Vulgate renders 'mountains of Armenia'. The text names no peak.",
+  "theory 1, Mount Ararat itself, tallest mountain in Turkey": "TRADITION: identified with Genesis 8:4 since the Middle Ages (Armenian and European tradition). Greater Ararat (Agri Dagi) 5,137 m, Turkey's highest point. Searched by expeditions since the 1800s (first ascent: Parrot and Abovian, 1829).",
+  "theory 2, Mount Judi, about 200 miles south, the oldest tradition": "TRADITION: Berossus (Babylonian priest, c. 290 BC), quoted by Josephus, Antiquities 1.93: remains of the ark in the Cordyaean mountains of Armenia; people carry off the bitumen (tar) and use it as amulets. Syriac Bible (Peshitta) and Targum Onkelos render Ararat as Qardu (Corduene). Cudi Dagi, Sirnak Province, near Cizre, c. 2,089 m; ~300 km SSW of Greater Ararat.",
+  "theory 3, the boat-shaped hill near Ararat, seen from the air in 1959": "THEORY: Durupinar site, ~29 km south of Greater Ararat, ~164 m long, spotted by Turkish Army Captain Ilhan Durupinar in 1959 Turkish Air Force aerial photos (NATO mapping). Geologists (Collins & Fasold 1996; Murat Avci) describe a natural landslide/earthflow formation; recent drilling is unpublished and contested.",
+  "theory 4, a 1949 U.S. Air Force photo of Ararat's ice": "THEORY: the 'Ararat anomaly', photographed 17 June 1949 by a U.S. Air Force mission, NW corner of Ararat's Western Plateau (~4,700 m); frames released in 1995 under FOIA to Prof. Porcher Taylor (University of Richmond). Official analysis: linear facets of rock and ice.",
+  "the rainbow after the flood": "SCRIPTURE: Genesis 9:13 ('I have set my bow in the cloud ... a sign of the covenant')",
+  "a rainbow around the throne": "SCRIPTURE: Revelation 4:3 ('around the throne was a rainbow that had the appearance of an emerald'); LXX Genesis 9 and Revelation 4:3 both use Greek iris",
+  "part 4": "Next: the real Mount Sinai (Exodus 19)"
+ },
+ "chatterbox": {"N": {"exaggeration": 0.55, "cfg": 0.35}},
+ "lines": [
+  {"who": "N", "text": "The Bible tells us where Noah's Ark landed. So why can nobody agree on the mountain?", "gap": 450},
+  {"who": "N", "text": "Genesis says the Ark came to rest on the mountains of Ararat.", "gap": 300},
+  {"who": "N", "text": "Not one mountain. Mountains. Ararat was the name of a whole ancient land.", "gap": 450},
+  {"who": "N", "text": "And the Bible never names the peak.", "gap": 550},
+  {"who": "N", "text": "So where did it land? There are four theories.", "gap": 300},
+  {"who": "N", "text": "One. Mount Ararat itself, the tallest mountain in Turkey. Explorers have searched its ice for two hundred years.", "gap": 300},
+  {"who": "N", "text": "Two. Mount Judi, about two hundred miles south. The oldest tradition. A Babylonian priest wrote that people scraped tar off the Ark to wear as lucky charms.", "gap": 450},
+  {"who": "N", "text": "Three. A boat-shaped hill near Ararat, spotted from the air in nineteen fifty-nine. Most geologists say it's just rock.", "gap": 450},
+  {"who": "N", "text": "And four, the strangest. A secret U.S. Air Force photo from nineteen forty-nine, of something buried in Ararat's ice.", "gap": 450},
+  {"who": "N", "text": "Which one do you believe? One, two, three, or four?", "gap": 600},
+  {"who": "N", "text": "But the Bible ends this story somewhere else. After the flood, God set a rainbow in the clouds, as his promise.", "gap": 400},
+  {"who": "N", "text": "And in its last book, John looks into heaven, and sees a rainbow circling the throne of God.", "gap": 500},
+  {"who": "N", "text": "Next time: where is the real Mount Sinai? Follow, so you don't miss it.", "gap": 0}
+ ]
+}
