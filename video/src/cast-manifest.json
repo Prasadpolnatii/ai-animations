@@ -451,6 +451,54 @@
   497,
   1000
  ],
+ "ms_cover": [
+  1080,
+  1920
+ ],
+ "ms_har_karkom": [
+  1400,
+  814
+ ],
+ "ms_jebel_musa": [
+  1256,
+  946
+ ],
+ "ms_kadesh_oasis": [
+  1400,
+  933
+ ],
+ "ms_midian_black_peak": [
+  1400,
+  818
+ ],
+ "ms_moses_tablets": [
+  858,
+  1366
+ ],
+ "ms_mount_zion": [
+  994,
+  1118
+ ],
+ "ms_paul_letter": [
+  930,
+  1215
+ ],
+ "ms_rock_carving": [
+  1024,
+  930
+ ],
+ "ms_sinai_fire": [
+  1400,
+  875
+ ],
+ "ms_sodom_teaser": [
+  1400,
+  946
+ ],
+ "ms_volcano": [
+  1400,
+  948
+ ],
  "na_ararat_peak": [
   1400,
   844

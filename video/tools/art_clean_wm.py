@@ -25,7 +25,7 @@ out_dir = Path("public/cast")
 for f in sorted(Path(a.src).glob("*.png")):
     im = Image.open(f)
     name = f.stem
-    if im.mode != "RGBA":
+    if im.mode != "RGBA" or np.array(im.getchannel("A")).min() == 255:
         print(f"  {name}: full frame, skipped (cover)")
         continue
     x = np.array(im)
