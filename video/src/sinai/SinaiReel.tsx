@@ -112,7 +112,7 @@ const CUES: Cue[] = [
 	{n: 'temple-fire', at: at('volcano.') - 200, anchor: 'start', db: -19},
 	{n: 'impact-sub-boom', at: 45480, anchor: 'start', db: -10, cap: 270}, // silence 45.48-45.96
 	// comment bait
-	...([['One', 4], ['two', 2], ['three', 2], ['four', 3]] as [string, number][]).map(([w, n]): Cue => ({n: 'bubble-pop', at: at(w, n) + 30, db: -10})),
+	...([['One', 4], ['two', 2], ['three', 2], ['four', 3]] as [string, number][]).map(([w, n]): Cue => ({n: 'bubble-pop', at: at(w, n) + 30, db: -10, cap: 260})), // short pops: the numbers come fast
 	// Hebrews 12: not the mountain of fire, but Mount Zion
 	{n: 'earthquake-prison', at: at('But', 2) + 20, anchor: 'start', db: -20},
 	{n: 'choir-swell', at: at('We', 2) - 50, anchor: 'start', db: -20},
