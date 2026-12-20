@@ -99,6 +99,8 @@ const CUTS = [
 	at('Next') - 100,
 	DURATION_MS - 300,
 ];
+/** the 1949 camera shutter: sound, white flash and the photo print all land here (a measured pause in the voice) */
+const SHUTTER_MS = 42280;
 const DROPS: [number, number][] = [[8560, 8980], [37620, 38040], [47270, 47720]]; // music_cut stop-downs
 
 // ---------- sound (mixing standard: CLAUDE.md, src/lib/sfxMix.ts) ----------
@@ -106,7 +108,6 @@ const CUES: Cue[] = [
 	// hook: the flood
 	{n: 'storm-wind-sea-loop', at: 0, anchor: 'start', db: -18},
 	{n: 'ship-creak-waves', at: 0, anchor: 'start', db: -20},
-	{n: 'thunder-crack', at: endOf('landed,') + 250, db: -14},
 	// Genesis 8:4: the Ark comes to rest
 	{n: 'swoosh-flyby', at: at('Genesis') - 120},
 	{n: 'boulder-seal', at: endOf('says,') + 50, anchor: 'start', db: -10, cap: 700}, // the Ark lands, in the pause after "Genesis says,"
@@ -128,10 +129,10 @@ const CUES: Cue[] = [
 	// 3 the boat-shaped hill, seen from the air
 	{n: 'comet-streak', at: at('Three') + 50, cap: 900, fadeOut: 300},
 	{n: 'whoosh-airy', at: at('air') + 100, db: -14, cap: 1000},
-	{n: 'number-stamp', at: endOf('1959.') + 30, anchor: 'start', db: -10},
+	{n: 'number-stamp', at: 35440, anchor: 'start', db: -10, cap: 320}, // measured silence 35.44-35.76 s after "1959."
 	// 4 the 1949 photo
 	{n: 'swoosh-flyby', at: at('secret') + 150, db: -14},
-	{n: 'camera-shutter', at: endOf('1949') + 20, anchor: 'start'},
+	{n: 'camera-shutter', at: SHUTTER_MS, anchor: 'start', cap: 200}, // measured silence 42.28-42.48 s
 	{n: 'mystery-drone', at: at('something') - 100, anchor: 'start', db: -20},
 	// comment bait
 	...([['One', 4], ['two', 2], ['three', 2], ['four', 3]] as [string, number][]).map(([w, n]): Cue => ({n: 'bubble-pop', at: at(w, n) + 30, db: -10})),
@@ -325,7 +326,7 @@ export const AraratReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 	const storm = interpolate(frame, [B.gen - 6, B.gen + 6], [1, 0], K);
 	const heavenGlow = Math.min(interpolate(frame, [F('heaven', 1, -300), F('heaven', 1, 500)], [0, 1], K), interpolate(frame, [B.next - 6, B.next + 8], [1, 0], K));
 	const iceTint = Math.min(interpolate(frame, [B.t1, B.t1 + 10], [0, 1], K), interpolate(frame, [B.t2 - 6, B.t2 + 4], [1, 0], K)) + Math.min(interpolate(frame, [B.t4, B.t4 + 10], [0, 1], K), interpolate(frame, [B.which - 6, B.which + 4], [1, 0], K));
-	const shutter = F('1949', 1, 0) + Math.round((endOf('1949') - at('1949')) / 33.3) + 1;
+	const shutter = fr(SHUTTER_MS);
 	const flash = interpolate(frame, [shutter, shutter + 1, shutter + 7], [0, 0.9, 0], K);
 	const mid = (a: LL, b: LL): LL => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
@@ -458,7 +459,7 @@ export const AraratReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 						);
 				  })()
 				: null}
-			<Stamp text="CLASSIFIED" frame={frame} start={F('secret', 1, -60)} end={shutter} x={540} y={470} rot={-8} size={70} />
+			<Stamp text="CLASSIFIED" frame={frame} start={F('secret', 1, -60)} end={F('1949', 1, -60)} x={540} y={470} rot={-8} size={70} />
 			<OldPhoto frame={frame} start={shutter} end={B.which + 4} />
 			<YearBadge steps={[[F('1949', 1, -60), '1949']]} frame={frame} end={B.which} y={470} />
 			<Fade frame={frame} start={F('something', 1, -100)} end={B.which} style={{left: 60, top: 600}}>
