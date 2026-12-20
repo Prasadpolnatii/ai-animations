@@ -64,4 +64,5 @@ Prompts that made them are in the ElevenLabs flows "calledtoserve SFX library" a
 | flaming-sword.mp3 | 3 s | flaming sword igniting and spinning |
 | angel-wings.mp3 | 2.5 s | huge wings unfolding and beating once |
 | flood-surge.mp3 | 4 s | sea water rushing over low land |
+| shofar-blast.mp3 | 4 s | ram's-horn shofar blast over a desert mountain, distant thunder (Exodus 19:16) |
 | mountain-spring.mp3 | 5 s | spring bubbling from rocks, alpine wind, eagle |

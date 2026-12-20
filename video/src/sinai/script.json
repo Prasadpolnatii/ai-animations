@@ -1,0 +1,31 @@
+{
+ "title": "Lost in the Bible, part 4: Where is the real Mount Sinai?",
+ "style": "Our usual flow: hook ladder every ~8 s, four numbered theories, comment bait, music bed with stop-downs, part 5 teaser",
+ "sources": {
+  "God came down on the mountain in fire, before all Israel": "SCRIPTURE: Exodus 19:11, 19:18 ('Mount Sinai was wrapped in smoke because the LORD had descended on it in fire. The smoke went up like the smoke of a kiln, and the whole mountain trembled greatly')",
+  "the Ten Commandments were given there": "SCRIPTURE: Exodus 20:1-17; 31:18",
+  "eleven days' walk from Kadesh": "SCRIPTURE: Deuteronomy 1:2 ('It is eleven days' journey from Horeb by the way of Mount Seir to Kadesh-barnea')",
+  "theory 1, Jebel Musa, Egypt": "TRADITION: Jebel Musa ('Mountain of Moses'), southern Sinai Peninsula, 2,285 m. Pilgrims since at least the 4th century (Egeria, c. 381-386); St Catherine's Monastery built under Justinian, 548-565 AD.",
+  "theory 2, Saudi Arabia, land of Midian; Paul: Sinai in Arabia; a peak black on top": "THEORY: Jabal al-Lawz / Jabal Maqla, NW Saudi Arabia (ancient Midian; Moses lived in Midian 40 years, Exodus 2:15-3:1, Acts 7:29-30). Galatians 4:25 'Mount Sinai in Arabia'. Popularised by Ron Wyatt and Bob Cornuke (1980s). The dark summit of Jabal Maqla is hornfels (natural dark rock), not burned (Collins, CSUN). Rejected by scholars such as James Hoffmeier.",
+  "theory 3, Har Karkom, Negev": "THEORY: Emmanuel Anati (1980s): thousands of rock engravings, altars and shrines on the plateau; the main cult activity dates c. 2350-2000 BC, so Anati had to move the Exodus centuries earlier than the usual dates; not accepted by most archaeologists (e.g. Israel Finkelstein).",
+  "theory 4, a volcano": "THEORY: Colin Humphreys (Cambridge), The Miracles of Exodus (2003): Exodus 19 describes an erupting volcano; proposes Hala-'l Badr (Mount Bedr), NW Saudi Arabia. Earlier volcanic readings: Gunkel, Meyer.",
+  "you have come to Mount Zion": "SCRIPTURE: Hebrews 12:18-22 ('you have not come to what may be touched, a blazing fire and darkness and gloom and a tempest ... But you have come to Mount Zion and to the city of the living God, the heavenly Jerusalem')",
+  "part 5": "Next: Sodom and Gomorrah (Genesis 19)"
+ },
+ "chatterbox": {"N": {"exaggeration": 0.55, "cfg": 0.35}},
+ "lines": [
+  {"who": "N", "text": "God came down on a mountain in fire, in front of all Israel. And today, nobody knows which mountain.", "gap": 450},
+  {"who": "N", "text": "The Bible says it smoked like a furnace, and the whole mountain shook.", "gap": 300},
+  {"who": "N", "text": "There, God gave Moses the Ten Commandments.", "gap": 500},
+  {"who": "N", "text": "And the Bible's best clue? It was eleven days' walk from Kadesh.", "gap": 550},
+  {"who": "N", "text": "So where is it? There are four theories.", "gap": 300},
+  {"who": "N", "text": "One. Jebel Musa in Egypt, the mountain of Moses. Pilgrims have climbed it for sixteen hundred years.", "gap": 300},
+  {"who": "N", "text": "Two. Saudi Arabia, the land of Midian, where Moses lived for forty years. Paul wrote that Mount Sinai is in Arabia. And one peak there is black on top.", "gap": 450},
+  {"who": "N", "text": "Three. Har Karkom in Israel's desert, covered in thousands of ancient rock carvings. But they may be too old for Moses.", "gap": 450},
+  {"who": "N", "text": "And four, the strangest. A volcano. A Cambridge scientist says the Bible describes an eruption.", "gap": 450},
+  {"who": "N", "text": "Which one do you believe? One, two, three, or four?", "gap": 600},
+  {"who": "N", "text": "But the New Testament has a surprise. It says we have not come to a mountain of fire and darkness.", "gap": 350},
+  {"who": "N", "text": "We have come to Mount Zion, the city of the living God.", "gap": 500},
+  {"who": "N", "text": "Next time: where were Sodom and Gomorrah? Follow, so you don't miss it.", "gap": 0}
+ ]
+}

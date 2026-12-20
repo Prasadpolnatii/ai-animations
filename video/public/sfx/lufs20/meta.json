@@ -62,6 +62,16 @@
   "role": "bed",
   "src": "public/sfx/elevenlabs/desert-wind.mp3"
  },
+ "earthquake-prison": {
+  "dur_ms": 5000,
+  "gain_db": 6.1,
+  "lufs": -20.0,
+  "lufs_in": -26.1,
+  "peak_ms": 1872,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/earthquake-prison.mp3"
+ },
  "flaming-sword": {
   "dur_ms": 3000,
   "gain_db": -2.8,
@@ -215,6 +225,16 @@
   "role": "bed",
   "src": "public/sfx/elevenlabs/ship-creak-waves.mp3"
  },
+ "shofar-blast": {
+  "dur_ms": 4000,
+  "gain_db": -1.2,
+  "lufs": -20.0,
+  "lufs_in": -18.8,
+  "peak_ms": 1960,
+  "role": "whoosh",
+  "role_forced": "whoosh",
+  "src": "public/sfx/elevenlabs/shofar-blast.mp3"
+ },
  "sparkle-reveal": {
   "dur_ms": 4000,
   "gain_db": -2.0,
@@ -250,6 +270,15 @@
   "peak_ms": 603,
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/swoosh-flyby.mp3"
+ },
+ "temple-fire": {
+  "dur_ms": 4000,
+  "gain_db": 5.6,
+  "lufs": -20.0,
+  "lufs_in": -25.6,
+  "peak_ms": 1189,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/temple-fire.mp3"
  },
  "thunder-crack": {
   "dur_ms": 10000,
