@@ -1,11 +1,11 @@
-# The Dead Sea Scrolls — a 58-second Bible history short, built entirely from code
+# The Dead Sea Scrolls — a 62-second narrated Bible history short, built from code
 
-A vertical (9:16) biblical-archaeology short in the "true story as a mini-movie"
-style, written for retention: a hook every few seconds, gold-keyword captions,
-serif titles, a mid-video twist and a closing question. There is no stock
-footage, image or audio file. Every frame and every sound comes from **C++**
-(WebAssembly geometry and physics, plus a native audio synthesiser) and
-**Three.js**.
+A vertical (9:16) biblical-archaeology short in the channel's style
+(@calledtoserve_18): narrated in the channel's voice, NASA Blue Marble maps,
+2–4 word captions with the keyword in gold, the handle under the captions,
+serif scripture references. Every frame and every sound is produced by
+**C++** (WebAssembly geometry and physics, plus a native audio synth and mixer),
+**Three.js**, and a local open-source TTS model for the voice.
 
 **Story:** In 1947 a Bedouin shepherd threw a stone into a cave near the Dead
 Sea and heard pottery shatter. Inside were clay jars holding scrolls. One was
@@ -14,19 +14,19 @@ years older than any copy known before, and nearly identical in text. In 1954
 four scrolls were offered in a newspaper ad, and Israel bought them for
 $250,000. Today they are in the Shrine of the Book in Jerusalem.
 
-| t (s) | shot | hook |
+| t (s) | shot | narration (the hook) |
 |---|---|---|
-| 0–2.7 | A shepherd hurls a stone into a cliff-side opening; the camera chases it into the dark | "A shepherd threw a stone…" |
-| 2.7–6 | Hard cut: a jar explodes in slow motion inside the cave | "…and heard something shatter" |
-| 6–10.5 | Earth turns to the Dead Sea, "1947" | |
-| 10.5–15 | Map: Jerusalem, Jericho, **Qumran**, the Dead Sea | "…looking for a lost goat" |
-| 15–21 | Aerial: the cliffs, the caves, the ruins of Qumran | "Cave 1" |
-| 21–27.5 | Inside Cave 1: jars, shards, a lid lifts, a scroll rises in a sunbeam | "SCROLLS" |
-| 27.5–34 | The Great Isaiah Scroll unrolls (real consonantal Hebrew of Isaiah) | "all 66 chapters" |
-| 34–40.5 | Fly back 1,000 years along a golden timeline | "But here's the crazy part…" |
-| 40.5–47 | Isaiah 40:8 lights up on the parchment, quote card (KJV) | "nearly identical" |
-| 47–52 | June 1, 1954: the classified ad, circled in red | "$250,000" |
-| 52–58 | The Shrine of the Book at dusk | "What should we uncover next?" |
+| 0–2.6 | A shepherd hurls a stone into a cliff-side opening; the camera chases it into the dark | "Imagine throwing a stone into a dark cave…" |
+| 2.6–7.2 | Hard cut: a jar explodes in slow motion inside the cave | "…and hearing something shatter." |
+| 7.2–10.3 | Blue Marble globe turns to the Dead Sea, "1947" | "This happened in 1947, near the Dead Sea." |
+| 10.3–14.3 | Blue Marble map: from the eastern Mediterranean down to **Qumran** | "…searching for a lost goat, at a place called Qumran." |
+| 14.3–18.7 | Aerial: the cliffs, the caves, the ruins | "…a cave no one had entered for almost 2,000 years." |
+| 18.7–26.3 | Inside Cave 1: jars, shards, a lid lifts, a scroll rises in a sunbeam | "And inside the jars… **scrolls**." |
+| 26.3–31.9 | The Great Isaiah Scroll unrolls (real consonantal Hebrew of Isaiah) | "All sixty-six chapters…" |
+| 31.9–37.2 | Fly back 1,000 years along a golden timeline | "But how old was it?" |
+| 37.2–46.9 | Isaiah 40:8 lights up; quote card (KJV) | "The grass withereth, the flower fadeth…" |
+| 46.9–54.4 | June 1, 1954: the classified ad, circled in red | "…for two hundred and fifty thousand dollars." |
+| 54.4–62.4 | The Shrine of the Book at dusk | "…the word still stands." / "What should we uncover next?" |
 
 ## What the C++ does
 
@@ -58,7 +58,43 @@ an **oud** made with Karplus–Strong string synthesis plus a body resonance, a
 frame drum, and a breathy ney flute. The sound effects are desert wind, the
 stone's whoosh, a slow-motion pottery crash in a long cave reverb, a scraping
 lid, rustling parchment, a choir under Isaiah 40:8, and typewriter keys with a
-bell. Cue times come from `cpp/timeline.hpp`, which the browser reads too.
+bell. It also reads the narration, follows its envelope, and ducks the music
+under the voice.
+
+## Narration: the channel voice
+
+`narration/build_narration.py` speaks `narration/script.json` with
+**Chatterbox TTS 0.1.7** (open source, MIT). It uses Chatterbox's built-in
+default voice with no reference clip, `exaggeration 0.55` and `cfg 0.35`, the
+same settings as the channel's *Thomas (India)* video. The model runs locally
+on CPU, and Chatterbox adds its inaudible Perth watermark to the audio.
+
+The builder works in four steps:
+
+1. Every take is transcribed with Whisper (`faster-whisper base.en`). A take is
+   kept only if its wording matches the script; otherwise the line is
+   re-spoken with another seed. The voice settings never change between takes.
+2. Whisper's word timestamps are aligned to the script, so every 2–4 word
+   caption appears exactly when the words are spoken.
+3. The edit is derived from the voice: shot boundaries and cues (the jar
+   crash, "scrolls", the verse, the circled ad) are written to
+   `cpp/timeline.gen.hpp` for the C++ picture and music, and to
+   `src/captions.gen.js` for the overlay.
+4. The output files are committed (`public/narration.wav`,
+   `narration/timing.json`, and the two generated files), so the film rebuilds
+   without running the TTS.
+
+## Maps
+
+`scripts/prep_imagery.py` builds the map textures from two sources:
+
+- **NASA Blue Marble Next Generation** (topography + bathymetry, July 2004):
+  the 5400×2700 world image for the globe, and tile C1 (21600², 240 px/°) for
+  the eastern-Mediterranean map and a sharper Judea inset.
+- **Natural Earth** `SR_HR` shaded relief, multiplied over the land so
+  mountains read clearly.
+
+Natural Earth vectors are also used for the coastline rasteriser.
 
 ## Build & run
 
@@ -67,7 +103,9 @@ ffmpeg and Playwright + Chromium (only for MP4 export).
 
 ```bash
 npm install
-npm run build        # C++ -> wasm + soundtrack.wav, C++ tests, geo data, vite build
+npm run imagery      # (once) NASA Blue Marble + Natural Earth -> public/geo/*.jpg   [Python: pillow, numpy]
+npm run narration    # (optional) re-speak the script -> narration.wav + timeline [Python: chatterbox-tts==0.1.7, faster-whisper]
+npm run build        # C++ -> wasm + soundtrack.wav (with narration), C++ tests, geo data, vite build
 npm run preview      # open the URL, press ▶ PLAY (Space = pause, ←/→ = seek 5 s)
 npm run render       # out/dead-sea-scrolls.mp4 (720×1280, 30 fps); `-- --w 1080` for 1080×1920
 npm run stills -- 2.9,24.6,44.6

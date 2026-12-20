@@ -1,19 +1,16 @@
-// Earth from space, turning towards the Dead Sea. The day-side texture is
-// rasterised in C++ from Natural Earth coastlines (map_raster, mode 0).
+// Earth from space, turning towards the Dead Sea, textured with NASA's Blue
+// Marble Next Generation (topography + bathymetry, July 2004).
 import * as THREE from 'three';
-import { latLon, lerp, prog, dataTexture, starField, glowSprite } from '../util.js';
+import { latLon, lerp, prog, starField, glowSprite } from '../util.js';
 
 export const TARGET = { lat: 31.74, lon: 35.46 }; // Qumran
 
 export async function createGlobe(W) {
-  const { ex } = W;
-  const rings = new Float32Array(await (await fetch('geo/world50.bin')).arrayBuffer());
-  const mark = ex.heap_mark();
-  const ptr = W.putF32(rings);
-  const TW = 2048, TH = 1024;
-  const img = W.u8(ex.map_raster(TW, TH, -180, -90, 180, 90, ptr, 0), TW * TH * 4);
-  ex.heap_release(mark);
-  const tex = dataTexture(img, TW, TH, { flip: true });
+  const tex = await new Promise((res, rej) =>
+    new THREE.TextureLoader().load('geo/bluemarble_globe.jpg', (t) => res(t), undefined, rej)
+  );
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x02040a);
@@ -21,7 +18,7 @@ export async function createGlobe(W) {
 
   const earth = new THREE.Mesh(
     new THREE.SphereGeometry(1, 128, 96),
-    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, metalness: 0 })
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, metalness: 0 })
   );
   scene.add(earth);
 
@@ -73,8 +70,8 @@ export async function createGlobe(W) {
     scene,
     camera,
     update(t, t0, t1) {
-      const p = prog(t, t0, t1 + 0.6);
-      const lat = lerp(18, TARGET.lat - 2, p), lon = lerp(-10, TARGET.lon, p);
+      const p = prog(t, t0 - 0.3, t1 - 0.45);
+      const lat = lerp(22, TARGET.lat - 2, p), lon = lerp(8, TARGET.lon, p);
       const dist = lerp(4.1, 2.05, p);
       const eye = latLon(lat, lon, dist);
       camera.position.copy(eye);
@@ -85,11 +82,11 @@ export async function createGlobe(W) {
       camera.lookAt(target);
       sun.position.copy(latLon(lat + 25, lon - 55, 10));
       earth.rotation.y = 0;
-      marker.material.opacity = prog(t, t1 - 2.2, t1 - 1.4) * (0.75 + 0.25 * Math.sin(t * 8));
+      marker.material.opacity = prog(t, t1 - 1.6, t1 - 1.0) * (0.75 + 0.25 * Math.sin(t * 8));
       marker.scale.setScalar(lerp(0.12, 0.05, p));
     },
     labels(t, t0, t1) {
-      const a = prog(t, t1 - 2.0, t1 - 1.4);
+      const a = prog(t, t1 - 1.5, t1 - 1.0);
       return a > 0 ? [{ pos: markerPos, text: 'DEAD SEA', alpha: a, side: 'right', pulse: true, color: '#ffb347' }] : [];
     },
   };

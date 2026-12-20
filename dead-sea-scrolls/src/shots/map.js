@@ -1,60 +1,98 @@
-// Regional map: the Judean desert between Jerusalem and the Dead Sea, rasterised in C++ from 1:10m Natural Earth
-// coastlines with hillshaded relief (map_raster, mode 1).
+// The map: NASA Blue Marble Next Generation imagery (topography + bathymetry,
+// July 2004) in equirectangular projection. A wide eastern-Mediterranean plate
+// with a sharper Judea inset feathered on top for the push-in to Qumran.
 import * as THREE from 'three';
-import { lerp, prog, dataTexture, glowSprite } from '../util.js';
+import { lerp, prog, smooth, glowSprite } from '../util.js';
 
-const LON0 = 34.3, LON1 = 36.1, LAT0 = 31.0, LAT1 = 32.6;
-const K = Math.cos((31.7 * Math.PI) / 180);
-const ANTI = { lon: 35.459, lat: 31.741 }; // Qumran
+const WIDE = { lon0: 24, lon1: 48, lat0: 24, lat1: 44 };
+const INSET = { lon0: 34, lon1: 36.4, lat0: 30.6, lat1: 32.6 };
+const K = Math.cos((33 * Math.PI) / 180);
+const LONC = 36, LATC = 34;
+export const QUMRAN = { lon: 35.459, lat: 31.741 };
+const at = (lon, lat, y = 0) => new THREE.Vector3((lon - LONC) * K, y, -(lat - LATC));
 
-export async function createMap(W) {
-  const { ex } = W;
-  const rings = new Float32Array(await (await fetch('geo/region10.bin')).arrayBuffer());
-  const mark = ex.heap_mark();
-  const ptr = W.putF32(rings);
-  const TW = 2048, TH = Math.round((2048 * (LAT1 - LAT0)) / ((LON1 - LON0) * K));
-  const img = W.u8(ex.map_raster(TW, TH, LON0, LAT0, LON1, LAT1, ptr, 1), TW * TH * 4);
-  ex.heap_release(mark);
-  const tex = dataTexture(img, TW, TH, { flip: true });
+function loadTex(url) {
+  return new Promise((res, rej) =>
+    new THREE.TextureLoader().load(
+      url,
+      (t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 8;
+        res(t);
+      },
+      undefined,
+      rej
+    )
+  );
+}
 
-  const PW = (LON1 - LON0) * K, PH = LAT1 - LAT0;
-  // map coordinates: x east, z south, y up
-  const at = (lon, lat, y = 0) => new THREE.Vector3((lon - (LON0 + LON1) / 2) * K, y, -(lat - (LAT0 + LAT1) / 2));
+function plateFor(box, tex, y, feather) {
+  const w = (box.lon1 - box.lon0) * K, h = box.lat1 - box.lat0;
+  const geo = new THREE.PlaneGeometry(w, h);
+  geo.rotateX(-Math.PI / 2);
+  const mat = new THREE.MeshBasicMaterial({ map: tex });
+  if (feather) {
+    // soft edges so the sharper inset melts into the wide plate
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const g = c.getContext('2d');
+    const img = g.createImageData(256, 256);
+    for (let j = 0; j < 256; j++)
+      for (let i = 0; i < 256; i++) {
+        const e = Math.min(i, 255 - i, j, 255 - j) / 256;
+        const a = Math.min(1, Math.max(0, (e - 0.02) / 0.12));
+        img.data.set([255, 255, 255, a * 255], (j * 256 + i) * 4);
+      }
+    g.putImageData(img, 0, 0);
+    mat.alphaMap = new THREE.CanvasTexture(c);
+    mat.transparent = true;
+    mat.depthWrite = false;
+  }
+  const m = new THREE.Mesh(geo, mat);
+  m.position.copy(at((box.lon0 + box.lon1) / 2, (box.lat0 + box.lat1) / 2, y));
+  return m;
+}
 
+export async function createMap(W, T) {
+  const [wideTex, insetTex] = await Promise.all([loadTex('geo/bluemarble_mideast.jpg'), loadTex('geo/bluemarble_judea.jpg')]);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x05101c);
-  scene.fog = new THREE.Fog(0x05101c, 3, 7);
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map: tex }));
-  plane.rotation.x = -Math.PI / 2;
-  scene.add(plane);
+  scene.background = new THREE.Color(0x03101e);
+  scene.fog = new THREE.Fog(0x03101e, 14, 40);
+  scene.add(plateFor(WIDE, wideTex, 0, false));
+  const inset = plateFor(INSET, insetTex, 0.002, true);
+  scene.add(inset);
 
-  const samos = at(ANTI.lon, ANTI.lat, 0.01);
-  const glow = glowSprite(0xff8a30, 0.12, 0);
-  glow.position.copy(samos);
+  const q = at(QUMRAN.lon, QUMRAN.lat, 0.01);
+  const glow = glowSprite(0xffb050, 0.3, 0);
+  glow.position.copy(q);
   scene.add(glow);
 
-  const camera = new THREE.PerspectiveCamera(40, 9 / 16, 0.01, 50);
+  const camera = new THREE.PerspectiveCamera(40, 9 / 16, 0.005, 100);
   return {
     scene,
     camera,
     update(t, t0, t1) {
-      const p = prog(t, t0 - 0.4, t1 - 0.6);
-      const target = new THREE.Vector3().lerpVectors(at(35.15, 31.72), samos, p);
-      const h = lerp(3.0, 1.05, p);
-      camera.position.set(target.x - lerp(0.0, 0.1, p), h, target.z + h * lerp(0.2, 0.42, p));
-      camera.lookAt(target.x, 0, target.z - lerp(0.12, 0.04, p));
-      glow.material.opacity = prog(t, t0 + 0.8, t0 + 1.6) * (0.7 + 0.3 * Math.sin(t * 7));
-      glow.scale.setScalar(lerp(0.25, 0.1, p));
+      // wide view of the region (as in the channel's maps), then down to Qumran
+      const p = prog(t, t0 + 0.4, t1 - 0.4);
+      const wideC = at(35.6, 33.4), target = new THREE.Vector3().lerpVectors(wideC, q, p);
+      const h = lerp(16, 0.9, p * p * (3 - 2 * p) * 0.65 + p * 0.35);
+      camera.position.set(target.x, h, target.z + h * lerp(0.42, 0.25, p));
+      camera.lookAt(target.x, 0, target.z - h * 0.05);
+      inset.material.opacity = smooth(0.15, 0.55, p);
+      glow.material.opacity = prog(t, t1 - 2.2, t1 - 1.5) * (0.65 + 0.35 * Math.sin(t * 7));
+      glow.scale.setScalar(h * 0.12);
     },
-    labels(t, t0) {
-      const a = (d) => prog(t, t0 + d, t0 + d + 0.5);
+    labels(t, t0, t1) {
+      const p = prog(t, t0 + 0.4, t1 - 0.4);
+      const wide = (d) => prog(t, t0 + d, t0 + d + 0.4) * (1 - smooth(0.35, 0.55, p));
+      const near = (d) => prog(t, t1 - d, t1 - d + 0.4);
       return [
-        { pos: at(34.62, 31.62), text: 'Mediterranean', alpha: a(0.1), style: 'sea' },
-        { pos: at(35.3, 31.45), text: 'JUDEAN DESERT', alpha: a(0.25), style: 'region' },
-        { pos: at(35.51, 31.5), text: 'Dead Sea', alpha: a(0.35), style: 'sea' },
-        { pos: at(35.214, 31.777), text: 'JERUSALEM', alpha: a(0.45), side: 'left', dot: true },
-        { pos: at(35.444, 31.857), text: 'JERICHO', alpha: a(0.6), side: 'right', dot: true },
-        { pos: samos, text: 'QUMRAN', alpha: a(0.9), side: 'right', pulse: true, color: '#ffb347', big: true },
+        { pos: at(32.6, 33.6), text: 'Mediterranean Sea', alpha: wide(0.1), style: 'sea' },
+        { pos: at(29.0, 27.5), text: 'EGYPT', alpha: wide(0.2), style: 'region' },
+        { pos: at(35.214, 31.777), text: 'JERUSALEM', alpha: wide(0.3), side: 'left', dot: true, color: '#e8c48a' },
+        { pos: at(35.5, 31.48), text: 'Dead Sea', alpha: near(3.0), style: 'sea' },
+        { pos: at(35.444, 31.857), text: 'JERICHO', alpha: near(2.6) * 0.9, side: 'left', dot: true },
+        { pos: q, text: 'QUMRAN', sub: 'JUDEAN DESERT', alpha: near(2.0), side: 'right', pulse: true, color: '#ffb347', big: true },
       ];
     },
   };

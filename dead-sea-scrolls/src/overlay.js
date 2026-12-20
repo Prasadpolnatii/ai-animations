@@ -1,9 +1,11 @@
 // 2D compositing layer: captions, titles, 3D-anchored labels, ruler, grade,
 // vignette and film grain. Drawn in a 1080×1920 design space and scaled.
-import { CAPTIONS, TITLES, FOOTNOTES, QUOTES } from './story.js';
+import { CAPTIONS, TITLES, FOOTNOTES, QUOTES, CREDITS, HANDLE } from './story.js';
 import { clamp, smooth, easeOut, rng } from './util.js';
 
 const DW = 1080, DH = 1920;
+// channel layout (measured from the channel's previous videos)
+const CAPTION_Y = 1400, HANDLE_Y = 1530, FOOT_Y = 1400, CREDIT_Y = 1668;
 const GOLD = '#f4b942';
 const CREAM = '#f3ead8';
 
@@ -49,6 +51,14 @@ function richLine(ctx, text, x, y, size, maxW) {
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
   for (const p of parts) {
+    // dark outline first, so captions stay readable over bright scenes
+    ctx.save();
+    ctx.shadowColor = 'transparent';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = 'rgba(10,8,6,0.55)';
+    ctx.strokeText(p.s, cx, y);
+    ctx.restore();
     ctx.fillStyle = p.gold ? GOLD : '#ffffff';
     ctx.fillText(p.s, cx, y);
     cx += ctx.measureText(p.s).width;
@@ -62,13 +72,13 @@ function drawCaption(ctx, t) {
   const pop = 0.9 + 0.1 * easeOut((t - c.t0) / 0.18);
   ctx.save();
   ctx.globalAlpha = a;
-  ctx.translate(DW / 2, 1420);
+  ctx.translate(DW / 2, CAPTION_Y);
   ctx.scale(pop, pop);
   ctx.shadowColor = 'rgba(0,0,0,0.75)';
   ctx.shadowBlur = 22;
   ctx.shadowOffsetY = 4;
   ctx.letterSpacing = '1px';
-  richLine(ctx, c.text, 0, 0, 98, 960);
+  richLine(ctx, c.text, 0, 0, 88, 940);
   ctx.restore();
 }
 
@@ -88,11 +98,11 @@ function drawTitles(ctx, t) {
       big = T.count.plain ? String(n) : n.toLocaleString('en-US');
     }
     const gold = T.kind === 'gold';
-    const bigSize = gold ? (big.length > 9 ? 112 : 150) : 104;
-    const yBig = 330 + rise;
+    const bigSize = gold ? (big.length > 9 ? 104 : 140) : 100;
+    const yBig = 340 + rise;
     if (T.small) {
-      ctx.font = gold ? '800 44px Inter' : '800 34px Inter';
-      ctx.letterSpacing = gold ? '6px' : '9px';
+      ctx.font = gold ? '800 54px Inter' : '800 32px Inter';
+      ctx.letterSpacing = gold ? '1px' : '9px';
       ctx.fillStyle = gold ? '#ffffff' : GOLD;
       const ySmall = gold && !T.smallBelow ? yBig - bigSize * 0.92 : yBig + (gold ? 72 : 78);
       const sw = ctx.measureText(T.small).width;
@@ -105,7 +115,7 @@ function drawTitles(ctx, t) {
       } else ctx.fillText(T.small, DW / 2, ySmall);
     }
     ctx.letterSpacing = '0px';
-    ctx.font = `${gold ? 800 : 700} ${bigSize}px "Playfair Display"`;
+    ctx.font = `700 ${bigSize}px "Playfair Display"`;
     if (gold) {
       const grd = ctx.createLinearGradient(0, yBig - bigSize, 0, yBig);
       grd.addColorStop(0, '#ffd98a');
@@ -124,13 +134,13 @@ function drawTitles(ctx, t) {
   for (const F of FOOTNOTES) {
     if (t < F.t0 || t > F.t1) continue;
     ctx.save();
-    ctx.globalAlpha = fade(t, F.t0, F.t1, 0.6, 0.4) * 0.85;
-    ctx.font = 'italic 400 40px "Playfair Display"';
-    ctx.fillStyle = '#d9d0c0';
+    ctx.globalAlpha = fade(t, F.t0, F.t1, 0.6, 0.4) * 0.9;
+    ctx.font = '400 46px "EB Garamond"';
+    ctx.fillStyle = '#cfcac2';
     ctx.textAlign = 'center';
     ctx.shadowColor = 'rgba(0,0,0,0.8)';
     ctx.shadowBlur = 16;
-    ctx.fillText(F.text, DW / 2, 1560);
+    ctx.fillText(F.text, DW / 2, F.y || FOOT_Y);
     ctx.restore();
   }
 }
@@ -277,8 +287,8 @@ function drawLabel(ctx, L, t) {
   const dir = L.side === 'left' ? -1 : 1;
   const draw = easeOut(clamp(L.alpha * 1.4));
   const ex = x + dir * 70 * draw, ey = y - 80 * draw;
-  ctx.font = `800 ${L.big ? 50 : 40}px Inter`;
-  ctx.letterSpacing = '1px';
+  ctx.font = `800 ${L.big ? 54 : 46}px Inter`;
+  ctx.letterSpacing = '0.5px';
   const tw = ctx.measureText(L.text).width + 20;
   const ux = ex + dir * tw * draw;
   ctx.strokeStyle = color === '#ffffff' ? 'rgba(255,255,255,0.9)' : color;
@@ -291,6 +301,12 @@ function drawLabel(ctx, L, t) {
   ctx.fillStyle = '#ffffff';
   ctx.textAlign = dir > 0 ? 'left' : 'right';
   ctx.fillText(L.text, ex + dir * 8, ey - 14);
+  if (L.sub) {
+    ctx.font = '800 30px Inter';
+    ctx.fillStyle = L.subColor || '#ef6a45';
+    ctx.textAlign = 'center';
+    ctx.fillText(L.sub, ex + dir * tw * 0.5, ey + 36);
+  }
   ctx.restore();
 }
 
@@ -353,9 +369,26 @@ export function drawOverlay(ctx, t, labels, frame, duration) {
   drawTitles(ctx, t);
   drawQuotes(ctx, t);
   drawCaption(ctx, t);
+  // channel handle, always under the captions
+  ctx.save();
+  ctx.globalAlpha = 0.82 * smooth(0.3, 0.9, t);
+  ctx.font = '700 31px Inter';
+  ctx.fillStyle = '#d6d6d6';
+  ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(0,0,0,0.85)';
+  ctx.shadowBlur = 10;
+  ctx.fillText(HANDLE, DW / 2, HANDLE_Y);
+  for (const C of CREDITS) {
+    if (t < C.t0 || t > C.t1) continue;
+    ctx.globalAlpha = fade(t, C.t0, C.t1, 0.4, 0.3) * 0.6;
+    ctx.font = '500 24px Inter';
+    ctx.fillStyle = '#c8c8c8';
+    ctx.fillText(C.text, DW / 2, CREDIT_Y);
+  }
+  ctx.restore();
 
   // film grain
-  ctx.globalAlpha = 0.06;
+  ctx.globalAlpha = 0.035;
   ctx.globalCompositeOperation = 'overlay';
   const r = rng(frame + 1);
   const ox = (r() * 256) | 0, oy = (r() * 256) | 0;

@@ -13,6 +13,9 @@ import { loadWorld } from './wasm.js';
 import { smooth } from './util.js';
 import { drawOverlay, projectLabels } from './overlay.js';
 import '@fontsource/frank-ruhl-libre/500.css';
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/inter/500.css';
 import { createDesert } from './shots/desert.js';
 import { createHook } from './shots/hook.js';
 import { createCave } from './shots/cave.js';
@@ -40,7 +43,7 @@ async function boot() {
   await Promise.all(
     ['700 40px "Playfair Display"', '800 40px "Playfair Display"', 'italic 400 40px "Playfair Display"', '700 40px "Barlow Condensed"', '800 40px Inter', '600 40px Inter'].map((f) =>
       document.fonts.load(f)
-    ).concat([document.fonts.load('500 40px "Frank Ruhl Libre"', 'אבג')])
+    ).concat([document.fonts.load('500 40px "Frank Ruhl Libre"', 'אבג'), document.fonts.load('400 40px "EB Garamond"'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter')])
   );
   say('Compiling C++ world (WebAssembly)…');
   const W = await loadWorld('world.wasm');

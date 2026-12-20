@@ -10,6 +10,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
 #include <vector>
 
 #include "noise.hpp"
@@ -34,20 +35,23 @@ static float sstep(float a, float b, float x) { return fm::smoothstep(a, b, x); 
 
 // ------------------------------------------------------------------ drone ----
 struct Chord { float t; int notes[4]; float bright, gain; };
+// chord changes are pinned to the shots (and two reveal cues), so the music
+// follows the edit wherever the narration moves it
+using namespace tl;
 static const Chord CHORDS[] = {
-    {0.0f, {38, 45, 50, 57}, 0.25f, 0.8f},   // D5 open: the desert
-    {2.7f, {26, 38, 45, 50}, 0.12f, 0.6f},   // low, dark: the crash
-    {6.0f, {38, 45, 51, 54}, 0.45f, 1.0f},   // D + Eb + F#: Hijaz colour
-    {10.5f, {43, 50, 55, 58}, 0.45f, 1.0f},  // G minor
-    {15.0f, {38, 45, 54, 57}, 0.5f, 1.0f},   // D major
-    {21.0f, {36, 43, 48, 51}, 0.25f, 0.9f},  // C minor: the dark cave
-    {24.4f, {38, 45, 50, 54}, 0.75f, 1.0f},  // D major: scrolls!
-    {27.5f, {34, 41, 50, 53}, 0.55f, 1.0f},  // Bb
-    {34.0f, {38, 45, 50, 51}, 0.4f, 1.0f},   // D + Eb: tension
-    {40.5f, {43, 50, 55, 59}, 0.55f, 1.0f},  // G major
-    {44.3f, {38, 45, 54, 57}, 0.85f, 1.1f},  // D major: the verse
-    {47.0f, {41, 48, 53, 57}, 0.55f, 0.9f},  // F
-    {52.0f, {38, 45, 50, 54}, 0.75f, 1.0f},  // D: resolution
+    {T_THROW_START, {38, 45, 50, 57}, 0.25f, 0.8f},    // D5 open: the desert
+    {T_SHATTER_START, {26, 38, 45, 50}, 0.12f, 0.6f},  // low, dark: the crash
+    {T_GLOBE_START, {38, 45, 51, 54}, 0.45f, 1.0f},    // D + Eb + F#: Hijaz colour
+    {T_MAP_START, {43, 50, 55, 58}, 0.45f, 1.0f},      // G minor
+    {T_CLIFFS_START, {38, 45, 54, 57}, 0.5f, 1.0f},    // D major
+    {T_CAVE_START, {36, 43, 48, 51}, 0.25f, 0.9f},     // C minor: the dark cave
+    {SCROLLS, {38, 45, 50, 54}, 0.75f, 1.0f},          // D major: scrolls!
+    {T_SCROLL_START, {34, 41, 50, 53}, 0.55f, 1.0f},   // Bb
+    {T_GAP_START, {38, 45, 50, 51}, 0.4f, 1.0f},       // D + Eb: tension
+    {T_VERSE_START, {43, 50, 55, 59}, 0.55f, 1.0f},    // G major
+    {VERSE_GLOW, {38, 45, 54, 57}, 0.85f, 1.1f},       // D major: the verse
+    {T_AD_START, {41, 48, 53, 57}, 0.55f, 0.9f},       // F
+    {T_OUTRO_START, {38, 45, 50, 54}, 0.75f, 1.0f},    // D: resolution
 };
 static const int NCH = sizeof(CHORDS) / sizeof(CHORDS[0]);
 
@@ -60,7 +64,7 @@ static void drone(Stereo& out, size_t n) {
     for (int c = 0; c < NCH; c++) {
       float t0 = CHORDS[c].t, t1 = c + 1 < NCH ? CHORDS[c + 1].t : 1e9f;
       float g = sstep(t0 - 0.5f, t0 + 0.5f, t) * (1.f - sstep(t1 - 0.5f, t1 + 0.5f, t)) * CHORDS[c].gain;
-      if (c == 1) g *= sstep(2.7f, 3.6f, t);  // let the crash breathe
+      if (c == 1) g *= sstep(tl::SHATTER, tl::SHATTER + 0.9f, t);  // let the crash breathe
       if (g <= 0.f) continue;
       for (int k = 0; k < 4; k++) {
         double f = midi(CHORDS[c].notes[k]);
@@ -113,10 +117,10 @@ static const int HIJAZ[] = {62, 63, 66, 67, 69, 70, 72, 74};
 static void oudLines(Stereo& out) {
   struct Phrase { float t0; int deg[10]; float gap, amp; };
   const Phrase P[] = {
-      {6.1f, {0, 1, 2, 3, 4, 3, 2, 1, 0, -1}, 0.42f, 0.2f},
-      {10.6f, {3, 4, 5, 4, 3, 2, 1, 2, 0, -1}, 0.42f, 0.18f},
-      {15.2f, {4, 5, 7, 5, 4, 3, 2, 1, 2, 0}, 0.5f, 0.18f},
-      {52.2f, {0, 2, 4, 7, 4, 2, 4, 3, 1, 0}, 0.52f, 0.2f},
+      {T_GLOBE_START + 0.1f, {0, 1, 2, 3, 4, 3, 2, 1, 0, -1}, 0.42f, 0.2f},
+      {T_MAP_START + 0.1f, {3, 4, 5, 4, 3, 2, 1, 2, 0, -1}, 0.42f, 0.18f},
+      {T_CLIFFS_START + 0.2f, {4, 5, 7, 5, 4, 3, 2, 1, 2, 0}, 0.5f, 0.18f},
+      {T_OUTRO_START + 0.2f, {0, 2, 4, 7, 4, 2, 4, 3, 1, 0}, 0.52f, 0.2f},
   };
   uint32_t seed = 11;
   for (const Phrase& ph : P)
@@ -375,6 +379,38 @@ static void reverb(std::vector<float>& ch, int spread, float wet, float fb = 0.8
   }
 }
 
+// 16-bit PCM WAV reader (mono or stereo, 48 kHz) for the narration track
+static std::vector<float> readWav(const char* path) {
+  std::vector<float> out;
+  FILE* f = std::fopen(path, "rb");
+  if (!f) { std::printf("no narration at %s — rendering music only\n", path); return out; }
+  char id[4];
+  uint32_t sz;
+  uint16_t ch = 1, bits = 16;
+  std::fread(id, 1, 4, f); std::fread(&sz, 4, 1, f); std::fread(id, 1, 4, f);  // RIFF....WAVE
+  while (std::fread(id, 1, 4, f) == 4 && std::fread(&sz, 4, 1, f) == 1) {
+    if (!std::memcmp(id, "fmt ", 4)) {
+      std::vector<char> b(sz);
+      std::fread(b.data(), 1, sz, f);
+      std::memcpy(&ch, b.data() + 2, 2);
+      std::memcpy(&bits, b.data() + 14, 2);
+    } else if (!std::memcmp(id, "data", 4)) {
+      std::vector<int16_t> d(sz / 2);
+      std::fread(d.data(), 2, d.size(), f);
+      for (size_t i = 0; i + ch - 1 < d.size(); i += ch) {
+        float v = 0;
+        for (int c = 0; c < ch; c++) v += d[i + c] / 32768.f;
+        out.push_back(v / ch);
+      }
+      break;
+    } else {
+      std::fseek(f, sz + (sz & 1), SEEK_CUR);
+    }
+  }
+  std::fclose(f);
+  return out;
+}
+
 static void writeWav(const char* path, const Stereo& s) {
   FILE* f = std::fopen(path, "wb");
   if (!f) { std::perror(path); return; }
@@ -399,18 +435,18 @@ int main(int argc, char** argv) {
 
   drone(music, n);
   oudLines(music);
-  rhythm(music, 10.6f, 21.0f, 96.f, 0.22f);
-  rhythm(music, 47.0f, 52.0f, 120.f, 0.16f);
-  ney(music, 15.4f, 2.2f, midi(69), 0.05f);
-  ney(music, 17.8f, 1.6f, midi(70), 0.045f);
-  ney(music, 19.5f, 1.6f, midi(69), 0.045f);
-  ney(music, 53.0f, 4.5f, midi(74), 0.045f);
+  rhythm(music, T_MAP_START + 0.1f, T_CLIFFS_END, 96.f, 0.22f);
+  rhythm(music, T_AD_START, T_AD_END, 120.f, 0.16f);
+  ney(music, T_CLIFFS_START + 0.4f, 2.2f, midi(69), 0.05f);
+  ney(music, T_CLIFFS_START + 2.8f, 1.6f, midi(70), 0.045f);
+  ney(music, T_CLIFFS_START + 4.5f, 1.6f, midi(69), 0.045f);
+  ney(music, T_OUTRO_START + 1.0f, 4.5f, midi(74), 0.045f);
 
   // cuts (no whoosh into the hard cut: the crash is the transition)
   for (int i = 1; i < tl::SHOT_COUNT; i++)
     if (!tl::SHOTS[i].cutIn) whoosh(fx, tl::SHOTS[i].start, 0.18f);
   wind(fx, 0.f, tl::SHATTER, 0.35f);
-  wind(fx, 14.8f, 21.2f, 0.22f);
+  wind(fx, T_CLIFFS_START - 0.2f, T_CLIFFS_END + 0.2f, 0.22f);
   whoosh(fx, tl::STONE_RELEASE + 0.6f, 0.35f, 1.4f, -0.2f, 0.4f);  // the stone flies away
   clack(cave, tl::SHATTER - 0.22f, 900.f, 0.25f, 0.2f, 3);          // it skips on rock
   clack(cave, tl::SHATTER - 0.1f, 1100.f, 0.2f, -0.1f, 4);
@@ -436,6 +472,7 @@ int main(int argc, char** argv) {
   reverb(music.L, 0, 0.35f);
   reverb(music.R, 23, 0.35f);
 
+  // music bed first, normalised on its own
   float peak = 0;
   for (size_t i = 0; i < n; i++) {
     music.L[i] = std::tanh((music.L[i] + fx.L[i] + cave.L[i]) * 1.1f);
@@ -443,7 +480,24 @@ int main(int argc, char** argv) {
     peak = std::max(peak, std::max(std::fabs(music.L[i]), std::fabs(music.R[i])));
   }
   float g = peak > 0 ? 0.89f / peak : 1.f;
-  for (size_t i = 0; i < n; i++) { music.L[i] *= g; music.R[i] *= g; }
+  // the voice leads: duck the bed under the narration (envelope follower),
+  // keep a little of it for the impacts, and sit the voice on top
+  std::vector<float> voice = readWav(argc > 2 ? argv[2] : "public/narration.wav");
+  float env = 0;
+  const float att = 1.f - std::exp(-1.f / (0.012f * SR)), rel = 1.f - std::exp(-1.f / (0.35f * SR));
+  float peak2 = 0;
+  for (size_t i = 0; i < n; i++) {
+    float v = i < voice.size() ? voice[i] : 0.f;
+    float a = std::fabs(v);
+    env += (a > env ? att : rel) * (a - env);
+    float duck = 1.f - 0.62f * fm::smoothstep(0.004f, 0.05f, env);
+    float bed = g * 0.62f * duck;
+    music.L[i] = music.L[i] * bed + v * 0.95f;
+    music.R[i] = music.R[i] * bed + v * 0.95f;
+    peak2 = std::max(peak2, std::max(std::fabs(music.L[i]), std::fabs(music.R[i])));
+  }
+  float g2 = peak2 > 0.95f ? 0.95f / peak2 : 1.f;
+  for (size_t i = 0; i < n; i++) { music.L[i] *= g2; music.R[i] *= g2; }
   writeWav(path, music);
   std::printf("wrote %s (%.1f s, peak %.3f)\n", path, tl::DURATION, peak);
   return 0;

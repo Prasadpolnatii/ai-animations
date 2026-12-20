@@ -1,0 +1,220 @@
+{
+ "duration": 62.42200000000002,
+ "shots": [
+  [
+   "THROW",
+   0.0,
+   2.561
+  ],
+  [
+   "SHATTER",
+   2.561,
+   7.179
+  ],
+  [
+   "GLOBE",
+   7.179,
+   10.26
+  ],
+  [
+   "MAP",
+   10.26,
+   14.28
+  ],
+  [
+   "CLIFFS",
+   14.28,
+   18.652
+  ],
+  [
+   "CAVE",
+   18.652,
+   26.343
+  ],
+  [
+   "SCROLL",
+   26.343,
+   31.939
+  ],
+  [
+   "GAP",
+   31.939,
+   37.209
+  ],
+  [
+   "VERSE",
+   37.209,
+   46.935
+  ],
+  [
+   "AD",
+   46.935,
+   54.428
+  ],
+  [
+   "OUTRO",
+   54.428,
+   62.422
+  ]
+ ],
+ "events": {
+  "STONE_RELEASE": 0.75,
+  "SHATTER": 2.5606666666666666,
+  "SLOWMO": 0.38,
+  "LID_OPEN": 22.176666666666662,
+  "SCROLLS": 23.026666666666664,
+  "UNROLL_START": 26.89266666666667,
+  "UNROLL_END": 30.79266666666667,
+  "CRAZY": 33.58133333333334,
+  "VERSE_GLOW": 42.10466666666668,
+  "AD_CIRCLE": 49.92266666666668,
+  "QUOTE_START": 42.05466666666668,
+  "QUOTE_END": 47.28533333333335
+ },
+ "takes": [
+  {
+   "id": "imagine",
+   "t0": 0.35,
+   "dur": 2.091,
+   "pace": 3.83,
+   "score": 1.0,
+   "heard": "Imagine throwing a stone into a dark cave..."
+  },
+  {
+   "id": "shatter",
+   "t0": 2.711,
+   "dur": 1.333,
+   "pace": 3.0,
+   "score": 1.0,
+   "heard": "and hearing something shatter."
+  },
+  {
+   "id": "hidden",
+   "t0": 4.394,
+   "dur": 2.635,
+   "pace": 3.8,
+   "score": 1.0,
+   "heard": "What was inside had been hidden for 2 ,000 years."
+  },
+  {
+   "id": "when",
+   "t0": 7.629,
+   "dur": 2.581,
+   "pace": 3.49,
+   "score": 1.0,
+   "heard": "This happened in 1947 near the Dead Sea."
+  },
+  {
+   "id": "goat",
+   "t0": 10.71,
+   "dur": 3.52,
+   "pace": 4.26,
+   "score": 0.93,
+   "heard": "A young Bedouin Shepherd was searching for a lost goat at a place called Kumran."
+  },
+  {
+   "id": "cliffs",
+   "t0": 14.73,
+   "dur": 3.872,
+   "pace": 4.39,
+   "score": 1.0,
+   "heard": "High in these cliffs, he found a cave no one had entered for almost 2 ,000 years."
+  },
+  {
+   "id": "jars",
+   "t0": 19.102,
+   "dur": 3.275,
+   "pace": 2.75,
+   "score": 1.0,
+   "heard": "Inside stood tall clay jars and inside the jars"
+  },
+  {
+   "id": "scrolls",
+   "t0": 23.027,
+   "dur": 0.576,
+   "pace": 1.74,
+   "score": 1.0,
+   "heard": "Scrolls."
+  },
+  {
+   "id": "linen",
+   "t0": 23.953,
+   "dur": 2.24,
+   "pace": 3.12,
+   "score": 1.0,
+   "heard": "wrapped in linen and hidden for centuries."
+  },
+  {
+   "id": "isaiah",
+   "t0": 26.793,
+   "dur": 4.896,
+   "pace": 3.47,
+   "score": 1.0,
+   "heard": "One of them was the entire book of Isaiah, all 66 chapters more than 7 meters long."
+  },
+  {
+   "id": "howold",
+   "t0": 32.389,
+   "dur": 0.843,
+   "pace": 5.93,
+   "score": 1.0,
+   "heard": "But how old was it?"
+  },
+  {
+   "id": "older",
+   "t0": 33.581,
+   "dur": 3.477,
+   "pace": 3.74,
+   "score": 1.0,
+   "heard": "about a thousand years older than any copy of Isaiah we had before."
+  },
+  {
+   "id": "identical",
+   "t0": 37.659,
+   "dur": 4.096,
+   "pace": 3.42,
+   "score": 1.0,
+   "heard": "And after a thousand years of copying by hand, the words were nearly identical."
+  },
+  {
+   "id": "verse",
+   "t0": 42.255,
+   "dur": 4.331,
+   "pace": 3.69,
+   "score": 0.9,
+   "heard": "the grass withereth, the flower fadeth, but the word of our God shall stand forever."
+  },
+  {
+   "id": "ad",
+   "t0": 47.385,
+   "dur": 3.776,
+   "pace": 3.97,
+   "score": 1.0,
+   "heard": "In 1954, four of the scrolls were offered for sale in a newspaper ad."
+  },
+  {
+   "id": "bought",
+   "t0": 51.511,
+   "dur": 2.667,
+   "pace": 3.75,
+   "score": 0.77,
+   "heard": "Israel bought them for $250 ,000."
+  },
+  {
+   "id": "today",
+   "t0": 54.878,
+   "dur": 1.909,
+   "pace": 3.67,
+   "score": 1.0,
+   "heard": "Today, you can see them in Jerusalem."
+  },
+  {
+   "id": "stands",
+   "t0": 57.187,
+   "dur": 2.635,
+   "pace": 3.8,
+   "score": 1.0,
+   "heard": "More than 2 ,000 years later, the word still stands."
+  }
+ ]
+}

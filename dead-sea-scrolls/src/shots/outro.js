@@ -104,7 +104,7 @@ export function createShrine(W, T) {
       sgeo.attributes.position.needsUpdate = true;
     },
     labels(t, t0) {
-      return [{ pos: new THREE.Vector3(0, 9.4, 0), text: 'SHRINE OF THE BOOK', alpha: prog(t, t0 + 1.2, t0 + 1.7) * (1 - prog(t, t0 + 4.2, t0 + 4.6)), side: 'right', dot: true }];
+      return [{ pos: new THREE.Vector3(0, 9.4, 0), text: 'ISRAEL MUSEUM', sub: 'JERUSALEM', subColor: '#ffc45a', alpha: prog(t, t0 + 1.2, t0 + 1.7) * (1 - prog(t, t0 + 4.2, t0 + 4.6)), side: 'right', dot: true }];
     },
   };
 }

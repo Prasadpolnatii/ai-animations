@@ -13,7 +13,7 @@ clang++ --target=wasm32 -std=c++17 -O3 -ffreestanding -nostdlib -fno-exceptions 
 echo "built public/world.wasm ($(wc -c < public/world.wasm) bytes)"
 
 clang++ -std=c++17 -O2 -Wall -o build/audio cpp/audio.cpp
-./build/audio public/soundtrack.wav
+./build/audio public/soundtrack.wav public/narration.wav
 
 # Native self-test of the world generator (same code as the wasm build)
 clang++ -std=c++17 -O2 -Wall -Wno-unused-function -o build/world_test cpp/world_test.cpp

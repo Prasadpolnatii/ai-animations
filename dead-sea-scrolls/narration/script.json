@@ -1,0 +1,397 @@
+{
+ "voice_note": "Channel narrator voice: Chatterbox TTS 0.1.7 built-in default voice (no reference clip), exaggeration 0.55, cfg 0.35 — as used in the channel's 'Thomas (India)' video. Captions follow the channel style: 2-4 words, last keyword in gold.",
+ "segments": [
+  {
+   "id": "imagine",
+   "shot": "THROW",
+   "text": "Imagine throwing a stone into a dark cave...",
+   "gap": 0.35,
+   "chunks": [
+    [
+     "IMAGINE [THROWING]",
+     2
+    ],
+    [
+     "A [STONE]",
+     2
+    ],
+    [
+     "INTO A DARK [CAVE]",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "shatter",
+   "shot": "SHATTER",
+   "text": "and hearing something shatter.",
+   "gap": 0.25,
+   "chunks": [
+    [
+     "AND HEARING",
+     2
+    ],
+    [
+     "SOMETHING [SHATTER]",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "hidden",
+   "shot": "SHATTER",
+   "text": "What was inside had been hidden for two thousand years.",
+   "gap": 0.35,
+   "chunks": [
+    [
+     "WHAT WAS [INSIDE]",
+     3
+    ],
+    [
+     "HAD BEEN [HIDDEN]",
+     3
+    ],
+    [
+     "FOR [2,000] YEARS",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "when",
+   "shot": "GLOBE",
+   "text": "This happened in nineteen forty-seven, near the Dead Sea.",
+   "gap": 0.6,
+   "chunks": [
+    [
+     "THIS HAPPENED",
+     2
+    ],
+    [
+     "IN [1947]",
+     3
+    ],
+    [
+     "NEAR THE [DEAD SEA]",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "goat",
+   "shot": "MAP",
+   "text": "A young Bedouin shepherd was searching for a lost goat, at a place called Qumran.",
+   "gap": 0.5,
+   "chunks": [
+    [
+     "A YOUNG BEDOUIN",
+     3
+    ],
+    [
+     "[SHEPHERD]",
+     1
+    ],
+    [
+     "WAS SEARCHING",
+     2
+    ],
+    [
+     "FOR A LOST [GOAT]",
+     4
+    ],
+    [
+     "AT A PLACE",
+     3
+    ],
+    [
+     "CALLED [QUMRAN]",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "cliffs",
+   "shot": "CLIFFS",
+   "text": "High in these cliffs, he found a cave no one had entered for almost two thousand years.",
+   "gap": 0.5,
+   "chunks": [
+    [
+     "HIGH IN THESE [CLIFFS]",
+     4
+    ],
+    [
+     "HE FOUND A [CAVE]",
+     4
+    ],
+    [
+     "NO ONE HAD [ENTERED]",
+     4
+    ],
+    [
+     "FOR ALMOST",
+     2
+    ],
+    [
+     "[2,000] YEARS",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "jars",
+   "shot": "CAVE",
+   "text": "Inside stood tall clay jars. And inside the jars...",
+   "gap": 0.5,
+   "chunks": [
+    [
+     "INSIDE STOOD",
+     2
+    ],
+    [
+     "TALL CLAY [JARS]",
+     3
+    ],
+    [
+     "AND INSIDE",
+     2
+    ],
+    [
+     "THE [JARS]...",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "scrolls",
+   "shot": "CAVE",
+   "text": "scrolls.",
+   "gap": 0.65,
+   "chunks": [
+    [
+     "[SCROLLS]",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "linen",
+   "shot": "CAVE",
+   "text": "Wrapped in linen, and hidden for centuries.",
+   "gap": 0.35,
+   "chunks": [
+    [
+     "WRAPPED IN [LINEN]",
+     3
+    ],
+    [
+     "HIDDEN FOR [CENTURIES]",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "isaiah",
+   "shot": "SCROLL",
+   "text": "One of them was the entire book of Isaiah. All sixty-six chapters, more than seven meters long.",
+   "gap": 0.6,
+   "chunks": [
+    [
+     "ONE OF THEM",
+     3
+    ],
+    [
+     "WAS THE ENTIRE",
+     3
+    ],
+    [
+     "BOOK OF [ISAIAH]",
+     3
+    ],
+    [
+     "ALL [66] CHAPTERS",
+     3
+    ],
+    [
+     "MORE THAN",
+     2
+    ],
+    [
+     "[7] METRES LONG",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "howold",
+   "shot": "GAP",
+   "text": "But how old was it?",
+   "gap": 0.7,
+   "chunks": [
+    [
+     "BUT HOW",
+     2
+    ],
+    [
+     "[OLD] WAS IT?",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "older",
+   "shot": "GAP",
+   "text": "About a thousand years older than any copy of Isaiah we had before.",
+   "gap": 0.35,
+   "chunks": [
+    [
+     "ABOUT A [THOUSAND]",
+     3
+    ],
+    [
+     "YEARS [OLDER]",
+     2
+    ],
+    [
+     "THAN ANY COPY",
+     3
+    ],
+    [
+     "OF ISAIAH",
+     2
+    ],
+    [
+     "WE HAD [BEFORE]",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "identical",
+   "shot": "VERSE",
+   "text": "And after a thousand years of copying by hand, the words were nearly identical.",
+   "gap": 0.6,
+   "chunks": [
+    [
+     "AND AFTER",
+     2
+    ],
+    [
+     "1,000 YEARS",
+     3
+    ],
+    [
+     "OF [COPYING]",
+     2
+    ],
+    [
+     "BY HAND",
+     2
+    ],
+    [
+     "THE WORDS WERE",
+     3
+    ],
+    [
+     "NEARLY [IDENTICAL]",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "verse",
+   "shot": "VERSE",
+   "text": "The grass withereth, the flower fadeth, but the word of our God shall stand for ever.",
+   "gap": 0.5,
+   "quote": true,
+   "chunks": []
+  },
+  {
+   "id": "ad",
+   "shot": "AD",
+   "text": "In nineteen fifty-four, four of the scrolls were offered for sale... in a newspaper ad.",
+   "gap": 0.8,
+   "chunks": [
+    [
+     "IN [1954]",
+     3
+    ],
+    [
+     "FOUR OF THE",
+     3
+    ],
+    [
+     "SCROLLS WERE",
+     2
+    ],
+    [
+     "OFFERED FOR [SALE]",
+     3
+    ],
+    [
+     "IN A NEWSPAPER [AD]",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "bought",
+   "shot": "AD",
+   "text": "Israel bought them for two hundred and fifty thousand dollars.",
+   "gap": 0.35,
+   "chunks": [
+    [
+     "ISRAEL [BOUGHT] THEM",
+     3
+    ],
+    [
+     "FOR [$250,000]",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "today",
+   "shot": "OUTRO",
+   "text": "Today you can see them in Jerusalem.",
+   "gap": 0.7,
+   "chunks": [
+    [
+     "TODAY YOU CAN",
+     3
+    ],
+    [
+     "SEE THEM IN",
+     3
+    ],
+    [
+     "[JERUSALEM]",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "stands",
+   "shot": "OUTRO",
+   "text": "More than two thousand years later, the word still stands.",
+   "gap": 0.4,
+   "chunks": [
+    [
+     "MORE THAN [2,000]",
+     4
+    ],
+    [
+     "YEARS LATER",
+     2
+    ],
+    [
+     "THE WORD",
+     2
+    ],
+    [
+     "STILL [STANDS]",
+     2
+    ]
+   ]
+  }
+ ]
+}
