@@ -92,4 +92,4 @@ Every failure prints its time range, levels and the clips involved. `STEMDIR/aud
   - Never raise the voice above −16 LUFS to win.
 - **Bleed:** add the missing cut to `CUTS`, add `cap` or `endAt`, or re-anchor a bed with `anchor: 'start'`.
 - **Drop:** a cue sits too close to the drop; move it, or fix the music cut so the drop is truly silent.
-- **Loudness or true peak:** re-run `mix_stems.py`; it iterates gain and ceiling. If AAC adds overs, `mux_final.py` says so.
+- **Loudness or true peak:** re-run `mix_stems.py`; it iterates gain and ceiling. The WAV master is limited to −2.0 dBTP, a full dB under the ceiling, because AAC adds up to ~1 dB of inter-sample overs. Part 4: a −1.31 dBTP master became −0.45 dBTP in the MP4 and `mux_final.py` refused it.

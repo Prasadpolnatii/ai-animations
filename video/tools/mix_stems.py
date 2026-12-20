@@ -11,7 +11,8 @@ Output in STEMDIR (what tools/audio_audit.py reads):
   sfx_bed.wav  beds ducked gently by the voice (~-3 dB)
   sfx.wav      ducked beds + hits
   mix.wav      voice + music + sfx
-  master.wav   compressor -> gain -> 4x-oversampled limiter, -14.5 LUFS integrated, true peak <= -1.0 dBTP
+  master.wav   compressor -> gain -> 4x-oversampled limiter, -14.5 LUFS integrated, true peak <= -2.0 dBTP
+               (a dB of headroom so the AAC-encoded MP4 stays under the -1.0 dBTP ceiling)
 
 Usage: /home/user/tools/tts-venv/bin/python tools/mix_stems.py STEMDIR [--music-rel -12] [--fade-out 0.5]
        [--music-duck 7] [--bed-duck 3]
@@ -30,6 +31,9 @@ from scipy.signal import resample_poly
 SR = 48000
 VOICE_LUFS = -16.0
 TARGET, TP_MAX = -14.5, -1.0
+# the WAV master is limited a full dB under the -1.0 dBTP ceiling: AAC encoding adds up to ~0.9 dB of inter-sample
+# overs (Sinai, Part 4: -1.31 dBTP master -> -0.45 dBTP MP4, refused by mux_final), so aim at -2.0 here
+TP_WAV = -2.0
 
 
 def read(p):
@@ -86,7 +90,7 @@ def duck(src, key, out, depth_db, speech_db, release, talk):
 def master(mix_path, out, fade_out):
     x = read(mix_path)
     dur = len(x) / SR
-    gain, ceil = TARGET - lufs(x) + 1.0, -1.4  # the compressor takes ~1 dB; corrected below
+    gain, ceil = TARGET - lufs(x) + 1.0, -2.4  # the compressor takes ~1 dB; corrected below
     for _ in range(5):
         fade = f",afade=t=out:st={dur - fade_out:.3f}:d={fade_out}" if fade_out > 0 else ""
         ff(["-i", mix_path, "-af",
@@ -96,11 +100,11 @@ def master(mix_path, out, fade_out):
         y = read(out)
         L, tp = lufs(y), true_peak(y)
         print(f"  master pass: gain {gain:+.2f} dB, ceiling {ceil:.2f} dBFS -> {L:.2f} LUFS, {tp:.2f} dBTP")
-        if abs(L - TARGET) <= 0.15 and tp <= TP_MAX - 0.2:
+        if abs(L - TARGET) <= 0.15 and tp <= TP_WAV:
             return L, tp
         gain += TARGET - L
-        if tp > TP_MAX - 0.2:
-            ceil -= tp - (TP_MAX - 0.3)
+        if tp > TP_WAV:
+            ceil -= tp - (TP_WAV - 0.1)
     return L, tp
 
 

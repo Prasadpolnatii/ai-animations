@@ -24,7 +24,7 @@ Python libraries: `video/requirements-audio.txt`, installed into `/home/user/too
 4. **Sidechain ducking on stems.**
    - Render clean stems: voice, music, sfx_bed and sfx_hit.
    - `tools/mix_stems.py` uses the voice as the `sidechaincompress` key. It ducks the music −6 to −8 dB under speech with a 350 ms release, and ducks beds about −3 dB.
-   - It then masters to −14.5 LUFS with a −1.0 dBTP true-peak ceiling.
+   - It then masters to −14.5 LUFS with a −1.0 dBTP true-peak ceiling. The WAV is limited to −2.0 dBTP to leave headroom for AAC.
 
 **The audit is mandatory before every final MP4**, the same as the test-still visual checks.
 - Run `tools/audio_audit.py STEMDIR`. It checks voice masking (measured over the voiced slices of each 0.3 s window), scene bleed, dirty silent drops, loudness and true peak, and fails with timestamps.
