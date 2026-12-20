@@ -14,7 +14,7 @@ export const AraratCover: React.FC = () => (
 	<AbsoluteFill style={{background: '#0c0a08', overflow: 'hidden'}}>
 		<Img src={staticFile('cast/na_cover.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} />
 		<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,6,10,.75) 0%, rgba(6,6,10,.45) 28%, rgba(6,6,10,0) 45%, rgba(6,6,10,0) 82%, rgba(6,6,10,.5) 100%)'}} />
-		<div style={{position: 'absolute', top: 250, left: 0, right: 0, textAlign: 'center', fontFamily: serif, fontWeight: 900, fontSize: 100, lineHeight: 1, color: '#ffd23f', textShadow: `${OUTLINE}, 0 10px 30px rgba(0,0,0,.6)`}}>
+		<div style={{position: 'absolute', top: 250, left: 0, right: 0, textAlign: 'center', fontFamily: serif, fontWeight: 900, fontSize: 86, lineHeight: 1, whiteSpace: 'nowrap', color: '#ffd23f', textShadow: `${OUTLINE}, 0 10px 30px rgba(0,0,0,.6)`}}>
 			Where did the Ark land?
 		</div>
 		<div
