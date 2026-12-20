@@ -423,10 +423,10 @@ export const AraratReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 
 			{/* 2 · Mount Judi, the oldest tradition */}
 			<ChapterBadge n={2} label="Mount Judi" frame={frame} start={B.t2} end={B.t3} y={330} />
-			<GlobeRoute cam={cam} from={P.ararat} to={P.judi} frame={frame} start={F('about', 1, -100)} dur={22} end={F('Babylonian', 1, -100)} color={GOLD} width={8} />
-			<GroundLabel cam={cam} at={[mid(P.ararat, P.judi)[0] + 0.75, mid(P.ararat, P.judi)[1]]} text="≈ 200 MILES" frame={frame} start={F('miles', 1, 0)} end={F('Babylonian', 1, -100)} size={50} color="white" dy={0} />
-			<EndDot cam={cam} at={P.ararat} label="ARARAT" frame={frame} start={F('about', 1, -100)} end={F('Babylonian', 1, -100)} />
-			<EndDot cam={cam} at={P.judi} label="JUDI" frame={frame} start={F('about', 1, 500)} end={F('Babylonian', 1, -100)} below />
+			<GlobeRoute cam={cam} from={P.ararat} to={P.judi} frame={frame} start={F('about', 1, -100)} dur={22} end={F('oldest', 1, -100)} color={GOLD} width={8} />
+			<GroundLabel cam={cam} at={[mid(P.ararat, P.judi)[0] + 0.75, mid(P.ararat, P.judi)[1]]} text="≈ 200 MILES" frame={frame} start={F('miles', 1, 0)} end={F('oldest', 1, -100)} size={50} color="white" dy={0} />
+			<EndDot cam={cam} at={P.ararat} label="ARARAT" frame={frame} start={F('about', 1, -100)} end={F('oldest', 1, -100)} />
+			<EndDot cam={cam} at={P.judi} label="JUDI" frame={frame} start={F('about', 1, 500)} end={F('oldest', 1, -100)} below />
 			<Art name="na_judi_mountain" width={580} x={540} y={1250} frame={frame} start={F('oldest', 1, -150)} end={F('Babylonian', 1, -200)} />
 			<Fade frame={frame} start={F('oldest', 1, 0)} end={B.t3} style={{left: 60, top: 440}}>
 				<KindTag kind="TRADITION" refText="Berossus, quoted by Josephus · Antiquities 1.93" size={21} />
