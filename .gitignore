@@ -6,3 +6,10 @@ youtube-widget/start.js
 youtube-widget/kept/
 youtube-widget/.new
 youtube-widget/.rounds.json
+instagram-widget/*.svg
+instagram-widget/index.html
+instagram-widget/preview.json
+instagram-widget/start.js
+instagram-widget/kept/
+instagram-widget/.new
+instagram-widget/.rounds.json
