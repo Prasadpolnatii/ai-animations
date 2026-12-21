@@ -92,4 +92,4 @@ Every failure prints its time range, levels and the clips involved. `STEMDIR/aud
   - Never raise the voice above −16 LUFS to win.
 - **Bleed:** add the missing cut to `CUTS`, add `cap` or `endAt`, or re-anchor a bed with `anchor: 'start'`.
 - **Drop:** a cue sits too close to the drop; move it, or fix the music cut so the drop is truly silent.
-- **Loudness or true peak:** re-run `mix_stems.py`; it iterates gain and ceiling. The WAV master is limited to −2.0 dBTP, a full dB under the ceiling, because AAC adds up to ~1 dB of inter-sample overs. Part 4: a −1.31 dBTP master became −0.45 dBTP in the MP4 and `mux_final.py` refused it.
+- **Loudness or true peak:** re-run `mix_stems.py`; it iterates gain and ceiling. The WAV master starts at −2.0 dBTP, because AAC adds inter-sample overs. That was about 1 dB in Part 4, but 2.1 dB for the Christmas reel's fireworks. When the encoded MP4 fails only on true peak, `mux_final.py` re-masters the WAV lower by the measured overshoot plus 0.3 dB (`mix_stems.py --master-only --tp-wav X`), then re-encodes and re-audits, up to 3 attempts.

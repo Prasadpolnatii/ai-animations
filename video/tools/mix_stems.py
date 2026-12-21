@@ -90,7 +90,7 @@ def duck(src, key, out, depth_db, speech_db, release, talk):
 def master(mix_path, out, fade_out):
     x = read(mix_path)
     dur = len(x) / SR
-    gain, ceil = TARGET - lufs(x) + 1.0, -2.4  # the compressor takes ~1 dB; corrected below
+    gain, ceil = TARGET - lufs(x) + 1.0, TP_WAV - 0.4  # the compressor takes ~1 dB; corrected below
     for _ in range(5):
         fade = f",afade=t=out:st={dur - fade_out:.3f}:d={fade_out}" if fade_out > 0 else ""
         ff(["-i", mix_path, "-af",
@@ -115,7 +115,14 @@ def main():
     ap.add_argument("--music-duck", type=float, default=7.0)
     ap.add_argument("--bed-duck", type=float, default=3.0)
     ap.add_argument("--fade-out", type=float, default=0.5)
+    ap.add_argument("--tp-wav", type=float, default=TP_WAV, help="true-peak target of the WAV master (dBTP)")
+    ap.add_argument("--master-only", action="store_true", help="re-master the existing mix.wav only (used by mux_final.py)")
     a = ap.parse_args()
+    globals()["TP_WAV"] = a.tp_wav
+    if a.master_only:
+        L, tp = master(os.path.join(a.dir, "mix.wav"), os.path.join(a.dir, "master.wav"), a.fade_out)
+        print(f"  -> {os.path.join(a.dir, 'master.wav')}: {L:.2f} LUFS, {tp:.2f} dBTP (target {a.tp_wav} dBTP)")
+        return 0
     d = a.dir
     p = lambda f: os.path.join(d, f)
     for f in ("voice.wav", "music.wav", "sfx_bed.wav", "sfx_hit.wav"):
