@@ -1,7 +1,8 @@
 // Instagram account: live follower count with its curve and today's gain, and the latest reel's likes and comments, read through the Composio connector. 8 colour themes, changed by a tap.
-// MY CHOICE: the theme the widget starts with. 0 Obsidian, 1 Frost, 2 Neon Pink, 3 Neon Violet, 4 Neon Cyan, 5 Neon Lime, 6 Magenta, 7 Stone. The palette button cycles them.
+// MY CHOICE: the theme the widget starts with. 0 Obsidian, 1 Frost, 2 Neon Cyan, 3 Neon Pink, 4 Neon Lime, 5 Neon Violet, 6 Red, 7 Stone. The palette button cycles them.
+// The same 8 themes, in the same order, as the YouTube widget: the same number of taps gives both the same colours.
 const START = 0;
-const NAME = "Called to Serve";   // shown until the first load brings the account's own name
+const NAME = "Called to Serve";   // the name at the top, spelled as on the YouTube widget
 const M = Modifier, { Normal, Medium, SemiBold } = FontWeight, middle = Alignment.CenterVertically, gap = Arrangement.spacedBy;
 const P = (d, n) => ColorProvider(d, n), same = c => P(c, c);
 const RIM = P(Color(0x14000000), Color(0x33FFFFFF));   // the glass edge: a faint line, dark by day, light by night
@@ -14,11 +15,11 @@ const neon = (name, ground, box, ink, soft, accent, track) => ({ name, neon: tru
 const THEMES = [
   glass("Obsidian", OBSIDIAN),
   glass("Frost", { ground: "#F2F2F7", box: "#DEDEE5", ink: "#1D1D1F", soft: "#55555A", accent: "#B00033", live: "#1E7A34", track: "#C7C7CC" }),
-  neon("Neon Pink", "#12061A", "#30164A", "#FFEAF8", "#D9B3D2", "#FF4FD0", "#43205E"),
-  neon("Neon Violet", "#0C0820", "#231A56", "#F0EAFF", "#BDB3E3", "#B890FF", "#34276B"),
   neon("Neon Cyan", "#060B18", "#142845", "#EAFBFF", "#A7BFDA", "#22E5FF", "#1E3350"),
+  neon("Neon Pink", "#12061A", "#30164A", "#FFEAF8", "#D9B3D2", "#FF4FD0", "#43205E"),
   neon("Neon Lime", "#07140A", "#143320", "#F0FFE8", "#B2D1A9", "#B6FF2E", "#1E4126"),
-  { name: "Magenta", ground: P("#B02A72", "#4E1238"), ink: same("#FFFFFF"), soft: P("#FFE3F1", "#F2CFE2"), muted: P("#FFE3F1", "#F2CFE2"), box: P("#8E1F5B", "#380C28"), accent: same("#FFFFFF"), onAccent: P("#B02A72", "#4E1238"), live: same("#FFFFFF"), track: P("#C95A95", "#6E2752") },
+  neon("Neon Violet", "#0C0820", "#231A56", "#F0EAFF", "#BDB3E3", "#B890FF", "#34276B"),
+  { name: "Red", ground: P("#CC0000", "#6B0A0A"), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#FFE6E6", "#F3D2D2"), muted: P("#FFE6E6", "#F3D2D2"), box: P("#A30000", "#4A0707"), accent: P("#FFFFFF", "#FFFFFF"), onAccent: P("#CC0000", "#6B0A0A"), live: P("#FFFFFF", "#FFFFFF"), track: P("#E25555", "#8E2A2A") },
   { name: "Stone", ground: P("#EEEFEA", "#252722"), ink: P("#171815", "#F3F4F0"), soft: P("#585955", "#BBBCB8"), muted: P("#6B6C68", "#A3A4A0"), box: P("#FFFFFF", "#393A36"), accent: P("#0B6B4B", "#8FE0BC"), onAccent: P("#EEEFEA", "#252722"), live: P("#0B6B4B", "#8FE0BC"), track: P("#C9CAC6", "#484A45") },
 ];
 
@@ -121,14 +122,14 @@ widget = {
     const s = ctx.state, E = edge(ctx), W = ctx.width, f = ctx.size, L = ctx.locale, small = f === "small";
     const armed = s.armed && s.armed.until > ctx.now, H = ctx.height, flat = W >= 250 && (H < 190 || f === "wide" && (W - 2 * edge(ctx) - 16) / 2 - 28 < 120);   // one row: low cells, and wide cells too narrow for two columns
     const skin = (s.skin ?? START) % THEMES.length, K = THEMES[skin], nextName = THEMES[(skin + 1) % THEMES.length].name, glyph = K.neon ? K.accent : K.ink;
-    const has = typeof s.count === "number", v = s.latest, url = v?.url ?? null, title = s.name || NAME;
+    const has = typeof s.count === "number", v = s.latest, url = v?.url ?? null, title = NAME;   // written as on the YouTube widget, not as the account spells it
     const today = dayOf(ctx.now, ctx.timeZone), todays = s.history.filter(p => dayOf(p[0], ctx.timeZone) === today);
     const gain = todays.length > 1 ? todays[todays.length - 1][1] - todays[0][1] : null;
     const gainText = gain == null ? "Live" : (gain >= 0 ? "+" : "−") + short(Math.abs(gain), L) + " today";
     const stale = s.seen && ctx.now - s.seen > 2 * 5 * 60000 * 6 ? ago(s.seen, ctx.now, L) : null;
     const curveOk = s.history.length >= 3;
-    // Tap-to-load mode: the Load button, at a fixed place at the foot. It says "Tap again" while the connector waits for a second tap.
-    const loadBtn = m => Button(m.height(40), { onClick: action("pull"), contentPadding: PaddingValues({ horizontal: 8 }), colors: ButtonDefaults.buttonColors({ containerColor: K.accent, contentColor: K.onAccent }) },
+    // Tap-to-load mode: the Load button, at a fixed place at the foot, in the same dark key colour as the round buttons. It says "Tap again" while the connector waits for a second tap.
+    const loadBtn = m => Button(m.height(40), { onClick: action("pull"), contentPadding: PaddingValues({ horizontal: 8 }), colors: ButtonDefaults.buttonColors({ containerColor: K.key ?? K.box, contentColor: K.neon ? K.accent : K.ink }) },
       Text(armed ? "Tap again" : "Load", { fontSize: 15, fontWeight: SemiBold, letterSpacing: 0, maxLines: 1 }));
     const root = x => Surface({ color: K.ground, contentColor: K.ink }, x);
     const slim = W - 2 * E < 150, ds = slim ? 32 : 36, keyFill = K.key ?? K.box;
@@ -137,7 +138,7 @@ widget = {
     const tight = W - 2 * E - 2 * ds - 16 < 180, roomy = f === "tall" && slim && W - 2 * E >= 136;
     const top = Row(M.fillMaxWidth().heightIn({ min: ds }), { verticalAlignment: middle, horizontalArrangement: gap(8) },
       say(title, slim || tight ? 13 : 15, Normal, K.soft, M.weight(1), { maxLines: slim || tight ? 2 : 1 }), slim && !roomy ? null : swatch(), refresh);
-    const big = (room, most = 34) => has ? hero(K, short(s.count, L), room, M, most) : say(ctx.loadError ? "No count" : s.byTap ? "Tap Load" : "Loading", 17, SemiBold, K.ink, M, { maxLines: 2 });
+    const big = (room, most = 34) => has ? hero(K, short(s.count, L), room, M, most) : say(ctx.loadError ? "No count" : s.byTap ? "Tap Load" : "Counting…", 20, SemiBold, K.ink, M, { maxLines: 2 });
     const headline = (room, mark, most = 34) => slim && !small && !roomy ? Row(M.fillMaxWidth(), { verticalAlignment: middle, horizontalArrangement: gap(8) }, Box(M.weight(1), big(room - 40, most)), swatch())
       : has && room - mark - 12 >= 70 ? Row(M.fillMaxWidth(), { verticalAlignment: middle, horizontalArrangement: gap(12) }, Box(M.weight(1), big(room - mark - 12, most)), crest(K, mark)) : big(room, most);
     const noun = room => say(has && room >= 230 && s.count >= 10000 ? full(s.count, L) + " followers" : "followers", 15, Normal, K.soft, M, { fontFeatureSettings: "tnum" });
