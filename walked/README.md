@@ -1,6 +1,6 @@
 # Where Jesus Walked
 
-Code-only vertical frame preview. No photographs, pre-rendered frames, videos, or external libraries are used in the browser. The film timing is 24 frames per second, with 49 segments of seven seconds each including the opening and closing titles. Locations repeat when the story returns to a place.
+Code-only vertical frame preview with a 3D camera, a locator map, narration and element sounds. No photographs, pre-rendered frames, videos, audio recordings or external libraries are used in the browser. The film timing is 24 frames per second, with 49 segments of seven seconds each including the opening and closing titles. Locations repeat when the story returns to a place.
 
 ## Build
 
@@ -13,16 +13,17 @@ Open Walked-Frame-Review.html one directory above source in a recent browser wit
 
 ## Edit
 
-- viewer.js sets the camera timing, map projection, lighting, boundaries, markers and text.
+- viewer.js sets the camera timing, map projection, lighting, boundaries, markers and text. The `cam` object holds the camera mode: `cinematic` (each scene flies in from the previous place over a tilted 3D map, then cranes down and orbits the model) or `original` (overhead map, then descent). It also holds the viewer's own orbit, tilt and zoom offsets. The locator inset is shaded once at start-up from heights.json by `buildInset`; `journey` draws the dotted line from the previous scene, and `lightning` times the storm flashes.
+- sound.js holds the narration and sound design. The narrator is a speech voice installed in the browser (Web Speech API), reading each scene's title and story. Wind, lake waves, river, rain, thunder, fire, crowd murmur, crickets, birds, transition whooshes, arrival chimes and the chapter chords are synthesized with the Web Audio API. `profile` maps each scene's model name and lighting flags to layer levels; `frame` fires one-shot cues on exact frame numbers during playback.
 - shaders.js contains the GLSL for shaded relief, water, sky, moving boats, shadows and materials.
-- review.html controls the scene list, animation, frame grid and full HD export.
+- review.html controls the scene list, animation, frame grid, full HD export, camera presets (drag to orbit, scroll or pinch to zoom, double-click to reset) and the sound panel.
 - features.json stores locations and captions in rows, administrative boundaries in bounds, other geographic linework and compressed vertex positions with material parameters. Positions use a local equidistant approximation in kilometres relative to 35.35 E, 32.25 N. Multiply the longitude difference by 94.18 and the latitude difference by 111.17.
 - heights.json contains only numerical terrain data. Each record contains a center, grid dimensions, cell spacing in km and gzipped little endian unsigned shorts encoded with base64, with elevation in metres given by (value >> 1) - 5000. The low bit flags water.
 - To regenerate the close-up meshes after changing geometry.py, art.py or models.py, run python3 geometry.py with NumPy installed, then rebuild. Rebuild after changes to any file. Python is unnecessary for viewing the distributed HTML.
 
 ## Interpretation and credits
 
-The Gospel accounts leave some sites unnamed. Check the references, site classifications and notes in the viewer. The map is an overview. Proposed locations, distant terrain, river widths, colors, building forms, exaggerated relief and settlement scale are illustrative. The border overlays are modern comparisons and do not establish historical boundaries or resolve territorial claims.
+The Gospel accounts leave some sites unnamed. Check the references, site classifications and notes in the viewer. The map is an overview. The dotted line joins each scene to the previous one in story order and is not a travel route. Proposed locations, distant terrain, river widths, colors, building forms, exaggerated relief and settlement scale are illustrative. The border overlays are modern comparisons and do not establish historical boundaries or resolve territorial claims.
 
 Location candidates adapted from OpenBible.info Bible Geocoding under CC BY 4.0, https://www.openbible.info/geo/ . Positions were selected and rounded. Adapted data license https://creativecommons.org/licenses/by/4.0/ . Original paraphrases and a short quotation from Matthew 28:20.
 

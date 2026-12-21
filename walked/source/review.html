@@ -2,10 +2,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071219;color:#f7eedc;font:15px/1.48 system-ui,sans-serif;--gold:#ffce86;--line:#35464c}main{max-width:1340px;display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,510px);margin:auto;gap:4vw;padding:24px 4vw}canvas{width:100%;display:block;aspect-ratio:9/16;max-height:92vh;max-width:51.75vh;box-shadow:0 14px 52px #0008;margin:auto;background:#0c2028}.view{align-self:start;position:sticky;top:20px}.side{padding:14px 0}h1,h2{font:normal clamp(30px,3.6vw,50px)/1.09 Georgia;margin:14px 0}h2{font-size:30px}small,.cap{font-size:11px;text-transform:uppercase;font-weight:650;color:var(--gold);letter-spacing:2px}p{color:#c1d2d6;margin:8px 0 15px}button,select,input{color:inherit;font:inherit;border-radius:7px;border:1px solid var(--line);padding:10px 11px;background:#112731;max-width:100%;cursor:pointer}button:hover{border-color:var(--gold)}button.primary{background:var(--gold);color:#071219;font-weight:650}select{width:100%}.group{border-block:1px solid var(--line);padding:16px 0;margin:18px 0}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}nav{flex-wrap:wrap}nav button{flex:1;white-space:nowrap}.row{margin:10px 0}input[type=range]{width:100%;padding:0;accent-color:var(--gold)}input[type=number]{width:92px;padding:6px 8px;color:#ffe6b4;font:15px monospace}.row span{font-variant-numeric:tabular-nums}.time{font:15px monospace}.hint,details{font-size:13px;color:#b6c9cf}details p{margin-bottom:8px}summary{cursor:pointer;color:#f9dba7}a{color:#98d5e3}#status{color:var(--gold)}#jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}#jump button{font-size:13px;padding:9px 4px}#jump .on{background:#275465;border-color:#8ab8ba}#speed{width:102px}#info{padding-bottom:8px}button:disabled{opacity:.4}#notice{min-height:20px}#mapkey{color:#97cfcf;font-size:13px}#facts{font-size:14px}#extra{margin-top:18px}#all{margin-top:14px;max-height:386px;overflow:auto}#all button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:0;border-top:1px solid var(--line);font-size:14px}#all button:hover,#all .sel{background:#193541;color:var(--gold)}
 @media(max-width:790px){main{display:flex;flex-direction:column;padding:10px 14px;gap:10px;max-width:550px}.view{position:static;align-self:center;width:100%}canvas{max-height:55svh;max-width:30.94svh}.side{padding:0}.side header{display:none}.group{margin:0 0 12px;padding:9px 0}button,select{font-size:14px;padding:8px 6px}#jump button{font-size:12px}.row{margin:6px 0}#status{margin:2px 0}h2{font-size:25px}}
-dialog{background:#091a23;color:inherit;width:min(96vw,970px);padding:16px 18px;border:1px solid #35464c;border-radius:12px;max-height:95svh}dialog::backdrop{background:#02080ce8}#frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#frames button{padding:3px;font:13px monospace;line-height:22px}#frames button.here{color:#ffce86;border-color:#ffce86}#frames canvas{max-width:100%;max-height:34vh;width:auto;height:auto;box-shadow:none}#range{font-size:16px}#gridbar{position:sticky;top:-16px;padding:8px 0;margin:0 0 12px;background:#091a23;z-index:1}.downloads{margin-top:18px;font-size:14px}#gridbar button{font-size:14px;padding:7px 12px}#gallery{color:#ffce86}#status{position:absolute;top:50%;left:50%;width:85%;transform:translate(-50%,-50%);text-align:center}#status:empty{display:none}@media(max-width:790px){.view{position:relative;top:auto}#frames{grid-template-columns:repeat(2,1fr)}#range{font-size:12px}#gridbar button{font-size:12px;padding:6px}dialog{padding:10px}}
+dialog{background:#091a23;color:inherit;width:min(96vw,970px);padding:16px 18px;border:1px solid #35464c;border-radius:12px;max-height:95svh}dialog::backdrop{background:#02080ce8}#frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#frames button{padding:3px;font:13px monospace;line-height:22px}#frames button.here{color:#ffce86;border-color:#ffce86}#frames canvas{max-width:100%;max-height:34vh;width:auto;height:auto;box-shadow:none}#range{font-size:16px}#gridbar{position:sticky;top:-16px;padding:8px 0;margin:0 0 12px;background:#091a23;z-index:1}.downloads{margin-top:18px;font-size:14px}#gridbar button{font-size:14px;padding:7px 12px}#gallery{color:#ffce86}.group+.group{border-top:0;margin-top:0}#studio .row{flex-wrap:wrap}#views{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}#views button{font-size:13px;padding:8px 4px}#views .on,#soundbtn.on{background:#275465;border-color:#8ab8ba}#cammode,#voicepick{width:auto;flex:1;min-width:0}#vol{flex:1}.view canvas{cursor:grab;touch-action:none}.view canvas.grab{cursor:grabbing}.checks{display:flex;flex-wrap:wrap;gap:4px 14px}#status{position:absolute;top:50%;left:50%;width:85%;transform:translate(-50%,-50%);text-align:center}#status:empty{display:none}@media(max-width:790px){.view{position:relative;top:auto}#frames{grid-template-columns:repeat(2,1fr)}#range{font-size:12px}#gridbar button{font-size:12px;padding:6px}dialog{padding:10px}}
 </style>
 <main><div class="view"><canvas id="out" width="540" height="960"></canvas><div id="status" role="status">Preparing the terrain and 47 scenes…</div></div><section class="side">
-<header><small>Gospel atlas   /   9 × 16   /   Review</small><h1>Where Jesus Walked</h1><p>Frame review for a 5:43 film. Select a place, then use the arrows to inspect each frame. The preview is silent.</p></header>
+<header><small>Gospel atlas   /   9 × 16   /   Review</small><h1>Where Jesus Walked</h1><p>Frame review for a 5:43 film. Select a place, then use the arrows to inspect each frame. Narration and element sounds play with the preview. Drag the frame to see each place from any 3D angle.</p></header>
 <div class="group"><select id="pick" aria-label="Scene"></select>
 <div class="row"><span id="tc" class="time"></span><label>Frame <input type="number" id="id" min="1" max="8232"> / 8,232</label></div>
 <input type="range" min="0" max="8231" step="1" id="scrub" aria-label="Full timeline">
@@ -13,17 +13,28 @@ dialog{background:#091a23;color:inherit;width:min(96vw,970px);padding:16px 18px;
 <div id="jump"><button>Approach</button><button>Map</button><button>Descent</button><button>Close-up</button></div>
 <div class="row"><label class="hint"><input id="loop" type="checkbox" checked> Loop scene</label><button id="gallery">Frame grid</button><button id="save">Save full HD PNG</button></div>
 <div class="hint" id="notice">Arrow keys step one frame. Shift + arrow moves one second.</div></div>
+<div class="group" id="studio">
+<div class="row"><small>Camera</small><select id="cammode" aria-label="Camera move"><option value="cinematic" selected>Cinematic 3D: flight, tilt, crane and orbit</option><option value="original">Original: overhead map, then descent</option></select></div>
+<nav id="views"><button data-v="auto" class="on">Auto</button><button data-v="top">Overhead</button><button data-v="low">Low</button><button data-v="side">Side</button><button data-v="spin">Orbit</button></nav>
+<div class="hint">Drag the frame to turn the camera. Scroll or pinch to zoom. Double-click to reset.</div>
+<div class="row checks"><label class="hint"><input id="inset" type="checkbox" checked> Locator map</label><label class="hint"><input id="route" type="checkbox" checked> Line from previous scene</label></div>
+<div class="row"><small>Sound</small><button id="soundbtn" class="on">Sound on</button></div>
+<div class="row checks"><label class="hint"><input id="voice" type="checkbox" checked> Narration</label><label class="hint"><input id="fx" type="checkbox" checked> Element sounds</label><label class="hint"><input id="music" type="checkbox" checked> Music</label><label class="hint"><input id="refs" type="checkbox"> Read references</label></div>
+<div class="row"><select id="voicepick" aria-label="Narrator voice"></select><select id="rate" aria-label="Narration speed" style="width:auto"><option value=".85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Brisk</option></select><button id="say">Narrate</button></div>
+<div class="row"><label class="hint" for="vol">Volume</label><input type="range" id="vol" min="0" max="1" step=".01"></div>
+</div>
 <div id="info"><small id="sub"></small><h2 id="place"></h2><div id="mapkey"></div><p id="facts"></p></div>
 <details><summary>All scenes and timestamps</summary><div id="all"></div></details>
 <details id="extra"><summary>How to read the map and sources</summary>
 <p>The map uses elevation numbers from NASA’s Shuttle Radar Topography Mission, USGS and NOAA via <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen</a>. Colors, lighting, buildings, vegetation and waves are procedural. No satellite photographs or generated pictures are embedded. Earth tones illustrate the terrain and do not measure vegetation or land use.</p>
-<p>Solid dots locate known places, rings indicate proposed sites or inferred visits, and dashed ovals indicate general areas. The outline colors show a modern comparison area or the lake shoreline. They do not describe the size of an ancient settlement. The map does not trace travel routes.</p>
+<p>Solid dots locate known places, rings indicate proposed sites or inferred visits, and dashed ovals indicate general areas. The outline colors show a modern comparison area or the lake shoreline. They do not describe the size of an ancient settlement. The dotted line joins each scene to the previous one in story order. It is not a travel route. The locator inset is shaded from the same elevation data, and its wedge shows where the 3D camera stands and which way it looks.</p>
+<p>Narration uses a speech voice installed on your device, so it varies by browser. Wind, water, rain, thunder, fire, crowds, insects, birds, transitions and music are synthesized live in the browser. No recordings are embedded.</p>
 <p>Administrative outlines from <a href="https://www.geoboundaries.org/">geoBoundaries</a> include Israel subdistricts (2021, CC0), Palestine governorates (2017, Open Data Watch, CC BY 4.0), Jordan governorates (2006, Wikimedia, CC BY 2.5), and Lebanon districts (2021, public domain). The Jerusalem comparison uses the Jerusalem governorate layer. Geographical datasets may overlap or reflect differing claims. <a href="https://www.naturalearthdata.com/">Natural Earth</a> provides borders and water features. Dashed lines include disputed and indefinite boundaries. Modern lines are approximate at the scale displayed.</p>
 <p>Gospel location candidates adapted from <a href="https://www.openbible.info/geo/">OpenBible.info</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The text is paraphrased. Mountain, river, building and garden details are illustrative. The 3D scale and terrain relief are exaggerated for visibility. The scenes are arranged thematically.</p></details>
 <p class="downloads" id="offline"><a download href="Walked-Frame-Review.html">Download offline viewer</a> &nbsp; · &nbsp; <a download href="Walked-Code.zip">Source code and data</a></p>
 </section></main>
 <dialog id="sheet"><nav id="gridbar"><span id="range"></span><button id="earlier">← Prev</button><button id="later">Next →</button><button id="dismiss">Close</button></nav><div id="frames"></div><p class="hint">Select any frame to inspect it. The grid draws eight consecutive frames from the code on your device.</p></dialog>
-<script src="data.js"></script><script src="shaders.js"></script><script src="viewer.js"></script>
+<script src="data.js"></script><script src="shaders.js"></script><script src="viewer.js"></script><script src="sound.js"></script>
 <script>
 let ref=0,start=0,base=0,raf=0;
 const stamp=v=>[Math.floor(v/1440),Math.floor(v/24)%60,v%24].map(n=>String(n).padStart(2,'0')).join(':');
@@ -39,14 +50,15 @@ function update(i){
  $('mapkey').textContent=r?.key?('Comparison outline  ·  '+r.key.replace(/^(ISR|PSE|JOR|LBN) /,'')):'Regional overview';
  Array.from($('all').children).forEach((b,n)=>b.classList.toggle('sel',n===i))}
  Array.from($('jump').children).forEach((b,n)=>b.classList.toggle('on',Math.abs(frame%168-jump[n])<13))}
-function pause(){play=false;cancelAnimationFrame(raf);$('run').textContent='Play'}
+function pause(){play=false;cancelAnimationFrame(raf);$('run').textContent='Play';Sound.halt()}
 function seek(k){pause();if(window.ready)draw(k)}
 function animate(now){
  if(!play)return;
  let k=base+Math.floor((now-start)*.024*Number($('speed').value));
  if($('loop').checked)k=168*Math.floor(base/168)+k%168;
- if(k>=Max){seek(Max-1);return}if(k!==frame)draw(k,360);raf=requestAnimationFrame(animate)}
+ if(k>=Max){seek(Max-1);return}if(k!==frame||cam.dirty)draw(k,360);raf=requestAnimationFrame(animate)}
 function toggle(){if(!window.ready)return;if(play){seek(frame);return}
+ Sound.unlock();
  start=performance.now();base=frame;play=true;$('run').textContent='Pause';raf=requestAnimationFrame(animate)}
 names.forEach((s,i)=>{let label=stamp(i*168).slice(0,5)+'   ·   '+s;
  $('pick').add(new Option(label,i));let b=document.createElement('button');b.textContent=label;b.onclick=()=>seek(i*168+51);$('all').append(b)});
@@ -54,7 +66,7 @@ $('pick').onchange=()=>seek(+$('pick').value*168+51);
 $('scrub').oninput=()=>seek(+$('scrub').value);
 $('id').onchange=()=>seek(+$('id').value-1);
 $('back').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);$('run').onclick=toggle;
-$('speed').onchange=()=>{base=frame;start=performance.now()};
+$('speed').onchange=()=>{base=frame;start=performance.now();Sound.pace=+$('speed').value};
 Array.from($('jump').children).forEach((b,n)=>b.onclick=()=>seek(active*168+jump[n]));
 $('save').onclick=()=>{if(!window.ready)return;pause();draw(frame,1080);const saved=frame+1;
  C.toBlob(b=>{let link=document.createElement('a');link.download='Walked-'+String(saved).padStart(4,'0')+'.png';link.href=URL.createObjectURL(b);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)})};
@@ -78,5 +90,40 @@ $('earlier').onclick=()=>grid(first-8);$('later').onclick=()=>grid(first+8);$('d
 if(location.protocol==='file:')$('offline').hidden=true;
 document.onkeydown=e=>{if($('sheet').open){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();grid(first+(e.key==='ArrowRight'?8:-8))}return}
  if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(frame+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?24:1))}if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}};
+// ---- 3D camera: drag to orbit, scroll or pinch to zoom, presets and continuous orbit
+let pending=0,pinch=0,spun=0;const touches=new Map();
+function changed(){cam.dirty=true;if(!play&&window.ready&&!pending)pending=requestAnimationFrame(()=>{pending=0;draw(frame)})}
+function zoomBy(f){cam.zoom=Math.max(.45,Math.min(2.4,cam.zoom*f));mark('');changed()}
+function mark(v){Array.from($('views').children).forEach(b=>b.classList.toggle('on',b.dataset.v===v||(b.dataset.v==='spin'&&cam.spin)))}
+function spinner(now){if(!cam.spin){spun=0;return}if(spun)cam.az+=(now-spun)*.00032;spun=now;changed();requestAnimationFrame(spinner)}
+const presets={auto:[0,0,1],top:[0,50,1.05],low:[0,-30,.9],side:[1.15,-6,1]};
+$('views').onclick=e=>{const v=e.target.dataset?.v;if(!v)return;
+ if(v==='spin'){cam.spin=!cam.spin;if(cam.spin)requestAnimationFrame(spinner)}
+ else{[cam.az,cam.el,cam.zoom]=presets[v];if(v==='auto')cam.spin=false}
+ mark(v==='spin'?'':v);changed()};
+C.addEventListener('pointerdown',e=>{C.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY]);C.classList.add('grab')});
+C.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;const [x,y]=touches.get(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY]);
+ if(touches.size===1){cam.az-=(e.clientX-x)*.006;cam.el=Math.max(-75,Math.min(80,cam.el+(e.clientY-y)*.2));mark('');changed()}
+ else{const [a,b]=[...touches.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoomBy(pinch/d);pinch=d}});
+for(const k of ['pointerup','pointercancel'])C.addEventListener(k,e=>{touches.delete(e.pointerId);if(touches.size<2)pinch=0;if(!touches.size)C.classList.remove('grab')});
+C.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(e.deltaY*.0012))},{passive:false});
+C.addEventListener('dblclick',()=>{[cam.az,cam.el,cam.zoom]=presets.auto;cam.spin=false;mark('auto');changed()});
+$('cammode').onchange=()=>{cam.mode=$('cammode').value;changed()};
+$('inset').onchange=()=>{cam.inset=$('inset').checked;changed()};
+$('route').onchange=()=>{cam.route=$('route').checked;changed()};
+// ---- narration and sound
+const so=Sound.opt;
+function soundUI(){$('soundbtn').textContent=so.on?'Sound on':'Sound off';$('soundbtn').classList.toggle('on',so.on);
+ for(const k of ['voice','fx','music','refs'])$(k).checked=so[k];$('vol').value=so.volume;$('rate').value=String(so.rate)}
+function voicesUI(){const vs=Sound.voices(),best=Sound.bestVoice();$('voicepick').replaceChildren(new Option(best?'Auto voice · '+best.name:'Browser voice',''));
+ vs.forEach(v=>$('voicepick').add(new Option(v.name+' ('+v.lang+')',v.voiceURI)));$('voicepick').value=vs.some(v=>v.voiceURI===so.voiceURI)?so.voiceURI:''}
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=voicesUI}else{$('voice').disabled=$('say').disabled=$('voicepick').disabled=true}
+voicesUI();soundUI();
+$('soundbtn').onclick=()=>{so.on=!so.on;Sound.save();soundUI();if(so.on)Sound.unlock();else Sound.halt();if(play)draw(frame,360)};
+for(const k of ['voice','fx','music','refs'])$(k).onchange=()=>{so[k]=$(k).checked;Sound.save();Sound.unlock();if(k==='voice'&&!so.voice&&window.speechSynthesis)speechSynthesis.cancel()};
+$('vol').oninput=()=>{so.volume=+$('vol').value;Sound.save()};
+$('rate').onchange=()=>{so.rate=+$('rate').value;Sound.save()};
+$('voicepick').onchange=()=>{so.voiceURI=$('voicepick').value;Sound.save();Sound.unlock();Sound.say(active)};
+$('say').onclick=()=>{Sound.unlock();Sound.say(active)};
 init().then(()=>{$('status').textContent=''}).catch(e=>{$('status').textContent=e.message;console.error(e)});
 </script></html>
