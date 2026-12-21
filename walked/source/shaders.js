@@ -252,3 +252,58 @@ void main(){
  frag=vec4(film(rgb,gl_FragCoord.xy/Resolution*2.-1.),1.);}
 `
 
+// The opening and closing globe: a lit 3D sphere with the political map painted on in code (see paintGlobe in viewer.js),
+// three texture levels for the zoom into the region, clouds, an atmosphere and stars.
+const globeV=common+`
+layout(location=0) in vec2 loc;
+out vec3 world;
+void main(){float lon=loc.x*3.14159265,lat=loc.y*1.5707963;world=vec3(cos(lat)*cos(lon),cos(lat)*sin(lon),sin(lat));gl_Position=proj(world);}
+`
+const globeF=common+`
+in vec3 world;out vec4 frag;
+uniform highp sampler2D gC0,gM0,gC1,gM1,gC2,gM2;
+uniform vec4 gB1,gB2;
+uniform vec3 SunG;
+uniform float Fade,Hl,Cloud;
+uniform vec2 Resolution;
+float inside(vec2 uv){vec2 e=min(uv,1.-uv);return smoothstep(0.,.04,min(e.x,e.y));}
+void main(){
+ vec3 n=normalize(world),v=normalize(Eye-world);
+ float lat=degrees(asin(n.z)),lon=degrees(atan(n.y,n.x));
+ vec2 uv=vec2((lon+180.)/360.,(90.-lat)/180.);
+ vec3 c=texture(gC0,uv).rgb;vec3 m=texture(gM0,uv).rgb;
+ vec2 u1=vec2((lon-gB1.x)/(gB1.z-gB1.x),(gB1.w-lat)/(gB1.w-gB1.y));float e1=inside(u1);
+ c=mix(c,texture(gC1,u1).rgb,e1);m=mix(m,texture(gM1,u1).rgb,e1);
+ vec2 u2=vec2((lon-gB2.x)/(gB2.z-gB2.x),(gB2.w-lat)/(gB2.w-gB2.y));float e2=inside(u2);
+ c=mix(c,texture(gC2,u2).rgb,e2);m=mix(m,texture(gM2,u2).rgb,e2);
+ c=pow(c,vec3(2.1));
+ float land=m.b,hl=m.r*Hl;
+ vec3 muted=mix(vec3(dot(c,vec3(.3,.59,.11))),vec3(.52,.42,.27),.55);
+ vec3 col=mix(muted,c*1.25,hl);
+ col*=.84+.3*fb(vec2(lon,lat)*2.1)+.12*fb(vec2(lon,lat)*17.);
+ float deep=fb(vec2(lon,lat)*.35);
+ vec3 sea=mix(vec3(.004,.04,.11),vec3(.01,.12,.23),deep);
+ col=mix(sea,col,land);
+ float dif=max(0.,dot(n,SunG));
+ col*=.3+1.05*dif;
+ vec3 h=normalize(SunG+v);
+ col+=(1.-land)*(pow(max(0.,dot(n,h)),70.)*.9+pow(max(0.,dot(n,h)),8.)*.05)*vec3(1.,.86,.62);
+ float pulse=.8+.2*sin(Time*5.);
+ col=mix(col,vec3(1.,.93,.74)*1.6,m.g*Hl*pulse);
+ float cl=smoothstep(.66,.9,fb(vec2(lon/11.+Time*.012,lat/7.))+.22*fb(vec2(lon,lat)*.9))*Cloud;
+ col=mix(col,vec3(.95,.97,1.)*(.25+.9*dif),cl*.6);
+ float rim=pow(1.-max(0.,dot(n,v)),3.);
+ col+=vec3(.18,.45,1.)*rim*(.35+.8*dif);
+ frag=vec4(film(col,gl_FragCoord.xy/Resolution*2.-1.),Fade);}
+`
+const spaceF=common+`
+in vec2 uv;out vec4 frag;uniform float Fade;
+void main(){
+ vec3 d=normalize(Front+(Right*uv.x*.5625+Up*uv.y)/Fov);
+ vec3 col=vec3(.002,.006,.018);
+ vec2 s=vec2(atan(d.y,d.x),asin(d.z))*300.;vec2 f=floor(s);
+ col+=step(.997,hash(f))*vec3(.8,.85,1.)*(.3+hash(f+7.))*(1.-smoothstep(.1,.5,length(fract(s)-.5)));
+ float t=-dot(Eye,d),b=length(Eye+max(t,0.)*d);
+ col+=vec3(.12,.36,1.)*(t>0.?exp(-max(0.,b-1.)*16.)*.9:0.);
+ frag=vec4(film(col,uv),Fade);}
+`

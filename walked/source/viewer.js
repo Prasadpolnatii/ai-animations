@@ -80,17 +80,18 @@ function camera(i,t){
  let z0=lerp(width,end,s1);
  if(cine)z0*=1+.42*travel*sin(PI*fly);
  let span=Math.exp(lerp(Math.log(z0),Math.log(5.53-1.11*step(.57,1,t)),s2));
- if(op)span=i==0?lerp(202,58,step(0,1,t)):lerp(50,188,step(0,1,t));
- let center=op?mix([-7,9],[21,64],i==0?t:1-t):p.map((x,k)=>x+delta[k]*(1-fly)+span*(k===0?.024:-.063)*(1-near));
+ // Cinematic opening and closing hand over to and from the 3D globe. u is the terrain part of the move.
+ const globeOn=cine&&op,u=!globeOn?(i==0?t:1-t):i==0?step(.42,1,t):1-step(0,.62,t);
+ if(op)span=!globeOn?(i==0?lerp(202,58,step(0,1,t)):lerp(50,188,step(0,1,t))):lerp(202,i==0?58:50,u);
+ globeCam(globeOn,i,t);
+ let center=op?mix([-7,9],[21,64],u):p.map((x,k)=>x+delta[k]*(1-fly)+span*(k===0?.024:-.063)*(1-near));
  let a,el;
  if(!cine){
   a=op?-.08+.154*t:sg*(.115-.18*s1+(.38-.76*step(.49,1,t))*near);
   el=lerp((op?64:59)+13*s1,wet?10.6:14.2,near)}
  else if(op){
   // Opening swoops from overhead into a low oblique view across Galilee; the closing rises and turns away.
-  const u=step(0,1,t);
-  a=i==0?lerp(-.62,.08,u):lerp(.08,-.55,u);
-  el=i==0?lerp(74,38,step(.04,1,t)):lerp(38,70,u)}
+  a=lerp(0,i==0?.1:.08,u);el=lerp(88,38,u)}
  else{
   const settle=step(.08,.46,t);
   a=lerp(head*.75+sg*.2,-sg*.04,settle)+sg*(.38-.76*step(.49,1,t))*near*1.4;
@@ -114,7 +115,7 @@ function camera(i,t){
  mat.push(-dot(sx,orig)/4.9,-dot(sy,orig)/4.9,dot(sun,orig)/8,1);
  current={Eye,Right,Up,Front,Sun:sun,Fov:fov,ShadowView:mat,Span:span,NearView:near,Time:i*7+t*7,Seed:i*2.5,Light:night?.27:dawn?.69:1,Wet:wet,Storm:i===13?.88:i===40?.61:.09,WaterLevel:h,Pos:p,Warm:night?[.95,.57,.28]:[1,.747,.48],Center:center,Az:a,Size:span*lerp(1.22*tilt,2.65,near)*Math.max(1,cam.zoom),Swing:+(i===13),Height:h-.46*(1-step(.431,.65,t)),Glow:night?2.2:i===41?1.62:.37,Fire:+[37,45].includes(i),Resolution:[canvas.width,canvas.height],coords:grids.flatMap(([x,y,w,l,d])=>[x,y,w*d,l*d])};
  if(i===13)current.Storm=lerp(.97,.22,step(.74,1,t));
- return {r,p,i,t,near,op,a,el,span,h,mag,center,wet,night,dawn,fire:fire0.includes(i),storm:current.Storm,travel}}
+ return {r,p,i,t,near,op,a,el,span,h,mag,center,u,globe:glob.fade,wet,night,dawn,fire:fire0.includes(i),storm:current.Storm,travel}}
 function scene(glow){
  const {r,near}=glow,visible=near>.005;
  if(visible){
@@ -122,10 +123,82 @@ function scene(glow){
  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,1024,1024);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);
  gl.bindVertexArray(geo.vao);set(depth);gl.drawArrays(gl.TRIANGLES,0,geo.n);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
  gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ if(glob.fade<.999){
  gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(null);set(skyP);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.enable(gl.DEPTH_TEST);let g=canvas.width>=540?landMesh:fastMesh;
  gl.bindVertexArray(g.vao);set(terrain);gl.drawElements(gl.TRIANGLES,g.n,gl.UNSIGNED_INT,0);
  if(visible){gl.bindVertexArray(geo.vao);set(objects);gl.drawArrays(gl.TRIANGLES,0,geo.n)}}
+ if(glob.fade>.001&&globeP){
+  // The sphere first, then space only where the sphere left the depth buffer empty, both faded over the terrain.
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+  gl.bindVertexArray(sphere.vao);setG(globeP);gl.drawElements(gl.TRIANGLES,sphere.n,gl.UNSIGNED_INT,0);
+  gl.bindVertexArray(null);setG(spaceP);gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND)}}
+// ---------- Globe: a 3D sphere for the opening and closing. Its map is painted in code from globe.json
+// (Natural Earth countries) into three texture levels: the world, the eastern Mediterranean, and the Holy Land.
+const gpal=['#f6a04d','#4fc3f7','#8bd450','#ef5a6f','#ffd54a','#b78cff'],gbox=[[-180,-90,180,90,2048,1024],[22,18,50,42,1536,1316],[33.3,29.6,37.3,35,1536,2076]];
+const target=[35.276,32.331];
+let globeP=null,spaceP=null,sphere=null,glob={fade:0};
+const dir=(lon,lat)=>{const a=lon*PI/180,b=lat*PI/180;return [cos(b)*cos(a),cos(b)*sin(a),sin(b)]};
+function paintGlobe(){
+ if(typeof globe==='undefined')return;
+ globeP=prog(globeV,globeF);spaceP=prog(screenV,spaceF);sphere=terrainGrid(220);
+ gbox.forEach(([x0,y0,x1,y1,w,h],k)=>{
+  const X=lon=>(lon-x0)/(x1-x0)*w,Y=lat=>(y1-lat)/(y1-y0)*h,line=w/(x1-x0)*(k?.018:.06);
+  const shape=(o,c)=>{o.beginPath();for(const r of c.r){o.moveTo(X(r[0]),Y(r[1]));for(let j=2;j<r.length;j+=2)o.lineTo(X(r[j]),Y(r[j+1]));o.closePath()}};
+  const cv=document.createElement('canvas'),mk=document.createElement('canvas');cv.width=mk.width=w;cv.height=mk.height=h;
+  const o=cv.getContext('2d'),m=mk.getContext('2d');o.fillStyle=m.fillStyle='#000';o.fillRect(0,0,w,h);m.fillRect(0,0,w,h);
+  o.lineJoin=m.lineJoin='round';m.globalCompositeOperation='lighter';
+  for(const c of globe.countries){
+   const hsh=[...c.n].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%997,7)/997;
+   shape(o,c);o.fillStyle=c.h>=0?gpal[c.h]:'hsl('+(26+hsh*26)+','+(22+hsh*18)+'%,'+(44+hsh*12)+'%)';o.fill('evenodd');
+   o.strokeStyle='#1d140c';o.lineWidth=Math.max(.7,line*.6);o.stroke();
+   shape(m,c);m.fillStyle='#0000ff';m.fill('evenodd');
+   if(c.h>=0){m.fillStyle='#ff0000';m.fill('evenodd')}}
+  for(const c of globe.countries)if(c.h>=0){shape(m,c);m.strokeStyle='#00ff00';m.lineWidth=Math.max(1.4,line*1.6);m.stroke()}
+  [cv,mk].forEach((src,n)=>{
+   gl.activeTexture(gl.TEXTURE6+k*2+n);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.generateMipmap(gl.TEXTURE_2D);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,k?gl.CLAMP_TO_EDGE:gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)})})}
+function globeCam(on,i,t){
+ if(!on||!globeP){glob={fade:0};return}
+ // Opening: spin in from over Africa and zoom down to the Holy Land. Closing: the reverse, turning away east.
+ const fade=i==0?1-step(.40,.52,t):step(.5,.62,t);
+ const z=(i==0?step(.02,.55,t):1-step(.5,1,t))**1.35,spin=i==0?1-step(0,.36,t):step(.55,1,t);
+ const alt=Math.exp(lerp(Math.log(4.2),Math.log(.045),z))*cam.zoom;
+ const lon=target[0]+(i==0?-62:42)*spin+cam.az*57.3,lat=lerp(target[1],i==0?6:14,spin);
+ const E=dir(lon,lat).map(q=>q*(1+alt)),Front=norm(E.map(q=>-q)),D=Front.map(q=>-q),Up=norm(minus([0,0,1],Front.map(q=>q*Front[2]))),Right=cross(Up,D);
+ glob={fade,alt,E,Eye:E,Right,Up,Front,Fov:1.51,SunG:norm(Right.map((q,k)=>-.5*q+.62*Up[k]+.75*D[k])),Fade:fade,Hl:i==0?step(.1,.3,t):1,Cloud:.85*clamp((alt-.12)/1.4),Time:i*7+t*7,Resolution:[canvas.width,canvas.height],gB1:gbox[1].slice(0,4),gB2:gbox[2].slice(0,4)}}
+function setG(P){
+ gl.useProgram(P.p);for(const [k,v] of Object.entries(P.u)){
+ if(/^g[CM]\d$/.test(k)){gl.uniform1i(v,6+Number(k[2])*2+(k[1]==='M'));continue}
+ const val=glob[k];if(typeof val=='number')gl.uniform1f(v,val);else if(val?.length)gl['uniform'+val.length+'fv'](v,val);else throw Error('missing '+k)}}
+function gproj(lon,lat){
+ const P=dir(lon,lat),g=glob;if(dot(P,g.E)<1.002)return null;
+ const v=minus(P,g.E),z=dot(v,g.Front);if(z<=.001)return null;
+ return [W*.5+960*dot(v,g.Right)*g.Fov/z,H*.5-960*dot(v,g.Up)*g.Fov/z]}
+// Country names and seas over the globe, and the colours carried on to the terrain after the dissolve.
+function globeLabels(i,t){
+ const g=glob,a=g.fade*clamp((1.6-g.alt)/1.1);if(a<.01)return;
+ ctx.save();ctx.globalAlpha=a;
+ for(const c of globe.countries){
+  if(c.h<0)continue;const q=gproj(c.l[0]+(c.n==='Israel'?-.35:0),c.l[1]+(c.n==='Palestine'?.4:0));if(!q||q[1]<640||q[1]>1440||q[0]<90||q[0]>W-90)continue;
+  ctx.shadowColor=gpal[c.h];ctx.shadowBlur=0;type(c.n.toUpperCase(),q[0],q[1],c.h===1||c.h===2||c.h===4?27:36,'#fffaf0','Arial',800,4)}
+ for(const [n,lon,lat] of [['Mediterranean Sea',31.5,33.6],['Red Sea',36.3,24.5]]){const q=gproj(lon,lat);if(q&&q[1]>640&&q[1]<1440)type(n,q[0],q[1],30,'#9fd8ef','Georgia',400,1.5)}
+ const j=gproj(35.23,31.78);
+ if(j&&g.alt<1.4){ctx.shadowColor=gold;ctx.shadowBlur=18;circle(j[0],j[1],10+5*sin(t*40),gold,3);circle(j[0],j[1],5,gold,0,true)}
+ ctx.restore()}
+function countryTint(alpha){
+ if(alpha<.01||typeof globe==='undefined')return;
+ ctx.save();
+ for(const c of globe.countries){
+  if(c.h<0)continue;
+  const pts=c.r.map(r=>{const o=[];for(let j=0;j<r.length;j+=2)o.push(proj([(r[j]-35.35)*94.18,(r[j+1]-32.25)*111.17]));return o});
+  if(pts.some(o=>o.some(q=>q[0]<-9000)))continue;
+  ctx.beginPath();for(const o of pts){o.forEach((q,n)=>n?ctx.lineTo(...q):ctx.moveTo(...q));ctx.closePath()}
+  ctx.globalAlpha=alpha*.42;ctx.fillStyle=gpal[c.h];ctx.fill('evenodd');
+  ctx.globalAlpha=alpha;ctx.strokeStyle=gpal[c.h];ctx.lineWidth=4;ctx.shadowColor=gpal[c.h];ctx.shadowBlur=12;ctx.stroke();ctx.shadowBlur=0}
+ ctx.restore()}
 function proj(p,h){
  let a=current,v=minus([p[0]-a.Pos[0],p[1]-a.Pos[1],h??pixelZ(p)*.001*Math.min(2.8,1.35+a.Span*.011)],a.Eye);
  let z=dot(v,a.Front);if(z<=.02)return [-10000,-10000];
@@ -229,8 +302,11 @@ function overlay(state){
  const weight=1-step(.37,.51,t);
  const flash=lightning(i,t);
  if(flash>.003){ctx.fillStyle='rgba(214,226,255,'+(.62*flash).toFixed(3)+')';ctx.fillRect(0,0,W,H)}
- if(op||weight>.002){
- ctx.save();ctx.globalAlpha=op?.64:weight;
+ if(op&&state.globe<.999)countryTint((1-state.globe)*(1-step(0,.55,state.u)));
+ if(op&&state.globe>.5){globeLabels(i,t)}
+ else if(op||weight>.002){
+ if(op&&state.globe>0)globeLabels(i,t);
+ ctx.save();ctx.globalAlpha=op?.64*(1-state.globe):weight;
  const bbox=q=>Math.abs(q[0]-center[0])<span*1.53&&Math.abs(q[1]-center[1])<span*2.1;
  if(op)places(i?1:step(.08,.8,t));
  else if(cam.route)journey(state);
@@ -311,6 +387,6 @@ async function init(){
  for(let n of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,n,floatLinear?gl.LINEAR:gl.NEAREST);
  for(let n of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,n,gl.CLAMP_TO_EDGE)}
  await Promise.all(Object.entries(mesh).map(async ([k,s])=>models[k]=new Int16Array(await unpack(s))));
- buildInset();
+ buildInset();paintGlobe();
  draw(13*168+36);window.ready=true}
 

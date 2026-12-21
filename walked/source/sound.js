@@ -165,6 +165,7 @@ const Sound=(()=>{
   if(seg===13)strikes.forEach((f,n)=>{if(cross(Math.round(f*167)+1))thunder(.25+n*.18,1-n*.12)});
   if(seg===40){if(cross(60))thunder(.1,.6,false);if(cross(132))thunder(.2,.75,false)}
   if(seg===48&&cross(12))chime(root,.22);
+  if(s.op&&s.globe!==undefined&&((seg===0&&cross(70))||(seg===48&&cross(90)))){thump(.55);whoosh(2.2,seg===48,.3)}
   if(opt.voice&&spoken!==seg&&loc>=6&&loc<120){spoken=seg;say(seg)}
   lastK=k}
  function unlock(){
