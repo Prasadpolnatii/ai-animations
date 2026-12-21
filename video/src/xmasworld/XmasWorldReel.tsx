@@ -6,7 +6,7 @@ import {Watermark} from '../components/Text';
 import {NumberBox, OneWord, YearBadge} from '../components/RefFx';
 import {CountUp} from '../components/DocFx';
 import {camAt, EndDot, Fade, FollowButton, LL, shot, ShotMove} from '../components/LostSeries';
-import {Burst, ChristmasWave, DateLine, Fireworks, TzStripes} from '../components/XmasFx';
+import {Burst, ChristmasWave, DateLine, Fireworks, Place, reachHour, ReachedPlaces, TzStripes} from '../components/XmasFx';
 import {buildCaptions, fr, makeAt, Word} from '../lib/timing';
 import {sans, serif} from '../lib/fonts';
 import {Cue, cueSheet, planMix, SfxMeta, Stem} from '../lib/sfxMix';
@@ -40,6 +40,54 @@ const P = {
 	upoluEast: [-171.4, -14.03] as LL, // closest coasts (≈70 km)
 	tutuilaWest: [-170.84, -14.33] as LL,
 };
+
+// ---------- countries (3D names) and cities (markers) that light up as Christmas reaches them ----------
+const PLACES: (Place & {h: number})[] = (
+	[
+		['NEW ZEALAND', 'New Zealand', [172.5, -41.8]],
+		['AUSTRALIA', 'Australia', [134, -25]],
+		['JAPAN', 'Japan', [138.5, 36.8]],
+		['CHINA', 'China', [103, 34]],
+		['PHILIPPINES', 'Philippines', [122.5, 12]],
+		['INDONESIA', 'Indonesia', [114, -1.5]],
+		['INDIA', 'India', [78.5, 22]],
+		['RUSSIA', 'Russia', [96, 62]],
+		['SAUDI ARABIA', 'Saudi Arabia', [49, 21]],
+		['TURKEY', 'Turkey', [35, 39]],
+		['EGYPT', 'Egypt', [28.3, 26.4]],
+		['KENYA', 'Kenya', [37.9, 0.3]],
+		['SOUTH AFRICA', 'South Africa', [24, -30]],
+		['GERMANY', 'Germany', [10.4, 51]],
+		['ITALY', 'Italy', [12.6, 42.8]],
+		['FRANCE', 'France', [2.4, 46.6]],
+		['SPAIN', 'Spain', [-3.7, 40.2]],
+		['NIGERIA', 'Nigeria', [8, 9.6]],
+		['UK', 'United Kingdom', [-2, 53.3]],
+		['BRAZIL', 'Brazil', [-51, -10]],
+		['ARGENTINA', 'Argentina', [-64.5, -34]],
+		['USA', 'United States of America', [-98.5, 39.5]],
+		['CANADA', 'Canada', [-104, 57]],
+		['MEXICO', 'Mexico', [-102, 23.5]],
+	] as [string, string, LL][]
+)
+	.map(([name, country, ll]): Place => ({name, country, at: ll, kind: 'country'}))
+	.concat(
+		(
+			[
+				['Sydney', [151.2, -33.87]],
+				['Tokyo', [139.7, 35.68]],
+				['Beijing', [116.4, 39.9]],
+				['Manila', [120.98, 14.6]],
+				['Delhi', [77.2, 28.6]],
+				['Rome', [12.5, 41.9]],
+				['London', [-0.13, 51.5]],
+				['Rio', [-43.2, -22.9]],
+				['New York', [-74, 40.7]],
+				['Los Angeles', [-118.24, 34.05]],
+			] as [string, LL][]
+		).map(([name, ll]): Place => ({name, at: ll, kind: 'city'})),
+	)
+	.map((pl) => ({...pl, h: reachHour(pl.at)}));
 
 // ---------- the Christmas clock: hours after the first midnight (Kiritimati, UTC+14) ----------
 const HOURS: [number, number][] = [
@@ -254,7 +302,21 @@ export const XmasWorldReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 			<NumberBox text="NOT STRAIGHT" sub="IT ZIGZAGS AROUND ISLANDS" x={540} y={430} frame={frame} start={F('straight,', 1, -100)} end={B.first} rot={3} size={78} />
 
 			{/* THE CHRISTMAS WAVE */}
-			<ChristmasWave cam={cam} hours={hours} />
+			<ChristmasWave cam={cam} hours={hours} colorful />
+			<ReachedPlaces
+				cam={cam}
+				hours={hours}
+				places={PLACES}
+				frame={frame}
+				opacity={
+					interpolate(cam.r, [900, 1400], [1, 0], K) *
+					Math.max(
+						Math.min(interpolate(frame, [B.race, B.race + 8], [0, 1], K), interpolate(frame, [B.last - 6, B.last + 4], [1, 0], K)),
+						Math.min(interpolate(frame, [B.h49, B.h49 + 10], [0, 1], K), interpolate(frame, [B.angel - 6, B.angel + 4], [1, 0], K)),
+						interpolate(frame, [B.outro, B.outro + 12], [0, 1], K),
+					)
+				}
+			/>
 			<HourCounter frame={frame} start={B.race} end={B.twist} hours={hours} />
 
 			{/* HOOK */}
