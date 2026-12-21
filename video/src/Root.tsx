@@ -27,6 +27,7 @@ import {AraratReel, DURATION_MS as ARARAT_MS} from './ararat/AraratReel';
 import {AraratCover} from './covers/AraratCover';
 import {SinaiReel, DURATION_MS as SINAI_MS} from './sinai/SinaiReel';
 import {SinaiCover} from './covers/SinaiCover';
+import {XmasWorldReel, DURATION_MS as XMASWORLD_MS} from './xmasworld/XmasWorldReel';
 import {ThomasReel, DURATION_MS as THOMAS_MS} from './thomas/ThomasReel';
 import {CastSheet} from './CastSheet';
 import {Cover} from './Cover';
@@ -71,6 +72,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="EdenBReel" component={EdenBReel} durationInFrames={Math.round((EDENB_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="AraratReel" component={AraratReel} durationInFrames={Math.round((ARARAT_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="SinaiReel" component={SinaiReel} durationInFrames={Math.round((SINAI_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
+			<Composition id="XmasWorldReel" component={XmasWorldReel} durationInFrames={Math.round((XMASWORLD_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="LettersReel" component={LettersReel} durationInFrames={Math.round((LETTERS_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="ThomasReel" component={ThomasReel} durationInFrames={Math.round((THOMAS_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="ChristmasJan7Reel" component={ChristmasReel} durationInFrames={Math.round((CHRISTMAS7_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
