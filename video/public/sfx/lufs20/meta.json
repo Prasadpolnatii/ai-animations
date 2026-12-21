@@ -44,6 +44,24 @@
   "role": "bed",
   "src": "public/sfx/elevenlabs/choir-swell.mp3"
  },
+ "church-bell": {
+  "dur_ms": 8000,
+  "gain_db": 5.2,
+  "lufs": -20.0,
+  "lufs_in": -25.2,
+  "peak_ms": 256,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/church-bell.mp3"
+ },
+ "clock-countdown-chime": {
+  "dur_ms": 5000,
+  "gain_db": 4.8,
+  "lufs": -20.0,
+  "lufs_in": -24.8,
+  "peak_ms": 1152,
+  "role": "hit",
+  "src": "public/sfx/elevenlabs/clock-countdown-chime.mp3"
+ },
  "comet-streak": {
   "dur_ms": 1000,
   "gain_db": -2.7,
@@ -52,6 +70,16 @@
   "peak_ms": 181,
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/comet-streak.mp3"
+ },
+ "crowd-cheer-distant": {
+  "dur_ms": 5000,
+  "gain_db": 13.9,
+  "lufs": -20.0,
+  "lufs_in": -33.9,
+  "peak_ms": 1773,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/crowd-cheer-distant.mp3"
  },
  "desert-wind": {
   "dur_ms": 8000,
@@ -71,6 +99,16 @@
   "role": "bed",
   "role_forced": "bed",
   "src": "public/sfx/elevenlabs/earthquake-prison.mp3"
+ },
+ "fireworks-burst": {
+  "dur_ms": 3000,
+  "gain_db": 0.7,
+  "lufs": -20.0,
+  "lufs_in": -20.7,
+  "peak_ms": 234,
+  "role": "whoosh",
+  "role_forced": "whoosh",
+  "src": "public/sfx/elevenlabs/fireworks-burst.mp3"
  },
  "flaming-sword": {
   "dur_ms": 3000,
@@ -216,6 +254,15 @@
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/scroll-flutter.mp3"
  },
+ "sea-shore": {
+  "dur_ms": 8000,
+  "gain_db": 0.2,
+  "lufs": -20.0,
+  "lufs_in": -20.2,
+  "peak_ms": 2266,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/sea-shore.mp3"
+ },
  "ship-creak-waves": {
   "dur_ms": 20000,
   "gain_db": 17.7,
@@ -234,6 +281,16 @@
   "role": "whoosh",
   "role_forced": "whoosh",
   "src": "public/sfx/elevenlabs/shofar-blast.mp3"
+ },
+ "sleigh-shimmer": {
+  "dur_ms": 1480,
+  "gain_db": 6.5,
+  "lufs": -20.0,
+  "lufs_in": -26.5,
+  "peak_ms": 200,
+  "role": "whoosh",
+  "role_forced": "whoosh",
+  "src": "public/sfx/elevenlabs/sleigh-shimmer.mp3"
  },
  "sparkle-reveal": {
   "dur_ms": 4000,

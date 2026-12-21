@@ -65,4 +65,7 @@ Prompts that made them are in the ElevenLabs flows "calledtoserve SFX library" a
 | angel-wings.mp3 | 2.5 s | huge wings unfolding and beating once |
 | flood-surge.mp3 | 4 s | sea water rushing over low land |
 | shofar-blast.mp3 | 4 s | ram's-horn shofar blast over a desert mountain, distant thunder (Exodus 19:16) |
+| fireworks-burst.mp3 | 3 s | festive fireworks: whistle, crackling boom, sparkle tail |
+| crowd-cheer-distant.mp3 | 5 s | distant midnight crowd cheering and clapping, no words |
+| sleigh-shimmer.mp3 | 1.5 s | sleigh bells and glockenspiel shimmer sweep |
 | mountain-spring.mp3 | 5 s | spring bubbling from rocks, alpine wind, eagle |

@@ -1,0 +1,33 @@
+{
+ "title": "Where does Christmas start, and where does it end? (Christmas around the world)",
+ "style": "Inspired by the owner's uploaded reference (first/last country to celebrate Christmas), rebuilt in our globe style: midnight sweeps west, gold fills each land as Christmas arrives, code fireworks, 3D art cut-outs, a Bethlehem beat and a Luke 2:10 ending",
+ "sources": {
+  "the day starts at the International Date Line; midnight moves west, one time zone at a time": "Standard time zones; the IDL zigzags around Kiribati, Samoa and other island groups",
+  "first Christmas midnight: Kiritimati, Kiribati (UTC+14)": "Line Islands of Kiribati, UTC+14, the farthest-forward time zone (WorldAtlas; Wikipedia 'Kiritimati')",
+  "Kiritimati means Christmas Island; Captain Cook arrived on Christmas Eve 1777": "Wikivoyage / Wikipedia 'Kiritimati' (Cook's visit, 24 December 1777; the name is the Gilbertese spelling of Christmas)",
+  "villages London, Banana and Poland": "Kiritimati settlements: London (main port), Tabwakea, Banana, Poland (Wikivoyage)",
+  "Kiribati is about 96% Christian": "2020 census: Catholic 58.9%, Kiribati Uniting Church 21.2%, other Christian 16.1%",
+  "twelve hours after Kiritimati, Christmas reaches Bethlehem": "Bethlehem UTC+2 vs Kiritimati UTC+14 = 12 h. SCRIPTURE: Luke 2:4-7; Micah 5:2. TRADITION: Church of the Nativity over the birth grotto (4th c., rebuilt under Justinian)",
+  "the last place: American Samoa": "UTC-11, the last inhabited zone (with Niue); UTC-12 has no inhabited land",
+  "Samoa, about 70 km away, a day earlier; jumped the date line in 2011 and skipped a day": "Samoa moved from UTC-11 to UTC+13 by skipping 30 December 2011 (AP, CBS). Closest coasts Upolu-Tutuila about 70 km (computed from coordinates)",
+  "Christmas Day lasts about 49 hours on Earth": "Starts 25 Dec 00:00 at UTC+14 (24 Dec 10:00 UTC), ends 26 Dec 00:00 at UTC-11 (26 Dec 11:00 UTC): 49 hours across inhabited places",
+  "good news of great joy for all the people": "SCRIPTURE: Luke 2:10"
+ },
+ "chatterbox": {"N": {"exaggeration": 0.55, "cfg": 0.35}},
+ "lines": [
+  {"who": "N", "text": "Christmas doesn't arrive everywhere at once. So which place on Earth celebrates it first? And which one is last?", "gap": 450},
+  {"who": "N", "text": "Every new day begins at the International Date Line, and midnight sweeps west, one time zone at a time.", "gap": 300},
+  {"who": "N", "text": "But the line isn't straight. It zigzags around tiny islands.", "gap": 500},
+  {"who": "N", "text": "And the very first Christmas midnight on Earth lands here. Kiritimati, in Kiribati.", "gap": 400},
+  {"who": "N", "text": "Its name literally means Christmas Island. Captain Cook arrived here on Christmas Eve, seventeen seventy-seven.", "gap": 300},
+  {"who": "N", "text": "And its villages are called London, Banana, and Poland.", "gap": 500},
+  {"who": "N", "text": "Then Christmas races west. New Zealand. Australia. Asia.", "gap": 300},
+  {"who": "N", "text": "Twelve hours after Kiritimati, it reaches Bethlehem, where it all began.", "gap": 450},
+  {"who": "N", "text": "Then Europe, across the Atlantic, and finally the Americas.", "gap": 400},
+  {"who": "N", "text": "And the very last place to reach Christmas? American Samoa.", "gap": 500},
+  {"who": "N", "text": "But here's the twist. Just seventy kilometers away, Samoa celebrated a whole day earlier. In twenty eleven, it jumped across the date line, and skipped a day.", "gap": 450},
+  {"who": "N", "text": "From first to last, Christmas Day lasts forty-nine hours on our planet.", "gap": 400},
+  {"who": "N", "text": "Just like the angel said. Good news of great joy, for all the people.", "gap": 500},
+  {"who": "N", "text": "Where are you watching from? Comment your country, and follow for more.", "gap": 0}
+ ]
+}
