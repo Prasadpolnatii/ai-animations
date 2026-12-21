@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where Jesus Walked · Frame review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071219;color:#f7eedc;font:15px/1.48 system-ui,sans-serif;--gold:#ffce86;--line:#35464c}main{max-width:1340px;display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,510px);margin:auto;gap:4vw;padding:24px 4vw}canvas{width:100%;display:block;aspect-ratio:9/16;max-height:92vh;max-width:51.75vh;box-shadow:0 14px 52px #0008;margin:auto;background:#0c2028}.view{align-self:start;position:sticky;top:20px}.side{padding:14px 0}h1,h2{font:normal clamp(30px,3.6vw,50px)/1.09 Georgia;margin:14px 0}h2{font-size:30px}small,.cap{font-size:11px;text-transform:uppercase;font-weight:650;color:var(--gold);letter-spacing:2px}p{color:#c1d2d6;margin:8px 0 15px}button,select,input{color:inherit;font:inherit;border-radius:7px;border:1px solid var(--line);padding:10px 11px;background:#112731;max-width:100%;cursor:pointer}button:hover{border-color:var(--gold)}button.primary{background:var(--gold);color:#071219;font-weight:650}select{width:100%}.group{border-block:1px solid var(--line);padding:16px 0;margin:18px 0}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}nav{flex-wrap:wrap}nav button{flex:1;white-space:nowrap}.row{margin:10px 0}input[type=range]{width:100%;padding:0;accent-color:var(--gold)}input[type=number]{width:92px;padding:6px 8px;color:#ffe6b4;font:15px monospace}.row span{font-variant-numeric:tabular-nums}.time{font:15px monospace}.hint,details{font-size:13px;color:#b6c9cf}details p{margin-bottom:8px}summary{cursor:pointer;color:#f9dba7}a{color:#98d5e3}#status{color:var(--gold)}#jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}#jump button{font-size:13px;padding:9px 4px}#jump .on{background:#275465;border-color:#8ab8ba}#speed{width:102px}#info{padding-bottom:8px}button:disabled{opacity:.4}#notice{min-height:20px}#mapkey{color:#97cfcf;font-size:13px}#facts{font-size:14px}#extra{margin-top:18px}#all{margin-top:14px;max-height:386px;overflow:auto}#all button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:0;border-top:1px solid var(--line);font-size:14px}#all button:hover,#all .sel{background:#193541;color:var(--gold)}
+@media(max-width:790px){main{display:flex;flex-direction:column;padding:10px 14px;gap:10px;max-width:550px}.view{position:static;align-self:center;width:100%}canvas{max-height:55svh;max-width:30.94svh}.side{padding:0}.side header{display:none}.group{margin:0 0 12px;padding:9px 0}button,select{font-size:14px;padding:8px 6px}#jump button{font-size:12px}.row{margin:6px 0}#status{margin:2px 0}h2{font-size:25px}}
+dialog{background:#091a23;color:inherit;width:min(96vw,970px);padding:16px 18px;border:1px solid #35464c;border-radius:12px;max-height:95svh}dialog::backdrop{background:#02080ce8}#frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#frames button{padding:3px;font:13px monospace;line-height:22px}#frames button.here{color:#ffce86;border-color:#ffce86}#frames canvas{max-width:100%;max-height:34vh;width:auto;height:auto;box-shadow:none}#range{font-size:16px}#gridbar{position:sticky;top:-16px;padding:8px 0;margin:0 0 12px;background:#091a23;z-index:1}.downloads{margin-top:18px;font-size:14px}#gridbar button{font-size:14px;padding:7px 12px}#gallery{color:#ffce86}#status{position:absolute;top:50%;left:50%;width:85%;transform:translate(-50%,-50%);text-align:center}#status:empty{display:none}@media(max-width:790px){.view{position:relative;top:auto}#frames{grid-template-columns:repeat(2,1fr)}#range{font-size:12px}#gridbar button{font-size:12px;padding:6px}dialog{padding:10px}}
+</style>
+<main><div class="view"><canvas id="out" width="540" height="960"></canvas><div id="status" role="status">Preparing the terrain and 47 scenes…</div></div><section class="side">
+<header><small>Gospel atlas   /   9 × 16   /   Review</small><h1>Where Jesus Walked</h1><p>Frame review for a 5:43 film. Select a place, then use the arrows to inspect each frame. The preview is silent.</p></header>
+<div class="group"><select id="pick" aria-label="Scene"></select>
+<div class="row"><span id="tc" class="time"></span><label>Frame <input type="number" id="id" min="1" max="8232"> / 8,232</label></div>
+<input type="range" min="0" max="8231" step="1" id="scrub" aria-label="Full timeline">
+<nav><button id="back" title="Previous frame">−1 frame</button><button id="run" class="primary">Play</button><button id="next" title="Next frame">+1 frame</button><select id="speed" aria-label="Preview speed"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select></nav>
+<div id="jump"><button>Approach</button><button>Map</button><button>Descent</button><button>Close-up</button></div>
+<div class="row"><label class="hint"><input id="loop" type="checkbox" checked> Loop scene</label><button id="gallery">Frame grid</button><button id="save">Save full HD PNG</button></div>
+<div class="hint" id="notice">Arrow keys step one frame. Shift + arrow moves one second.</div></div>
+<div id="info"><small id="sub"></small><h2 id="place"></h2><div id="mapkey"></div><p id="facts"></p></div>
+<details><summary>All scenes and timestamps</summary><div id="all"></div></details>
+<details id="extra"><summary>How to read the map and sources</summary>
+<p>The map uses elevation numbers from NASA’s Shuttle Radar Topography Mission, USGS and NOAA via <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen</a>. Colors, lighting, buildings, vegetation and waves are procedural. No satellite photographs or generated pictures are embedded. Earth tones illustrate the terrain and do not measure vegetation or land use.</p>
+<p>Solid dots locate known places, rings indicate proposed sites or inferred visits, and dashed ovals indicate general areas. The outline colors show a modern comparison area or the lake shoreline. They do not describe the size of an ancient settlement. The map does not trace travel routes.</p>
+<p>Administrative outlines from <a href="https://www.geoboundaries.org/">geoBoundaries</a> include Israel subdistricts (2021, CC0), Palestine governorates (2017, Open Data Watch, CC BY 4.0), Jordan governorates (2006, Wikimedia, CC BY 2.5), and Lebanon districts (2021, public domain). The Jerusalem comparison uses the Jerusalem governorate layer. Geographical datasets may overlap or reflect differing claims. <a href="https://www.naturalearthdata.com/">Natural Earth</a> provides borders and water features. Dashed lines include disputed and indefinite boundaries. Modern lines are approximate at the scale displayed.</p>
+<p>Gospel location candidates adapted from <a href="https://www.openbible.info/geo/">OpenBible.info</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The text is paraphrased. Mountain, river, building and garden details are illustrative. The 3D scale and terrain relief are exaggerated for visibility. The scenes are arranged thematically.</p></details>
+<p class="downloads" id="offline"><a download href="Walked-Frame-Review.html">Download offline viewer</a> &nbsp; · &nbsp; <a download href="Walked-Code.zip">Source code and data</a></p>
+</section></main>
+<dialog id="sheet"><nav id="gridbar"><span id="range"></span><button id="earlier">← Prev</button><button id="later">Next →</button><button id="dismiss">Close</button></nav><div id="frames"></div><p class="hint">Select any frame to inspect it. The grid draws eight consecutive frames from the code on your device.</p></dialog>
+<script src="data.js"></script><script src="shaders.js"></script><script src="viewer.js"></script>
+<script>
+let ref=0,start=0,base=0,raf=0;
+const stamp=v=>[Math.floor(v/1440),Math.floor(v/24)%60,v%24].map(n=>String(n).padStart(2,'0')).join(':');
+const names=['Opening',...rows.map(r=>r.title),'Closing words'];
+const jump=[6,51,87,139];
+function update(i){
+ $('id').value=frame+1;$('scrub').value=frame;$('tc').textContent=stamp(frame);
+ if(i!==active){
+ active=i;$('pick').selectedIndex=i;
+ const r=rows[i-1];
+ $('place').textContent=names[i];$('sub').textContent=r?r.ref+'   /   '+r.kind:'Where Jesus Walked';
+ $('facts').textContent=r?r.note:'The geographic framing covers the land of the four Gospels.';
+ $('mapkey').textContent=r?.key?('Comparison outline  ·  '+r.key.replace(/^(ISR|PSE|JOR|LBN) /,'')):'Regional overview';
+ Array.from($('all').children).forEach((b,n)=>b.classList.toggle('sel',n===i))}
+ Array.from($('jump').children).forEach((b,n)=>b.classList.toggle('on',Math.abs(frame%168-jump[n])<13))}
+function pause(){play=false;cancelAnimationFrame(raf);$('run').textContent='Play'}
+function seek(k){pause();if(window.ready)draw(k)}
+function animate(now){
+ if(!play)return;
+ let k=base+Math.floor((now-start)*.024*Number($('speed').value));
+ if($('loop').checked)k=168*Math.floor(base/168)+k%168;
+ if(k>=Max){seek(Max-1);return}if(k!==frame)draw(k,360);raf=requestAnimationFrame(animate)}
+function toggle(){if(!window.ready)return;if(play){seek(frame);return}
+ start=performance.now();base=frame;play=true;$('run').textContent='Pause';raf=requestAnimationFrame(animate)}
+names.forEach((s,i)=>{let label=stamp(i*168).slice(0,5)+'   ·   '+s;
+ $('pick').add(new Option(label,i));let b=document.createElement('button');b.textContent=label;b.onclick=()=>seek(i*168+51);$('all').append(b)});
+$('pick').onchange=()=>seek(+$('pick').value*168+51);
+$('scrub').oninput=()=>seek(+$('scrub').value);
+$('id').onchange=()=>seek(+$('id').value-1);
+$('back').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);$('run').onclick=toggle;
+$('speed').onchange=()=>{base=frame;start=performance.now()};
+Array.from($('jump').children).forEach((b,n)=>b.onclick=()=>seek(active*168+jump[n]));
+$('save').onclick=()=>{if(!window.ready)return;pause();draw(frame,1080);const saved=frame+1;
+ C.toBlob(b=>{let link=document.createElement('a');link.download='Walked-'+String(saved).padStart(4,'0')+'.png';link.href=URL.createObjectURL(b);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)})};
+let pass=0,first=0;
+function grid(n){
+ const ticket=++pass;first=Math.min(Max-8,Math.max(0,n));$('frames').replaceChildren();
+ $('range').textContent='Frames '+(first+1)+'–'+(first+8)+' / 8232';
+ $('earlier').disabled=first===0;$('later').disabled=first===Max-8;
+ $('sheet').scrollTop=0;
+ const list=[];
+ for(let k=first;k<first+8;k++){
+  const b=document.createElement('button'),c=document.createElement('canvas');c.width=225;c.height=400;
+  b.append(c,document.createTextNode('#'+(k+1)));if(k===frame)b.className='here';
+  b.onclick=()=>{$('sheet').close();seek(k)};$('frames').append(b);list.push([k,c.getContext('2d')])}
+ function one(){
+  if(ticket!==pass||!$('sheet').open||!list.length)return;
+  const [k,o]=list.shift();paint(k,225,o);requestAnimationFrame(one)}
+ requestAnimationFrame(one)}
+$('gallery').onclick=()=>{if(!window.ready)return;pause();$('sheet').showModal();grid(frame-frame%8)};
+$('earlier').onclick=()=>grid(first-8);$('later').onclick=()=>grid(first+8);$('dismiss').onclick=()=>$('sheet').close();
+if(location.protocol==='file:')$('offline').hidden=true;
+document.onkeydown=e=>{if($('sheet').open){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();grid(first+(e.key==='ArrowRight'?8:-8))}return}
+ if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(frame+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?24:1))}if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}};
+init().then(()=>{$('status').textContent=''}).catch(e=>{$('status').textContent=e.message;console.error(e)});
+</script></html>
