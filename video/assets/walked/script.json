@@ -1,0 +1,255 @@
+{
+ "chatterbox": {
+  "N": {
+   "exaggeration": 0.55,
+   "cfg": 0.35
+  }
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "Forty-seven scenes. Four Gospels. One journey. This is where Jesus walked.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Bethlehem. Mary wrapped her newborn son in cloth, and laid him in a manger.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Jerusalem. In the Temple, Simeon took the child in his arms, and praised God.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Egypt. Joseph took Mary and Jesus away by night, to escape Herod.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Nazareth. Jesus grew up here. Each year his family went to Jerusalem for Passover.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The Jordan River. John baptized Jesus here, and a voice spoke from heaven.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The wilderness. For forty days, Jesus faced temptation.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Beyond the Jordan. John saw Jesus coming, and called him the Lamb of God.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Cana. At a wedding, Jesus turned water from six stone jars into wine.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Judea. Jesus spent time with his disciples in the countryside.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Sychar. At Jacob's well, Jesus asked a Samaritan woman for a drink of water.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Nazareth again. Jesus unrolled the scroll of Isaiah, in the synagogue of his hometown.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Capernaum. Jesus taught in the synagogue, then visited the home of Simon and Andrew.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The Sea of Galilee. Jesus spoke to the wind and the waves. And the storm gave way to calm.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The hills of Galilee. Jesus went up a mountain, and taught the crowds the Beatitudes.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Nain. At the town gate, Jesus restored a widow's only son to life.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The eastern shore. Jesus met a man among the tombs, and sent him home healed.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Bethsaida. Five loaves and two fish fed a crowd of thousands.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Gennesaret. When the boat landed, people carried the sick to Jesus on their mats.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Chorazin. Jesus recalled the mighty works done here, and in Bethsaida.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Tyre. A mother pleaded with Jesus to heal her daughter.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Sidon. Jesus returned from this coast, toward the lake.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The Decapolis. In the region of the Ten Cities, Jesus healed a man who could barely speak.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Magadan. After feeding four thousand, Jesus crossed by boat to this district.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Caesarea Philippi. In the villages nearby, Peter declared that Jesus was the Messiah.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The high mountain. Peter, James and John saw Jesus transfigured.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Between Samaria and Galilee. Ten men called out to Jesus for mercy.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Bethesda. Beside a pool with five porticoes, Jesus told a man to pick up his mat, and walk.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The Temple. In Solomon's Portico, people gathered around Jesus, and questioned him.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Bethany. Outside the village, Jesus called Lazarus out of the tomb.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Ephraim. Jesus withdrew with his disciples, to a town near the wilderness.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Jericho. Zacchaeus climbed a sycamore tree. Jesus looked up, and called his name.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Bethphage. Jesus sent two disciples to bring a donkey and a colt.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The Mount of Olives. As Jerusalem came into view, Jesus wept over the city.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The upper room. At supper, Jesus broke bread, and shared the cup with his disciples.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The Kidron Valley. They crossed it by night, on their way to a garden.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Gethsemane. Jesus asked his friends to keep watch, while he went a little farther to pray.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The high priest's house. Inside, Jesus faced questioning. Outside, Peter warmed himself by a fire.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Herod's court. Pilate sent Jesus to Herod, who was also in Jerusalem for the feast.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Gabbatha. At the Stone Pavement, Pilate sat in judgment, and handed Jesus over.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Golgotha. Jesus carried his cross to the Place of the Skull. There, he was crucified.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The empty tomb. A new tomb lay near the cross. On Sunday, the stone was rolled away.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The garden. Mary turned at the sound of her name, and recognized the risen Jesus.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Emmaus. Two disciples recognized Jesus, when he broke bread at the table.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Jerusalem. Though the doors were locked, Jesus stood among them, and spoke of peace.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "The Sea of Tiberias. At daybreak, Jesus invited the disciples to a breakfast of bread and fish.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "A mountain in Galilee. Jesus sent the eleven to make disciples of all nations.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "Toward Bethany. Jesus lifted his hands and blessed them, as he was taken up into heaven.",
+   "gap": 1.1
+  },
+  {
+   "who": "N",
+   "text": "And his promise still stands. I am with you always. Matthew twenty-eight, verse twenty.",
+   "gap": 1.1
+  }
+ ]
+}
