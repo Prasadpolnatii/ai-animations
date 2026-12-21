@@ -8,6 +8,16 @@
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/angel-wings.mp3"
  },
+ "bank-swoosh": {
+  "dur_ms": 1000,
+  "gain_db": 9.1,
+  "lufs": -20.0,
+  "lufs_in": -29.1,
+  "peak_ms": 424,
+  "role": "whoosh",
+  "role_forced": "whoosh",
+  "src": "public/sfx/elevenlabs/bank-swoosh.mp3"
+ },
  "boulder-seal": {
   "dur_ms": 3000,
   "gain_db": -0.6,
@@ -16,6 +26,16 @@
   "peak_ms": 396,
   "role": "hit",
   "src": "public/sfx/elevenlabs/boulder-seal.mp3"
+ },
+ "bread-break": {
+  "dur_ms": 700,
+  "gain_db": 18.9,
+  "lufs": -20.0,
+  "lufs_in": -38.9,
+  "peak_ms": 137,
+  "role": "hit",
+  "role_forced": "hit",
+  "src": "public/sfx/elevenlabs/bread-break.mp3"
  },
  "bubble-pop": {
   "dur_ms": 600,
@@ -34,6 +54,16 @@
   "peak_ms": 100,
   "role": "hit",
   "src": "public/sfx/earshot/camera-shutter.wav"
+ },
+ "campfire-crackle": {
+  "dur_ms": 10000,
+  "gain_db": 29.1,
+  "lufs": -20.0,
+  "lufs_in": -49.1,
+  "peak_ms": 8022,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/campfire-crackle.mp3"
  },
  "choir-swell": {
   "dur_ms": 12000,
@@ -71,6 +101,16 @@
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/comet-streak.mp3"
  },
+ "court-crowd-murmur": {
+  "dur_ms": 12000,
+  "gain_db": 17.6,
+  "lufs": -20.0,
+  "lufs_in": -37.6,
+  "peak_ms": 1843,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/court-crowd-murmur.mp3"
+ },
  "crowd-cheer-distant": {
   "dur_ms": 5000,
   "gain_db": 13.9,
@@ -89,6 +129,26 @@
   "peak_ms": 2376,
   "role": "bed",
   "src": "public/sfx/elevenlabs/desert-wind.mp3"
+ },
+ "dive-whoosh": {
+  "dur_ms": 1200,
+  "gain_db": -2.5,
+  "lufs": -20.0,
+  "lufs_in": -17.5,
+  "peak_ms": 206,
+  "role": "whoosh",
+  "role_forced": "whoosh",
+  "src": "public/sfx/elevenlabs/dive-whoosh.mp3"
+ },
+ "donkey-hooves": {
+  "dur_ms": 8000,
+  "gain_db": 16.0,
+  "lufs": -20.0,
+  "lufs_in": -36.0,
+  "peak_ms": 2071,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/donkey-hooves.mp3"
  },
  "earthquake-prison": {
   "dur_ms": 5000,
@@ -128,6 +188,16 @@
   "role": "bed",
   "src": "public/sfx/elevenlabs/flood-surge.mp3"
  },
+ "garden-dawn-birds": {
+  "dur_ms": 12000,
+  "gain_db": 34.4,
+  "lufs": -20.0,
+  "lufs_in": -54.4,
+  "peak_ms": 5940,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/garden-dawn-birds.mp3"
+ },
  "garden-river": {
   "dur_ms": 8000,
   "gain_db": 22.1,
@@ -145,6 +215,16 @@
   "peak_ms": 1668,
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/heaven-doors.mp3"
+ },
+ "high-wind": {
+  "dur_ms": 12000,
+  "gain_db": 20.0,
+  "lufs": -20.0,
+  "lufs_in": -40.0,
+  "peak_ms": 4921,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/high-wind.mp3"
  },
  "holy-flash": {
   "dur_ms": 2000,
@@ -164,6 +244,16 @@
   "role": "hit",
   "src": "public/sfx/elevenlabs/impact-sub-boom.mp3"
  },
+ "jar-pour": {
+  "dur_ms": 3000,
+  "gain_db": 19.0,
+  "lufs": -20.0,
+  "lufs_in": -39.0,
+  "peak_ms": 611,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/jar-pour.mp3"
+ },
  "light-pillar-rise": {
   "dur_ms": 3000,
   "gain_db": 0.9,
@@ -172,6 +262,16 @@
   "peak_ms": 998,
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/light-pillar-rise.mp3"
+ },
+ "light-trace": {
+  "dur_ms": 1000,
+  "gain_db": 17.2,
+  "lufs": -20.0,
+  "lufs_in": -37.2,
+  "peak_ms": 313,
+  "role": "whoosh",
+  "role_forced": "whoosh",
+  "src": "public/sfx/elevenlabs/light-trace.mp3"
  },
  "medallion-chime": {
   "dur_ms": 680,
@@ -200,6 +300,26 @@
   "role": "bed",
   "src": "public/sfx/elevenlabs/mystery-drone.mp3"
  },
+ "night-crickets": {
+  "dur_ms": 25000,
+  "gain_db": 21.2,
+  "lufs": -20.0,
+  "lufs_in": -41.2,
+  "peak_ms": 24995,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/night-crickets.mp3"
+ },
+ "night-footsteps": {
+  "dur_ms": 8000,
+  "gain_db": 29.4,
+  "lufs": -20.0,
+  "lufs_in": -49.4,
+  "peak_ms": 5876,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/night-footsteps.mp3"
+ },
  "number-stamp": {
   "dur_ms": 1000,
   "gain_db": 0.8,
@@ -209,6 +329,15 @@
   "role": "hit",
   "src": "public/sfx/elevenlabs/number-stamp.mp3"
  },
+ "paper-page-turn": {
+  "dur_ms": 3000,
+  "gain_db": 22.5,
+  "lufs": -20.0,
+  "lufs_in": -42.5,
+  "peak_ms": 1393,
+  "role": "whoosh",
+  "src": "public/sfx/elevenlabs/paper-page-turn.mp3"
+ },
  "pin-drop-tick": {
   "dur_ms": 600,
   "gain_db": 9.0,
@@ -217,6 +346,16 @@
   "peak_ms": 5,
   "role": "hit",
   "src": "public/sfx/elevenlabs/pin-drop-tick.mp3"
+ },
+ "plaza-angry-crowd": {
+  "dur_ms": 8000,
+  "gain_db": 20.1,
+  "lufs": -20.0,
+  "lufs_in": -40.1,
+  "peak_ms": 1619,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/plaza-angry-crowd.mp3"
  },
  "radar-sweep": {
   "dur_ms": 3000,
@@ -262,6 +401,16 @@
   "peak_ms": 2266,
   "role": "bed",
   "src": "public/sfx/elevenlabs/sea-shore.mp3"
+ },
+ "sheep-pasture": {
+  "dur_ms": 8000,
+  "gain_db": 23.2,
+  "lufs": -20.0,
+  "lufs_in": -43.2,
+  "peak_ms": 3885,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/sheep-pasture.mp3"
  },
  "ship-creak-waves": {
   "dur_ms": 20000,
@@ -345,6 +494,16 @@
   "peak_ms": 784,
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/thunder-crack.mp3"
+ },
+ "tomb-stone-roll": {
+  "dur_ms": 4300,
+  "gain_db": 9.1,
+  "lufs": -20.0,
+  "lufs_in": -29.1,
+  "peak_ms": 3200,
+  "role": "bed",
+  "role_forced": "bed",
+  "src": "public/sfx/elevenlabs/tomb-stone-roll.mp3"
  },
  "ui-pop-click": {
   "dur_ms": 480,

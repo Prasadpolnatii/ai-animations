@@ -69,3 +69,22 @@ Prompts that made them are in the ElevenLabs flows "calledtoserve SFX library" a
 | crowd-cheer-distant.mp3 | 5 s | distant midnight crowd cheering and clapping, no words |
 | sleigh-shimmer.mp3 | 1.5 s | sleigh bells and glockenspiel shimmer sweep |
 | mountain-spring.mp3 | 5 s | spring bubbling from rocks, alpine wind, eagle |
+
+### Added for "Where Jesus Walked" (16:9 film)
+
+| file | length | use for |
+|---|---|---|
+| night-crickets.mp3 | 25 s | crickets at night (Bethlehem, Kidron, Gethsemane) |
+| garden-dawn-birds.mp3 | 12 s | birdsong over a meadow (hillsides, garden tomb) |
+| court-crowd-murmur.mp3 | 12 s | crowd murmur in a stone court |
+| plaza-angry-crowd.mp3 | 8 s | agitated crowd in a plaza |
+| donkey-hooves.mp3 | 8 s | hooves on a dirt road |
+| campfire-crackle.mp3 | 10 s | small fire crackling |
+| night-footsteps.mp3 | 8 s | several people walking on dry ground |
+| high-wind.mp3 | 12 s | wind at altitude (map and city flights) |
+| sheep-pasture.mp3 | 8 s | sheep and a bell |
+| tomb-stone-roll.mp3 | 4.3 s | heavy stone rolling, ends in a thud |
+| jar-pour.mp3 | 3 s | liquid poured into a jar |
+| dive-whoosh.mp3, bank-swoosh.mp3 | 1-2 s | camera dives and banked turns |
+| light-trace.mp3 | 1 s | a glowing border drawing itself |
+| bread-break.mp3 | 0.7 s | crusty bread torn |

@@ -110,7 +110,7 @@ function panel(k,i,sec,v,o){
  const kd=(/unknown|only|general|reference|inferred/i.test(r.kind)?'':'')+r.kind.toUpperCase(),kw=width(kd,20,'Atlas',600,2)+26,kx=X+rw+26;ctx.strokeStyle='#ffffff66';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(kx,H-79,kw,29,6);ctx.stroke();type(kd,kx+13,H-58,20,'#fff6e3cc','Atlas',600,2);
  const tag=o.mode==='near'?'ARTISTIC RECONSTRUCTION':o.mode==='city'?'CITY MODEL  ·  APPROXIMATE':'FIRST-CENTURY REGIONS  ·  APPROXIMATE';type(tag,W-X,H-58,20,'#fff6e399','Atlas',600,2.4,700,'right');ctx.restore()}
 // ---- finishing
-const strikes=[[.05,1],[.075,.7],[.20,.9],[.36,1],[.375,.6]];
+const strikes=[[.05,1],[.075,.7],[.20,.9],[.36,.45]];
 function lightning(s,v){let f=0;if(s?.lightning)for(const [a,b] of strikes){const d=(v-a)*150;if(d>=0)f=Math.max(f,b*Math.exp(-d/2.4))}return f}
 function finish(src,o){ // bloom, vignette, grain-free grade; src is drawn to ctx
  ctx.drawImage(src,0,0,W,H);const b=bloom.getContext('2d');b.globalCompositeOperation='source-over';b.filter='none';b.drawImage(src,0,0,320,180);b.globalCompositeOperation='multiply';b.drawImage(src,0,0,320,180);b.drawImage(src,0,0,320,180);b.globalCompositeOperation='source-over';b.filter='blur(5px)';b.drawImage(bloom,0,0);b.filter='none';
@@ -138,7 +138,7 @@ function bookPanel(i,sec,v){
  const line=(s,y,sz,c,k)=>{ctx.save();ctx.beginPath();ctx.rect(X-20,y-sz*.95,1500,sz*1.25);ctx.clip();ctx.globalAlpha=clamp((sec-k)/.3);type(s,X-5,y+(1-e(k))*sz,sz,c,'Display',600,-1,1500,'left',24);ctx.restore()};
  type(op?'47 SCENES   ·   FOUR GOSPELS   ·   ONE JOURNEY':'MATTHEW 28:20',X,y0-big*1.02,27,GOLD,'Atlas',600,5);line(op?'Where Jesus':'“I am with you',y0,big,IV,op?.15:1.2);line(op?'Walked':'always.”',y0+big*.95,big*1.04,'#ffd68a',op?.35:1.5);
  ctx.fillStyle=GOLD;ctx.fillRect(X,y0+big*1.28,240*e(.5),4);type(op?'From Bethlehem to Bethany':'@calledtoserve',X,y0+big*1.28+58,44,IV,'Display',600,0);
- type('Sentinel-2 cloudless by EOX (modified Copernicus data 2016)  ·  NASA Blue Marble  ·  SRTM  ·  Natural Earth  ·  first-century frontiers approximate',X,H-52,20,'#d5e0e8bb','Atlas',600,1.6,1500);ctx.restore()}
+ ctx.restore()}
 const TR={fade:12,flash:14,whip:12,dip:16};
 function join(kind,A,B,p){ // A, B canvases; p 0..1
  if(kind==='fade'){ctx.globalAlpha=1;ctx.drawImage(A,0,0);ctx.globalAlpha=step(0,1,p);ctx.drawImage(B,0,0);ctx.globalAlpha=1}

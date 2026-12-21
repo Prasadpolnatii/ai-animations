@@ -249,7 +249,8 @@ void main(){
  vec3 refl=reflect(-v,n);
  vec3 amb=Amb*(.80+n.z*.30);
  float ao=.51+.49*smoothstep(.0,.79,p.z-WaterLevel);
- vec3 rgb=surf*ao*(amb+sh*lam*SunC+vec3(1.,.467,.118)*intensity);
+ bool leaf=co.g>co.r*1.01&&m==0.;vec3 key=leaf?mix(SunC,vec3(dot(SunC,vec3(.3,.5,.2))),.55)*.52:SunC;   // leaves keep their green in low sun
+ vec3 rgb=surf*ao*(amb+sh*lam*key+vec3(1.,.467,.118)*intensity*(leaf?.5:1.));
  rgb+=SunC*.06*grit*pow(1.-sat(dot(n,v)),2.5)*(.3+max(0.,dot(n,Sun)));
  if(sail)rgb+=surf*vec3(.37,.255,.149)*abs(dot(Sun,n));
  if(cloth)rgb+=surf*(SunC*.30*pow(1.-sat(dot(n,v)),3.)+Amb*.25);

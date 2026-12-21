@@ -208,7 +208,7 @@ def scroll():
     for s in (-1, 1): m.box(s * 4.9, -.6, .3, .4, 7.6, 3.4, m.tint(m.stone, .85)); [A.col(s * 3.9, -3.4 + k * 1.6, .3, 3.0, .15) for k in range(4)]
 @scene
 def synagogue():
-    A.synagogue(); JESUS(0, -.42, 0, .62, .774, pose='open'); crowd([(-.9, -1.35), (.9, -1.35)] + ring_pts(9, 2.3, 200, 340, 1.5, 0, -1.2), .56, (0, -.4)); bd_street(); bd_village(9, 5.4, 1.7, 0); scatter(60, 80)
+    A.synagogue(); JESUS(0, -.73, 0, .62, .774, pose='open'); crowd([(-.9, -1.35), (.9, -1.35)] + ring_pts(9, 2.3, 200, 340, 1.5, 0, -1.2), .56, (0, -.4)); bd_street(); bd_village(9, 5.4, 1.7, 0); scatter(60, 80)
 @scene
 def boat():
     A.boat(); JESUS(.62, 0, -55, .80, .72, pose=[(-.17, -.05, .46), (.10, -.44, .92)])
