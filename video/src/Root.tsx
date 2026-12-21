@@ -28,6 +28,7 @@ import {AraratCover} from './covers/AraratCover';
 import {SinaiReel, DURATION_MS as SINAI_MS} from './sinai/SinaiReel';
 import {SinaiCover} from './covers/SinaiCover';
 import {XmasWorldReel, DURATION_MS as XMASWORLD_MS} from './xmasworld/XmasWorldReel';
+import {XmasWorldCover} from './covers/XmasWorldCover';
 import {ThomasReel, DURATION_MS as THOMAS_MS} from './thomas/ThomasReel';
 import {CastSheet} from './CastSheet';
 import {Cover} from './Cover';
@@ -65,6 +66,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="Cover-edenB" component={EdenBCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="Cover-ararat" component={AraratCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="Cover-sinai" component={SinaiCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+			<Composition id="Cover-xmasworld" component={XmasWorldCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 			<Composition id="ApostlesReel" component={ApostlesReel} durationInFrames={Math.round((APOSTLES_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="JailerReel" component={JailerReel} durationInFrames={Math.round((JAILER_MS / 1000) * 30)} fps={30} width={1080} height={1920} />
 			<Composition id="ArkReel" component={ArkReel} durationInFrames={Math.round((ARK_MS / 1000) * 30)} fps={30} width={1080} height={1920} />

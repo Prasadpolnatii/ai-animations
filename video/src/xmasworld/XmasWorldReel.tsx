@@ -74,8 +74,8 @@ const MOVES: ShotMove[] = [
 	{t0: at('12') - 100, t1: at('Bethlehem') + 300, ...shot(P.bethlehem, 2600, 18, 820)}, // Bethlehem
 	{t0: at('Then', 2) - 100, t1: at('Atlantic,') + 200, ...GLOBE(0, 30, 560)}, // Europe, the Atlantic
 	{t0: at('Atlantic,') + 200, t1: at('Americas.') + 500, ...GLOBE(-85, 20, 560)}, // the Americas
-	{t0: at('And', 7) - 60, t1: at('And', 7) + 1300, ...shot(P.amSamoa, 9000, 22, 800)}, // the last place
-	{t0: at('But', 2) - 60, t1: at('away,') + 200, ...shot([-171.3, -14.1], 18000, 26, 880)}, // the two Samoas
+	{t0: at('And', 7) - 60, t1: at('And', 7) + 1300, ...shot(P.amSamoa, 9000, 22, 560)}, // the last place
+	{t0: at('But', 2) - 60, t1: at('away,') + 200, ...shot([-171.3, -14.1], 18000, 26, 640)}, // the two Samoas
 	{t0: at('From') - 380, t1: at('From') + 900, ...GLOBE(20, 10, 520)}, // 49 hours: the whole world
 	{t0: at('Just', 2) - 100, t1: at('people.'), ...shot([20, 10], 330, 0, 1520)}, // up into the stars
 	{t0: at('Where', 2) - 150, t1: at('Where', 2) + 900, ...GLOBE(10, 15, 500)},
@@ -264,7 +264,6 @@ export const XmasWorldReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 
 			{/* FIRST: Kiritimati */}
 			<GlobeCountries cam={cam} names={['Kiribati']} color="#ffc93c" frame={frame} start={F('here,', 1, -200)} end={B.race + 10} opacity={0.95} />
-			<EndDot cam={cam} at={P.kiritimati} label="KIRITIMATI · UTC+14" frame={frame} start={F('here,', 1, -100)} end={B.race} />
 			<Art name="cw_clock_midnight" width={430} x={540} y={1240} frame={frame} start={F('midnight', 2, -200)} end={B.name + 4} />
 			<NumberBox text="FIRST CHRISTMAS" sub="ON EARTH" x={540} y={430} frame={frame} start={F('Kiritimati', 1, -60)} end={B.name} rot={-3} size={78} />
 			<NumberBox text="“CHRISTMAS ISLAND”" sub="WHAT KIRITIMATI MEANS" x={540} y={430} frame={frame} start={F('means', 1, -60)} end={F('Captain', 1, -60)} rot={2} size={66} />
@@ -286,6 +285,9 @@ export const XmasWorldReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 				<KindTag kind="TRADITION" refText="Kiribati: about 96% Christian (2020 census)" size={21} />
 			</Fade>
 
+			{/* the island's label sits above its art */}
+			<EndDot cam={cam} at={P.kiritimati} label="KIRITIMATI · UTC+14" frame={frame} start={F('here,', 1, -100)} end={B.race} />
+
 			{/* THE RACE WEST */}
 			{(['NEW ZEALAND', 'AUSTRALIA', 'ASIA'] as const).map((v, i) => {
 				const t0 = F(['New', 'Australia,', 'Asia,'][i], i === 0 ? 2 : 1, -60);
@@ -298,7 +300,7 @@ export const XmasWorldReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 			<EndDot cam={cam} at={P.bethlehem} label="BETHLEHEM" frame={frame} start={F('Bethlehem', 1, -100)} end={B.west} />
 			<Art name="cw_bethlehem_church" width={820} x={540} y={1230} frame={frame} start={F('Bethlehem', 1, -150)} end={B.west + 4} />
 			<Fade frame={frame} start={F('where', 1, -100)} end={B.west} style={{left: 80, right: 80, top: 400, textAlign: 'center'}}>
-				<div style={{fontFamily: serif, fontWeight: 900, fontSize: 64, lineHeight: 1.1, color: GOLD, textShadow: '0 4px 14px rgba(0,0,0,.95)'}}>“she gave birth to her firstborn son”</div>
+				<div style={{fontFamily: serif, fontWeight: 900, fontSize: 64, lineHeight: 1.1, color: 'white', textShadow: '0 0 6px rgba(0,0,0,1), 0 4px 18px rgba(0,0,0,.95)'}}>“she gave birth to her firstborn son”</div>
 				<div style={{marginTop: 12}}>
 					<KindTag kind="SCRIPTURE" refText="Luke 2:4-7" size={22} />
 				</div>
@@ -316,9 +318,10 @@ export const XmasWorldReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 			{/* LAST: American Samoa */}
 			<GlobeCountries cam={cam} names={['American Samoa']} color="#ffc93c" frame={frame} start={F('American', 1, -200)} end={B.h49} opacity={0.95} />
 			<GlobeCountries cam={cam} names={['Samoa']} color="#5be3a1" frame={frame} start={F('Samoa', 2, -200)} end={B.h49} opacity={0.9} />
-			<EndDot cam={cam} at={P.amSamoa} label="AMERICAN SAMOA · UTC−11" frame={frame} start={F('American', 1, -100)} end={B.twist} below />
 			<NumberBox text="THE LAST CHRISTMAS" sub="TIED WITH NIUE · UTC−11" x={540} y={430} frame={frame} start={F('last', 2, -60)} end={B.twist} rot={-3} size={72} />
-			<Art name="cw_american_samoa" width={760} x={540} y={1240} frame={frame} start={F('American', 1, -150)} end={B.twist + 4} />
+			<Art name="cw_american_samoa" width={640} x={540} y={1270} frame={frame} start={F('American', 1, -150)} end={B.twist + 4} />
+
+			<EndDot cam={cam} at={P.amSamoa} label="AMERICAN SAMOA · UTC−11" frame={frame} start={F('American', 1, -100)} end={B.twist} below />
 
 			{/* THE TWIST: Samoa, a day earlier */}
 			<EndDot cam={cam} at={P.samoa} label="SAMOA · 1 DAY AHEAD" frame={frame} start={F('Samoa', 2, -100)} end={B.h49} />
@@ -339,7 +342,7 @@ export const XmasWorldReel: React.FC<{stems?: Stem}> = ({stems = 'all'}) => {
 					</div>
 				);
 			})()}
-			<Art name="cw_samoa_island" width={700} x={540} y={1250} frame={frame} start={F('Samoa', 2, -150)} end={F('In', 2, -100)} />
+			<Art name="cw_samoa_island" width={540} x={540} y={1290} frame={frame} start={F('Samoa', 2, -150)} end={F('In', 2, -100)} />
 			<SkippedDay frame={frame} start={F('In', 2, -100)} end={B.h49} />
 
 			{/* 49 HOURS */}

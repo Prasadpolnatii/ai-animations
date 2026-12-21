@@ -23,7 +23,8 @@ export const camAt = (ms: number, start: Shot, moves: ShotMove[]): GlobeCam => {
 		if (ms <= m.t0) return toCam(cur);
 		const e = EASE(Math.min(1, (ms - m.t0) / Math.max(1, m.t1 - m.t0)));
 		const l = (a: number, b: number) => a + (b - a) * e;
-		const next: Shot = {at: [l(cur.at[0], m.at[0]), l(cur.at[1], m.at[1])], r: Math.exp(l(Math.log(cur.r), Math.log(m.r))), tilt: l(cur.tilt, m.tilt), y: l(cur.y, m.y)};
+		const dLon = ((m.at[0] - cur.at[0] + 540) % 360) - 180; // the short way round, across the date line if need be
+		const next: Shot = {at: [cur.at[0] + dLon * e, l(cur.at[1], m.at[1])], r: Math.exp(l(Math.log(cur.r), Math.log(m.r))), tilt: l(cur.tilt, m.tilt), y: l(cur.y, m.y)};
 		if (e < 1) return toCam(next);
 		cur = m;
 	}
