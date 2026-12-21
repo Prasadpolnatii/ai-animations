@@ -3,7 +3,15 @@ let ctx=C.getContext('2d');
 const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false});
 const PI=Math.PI,sin=Math.sin,cos=Math.cos,clamp=x=>Math.min(1,Math.max(0,x)),lerp=(a,b,t)=>a+(b-a)*t,step=(a,b,v)=>{let t=clamp((v-a)/(b-a));return t*t*(3-2*t)},mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t)),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>a.map(x=>x/Math.hypot(...a)),minus=(a,b)=>a.map((x,i)=>x-b[i]),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
 let frame=0,play=false,active=-1,models=[],loaded=[],current,geo,matrix,landMesh,fastMesh,terrain,objects,depth,skyP,shadowTexture,fbo;
-const W=1080,H=1920,Max=8232,iv='#fff6e3',gold='#ffcc73',aqua='#60e6dc',hues=['#ffa345','#52e6ce','#ffbe53','#71dfba','#ffc76b','#fda564','#ffca70'];
+// Two delivery formats. tall: 9:16 (1080×1920) Shorts and Reels. wide: 16:9 (1920×1080) YouTube.
+// In wide the frame turns sideways: its height covers what the tall frame's width covered, and the extra width shows more land.
+// Overlay coordinates are in pixels of the full HD frame of the current format.
+const LAYOUTS={
+ tall:{name:'tall',W:1080,H:1920,Asp:[1.7777778,1],Scr:[.5625,1],box:{X:868,Y:318},north:[142,412],northFree:[938,412],labelY:[385,1400],pinX:[376,704],globeY:[640,1440],bbox:[1.53,2.1]},
+ wide:{name:'wide',W:1920,H:1080,Asp:[1,1.7777778],Scr:[1,.5625],box:{X:1650,Y:92},north:[1572,150],northFree:[1800,150],labelY:[300,800],pinX:[300,1620],globeY:[300,840],bbox:[2.7,1.25]}};
+let L=LAYOUTS.tall,W=1080,H=1920;
+function setFormat(f){L=LAYOUTS[f]||LAYOUTS.tall;W=L.W;H=L.H;box.X=L.box.X;box.Y=L.box.Y}
+const Max=8232,iv='#fff6e3',gold='#ffcc73',aqua='#60e6dc',hues=['#ffa345','#52e6ce','#ffbe53','#71dfba','#ffc76b','#fda564','#ffca70'];
 const seaShots=[3,5,7,13,18,20,21,23,35,45];
 function prog(v,f){
  const p=gl.createProgram();
@@ -84,7 +92,7 @@ function camera(i,t){
  const globeOn=cine&&op,u=!globeOn?(i==0?t:1-t):i==0?step(.42,1,t):1-step(0,.62,t);
  if(op)span=!globeOn?(i==0?lerp(202,58,step(0,1,t)):lerp(50,188,step(0,1,t))):lerp(202,i==0?58:50,u);
  globeCam(globeOn,i,t);
- let center=op?mix([-7,9],[21,64],u):p.map((x,k)=>x+delta[k]*(1-fly)+span*(k===0?.024:-.063)*(1-near));
+ let center=op?mix([-7,9],[21,64],u):p.map((x,k)=>x+delta[k]*(1-fly)+span*(k===0?(L.name==='wide'?0:.024):(L.name==='wide'?-.018:-.063))*(1-near));
  let a,el;
  if(!cine){
   a=op?-.08+.154*t:sg*(.115-.18*s1+(.38-.76*step(.49,1,t))*near);
@@ -103,6 +111,7 @@ function camera(i,t){
  const fov=1.51,mag=Math.min(2.8,1.35+span*.011);
  let zoom=span*fov*.88889*cam.zoom;
  if(cine&&!op)zoom*=lerp(1,lerp(1.1,.96,step(.66,1,t)),near);
+ if(L.name==='wide')zoom*=lerp(1,1.22,near); // the wide frame is shorter, so step back on the close-up models
  const tilt=1+.9*clamp((62-el)/40);
  const h=pixelZ(p)*.001*mag;
  const targetZ=lerp(pixelZ(center)*.001*mag,h,near)+near*(i==40?1.53:[1,2,13,31].includes(i)?1.32:[17,43,45].includes(i)?.78:1.046);
@@ -113,7 +122,7 @@ function camera(i,t){
  let sx=norm(cross([0,0,1],sun)),sy=cross(sun,sx),orig=[0,0,h+.88],mat=[];
  for(let j=0;j<3;j++)mat.push(sx[j]/4.9,sy[j]/4.9,-sun[j]/8,0);
  mat.push(-dot(sx,orig)/4.9,-dot(sy,orig)/4.9,dot(sun,orig)/8,1);
- current={Eye,Right,Up,Front,Sun:sun,Fov:fov,ShadowView:mat,Span:span,NearView:near,Time:i*7+t*7,Seed:i*2.5,Light:night?.27:dawn?.69:1,Wet:wet,Storm:i===13?.88:i===40?.61:.09,WaterLevel:h,Pos:p,Warm:night?[.95,.57,.28]:[1,.747,.48],Center:center,Az:a,Size:span*lerp(1.22*tilt,2.65,near)*Math.max(1,cam.zoom),Swing:+(i===13),Height:h-.46*(1-step(.431,.65,t)),Glow:night?2.2:i===41?1.62:.37,Fire:+[37,45].includes(i),Resolution:[canvas.width,canvas.height],coords:grids.flatMap(([x,y,w,l,d])=>[x,y,w*d,l*d])};
+ current={Eye,Right,Up,Front,Sun:sun,Fov:fov,ShadowView:mat,Span:span,NearView:near,Time:i*7+t*7,Seed:i*2.5,Light:night?.27:dawn?.69:1,Wet:wet,Storm:i===13?.88:i===40?.61:.09,WaterLevel:h,Pos:p,Warm:night?[.95,.57,.28]:[1,.747,.48],Center:center,Az:a,Size:span*lerp(1.22*tilt,2.65,near)*Math.max(1,cam.zoom),Swing:+(i===13),Height:h-.46*(1-step(.431,.65,t)),Glow:night?2.2:i===41?1.62:.37,Fire:+[37,45].includes(i),Resolution:[canvas.width,canvas.height],Asp:L.Asp,Scr:L.Scr,coords:grids.flatMap(([x,y,w,l,d])=>[x,y,w*d,l*d])};
  if(i===13)current.Storm=lerp(.97,.22,step(.74,1,t));
  return {r,p,i,t,near,op,a,el,span,h,mag,center,u,globe:glob.fade,wet,night,dawn,fire:fire0.includes(i),storm:current.Storm,travel}}
 function scene(glow){
@@ -125,7 +134,7 @@ function scene(glow){
  gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  if(glob.fade<.999){
  gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(null);set(skyP);gl.drawArrays(gl.TRIANGLES,0,3);
- gl.enable(gl.DEPTH_TEST);let g=canvas.width>=540?landMesh:fastMesh;
+ gl.enable(gl.DEPTH_TEST);let g=Math.min(canvas.width,canvas.height)>=540?landMesh:fastMesh;
  gl.bindVertexArray(g.vao);set(terrain);gl.drawElements(gl.TRIANGLES,g.n,gl.UNSIGNED_INT,0);
  if(visible){gl.bindVertexArray(geo.vao);set(objects);gl.drawArrays(gl.TRIANGLES,0,geo.n)}}
  if(glob.fade>.001&&globeP){
@@ -168,7 +177,7 @@ function globeCam(on,i,t){
  const alt=Math.exp(lerp(Math.log(4.2),Math.log(.045),z))*cam.zoom;
  const lon=target[0]+(i==0?-62:42)*spin+cam.az*57.3,lat=lerp(target[1],i==0?6:14,spin);
  const E=dir(lon,lat).map(q=>q*(1+alt)),Front=norm(E.map(q=>-q)),D=Front.map(q=>-q),Up=norm(minus([0,0,1],Front.map(q=>q*Front[2]))),Right=cross(Up,D);
- glob={fade,alt,E,Eye:E,Right,Up,Front,Fov:1.51,SunG:norm(Right.map((q,k)=>-.5*q+.62*Up[k]+.75*D[k])),Fade:fade,Hl:i==0?step(.1,.3,t):1,Cloud:.85*clamp((alt-.12)/1.4),Time:i*7+t*7,Resolution:[canvas.width,canvas.height],gB1:gbox[1].slice(0,4),gB2:gbox[2].slice(0,4)}}
+ glob={fade,alt,E,Eye:E,Right,Up,Front,Fov:1.51,SunG:norm(Right.map((q,k)=>-.5*q+.62*Up[k]+.75*D[k])),Fade:fade,Hl:i==0?step(.1,.3,t):1,Cloud:.85*clamp((alt-.12)/1.4),Time:i*7+t*7,Resolution:[canvas.width,canvas.height],Asp:L.Asp,Scr:L.Scr,gB1:gbox[1].slice(0,4),gB2:gbox[2].slice(0,4)}}
 function setG(P){
  gl.useProgram(P.p);for(const [k,v] of Object.entries(P.u)){
  if(/^g[CM]\d$/.test(k)){gl.uniform1i(v,6+Number(k[2])*2+(k[1]==='M'));continue}
@@ -182,9 +191,9 @@ function globeLabels(i,t){
  const g=glob,a=g.fade*clamp((1.6-g.alt)/1.1);if(a<.01)return;
  ctx.save();ctx.globalAlpha=a;
  for(const c of globe.countries){
-  if(c.h<0)continue;const q=gproj(c.l[0]+(c.n==='Israel'?-.35:0),c.l[1]+(c.n==='Palestine'?.4:0));if(!q||q[1]<640||q[1]>1440||q[0]<90||q[0]>W-90)continue;
+  if(c.h<0)continue;const q=gproj(c.l[0]+(c.n==='Israel'?-.35:0),c.l[1]+(c.n==='Palestine'?.4:0));if(!q||q[1]<L.globeY[0]||q[1]>L.globeY[1]||q[0]<90||q[0]>W-90)continue;
   ctx.shadowColor=gpal[c.h];ctx.shadowBlur=0;type(c.n.toUpperCase(),q[0],q[1],c.h===1||c.h===2||c.h===4?27:36,'#fffaf0','Arial',800,4)}
- for(const [n,lon,lat] of [['Mediterranean Sea',31.5,33.6],['Red Sea',36.3,24.5]]){const q=gproj(lon,lat);if(q&&q[1]>640&&q[1]<1440)type(n,q[0],q[1],30,'#9fd8ef','Georgia',400,1.5)}
+ for(const [n,lon,lat] of [['Mediterranean Sea',31.5,33.6],['Red Sea',36.3,24.5]]){const q=gproj(lon,lat);if(q&&q[1]>L.globeY[0]&&q[1]<L.globeY[1])type(n,q[0],q[1],30,'#9fd8ef','Georgia',400,1.5)}
  const j=gproj(35.23,31.78);
  if(j&&g.alt<1.4){ctx.shadowColor=gold;ctx.shadowBlur=18;circle(j[0],j[1],10+5*sin(t*40),gold,3);circle(j[0],j[1],5,gold,0,true)}
  ctx.restore()}
@@ -203,8 +212,8 @@ function proj(p,h){
  let a=current,v=minus([p[0]-a.Pos[0],p[1]-a.Pos[1],h??pixelZ(p)*.001*Math.min(2.8,1.35+a.Span*.011)],a.Eye);
  let z=dot(v,a.Front);if(z<=.02)return [-10000,-10000];
  return [W*.5+960*dot(v,a.Right)*a.Fov/z,H*.5-960*dot(v,a.Up)*a.Fov/z]}
-function type(s,x,y,size,col=iv,face='Georgia',weight=400,space=0,max=930){
- ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=weight+' '+size+'px '+face;ctx.letterSpacing=space+'px';ctx.shadowColor='#05131b';ctx.shadowBlur=9;
+function type(s,x,y,size,col=iv,face='Georgia',weight=400,space=0,max=930,align='center'){
+ ctx.fillStyle=col;ctx.textAlign=align;ctx.textBaseline='middle';ctx.font=weight+' '+size+'px '+face;ctx.letterSpacing=space+'px';ctx.shadowColor='#05131b';ctx.shadowBlur=9;
  ctx.fillText(s,x,y,max);ctx.shadowBlur=0;ctx.letterSpacing='0px'}
 function grad(a,b,alpha,col='#04111d'){
  let v=ctx.createLinearGradient(0,a,0,b);v.addColorStop(0,col);v.addColorStop(1,col+'00');
@@ -249,7 +258,7 @@ function journey(s){
   for(let n=0;n<=72;n++){const f=n/72,[x,y]=proj([lerp(q.p[0],p[0],f),lerp(q.p[1],p[1],f)]);if(x<-9000){off=true;continue}off?ctx.moveTo(x,y):ctx.lineTo(x,y);off=false}
   ctx.stroke();ctx.setLineDash([]);
   const [u,v]=proj(q.p);circle(u,v,14,'#ffd58a',3);ctx.shadowBlur=0;
-  if(!refs.some(x=>x[0]===q.pin)&&u>160&&u<W-160&&v>430&&v<1370)type(q.pin,u,v+46,28,'#f6e7c8','Georgia',400,.6)}
+  if(!refs.some(x=>x[0]===q.pin)&&u>160&&u<W-160&&v>L.labelY[0]+45&&v<L.labelY[1]-30)type(q.pin,u,v+46,28,'#f6e7c8','Georgia',400,.6)}
  ctx.restore()}
 // Locator inset: a shaded relief drawn once from the same elevation grids as the 3D terrain.
 const box={x0:-62,x1:58,y0:-98,y1:160,X:868,Y:318,w:176};box.h=box.w*(box.y1-box.y0)/(box.x1-box.x0);
@@ -307,7 +316,7 @@ function overlay(state){
  else if(op||weight>.002){
  if(op&&state.globe>0)globeLabels(i,t);
  ctx.save();ctx.globalAlpha=op?.64*(1-state.globe):weight;
- const bbox=q=>Math.abs(q[0]-center[0])<span*1.53&&Math.abs(q[1]-center[1])<span*2.1;
+ const bbox=q=>Math.abs(q[0]-center[0])<span*L.bbox[0]&&Math.abs(q[1]-center[1])<span*L.bbox[1];
  if(op)places(i?1:step(.08,.8,t));
  else if(cam.route)journey(state);
  for(const pts of info.rivers){
@@ -325,22 +334,23 @@ function overlay(state){
    ctx.strokeStyle=cl;ctx.lineWidth=4.6;ctx.shadowColor=cl;ctx.shadowBlur=11;ctx.stroke();ctx.shadowBlur=0;
   }}
  let [x,y]=proj(p,h);
- let blocks=op?[[0,1080,0,676]]:[[x-266,x+266,y-170,y+70]];
- if(!op&&cam.inset)blocks.push([60,225,340,480],[box.X-20,box.X+box.w+20,box.Y-20,box.Y+box.h+50]);
+ let blocks=op?(L.name==='wide'?[[0,W,0,300],[0,W,860,H]]:[[0,1080,0,676]]):[[x-266,x+266,y-170,y+70]];
+ if(!op&&cam.inset)blocks.push([L.north[0]-80,L.north[0]+80,L.north[1]-70,L.north[1]+70],[box.X-20,box.X+box.w+20,box.Y-20,box.Y+box.h+50]);
  for(let [name,lon,lat] of refs){
   if(!op&&(name===r.pin||name===r.title||name===r.key))continue;
   let q=[(lon-35.35)*94.18,(lat-32.25)*111.17];
   if(!bbox(q))continue;
   const [u,v]=proj(q);let size=name.length*8+26;
-  if(u<size||u>W-size||v<385||v>1400||blocks.some(b=>b[0]<u+size&&b[1]>u-size&&b[2]<v+36&&b[3]>v-36))continue;
+  if(u<size||u>W-size||v<L.labelY[0]||v>L.labelY[1]||blocks.some(b=>b[0]<u+size&&b[1]>u-size&&b[2]<v+36&&b[3]>v-36))continue;
   blocks.push([u-size,u+size,v-46,v+42]);if(!name.includes('Sea')&&name!=='Jordan River'&&!['Galilee','Samaria','Judea'].includes(name))circle(u,v+26,5,iv,2,true);
   type(name,u,v,31,'#f0efdd','Georgia',400,1.2)}
  if(!op){
   pin(x,y,r.form,cl,t);
   ctx.beginPath();ctx.moveTo(x,y-39);ctx.lineTo(x,y-77);ctx.lineWidth=2.5;ctx.strokeStyle=cl;ctx.stroke();
-  type(r.pin,Math.min(704,Math.max(376,x)),y-116,46,iv,'Georgia',600,0,721)
+  type(r.pin,Math.min(L.pinX[1],Math.max(L.pinX[0],x)),y-116,46,iv,'Georgia',600,0,721)
  }
  ctx.restore()}
+ if(L.name==='wide'){wideText(state,cl);return}
  grad(0,568,.94);grad(1920,1219,.985);
  if(op){
   grad(0,1005,.65);
@@ -355,7 +365,7 @@ function overlay(state){
  if(near<.95){
   ctx.save();ctx.globalAlpha=1-near;
   const n=proj([center[0],center[1]+.01*span],h),s=proj(center,h);
-  ctx.translate(cam.inset?142:938,412);ctx.rotate(Math.atan2(n[1]-s[1],n[0]-s[0])+PI/2);type('N',0,-45,24,iv,'Arial',600);
+  ctx.translate(...(cam.inset?L.north:L.northFree));ctx.rotate(Math.atan2(n[1]-s[1],n[0]-s[0])+PI/2);type('N',0,-45,24,iv,'Arial',600);
   path([[0,-21],[12,20],[0,13],[-12,20]]);ctx.fillStyle=iv;ctx.fill();ctx.restore()}
  if(cam.inset)locator(state,cl);
  const key=r.key==='Sea of Galilee'?'LAKE SHORELINE':r.key==='Egypt'?'MODERN BORDER':r.key?'MODERN DISTRICT  ·  '+r.key.slice(4).toUpperCase():'REGIONAL VIEW';
@@ -365,10 +375,36 @@ function overlay(state){
  let [a,b]=r.story.split('\n');
  type(a,540,1548,49,iv,'Georgia',400,0,927);type(b||'',540,1610,49,iv,'Georgia',400,0,927);
  type(r.ref.toUpperCase()+'    /    '+r.kind.toUpperCase(),540,1716,29,cl,'Arial',600,2.4,898)}
+// Landscape titles: a top-left title block and a lower third, so the middle of the wide frame stays on the land.
+function wideText(state,cl){
+ const {i,r,t,near,op,center,span,h}=state,X0=110;
+ grad(0,330,.9);grad(H,560,.97);
+ if(op){
+  grad(0,560,.55);
+  type(i?'MATTHEW 28:20':'A  G O S P E L   A T L A S',W/2,96,30,gold,'Arial',600,4);
+  type(i?'“I am with you always”':'Where Jesus Walked',W/2,198,120,iv,'Georgia',400,0,1720);
+  type(i?'The four Gospels':'From Bethlehem to Bethany',W/2,920,52,iv,'Georgia',400,0,1600);
+  type(i?'SRTM   /   USGS   /   NATURAL EARTH   /   GEOBOUNDARIES':'47 SCENES    •    FOUR GOSPELS',W/2,1006,26,gold,'Arial',600,3,1600);
+  return}
+ type(String(i).padStart(2,'0')+'   /   '+r.ch.toUpperCase(),X0,92,28,cl,'Arial',600,5,900,'left');
+ type(r.title,X0,170,84,iv,'Georgia',400,.2,1400,'left');
+ if(near<.95){
+  ctx.save();ctx.globalAlpha=1-near;
+  const n=proj([center[0],center[1]+.01*span],h),s=proj(center,h);
+  ctx.translate(...(cam.inset?L.north:L.northFree));ctx.rotate(Math.atan2(n[1]-s[1],n[0]-s[0])+PI/2);type('N',0,-45,24,iv,'Arial',600);
+  path([[0,-21],[12,20],[0,13],[-12,20]]);ctx.fillStyle=iv;ctx.fill();ctx.restore()}
+ if(cam.inset)locator(state,cl);
+ const key=r.key==='Sea of Galilee'?'LAKE SHORELINE':r.key==='Egypt'?'MODERN BORDER':r.key?'MODERN DISTRICT  ·  '+r.key.slice(4).toUpperCase():'REGIONAL VIEW';
+ type(t<.49?key:'ARTISTIC RECONSTRUCTION',X0,850,24,cl,'Arial',600,3.3,1200,'left');
+ ctx.fillStyle=cl;ctx.fillRect(X0,878,120,2);
+ type(r.story.replace('\n',' '),X0,936,46,iv,'Georgia',400,0,1700,'left');
+ type(r.ref.toUpperCase()+'    /    '+r.kind.toUpperCase(),X0,1004,26,cl,'Arial',600,2.4,1400,'left')}
+// res is the short side of the frame: 1080 for full HD in either format.
 function paint(k,res,context){
  let i=Math.floor(k/168),t=(k%168)/167;
- if(canvas.width!==res){canvas.width=res;canvas.height=res*16/9}
- if(context.canvas.width!==res){context.canvas.width=res;context.canvas.height=res*16/9}
+ const w=Math.round(res*W/Math.min(W,H)),hh=Math.round(res*H/Math.min(W,H));
+ if(canvas.width!==w||canvas.height!==hh){canvas.width=w;canvas.height=hh}
+ if(context.canvas.width!==w||context.canvas.height!==hh){context.canvas.width=w;context.canvas.height=hh}
  let state=camera(i,t);scene(state);context.setTransform(1,0,0,1,0,0);context.drawImage(canvas,0,0);context.setTransform(res/1080,0,0,res/1080,0,0);
  const old=ctx;ctx=context;try{overlay(state)}finally{ctx=old}
  return state}

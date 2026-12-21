@@ -8,9 +8,10 @@ uniform mat4 ShadowView;
 uniform highp sampler2D Depth;
 uniform vec3 Warm;
 uniform float Fov;
+uniform vec2 Asp,Scr;
 vec4 proj(vec3 w){
  vec3 v=w-Eye;float z=dot(v,Front);
- return vec4(dot(v,Right)*1.7777778*Fov,dot(v,Up)*Fov,z*1.000001-.035,z);}
+ return vec4(dot(v,Right)*Asp.x*Fov,dot(v,Up)*Asp.y*Fov,z*1.000001-.035,z);}
 float hash(vec2 p){vec3 p3=fract(p.xyx*vec3(.1031,.1030,.0973));p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float noise(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
 float fb(vec2 p){mat2 a=mat2(1.6,-1.2,1.2,1.6);return .55*noise(p)+.27*noise(a*p)+.13*noise(a*a*p)+.05*noise(a*a*a*p);}
@@ -178,7 +179,7 @@ void main(){
 }
 `
 const screenV=`out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.;gl_Position=vec4(uv,.999999,1.);}`
-const skyF=common+`in vec2 uv;out vec4 frag;void main(){vec3 d=normalize(Front+(Right*uv.x*.5625+Up*uv.y)/Fov);vec3 color=sky(d);color+=vec3(.85,.8,.72)*step(.9994,hash(floor(uv*500.)))*(1.-Light);frag=vec4(film(color,uv),1.);}`
+const skyF=common+`in vec2 uv;out vec4 frag;void main(){vec3 d=normalize(Front+(Right*uv.x*Scr.x+Up*uv.y*Scr.y)/Fov);vec3 color=sky(d);color+=vec3(.85,.8,.72)*step(.9994,hash(floor(uv*500.)))*(1.-Light);frag=vec4(film(color,uv),1.);}`
 const objV=common+`
 layout(location=0) in vec3 loc;
 layout(location=1) in vec4 material;
@@ -299,7 +300,7 @@ void main(){
 const spaceF=common+`
 in vec2 uv;out vec4 frag;uniform float Fade;
 void main(){
- vec3 d=normalize(Front+(Right*uv.x*.5625+Up*uv.y)/Fov);
+ vec3 d=normalize(Front+(Right*uv.x*Scr.x+Up*uv.y*Scr.y)/Fov);
  vec3 col=vec3(.002,.006,.018);
  vec2 s=vec2(atan(d.y,d.x),asin(d.z))*300.;vec2 f=floor(s);
  col+=step(.997,hash(f))*vec3(.8,.85,1.)*(.3+hash(f+7.))*(1.-smoothstep(.1,.5,length(fract(s)-.5)));
