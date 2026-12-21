@@ -108,7 +108,7 @@ const CUES: Cue[] = [
 	// the date line
 	{n: 'swoosh-flyby', at: at('Every') - 120},
 	{n: 'sleigh-shimmer', at: 8700, anchor: 'start', db: -14, cap: 200}, // silence 8.70-8.90
-	{n: 'radar-sweep', at: at('zigzags') + 40, db: -14, cap: 900},
+	{n: 'radar-sweep', at: 13400, anchor: 'start', db: -14, cap: 300}, // silence 13.40-13.70, before "it zigzags"
 	// the first Christmas midnight: Kiritimati
 	{n: 'clock-countdown-chime', at: 19100, db: -10}, // chime peaks in the silence 19.02-19.34
 	{n: 'sea-shore', at: at('And', 3) - 20, anchor: 'start', db: -20},
