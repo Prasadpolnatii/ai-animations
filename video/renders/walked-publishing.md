@@ -1,6 +1,6 @@
 # Publishing kit: "Where Jesus Walked" (16:9, 5:15)
 
-Thumbnail: `covers/walked-thumbnail-A.jpg` (owner's pick)
+Thumbnail: `covers/walked-thumbnail-C.jpg` (logo + shocked viewer), alternates A and B
 
 ## Title
 Where Jesus Walked: 47 Bible Scenes in 3D (Built with Opus 5.6)
