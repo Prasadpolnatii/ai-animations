@@ -38,3 +38,12 @@ Python libraries: `video/requirements-audio.txt`, installed into `/home/user/too
 - Show test stills before full renders. Render audio and video one after another, never in parallel.
 - Label SCRIPTURE / TRADITION / THEORY on screen, and verify facts.
 - Visual QA: `video/REEL_QA_CHECKLIST.md`.
+
+## House look for map videos (owner's standard since "Where Jesus Walked")
+The owner asked for this film's cameras, 3D land lettering and glowing land in future videos. Reuse `video/walked/` (guide: `video/walked/README.md`) instead of starting over.
+- **Camera:** one continuous fall from map to 3D set, plus varied moves (plunge, bank, skim, chase, leap, arc, city flights, views from inside a tomb or doorway). Neighbouring scenes never share a move. Check stills at the start, middle and end of every scene.
+- **Land:** real satellite relief, each region with its own glowing border colour, borders that follow real rivers and coasts.
+- **Lettering:** place names lie on the land in 3D (`groundText` in `film.js`; raised, extruded letters in `thumb/land.mjs`).
+- **People and buildings:** built in 3D code, no PNG cut-outs for this format.
+- **No satellite credit on screen.** Put it in the video description (CC BY 4.0).
+- **Thumbnails:** `video/walked/thumb/`: `land.mjs` (land with raised letters), `hero.mjs` (sculpted Jesus from behind), `clean.mjs` (film frames without titles), `thumb*.html` + `snap.mjs`. At most 5 or 6 big words, one clear subject, bottom-right corner free for YouTube's time label, checked at 320 px wide.
