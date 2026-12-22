@@ -1,6 +1,8 @@
 // render.mjs SITE OUTDIR [from] [to] [workers] : film frames -> 120-frame H.264 chunks. Finished chunks are kept, so a stopped render resumes.
 import {createRequire} from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path'; import {spawn} from 'child_process';
-const {chromium} = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const load = (p) => createRequire(p)('playwright'); let pw; try { pw = load(import.meta.url); } catch { pw = load('/opt/node22/lib/node_modules/'); }
+const {chromium} = pw, SOFT = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+const ARGS = process.env.GPU ? ['--ignore-gpu-blocklist', '--enable-gpu'] : SOFT;   // GPU=1 uses the graphics card (much faster), default is the software renderer
 const [, , root, out, a = '0', b = '1e9', nw = '3'] = process.argv, N = 120;
 const mime = {'.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.js': 'text/javascript'};
 const srv = http.createServer((q, r) => {
@@ -13,7 +15,7 @@ const total = Math.max(...[...fs.readFileSync(root + '/timing.js', 'utf8').match
 for (let c = Math.floor(+a / N) * N; c < end; c += N) if (!fs.existsSync(`${out}/${String(c).padStart(5, '0')}.mp4`)) jobs.push(c);
 console.log('frames', total, 'chunks to do', jobs.length); let done = 0; const t0 = Date.now();
 await Promise.all(Array.from({length: Math.min(+nw, jobs.length)}, async () => {
-	const br = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), p = await br.newPage();
+	const br = await chromium.launch({args: ARGS}), p = await br.newPage();
 	p.on('pageerror', (e) => console.log('ERR', e.message.slice(0, 300)));
 	await p.goto(`http://127.0.0.1:${srv.address().port}/renderer.html`); await p.waitForFunction(() => window.ready || window.failure, null, {timeout: 180000});
 	const bad = await p.evaluate(() => window.failure); if (bad) throw new Error(bad);

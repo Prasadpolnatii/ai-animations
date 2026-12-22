@@ -17,7 +17,7 @@ water = json.load(open(codex / 'public/water.json')); shutil.copy(codex / 'publi
 heights = (codex / 'source/heights.json')
 (out / 'data.js').write_text('const grids=' + heights.read_text() + ',info=' + json.dumps(info) + ',MESH=' + (geo / 'mesh.json').read_text() + ',REGIONS=' + (geo / 'regions.json').read_text() + ',WATER=' + json.dumps(water) + ',GALILEE=' + (codex / 'source/galilee.json').read_text() + ';')
 (out / 'timing.js').write_text('const TIMING=' + json.dumps(timing) + ';')
-subprocess.run([str(here.parent / 'node_modules/.bin/esbuild'), str(here / 'satellite.js'), '--bundle', '--minify', '--global-name=Satellite', '--outfile=' + str(out / 'satellite.bundle.js'), '--log-level=warning'], check=True)
+subprocess.run([shutil.which('esbuild', path=str(here.parent / 'node_modules/.bin')), str(here / 'satellite.js'), '--bundle', '--minify', '--global-name=Satellite', '--outfile=' + str(out / 'satellite.bundle.js'), '--log-level=warning'], check=True)
 js = '\n'.join((here / n).read_text() for n in ('shaders.js', 'engine.js', 'city.js', 'scenes.js', 'film.js')); (out / 'film.js').write_text(js)
 for n in ('land.jpg', 'jeru.jpg', 'lake.jpg', 'regions.png'): shutil.copy(geo / n, out / n)
 for n in ('world-grade.jpg', 'region-grade.jpg', 'title.woff2', 'label.woff2'): shutil.copy(codex / 'public' / n, out / n)
