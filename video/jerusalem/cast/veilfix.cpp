@@ -37,5 +37,5 @@ int main(int c, char **v) {
 	printf("%-9s", strrchr(v[1], '/') ? strrchr(v[1], '/') + 1 : v[1]); auto K = [&](size_t i) { return hf(F.C[i].x); }; for (size_t i = 0; i < F.T.size(); i++) if (K(i) == -1) for (uint32_t q : {F.T[i].a, F.T[i].b, F.T[i].c}) { tl = std::min(tl, q); th = std::max(th, q); }
 	const float knee = c > 3 ? atof(v[3]) : .62f; auto tunic = [&](size_t i) { return F.T[i].a >= tl && F.T[i].a <= th; };
 	lift("skirt inside legs", tunic, [&](size_t i) { return F.M[i] == 18 && F.P[F.T[i].a].z < knee; }, knee, .13f, .008f, true);
-	lift("mantle under tunic", [&](size_t i) { return K(i) == -2; }, tunic, .80f, .10f, .009f, false); // only the hanging part: higher up it is tucked in on purpose
+	lift("mantle under tunic", [&](size_t i) { return K(i) == -2; }, tunic, 1.02f, .10f, .009f, false); // only the hanging part: higher up it is tucked in on purpose
 	lift("veil under tunic", [&](size_t i) { return K(i) == -3; }, tunic, 9, .14f, .009f, false); printf("\n"); return !F.rw(v[2], true); }
