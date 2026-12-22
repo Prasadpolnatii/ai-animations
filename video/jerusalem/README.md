@@ -7,7 +7,7 @@ A six-minute 16:9 film of Jerusalem around AD 30. Everything is geometry built i
 
 Build: `g++ -Ofast -march=native -std=c++20 film.cpp -o WORK/film -lembree4 -pthread`
 Stills: `cd WORK && ./film . still OUTDIR 960 540 8 07 .5` (shot prefix, position 0..1).
-Render: `./film . render cut.txt chunks 1920 1080 8` (48-frame pieces; run it again to resume). Then `assemble.sh`, `walked/stems.py`, `tools/mix_stems.py`, `tools/audio_audit.py`, `tools/mux_final.py`.
+Render: `./film . render cut.txt chunks 1920 804 8` (48-frame pieces; run it again to resume). The picture is 2.39:1; `assemble.sh` adds the bars. Then `assemble.sh`, `walked/stems.py`, `tools/mix_stems.py`, `tools/audio_audit.py`, `tools/mux_final.py`.
 
 ## The cast (`cast/`)
 - `body.py` anatomical bodies: MakeHuman / MPFB2 base mesh, shape targets, skeleton and weights (CC0; taken from the `anny` wheel on PyPI, set `MPFB` to its `data/mpfb2` folder). Poses, hand anatomy (palms, finger curl, thumb), walking from gait curves.

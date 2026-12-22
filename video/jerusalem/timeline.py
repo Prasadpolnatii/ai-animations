@@ -45,8 +45,8 @@ for s in sc:
     a, z = s['s'] / FPS, s['e'] / FPS
     if s['id'] in T:
         h, lab, src = T[s['id']]; x = a + (s['v'][1][0] - .1 if s['id'] == '01_dawn' else .5); y = min(z - .35, x + 6.2); big = s['id'] in ('01_dawn', '31_gone')
-        add(1, x, y, 'Place', r'{\fad(500,400)\move(110,122,96,122,0,900)' + (r'\fs104' if big else '') + '}' + h)
-        add(1, x + .2, y, 'Src', r'{\fad(500,400)\pos(100,' + ('232' if big else '200') + r')\1c' + COL[lab] + '}' + lab + r'{\1c&HFFFFFF&}   ' + src)
+        add(1, x, y, 'Place', r'{\fad(500,400)\move(110,172,96,172,0,900)' + (r'\fs104' if big else '') + '}' + h)
+        add(1, x + .2, y, 'Src', r'{\fad(500,400)\pos(100,' + ('286' if big else '252') + r')\1c' + COL[lab] + '}' + lab + r'{\1c&HFFFFFF&}   ' + src)
     for (va, vz), ws in zip(s['v'], s['words']):
         grp, cur = [], []
         for i, (w, t) in enumerate(ws):
@@ -67,7 +67,7 @@ YCbCr Matrix: TV.709
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Place,Playfair Display,70,&H00FFFFFF,&H00FFFFFF,&H64000000,&H78000000,-1,0,0,0,100,100,0,0,1,2,3,7,96,96,96,1
 Style: Src,Barlow Condensed SemiBold,36,&H00FFFFFF,&H00FFFFFF,&H64000000,&H78000000,0,0,0,0,100,100,1.5,0,1,2,2,7,100,96,96,1
-Style: Cap,Inter SemiBold,46,&H00FFFFFF,&H00FFFFFF,&H50000000,&H78000000,0,0,0,0,100,100,0,0,1,3,2,2,160,160,64,1
+Style: Cap,Inter SemiBold,44,&H00FFFFFF,&H00FFFFFF,&H50000000,&H78000000,0,0,0,0,100,100,0,0,1,3,2,2,160,160,42,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
