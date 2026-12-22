@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds and renders the picture (about 15 minutes on 4 cores), then runs mix.sh.
+# Builds and renders the picture (about 12 minutes on 4 cores), then runs mix.sh.
 # Usage: ./render.sh [width height samples]
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p build out
