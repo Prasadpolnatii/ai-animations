@@ -42,6 +42,6 @@ if (mode === 'stills') {
     } await br.close()
   }))
   writeFileSync(`${root}/out/parts.txt`, parts.sort().map((p) => `file '${p}'`).join('\n'))
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', `${root}/out/parts.txt`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', `${root}/out/video.mp4`], { stdio: 'inherit' }); console.log('done', ((Date.now() - t0) / 60000).toFixed(1), 'min')
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', `${root}/out/parts.txt`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', `${root}/out/video.mp4`], { stdio: 'inherit' }); console.log('done', ((Date.now() - t0) / 60000).toFixed(1), 'min')
 }
 server.close()
