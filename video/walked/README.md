@@ -98,5 +98,5 @@ Map moves (`m.k`) include plunge, slide, arc, chase, tilt, bank, plate, skim and
 ## Known limits
 
 - Borders are approximate for about AD 30. Buildings and people are an artistic reconstruction.
-- `regions.py` rebuilds need the raw satellite mosaics from `fetch_s2.py` (about 100 MB, not included). With `--regions` it rebuilds only the borders, using the images already in `geo/`.
+- `regions.py` rebuilds need the raw satellite mosaics from `fetch_s2.py` (about 100 MB, in the separate add-on zip `where-jesus-walked-satellite-raw.zip`). With `--regions` it rebuilds only the borders, using the images already in `geo/`.
 - `inputs/source/` is first-edition code. Only `models.py`, `art.py`, `geometry.py` and `places.py` are used, as a library.
