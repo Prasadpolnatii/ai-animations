@@ -21,7 +21,7 @@ Y, Xx, Zz = (0, 1, 0), (1, 0, 0), (0, 0, 1)
 KNEEL = dict(thighL=(.16, -1, .22), thighR=(-.16, -1, .22), shinL=(.03, -.10, -1), shinR=(-.03, -.10, -1)); KT = {'foot.L': [(Xx, 62)], 'foot.R': [(Xx, 62)]}
 WALKERS = [
  (P_(11, hairlen=.17, beard=1, beardlen=.035, hair=(.022, .012, .007)), dict(m='him')),
- (P_(23, 0, .85, .15, r=.5, hairlen=.09, body=.003, tone=(.345, .232, .168)), dict(m='veil')),
+ (P_(23, 0, .85, .15, r=.5, hairlen=.09, body=.003, tone=(.345, .232, .168)), dict(m='veil', vw=.90, vl=.80, vh=.8)), # short enough not to catch on the swinging hand
  (P_(37, 1, .30, .70, old=.7, grey=.75, hairlen=.06, body=.003, beard=1, beardlen=.055, weight=.1), dict(m='cloth', o='him')) if 0 else (P_(37, 1, .30, .70, grey=.75, hairlen=.06, body=.003, beard=1, beardlen=.055, weight=.1), dict(m='cloth')),
  (P_(41, 1, 1, 0, hairlen=.05, body=.010, curl=.004, clump=12, beard=.7, beardlen=.012, muscle=.3), dict(m=None)),
  (P_(59, 0, .55, .45, r=.2, hairlen=.09, body=.003, weight=.3), dict(m='veil', arms=dict(upperarmL=(.30, -1, .10), forearmL=(-.55, -.1, 1)), palm=dict(L=(-.5, 0, -1), R=(1, 0, -.25)))),
@@ -45,7 +45,7 @@ def dress(me, look, M, g, X, first, outs, walk_):
     h = .021 if walk_ else .0165; c = tunic(me, length=look.get('tl', 1.27 if look.get('long') else 1.22), half=look.get('half', .39), sleeve=look.get('sl', .60), arm=look.get('arm', .27), h=h); fr = list(range(38, len(X))); r = weld(c, drape(c, BT, X, fr, sub=12 if walk_ else 16)); fw = welded_faces(c); tt = np.concatenate([fw[:, [0, 1, 2]], fw[:, [0, 2, 3]]]); col = np.concatenate([X[fr], r], 1); ct = np.concatenate([BT, tt + X.shape[1]]); m = look['m']; q = s = None; head = m in ('veil', 'cloth'); hq = h + .003
     if m == 'him': q = himation(me, h=hq); s0 = 0
     elif m == 'cloak': s0 = first - 38; q = cloak(me, me_at(me, M, g, first), h=hq)
-    elif m == 'veil': q = veil(me, h=hq); s0 = 0
+    elif m == 'veil': q = veil(me, h=hq * look.get('vh', 1), width=look.get('vw', 1.05), length=look.get('vl', 1.15)); s0 = 0
     elif m == 'cloth': q = veil(me, h=hq * .8, width=.86, length=.74); s0 = 0
     if q is not None:
         if walk_ or m != 'cloak': pass

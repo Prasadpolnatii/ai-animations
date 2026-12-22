@@ -20,7 +20,7 @@ class Actor:
     """everything that does not depend on the pose: skin patches, eyes and strands in the rest pose, with their skin weights"""
     def __init__(s, spec, seed=1, lod=1.):
         s.p = p = Person(spec); s.m = m = Marks(p); s.spec = spec; rng = np.random.default_rng(seed); hc = np.array(spec.get('hair', (.030, .017, .010))); s.hc = hc
-        f, uv = F[BODY], VT[FT[BODY]]; w = W; show = np.zeros(len(p.v), bool); keep = [i for i, b in enumerate(BONES) if b in ('head', 'jaw', 'neck01', 'neck02', 'neck03', 'spine01', 'spine02', 'shoulder01.L', 'shoulder01.R', 'lowerarm01.L', 'lowerarm01.R', 'lowerarm02.L', 'lowerarm02.R', 'upperarm02.L', 'upperarm02.R', 'foot.L', 'foot.R', 'lowerleg01.L', 'lowerleg01.R', 'lowerleg02.L', 'lowerleg02.R') or 'finger' in b or 'metac' in b or 'wrist' in b or 'toe' in b or 'clavicle' in b] + HEADB
+        f, uv = F[BODY], VT[FT[BODY]]; w = W; show = np.zeros(len(p.v), bool); keep = [i for i, b in enumerate(BONES) if b in ('head', 'jaw', 'neck01', 'neck02', 'neck03', 'spine01', 'spine02', 'shoulder01.L', 'shoulder01.R', 'lowerarm01.L', 'lowerarm01.R', 'lowerarm02.L', 'lowerarm02.R', 'upperarm02.L', 'upperarm02.R', 'foot.L', 'foot.R', 'lowerleg01.L', 'lowerleg01.R', 'lowerleg02.L', 'lowerleg02.R') or 'finger' in b or 'metac' in b or 'wrist' in b or 'toe' in b or 'clavicle' in b or (spec['age'].get('child', 0) > .5 and 'upperleg02' in b)] + HEADB
         show = w[:, sorted(set(keep))].sum(1) > .5; f1 = show[f].all(1); hd = (w[:, HEADB].sum(1) > .3); fine = hd[f].any(1) | np.array([any(k in b for k in ('finger', 'toe', 'metac', 'wrist', 'foot')) for b in BONES])[w[f].sum(1).argmax(1)]; s.patch = []
         levels = [(f1 & fine, 2 if lod >= 1 else 1), (f1 & ~fine, 1)]
         for sel, L in levels:
