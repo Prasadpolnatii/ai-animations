@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:B;src:url(barlow-condensed-latin-900-normal.woff2)}body{margin:0;background:#000;font-family:B}</style><i>x</i>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+// 1 unit = 1 km, x east, z south, y up. Origin 35.35 E, 32.25 N
+const q = new URLSearchParams(location.search), num = (k, d) => +(q.get(k) ?? d), W = num('w', 3840), H = W * 9 / 16, B = [34, 36.5, 31.1, 33.75];
+const X = (l) => (l - 35.35) * 94.18, Z = (l) => (32.25 - l) * 111.17, EX = 1 / 1000 * num('ex', 3.2);
+await document.fonts.load('100px B');
+const load = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = u; });
+const [tex, dem] = await Promise.all([load('tex.jpg'), load('dem.png')]);
+const c = document.createElement('canvas'); c.width = dem.width; c.height = dem.height; const cx = c.getContext('2d', {willReadFrequently: true}); cx.drawImage(dem, 0, 0); const px = cx.getImageData(0, 0, c.width, c.height).data;
+const at = (i, j) => { const k = 4 * (Math.min(c.height - 1, j) * c.width + Math.min(c.width - 1, i)); return px[k + 1] * 256 + px[k + 2] - 500; };
+const h = (u, v) => { const x = Math.max(0, u * c.width - .5), y = Math.max(0, v * c.height - .5), i = x | 0, j = y | 0, a = x - i, b = y - j; return ((at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b) * EX; };
+const r = new T.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true}); r.setSize(W, H); document.body.append(r.domElement);
+const s = new T.Scene(); s.fog = new T.Fog('#ffb765', num('near', 170), num('far', 330));   // sky is transparent, the page draws it
+const far = (x, col) => { const m = new T.Mesh(new T.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({color: col})); m.position.set(x, -4, 0); s.add(m); }; far(X(B[0]) - 700, '#0a3a66'); far(X(B[0]) + 700, '#a9713a');
+const w = X(B[1]) - X(B[0]), d = Z(B[2]) - Z(B[3]), g = new T.PlaneGeometry(w, d, 700, 860); g.rotateX(-Math.PI / 2); g.translate((X(B[0]) + X(B[1])) / 2, 0, (Z(B[2]) + Z(B[3])) / 2);
+const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) p.setY(i, h(uv.getX(i), 1 - uv.getY(i)));
+const t = new T.Texture(tex); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 16; t.needsUpdate = true; s.add(new T.Mesh(g, new T.MeshBasicMaterial({map: t})));
+// raised lettering: the same word stacked from the ground up, side colour below, face on top
+for (const [str, lon, lat, size, face, side] of JSON.parse(q.get('names') || '[["JUDEA",34.98,31.78,15,"#ffe27a","#8a4b00"]]')) {
+	const mk = (col, line) => { const k = document.createElement('canvas'); k.width = 2048; k.height = 512; const a = k.getContext('2d'); a.font = '400px B'; a.textAlign = 'center'; a.textBaseline = 'middle'; a.letterSpacing = '46px'; a.fillStyle = col; a.fillText(str, 1047, 262); if (line) { a.strokeStyle = '#fffbe0'; a.lineWidth = 7; a.strokeText(str, 1047, 262); } const o = new T.CanvasTexture(k); o.colorSpace = T.SRGBColorSpace; o.anisotropy = 16; return o; };
+	const G = new T.PlaneGeometry(size * 4, size), lo = mk(side), hi = mk(face, 1), sd = mk('#000'), y0 = h((lon - B[0]) / (B[1] - B[0]), (B[3] - lat) / (B[3] - B[2])) + 1.2, N = 44; G.rotateX(-Math.PI / 2);
+	const put = (m, y, o, dx = 0, dz = 0) => { const e = new T.Mesh(G, new T.MeshBasicMaterial({map: m, transparent: true, opacity: o, alphaTest: o < 1 ? 0 : .5, depthTest: false, fog: false})); e.position.set(X(lon) + dx, y, Z(lat) + dz); e.renderOrder = put.n = (put.n || 0) + 1; s.add(e); };
+	for (let i = 0; i < 10; i++) put(sd, y0, .07, 1 + i * .22, .5 + i * .16);
+	for (let i = 0; i <= N; i++) put(i === N ? hi : lo, y0 + size * .26 * i / N, 1);
+}
+const cam = new T.PerspectiveCamera(num('fov', 34), 16 / 9, 1, 900), D = num('dist', 150), el = num('el', 24) * Math.PI / 180, az = num('az', -8) * Math.PI / 180, tx = num('x', 0), tz = num('z', 20);
+cam.position.set(tx + Math.sin(az) * Math.cos(el) * D, Math.sin(el) * D, tz + Math.cos(az) * Math.cos(el) * D); cam.lookAt(tx, 0, tz); r.render(s, cam); window.done = 1;
+</script>
