@@ -24,4 +24,4 @@ else
   mkdir -p build; g++ -std=c++20 -O2 src/sound.cpp -o build/sound && ./build/sound "$AUDIO"
   echo "ElevenLabs files missing in audio/: C++ stand-in score"
 fi
-[ "${1:-}" = audio ] || ffmpeg -v error -y -i out/video.mp4 -i "$AUDIO" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart infyseadrill-surreal.mp4
+[ "${1:-}" = audio ] || ffmpeg -v error -y -i out/video.mp4 -i "$AUDIO" -map 0:v -map 1:a -c:v libx264 -preset medium -crf 23 -maxrate 24M -bufsize 48M -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart infyseadrill-surreal.mp4
