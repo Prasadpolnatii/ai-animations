@@ -13,3 +13,17 @@ instagram-widget/start.js
 instagram-widget/kept/
 instagram-widget/.new
 instagram-widget/.rounds.json
+youtube-sunrise/*.svg
+youtube-sunrise/index.html
+youtube-sunrise/preview.json
+youtube-sunrise/start.js
+youtube-sunrise/kept/
+youtube-sunrise/.new
+youtube-sunrise/.rounds.json
+instagram-moonrise/*.svg
+instagram-moonrise/index.html
+instagram-moonrise/preview.json
+instagram-moonrise/start.js
+instagram-moonrise/kept/
+instagram-moonrise/.new
+instagram-moonrise/.rounds.json
