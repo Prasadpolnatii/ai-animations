@@ -62,5 +62,4 @@ If you could stand in ONE place in this city for five minutes, where would you g
 
 ## Upload settings
 - Altered or synthetic content: **Yes**.
-- If the Google Flow close-ups go in, add to "Made with": "four close-ups were made with Google Flow".
 - Check the chapter times against the final MP4.
