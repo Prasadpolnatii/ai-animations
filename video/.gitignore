@@ -10,4 +10,4 @@ out
 .ace_tmp
 .cache
 __pycache__/
-renders/jerusalem-opening-preview.mp4
+renders/jerusalem-*-preview.mp4
