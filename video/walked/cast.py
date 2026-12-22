@@ -307,12 +307,20 @@ def portico():
     for k in range(-5, 6): [A.col(k * 1.15, y, .55, 2.75, .17) for y in (-1.2, 1.1)]
     m.box(0, 0, .42, 13.5, 3.6, .13, m.ivory); [m.box(0, y, 3.3, 13.2, .5, .22, m.ivory) for y in (-1.2, 1.1)]; [m.box(k * 1.15, 0, 3.5, .16, 3.0, .16, m.wood) for k in range(-5, 6)]; m.box(0, 1.95, .5, 13.5, .3, 3.1, m.tint(m.stone, 1.0))
     JESUS(0, .1, 0, 1.0, .55, pose='open'); crowd(ring_pts(12, 1.2, -28, 208, .72, 0, .12), .95, (0, .1), z=.55); crowd([(-3.2, .2), (3.0, -.1), (4.0, .4), (-4.2, 0)], .95, z=.55)
+def wrap(x, y, a, z=FLOOR):   # strips of burial linen wound round the figure
+    def bands():
+        for k in range(8):
+            h = .09 + .088 * k; t = .035 * (-1) ** k; n = 20; q = []
+            for i in range(n + 1):
+                z = h + t * cos(i * tau / n); r = np.interp(z, [0, .10, .25, .45, .60, .70, .78], [.172, .158, .140, .122, .120, .127, .122]) * 1.075; q.append((r * cos(i * tau / n), .82 * r * sin(i * tau / n) + .02 * z, z))
+            for i in range(n): m.beam(q[i], q[i + 1], .012, .046, (.66, .55, .40, .30))
+    group(bands, (x, y, z), a * pi / 180, .98)
 @scene
 def lazarus():
     for i in range(13): a = i * pi / 12; m.ball(1.75 * cos(a), .95, .46 + 1.75 * sin(a), .72, 1.6, .62, m.tint(m.stone, U(.6, .8)), 8)
     for i in range(9): a = i * pi / 8; m.ball(1.55 * cos(a), 2.3, .46 + 1.55 * sin(a), .7, .8, .6, m.tint(m.stone, .6), 8)
     m.ball(0, 3.0, 1.0, 1.6, .5, 1.6, m.tint(m.stone, .55), 9); A.arch(0, -.35, 1.45, .74, .26, .35, m.ivory, 13); [m.box(s * .87, -.35, .45, .27, .36, 1.02, m.ivory) for s in (-1, 1)]; m.box(0, 1.8, .45, 2.2, .7, .35, m.stone)
-    P(0, .75, 0, .98, robe='linen', mantle='sand', veil='linen', beard=False, pose='pray'); JESUS(.1, -2.1, 180, 1.0, pose='reach'); P(-.85, -2.0, 160, .92, robe='plum', veil='plum', beard=False, pose='face'); P(-1.25, -1.55, 140, .92, robe='indigo', veil='indigo', beard=False, pose='up'); crowd([(1.2, -1.9), (1.7, -1.4), (1.1, -2.6), (-1.7, -2.5), (2.2, -2.2), (-.4, -3.0)], .92, (0, .3)); scatter(80, 160)
+    P(.58, -1.0, 42, .98, robe='linen', veil='linen', pose='open', hair='char'); wrap(.58, -1.0, 42); JESUS(.1, -2.1, 180, 1.0, pose='reach'); P(-.85, -2.0, 160, .92, robe='plum', veil='plum', beard=False, pose='face'); P(-1.25, -1.55, 140, .92, robe='indigo', veil='indigo', beard=False, pose='up'); crowd([(1.2, -1.9), (1.7, -1.4), (1.1, -2.6), (-1.7, -2.5), (2.2, -2.2), (-.4, -3.0)], .92, (0, .3)); scatter(80, 160)
     group(lambda: m.cyl(0, 0, 0, .78, .2, m.tint(m.stone, .9), 24), (-1.45, -.62, 1.15), 0, 1, pi / 2)
     bd_grove(5, -8.5, (1.8, 2.6)); [big_house(x, -8.2, 1.7, .3) for x in (-4, -1.5, 1.6, 4.2)]
 @scene
