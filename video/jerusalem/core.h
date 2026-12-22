@@ -42,9 +42,11 @@ struct Dem { float x0 = 0, y0 = 0, d = 1; int w = 0, h = 0; vector<float> a;
 	float at(float x, float y) const { float u = (x - x0) / d + w * .5f - .5f, v = (y - y0) / d + h * .5f - .5f; int i = (int)std::floor(u), j = (int)std::floor(v); u -= i; v -= j;
 		auto c = [](float p0, float p1, float p2, float p3, float t) { return p1 + .5f * t * (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0))); }; float r[4]; for (int k = -1; k < 3; k++) r[k + 1] = c(px(i - 1, j + k), px(i, j + k), px(i + 1, j + k), px(i + 2, j + k), u); return c(r[0], r[1], r[2], r[3], v); } };
 
-enum Mat : uint16_t { ASHLAR, PLASTER, ROOF, EARTH, PAVING, GOLD, MARBLE, WOOD, LEAF, CLOTH, SKIN, DARK, TILE, WATER, BARK, BRONZE, SMOKE, BLOCK };
+enum Mat : uint16_t { ASHLAR, PLASTER, ROOF, EARTH, PAVING, GOLD, MARBLE, WOOD, LEAF, CLOTH, SKIN, DARK, TILE, WATER, BARK, BRONZE, SMOKE, BLOCK, FLESH, EYE, HAIR, LEATHER };
+struct V4 { float x, y, z, r; };
 struct Tri { uint32_t a, b, c; };
 struct Mesh { vector<V> p, n; vector<Tri> t; vector<uint16_t> m; vector<V> c;   // c: base colour per triangle
+	vector<V> vc, hc; vector<V4> hp; vector<uint32_t> hi; // people: colour per vertex; hair strands as points (with radius), segment starts and colours
 	uint32_t add(V q, V k) { p.push_back(q); n.push_back(k); return uint32_t(p.size() - 1); }
 	void tri(uint32_t a, uint32_t b, uint32_t d, Mat k, V col) { t.push_back({a, b, d}); m.push_back(k); c.push_back(col); }
 	void quad(V a, V b, V d, V e, Mat k, V col) { V q = norm(cross(b - a, d - a)); uint32_t i = add(a, q); add(b, q); add(d, q); add(e, q); tri(i, i + 1, i + 2, k, col); tri(i, i + 2, i + 3, k, col); }
@@ -60,3 +62,8 @@ inline void lathe(Mesh &M, const Fr &f, float u, float v, const vector<std::pair
 	int K = (int)pr.size(); uint32_t b = (uint32_t)M.p.size();
 	for (int i = 0; i < K; i++) for (int j = 0; j <= N; j++) { float t = 2 * PI * j / N, r = pr[i].first * (1 + fold * std::sin(7 * t + ph) * (1 - float(i) / K)); int i0 = max(0, i - 1), i1 = min(K - 1, i + 1); float dr = pr[i1].first - pr[i0].first, dz = pr[i1].second - pr[i0].second; V q = f(u + r * std::cos(t), v + r * ey * std::sin(t), pr[i].second), e = f(u + std::cos(t) * dz, v + std::sin(t) * dz, -dr) - f(u, v, 0); M.add(q, norm(e)); }
 	for (int i = 0; i + 1 < K; i++) for (int j = 0; j < N; j++) { uint32_t a = b + i * (N + 1) + j, c = a + N + 1; M.tri(a, a + 1, c + 1, k, col); M.tri(a, c + 1, c, k, col); } }
+// a person built by cast/figure.py: float16 normals and colours to keep the files small
+#include <immintrin.h>
+inline Mesh loadPerson(const std::string &fn) { Mesh M; FILE *f = fopen(fn.c_str(), "rb"); if (!f) { perror(fn.c_str()); exit(1); } uint32_t h[6]; auto rd = [&](void *p, size_t n) { if (fread(p, 1, n, f) != n) { fprintf(stderr, "short file %s\n", fn.c_str()); exit(1); } }; rd(h, 24); auto half = [&](vector<V> &o, size_t n) { vector<uint16_t> q(n * 3); rd(q.data(), n * 6); o.resize(n); for (size_t i = 0; i < n; i++) o[i] = {_cvtsh_ss(q[i * 3]), _cvtsh_ss(q[i * 3 + 1]), _cvtsh_ss(q[i * 3 + 2])}; };
+	M.p.resize(h[1]); rd(M.p.data(), h[1] * sizeof(V)); half(M.n, h[1]); half(M.vc, h[1]); M.t.resize(h[2]); rd(M.t.data(), h[2] * sizeof(Tri)); M.m.resize(h[2]); rd(M.m.data(), h[2] * 2); half(M.c, h[2]); const uint32_t S = h[3], K = h[4]; M.hp.resize(size_t(S) * K); rd(M.hp.data(), M.hp.size() * 16); vector<V> sc; half(sc, S); fclose(f);
+	for (uint32_t s = 0; s < S; s++) for (uint32_t k = 0; k + 1 < K; k++) { M.hi.push_back(s * K + k); M.hc.push_back(sc[s]); } return M; }
