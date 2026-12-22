@@ -357,6 +357,15 @@
   "role_forced": "bed",
   "src": "public/sfx/elevenlabs/plaza-angry-crowd.mp3"
  },
+ "pool-water-lapping": {
+  "dur_ms": 15000,
+  "gain_db": 14.0,
+  "lufs": -20.0,
+  "lufs_in": -34.0,
+  "peak_ms": 5314,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/pool-water-lapping.mp3"
+ },
  "radar-sweep": {
   "dur_ms": 3000,
   "gain_db": -3.9,
@@ -468,6 +477,15 @@
   "role": "bed",
   "src": "public/sfx/elevenlabs/storm-wind-sea-loop.mp3"
  },
+ "street-market-crowd": {
+  "dur_ms": 30000,
+  "gain_db": 14.9,
+  "lufs": -20.0,
+  "lufs_in": -34.9,
+  "peak_ms": 29689,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/street-market-crowd.mp3"
+ },
  "swoosh-flyby": {
   "dur_ms": 1480,
   "gain_db": 3.4,
@@ -476,6 +494,24 @@
   "peak_ms": 603,
   "role": "whoosh",
   "src": "public/sfx/elevenlabs/swoosh-flyby.mp3"
+ },
+ "table-coins-crash": {
+  "dur_ms": 6000,
+  "gain_db": -6.9,
+  "lufs": -20.0,
+  "lufs_in": -13.1,
+  "peak_ms": 518,
+  "role": "hit",
+  "src": "public/sfx/elevenlabs/table-coins-crash.mp3"
+ },
+ "temple-doves-ambience": {
+  "dur_ms": 20000,
+  "gain_db": 9.2,
+  "lufs": -20.0,
+  "lufs_in": -29.2,
+  "peak_ms": 5745,
+  "role": "bed",
+  "src": "public/sfx/elevenlabs/temple-doves-ambience.mp3"
  },
  "temple-fire": {
   "dur_ms": 4000,

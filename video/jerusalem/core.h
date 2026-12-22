@@ -31,7 +31,10 @@ inline uint32_t hashi(int x, int y, int z) { uint32_t h = uint32_t(x) * 37476139
 inline float h3(int x, int y, int z) { return (hashi(x, y, z) & 0xffffff) / 16777216.f; }
 inline float noise(V p) { int x = (int)std::floor(p.x), y = (int)std::floor(p.y), z = (int)std::floor(p.z); float a = p.x - x, b = p.y - y, c = p.z - z; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); c = c * c * (3 - 2 * c);
 	auto L = [&](int k) { return mixf(mixf(h3(x, y, z + k), h3(x + 1, y, z + k), a), mixf(h3(x, y + 1, z + k), h3(x + 1, y + 1, z + k), a), b); }; return mixf(L(0), L(1), c); }
-inline float fbm(V p, int o = 4) { float s = 0, a = .5f; for (int i = 0; i < o; i++) { s += a * noise(p); p = p * 2.03f + V{17.1f, 9.2f, 3.7f}; a *= .5f; } return s / (1 - std::pow(.5f, (float)o)); }
+inline V gnoise(V p) { // analytic gradient of noise()
+	int x = (int)std::floor(p.x), y = (int)std::floor(p.y), z = (int)std::floor(p.z); float a = p.x - x, b = p.y - y, c = p.z - z, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b), w = c * c * (3 - 2 * c), du = 6 * a * (1 - a), dv = 6 * b * (1 - b), dw = 6 * c * (1 - c); float h[8]; for (int i = 0; i < 8; i++) h[i] = h3(x + (i & 1), y + (i >> 1 & 1), z + (i >> 2)); float x00 = mixf(h[0], h[1], u), x10 = mixf(h[2], h[3], u), x01 = mixf(h[4], h[5], u), x11 = mixf(h[6], h[7], u), y0 = mixf(x00, x10, v), y1 = mixf(x01, x11, v);
+	return {du * mixf(mixf(h[1] - h[0], h[3] - h[2], v), mixf(h[5] - h[4], h[7] - h[6], v), w), dv * mixf(x10 - x00, x11 - x01, w), dw * (y1 - y0)}; }
+inline float fbm(V p, int o = 4) { static const float nr[9] = {1, 2.f, 1.3333334f, 1.1428572f, 1.0666667f, 1.0322581f, 1.0158731f, 1.0078741f, 1.0039216f}; float s = 0, a = .5f; for (int i = 0; i < o; i++) { s += a * noise(p); p = p * 2.03f + V{17.1f, 9.2f, 3.7f}; a *= .5f; } return s * nr[o]; }
 
 struct Dem { float x0 = 0, y0 = 0, d = 1; int w = 0, h = 0; vector<float> a;
 	void load(const std::string &f) { FILE *p = fopen(f.c_str(), "rb"); if (!p) { perror(f.c_str()); exit(1); } float q[5]; if (fread(q, 4, 5, p) != 5) exit(1); x0 = q[0]; y0 = q[1]; w = (int)q[2]; h = (int)q[3]; d = q[4]; a.resize(size_t(w) * h); if (fread(a.data(), 4, a.size(), p) != a.size()) exit(1); fclose(p); }

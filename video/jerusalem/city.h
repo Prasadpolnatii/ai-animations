@@ -3,7 +3,7 @@
 #pragma once
 #include "core.h"
 struct Inst { int proto; float m[12]; V tint; };
-struct World { Mesh city, mount, town, land, farland; vector<Mesh> proto; vector<Inst> inst; Dem near_, far_; Fr T; vector<V> wall; float cub = .525f; };
+struct World { Mesh city, mount, town, land, farland, ruin; vector<Mesh> proto; vector<Inst> inst; Dem near_, far_; Fr T; vector<V> wall; float cub = .525f; };
 inline V LL(float lon, float lat) { return {(lon - 35.2354f) * 94180.f, (lat - 31.7780f) * 111170.f, 0}; }
 inline float rawH(const World &w, float x, float y) { float X = (35.2354f - 35.35f) * 94.18f + x * .001f, Y = (31.7780f - 32.25f) * 111.17f + y * .001f; float n = w.near_.at(X, Y) - 740, r = std::hypot(x, y); return r < 7000 ? n : mixf(n, w.far_.at(X, Y) - 740, sstep(7000, 8200, r)); }
 inline bool inPolyF(const vector<V> &p, float x, float y) { bool in = false; for (size_t i = 0, j = p.size() - 1; i < p.size(); j = i++) if ((p[i].y > y) != (p[j].y > y) && x < (p[j].x - p[i].x) * (y - p[i].y) / (p[j].y - p[i].y) + p[i].x) in = !in; return in; }
