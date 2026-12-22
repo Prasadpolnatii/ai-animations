@@ -12,7 +12,7 @@ const bed = (n: string, at: number, db = -18, x: Partial<Cue> = {}) => cues.push
 const whoosh = (n: string, at: number, db = -13, cap = 1200) => cues.push({n, at, role: 'whoosh', db, cap});
 bed('high-wind', 0, -18); whoosh('dive-whoosh', 1000, -13); whoosh('light-trace', b(0) - 1300, -12, 1000);
 bed('night-crickets', a(1), -18); whoosh('dive-whoosh', a(1) + 0.40 * (b(1) - a(1)), -13);
-bed('storm-wind-sea-loop', a(2), -18); cues.push({n: 'thunder-crack', at: a(2) + 260, role: 'whoosh', db: -14, cap: 1500});
+bed('storm-wind-sea-loop', a(2), -19); cues.push({n: 'thunder-crack', at: a(2) + 170, role: 'whoosh', db: -14, cap: 1300});
 bed('garden-dawn-birds', a(3), -19); whoosh('whoosh-airy', a(3) + 0.45 * (b(3) - a(3)), -14, 1600);
 bed('garden-dawn-birds', a(4), -19); whoosh('bank-swoosh', a(4) + 350, -14, 900);
 bed('court-crowd-murmur', a(5), -20); cues.push({n: 'bread-break', at: word(5, 'broke') + 420, role: 'hit', db: -10});

@@ -50,3 +50,34 @@ If you could stand in ONE of these places for five minutes, which would it be? �
 
 ## Shorts hook (a vertical teaser that links to the film)
 "I gave an AI four Gospels and one map. Watch what it built."
+
+# The vertical Short: `renders/walked-short.mp4` (1080x1920, 31 s)
+
+**YouTube Shorts title:** I Gave an AI 4 Gospels and 1 Map 🤯 #Jesus #Shorts
+
+**YouTube Shorts description:**
+```
+47 scenes from the life of Jesus on one 3D map. The full film is on our channel @calledtoserve ▶️
+
+📖 Luke 2 · Mark 4 · Luke 9 · John 11 · Luke 22 · John 19-20
+3D world made with AI-written code (Claude), AI narration, sound effects and music.
+Map imagery: Sentinel-2 cloudless 2016 by EOX IT Services GmbH, https://s2maps.eu (contains modified Copernicus Sentinel data 2016), CC BY 4.0, colour-graded. Also NASA Blue Marble, SRTM elevation, Natural Earth.
+
+#Jesus #Bible #Shorts
+```
+In YouTube Studio, set **Related video** on the Short to the full film.
+
+**Instagram caption:**
+```
+I gave an AI four Gospels and one map. Watch what it built. 🤯
+
+Bethlehem. The Sea of Galilee. Golgotha. The empty tomb.
+47 scenes from the life of Jesus, on one 3D map.
+
+Which place would you visit first? 👇
+🎬 Full film on our YouTube: Where Jesus Walked
+
+Map imagery: Sentinel-2 cloudless 2016 by EOX (s2maps.eu), modified Copernicus Sentinel data 2016, CC BY 4.0. Made with AI tools.
+
+#Jesus #Bible #WhereJesusWalked #ChristianReels #BibleStories #HolyLand #Gospel #Faith
+```
