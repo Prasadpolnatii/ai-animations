@@ -22,11 +22,11 @@ constexpr float SHUTTER = .5f / FPS, GROUND = 1196;
 /// Beats in seconds. render.sh repeats them.
 namespace at {
 constexpr float jump = .08f, land = .92f, n = 1.04f, f = 1.27f, o = 1.46f, s1 = 1.62f, y = 1.78f, s2 = 1.96f,  // Infosys springs up
-                squeeze = 4.55f, join = 5.10f,                                       // the y slams home: Infosys -> Infy
-                circuit = 5.31f, unplug = 6.15f, flick = 6.37f,
-                S = 6.77f, e = 6.93f, a = 7.07f, fill = 7.17f, fish = 7.60f,          // Sea: ocean rises, letters fill with water
-                deck = 8.27f, d = 8.41f, r = 8.55f, i = 8.79f, l1 = 8.93f, l2 = 9.07f, // drill: letters become an offshore rig
-                derrick = 9.15f, spin = 9.60f, strike = 10.70f, pop = 10.98f, fold = 11.07f, star = 11.80f, rest = 12.95f, end = 13.85f;
+                squeeze = 3.05f, join = 3.60f,                                       // the y slams home: Infosys -> Infy
+                circuit = 3.81f, unplug = 4.65f, flick = 4.87f,
+                S = 5.27f, e = 5.43f, a = 5.57f, fill = 5.67f, fish = 6.10f,          // Sea: ocean rises, letters fill with water
+                deck = 6.77f, d = 6.91f, r = 7.05f, i = 7.29f, l1 = 7.43f, l2 = 7.57f, // drill: letters become an offshore rig
+                derrick = 7.65f, spin = 8.10f, strike = 9.20f, pop = 9.48f, fold = 9.57f, star = 10.30f, rest = 11.45f, end = 12.35f;
 }
 
 struct P { float x, y; };
