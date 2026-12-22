@@ -1,8 +1,9 @@
 # InfySeadrill, elastic cut
 
-A 10.2 s logo animation (1080p60) drawn by a small C++20 vector animator. Flat shapes on white, in the logo's own colours.
+A 13.9 s logo animation (1080p60) drawn by a small C++20 vector animator. Flat shapes on white, in the logo's own colours.
 
-- **Infy** (technology): strokes spring into place, then light up as a circuit with data pulses.
+- **Infosys to Infy**: the full name springs up and holds, then the "y" slams left and squeezes it to "Infy".
+- **Infy** (technology): the letters light up as a circuit with data pulses.
 - **Sea** (ocean): a drop splashes, the ocean rises and the letters fill with water.
 - **drill** (rig): the letters stand on an offshore platform, the derrick builds on "ill", and the drill strikes gold that becomes the star.
 

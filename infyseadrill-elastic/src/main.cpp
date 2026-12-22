@@ -19,13 +19,14 @@ constexpr float PI = 3.14159265f;
 constexpr int FPS = 60, SUB = 8;
 constexpr float SHUTTER = .5f / FPS, GROUND = 1196;
 
-/// Beats in seconds. mix.sh repeats them.
+/// Beats in seconds. render.sh repeats them.
 namespace at {
-constexpr float jump = .08f, land = .92f, n = 1.04f, f = 1.27f, y = 1.46f,            // Infy: strokes, then a live circuit
-                circuit = 1.66f, unplug = 2.50f, flick = 2.72f,
-                S = 3.12f, e = 3.28f, a = 3.42f, fill = 3.52f, fish = 3.95f,          // Sea: ocean rises, letters fill with water
-                deck = 4.62f, d = 4.76f, r = 4.90f, i = 5.14f, l1 = 5.28f, l2 = 5.42f, // drill: letters become an offshore rig
-                derrick = 5.50f, spin = 5.95f, strike = 7.05f, pop = 7.33f, fold = 7.42f, star = 8.15f, rest = 9.3f, end = 10.2f;
+constexpr float jump = .08f, land = .92f, n = 1.04f, f = 1.27f, o = 1.46f, s1 = 1.62f, y = 1.78f, s2 = 1.96f,  // Infosys springs up
+                squeeze = 4.55f, join = 5.10f,                                       // the y slams home: Infosys -> Infy
+                circuit = 5.31f, unplug = 6.15f, flick = 6.37f,
+                S = 6.77f, e = 6.93f, a = 7.07f, fill = 7.17f, fish = 7.60f,          // Sea: ocean rises, letters fill with water
+                deck = 8.27f, d = 8.41f, r = 8.55f, i = 8.79f, l1 = 8.93f, l2 = 9.07f, // drill: letters become an offshore rig
+                derrick = 9.15f, spin = 9.60f, strike = 10.70f, pop = 10.98f, fold = 11.07f, star = 11.80f, rest = 12.95f, end = 13.85f;
 }
 
 struct P { float x, y; };
@@ -99,7 +100,8 @@ static void stroke(Shape& s, const Poly& p, float w) {
   for (size_t i = 1; i < p.size(); i++) {
     float dx = p[i].x - p[i - 1].x, dy = p[i].y - p[i - 1].y, l = std::hypot(dx, dy); if (l < .01f) continue; float nx = -dy / l * w / 2, ny = dx / l * w / 2;
     s.push_back(wound({{p[i - 1].x + nx, p[i - 1].y + ny}, {p[i].x + nx, p[i].y + ny}, {p[i].x - nx, p[i].y - ny}, {p[i - 1].x - nx, p[i - 1].y - ny}}));
-    if (i > 1) s.push_back(disc(p[i - 1], w / 2, w / 2));
+    auto gap = [&](P e) { return std::hypot(p[i - 1].x - e.x, p[i - 1].y - e.y); };
+    if (i > 1 && std::min(gap(p[0]), gap(p.back())) > w * .5f) s.push_back(disc(p[i - 1], w / 2, w / 2));  // round joints, flat ends
   }
 }
 static float ocean(float t) { return outE(at::S, at::S + .7f, t) * (1 - ease(at::fold + .25f, at::star + .35f, t)); }
@@ -110,7 +112,7 @@ static vector<Item> scene(float t) {
   vector<Item> out;
   auto calm = 1 - ease(at::star + .55f, at::rest, t);  // the hold is the untouched logo
   struct Land { float t, x, a; };
-  static const Land lands[] = {{at::land, 221, .0f}, {at::S, 790, .10f}, {at::i, 1636, .13f}, {at::l1, 1729, .10f}, {at::l2, 1821, .10f}, {at::star, 1636, .20f}};
+  static const Land lands[] = {{at::land, 221, .0f}, {at::join, 640, .22f}, {at::S, 790, .10f}, {at::i, 1636, .13f}, {at::l1, 1729, .10f}, {at::l2, 1821, .10f}, {at::star, 1636, .20f}};
   auto recoil = [&](float x) {  // neighbours sway away from each landing
     float s = 0; for (auto& l : lands) { float d = x - l.x; if (std::fabs(d) > 30) s += l.a * (d > 0 ? 1 : -1) * std::exp(-std::fabs(d) / 260) * wob(t - l.t - std::fabs(d) * .00035f); }
     return s * calm;
@@ -234,7 +236,33 @@ static vector<Item> scene(float t) {
     static const Poly f1 = join(line({497, 1206}, {497, 965}), bez({{497, 965}, {497, 928}, {522, 912}, {552, 912}, {570, 912}, {585, 916}, {600, 922}}));
     static const Poly f2 = line({440, 982}, {566, 982}), y1 = join(line({548, 966}, {618, 1150}), line({618, 1150}, {572, 1268})), y2 = line({604, 1192}, {708, 960});
     float q = t - at::f; Pose p; p.px = 497; p.sy = mix(1, mix(.3f, 1, spring(q, 16, 7)), calm); p.bend = (-.6f * wob(q, 14, 5.5f) + .28f * wob(t - at::flick, 17, 7)) * calm + recoil(560); p.sx = 1 + .14f * wob(q, 16, 6) * calm;
-    emit(G["fy"], p, INFY, {{f1, at::f, at::f + .26f}, {f2, at::f + .13f, at::f + .27f}, {y1, at::y - .06f, at::y + .16f}, {y2, at::y + .05f, at::circuit}}, 25); inner(G["fy"], p, {f1, y1, y2});
+    if (t >= at::join) { emit(G["fy"], p, INFY); inner(G["fy"], p, {f1, y1, y2}); }
+    else {
+      // The logo draws f and y as one shape; cut it so "os" fits between, with an "s" after.
+      static const Shape cutF{{{430, 880}, {610, 880}, {610, 955}, {552, 955}, {552, 993.6f}, {523, 993.6f}, {523, 1215}, {430, 1215}}};
+      static const Shape cutY{{{520, 960}, {533, 993.3f}, {521, 1000}, {521, 1290}, {740, 1290}, {740, 960}}};
+      static const Poly ess = bez({{116, 1003}, {100, 989}, {82, 983}, {64, 983}, {36, 983}, {16, 1000}, {16, 1026}, {16, 1062}, {50, 1072}, {68, 1080}, {92, 1090}, {114, 1100}, {114, 1136}, {114, 1166}, {90, 1182}, {60, 1182}, {38, 1182}, {20, 1176}, {6, 1162}});
+      auto oval = [](float rx, float ry, int n) { Poly o; for (int i = 0; i < n; i++) o.push_back({688 + rx * std::sin(i * 2 * PI / 96), 1084 - ry * std::cos(i * 2 * PI / 96)}); return o; };
+      static const Shape O = [&] { Poly in = wound(oval(74, 91, 96)); std::reverse(in.begin(), in.end()); return Shape{wound(oval(108, 117, 96)), in}; }();
+      static const Poly oPath = oval(91, 104, 98);
+      auto shift = [](Poly q, float dx) { for (auto& v : q) v.x += dx; return q; };
+      static const Poly e1 = shift(ess, 826), e2 = shift(ess, 1190);
+      static const Shape E1 = [&] { Shape z; stroke(z, e1, 31); return z; }(), E2 = [&] { Shape z; stroke(z, e2, 31); return z; }();
+      constexpr float GAP = 461;
+      float u = clamp((t - at::squeeze) / (at::join - at::squeeze)), room = 1 - u * u * (2.35f * u - 1.35f), off = GAP * room;  // leans back, then slams left
+      float lean = .28f * std::sin(PI * clamp(u * 1.15f - .15f)) - .10f * std::sin(PI * clamp(u * 2.2f));
+      float vis = ease(0, .22f, room), bulge = 1 + .30f * clamp(1 - room);
+      auto pop = [&](float t0, float px, float amp) { float q = t - t0; Pose z; z.px = px; z.sy = mix(.2f, 1, spring(q, 16, 7)); z.sx = 1 + .22f * wob(q, 16, 6); z.bend = amp * wob(q - .04f, 14, 5.5f); return z; };
+      emit(G["fy"], p, INFY, {{f1, at::f, at::f + .26f}, {f2, at::f + .13f, at::f + .27f}}, 25); out.back().clip = warp(cutF, p);
+      auto squash = [&](Pose z, float anchor, float to) { z.dx = to + (z.px - anchor) * room - z.px; z.sx *= std::max(room, .02f); z.sy *= bulge * vis; return z; };
+      if (t >= at::o && vis > .01f) emit(O, squash(pop(at::o, 688, .5f), 565, 565), INFY, {{oPath, at::o, at::o + .34f}}, 27);
+      if (t >= at::s1 && vis > .01f) emit(E1, squash(pop(at::s1, 891, -.5f), 565, 565), INFY, {{e1, at::s1, at::s1 + .34f}}, 24);
+      if (t >= at::s2 && vis > .01f) { Pose z = squash(pop(at::s2, 1255, .5f), 1177, 716 + off); z.lean = lean; emit(E2, z, INFY, {{e2, at::s2, at::s2 + .34f}}, 24); }
+      if (t >= at::y) {
+        Pose z = pop(at::y, 600, .45f); z.dx = off; z.lean = lean;
+        emit(G["fy"], z, INFY, {{y1, at::y - .06f, at::y + .16f}, {y2, at::y + .05f, at::y + .30f}}, 25); out.back().clip = warp(cutY, z);
+      }
+    }
   }
   auto ball = [&](P c, float r, float vx, float vy, float k) {  // stretched along its velocity
     float a = std::atan2(vy, vx), s = 1 + std::min(1.1f, std::hypot(vx, vy) * k); Poly o;
@@ -330,7 +358,8 @@ struct Cam { float x, y, z; };
 static Cam camera(float t) {
   auto k = [&](float a, float b) { return ease(a, b, t); };
   float x = 221, y = 1040, z = 1.32f;
-  x = mix(x, 360, k(at::n - .05f, at::n + .45f)); x = mix(x, 455, k(at::f, at::circuit + .15f)); z = mix(z, 1.12f, k(at::n, at::circuit)); y = mix(y, 965, k(at::y, at::circuit + .3f));
+  x = mix(x, 360, k(at::n - .05f, at::n + .45f)); x = mix(x, 762, k(at::f - .1f, at::s2 + .25f)); z = mix(z, 1.18f, k(at::n, at::s2 + .2f)); z *= 1 + .03f * ease(at::s2, at::squeeze, t);
+  x = mix(x, 455, k(at::squeeze + .1f, at::circuit + .2f)); z = mix(z, 1.12f, k(at::squeeze + .1f, at::circuit + .1f)); y = mix(y, 965, k(at::squeeze + .2f, at::circuit + .3f));
   x = mix(x, 800, k(at::flick, at::a + .3f)); z = mix(z, 1.04f, k(at::flick, at::a + .2f)); y = mix(y, 1070, k(at::flick, at::S + .3f));
   x = mix(x, 1190, k(at::deck - .35f, at::l1)); z = mix(z, .87f, k(at::deck - .3f, at::l1)); y = mix(y, 1020, k(at::deck - .3f, at::derrick));
   x = mix(x, 1023, k(at::strike + .15f, at::star + .1f)); z = mix(z, .83f, k(at::strike + .15f, at::star + .1f)); z *= 1 + .018f * ease(at::star, at::end, t);
