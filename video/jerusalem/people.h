@@ -3,4 +3,4 @@
 #include "core.h"
 #include <functional>
 #include <string>
-constexpr int WALK = 8, POSES = 16, STAND = 11; // standers: 0 talking, 1 woman, 2 man in head cloth, 3 praying, 4 Jesus, 5 Jesus kneeling, 6 widow, 7 boy of twelve, 8 old man, 9 listening, 10 washing his eyes
+constexpr int WALK = 8, POSES = 24, STAND = 11; // standers: 0 talking, 1 woman, 2 man in head cloth, 3 praying, 4 Jesus, 5 Jesus kneeling, 6 widow, 7 boy of twelve, 8 old man, 9 listening, 10 washing his eyes

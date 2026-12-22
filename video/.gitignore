@@ -9,3 +9,4 @@ out
 # ACE-Step scratch
 .ace_tmp
 .cache
+__pycache__/

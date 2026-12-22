@@ -1,4 +1,4 @@
-"""The cast of the Jerusalem film.  cast.py OUTDIR [name ...]   writes OUTDIR/w<k>_<pose>.bin (16-pose walks) and OUTDIR/s<k>.bin
+"""The cast of the Jerusalem film.  cast.py OUTDIR [name ...]   writes OUTDIR/w<k>_<pose>.bin (24-pose walks) and OUTDIR/s<k>.bin
 Every face is invented: random mixes of MakeHuman shape targets, not modelled on any real person."""
 import sys, time, zlib
 from figure import *; from garments import *
@@ -51,9 +51,9 @@ def dress(me, look, M, g, X, first, outs, walk_):
         if walk_ or m != 'cloak': pass
         pin_to(q, col[s0], None); C2 = col[s0:]; ex = 0
         if m == 'cloak' and not walk_: C2 = np.concatenate([C2, np.repeat(C2[-1:], 40, 0)]); ex = 40
-        s = drape(q, ct, C2, [o - 38 - s0 + (ex if not walk_ else 0) for o in outs], gap=.011 if head else .016 if walk_ else .013, seam=22 if q.seam else 1, mu=.6, sub=12 if walk_ else 16, thick=.009)
+        s = drape(q, ct, C2, [o - 38 - s0 + (ex if not walk_ else 0) for o in outs], gap=(.018 if walk_ else .012) if head else .016 if walk_ else .013, seam=22 if q.seam else 1, mu=.6, sub=12 if walk_ else 16, thick=.009)
     s = None if s is None else weld(q, s); rt = r[[o - 38 for o in outs]]
-    if walk_: n = 16; w = np.arange(n)[:, None, None] / n; rt = rt[n:] * (1 - w) + rt[:n] * w; s = None if s is None else s[n:] * (1 - w) + s[:n] * w
+    if walk_: n = 24; w = np.arange(n)[:, None, None] / n; rt = rt[n:] * (1 - w) + rt[:n] * w; s = None if s is None else s[n:] * (1 - w) + s[:n] * w
     def add(o, k, Xk):
         v, f, uv = finish(c, rt[k], 1); sw = np.abs(uv[f].mean(1)[:, 1] - .5); fc = np.tile([-1., 0, 0], (len(f), 1)); 
         if not head or m == 'cloth': wd = look.get('sl', .60) * 2; b = np.abs(sw * wd - .155) < .013; fc[b] = [-4., 0, 0]
@@ -72,14 +72,14 @@ def me_at(me, M, g, i): v = me.skin(M[i]); v[:, 1] -= g[i]; return v
 def me_h(me, X, y): return y
 def build(name):
     t0 = time.time(); walk_ = name[0] == 'w'; k = int(name[1:]); spec, look = (WALKERS if walk_ else STANDERS)[k][:2]; spec = dict(spec); a = Actor(spec, seed=spec['seed'], lod=.45 if walk_ else 1.); me = a.p
-    if walk_: ps = lambda ph: walk(ph, carry=look.get('arms'), palm=look.get('palm')); M, g, X, n0 = track(me, ps, dress=42, move=36, loop=64, loops=2); outs = [n0 + 4 * i for i in range(32)]; use = outs[16:]
+    if walk_: ps = lambda ph: walk(ph, carry=look.get('arms'), palm=look.get('palm')); M, g, X, n0 = track(me, ps, dress=42, move=36, loop=72, loops=2); outs = [n0 + 3 * i for i in range(48)]; use = outs[24:]
     else: M, g, X, last = track(me, STANDERS[k][2], dress=45, move=45, settle=55); outs = use = [last]
     add, (s, q) = dress(me, look, M, g, X, (42 + 36 if walk_ else 90), outs, walk_); tot = 0
     for i, fr in enumerate(use):
         o = Out(); a.pose_out(M[fr], o, g[fr]); add(o, i, X[fr]); [sandals(me, M[fr], g[fr], S, lambda v, f, cc: o.mesh(v, f, LEATHER, c=cc)) for S in 'LR']
         tot += o.write(f'{OUTD}/{name}' + (f'_{i}' if walk_ else '') + '.bin')[0]
     if walk_: # foot speed while it carries the weight = walking speed that does not slide
-        z = np.array([(M[n0 + j][BI['foot.R'], :, :3] @ me.h[BI['foot.R']] + M[n0 + j][BI['foot.R'], :, 3])[2] for j in range(6, 28)]); print('stride', round(-(z[-1] - z[0]) / 21 * 64, 2), end=' ')
+        z = np.array([(M[n0 + j][BI['foot.R'], :, :3] @ me.h[BI['foot.R']] + M[n0 + j][BI['foot.R'], :, 3])[2] for j in range(7, 31)]); print('stride', round(-(z[-1] - z[0]) / 23 * 72, 2), end=' ')
     print(name, f'{tot / 1e6:.2f} M triangles, {time.time() - t0:.0f} s', flush=True)
 if __name__ == '__main__':
     for n in sys.argv[2:] or [f's{i}' for i in range(len(STANDERS))] + [f'w{i}' for i in range(len(WALKERS))]: build(n)
