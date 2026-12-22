@@ -11,7 +11,7 @@ const srv = http.createServer((q, r) => {
 	r.writeHead(200, {'content-type': mime[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(r);
 }).listen(0, '127.0.0.1');
 await new Promise((r) => srv.on('listening', r)); fs.mkdirSync(out, {recursive: true});
-const total = Math.max(...[...fs.readFileSync(root + '/timing.js', 'utf8').matchAll(/"e": ?(\d+)/g)].map((m) => +m[1])), end = Math.min(+b, total), jobs = [];
+const FPS = process.env.FPS || '24', total = +process.env.TOTAL || Math.max(...[...fs.readFileSync(root + '/timing.js', 'utf8').matchAll(/"e": ?(\d+)/g)].map((m) => +m[1])), end = Math.min(+b, total), jobs = [];
 for (let c = Math.floor(+a / N) * N; c < end; c += N) if (!fs.existsSync(`${out}/${String(c).padStart(5, '0')}.mp4`)) jobs.push(c);
 console.log('frames', total, 'chunks to do', jobs.length); let done = 0; const t0 = Date.now();
 await Promise.all(Array.from({length: Math.min(+nw, jobs.length)}, async () => {
@@ -21,7 +21,7 @@ await Promise.all(Array.from({length: Math.min(+nw, jobs.length)}, async () => {
 	const bad = await p.evaluate(() => window.failure); if (bad) throw new Error(bad);
 	while (jobs.length) {
 		const c = jobs.shift(), f = `${out}/${String(c).padStart(5, '0')}`, n = Math.min(N, total - c);
-		const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '24', '-i', '-', '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-g', '48', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', `${f}.part.mp4`], {stdio: ['pipe', 'inherit', 'inherit']});
+		const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', FPS, '-i', '-', '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-g', '48', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', `${f}.part.mp4`], {stdio: ['pipe', 'inherit', 'inherit']});
 		const closed = new Promise((r) => ff.on('close', r));
 		for (let k = c; k < c + n; k++) {
 			const d = await p.evaluate((k) => renderAtlas(k).toDataURL('image/jpeg', 0.96), k);

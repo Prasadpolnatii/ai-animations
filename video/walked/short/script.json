@@ -1,0 +1,55 @@
+{
+ "chatterbox": {
+  "N": {
+   "exaggeration": 0.6,
+   "cfg": 0.35
+  }
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "I gave an A.I. four Gospels, and one map. Watch what it built.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Bethlehem. Where he was born.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "The Sea of Galilee. Where even the storm obeyed him.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Bethsaida. Where five loaves fed a crowd of thousands.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Bethany. Where he called a dead man out of the tomb.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Jerusalem. Where he broke the bread.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Golgotha. Where he was crucified.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "And the garden. Where the stone was rolled away.",
+   "gap": 300
+  },
+  {
+   "who": "N",
+   "text": "Forty-seven scenes. One journey. Watch the full film on our channel.",
+   "gap": 300
+  }
+ ]
+}
