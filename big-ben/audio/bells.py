@@ -8,18 +8,13 @@ sixteen notes in four phrases, one note for each word of the prayer:
     That by  Thy power       |  No   foot shall slide
     G#4  E4  F#4 B3          |  B3   F#4  G#4   E4
 
-    python audio/bells.py            # writes public/audio/shot01.wav
+Used by audio/soundtrack.py.
 """
-import pathlib
-
 import numpy as np
-import soundfile as sf
 from scipy.signal import butter, fftconvolve, sosfilt
 
 SR = 48000
-NOTE = {"B3": 246.94, "E4": 329.63, "F#4": 369.99, "G#4": 415.30, "E3": 164.81}
-HOUR = [["E4", "G#4", "F#4", "B3"], ["E4", "F#4", "G#4", "E4"], ["G#4", "E4", "F#4", "B3"], ["B3", "F#4", "G#4", "E4"]]
-OUT = pathlib.Path(__file__).resolve().parent.parent / "public" / "audio"
+NOTE = {"B3": 246.94, "E4": 329.63, "F#4": 369.99, "G#4": 415.30, "E3": 164.81}  # E3 is Big Ben
 rng = np.random.default_rng(12)
 
 
@@ -107,30 +102,3 @@ def put(mix, x, at, gain=1.0):
     x = np.stack([x, x], 1) if x.ndim == 1 else x
     n = min(len(x), len(mix) - i)
     mix[i : i + n] += x[:n] * gain
-
-
-def shot01(dur=4.0, notes=(0.10, 0.80, 1.50, 2.20)):
-    """First phrase of the hour chime over rain, with the hand's tick under note one."""
-    OUT.mkdir(parents=True, exist_ok=True)
-    dry = np.zeros(int((dur + 3) * SR))
-    for at, name in zip(notes, HOUR[0]):
-        b = bell(NOTE[name])
-        i = int(at * SR)
-        n = min(len(b), len(dry) - i)
-        dry[i : i + n] += b[:n]
-    mix = space(dry) * 0.95
-    put(mix, rain(dur + 3), 0, 0.85)
-    put(mix, tick(), 0.0, 0.40)
-    put(mix, tick(), 2.0, 0.22)
-    put(mix, whoosh(), 0.35, 0.9)
-    mix = mix[: int(dur * SR)]
-    fade = int(0.25 * SR)
-    mix[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 0.7
-    mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-    mix *= 0.8 / np.abs(mix).max()
-    sf.write(OUT / "shot01.wav", mix, SR, subtype="PCM_16")
-    print("shot01.wav", mix.shape[0] / SR, "s, peak", round(float(np.abs(mix).max()), 3))
-
-
-if __name__ == "__main__":
-    shot01()

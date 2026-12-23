@@ -8,3 +8,7 @@ out
 .venv/
 
 __pycache__/
+
+# Rendered by scripts/render_plates.sh and scripts/render_shot.sh
+public/plates/*.png
+public/plates/*.json

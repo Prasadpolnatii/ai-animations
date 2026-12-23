@@ -1,0 +1,357 @@
+[
+  {
+    "from": 4.43,
+    "to": 6.1,
+    "words": [
+      {
+        "text": "You've",
+        "gold": false,
+        "at": 4.43
+      },
+      {
+        "text": "heard",
+        "gold": false,
+        "at": 4.65
+      },
+      {
+        "text": "it",
+        "gold": false,
+        "at": 4.77
+      },
+      {
+        "text": "in",
+        "gold": false,
+        "at": 4.89
+      },
+      {
+        "text": "films.",
+        "gold": true,
+        "at": 5.13
+      }
+    ]
+  },
+  {
+    "from": 6.17,
+    "to": 7.54,
+    "words": [
+      {
+        "text": "On",
+        "gold": false,
+        "at": 6.17
+      },
+      {
+        "text": "doorbells.",
+        "gold": true,
+        "at": 6.33
+      }
+    ]
+  },
+  {
+    "from": 7.61,
+    "to": 9.2,
+    "words": [
+      {
+        "text": "Maybe",
+        "gold": false,
+        "at": 7.61
+      },
+      {
+        "text": "even",
+        "gold": false,
+        "at": 7.93
+      },
+      {
+        "text": "at",
+        "gold": false,
+        "at": 8.17
+      },
+      {
+        "text": "your",
+        "gold": false,
+        "at": 8.33
+      },
+      {
+        "text": "school.",
+        "gold": true,
+        "at": 8.49
+      }
+    ]
+  },
+  {
+    "from": 9.53,
+    "to": 11.14,
+    "words": [
+      {
+        "text": "But",
+        "gold": false,
+        "at": 9.53
+      },
+      {
+        "text": "inside",
+        "gold": false,
+        "at": 9.83
+      },
+      {
+        "text": "this",
+        "gold": false,
+        "at": 10.25
+      },
+      {
+        "text": "tower,",
+        "gold": true,
+        "at": 10.53
+      }
+    ]
+  },
+  {
+    "from": 11.21,
+    "to": 12.3,
+    "words": [
+      {
+        "text": "on",
+        "gold": false,
+        "at": 11.21
+      },
+      {
+        "text": "a",
+        "gold": false,
+        "at": 11.33
+      },
+      {
+        "text": "wall\u2026",
+        "gold": true,
+        "at": 11.53
+      }
+    ]
+  },
+  {
+    "from": 12.61,
+    "to": 13.78,
+    "words": [
+      {
+        "text": "there's",
+        "gold": false,
+        "at": 12.61
+      },
+      {
+        "text": "a",
+        "gold": false,
+        "at": 12.81
+      },
+      {
+        "text": "plaque.",
+        "gold": true,
+        "at": 12.93
+      }
+    ]
+  },
+  {
+    "from": 14.23,
+    "to": 14.96,
+    "words": [
+      {
+        "text": "Listen.",
+        "gold": true,
+        "at": 14.23
+      }
+    ]
+  },
+  {
+    "from": 28.63,
+    "to": 29.72,
+    "words": [
+      {
+        "text": "It's",
+        "gold": false,
+        "at": 28.63
+      },
+      {
+        "text": "a",
+        "gold": false,
+        "at": 28.79
+      },
+      {
+        "text": "prayer.",
+        "gold": true,
+        "at": 28.95
+      }
+    ]
+  },
+  {
+    "from": 29.93,
+    "to": 31.88,
+    "words": [
+      {
+        "text": "It",
+        "gold": false,
+        "at": 29.93
+      },
+      {
+        "text": "echoes",
+        "gold": false,
+        "at": 30.09
+      },
+      {
+        "text": "Psalm",
+        "gold": true,
+        "at": 30.53
+      },
+      {
+        "text": "37.",
+        "gold": true,
+        "at": 30.85
+      }
+    ]
+  },
+  {
+    "from": 32.05,
+    "to": 34.06,
+    "words": [
+      {
+        "text": "\u201cNone",
+        "gold": false,
+        "at": 32.05
+      },
+      {
+        "text": "of",
+        "gold": false,
+        "at": 32.35
+      },
+      {
+        "text": "his",
+        "gold": false,
+        "at": 32.47
+      },
+      {
+        "text": "steps",
+        "gold": true,
+        "at": 32.79
+      },
+      {
+        "text": "shall",
+        "gold": false,
+        "at": 33.11
+      },
+      {
+        "text": "slide.\u201d",
+        "gold": true,
+        "at": 33.47
+      }
+    ]
+  },
+  {
+    "from": 34.83,
+    "to": 36.68,
+    "words": [
+      {
+        "text": "Down",
+        "gold": false,
+        "at": 34.83
+      },
+      {
+        "text": "below,",
+        "gold": true,
+        "at": 35.05
+      },
+      {
+        "text": "they",
+        "gold": false,
+        "at": 35.73
+      },
+      {
+        "text": "argue.",
+        "gold": false,
+        "at": 35.93
+      }
+    ]
+  },
+  {
+    "from": 36.93,
+    "to": 37.84,
+    "words": [
+      {
+        "text": "Up",
+        "gold": false,
+        "at": 36.93
+      },
+      {
+        "text": "above\u2026",
+        "gold": true,
+        "at": 37.09
+      }
+    ]
+  },
+  {
+    "from": 37.91,
+    "to": 39.3,
+    "words": [
+      {
+        "text": "a",
+        "gold": false,
+        "at": 37.91
+      },
+      {
+        "text": "prayer",
+        "gold": true,
+        "at": 38.03
+      },
+      {
+        "text": "rings",
+        "gold": false,
+        "at": 38.41
+      },
+      {
+        "text": "out.",
+        "gold": false,
+        "at": 38.67
+      }
+    ]
+  },
+  {
+    "from": 40.0,
+    "to": 41.29,
+    "words": [
+      {
+        "text": "Next",
+        "gold": false,
+        "at": 40.0
+      },
+      {
+        "text": "time",
+        "gold": false,
+        "at": 40.3
+      },
+      {
+        "text": "you",
+        "gold": false,
+        "at": 40.52
+      },
+      {
+        "text": "hear",
+        "gold": true,
+        "at": 40.64
+      },
+      {
+        "text": "it\u2026",
+        "gold": true,
+        "at": 40.8
+      }
+    ]
+  },
+  {
+    "from": 41.53,
+    "to": 42.28,
+    "words": [
+      {
+        "text": "Sing",
+        "gold": true,
+        "at": 41.53
+      },
+      {
+        "text": "it.",
+        "gold": true,
+        "at": 41.71
+      }
+    ]
+  }
+]
