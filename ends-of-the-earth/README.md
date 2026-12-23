@@ -18,7 +18,7 @@ video clips and no AI pictures.
 | 4 | 11–21 s | Dive, skim 460 km over the waves, orbit the crater bay | Rapa: 450 people, no airport |
 | 5 | 21–33.8 s | Dusk; push in to the village, then side-on over the sea | The No. 1 world album of 1993; *himene* comes from *hymn* |
 | 6 | 33.8–36.3 s | The planet turns to glass; follow the light back up the hole | The other end is Jerusalem |
-| 7 | 36.3–46 s | 130° orbit of the Old City at sunset, then up as Judaea and Samaria light | Acts 1:8 |
+| 7 | 36.3–46 s | 130° orbit of the real Old City at sunset (18,000 buildings), then up as Judaea and Samaria light | Acts 1:8 |
 | 8 | 46–53.8 s | One ring of light crosses the Earth and closes on the far side | From Jerusalem, this is it |
 | 9 | 53.8–62.7 s | Low chase over Rome and Britain, then behind the Duff round the Southern Ocean | Nearly 1,800 years |
 | 10 | 62.7–67.6 s | Follow the last leg down to the island | The teachers were Tahitian |

@@ -87,7 +87,7 @@ export const sceneAt = (t: number): Scene => {
       [M.dusk, { dist: 13.5, az: -150, el: 26, lat: -27.612, lon: -144.335, h: 0.1 }],
     ]);
     return {
-      site: "r", time: t, cam: alive(c, t, 0.9), sun: day(RA, curve(t, [[M.swoop, 62], [M.island, 62], [M.dusk, 48]]), curve(t, [[M.swoop, 34], [12.6, 16], [M.island, 15], [M.dusk, 26]])), clouds: 0.75, exag: 1.35, exposure: 1.08, ambient: 0.42,
+      site: "r", time: t, cam: alive(c, t, 0.9), sun: day(RA, curve(t, [[M.swoop, 62], [12.2, 17], [13.4, 17], [M.island + 0.3, 52], [M.dusk, 48]]), curve(t, [[M.swoop, 34], [12.2, 13], [13.4, 11], [M.island + 0.3, 15], [M.dusk, 26]])), clouds: 0.75, exag: 1.35, exposure: 1.08, ambient: 0.42,
       zoomBlur: 0.10 * during(t, 11.1, 12.6, 0.4) + 0.05 * during(t, 12.6, 14.6, 0.4),
     };
   }
@@ -161,7 +161,7 @@ export const sceneAt = (t: number): Scene => {
       regions: [ramp(t, M.judaea - 0.2, M.judaea + 0.25), ramp(t, M.samaria - 0.1, M.samaria + 0.3), 0],
       texts: [
         { text: "JERUSALEM", at: [31.8085, 35.2345], heading: 90 - 62, wide: 5.4, col: IVORY, power: during(t, 36.5, 39.6, 0.25, 0.4) * 0, reveal: 1 },
-        { text: "JUDAEA", at: [31.63, 35.0], heading: 90 - 10, wide: 66, col: IVORY, power: ramp(t, M.judaea - 0.15, M.judaea + 0.1), reveal: ramp(t, M.judaea - 0.15, M.judaea + 0.4), lift: 1.3 },
+        { text: "JUDAEA", at: [31.60, 35.07], heading: 90 - 10, wide: 58, col: IVORY, power: ramp(t, M.judaea - 0.15, M.judaea + 0.1), reveal: ramp(t, M.judaea - 0.15, M.judaea + 0.4), lift: 1.3 },
         { text: "SAMARIA", at: [32.32, 35.13], heading: 90 - 8, wide: 62, col: MINT, power: ramp(t, M.samaria - 0.05, M.samaria + 0.15), reveal: ramp(t, M.samaria - 0.05, M.samaria + 0.4), lift: 1.3 },
       ],
     };
@@ -191,7 +191,7 @@ export const sceneAt = (t: number): Scene => {
       glows: [{ at: RA, alt: 5, size: 70 + 90 * during(t, hit, hit + 0.8, 0.06, 0.7), power: ramp(t, hit - 0.05, hit + 0.1) * (1.2 + 1.5 * during(t, hit, hit + 0.8, 0.06, 0.7)), col: GOLD, star: 1 }],
       zoomBlur: 0.10 * during(t, 46.2, 48.8, 0.5),
       texts: [
-        { text: "JUDAEA", at: [31.63, 35.0], heading: 80, wide: 66, col: IVORY, power: 1 - ramp(t, 46.0, 46.4), reveal: 1, lift: 1.3 },
+        { text: "JUDAEA", at: [31.60, 35.07], heading: 80, wide: 58, col: IVORY, power: 1 - ramp(t, 46.0, 46.4), reveal: 1, lift: 1.3 },
         { text: "SAMARIA", at: [32.32, 35.13], heading: 82, wide: 62, col: MINT, power: 1 - ramp(t, 46.0, 46.4), reveal: 1, lift: 1.3 },
       ],
     };
@@ -200,10 +200,10 @@ export const sceneAt = (t: number): Scene => {
   if (t < M.last) {
     const roads = curve(t, [[55.5, 0], [56.2, 0.35], [M.rome, 1]]);
     const north = curve(t, [[M.rome, 0], [M.britain + 0.1, 1]]);
-    const sail = curve(t, [[M.sail - 0.25, 0], [59.1, 0.07], [60.2, 0.45], [61.0, 0.80], [M.tahiti, 1]]);
+    const sail = curve(t, [[M.sail - 0.25, 0], [59.1, 0.10], [59.7, 0.26], [60.3, 0.42], [61.0, 0.78], [M.tahiti, 1]]);
     const s = clamp(sail, 0, 1);
     const at = onRoute("duff", clamp(s + 0.012));
-    const head = headingOnRoute("duff", clamp(curve(t, [[M.sail, 0.03], [59.4, 0.12], [60.2, 0.45], [61, 0.8], [M.tahiti, 0.97]]), 0.01, 0.99));
+    const head = headingOnRoute("duff", clamp(curve(t, [[M.sail, 0.03], [59.3, 0.14], [59.8, 0.27], [60.5, 0.48], [61.1, 0.8], [M.tahiti, 0.96]]), 0.01, 0.99));
     const chase = ramp(t, M.sail - 0.35, M.sail + 0.45);
     const land = track(t, [
       [M.rewind, { lat: -26.5, lon: 215.6, dist: 5200, az: -78, el: 38, fov: 40, roll: 0 }],
@@ -225,14 +225,14 @@ export const sceneAt = (t: number): Scene => {
         { id: "north", head: north, tail: 0, power: 1.2 * (1 - 0.7 * chase), col: GOLD, width: 9 },
         { id: "duff", head: s, tail: 0.25, floor: 0.35, power: 1.1 * ramp(t, M.sail - 0.2, M.sail + 0.2), col: GOLD, width: 8 },
       ],
-      ship: t > M.sail - 0.3 ? { at: s, km: 620 * ramp(t, M.sail - 0.3, M.sail + 0.25), lift: 16 } : undefined,
+      ship: t > M.sail - 0.3 ? { at: s, km: 620 * ramp(t, M.sail - 0.3, M.sail + 0.25) * (1 - easeIn(t, 62.25, M.last, 1.5)), lift: 16 } : undefined,
       glows: [
         { at: J, alt: 15, size: 60, power: ramp(t, 55.0, 55.4) * (1 - chase), col: GOLD, star: 1 },
         { at: PLACES.rome as LatLon, alt: 15, size: 50, power: ramp(t, M.rome - 0.05, M.rome + 0.08) * (1 - 0.6 * chase), col: GOLD, star: 1 },
         { at: PLACES.london as LatLon, alt: 15, size: 50, power: ramp(t, M.britain + 0.02, M.britain + 0.15) * (1 - 0.6 * chase), col: GOLD, star: 1 },
         { at: TAH, alt: 15, size: 64, power: ramp(t, M.tahiti - 0.15, M.tahiti + 0.05) * 1.2, col: GOLD, star: 1 },
       ],
-      zoomBlur: 0.10 * during(t, M.rewind, 55.5, 0.4) + 0.05 * during(t, 59.2, 61.4, 0.4) + 0.2 * easeIn(t, M.last - 0.25, M.last, 2),
+      zoomBlur: 0.10 * during(t, M.rewind, 55.5, 0.4) + 0.05 * during(t, 59.2, 61.4, 0.4),
     };
   }
   // 10. The last leg, Tahiti to Rapa
@@ -240,8 +240,9 @@ export const sceneAt = (t: number): Scene => {
     const s = curve(t, [[M.last + 0.1, 0], [63.6, 0.22], [65.2, 0.8], [M.landfall, 1]]);
     const at = onRoute("last", clamp(s, 0, 1));
     const c = track(t, [
-      [M.last, { dist: 1300, az: 142, el: 40, fov: 42, h: 0, roll: 0 }],
-      [63.6, { dist: 420, az: 150, el: 20, fov: 44 }],
+      [M.last, { dist: 3300, az: -10.87, el: 34, fov: 42, h: 0, roll: 0, panY: -0.1 }], // exactly where the voyage ends
+      [63.3, { roll: -9 }],
+      [63.95, { dist: 520, az: 138, el: 24, fov: 44, roll: -3, panY: 0 }],
       [65.2, { dist: 130, az: 158, el: 13, fov: 44, roll: 4 }],
       [M.landfall, { dist: 17, az: 196, el: 14, fov: 42, h: 0.1, roll: 0 }],
       [M.choir, { dist: 6.6, az: 200, el: 12, h: 0.12, fov: 42 }],
@@ -249,10 +250,10 @@ export const sceneAt = (t: number): Scene => {
     const hold = ramp(t, 65.8, M.landfall + 0.2);
     const cam = { ...c, lat: lerp(at[0], -27.6165, hold), lon: lerp(at[1], -144.334, hold) };
     return {
-      site: "r", time: t, cam: alive(cam, t, 0.7), sun: day(RA, 285, curve(t, [[M.last, 22], [M.landfall, 5], [M.choir, 1.5]])), clouds: 0.36, exposure: curve(t, [[M.last, 1.1], [M.choir, 1.15]]), exag: 1.35, ambient: 0.55, lamps: ramp(t, 65.6, 66.6) * 1.4,
+      site: "r", time: t, cam: alive(cam, t, 0.7), sun: slide(sunAt(TAH, -68.87, 24), day(RA, 285, curve(t, [[M.last, 22], [M.landfall, 5], [M.choir, 1.5]])), ramp(t, M.last, 64.2)), clouds: lerp(0.42, 0.14, ramp(t, M.last, 63.6)), exposure: curve(t, [[M.last, 1.1], [M.choir, 1.15]]), exag: lerp(2.2, 1.35, ramp(t, M.last, 63.6)), ambient: 0.55, lamps: ramp(t, 65.6, 66.6) * 1.4,
       routes: [{ id: "last", head: s, tail: 0.5, floor: 0.4, power: 1.5 * (1 - ramp(t, 65.9, 66.5)), col: GOLD, width: 8 }],
       glows: [{ at, alt: lerp(1.4, 0.12, ramp(s, 0.9, 1)), size: 60, power: 1.6 * (1 - ramp(t, 66.0, 66.7)), col: GOLD, star: 0.6 }, { at: TAH, alt: 5, size: 50, power: 1 - ramp(t, 63.6, 64.4), col: GOLD, star: 1 }],
-      zoomBlur: 0.05 * during(t, 64.2, 66.2, 0.4) + 0.2 * (1 - ramp(t, M.last, M.last + 0.25)),
+      zoomBlur: 0.05 * during(t, 64.2, 66.2, 0.4),
     };
   }
   // 11. Night on the bay

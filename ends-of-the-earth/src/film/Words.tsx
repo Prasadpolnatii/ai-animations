@@ -156,7 +156,7 @@ const Cards: React.FC = () => {
         <Big size={146} gold spacing={lerp(8, -3, easeOut(t, M.city, 37.6))}>JERUSALEM</Big>
       </Card>
       <Card show={during(t, M.inCity, M.closed + 0.9)}>
-        <Label gold>Acts 1:8</Label>
+        <div style={{ fontFamily: montserrat, fontWeight: 850, fontSize: 62, letterSpacing: 0, color: GOLD }}>Acts 1:8</div>
       </Card>
       <Card show={during(t, M.gauge, M.rewind)}>
         <Label>From Jerusalem to Rapa</Label>

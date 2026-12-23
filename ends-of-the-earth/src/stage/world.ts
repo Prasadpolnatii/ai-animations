@@ -104,7 +104,7 @@ export const onRoute = (id: RouteId, s: number): LatLon => {
   return along(p[i], p[i + 1], x - i);
 };
 export const headingOnRoute = (id: RouteId, s: number) => {
-  const [a, b] = [onRoute(id, Math.max(0, s - 0.006)), onRoute(id, Math.min(1, s + 0.006))];
+  const [a, b] = [onRoute(id, Math.max(0, s - 0.04)), onRoute(id, Math.min(1, s + 0.04))];
   const k = basisAt(onRoute(id, s));
   const d = add(dirOf(b), dirOf(a), -1);
   return (Math.atan2(dot(d, k.e), dot(d, k.n)) * 180) / Math.PI;
