@@ -242,7 +242,7 @@ inline B makeLoco(){B b;gCar=0;float R=0.56f;b.box({0,0.98f,0.1f},{0.88f,0.13f,3
   // cowcatcher + buffer + headlamp
   b.box({0,1.0f,3.35f},{1.05f,0.16f,0.08f},M_RED);for(int k=-4;k<=4;k++)b.beam({k*0.22f,0.92f,3.4f},{k*0.10f,0.18f,4.05f},0.06f,0.06f,M_GOLD);b.beam({-0.9f,0.92f,3.42f},{0,0.15f,4.1f},0.07f,0.07f,M_RED);b.beam({0.9f,0.92f,3.42f},{0,0.15f,4.1f},0.07f,0.07f,M_RED);
   b.cyl({0,2.98f,2.75f},{0,2.98f,3.22f},0.24f,0.29f,20,M_GOLD);b.cyl({0,2.98f,3.215f},{0,2.98f,3.225f},0.25f,0.25f,20,M_HEADLAMP);b.addS({0,4.05f,2.35f});
-  b.addB({{0,2.98f,3.3f},WARM2*5,0.19f});
+  b.addB({{0,2.98f,3.22f},WARM2*5,0.25f});
   for(int s=-1;s<=1;s+=2)for(int k=0;k<14;k++)b.addB({{s*0.86f,2.34f-0.07f*sinf(PI*fract(k/3.5f)),-0.85f+k*0.27f},FAIRY[k%6],0.035f});
   return b;}
 inline B makeTender(){B b;gCar=1;for(int k=0;k<2;k++)wheelSet(b,-0.75f+k*1.5f,0.40f,0.74f,false);b.box({0,0.98f,0},{0.86f,0.12f,1.5f},M_BLACK);b.box({0,1.62f,0},{1.0f,0.54f,1.4f},M_LACQ);for(int s=-1;s<=1;s+=2){b.box({s*1.01f,1.62f,0},{0.012f,0.38f,1.18f},M_GOLD,0.004f);b.box({s*1.02f,1.62f,0},{0.012f,0.34f,1.14f},M_LACQ,0.004f);}b.torus({0,2.16f,0},{0,1,0},0.01f,0.01f,4,4,M_GOLD);
