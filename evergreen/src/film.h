@@ -1,0 +1,89 @@
+// EVERGREEN - direction: shots, staging, light choreography.  96 BPM: 1 bar = 2.5 s = 60 frames @ 24 fps
+#pragma once
+#include "post.h"
+constexpr float FPS=24;
+inline float ease(float t){t=sat(t);return t*t*t*(t*(t*6-15)+10);}
+inline float easeIO(float t,float k=0.5f){t=sat(t);return mix(t,ease(t),k);}
+struct State{ // everything that varies with time inside a shot
+  Cam cam;bool train=true;float s=0,v=8;       // loco arc position, speed (m/s) for wheels/smoke
+  float lightS=-1e9f;                          // ember wave front (defaults to ember wagon)
+  float tStar=-1;                              // seconds since the star ignited (<0: dark)
+  float tFar=-1e9f;                            // seconds since the light left for the other trees
+  float expo=1.0f,fade=1,bloom=0.10f,haze=1/5200.f,title=0,titleScale=1;V3 emberAt;float emberFly=0;bool sleigh=false;V3 sl0,sldir;float slS=0;
+  int snowN=5000;V3 snowBox{46,26,46};float snowSize=0.016f,snowAmt=0.85f;float smokeScale=1;bool people=false;float lamp=0.72f;float skyT=0;Env env;int titleId=0;float glare=0,lift=8,bank=0;bool chim=true;float smokeRate=1;};
+struct Shot{const char*id;float dur;std::function<State(float)> f;};
+
+static const V3 LOWMOON=norm({-0.80f,0.222f,-0.545f});
+struct Film{ World&w;Tracer&T;Post&P;vector<Shot> shots;
+  Film(World&w,Post&p):w(w),T(w.T),P(p){define();clearLane();}
+  void clearLane(){for(auto&s:shots){if(std::string(s.id)!="C")continue;for(auto&p:w.walkers)for(float t=0;t<=s.dur;t+=0.25f){State S=s.f(t);float tm=20+t;for(auto&q:shots){(void)q;}tm=17.5f+t;float u=p.u+(p.still?0:p.dir*p.speed*tm/(TAU*(hR(p.u)-p.o)));V3 d=hp(u,p.o)-S.cam.p;float fz=dot(d,S.cam.f),rx=dot(d,S.cam.r);if(fz>-0.5f&&fz<3.4f&&fabsf(rx)<3.0f)p.skip=true;}}}
+  static float ign(float d,float seed,float tm){d-=seed*7;if(d<=0)return 0;float a=smooth(0,2.2f,d);float fl=d<9?(0.55f+0.45f*(vnoise({d*2.3f,seed*91,0})>0.42f?1.f:0.2f)):1;return a*fl*(1+0.55f*expf(-d*0.16f))*(0.965f+0.035f*sinf(tm*7+seed*70));}
+  float starWave(float tStar,float below,float seed)const{if(tStar<0)return 0;float v=22+tStar*9;float d=tStar*v-below-seed*3;if(d<=0)return 0;return smooth(0,3.5f,d)*(1+2.0f*expf(-d*0.10f));}
+  float farOn(float tFar,int i,float yrel,float seed)const{if(tFar<-1e8f)return 0;float t=tFar-w.far[i].t-(1-yrel)*1.5f-seed*0.15f;return t<=0?0:smooth(0,0.35f,t)*(1+1.2f*expf(-t*2.2f));}
+  Xf car(float s,float half)const{V3 a=w.path.at(s-half),b=w.path.at(s+half);return Frame((a+b)*0.5f+V3{0,0.165f,0},b-a);}
+  static constexpr float OT=-5.25f,OE=-9.65f,OC1=-16.0f,OC2=-23.4f;
+  void handheld(Cam&c,float t,float a)const{V3 d=c.f+c.r*(a*(vnoise({t*0.7f,1,0})-0.5f)+0.3f*a*(vnoise({t*2.1f,4,0})-0.5f))+c.u*(a*(vnoise({t*0.6f,9,0})-0.5f)+0.3f*a*(vnoise({t*1.9f,14,0})-0.5f));float th=c.th;c.look(c.p,c.p+d,2*atanf(th)*180/PI);}
+
+  void define(){ Path&H=w.path;
+    // A - on the cloud viaduct: the Ember Express tears past the lens; the camera cranes up and the dark giant is revealed
+    shots.push_back({"A",10,[&](float t){State s;s.v=17;s.s=-362+t*17;float k=ease(sat((t-2.0f)/8.4f)),m=ease(sat((t-1.0f)/7.f));V3 p{mix(-49.5f,-40.f,k),mix(3.0f,24.f,k),-306+14*easeIO(t/10,0.5f)};
+      float yaw=mix(9.f,1.5f,m)*PI/180,pit=mix(7.5f,5.2f,m)*PI/180;s.cam.look(p,p+V3{-sinf(yaw)*cosf(pit),sinf(pit),cosf(yaw)*cosf(pit)},mix(52,51,k));handheld(s.cam,t,0.010f+0.022f*expf(-(t-2.2f)*(t-2.2f)*1.6f));s.expo=1.28f;s.fade=smooth(0,1.2f,t);s.snowN=6000;s.snowBox={60,40,70};s.snowSize=0.020f;s.snowAmt=0.8f;s.bloom=0.11f;s.smokeScale=1.35f;s.smokeRate=2.6f;
+      s.env.dusk=1.0f;s.env.duskAz=0.95f;s.env.moonDir=norm({-0.36f,0.27f,0.90f});s.env.moonSize=0.046f;s.lift=15;return s;}});
+    // B - beside the Ember Express; windows wake as it passes
+    shots.push_back({"B",7.5f,[&](float t){State s;s.v=8.5f;s.s=96+t*8.5f;float k=easeIO(t/7.5f,0.7f);float rel=mix(15.5f,-5.6f,k);float cs=s.s+rel;float cu=H.u(cs);V3 p=hp(cu,mix(-3.6f,-5.4f,k),mix(1.9f,2.75f,k));V3 loco=H.at(s.s+1.5f)+V3{0,2.0f,0},em=H.at(s.s+OE)+V3{0,2.7f,0};V3 q=mix(loco,em,smooth(0.30f,0.85f,k));s.cam.look(p,q,mix(36,42,k));s.cam.focus=dot(q-p,s.cam.f);s.cam.ap=6;handheld(s.cam,t,0.012f);s.expo=1.30f;s.env.amb=1.35f;s.bloom=0.12f;s.snowN=7000;s.snowSize=0.014f;return s;}});
+    // C - the market lane under the boughs
+    shots.push_back({"C",7.5f,[&](float t){State s;s.v=8.5f;s.s=H.s(0.176f)+4+t*9.0f;s.lightS=H.s(0.176f)-10+ (t<0.4f?0:(t-0.4f)*15.5f);float cs=H.s(0.176f)+easeIO(t/7.5f,0.25f)*9.0f;float cu=H.u(cs);float W=hW(cu);(void)W;V3 p=hp(cu,10.9f,1.72f);float qu=H.u(cs+15);V3 q=hp(qu,mix(11.6f,11.0f,t/7.5f),mix(2.9f,2.6f,t/7.5f));s.cam.look(p,q,52);s.cam.focus=9.5f;s.cam.ap=5.5f;handheld(s.cam,t,0.016f);s.expo=1.12f;s.lamp=0.46f;s.env.amb=1.5f;s.people=true;s.bloom=0.12f;s.snowN=5200;s.snowSize=0.013f;s.snowAmt=.8f;return s;}});
+    // D - time-lapse climb: the line of light winds up the tree
+    shots.push_back({"D",10,[&](float t){State s;float k=t/10;float ue=mix(0.9f,6.95f,easeIO(k,0.2f));s.s=H.s(ue);s.v=60;float az=TAU*(0.02f+0.50f*k);float y=hy(ue)+mix(16.f,30.f,k);float r=mix(176,112,easeIO(k,0.6f));V3 p{cosf(az)*r,y,sinf(az)*r};V3 q{0,hy(ue)+mix(16.f,4.f,k),0};s.cam.look(p,q,mix(46,48,k));s.expo=1.22f;s.skyT=t*14;s.snowN=2200;s.snowBox={90,60,110};s.snowSize=0.030f;s.snowAmt=.6f;s.bloom=0.11f;s.chim=false;s.smokeRate=0.35f;s.env.dusk=0.7f;s.lift=13;return s;}});
+    // E - the ember rises, the star wakes, colour pours down the tree
+    shots.push_back({"E",7.5f,[&](float t){State s;float e=1-powf(1-sat(t/2.2f),2);s.s=H.smax-13+e*3.5f;s.v=3.2f*(1-sat(t/2.2f));s.lightS=1e5f;float tf=sat((t-0.35f)/2.15f);V3 a=H.at(s.s+OE)+V3{0,2.5f,0};float az=atan2f(a.z,a.x);float k1=easeIO(sat(t/2.5f),0.4f),k2=ease(sat((t-2.55f)/4.6f));float A=az+0.30f+0.05f*t;
+      float ey=mix(a.y,STARY,easeIO(tf,0.8f));float er=mix(len(V3{a.x,0,a.z}),max(0.f,(181-ey)*0.46f+3.4f),smooth(0,0.22f,tf))*(1-smooth(0.80f,1.0f,tf))+1.9f*smooth(0.80f,1.0f,tf);float ea=mix(az,A,smooth(0,0.7f,tf))+0.22f*sinf(tf*9)*(1-tf);V3 mid{cosf(ea)*er,ey+0.3f*sinf(t*7)*(1-tf),sinf(ea)*er};
+      s.emberAt=mid;s.emberFly=t>0.35f&&tf<1?1.f:0.f;s.tStar=t-2.5f;float r=mix(mix(29.f,27.f,k1),128,k2);float y=mix(mix(158.5f,169.f,k1),166,k2);V3 p{cosf(A)*r,y,sinf(A)*r};V3 fo=mix(V3{a.x*0.75f,a.y+1.2f,a.z*0.75f},V3{0,STARY-3.5f,0},easeIO(sat((t-0.35f)/2.0f),0.85f));V3 q=mix(fo,V3{0,139,0},ease(sat((t-2.75f)/3.6f)));s.cam.look(p,q,mix(50,48,k2));s.cam.focus=len(q-p);s.cam.ap=2.5f*(1-k2);s.expo=1.18f*(1-0.10f*sat(s.tStar));s.bloom=0.12f;s.glare=t<2.5f?0:(1.0f*expf(-(t-2.5f)*1.6f)+0.42f);s.snowN=3000;s.snowBox={60,40,70};s.snowSize=0.020f;s.env.aurora=0.0f+0.9f*smooth(4.0f,7.5f,t);s.env.dusk=0.38f;return s;}});
+    // F - one light wakes the world
+    shots.push_back({"F",15.f,[&](float t){State s;s.train=true;s.s=H.smax-9.5f;s.v=0;s.lightS=1e5f;s.tStar=20;s.tFar=t-0.8f;float k=easeIO(t/14.5f,0.70f);float az=mix(0.62f,0.33f,k);float r=mix(215,640,k);float y=mix(150,112,k);V3 p{cosf(az)*r,y,sinf(az)*r};V3 q{mix(0,-18,k),mix(114,102,k),mix(0,28,k)};s.cam.look(p,q,mix(42,40,k));s.expo=1.18f;s.bloom=0.115f;s.glare=0.30f;s.env.moonDir=LOWMOON;s.env.moonSize=0.046f;s.env.aurora=mix(0.8f,1.15f,smooth(0,5,t));s.snowN=3500;s.snowBox={130,90,150};s.snowSize=0.040f;s.snowAmt=.55f;s.title=smooth(9.4f,11.2f,t);s.titleScale=1+0.014f*(t-9)/6;s.fade=1-smooth(13.7f,14.9f,t);s.env.dusk=0.55f;s.lift=17;s.bank=0.30f;
+      s.sleigh=true;s.slS=(t-8.1f)*27;s.chim=false;return s;}});
+  }
+
+  // stage dynamic objects for time t; x at t, prev at t-dt
+  vector<Puff> puffs;vector<Spark> sparks;
+  void addDyn(int proto,const Xf&x,const Xf&pv,float seed,const V3*t=nullptr,float lit=1){Inst I;I.proto=proto;I.x=x;I.prev=pv;I.seed=seed;I.lit=lit;if(t)for(int k=0;k<4;k++)I.tint[k]=t[k];I.kind=9;T.insts.push_back(I);}
+  void stage(const Shot&sh,const State&S,const State&S0,float t,float tAbs){
+    T.insts.resize(T.nStatic);T.dyn.clear();P.macro.clear();P.drawn.clear();puffs.clear();sparks.clear();float dt=1/FPS;
+    float eS=S.lightS>-1e8f?S.lightS:S.s+OE;
+    for(size_t i=0;i<T.nStatic;i++){Inst&I=T.insts[i];if(I.kind==5){int fi=0;(void)fi;continue;}I.lit=min(1.15f,ign(eS-I.s,I.seed*0.6f,tAbs));}
+    for(size_t f=0;f<w.far.size();f++)T.insts[w.far[f].inst].lit=min(1.2f,farOn(S.tFar,f,0.3f,0));
+    for(auto&l:T.lights)l.on=l.type==0?S.lamp*ign(eS-l.s,l.seed*0.7f,tAbs):l.type==1?0.62f*starWave(S.tStar,l.s,l.seed):l.type==3?0:0;
+    T.updateGrid();
+    float starOn=S.tStar<0?0:smooth(-0.09f,0.14f,S.tStar)*(1+2.2f*expf(-S.tStar*2.0f));T.env.starOn=starOn;
+    // bulbs
+    for(auto&b:T.bulbs){float on=0;if(b.type==0)on=ign(eS-b.s,b.seed*0.8f,tAbs);else if(b.type==1){on=starWave(S.tStar,b.s,b.seed);if(on>0)on*=0.62f+0.38f*sinf(tAbs*(1.2f+2.5f*b.seed)+b.seed*50);}else if(b.type==3)on=starOn;else if(b.type==2){int i=(int)b.s;const FarTree&f=w.far[i];on=farOn(S.tFar,i,sat((b.p.y-f.p.y)/(180*f.sc)),b.seed);if(on>0&&b.seed>0)on*=0.7f+0.3f*sinf(tAbs*(1+2*b.seed)+b.seed*40);}
+      if(on>0.01f)P.drawn.push_back({b.p,b.col*on,b.r});}
+    if(S.train){ struct C{int p;float o,h;const V3*t;};static const V3 tA[4]={hex(0x0E4530),hex(0xF3E3C3),v3(1),v3(1)},tB[4]={hex(0x6E101B),hex(0xF3E3C3),v3(1),v3(1)};C cs[5]={{w.pLoco,0,1.7f,nullptr},{w.pTender,OT,0.75f,nullptr},{w.pEmber,OE,1.35f,nullptr},{w.pCoach[0],OC1,2.1f,tA},{w.pCoach[1],OC2,2.1f,tB}};
+      for(auto&c:cs){float bob=0.012f*sinf(tAbs*9+c.o);Xf x=car(S.s+c.o,c.h)*Rz(bob*0.6f),pv=car(S0.s+c.o,c.h)*Rz(0.012f*sinf((tAbs-dt)*9+c.o)*0.6f);addDyn(c.p,x,pv,0.3f+c.o*0.01f,c.t);for(auto&b:T.protos[c.p].bulbs)P.drawn.push_back({x.pt(b.p),b.col*1.2f,b.r});
+        int ci=(int)(&c-cs);for(auto&ax:gAxles)if(ax.car==ci){int w0=ax.R>0.5f?0:ax.R<0.37f?1:ax.R>0.39f?2:3;addDyn(w.pAxle[w0],x*Tr(0,ax.R,ax.z)*Rx(S.s/ax.R),pv*Tr(0,ax.R,ax.z)*Rx(S0.s/ax.R),0.5f);}
+        if(ci==0){auto rod=[&](const Xf&q,float sv){float a=sv/0.56f;return q*Tr(0,0.56f-0.22f*sinf(a),-0.38f+0.22f*cosf(a));};addDyn(w.pRod,rod(x,S.s),rod(pv,S0.s),0.5f);for(int e=-1;e<=1;e+=2){auto mr=[&](const Xf&q,float sv){float a=sv/0.56f;V3 p{e*1.03f,0.56f-0.22f*sinf(a),-0.38f+0.22f*cosf(a)};V3 h{e*1.03f,0.74f,1.45f+0.22f*cosf(a)};Xf f=Frame(p,h-p);f.Z=f.Z*len(h-p);return q*f;};addDyn(w.pMain,mr(x,S.s),mr(pv,S0.s),0.5f);}}
+        for(auto&l:T.protos[c.p].lights){Light q;q.p=x.pt(l.p);q.dir=norm(x.vec(l.dir));q.col=l.col;q.rad=l.rad;q.hemi=l.hemi;q.on=1;T.dyn.push_back(q);}}
+      Xf x=car(S.s,1.7f);Light h;h.p=x.pt({0,2.98f,3.5f});h.dir=norm(x.vec({0,-0.12f,1}));h.col=V3{1,0.80f,0.52f}*520;h.rad=62;h.hemi=22;h.on=1;T.dyn.push_back(h);Light g;g.p=x.pt({0,1.0f,-1.2f});g.dir={0,-1,0};g.col=V3{1,0.35f,0.08f}*7;g.rad=7;g.hemi=0;g.on=1;T.dyn.push_back(g);
+      bool inLamp=S.emberFly<0.5f&&S.tStar<0;T.env.ember=inLamp?1:0.0f;Xf xe=car(S.s+OE,1.35f);if(inLamp){float fl=0.92f+0.16f*vnoise({tAbs*5,0,0});for(int k=0;k<4;k++){float a=PI/4+k*PI/2;Light e;e.p=xe.pt({1.25f*cosf(a),2.55f,1.25f*sinf(a)});e.dir=norm(xe.vec({cosf(a),-0.05f,sinf(a)}));e.col=V3{1.0f,0.45f,0.13f}*(23*fl);e.rad=30;e.hemi=0.55f;e.on=1;T.dyn.push_back(e);}V3 ec=xe.pt({0,2.35f,0});P.macro.push_back({ec,V3{1,0.45f,0.13f}*300,4});P.drawn.push_back({ec,V3{1.0f,0.55f,0.20f}*7,0.30f});}
+      // locomotive smoke, left behind along the line
+      V3 stack=T.protos[w.pLoco].smoke[0];float rate=8.5f*S.smokeRate;int n0=(int)floorf(tAbs*rate);for(int i=0;i<(int)(46*S.smokeRate)+4;i++){int id=n0-i;float born=id/rate,age=tAbs-born+hf(id)*0.05f;if(age<0||age>5.2f)continue;float sv=S.s-S.v*age;V3 p=car(sv,1.7f).pt(stack);float rise=2.6f*(1-expf(-age*1.1f))+0.55f*age;p+=V3{0.55f*age+0.5f*(hf(id,1)-0.5f)*age,rise,0.25f*age+0.5f*(hf(id,2)-0.5f)*age}+norm(V3{p.x,0,p.z})*(0.35f*age);float r=(0.34f+0.72f*powf(age,0.75f))*S.smokeScale*(0.8f+0.4f*hf(id,3));float a=0.60f*smooth(0,0.12f,age)*powf(1-age/5.2f,2.4f);puffs.push_back({p,r,a,hf(id,4)*10,V3{1.0f,0.42f,0.12f}*(0.55f*expf(-age*2.6f))});}
+      // embers shed by the lantern
+      if(inLamp)for(int i=0;i<90;i++){float life=1.1f+1.4f*hf(i,40);float ph=fract((tAbs/life)+hf(i,41));float age=ph*life;int cyc=(int)floorf(tAbs/life+hf(i,41));uint32_t h=hu(i,cyc+7);float sv=S.s+OE-S.v*age*0.8f;V3 b=car(sv,1.35f).pt({0,3.9f,0});auto pos=[&](float ag){return b+V3{(hf(h)-0.5f)*2.4f*ag+0.25f*sinf(ag*6+i),0.9f*ag+0.6f*hf(h+1)*ag+0.15f*sinf(ag*5+i*2),(hf(h+2)-0.5f)*2.4f*ag};};float f=smooth(0,0.1f,ph)*(1-ph)*(1-ph);sparks.push_back({pos(age),pos(age-dt)-w.path.tan(sv)*(0.0f),V3{1.0f,0.45f,0.10f}*(9*f),0.020f});}
+    }
+    if(S.emberFly>0){V3 e=S.emberAt,e0=S0.emberFly>0?S0.emberAt:S.emberAt;Light l;l.p=e;l.dir={0,-1,0};l.col=V3{1.0f,0.50f,0.16f}*95;l.rad=40;l.hemi=0;l.on=1;T.dyn.push_back(l);P.macro.push_back({e,V3{1,0.48f,0.15f}*900,5});P.drawn.push_back({e,V3{1.0f,0.62f,0.26f}*26,0.34f});for(int i=0;i<150;i++){float a=hf(i,3)*1.3f;float k=1-a/1.3f;State q=sh.f(max(0.f,t-a));if(q.emberFly<=0)continue;V3 j{(hf(i,5)-0.5f),(hf(i,6)-0.5f),(hf(i,7)-0.5f)};V3 p=q.emberAt+j*(0.3f+1.6f*a)-V3{0,0.8f*a*a,0};sparks.push_back({p,p+(e0-e)*0.15f,V3{1,0.55f,0.18f}*(10*k*k),0.028f});}}
+    if(S.tStar>=0){float on=starOn;V3 st{0,STARY,0};for(int k=0;k<5;k++){float a=TAU*k/5+0.3f;Light l;l.p=st+V3{cosf(a)*6.5f,-1.5f,sinf(a)*6.5f};l.dir=norm(V3{cosf(a),-0.55f,sinf(a)});l.col=V3{1.0f,0.74f,0.38f}*(330*on);l.rad=85;l.hemi=0.6f;l.on=1;T.dyn.push_back(l);}P.macro.push_back({st,V3{1.0f,0.70f,0.36f}*(3400*on),10});
+      if(S.tStar<4)for(int i=0;i<420;i++){V3 d=norm(V3{hf(i,11)-0.5f,hf(i,12)-0.42f,hf(i,13)-0.5f});float v=9+26*hf(i,14);auto pos=[&](float a){return st+d*(v*(1-expf(-a*1.25f))/1.25f+2)-V3{0,1.5f*a*a,0};};float k=max(0.f,1-S.tStar/(1.5f+2.5f*hf(i,15)));sparks.push_back({pos(S.tStar),pos(max(0.f,S.tStar-dt)),mix(V3{1,0.72f,0.35f},V3{1,0.45f,0.15f},hf(i,16))*(12*k*k),0.05f});}}
+    // warm breath of the village on the clouds
+    {float lit=0;for(int k=0;k<8;k++){float u=k+0.5f;float on=min(1.f,ign(eS-w.path.s(u),0,0));float son=S.tStar>=0?min(1.f,starWave(S.tStar,STARY-hy(u),0)):0;V3 c=V3{1.0f,0.52f,0.21f}*(420*on)+V3{0.95f,0.52f,0.30f}*(420*son);if(lum(c)>0)P.macro.push_back({V3{0,hy(u)*0.45f+6,0},c*(k<3?1.f:0.5f),72});lit+=on;}}
+    for(size_t f=0;f<w.far.size();f++){float on=min(1.4f,farOn(S.tFar,f,0.4f,0));if(on>0)P.macro.push_back({w.far[f].p+V3{0,46,0},V3{1.0f,0.56f,0.26f}*(1050*on*w.far[f].sc),62});}
+    if(S.chim)for(size_t i=0;i<w.chimneys.size();i++){float on=ign(eS-w.chimS[i],0,0);if(on<=0)continue;V3 c=w.chimneys[i];if(dot(c-S.cam.p,S.cam.f)<0||len(c-S.cam.p)>95)continue;for(int k=0;k<7;k++){float ph=fract(tAbs*0.16f+hf(i,2)+k/7.f);float age=ph*6;V3 p=c+V3{0.35f*age+0.2f*sinf(age+i),0.85f*age,0.12f*age};puffs.push_back({p,0.22f+0.24f*age,0.34f*smooth(0,0.1f,ph)*(1-ph)*min(1.f,on),hf(i,k)*9,{}});}}
+    if(S.people)for(auto&p:w.walkers){if(p.skip)continue;auto xf=[&](float tm,float&ph){float du=p.still?0:p.dir*p.speed*tm/(TAU*(hR(p.u)-p.o));float u=p.u+du;ph=p.still?0:tm*p.speed*4.4f+p.phase;V3 q=hp(u,p.o,0.05f+(p.still?0:0.028f*fabsf(sinf(ph))));V3 fw=p.still?V3{cosf(p.face),0,sinf(p.face)}:htan(u,p.o)*p.dir;fw.y=0;return Frame(q,fw)*Ry(p.still?0.12f*sinf(tm*0.6f+p.phase):0)*Sc(p.scale);};float ph,ph0;Xf x=xf(tAbs,ph),x0=xf(tAbs-dt,ph0);if(len(x.T-S.cam.p)>75||dot(x.T-S.cam.p,S.cam.f)<-2)continue;if(len(x.T-S.cam.p)<1.5f)continue;
+        addDyn(w.pBody[p.body],x,x0,p.seed,p.tint);for(int s=-1;s<=1;s+=2){float a=p.still?0:0.50f*sinf(ph+(s>0?0:PI)),a0=p.still?0:0.50f*sinf(ph0+(s>0?0:PI));addDyn(w.pLeg,x*Tr(s*0.105f,0.44f,0)*Rx(-a),x0*Tr(s*0.105f,0.44f,0)*Rx(-a0),p.seed,p.tint);float ar=p.body>=4?-0.95f:p.still?-0.35f:0.8f*a;addDyn(w.pArm,x*Tr(s*0.225f,1.04f,0)*Rz(s*0.24f)*Rx(ar),x0*Tr(s*0.225f,1.04f,0)*Rz(s*0.24f)*Rx(p.body>=4?-0.95f:p.still?-0.35f:0.8f*a0),p.seed,p.tint);}}
+    if(S.sleigh){V3 m=T.env.moonDir;State c0=sh.f(8.1f);V3 org=c0.cam.p+m*300;V3 dr=norm(cross(m,V3{0,1,0}));dr=norm(dr+V3{0,0.13f,0});auto pos=[&](float s){return org+dr*s+V3{0,7*sinf(s*0.018f)-1,0};};auto fr=[&](float s){return Frame(pos(s),pos(s+0.5f)-pos(s-0.5f));};float s=S.slS,s0=S0.slS;addDyn(w.pSleigh,fr(s)*Sc(1.7f),fr(s0)*Sc(1.7f),0.4f);for(int k=0;k<8;k++){float o=6.2f+(k/2)*4.4f;float sd=(k&1)?1.3f:-1.3f;float gl=0.18f*sinf(tAbs*7+k);addDyn(w.pDeer,fr(s+o)*Tr(sd,0.5f+gl,0)*Rx(0.15f*sinf(tAbs*7+k))*Sc(1.7f),fr(s0+o)*Tr(sd,0.5f+gl,0)*Sc(1.7f),0.5f);}
+      for(int i=0;i<620;i++){float a=hf(i,51)*3.2f;float ss=s-a*27-2;V3 p=pos(ss)+V3{hf(i,52)-0.5f,hf(i,53)-0.5f,hf(i,54)-0.5f}*(0.8f+3.0f*a)-V3{0,1.6f*a*a,0};float k=1-a/3.2f;float tw=0.4f+0.6f*sinf(tAbs*9+i);sparks.push_back({p,p,V3{1.0f,0.72f,0.36f}*(8*k*k*max(0.f,tw)),0.13f});}}
+  }
+  void frame(const Shot&sh,float t,int spp,uint32_t fi,float t0Abs,vector<uint8_t>&rgb,bool verbose){double a=now();float dt=1/FPS;State S=sh.f(t),S0=sh.f(max(0.f,t-dt));if(t<dt*0.5f){State S1=sh.f(dt);S0=S;(void)S1;}float tAbs=t0Abs+t;T.env=S.env;T.env.time=tAbs+S.skyT;
+    P.lift=S.lift;P.bank=S.bank;stage(sh,S,S0,t,tAbs);T.commit();double b=now();T.trace(S.cam,S0.cam,spp,fi);double c=now();T.denoise();double d=now();P.volumetrics(S.cam,fi,S.haze);double e=now();P.composite(S.cam);P.smoke(S.cam,puffs);P.sparks(S.cam,S0.cam,sparks);P.dof(S.cam);P.bulbs(S.cam,2.6f);P.snow(S.cam,S0.cam,tAbs,dt*0.5f,S.snowN,S.snowBox,S.snowSize,S.snowAmt);P.motionBlur(0.5f);
+    if(S.glare>0)P.glare(S.cam,{0,STARY,0},V3{1.0f,0.76f,0.44f}*(S.glare*3.2f),clampf(26.f/len(S.cam.p-V3{0,STARY,0})*0.9f,0.10f,0.55f),true);P.drawTitle(S.title,V3{1.0f,0.86f,0.62f}*1.35f,S.titleScale);P.bloom(S.bloom);P.grade(S.expo*1.45f,S.fade,fi,rgb);double f=now();
+    if(verbose)printf("%s t=%.2f stage %.2f trace %.2f oidn %.2f vol %.2f post %.2f = %.2fs\n",sh.id,t,b-a,c-b,d-c,e-d,f-e,f-a);}
+};
