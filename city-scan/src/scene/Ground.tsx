@@ -31,7 +31,8 @@ void main(){
   float dist = length(cameraPosition - vW);
   float grain = vnoise(vW.xz * 3.1) * .5 + vnoise(vW.xz * .7) * .5;
   float px = max(length(fwidth(vW.xz)), 1e-3);
-  vec3 lamp = vec3(1., .57, .26), alb = vec3(.05), light = vec3(.020, .024, .036);
+  float rad = length(vW.xz), on = grid(vW.xz, 0.);
+  vec3 lamp = LAMP * on, alb = vec3(.05), light = mix(vec3(.014, .015, .022), vec3(.030, .046, .080), uMoon * (1. - on * .7));
   float wet = .5, rough = .6;
 
   if (kind == 0.) { alb = vec3(.115, .115, .125) * (.6 + .6 * grain); light += lamp * .16; wet = .35; }
@@ -40,16 +41,16 @@ void main(){
     vec2 t = abs(fract(vW.xz / 1.5) - .5);
     float joint = smoothstep(.47, .5, max(t.x, t.y)) * clamp(.4 / px, 0., 1.) * step(px, .5);
     alb = vec3(.30, .29, .285) * (.75 + .4 * grain) * (1. - .35 * joint);
-    light += lamp * (.16 + .95 * pools(vG.y, vG.z, vG.w)); wet = .55;
+    light += lamp * (.12 + .80 * pools(vG.y, vG.z, vG.w)); wet = .55;
   } else if (kind == 2.) {
     float worn = fbm(vec2(vG.y * .8, vG.z * .05));
     alb = vec3(.075, .077, .084) * (.7 + .7 * worn) * (.85 + .3 * grain);
     float curb = smoothstep(.45, .2, vG.w - abs(vG.y)) * clamp(.5 / px, 0., 1.);
     alb = mix(alb, vec3(.34), curb * .7);
-    light += lamp * (.55 + 2.1 * pools(vG.y, vG.z, vG.w)); wet = 1.;
+    light += lamp * (.26 + 1.7 * pools(vG.y, vG.z, vG.w)); wet = 1.;
   } else {
     alb = mix(vec3(.62, .40, .10), vec3(.62), step(.7, vG.y)) * (.55 + .55 * grain);
-    light += lamp * .9; wet = .6;
+    light += lamp * .5; wet = .6;
   }
   // The mapped area ends somewhere: let its street light die out before that edge
   light *= mix(.12, 1., smoothstep(3000., 1700., length(vW.xz)));
@@ -68,8 +69,23 @@ void main(){
   }
   refl /= wsum;
   float c = max(V.y, 0.);
-  float fr = .035 + .965 * pow(1. - c, 5.);
+  float fr = .05 + .95 * pow(1. - c, 4.);
   col += refl * fr * wet * mix(.62, 1.05, puddle);
+
+  // The burning ring that builds the city, and the radar sweep later on
+  float behind = uReveal - rad;
+  float built = smoothstep(120., 520., behind);
+  vec3 wire = (kind == 2. || kind == 3.) ? vec3(.10, .040, .014) : kind == 1. ? vec3(.050, .019, .007) : vec3(.016, .006, .003);
+  col = mix(wire * step(0., behind), col, built);
+  col += EMBER * (1.9 * sweep(behind, 16., 46.) + .16 * sweep(behind, 130., 260.)) * step(uReveal, 9000.);
+  if (uScanA > 0.) {
+    float d = uScan - rad, wake = d > 0. ? exp(-d / 520.) : 0.;
+    float aa = max(px, .6);
+    float arcs = smoothstep(aa * 1.6, aa * .5, abs(mod(rad - uScan * .12, 185.) - 92.)) * smoothstep(-.35, .25, sin(atan(vW.z, vW.x) * 2. + floor(rad / 185.) * 2.1));
+    float spokes = smoothstep(aa * 1.4, aa * .4, abs(sin(atan(vW.z, vW.x) * 3. + .4)) * rad / 3.) * step(60., rad);
+    col *= 1. - .3 * wake * uScanA;
+    col += CYAN * uScanA * (sweep(d, 7., 34.) * 1.25 + wake * (.030 + .42 * arcs + .13 * spokes));
+  }
   gl_FragColor = vec4(haze(col, vW, cameraPosition), 1.);
 }`;
 
@@ -87,5 +103,5 @@ export const Ground: React.FC<{ city: City }> = ({ city }) => {
       }),
     [],
   );
-  return <mesh geometry={city.ground} material={material} frustumCulled={false} renderOrder={-5} userData={{ skipReflection: true }} />;
+  return <mesh geometry={city.ground[0]} material={material} frustumCulled={false} renderOrder={-5} userData={{ skipReflection: true }} />;
 };

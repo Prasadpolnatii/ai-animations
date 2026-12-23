@@ -3,6 +3,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import earcut from "earcut";
+import { buildStreetKit } from "./street-kit.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const cfg = JSON.parse(readFileSync(`${root}place.config.json`, "utf8"));
@@ -96,6 +97,8 @@ const KIND = { WALL: 0, ROOF: 1, CROWN: 2, WOOD: 3, HERO: 4 };
 const solid = new Mesh([["position", 3], ["normal", 3], ["aA", 4], ["aB", 4], ["aC", 3]]);
 const edges = new Mesh([["position", 3], ["aB", 4], ["aC", 3]]);
 const ground = new Mesh([["position", 3], ["aG", 4]]);
+const props = new Mesh([["position", 3], ["normal", 3], ["aT", 4], ["aCol", 3]]);
+const wallList = [];
 
 const collision = [];
 const stats = { buildings: 0, measured: 0, levels: 0, estimated: 0, context: 0 };
@@ -119,8 +122,7 @@ const emitRoof = (rings, y, b, kind) => {
 };
 const line = (a, b, info, fade = 1) => {
   const aB = [info.seed, fade, info.top, info.detail];
-  edges.push(...a, ...aB, ...info.c);
-  edges.push(...b, ...aB, ...info.c);
+  edges.i.push(edges.push(...a, ...aB, ...info.c), edges.push(...b, ...aB, ...info.c));
 };
 const emitWalls = (rings, y0, y1, b, kind, withEdges) => {
   for (const [k, ring] of rings.entries()) {
@@ -132,6 +134,7 @@ const emitWalls = (rings, y0, y1, b, kind, withEdges) => {
       const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz);
       if (len < 0.05) continue;
       const nx = dz / len, nz = -dx / len;
+      if (withEdges && b.detail > 0.5 && y0 < 1) wallList.push({ p, q, nx, nz, len, y0, y1 });
       const wallSeed = (b.seed + i * 0.0137) % 1;
       const vert = (x, y, z, u) => solid.push(x, y, z, nx, 0, nz, u, len, y0, y1, wallSeed, kind, b.top, b.detail, ...b.c);
       const v0 = vert(p[0], y0, p[1], 0), v1 = vert(q[0], y0, q[1], len), v2 = vert(q[0], y1, q[1], len), v3 = vert(p[0], y1, p[1], 0);
@@ -329,7 +332,8 @@ for (const o of outlines) {
   const useParts = ps.length > 0 && (ground0 > o.area * 0.55 || baseTop > 3);
   const needsBase = useParts && ground0 <= o.area * 0.55;
   const tops = ps.map((p) => heightOf(p.t, p.id, p.area)[0]);
-  const top = useParts ? Math.max(...tops) : h;
+  // The full height, antennas included, so the whole building can sink below the ground
+  const top = Math.max(useParts ? 0 : h, ...tops);
   if (!o.far) stats[useParts && src === "estimated" ? "measured" : src]++;
   const hero = Math.hypot(...o.c) < 45 && top > 300;
   const b = { seed: hash(o.id, 0), top, detail: o.far ? 0 : 1, c: [o.c[0], o.c[1], hero ? 1 : 0], hero };
@@ -349,7 +353,6 @@ for (const p of parts.filter((q) => !q.owner)) {
 for (const [rings, t, y0, y1, b, id] of volumes) {
   if (y1 - y0 < 0.2) continue;
   emitVolume(rings, t, y0, y1, b, id, b.detail > 0);
-  if (!b.detail) continue;
   collision.push({ r: rings[0].flatMap((p) => p.map((x) => +x.toFixed(1))), y0: +y0.toFixed(1), y1: +y1.toFixed(1) });
 }
 // ---------------------------------------------------------------- roads
@@ -486,16 +489,58 @@ for (const [k, r] of roads.entries()) {
   }
 }
 
+// ---------------------------------------------------------------- street furniture on the flight path
+const grid = new Map();
+collision.forEach((c) => {
+  if (c.y0 > 2) return;
+  const r = [];
+  for (let i = 0; i < c.r.length; i += 2) r.push([c.r[i], c.r[i + 1]]);
+  const [x0, z0, x1, z1] = bounds(r);
+  for (let x = Math.floor(x0 / 40); x <= Math.floor(x1 / 40); x++) for (let z = Math.floor(z0 / 40); z <= Math.floor(z1 / 40); z++) {
+    const k = `${x},${z}`;
+    (grid.get(k) ?? grid.set(k, []).get(k)).push(r);
+  }
+});
+const inBuilding = (x, z) => (grid.get(`${Math.floor(x / 40)},${Math.floor(z / 40)}`) ?? []).some((r) => inside(r, x, z));
+const kit = buildStreetKit({ mesh: props, walls: wallList, lamps, signals, line: cfg.streetRun, hash, inBuilding });
+
 // ---------------------------------------------------------------- write
+// Group triangles into 450 m tiles, so whatever the camera cannot see is skipped.
+const TILE = 450;
+const tiled = (m, per) => {
+  const o = m.stride;
+  const buckets = new Map();
+  for (let i = 0; i < m.i.length; i += per) {
+    const v = m.i[i] * o, k = `${Math.floor(m.v[v] / TILE)},${Math.floor(m.v[v + 2] / TILE)}`;
+    (buckets.get(k) ?? buckets.set(k, []).get(k)).push(i);
+  }
+  const index = [], tiles = [];
+  for (const list of buckets.values()) {
+    const start = index.length, lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const i of list) for (let k = 0; k < per; k++) {
+      const id = m.i[i + k];
+      index.push(id);
+      for (let a = 0; a < 3; a++) (lo[a] = Math.min(lo[a], m.v[id * o + a])), (hi[a] = Math.max(hi[a], m.v[id * o + a]));
+    }
+    const c = lo.map((x, a) => (x + hi[a]) / 2);
+    tiles.push([start, index.length - start, ...c.map((x) => +x.toFixed(1)), +Math.hypot(...hi.map((x, a) => x - c[a])).toFixed(1)]);
+  }
+  m.i = index;
+  return tiles;
+};
 mkdirSync(`${root}public/city`, { recursive: true });
-const manifest = { place: cfg, stats, lamps, signals, collision, meshes: {}, named: named.sort((a, b) => b[1] - a[1]) };
+const total = stats.buildings + stats.context;
+const manifest = { total, meshes: {} };
 manifest.roads = roads.map((r) => ({ name: r.name, cls: r.cls, oneway: r.oneway, w: +r.w.toFixed(1), lanes: r.lanes, core: r.core, pts: r.pts.flatMap((p) => p.map((x) => +x.toFixed(2))) }));
-for (const [name, m] of Object.entries({ solid, edges, ground })) {
+for (const [name, m, per] of [["solid", solid, 3], ["edges", edges, 2], ["ground", ground, 0], ["props", props, 3]]) {
+  const tiles = per ? tiled(m, per) : [];
   const v = Float32Array.from(m.v), i = Uint32Array.from(m.i);
   writeFileSync(`${root}public/city/${name}.bin`, Buffer.concat([Buffer.from(v.buffer), Buffer.from(i.buffer)]));
-  manifest.meshes[name] = { attrs: m.attrs, vertices: m.n, indices: i.length };
+  manifest.meshes[name] = { attrs: m.attrs, vertices: m.n, indices: i.length, tiles };
 }
 writeFileSync(`${root}public/city/city.json`, JSON.stringify(manifest));
-console.log(stats, Object.fromEntries(Object.entries(manifest.meshes).map(([k, m]) => [k, [m.vertices, m.indices]])));
-console.log("roads", roads.length, "lamps", lamps.length, "signals", signals.length);
-console.log(manifest.named.slice(0, 14).map((n) => n.join(" ")).join("\n"));
+writeFileSync(`${root}data/collision.json`, JSON.stringify(collision));
+console.log(stats, "total", total);
+console.log(Object.entries(manifest.meshes).map(([k, m]) => `${k}: ${m.vertices} vertices, ${m.indices} indices, ${m.tiles.length} tiles`).join("\n"));
+console.log("street kit", kit);
+console.log(named.sort((a, b) => b[1] - a[1]).slice(0, 8).map((n) => n.join(" ")).join("\n"));

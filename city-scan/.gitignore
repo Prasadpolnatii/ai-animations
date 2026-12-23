@@ -8,3 +8,4 @@ out
 
 # Built from data/raw with "npm run city"
 public/city
+data/collision.json

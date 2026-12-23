@@ -1,9 +1,36 @@
 {
   "place": "Midtown",
   "city": "New York",
-  "bbox": { "south": 40.742, "west": -73.9935, "north": 40.7545, "east": -73.974 },
-  "contextBbox": { "south": 40.728, "west": -74.011, "north": 40.77, "east": -73.957 },
-  "contextTiles": [3, 4],
-  "origin": { "name": "Empire State Building", "lat": 40.74844, "lon": -73.98566 },
-  "timezone": "EST"
+  "bbox": {
+    "south": 40.742,
+    "west": -73.9935,
+    "north": 40.7545,
+    "east": -73.974
+  },
+  "contextBbox": {
+    "south": 40.728,
+    "west": -74.011,
+    "north": 40.77,
+    "east": -73.957
+  },
+  "contextTiles": [
+    3,
+    4
+  ],
+  "origin": {
+    "name": "Empire State Building",
+    "lat": 40.74844,
+    "lon": -73.98566
+  },
+  "timezone": "EST",
+  "streetRun": [
+    [
+      -226,
+      575
+    ],
+    [
+      60,
+      59
+    ]
+  ]
 }

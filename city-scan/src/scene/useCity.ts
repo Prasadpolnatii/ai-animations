@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BufferAttribute, BufferGeometry, InterleavedBuffer, InterleavedBufferAttribute } from "three";
+import { BufferAttribute, BufferGeometry, InterleavedBuffer, InterleavedBufferAttribute, Sphere, Vector3 } from "three";
 import { staticFile, useDelayRender } from "remotion";
 
 export type Road = {
@@ -11,19 +11,12 @@ export type Road = {
   core: boolean;
   pts: number[];
 };
-type MeshInfo = { attrs: [string, number][]; vertices: number; indices: number };
-type Manifest = {
-  roads: Road[];
-  lamps: [number, number, number, number][];
-  meshes: Record<"solid" | "edges" | "ground", MeshInfo>;
-};
-export type City = {
-  roads: Road[];
-  lamps: Manifest["lamps"];
-  solid: BufferGeometry;
-  edges: BufferGeometry;
-  ground: BufferGeometry;
-};
+type Tile = [start: number, count: number, x: number, y: number, z: number, radius: number];
+type MeshInfo = { attrs: [string, number][]; vertices: number; indices: number; tiles: Tile[] };
+type MeshName = "solid" | "edges" | "ground" | "props";
+type Manifest = { total: number; roads: Road[]; meshes: Record<MeshName, MeshInfo> };
+/** Each mesh is a list of tiles that share one buffer, so hidden tiles cost nothing. */
+export type City = { total: number; roads: Road[] } & Record<MeshName, BufferGeometry[]>;
 
 const get = async (file: string) => {
   const res = await fetch(staticFile(`city/${file}`));
@@ -36,26 +29,35 @@ const loadMesh = async (name: string, info: MeshInfo) => {
   const stride = info.attrs.reduce((s, a) => s + a[1], 0);
   const floats = info.vertices * stride;
   const data = new InterleavedBuffer(new Float32Array(buf, 0, floats), stride);
-  const geometry = new BufferGeometry();
+  const index = new BufferAttribute(new Uint32Array(buf, floats * 4, info.indices), 1);
+  const tiles: Tile[] = info.tiles.length ? info.tiles : [[0, info.indices, 0, 0, 0, 1e6]];
   let offset = 0;
-  for (const [attr, size] of info.attrs) {
-    geometry.setAttribute(attr, new InterleavedBufferAttribute(data, size, offset));
+  const attrs = info.attrs.map(([attr, size]) => {
+    const a = new InterleavedBufferAttribute(data, size, offset);
     offset += size;
-  }
-  if (info.indices) geometry.setIndex(new BufferAttribute(new Uint32Array(buf, floats * 4, info.indices), 1));
-  return geometry;
+    return [attr, a] as const;
+  });
+  return tiles.map(([start, count, x, y, z, radius]) => {
+    const g = new BufferGeometry();
+    attrs.forEach(([attr, a]) => g.setAttribute(attr, a));
+    g.setIndex(index);
+    g.setDrawRange(start, count);
+    g.boundingSphere = new Sphere(new Vector3(x, y, z), radius);
+    return g;
+  });
 };
 
 let cached: Promise<City> | null = null;
 const loadCity = () =>
   (cached ??= (async () => {
     const m: Manifest = await (await get("city.json")).json();
-    const [solid, edges, ground] = await Promise.all([
+    const [solid, edges, ground, props] = await Promise.all([
       loadMesh("solid", m.meshes.solid),
       loadMesh("edges", m.meshes.edges),
       loadMesh("ground", m.meshes.ground),
+      loadMesh("props", m.meshes.props),
     ]);
-    return { roads: m.roads, lamps: m.lamps, solid, edges, ground };
+    return { total: m.total, roads: m.roads, solid, edges, ground, props };
   })());
 
 /** Holds the render until the city is in memory, so no frame is ever black. */

@@ -8,5 +8,5 @@ for (const weight of ["400", "500", "600"]) {
 }
 
 export const RemotionRoot: React.FC = () => (
-  <Composition id="CityScan" component={Film} durationInFrames={DURATION} fps={FPS} width={WIDTH} height={HEIGHT} />
+  <Composition id="CityScan" component={Film} defaultProps={{ samples: 10 }} durationInFrames={DURATION} fps={FPS} width={WIDTH} height={HEIGHT} />
 );

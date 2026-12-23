@@ -33,6 +33,9 @@
     "dev": "remotion studio",
     "map": "node scripts/fetch-map.mjs",
     "city": "node scripts/build-city.mjs",
+    "preview": "node scripts/render.mjs --name=preview --scale=0.4 --samples=6",
+    "final": "node scripts/render.mjs --name=final --scale=1 --samples=12",
+    "check-path": "node scripts/check-path.mjs",
     "lint": "eslint src && tsc"
   },
   "allowScripts": {

@@ -15,12 +15,13 @@ void main(){
   vec3 p = aR.xyz * box + fall * uTime;
   p = mod(p - cameraPosition + box * .5, box) - box * .5 + cameraPosition;
   p += normalize(fall) * aR.w * .62;
-  vA = smoothstep(23., 12., length(p - cameraPosition)) * smoothstep(1.5, 5., length(p - cameraPosition));
+  vA = smoothstep(23., 12., length(p - cameraPosition)) * smoothstep(1.5, 5., length(p - cameraPosition)) * smoothstep(1.2, 2.4, uTime);
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`;
 const fragment = /* glsl */ `
+${COMMON}
 varying float vA;
-void main(){ gl_FragColor = vec4(vec3(.62, .68, .80) * .055 * vA, 1.); }`;
+void main(){ gl_FragColor = vec4(mix(vec3(.80, .66, .56), vec3(.55, .66, .85), uMoon) * .05 * vA, 1.); }`;
 
 /** Thin streaks in a box that travels with the camera. */
 export const Rain: React.FC = () => {

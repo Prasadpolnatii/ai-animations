@@ -1,9 +1,11 @@
 export const COMMON = /* glsl */ `
 precision highp float;
-uniform float uTime;
-uniform vec2 uResolution;
-uniform vec3 uHazeLow;
-uniform vec3 uHazeHigh;
+uniform float uTime; uniform vec2 uResolution;
+uniform float uReveal; uniform float uScan; uniform float uScanA; uniform float uPower; uniform float uHeroDark; uniform float uMoon;
+
+const vec3 EMBER = vec3(1., .30, .085);
+const vec3 CYAN = vec3(.17, .80, .95);
+const vec3 LAMP = vec3(1., .50, .20);
 
 float h11(float p){ p = fract(p * .1031); p *= p + 33.33; p *= p + p; return fract(p); }
 float h21(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -17,34 +19,40 @@ float fbm(vec2 p){
   for (int i = 0; i < 4; i++){ s += a * vnoise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= .5; }
   return s;
 }
-// City glow on a low cloud deck. Used by the sky, by glass and by wet ground.
-const vec3 HORIZON = vec3(.031, .034, .048);
+
+// Rust-coloured city glow under a low cloud deck, slate blue once the power is gone
+vec3 horizonColor(){ return mix(vec3(.082, .034, .017), vec3(.020, .031, .056), uMoon); }
 vec3 skyColor(vec3 d){
   float h = clamp(d.y, 0., 1.);
-  vec3 c = mix(HORIZON * 1.1, vec3(.015, .023, .044), smoothstep(0., .30, h));
-  return mix(c, vec3(.008, .014, .032), smoothstep(.22, .95, h));
+  vec3 lit = mix(vec3(.078, .034, .019), vec3(.012, .014, .027), smoothstep(.02, .34, h));
+  vec3 dark = mix(vec3(.022, .034, .060), vec3(.009, .014, .027), smoothstep(0., .5, h));
+  return mix(lit, dark, uMoon);
 }
-// Haze that is thick near the streets and thins out with altitude.
+// Haze that is thick near the streets and thins out with altitude
 vec3 haze(vec3 col, vec3 wp, vec3 cam){
   vec3 v = wp - cam; float d = length(v);
-  const float k = 1. / 210.;
+  const float k = 1. / 190.;
   float a = v.y * k;
-  float avg = exp(-max(cam.y, 0.) * k) * (abs(a) < 1e-3 ? 1. : (1. - exp(-a)) / a);
-  float od = d * (.00062 * avg + .00016);
+  float avg = exp(-max(abs(cam.y), 0.) * k) * (abs(a) < 1e-3 ? 1. : (1. - exp(-a)) / a);
+  float od = d * (.00058 * clamp(avg, 0., 1.5) + .00013);
   float f = 1. - exp(-od);
-  vec3 tint = mix(uHazeHigh, uHazeLow, clamp(avg * .75, 0., 1.));
-  // Far away everything melts into the horizon, so the city has no visible end
-  tint = mix(tint, HORIZON, smoothstep(1400., 6500., d));
+  vec3 tint = mix(vec3(.010, .012, .021), vec3(.105, .043, .020), clamp(avg * .8, 0., 1.));
+  tint = mix(tint, vec3(.018, .028, .050), uMoon);
+  tint = mix(tint, horizonColor(), smoothstep(1200., 5200., d));
   return mix(col, tint, f);
 }
+
+// Leading edge of the radar sweep, with a soft wake behind it
+float sweep(float d, float lead, float wake){ return d < 0. ? exp(d / lead) : exp(-d / wake); }
+// 1 where the grid still has power
+float grid(vec2 p, float jitter){ return smoothstep(-8., 8., uPower - length(p) + jitter); }
 `;
 
-/** Buildings push up out of the ground, starting at the landmark. */
+/** Buildings push up out of the ground as the ring passes them. */
 export const RISE = /* glsl */ `
 float riseSink(vec2 c, float top, float seed){
-  float start = .25 + min(1.5, length(c) * .00085) + seed * .35;
-  float g = clamp((uTime - start) / 1.25, 0., 1.);
-  g = 1. - pow(1. - g, 4.);
-  return (1. - g) * (top + 3.);
+  float g = clamp((uReveal - length(c) * (1. + .05 * seed) - 8.) / (190. + top * .8), 0., 1.);
+  g = 1. - pow(1. - g, 3.);
+  return (1. - g) * (top + 16.); // 16 m more for tanks and plant rooms on the roof
 }
 `;
