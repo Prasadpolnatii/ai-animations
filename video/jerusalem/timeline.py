@@ -41,6 +41,13 @@ sf.write(W / 'voice.wav', out, SR); json.dump(dict(fps=FPS, scenes=sc), open(her
 # ---- titles and captions
 ts = lambda x: f'{int(x // 3600)}:{int(x // 60) % 60:02d}:{x % 60:05.2f}'; ev = []; add = lambda l, a, z, st, tx: ev.append(f'Dialogue: {l},{ts(a)},{ts(z)},{st},,0,0,0,,{tx}')
 COL = {'SCRIPTURE': '&H5FC3F2&', 'HISTORY': '&HF0C89A&', 'ARCHAEOLOGY': '&HA5D9A0&', 'TRADITION': '&HD9A8D9&', 'RECONSTRUCTION': '&HD8D8D8&', 'AROUND AD 30': '&H5FC3F2&'}
+tl = lambda g: len(' '.join(q[0] for q in g))
+def split(g, most=64):
+    """A clause stays on one caption if it fits the line; a longer one breaks before the joining word nearest its middle, never leaving a stray word."""
+    if tl(g) <= most: return [g]
+    J = ('and', 'but', 'that', 'with', 'from', 'out', 'who', 'when', 'to', 'in', 'of')
+    k = [i for i in range(2, len(g) - 2) if g[i][0].lower() in J and g[i - 1][0].lower() not in J] or [len(g) // 2]
+    i = min(k, key=lambda i: abs(tl(g[:i]) - tl(g[i:]))); return split(g[:i], most) + split(g[i:], most)
 for s in sc:
     a, z = s['s'] / FPS, s['e'] / FPS
     if s['id'] in T:
@@ -50,9 +57,10 @@ for s in sc:
     for (va, vz), ws in zip(s['v'], s['words']):
         grp, cur = [], []
         for i, (w, t) in enumerate(ws):
-            cur.append((w, t)); L = len(' '.join(q[0] for q in cur)); rest = len(ws) - i - 1
-            if (re.search(r'[.?!]$', w) or (re.search(r'[,:]$', w) and L > 22) or L > 40) and not (rest == 1): grp.append(cur); cur = []
+            cur.append((w, t)); L = tl(cur); rest = len(ws) - i - 1
+            if re.search(r'[.?!]$', w) or (re.search(r'[,:]$', w) and L > 22 and rest > 1): grp.append(cur); cur = []
         if cur: grp.append(cur)
+        grp = [p for g in grp for p in split(g)]
         for i, g in enumerate(grp):
             q0 = a + g[0][1] - .06; q1 = a + (grp[i + 1][0][1] - .06 if i + 1 < len(grp) else vz + .35); add(0, max(a, q0), min(z - .04, q1), 'Cap', r'{\fad(90,70)}' + ' '.join(w for w, _ in g))
 open(W / 'film.ass', 'w').write('''[Script Info]
