@@ -1,12 +1,12 @@
 # The Ends of the Earth
 
-A 9:16 map Short (1080×1920, 30 fps, 77 s) for @CalledtoServe. It asks a playground question, "if you
+A 9:16 map Short (4K, 2160×3840, 30 fps, 77 s) for @CalledtoServe. It asks a playground question, "if you
 dug a hole right here, where would you come out?", and the answer turns out to be Acts 1:8.
 
 The whole film is code: React + Remotion, and a small WebGL2 engine written for it (`src/stage`). No
 video clips and no AI pictures.
 
-**Status:** 540×960 preview. The full-size render waits for approval.
+**Status:** approved; final render in 4K. Voice: the channel's own narrator.
 
 ## Storyboard
 
@@ -47,13 +47,14 @@ video clips and no AI pictures.
 - **What the film leaves out.** Outside contact also brought epidemics: from about 2,000 people in 1826 Rapa fell to
   about 500 by 1829. Say so in the description or a pinned comment.
 - **Simplified pictures.** Heights are exaggerated (1.35× close up). The ship is hundreds of kilometres long so it can
-  be seen. Building heights are guessed where OpenStreetMap has none, and the city shown is today's Jerusalem, not the
+  be seen. The olive trees and cypresses around Jerusalem, the windows and the roof details are drawn by rule on open
+  ground (`src/stage/trees.ts`), not mapped one by one. Building heights are guessed where OpenStreetMap has none, and the city shown is today's Jerusalem, not the
   one Jesus knew. The hole is, sadly, impossible.
 
 ## Map
 
-The globe is the channel's own (`earth-8k.jpg`, `earth-europe-mena.jpg`), re-inked in the shader in **copper and
-teal**: dry land copper, green land wine, ice ivory, the sea coloured by its real depth. The palette is `COPPER` in
+The globe is the channel's own (`earth-8k.jpg`, `earth-europe-mena.jpg`) in **natural daylight colours**: the land keeps
+its true satellite colour with the red held back, and the sea is coloured by its real depth. The palette is `DAYLIGHT` in
 `src/stage/world.ts`; change those hex values to recolour the whole film.
 
 Closer in, six nested satellite and relief pictures take over around Jerusalem and Rapa, so one camera can fall from
@@ -67,15 +68,22 @@ python3 -m venv .venv && .venv/bin/pip install numpy scipy soundfile
 .venv/bin/python audio/voice.py && .venv/bin/python audio/soundtrack.py    # timing lives in src/score.json
 
 npx remotion studio                                                        # look around
-npx remotion render Film out/raw.mp4 --scale=0.5 --gl=swangle --color-space=bt709     # half-size preview; drop --scale for full
-bash scripts/master.sh out/raw.mp4 out/ends-of-the-earth.mp4               # -15 LUFS, at most -1.5 dBTP
+bash scripts/render_4k.sh                                                  # the pictures at 4K; stop and restart any time
+bash scripts/finish_4k.sh                                                  # words + sound -> out/ends-of-the-earth-2160x3840.mp4
 ```
 
-On a computer with a graphics card use `--gl=angle`; it is many times faster.
+A quick preview: `npx remotion render Film out/raw.mp4 --scale=0.5 --gl=swangle --color-space=bt709`, then
+`bash scripts/master.sh out/raw.mp4 out/preview.mp4`. The sound is mastered to -15 LUFS, at most -1.5 dBTP.
+
+**The voice** is the channel's Chatterbox narrator, the one in the map Shorts: built-in voice, exaggeration 0.55, cfg 0.35,
+"voice B" tone. `audio/narrate.py` holds every line with its seed; the chosen takes are in `audio/takes/narrator`. Pictures
+and words are drawn apart, so changing the voice never means redrawing the planet.
+
+On a computer with a graphics card use `--gl=angle` (also in `render_4k.sh`); it is many times faster.
 
 ## Credits for the video description
 
 Satellite pictures: Sentinel-2 cloudless 2016 by EOX (contains modified Copernicus Sentinel data) and Copernicus
 Sentinel-2, 2021. Heights: Copernicus GLO-30 and Terrain Tiles. Buildings: © OpenStreetMap contributors, via
-OpenFreeMap. Coastlines: Natural Earth. Globe: NASA Blue Marble; clouds from the three-globe project. Voice: ElevenLabs. Music and sound: made for this
+OpenFreeMap. Coastlines: Natural Earth. Globe: NASA Blue Marble; clouds from the three-globe project. Voice: Chatterbox. Music and sound: made for this
 channel.

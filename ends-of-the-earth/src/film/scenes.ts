@@ -10,10 +10,10 @@ const AH = PLACES.ahurei as LatLon;
 const TAH = PLACES.tahiti as LatLon;
 /** The hill beside the city: where the hole starts, and where Acts 1 happens. */
 export const OLIVES: LatLon = [31.7790, 35.2440];
-const GOLD: V3 = [1, 0.66, 0.26];
-const ROSE: V3 = [1, 0.42, 0.24];
-const MINT: V3 = [0.4, 1, 0.86];
-const IVORY: V3 = [1, 0.86, 0.66];
+const GOLD: V3 = [1, 0.73, 0.34];
+const PALE: V3 = [0.75, 0.88, 1];
+const SKY: V3 = [0.62, 0.90, 1];
+const IVORY: V3 = [1, 0.97, 0.90];
 
 /** Rings of song spreading over the water from Ahurei, one every `gap` seconds. */
 const song = (t: number, from: number, to: number, reach: number, gap: number, power: number): Ring[] =>
@@ -107,7 +107,7 @@ export const sceneAt = (t: number): Scene => {
     const lamps = ramp(t, 22.3, 24.0);
     const sea: LatLon = [-27.6120, -144.2790];
     return {
-      site: "r", time: t, cam: alive(c, t, 0.8), sun: day(RA, curve(t, [[M.dusk, 48], [24.2, 285 - 360], [M.glass, 285 - 360]]), low), clouds: 0.75, exag: 1.35, ambient: curve(t, [[M.dusk, 0.42], [24, 0.8], [M.glass, 0.6]]), exposure: curve(t, [[M.dusk, 1.08], [24, 1.15], [31.5, 1.25], [M.glass, 1.1]]), lamps: lamps * 1.5,
+      site: "r", time: t, cam: alive(c, t, 0.8), sun: day(RA, curve(t, [[M.dusk, 48], [24.2, 285 - 360], [M.glass, 285 - 360]]), low), clouds: 0.75, exag: 1.35, ambient: curve(t, [[M.dusk, 0.42], [24, 0.8], [M.glass, 0.6]]), exposure: curve(t, [[M.dusk, 1.08], [24, 1.15], [31.5, 1.25], [M.glass, 1.1]]), lamps: lamps * 1.5, vignette: curve(t, [[24, 0.55], [27.5, 0.22], [32, 0.22], [M.glass, 0.55]]),
       rings: song(t, 23.4, 33.2, curve(t, [[23.4, 5], [31.5, 9], [33.2, 60]]), 0.8, 1.15 * lamps), sunPower: 3.3,
       texts: [
         { text: "HIMENE", at: sea, heading: 354, wide: 3.5, col: IVORY, power: during(t, 26.9, 32.2, 0.3, 0.5), reveal: ramp(t, 26.95, 28.0), lift: 0.012 },
@@ -128,7 +128,7 @@ export const sceneAt = (t: number): Scene => {
       [M.city, { lat: J[0], lon: J[1] - 360, dist: 3000, az: 360, el: 80, fov: 40 }],
     ]);
     return {
-      site: "j", time: t, cam: c, sun: day([10, 200], 90, 30), glass: 1, hole: { from: 0, to: 1, head: 1, power: 0.55 + 0.3 * Math.sin(t * 9) ** 2 }, exposure: 1.05, flash: [1, 0.86, 0.62, 0.8 * (1 - ramp(t, M.glass, M.glass + 0.3)) + 0.9 * easeIn(t, M.city - 0.16, M.city, 2)],
+      site: "j", time: t, cam: c, sun: day([10, 200], 90, 30), glass: 1, hole: { from: 0, to: 1, head: 1, power: 0.55 + 0.3 * Math.sin(t * 9) ** 2 }, exposure: 1.05, flash: [1, 0.95, 0.86, 0.8 * (1 - ramp(t, M.glass, M.glass + 0.3)) + 0.9 * easeIn(t, M.city - 0.16, M.city, 2)],
       glows: [
         { at: RA, size: 90, power: 0.9 * (1 - ramp(t, 34.3, 35.2)), col: GOLD, star: 1 },
         { at: J, size: 120, power: 1.3 * ramp(t, 35.5, M.arrive), col: GOLD, star: 1 },
@@ -152,8 +152,8 @@ export const sceneAt = (t: number): Scene => {
       [M.uttermost, { lat: 31, lon: 37, dist: 900, az: 4, el: 64, fov: 40 }],
     ]);
     return {
-      site: "j", time: t, cam: alive(c, t, 0.7), sun: day(J, 281, curve(t, [[M.city, 26], [38, 12], [40.6, 4.4], [M.inCity - 0.35, 3.6], [44, 27], [47, 38]])), clouds: 0.7 * ramp(t, 44, 47), exag: 1.35, air: 1.5, walls: 0.9 * ramp(t, 36.9, 37.7) + 1.2 * during(t, M.inCity - 0.1, 44, 0.2, 0.6), exposure: curve(t, [[M.city, 1.08], [38, 1.12], [40.6, 1.34], [M.inCity - 0.35, 1.36], [44, 1.08]]), ambient: 0.4,
-      flash: [1, 0.86, 0.62, 0.9 * (1 - ramp(t, M.city, M.city + 0.35))],
+      site: "j", time: t, cam: alive(c, t, 0.7), sun: day(J, 281, curve(t, [[M.city, 26], [38, 12], [40.6, 4.4], [M.inCity - 0.35, 3.6], [44, 27], [47, 38]])), clouds: 0.7 * ramp(t, 44, 47), exag: 1.35, air: 1.5, vignette: 0.32, walls: 0.9 * ramp(t, 36.9, 37.7) + 1.2 * during(t, M.inCity - 0.1, 44, 0.2, 0.6), exposure: curve(t, [[M.city, 1.08], [38, 1.12], [40.6, 1.34], [M.inCity - 0.35, 1.36], [44, 1.08]]), ambient: 0.4,
+      flash: [1, 0.95, 0.86, 0.9 * (1 - ramp(t, M.city, M.city + 0.35))],
       rings: [
         { km: 1.3 + 2.2 * easeOut(t, M.inCity, M.inCity + 0.7), width: 0.07, power: 1.6 * during(t, M.inCity, 44.6, 0.12, 0.8), trail: 0.8, col: GOLD },
         { km: 9 * easeOut(t, M.inCity + 0.1, M.inCity + 1.2), width: 0.12, power: 0.6 * during(t, M.inCity + 0.1, M.inCity + 1.1, 0.1, 0.7), trail: 1.5, col: GOLD },
@@ -161,8 +161,8 @@ export const sceneAt = (t: number): Scene => {
       regions: [ramp(t, M.judaea - 0.2, M.judaea + 0.25), ramp(t, M.samaria - 0.1, M.samaria + 0.3), 0],
       texts: [
         { text: "JERUSALEM", at: [31.8085, 35.2345], heading: 90 - 62, wide: 5.4, col: IVORY, power: during(t, 36.5, 39.6, 0.25, 0.4) * 0, reveal: 1 },
-        { text: "JUDAEA", at: [31.60, 35.07], heading: 90 - 10, wide: 58, col: IVORY, power: ramp(t, M.judaea - 0.15, M.judaea + 0.1), reveal: ramp(t, M.judaea - 0.15, M.judaea + 0.4), lift: 1.3 },
-        { text: "SAMARIA", at: [32.32, 35.13], heading: 90 - 8, wide: 62, col: MINT, power: ramp(t, M.samaria - 0.05, M.samaria + 0.15), reveal: ramp(t, M.samaria - 0.05, M.samaria + 0.4), lift: 1.3 },
+        { text: "JUDAEA", at: [31.72, 34.99], heading: 90 - 10, wide: 52, col: IVORY, power: ramp(t, M.judaea - 0.15, M.judaea + 0.1), reveal: ramp(t, M.judaea - 0.15, M.judaea + 0.4), lift: 1.3 },
+        { text: "SAMARIA", at: [32.32, 35.13], heading: 90 - 8, wide: 62, col: SKY, power: ramp(t, M.samaria - 0.05, M.samaria + 0.15), reveal: ramp(t, M.samaria - 0.05, M.samaria + 0.4), lift: 1.3 },
       ],
     };
   }
@@ -185,14 +185,14 @@ export const sceneAt = (t: number): Scene => {
       regions: [1 - ramp(t, 46.3, 47.2), 1 - ramp(t, 46.3, 47.2), 0],
       rings: [
         { km: ring, width: Math.min(75 + ring * 0.004, ring * 0.03), power: 2.1 * (1 - ramp(t, hit, hit + 0.25)), trail: Math.min(900, ring * 0.25), col: GOLD },
-        { km: Math.max(1, ring - 900), width: 45, power: 0.7 * ramp(t, 47, 47.5) * (1 - ramp(t, hit, hit + 0.25)), trail: 500, col: ROSE },
+        { km: Math.max(1, ring - 900), width: 45, power: 0.7 * ramp(t, 47, 47.5) * (1 - ramp(t, hit, hit + 0.25)), trail: 500, col: PALE },
         { km: 20015 - 1900 * easeOut(t, hit, hit + 1.4), width: 46, power: 1.1 * during(t, hit, hit + 1.4, 0.08, 1.2), trail: 1, col: GOLD },
       ],
       glows: [{ at: RA, alt: 5, size: 70 + 90 * during(t, hit, hit + 0.8, 0.06, 0.7), power: ramp(t, hit - 0.05, hit + 0.1) * (1.2 + 1.5 * during(t, hit, hit + 0.8, 0.06, 0.7)), col: GOLD, star: 1 }],
       zoomBlur: 0.10 * during(t, 46.2, 48.8, 0.5),
       texts: [
-        { text: "JUDAEA", at: [31.60, 35.07], heading: 80, wide: 58, col: IVORY, power: 1 - ramp(t, 46.0, 46.4), reveal: 1, lift: 1.3 },
-        { text: "SAMARIA", at: [32.32, 35.13], heading: 82, wide: 62, col: MINT, power: 1 - ramp(t, 46.0, 46.4), reveal: 1, lift: 1.3 },
+        { text: "JUDAEA", at: [31.72, 34.99], heading: 80, wide: 52, col: IVORY, power: 1 - ramp(t, 46.0, 46.4), reveal: 1, lift: 1.3 },
+        { text: "SAMARIA", at: [32.32, 35.13], heading: 82, wide: 62, col: SKY, power: 1 - ramp(t, 46.0, 46.4), reveal: 1, lift: 1.3 },
       ],
     };
   }

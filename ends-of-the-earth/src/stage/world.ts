@@ -4,19 +4,19 @@ import { add, along, basisAt, cross, dirOf, dot, latLonOf, mul, norm, PLACES, R,
 import { draw, loadBitmap, mesh, Program, sampledBuffer, target, texture, textureArray, type GL, type Mesh, type Target, type Uniform } from "./gl";
 import * as S from "./shaders";
 import { buildShip } from "./ship";
+import { heightReader, plant } from "./trees";
 
 const SPANS = [16, 48, 144, 432, 1296, 3888];
 const REGION_SPAN = 260;
 
-/** Map ink: four steps for dry land, three for green land, four for the sea from shore to abyss. */
-export type Ink = { dry: V3[]; lush: V3[]; sea: V3[]; cool: V3; warm: V3 };
+/** The palette: stone (four steps, for buildings and coasts), the sea from shore to abyss, and the two colours of the air. Land keeps the satellite's own colour. */
+export type Ink = { stone: V3[]; sea: V3[]; cool: V3; warm: V3 };
 const hex = (h: string): V3 => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2) as V3;
-export const COPPER: Ink = {
-  dry: ["#1d0c0a", "#7d3820", "#cf8145", "#ffe2bd"].map(hex),
-  lush: ["#1c0c14", "#5e2430", "#b05a42"].map(hex),
-  sea: ["#3fb8a6", "#0f6e6c", "#073f4c", "#04202e"].map(hex),
-  cool: hex("#2f97a8"),
-  warm: hex("#ff9a58"),
+export const DAYLIGHT: Ink = {
+  stone: ["#2b2722", "#a29174", "#d2c09c", "#f6ead2"].map(hex),
+  sea: ["#4fb0b8", "#1d6f95", "#0c3c68", "#061f40"].map(hex),
+  cool: hex("#5a9bdc"),
+  warm: hex("#ffc182"),
 };
 
 export type Ring = { km: number; width: number; power: number; trail: number; col: V3 };
@@ -52,7 +52,6 @@ export type Scene = {
   flash?: [number, number, number, number];
   zoomBlur?: number;
   black?: number;
-  natural?: number;
   walls?: number; // light on the Old City walls
   wisp?: number; // cloud overhead in shots near the ground
   vignette?: number;
@@ -273,7 +272,9 @@ export class World {
       look[i * 2] = ints[i * 6 + 4] / 255;
       look[i * 2 + 1] = ints[i * 6 + 5];
     }
-    this.city = mesh(gl, [{ size: 4, data: pos }, { size: 2, data: look }], new Uint32Array(raw.slice(8 + n * 12, 8 + n * 12 + m * 4)));
+    const ground = heightReader(new Int16Array(await (await fetch(map("j-mesh.bin"))).arrayBuffer()));
+    const all = plant({ pos, look, idx: new Uint32Array(raw.slice(8 + n * 12, 8 + n * 12 + m * 4)) }, ground, 15000);
+    this.city = mesh(gl, [{ size: 4, data: all.pos }, { size: 2, data: all.look }], all.idx);
   }
 
   private text(t: GroundText) {
@@ -314,7 +315,7 @@ export class World {
     return made;
   }
 
-  render(s: Scene, ink: Ink = COPPER): View {
+  render(s: Scene, ink: Ink = DAYLIGHT): View {
     const { gl, p, q } = this;
     const site = SITES[s.site];
     const kit = this.kit[s.site];
@@ -349,7 +350,7 @@ export class World {
       uGlobeCol: { tex: this.tex.col }, uGlobeRel: { tex: this.tex.rel }, uGlobeWat: { tex: this.tex.wat }, uMed: { tex: this.tex.med }, uCloud: { tex: this.tex.cloud },
       uSiteCol: { tex: kit.col, array: true }, uSiteRel: { tex: kit.rel, array: true }, uSiteWat: { tex: kit.wat, array: true },
       uSpan: SPANS.map((km) => (2 * Math.PI * R * Math.cos(rad(site.at[0]))) / km),
-      uDry: ink.dry.flat(), uLush: ink.lush.flat(), uSea: ink.sea.flat(), uNatural: s.natural ?? 0, uSiteTone: s.site === "j" ? [1.45, 0.86] : [0.72, 1.12],
+      uStone: ink.stone.flat(), uSea: ink.sea.flat(), uSiteTone: s.site === "j" ? [1.4, 0.88] : [0.92, 1.12],
     };
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.ms);
     gl.viewport(0, 0, q.width, q.height);
@@ -388,7 +389,7 @@ export class World {
       ...base, uRelief: s.relief ?? 1.5, uAmbient: s.ambient ?? 0.3, uCloudShade: (s.clouds ?? 0) * 0.6 * ke, uCloudTurn: s.cloudTurn ?? 0,
       uRing: rings.flatMap((r) => [r.km, r.width, r.power, r.trail]), uRingCol: rings.flatMap((r) => r.col),
       uRegion: { tex: this.tex.region }, uRegionSpan: (2 * Math.PI * R * Math.cos(rad(PLACES.jerusalem[0]))) / REGION_SPAN, uRegionPower: s.site === "j" ? s.regions ?? [0, 0, 0] : [0, 0, 0],
-      uRegionCol: [1, 0.62, 0.16, 0.28, 0.95, 0.82, 1, 0.9, 0.7], uLamps: LAMPS, uLampPower: s.site === "r" ? s.lamps ?? 0 : 0, uFocus: s.focus ?? [0, 1, 0], uRingLand: s.site === "r" ? 0.22 : 1,
+      uRegionCol: [1, 0.72, 0.20, 0.22, 0.80, 1, 1, 0.9, 0.7], uLamps: LAMPS, uLampPower: s.site === "r" ? s.lamps ?? 0 : 0, uFocus: s.focus ?? [0, 1, 0], uRingLand: s.site === "r" ? 0.22 : 1, uRock: s.site === "r" ? [0.085, 0.080, 0.066, 0.6] : [0.42, 0.37, 0.29, 0.35],
     });
     draw(gl, kit.earth);
     if (s.site === "j" && altitude < 45) {
@@ -443,7 +444,7 @@ export class World {
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.CULL_FACE);
     gl.blendFunc(gl.ONE, gl.ONE);
-    p.line.use({ ...base, uCol: [1, 0.62, 0.22], uWidth: 7 * (this.q.width / 540), uMinKm: 90, uHead: s.hole.head, uTail: 0, uPower: s.hole.power, uDash: 0, uFlow: 0, uFloor: 1 });
+    p.line.use({ ...base, uCol: [1, 0.80, 0.50], uWidth: 7 * (this.q.width / 540), uMinKm: 90, uHead: s.hole.head, uTail: 0, uPower: s.hole.power, uDash: 0, uFlow: 0, uFloor: 1 });
     draw(gl, kit.hole);
     gl.enable(gl.CULL_FACE);
     gl.enable(gl.DEPTH_TEST);
@@ -467,7 +468,7 @@ export class World {
     draw(gl, this.patch);
     const steps = 7;
     for (let i = 1; i <= steps; i++) {
-      p.decal.use({ ...u, uLift: lift * (1 + (i / steps) * 4), uShade: 0, uCol: mul(t.col, i === steps ? 1 : 0.34) });
+      p.decal.use({ ...u, uLift: lift * (1 + (i / steps) * 4), uShade: 0, uCol: mul(t.col, i === steps ? 1 : 0.13) });
       draw(gl, this.patch);
     }
     gl.depthMask(true);
@@ -556,7 +557,7 @@ export class World {
     gl.viewport(0, 0, q.width, q.height);
     p.finish.use({
       uTex: { tex: this.hdr.tex }, uBloom: { tex: this.up[0].tex }, uBloomAmt: 0.22 * (s.bloom ?? 1), uExposure: s.exposure ?? 1, uSeed: (s.time * 60) % 97, uFlash: s.flash ?? [1, 1, 1, 0],
-      uVignette: s.vignette ?? 0.55, uSplit: 0.010, uRes: [q.width, q.height], uZoomBlur: s.zoomBlur ?? 0, uBlack: s.black ?? 0,
+      uVignette: s.vignette ?? 0.55, uSplit: 0.004, uRes: [q.width, q.height], uZoomBlur: s.zoomBlur ?? 0, uBlack: s.black ?? 0,
     });
     draw(gl, this.screen);
     gl.finish();

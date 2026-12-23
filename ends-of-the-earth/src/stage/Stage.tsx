@@ -21,7 +21,7 @@ export const Stage: React.FC<{ scene: Scene }> = ({ scene }) => {
       const gl = canvas.current!.getContext("webgl2", { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: true });
       if (!gl) throw new Error("WebGL2 is not available");
       const full = w > 700;
-      const made = new World(gl, { width: w, height: h, samples: 4, siteSize: full ? 2048 : 1024, globeSize: full ? 8192 : 4096 });
+      const made = new World(gl, { width: w, height: h, samples: w > 1500 ? 2 : 4, siteSize: full ? 2048 : 1024, globeSize: full ? 8192 : 4096 });
       await made.load();
       if (!live) return;
       world.current = made;
