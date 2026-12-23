@@ -11,3 +11,5 @@ out
 .cache
 __pycache__/
 renders/jerusalem-*-preview.mp4
+# over GitHub’s 100 MB limit; rebuilt by jerusalem/assemble.sh + tools/mux_final.py
+renders/jerusalem-film.mp4
