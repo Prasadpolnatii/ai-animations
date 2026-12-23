@@ -1,0 +1,6 @@
+{
+  "comment": "Log-polar grid: rings around a site, tight in the middle and wide on the far side of the planet. [out to km, ring spacing as a share of the distance]. Shared by map/build_map.py and src/stage/site.ts.",
+  "inner": 0.02,
+  "segments": 1024,
+  "rings": [[14, 0.0085], [320, 0.016], [20100, 0.026]]
+}
