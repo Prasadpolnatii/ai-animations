@@ -42,7 +42,7 @@ struct Dem { float x0 = 0, y0 = 0, d = 1; int w = 0, h = 0; vector<float> a;
 	float at(float x, float y) const { float u = (x - x0) / d + w * .5f - .5f, v = (y - y0) / d + h * .5f - .5f; int i = (int)std::floor(u), j = (int)std::floor(v); u -= i; v -= j;
 		auto c = [](float p0, float p1, float p2, float p3, float t) { return p1 + .5f * t * (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0))); }; float r[4]; for (int k = -1; k < 3; k++) r[k + 1] = c(px(i - 1, j + k), px(i, j + k), px(i + 1, j + k), px(i + 2, j + k), u); return c(r[0], r[1], r[2], r[3], v); } };
 
-enum Mat : uint16_t { ASHLAR, PLASTER, ROOF, EARTH, PAVING, GOLD, MARBLE, WOOD, LEAF, CLOTH, SKIN, DARK, TILE, WATER, BARK, BRONZE, SMOKE, BLOCK, FLESH, EYE, HAIR, LEATHER };
+enum Mat : uint16_t { ASHLAR, PLASTER, ROOF, EARTH, PAVING, GOLD, MARBLE, WOOD, LEAF, CLOTH, SKIN, DARK, TILE, WATER, BARK, BRONZE, SMOKE, BLOCK, FLESH, EYE, HAIR, LEATHER, LIMESTONE };
 struct V4 { float x, y, z, r; };
 struct Tri { uint32_t a, b, c; };
 struct Mesh { vector<V> p, n; vector<Tri> t; vector<uint16_t> m; vector<V> c;   // c: base colour per triangle

@@ -57,6 +57,7 @@ struct Tracer {
 		case LEAF: trans = .55f; a = a * (h.inst >= 0 ? .82f + .4f * h3(h.inst, 1, 2) : 1); gloss = .03f; break;
 		case CLOTH: { a = a * (.78f + .40f * fbm(p * 5.f, 4)); float wv = .5f + .25f * std::sin(p.z * 900) + .25f * std::sin((p.x + p.y) * 900); a = a * mixf(1, .82f + .3f * wv, sat(1.3f - px * 1500)); bump(38, .35f * sat(1.4f - px * 90), 3); trans = h.inst < 0 ? .30f : .06f; } break;
 		case TILE: { float u = p.x * W.T.c + p.y * W.T.s, v = -p.x * W.T.s + p.y * W.T.c; float f = std::fabs(std::sin(u * 7.5f)), row = std::floor(v / .42f); a = a * (.72f + .40f * h3((int)std::floor(u * 2.387f), (int)row, 1)) * (1 - .45f * fade * (1 - sstep(.0f, .35f, f))); a = mix(a, a * V{.8f, .82f, .78f}, sstep(.5f, .7f, fbm(p * .6f, 4)) * .6f); } break;
+		case LIMESTONE: { float s = fbm(p * 1.6f, 5), q = fbm(p * 7.f, 4), li = sstep(.56f, .66f, fbm(p * 3.1f + V{4, 9, 2}, 5)); a = a * (.66f + .42f * s + .26f * q); a = mix(a, V{.34f, .33f, .27f}, li * .55f); a = a * (1 - .35f * sstep(.60f, .74f, fbm(p * 24.f, 3)) * ff); bump(6, .55f, 4); bump(24, .45f * ff, 3); } break;
 		case BARK: a = a * (.6f + .8f * fbm({p.x * 14, p.y * 14, p.z * 2.4f}, 4)); bump(9, .8f, 3); break;
 		default: break; } }
 	V glow(const Hit &h) const { if (h.k == SMOKE) return h.c * 7.f; if (night <= 0 || h.k != DARK || h.inst >= 0) return {0, 0, 0}; V q = h.p * .31f; uint32_t id = hashi((int)std::floor(q.x), (int)std::floor(q.y), (int)std::floor(q.z)); return id % 100 < 66 ? V{1.f, .50f, .16f} * (night * (1.6f + (id >> 8) % 100 * .03f)) : V{0, 0, 0}; }
