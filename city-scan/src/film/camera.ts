@@ -109,7 +109,8 @@ export const aimCamera = (camera: PerspectiveCamera, t: number, aspect = WIDTH /
   // Keeps depth precise both on the pavement and above the clouds
   camera.near = Math.min(12, Math.max(0.25, c.position.y * 0.012));
   if (t > 17.2) camera.near = 0.5;
-  camera.far = 40000;
+  // Haze hides everything this far away at street level
+  camera.far = c.position.y < 40 ? 4500 : 40000;
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
   return c;

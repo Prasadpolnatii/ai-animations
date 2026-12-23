@@ -202,8 +202,11 @@ class Pipeline {
       camera.projectionMatrix.elements[8] += (2 * (((i + 0.5) / n) - 0.5)) / this.w;
       camera.projectionMatrix.elements[9] += (2 * (((i * 0.618034 + 0.31) % 1) - 0.5)) / this.h;
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-      U.uReflection.value = null;
-      this.reflect(gl, scene, camera);
+      // The mirror image is soft, so it can lag one step. From high above, once per frame is enough.
+      if (i === 0 || (i % 2 === 0 && camera.position.y < 150)) {
+        U.uReflection.value = null;
+        this.reflect(gl, scene, camera);
+      }
       U.uReflection.value = this.mirror.texture;
       gl.setRenderTarget(this.scene3);
       gl.clear();
