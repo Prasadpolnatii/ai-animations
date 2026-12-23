@@ -4,7 +4,7 @@ A 9:16 Short (1080×1920, 30 fps, about 45 s) for @CalledtoServe. It opens on so
 knows, the chime of Big Ben, and reveals the prayer hidden in it. 3D in Blender (Cycles), titles and
 sound in Remotion.
 
-**Status:** all seven shots are built, as a 540×960 preview. The full-size render waits for approval.
+**Status:** all seven shots are built; `scripts/render_final.sh` makes the 1080×1920 film.
 
 ## Storyboard and narration
 
@@ -61,7 +61,7 @@ bash scripts/master.sh out/big-ben-raw.mp4 out/big-ben-preview.mp4       # -15 L
 ```
 
 Full size: `--width 1080 --height 1920` for `render_shot.sh`,
-`render_plates.sh public/plates --width 1296 --samples 24`, and drop `--scale=0.5`.
+`render_plates.sh public/plates --width 1296 --samples 8`, and drop `--scale=0.5`.
 
 Shot 1 is rendered frame by frame. Shots 2 to 7 are rendered as stills (plus the moving parts: wheels,
 hammers, the hand) and filmed in Remotion, which takes minutes where full frames would take hours.
@@ -73,11 +73,11 @@ hammers, the hand) and filmed in Remotion, which takes minutes where full frames
 | Shot 1 camera, light, rain | `blender/shot01.py` |
 | City and Parliament, clockwork, plaque, bells, Bible page, the hour | `blender/exterior.py`, `gears.py`, `plaque.py`, `belfry.py`, `page.py`, `strike.py` |
 | Bells, rain, clockwork, music (all synthesised) | `audio/bells.py`, `audio/soundtrack.py` |
-| Narration cuts and captions | `audio/voice.py`, takes in `audio/takes/` |
+| Narration cuts and captions | `audio/voice.py`, takes in `audio/takes/narrator/`, spoken by `audio/narrate.py` |
 | Camera moves | `src/pictures/` |
 | Titles, tiles, captions | `src/film/` |
 
 ## Credits
 
-Narration: ElevenLabs (voice "Adrian"). Fonts: Montserrat, Oswald, Uncial Antiqua, IM Fell English (SIL OFL). Models,
+Narration: the channel's narrator, Chatterbox's built-in voice. Fonts: Montserrat, Oswald, Uncial Antiqua, IM Fell English (SIL OFL). Models,
 bells, music and rain are original. Bible text: King James Version.

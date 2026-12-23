@@ -20,7 +20,7 @@ export const shot = (name: ShotName) => {
 
 /** The hook's gold words, on the narration. "THIS SOUND" is up from the first frame. */
 export const HOOK_WORDS = [
-  { text: "HAS", at: 1.46 },
-  { text: "HIDDEN", at: 1.7 },
-  { text: "WORDS", at: 2.1 },
+  { text: "HAS", at: 0.85 },
+  { text: "HIDDEN", at: 1.29 },
+  { text: "WORDS", at: 1.55 },
 ];
