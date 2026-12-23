@@ -1,11 +1,12 @@
 """EVERGREEN sample - sound design mix. Every cue is placed against picture (24 fps, cuts on 2.5 s bars).
-Usage: python3 mix_sample.py out.wav [music.wav|mp3]   -> optional music bed is ducked under key effects."""
-import subprocess, sys, os
+Usage: python3 mix_sample.py out.wav [music.wav]
+Pitched effects are tuned to the score (D major): whistle F#-B-E, bell B, glass tinks and chimes on D pentatonic."""
+import subprocess, sys, os, re
 import numpy as np
 SR = 48000; DUR = 57.5; HERE = os.path.dirname(os.path.abspath(__file__)); rng = np.random.default_rng(12)
 A, Bt, C, D, E, F = 0, 10, 17.5, 25, 35, 42.5
 def load(p):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-map", "0:a", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
 def sfx(n, db=-20.0):                      # load and level by its loud passages, so gains below are comparable
     x = load(f"{HERE}/sfx/{n}.mp3"); w = SR // 10; e = np.sqrt((x[: len(x) // w * w] ** 2).mean(1).reshape(-1, w).mean(1))
@@ -32,14 +33,14 @@ n = int(10.1 * SR); tt = np.arange(n) / SR; st = np.clip((tt - 1.9) / 1.3, 0, 1)
 pos = np.cumsum(1.07 - .13 * st); src = loop(tr, 12); k = pos.astype(int); fr = (pos - k)[:, None]; t = src[k] * (1 - fr) + src[k + 1] * fr
 near = env(n, [(0, .02), (.8, .10), (1.6, .55), (2.2, 1), (3.3, 1), (4.2, .42), (5.5, .16), (7.5, .06), (10, .02)], 0); far = env(n, [(0, 0), (.8, .35), (2.2, .6), (4.5, .7), (7, .5), (9.6, .30), (10.05, 0)], 0)
 put(pan(t, .42) * near, 0, -1, .10, .01, .05); put(pan(lp(t, 700), .12) * far, 0, -8, .5, .01, .05)
-put(pan(sfx("whistle_far"), .15), 5.2, -9, .6)
+put(pan(rate(sfx("whistle_far"), 1.026), .15), 5.2, -9, .6)
 t = loop(rate(tr, 1.06), 12); put(t * env(len(t), [(9.85, 0), (10.0, .55), (13.5, 1.0), (17.4, .75), (17.6, .36), (20.5, .16), (21.8, 0)], 9.85), 9.85, -5, .06)
 ec = loop(sfx("ember_crackle"), 5.8); put(ec * env(len(ec), [(12, 0), (15, .8), (17.4, 1), (17.7, 0)], 12), 12, -13)
 # ---- bulbs waking: one clean glass tink, re-pitched and scattered along each wave of light
 tk = sfx("bulbs_on")[int(1.13 * SR): int(2.1 * SR)]
 def tinks(t0, t1, n, g, p0, p1):
     for k in range(n):
-        u = (k + rng.random()) / n; put(pan(rate(tk, rng.choice([.84, 1, 1.12, 1.26, 1.5, 1.68])), p0 + (p1 - p0) * u + rng.uniform(-.25, .25)), t0 + (t1 - t0) * u, g + rng.uniform(-7, 0), .30, .001, .3)
+        u = (k + rng.random()) / n; put(pan(rate(tk, .964 * rng.choice([5 / 6, 1, 9 / 8, 4 / 3, 3 / 2, 5 / 3])), p0 + (p1 - p0) * u + rng.uniform(-.25, .25)), t0 + (t1 - t0) * u, g + rng.uniform(-7, 0), .30, .001, .3)
 tinks(Bt + .6, Bt + 7.0, 15, -15, .5, -.4); tinks(C + .55, C + 4.6, 30, -13, -.3, .2)
 m = sfx("market_crowd"); put(m[: int(7.9 * SR)] * env(int(7.9 * SR), [(17.4, .15), (18.6, .5), (20, 1), (24.6, 1), (25.3, 0)], 17.4), 17.4, -7, .12, .1, .3)
 put(pan(sfx("sleigh_bells")[SR:], -.5), C + 3.2, -23, .4, .5, .8)
@@ -54,13 +55,29 @@ put(sfx("star_ignite"), E + 2.5, 1.0, .35, .001, .8); put(lc, E + 3.0, -10, .45,
 # ---- one light wakes the world: chimes on a pentatonic ladder, fanning out and receding
 ch = sfx("tree_chime"); ladder = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 3 / 4, 5 / 6]
 for k in range(17):
-    u = k / 16; put(pan(rate(ch, ladder[int(rng.integers(8))] * .84), (-1) ** k * (.25 + .6 * rng.random())), F + .95 + 5.9 * u ** .8, -9 - 9 * u + rng.uniform(-2, 1), .55 + .4 * u, .002, .6)
+    u = k / 16; put(pan(rate(ch, ladder[int(rng.integers(8))] * .977), (-1) ** k * (.25 + .6 * rng.random())), F + .95 + 5.9 * u ** .8, -9 - 9 * u + rng.uniform(-2, 1), .55 + .4 * u, .002, .6)
 put(sfx("sleigh_bells"), F + 8.1 - 3.15, -13, .55, .4, .8)
-b = lp(sfx("church_bell"), 3200); put(pan(b, -.1), F + 10.0, -15, .6, .005, 1.5)
-# ---- space, optional music, glue
+b = lp(rate(sfx("church_bell"), .964), 3200); put(pan(b, -.1), F + 10.0, -15, .6, .005, 1.5)
+# ---- space, music, master
 out = mix + conv(wet, hall(2.6, 5200))[:N] * .9
+db = lambda pts: 10 ** (env(N, pts, 0) / 20)
 if len(sys.argv) > 2:
-    mu = load(sys.argv[2]); mu = np.pad(mu, ((0, max(0, N - len(mu))), (0, 0)))[:N]; e = np.abs(out).max(1); a = np.convolve(e, np.ones(SR // 5) / (SR // 5), "same"); out = out * .8 + mu * (1 - .35 * np.clip(a / .25, 0, 1))[:, None] * .8
+    # The score's downbeats sit at 0.395 s + 2.5 s * n. Sliding it by 0.395 s puts every bar line on a picture cut and the
+    # orchestra's entry (37.895 s) exactly on the star at 37.5 s.
+    SLIDE = 0.395
+    mu = load(sys.argv[2])[int(SLIDE * SR):]; mu = np.pad(mu, ((0, max(0, N - len(mu))), (0, 0)))[:N]
+    mu += conv(mu * env(N, [(0, 0), (51.5, 0), (53, 1), (57.5, 1)], 0), hall(6, 4200))[:N] * .28         # let the last note ring into the fade
+    mu *= db([(0, 2), (9.5, 2), (11, 0), (24, 0), (26, -.5), (34, -1), (36, 3), (37.45, 3), (37.5, 0), (48.8, 0), (50.5, 3), (57.5, 3)])
+    out *= db([(0, 0), (4.2, 0), (6.5, -2), (9.8, -3), (10.4, -4), (17.4, -5), (24.8, -5), (26, -4), (34, -4), (35.2, -1), (37.4, 0), (37.5, 3), (39.5, 1), (42.5, 3), (49.5, 2), (51.5, -3), (57.5, -3)])
+    if os.environ.get("STEMS"): np.save(os.environ["STEMS"], np.stack([mu, out]).astype(np.float32))
+    out = out + mu
 fo = int(1.2 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5
-pk = np.abs(out).max(); print("raw peak %.2f" % pk); out = np.tanh(out * 1.25) / 1.25
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "loudnorm=I=-18:TP=-1.5:LRA=14", "-ar", str(SR), "-c:a", "pcm_s24le", sys.argv[1]], input=out.astype(np.float32).tobytes(), check=True)
+def ff(x, af, *o): return subprocess.run(["ffmpeg", "-hide_banner", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", af, *o], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+def lufs(x): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", ff(x, "ebur128", "-f", "null", "-").stderr.decode())[-1])
+TARGET = -15.0 if len(sys.argv) > 2 else -18.0; LIM = "aresample=192000,alimiter=limit=0.82:attack=4:release=120:level=0"   # limiter runs 4x oversampled
+g = TARGET - lufs(out)
+for _ in range(2):                         # the limiter costs a little loudness: measure once and make it up
+    y = np.frombuffer(ff(out * 10 ** (g / 20), LIM, "-ar", str(SR), "-f", "f32le", "-").stdout, np.float32).reshape(-1, 2); e = TARGET - lufs(y); g += e
+    if abs(e) < .15: break
+print("gain %.1f dB, loudness %.1f LUFS, peak %.2f" % (g, lufs(y), np.abs(y).max()))
+ff(y[:N], "anull", "-c:a", "pcm_s24le", sys.argv[1])
