@@ -171,8 +171,8 @@ void main() {
     float nv = max(dot(m, v), .0), fres = .02 + .98 * pow(1. - nv, 5.) * mix(1., .55, far);
     float h = clamp(dot(refl, up), 0., 1.);
     vec3 dome = mix(mix(uAirCool, uAirWarm, .55 * pow(max(dot(refl, uSun), 0.), 2.) * (1. - smoothstep(.0, .6, sunUp))), uAirCool * .28, pow(h, .5)) * .8 * day;
-    float rough = mix(260., 42., far);
-    float glint = pow(max(dot(refl, uSun), 0.), rough) * mix(9., .10, far) * day * (1. - .8 * cloud);
+    float mid = smoothstep(.02, .22, px), rough = mix(mix(260., 60., mid), 42., far);   // from high up the glitter spreads out and dims
+    float glint = pow(max(dot(refl, uSun), 0.), rough) * mix(mix(9., .75, mid), .10, far) * day * (1. - .8 * cloud);
     float deepness = clamp((g.wat - .0627) / .9373, 0., 1.);
     vec3 body = inkSea(deepness) * (.10 + 1.0 * day * (.35 + .65 * max(sunUp, 0.)) * (1. + dot(slope, vec2(.55, .55)) * far * .9)) * (1. - .55 * cloud);
     vec3 shoal = mix(uSea[0] * .85, uSea[1], smoothstep(.0, .10, deepness)); shoal = mix(shoal, mix(uSea[2], uSea[3], .45), smoothstep(.05, .30, deepness));
