@@ -28,6 +28,8 @@ WALKERS = [
  (P_(67, 1, .5, .5, hairlen=.045, recede=.10, grey=.3, body=.008, beard=1, beardlen=.022, weight=.45), dict(m='him')),
  (P_(71, 1, .85, .15, r=-1, tone=(.215, .130, .088), hairlen=.05, body=.003, beard=1, beardlen=.02), dict(m='cloth', arms=dict(upperarmR=(-.26, -1, .12), forearmR=(.20, -.25, 1)), palm=dict(L=(-1, 0, -.25), R=(1, .2, 0)))),
  (P_(83, 1, .25, 0, .75, hairlen=.09, body=.012, curl=.003), dict(m=None, tl=.80, half=.31, sl=.46, arm=.20))]
+CROSS = dict(thighL=(.70, .06, .72), thighR=(-.72, .10, .62), shinL=(-.93, -.20, .12), shinR=(.93, -.24, -.10)); CT = {'foot.L': [(Xx, 38)], 'foot.R': [(Xx, 38)]}
+SIT = dict(thighL=(.20, 0, 1), thighR=(-.20, 0, 1), shinL=(.03, -1, .02), shinR=(-.03, -1, -.05))
 STANDERS = [
  (P_(101, hairlen=.15, beard=1, beardlen=.03), dict(m='him'), st(dict(upperarmR=(-.32, -1, .22), forearmR=(-.28, .12, 1)), {'neck01': [(Y, 6)]}, 13, R=(.75, .65, 0))),
  (P_(103, 0, .8, .2, r=.4, hairlen=.09, body=.003, tone=(.335, .225, .160)), dict(m='veil'), st(dict(upperarmL=(.22, -1, .10), forearmL=(-.86, -.02, .52), upperarmR=(-.22, -1, .20), forearmR=(.80, .06, .66)), None, 17, L=(0, -.1, -1), R=(0, -.1, -1))),
@@ -39,8 +41,27 @@ STANDERS = [
  (P_(127, 1, .30, 0, .70, hairlen=.10, body=.012, curl=.003), dict(m=None, tl=.86, half=.32, sl=.48, arm=.21), st(dict(upperarmR=(-.28, -1, .18), forearmR=(-.18, .0, 1)), {'neck01': [(Xx, -8)]}, 12, R=(.6, .8, 0))),
  (P_(131, 1, .1, .9, grey=.95, hairlen=.10, recede=.08, beard=1, beardlen=.075), dict(m='cloak'), st(dict(upperarmL=(.25, -1, .10), forearmL=(-.84, -.04, .54), upperarmR=(-.25, -1, .22), forearmR=(.78, .05, .68)), {'neck01': [(Xx, 6)]}, 18, L=(0, -.1, -1), R=(0, -.1, -1))),
  (P_(137, 1, .75, .25, r=-1, tone=(.225, .138, .094), hairlen=.045, body=.008, curl=.004, clump=10, beard=1, beardlen=.02), dict(m='him'), st(dict(upperarmL=(.28, -1, .12), forearmL=(.10, -.1, 1)), {'neck01': [(Y, 10)]}, 15, L=(-.8, .6, 0))),
- (P_(139, 1, .95, .05, hairlen=.12, beard=.8, beardlen=.02), dict(m=None), dict(aim={**KNEEL, **dict(upperarmL=(.22, -.80, .55), upperarmR=(-.22, -.80, .55), forearmL=(-.40, .62, 1), forearmR=(.40, .62, 1))}, palm=dict(L=(-.55, .6, -.6), R=(.55, .6, -.6)), turn={**fingers(17), **KT, 'spine05': [(Xx, 6)], 'spine03': [(Xx, 8)], 'neck01': [(Xx, 12)], 'head': [(Xx, 12)]}))]
-def dress(me, look, M, g, X, first, outs, walk_):
+ (P_(139, 1, .95, .05, hairlen=.12, beard=.8, beardlen=.02), dict(m=None), dict(aim={**KNEEL, **dict(upperarmL=(.22, -.80, .55), upperarmR=(-.22, -.80, .55), forearmL=(-.40, .62, 1), forearmR=(.40, .62, 1))}, palm=dict(L=(-.55, .6, -.6), R=(.55, .6, -.6)), turn={**fingers(17), **KT, 'spine05': [(Xx, 6)], 'spine03': [(Xx, 8)], 'neck01': [(Xx, 12)], 'head': [(Xx, 12)]})),
+ # sitting (Luke 2:46): the boy cross-legged on the pavement, three teachers on benches
+ (P_(127, 1, .30, 0, .70, hairlen=.10, body=.012, curl=.003), dict(m=None, tl=1.04, half=.33, sl=.46, arm=.21), dict(aim={**CROSS, **dict(upperarmL=(.30, -1, .30), forearmL=(.42, -.62, .80), upperarmR=(-.26, -1, .34), forearmR=(-.10, .22, 1))}, palm=dict(L=(0, -1, .1), R=(.55, .85, 0)), turn={**fingers(14), **CT, 'spine05': [(Xx, 8)], 'spine03': [(Xx, 4)], 'neck01': [(Xx, -9)], 'head': [(Xx, -7)]}), dict(floor=.016)),
+ (P_(151, 1, .1, .9, grey=.95, hairlen=.09, recede=.06, beard=1, beardlen=.075), dict(m='him'), dict(aim={**SIT, **dict(upperarmL=(.22, -1, .28), forearmL=(-.02, -.44, 1), upperarmR=(-.26, -.9, .42), forearmR=(.02, .38, 1))}, palm=dict(L=(0, -1, 0), R=(.75, .65, 0)), turn={**fingers(14), 'spine05': [(Xx, 5)], 'neck01': [(Xx, 9)], 'head': [(Xx, 5)]}), dict(seat=.43)),
+ (P_(157, 1, .45, .55, grey=.35, hairlen=.05, body=.003, beard=1, beardlen=.045), dict(m='cloth'), dict(aim={**SIT, **dict(upperarmL=(.22, -1, .34), forearmL=(-.04, -.47, 1), upperarmR=(-.22, -1, .34), forearmR=(.04, -.58, 1))}, palm=dict(L=(0, -1, 0), R=(0, -1, 0)), turn={**fingers(16), 'spine05': [(Xx, 10)], 'spine03': [(Xx, 5)], 'neck01': [(Xx, 6)], 'head': [(Xx, 3)]}), dict(seat=.43)),
+ (P_(163, 1, .65, .35, grey=.12, hairlen=.10, beard=1, beardlen=.05), dict(m='him'), dict(aim={**SIT, **dict(upperarmL=(.22, -1, .28), forearmL=(-.02, -.44, 1), upperarmR=(-.26, -.95, .30), forearmR=(-.05, .05, 1))}, palm=dict(L=(0, -1, 0), R=(.35, .95, 0)), turn={**fingers(12), 'spine05': [(Xx, 7)], 'neck01': [(Xx, 8)], 'head': [(Xx, 4)]}), dict(seat=.43))]
+def bench(X, M, me, top, t0, t1, wide=.60, deep=.17):
+    """the seat as a moving box for the cloth: it slides in from behind while the person sits down, so the robe ends up under the thighs and in front of the bench"""
+    z1 = (M[-1][BI['upperleg01.L'], :, :3] @ me.h[BI['upperleg01.L']] + M[-1][BI['upperleg01.L'], :, 3])[2]; n = 9; g = np.linspace(-1, 1, n); a, b = [q.ravel() for q in np.meshgrid(g, g, indexing='ij')]; V_, T_ = [], []; i = (np.arange(n - 1)[:, None] * n + np.arange(n - 1)[None]).ravel()
+    for ax in range(3):
+        for q in (-1, 1):
+            p = np.zeros((n * n, 3)); p[:, ax] = q; p[:, (ax + 1) % 3] = a; p[:, (ax + 2) % 3] = b; k = i + len(V_) * n * n; f = np.concatenate([np.stack([k, k + n, k + n + 1], 1), np.stack([k, k + n + 1, k + 1], 1)]); T_.append(f if q > 0 else f[:, ::-1]); V_.append(p)
+    v = np.concatenate(V_) * [wide, top / 2, deep] + [0, top / 2, 0]; off = np.array([z1 - 1.3 * (1 - ss_(np.clip((k - t0) / (t1 - t0), 0, 1))) for k in range(len(X))]); return z1, np.concatenate([X, v[None] + np.stack([0 * off, 0 * off, off], 1)[:, None]], 1), np.concatenate(T_)
+def sit_height(me, pose, top):
+    """tilt the thighs until the seat of the body rests on the bench with the feet on the ground"""
+    lo, hi = -.45, .45
+    for _ in range(12):
+        s = (lo + hi) / 2; p = dict(pose, aim={**pose['aim'], 'thighL': (.20, s, 1), 'thighR': (-.20, s, 1)}); m = me.pose(resolve(p, me)); v = me.skin(m)[BV]; z = (m[BI['upperleg01.L'], :, :3] @ me.h[BI['upperleg01.L']] + m[BI['upperleg01.L'], :, 3])[2]; b = v[(np.abs(v[:, 0]) < .2) & (np.abs(v[:, 2] - z) < .12), 1].min() - v[:, 1].min(); lo, hi = (s, hi) if b > top + .014 else (lo, s)
+        # thighs pointing up (s > 0) put the hips below the knees
+    return p
+def dress(me, look, M, g, X, first, outs, walk_, BT=BT):
     """drape every garment; outs: frames wanted. Returns a function that adds the clothes of output k to a figure."""
     h = .021 if walk_ else .0165; c = tunic(me, length=look.get('tl', 1.27 if look.get('long') else 1.22), half=look.get('half', .39), sleeve=look.get('sl', .60), arm=look.get('arm', .27), h=h); fr = list(range(38, len(X))); r = weld(c, drape(c, BT, X, fr, sub=12 if walk_ else 16)); fw = welded_faces(c); tt = np.concatenate([fw[:, [0, 1, 2]], fw[:, [0, 2, 3]]]); col = np.concatenate([X[fr], r], 1); ct = np.concatenate([BT, tt + X.shape[1]]); m = look['m']; q = s = None; head = m in ('veil', 'cloth'); hq = h + .003
     if m == 'him': q = himation(me, h=hq); s0 = 0
@@ -71,10 +92,13 @@ def dress(me, look, M, g, X, first, outs, walk_):
 def me_at(me, M, g, i): v = me.skin(M[i]); v[:, 1] -= g[i]; return v
 def me_h(me, X, y): return y
 def build(name):
-    t0 = time.time(); walk_ = name[0] == 'w'; k = int(name[1:]); spec, look = (WALKERS if walk_ else STANDERS)[k][:2]; spec = dict(spec); a = Actor(spec, seed=spec['seed'], lod=.45 if walk_ else 1.); me = a.p
+    t0 = time.time(); bt = BT; walk_ = name[0] == 'w'; k = int(name[1:]); spec, look = (WALKERS if walk_ else STANDERS)[k][:2]; spec = dict(spec); a = Actor(spec, seed=spec['seed'], lod=.45 if walk_ else 1.); me = a.p
     if walk_: ps = lambda ph: walk(ph, carry=look.get('arms'), palm=look.get('palm')); M, g, X, n0 = track(me, ps, dress=42, move=36, loop=72, loops=2); outs = [n0 + 3 * i for i in range(48)]; use = outs[24:]
-    else: M, g, X, last = track(me, STANDERS[k][2], dress=45, move=45, settle=55); outs = use = [last]
-    add, (s, q) = dress(me, look, M, g, X, (42 + 36 if walk_ else 90), outs, walk_); tot = 0
+    else:
+        pose = STANDERS[k][2]; opt = STANDERS[k][3] if len(STANDERS[k]) > 3 else {}; pose = sit_height(me, pose, opt['seat']) if 'seat' in opt else pose; M, g, X, last = track(me, pose, dress=45, move=45, settle=90 if opt else 55); outs = use = [last]
+        if 'floor' in opt: up = opt['floor'] * np.clip((np.arange(len(X)) - 45) / 45, 0, 1); X[:, :, 1] += up[:, None]; g = g - up
+        if 'seat' in opt: nb = X.shape[1]; z, X, T_ = bench(X, M, me, opt['seat'], 50, 86); bt = np.concatenate([BT, T_ + nb]); print(name, 'bench centre', round(float(z), 3), 'hips tilt', round(pose['aim']['thighL'][1], 3))
+    add, (s, q) = dress(me, look, M, g, X, (42 + 36 if walk_ else 90), outs, walk_, bt); tot = 0
     for i, fr in enumerate(use):
         o = Out(); a.pose_out(M[fr], o, g[fr]); add(o, i, X[fr]); [sandals(me, M[fr], g[fr], S, lambda v, f, cc: o.mesh(v, f, LEATHER, c=cc)) for S in 'LR']
         tot += o.write(f'{OUTD}/{name}' + (f'_{i}' if walk_ else '') + '.bin')[0]
