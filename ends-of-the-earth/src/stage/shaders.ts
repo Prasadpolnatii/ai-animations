@@ -165,6 +165,7 @@ void main() {
     if (uRingLand > .5) {                              // the hills of Judaea: thin green on the darker ground
       float herb = smoothstep(.46, .66, .6 * noise(q * 5.) + .4 * noise(q * 23. + 4.)) * (1. - smoothstep(.10, .42, dot(land, vec3(.26, .64, .10))));
       land = mix(land, vec3(.105, .115, .050) * (.6 + .9 * h / all), herb * .62);
+      land.r = mix(land.r, min(land.r, land.g * 1.13), 1. - smoothstep(.02, .05, px));   // bare earth in the shade: brown, not red
     }
     float bare = smoothstep(.62, 1.15, steep + (h / all - .5) * .5) * uRock.w;
     land = mix(land, uRock.rgb * (.55 + .9 * h / all), bare);
@@ -361,6 +362,8 @@ export const CITY_FS = `
 in vec3 vP; in float vHt; in vec2 vA; out vec4 o;
 ${COMMON}${AIR}
 uniform vec3 uEye; uniform float uShadow; uniform float uSunPower; uniform float uAmbient; uniform vec3 uStone[4]; uniform float uWall; uniform vec3 uFocus;
+// how much of a pixel (w wide) lies between a and b: soft edges, so small windows do not sparkle when the camera moves
+float cover(float f, float a, float b, float w) { return clamp((min(f + w * .5, b) - max(f - w * .5, a)) / w, 0., 1.); }
 void main(){
   vec3 v = uEye - vP; float dist = length(v); v /= dist;
   if (uShadow > 0.) { o = vec4(mix(vec3(.020, .013, .016), uAirCool * .10, clamp(dist * .03, 0., 1.)) + .004, 1); return; }
@@ -369,23 +372,21 @@ void main(){
   float dif = max(dot(n, uSun), 0.) * smoothstep(-.02, .06, uSun.y);
   vec3 warm = mix(vec3(1., .80, .58), vec3(1., .965, .90), smoothstep(.02, .40, uSun.y));
   vec3 stone = mix(mix(uStone[1], uStone[2], .15 + .75 * vA.x), mix(uStone[2], uStone[3], .10 + .6 * vA.x) * vec3(1.02, .97, .86), old);
-  bool tree = vA.y > 4., dome = vA.y > 2.5 && !tree; float px = length(fwidth(vP)), lampOn = 0.;
+  bool tree = vA.y > 4., dome = vA.y > 2.5 && !tree; float px = length(fwidth(vP));
   stone *= vec3(1.08, 1., .87) * (.84 + .34 * hash(vec2(vA.x * 91.7, floor(vA.x * 255.) * .37)));
   if (!tree && !dome) {                                // what a house has: rows of windows, and tanks, heaters and patched plaster on the roof
     vec3 along_ = normalize(vec3(-n.z, 0., n.x) + 1e-5); vec2 w = vec2(dot(vP, along_) / .0036, vHt / .0032), id = floor(w), f = fract(w);
-    float near = 1. - smoothstep(.0009, .0030, px), wall = 1. - roof;
-    float pane = step(.32, f.x) * step(f.x, .66) * step(.30, f.y) * step(f.y, .74) * step(.0022, vHt) * step(.22, hash(id + vA.x * 57.));
-    stone *= 1. - .62 * pane * wall * near;
-    lampOn = pane * wall * near * step(.80, hash(id * 1.7 + vA.x * 31.)) * (1. - smoothstep(.06, .16, uSun.y));
-    vec2 q = vP.xz / .0042; float tank = step(.80, hash(floor(q) + 7.)) * step(length(fract(q) - .5), .30);
+    vec2 fw = max(fwidth(w), 1e-4); float wall = 1. - roof, near = 1. - smoothstep(.22, .50, max(fw.x, fw.y));
+    float pane = cover(f.x, .32, .66, fw.x) * cover(f.y, .30, .74, fw.y) * smoothstep(.0018, .0026, vHt) * step(.22, hash(id + vA.x * 57.));
+    stone *= 1. - .60 * mix(.12, pane, near) * wall;     // too far away to see a window, only their average
+    vec2 q = vP.xz / .0042; float e = px / .0042, tank = step(.80, hash(floor(q) + 7.)) * (1. - smoothstep(.30 - e, .30 + e, length(fract(q) - .5))) * (1. - smoothstep(.10, .30, e));
     float patch_ = noise(vP.xz * 190.) * .6 + noise(vP.xz * 620.) * .4;
-    stone *= mix(1., (.74 + .52 * patch_) * mix(1., mix(1.35, .5, step(.93, hash(floor(q) + 3.))), tank * near), roof);
+    stone *= mix(1., (.74 + .52 * patch_) * mix(1., mix(1.35, .5, step(.93, hash(floor(q) + 3.))), tank), roof);
   }
   if (dome) stone = vec3(1., .62, .18);
   if (tree) stone = mix(vec3(.060, .082, .030), vec3(.150, .165, .078), vA.x) * (.7 + .6 * noise(vP.xz * 900. + vHt * 700.));
   float ao = mix(.38, 1., smoothstep(0., .011, vHt)); ao = mix(ao, 1., roof); if (tree) { ao = .55 + .45 * smoothstep(.001, .005, vHt); roof = .5; }
   vec3 c = stone * (warm * dif * uSunPower * mix(.8, 1., roof) + mix(uAirCool, vec3(1), .25) * uAmbient * (.55 + .45 * n.y) + uAmbient * .12) * ao;
-  c += vec3(1., .74, .40) * lampOn * 1.5;
   if (dome) { vec3 r = reflect(-v, n); c += vec3(1., .72, .30) * pow(max(dot(r, uSun), 0.), 24.) * 5. + vec3(1., .5, .1) * .25; }
   if (old > .5 && vA.y < 1.5) c += vec3(1., .74, .42) * uWall * .06 * (.4 + .6 * vA.x) * ao;
   if (vA.y > 1.5 && vA.y < 2.5) c += vec3(1., .80, .48) * uWall * (.30 + 1.4 * smoothstep(.004, .013, vHt));
