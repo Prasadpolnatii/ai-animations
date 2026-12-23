@@ -4,19 +4,20 @@ A 9:16 Short (1080×1920, 30 fps, about 45 s) for @CalledtoServe. It opens on so
 knows, the chime of Big Ben, and reveals the prayer hidden in it. 3D in Blender (Cycles), titles and
 sound in Remotion.
 
-**Status:** shot 1 (the 4-second hook) is built as a 540×960 preview. Shots 2 to 7 are planned below.
+**Status:** all seven shots are built, as a 540×960 preview. The full-size render waits for approval.
 
 ## Storyboard and narration
 
 | # | Time | Picture | Narration |
 | --- | --- | --- | --- |
 | 1 | 0–4 s | Macro on the wet minute hand, pull back to the whole dial, 20 seconds before ten | This sound… has hidden words. |
-| 2 | 4–10 s | Tower, bridge, traffic lights in the rain | You've heard it in films. On doorbells. Maybe at your school. |
-| 3 | 10–16 s | Through the glass, into the gears | But inside this tower, on a wall, there's a plaque. |
-| 4 | 16–28 s | The bells swing; each word lights up on its note | All through this hour. Lord be my guide. That by Thy power. No foot shall slide. |
-| 5 | 28–35 s | The words become old Bible print | It's a prayer. It echoes Psalm 37: "None of his steps shall slide." |
-| 6 | 35–41 s | Lit windows of Parliament below, the clock above | Below, they argue. Above, a prayer rings out. |
-| 7 | 41–45 s | The hand lands on 12, the first deep stroke | Next time you hear it… sing it. |
+| 2 | 4–9.3 s | Tower, Westminster Bridge and a bus in the rain, then a dive into the clock face | You've heard it in films. On doorbells. Maybe even at your school. |
+| 3a | 9.3–12.4 s | The wheels of the clock step on against the lit dial | But inside this tower, on a wall… |
+| 3b | 12.4–15 s | A lamp comes near and the plaque's lettering catches it | …there's a plaque. Listen. |
+| 4 | 15–28.3 s | Hammers strike the bells; each blurred word clears on its note | (the bells alone) |
+| 5 | 28.3–34.4 s | Psalm 37 by candlelight, the last words of verse 31 turn to gold | It's a prayer. It echoes Psalm 37. "None of his steps shall slide." |
+| 6 | 34.4–39.5 s | Members arguing in the lit windows, then up the tower to the bells | Down below, they argue. Up above… a prayer rings out. |
+| 7 | 39.5–45.6 s | The hand lands on XII with the first stroke of Big Ben; the whole prayer | Next time you hear it… sing it. |
 
 The hour chime has sixteen notes and the prayer has sixteen words, one word to a note.
 
@@ -32,6 +33,11 @@ The hour chime has sixteen notes and the prayer has sixteen words, one word to a
   traditional but not proven: leave it out, or say "some say".
 - The dial is a recreation from the documented design (7 m across, IV not IIII, blue ironwork,
   Latin dedication). It was modelled without photographs, so small ornament differs from the real one.
+- Also simplified: the plaque's look (the words are the documented ones), Parliament's river front, and
+  the clock room, which in reality is not directly behind a dial. The bells hang still and are struck by
+  hammers, as in the real belfry.
+- On screen the bells' line and the verse each carry their own label. "No foot shall slide" is **not** a
+  Bible verse; Psalm 37:31 is the line it echoes.
 
 ## Build
 
@@ -41,24 +47,37 @@ export PYTHON=~/.blender-venv/bin/python
 export REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell
 npm i
 
-$PYTHON audio/bells.py && $PYTHON audio/voice.py                 # bells, rain, narration
-bash scripts/render_shot.sh shot01 out/shot01                    # 540×960 frames; re-run to resume
+$PYTHON audio/voice.py && $PYTHON audio/soundtrack.py            # narration, captions, bells, rain, music
+
+bash scripts/render_shot.sh shot01 out/shot01                    # shot 1, frame by frame; re-run to resume
 bash scripts/grade.sh out/shot01 public/shots/shot01.mp4         # bloom, haze, vignette, grain
-npx remotion render Hook out/hook-raw.mp4 --scale=0.5
-bash scripts/master.sh out/hook-raw.mp4 out/hook-preview.mp4     # -15 LUFS, at most -1.5 dBTP
+
+$PYTHON blender/sky.py && bash scripts/render_plates.sh          # shots 2-7: 118 stills; re-run to resume
+npx remotion render Pictures out/pictures-raw.mp4 --scale=0.5 --crf=12   # camera moves, rain, traffic
+bash scripts/grade.sh out/pictures-raw.mp4 public/shots/story.mp4
+
+npx remotion render BigBen out/big-ben-raw.mp4 --scale=0.5       # titles, captions, sound
+bash scripts/master.sh out/big-ben-raw.mp4 out/big-ben-preview.mp4       # -15 LUFS, at most -1.5 dBTP
 ```
 
-Full size: add `--width 1080 --height 1920` to `render_shot.sh` and drop `--scale=0.5`.
+Full size: `--width 1080 --height 1920` for `render_shot.sh`,
+`render_plates.sh public/plates --width 1296 --samples 24`, and drop `--scale=0.5`.
+
+Shot 1 is rendered frame by frame. Shots 2 to 7 are rendered as stills (plus the moving parts: wheels,
+hammers, the hand) and filmed in Remotion, which takes minutes where full frames would take hours.
 
 | What | Where |
 | --- | --- |
+| Timing of every shot, bell and word | `src/score.json` (read by both the sound and the picture) |
 | Tower model and materials (reused by every shot) | `blender/tower.py` |
 | Shot 1 camera, light, rain | `blender/shot01.py` |
-| Bells, rain, clockwork (all synthesised) | `audio/bells.py` |
-| Narration cuts | `audio/voice.py`, takes in `audio/takes/` |
-| Titles, timing | `src/scenes/Hook.tsx`, `src/timeline.ts` |
+| City and Parliament, clockwork, plaque, bells, Bible page, the hour | `blender/exterior.py`, `gears.py`, `plaque.py`, `belfry.py`, `page.py`, `strike.py` |
+| Bells, rain, clockwork, music (all synthesised) | `audio/bells.py`, `audio/soundtrack.py` |
+| Narration cuts and captions | `audio/voice.py`, takes in `audio/takes/` |
+| Camera moves | `src/pictures/` |
+| Titles, tiles, captions | `src/film/` |
 
 ## Credits
 
-Narration: ElevenLabs (voice "Adrian"). Fonts: Montserrat, Oswald, Uncial Antiqua (SIL OFL). Model,
-bells and rain are original.
+Narration: ElevenLabs (voice "Adrian"). Fonts: Montserrat, Oswald, Uncial Antiqua, IM Fell English (SIL OFL). Models,
+bells, music and rain are original. Bible text: King James Version.

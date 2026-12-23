@@ -45,7 +45,7 @@ def chime():
     far = np.zeros_like(dry)
     keep, dry = dry, far
     for name, at in zip(SCORE["phrases"][1]["notes"], (37.6, 38.25, 38.9, 39.55)):
-        ring(name, at, 0.5)
+        ring(name, at, 0.26)
     far = band(dry, 200, 2600)
     dry = keep
     ring("E3", SCORE["strike"], 2.3, size=1.9, dur=8.0)
@@ -117,7 +117,7 @@ def main():
     speaking = np.clip(env / 0.05, 0, 1)
     speaking = np.maximum.accumulate(speaking[::-1].reshape(-1, 48).max(1).repeat(48)[::-1].reshape(1, -1), 0)[0]
     speaking = sosfilt(butter(1, 4, "low", fs=SR, output="sos"), speaking).clip(0, 1)
-    mix = beds * (1 - 0.45 * speaking)[:, None] + bells * (1 - 0.50 * speaking)[:, None] + fx
+    mix = beds * (1 - 0.45 * speaking)[:, None] + bells * (1 - 0.62 * speaking)[:, None] + fx
     mix += (voice * 1.25)[:, None]
     mix[-int(0.12 * SR) :] *= np.linspace(1, 0, int(0.12 * SR))[:, None]
     mix = np.tanh(mix * 1.05)
