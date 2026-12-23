@@ -19,7 +19,7 @@ const LABEL: React.CSSProperties = {
 /** Shot 5: the line from the bells stays up while the verse behind it is read. */
 export const Verse: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames: n } = useVideoConfig();
+  const { fps } = useVideoConfig();
   const t = frame / fps;
   const head = interpolate(t, [0.1, 0.35], [0, 1], clamp);
   const pill = interpolate(t + START, [31.95, 32.2], [0, 1], out);
@@ -27,7 +27,6 @@ export const Verse: React.FC = () => {
     <AbsoluteFill
       style={{
         fontFamily: heavy,
-        opacity: interpolate(frame, [n - 5, n - 1], [1, 0], clamp),
       }}
     >
       <AbsoluteFill

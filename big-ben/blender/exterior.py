@@ -103,19 +103,16 @@ for row, (z, h) in enumerate(((13.2, 4.75), (16.6, 3.95))):  # little gilded dor
 stone = M["stone"]
 lit, ln, lb = tower._nodes("lit_windows")
 geo, ramp, ma = ln.nodes.new("ShaderNodeNewGeometry"), ln.nodes.new("ShaderNodeValToRGB"), ln.nodes.new("ShaderNodeMath")
-ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[0].color = 0.30, (0.02, 0.02, 0.03, 1)
-ramp.color_ramp.elements[1].position, ramp.color_ramp.elements[1].color = 0.36, (1.0, 0.52, 0.17, 1)
-e3 = ramp.color_ramp.elements.new(1.0)
-e3.color = (1.0, 0.74, 0.40, 1)
-ma.operation = "MULTIPLY"
-ma.inputs[1].default_value = 1.7
+ramp.color_ramp.elements[0].color, ramp.color_ramp.elements[1].color = (1.0, 0.50, 0.16, 1), (1.0, 0.68, 0.34, 1)
+ma.operation = "MULTIPLY_ADD"
+ma.inputs[1].default_value, ma.inputs[2].default_value = 0.45, 0.75
 ln.links.new(geo.outputs["Random Per Island"], ramp.inputs["Fac"])
 ln.links.new(ramp.outputs["Color"], lb.inputs["Emission Color"])
 ln.links.new(geo.outputs["Random Per Island"], ma.inputs[0])
 ln.links.new(ma.outputs[0], lb.inputs["Emission Strength"])
 lb.inputs["Base Color"].default_value, lb.inputs["Roughness"].default_value = (0.02, 0.02, 0.03, 1), 0.1
 
-wall, panes = Mesh(), Mesh()
+wall, panes, unlit = Mesh(), Mesh(), Mesh()
 FY = -13.0  # river front
 BAY = 4.6
 X0 = -14.0
@@ -140,10 +137,11 @@ for i in range(bays + 1):
         break
     xc = x - BAY / 2
     for z, hh in ((-48.6, 4.4), (-41.6, 6.2), (-33.2, 4.4)):  # three storeys of traceried windows
+        bright = (i < 5 and z < -40) or rnd.random() < 0.62  # where the members are, the lights are on
         for q in (-1.15, 0.0, 1.15):
             for part in range(3):
                 z0 = z + part * hh / 3
-                panes.box(xc + q - 0.44, xc + q + 0.44, z0 + 0.07, z0 + hh / 3 - 0.07, H - 0.55, H - 0.5)
+                (panes if bright else unlit).box(xc + q - 0.44, xc + q + 0.44, z0 + 0.07, z0 + hh / 3 - 0.07, H - 0.55, H - 0.5)
             for s in (-1, 1):
                 wall.sweep(bez((xc + q + s * 0.5, z + hh - 0.6), (xc + q + s * 0.5, z + hh - 0.1), (xc + q + s * 0.2, z + hh + 0.05), (xc + q, z + hh + 0.2), 8), rod(0.13, 0.2), base=H - 0.5)
         for q in (-1.72, -0.575, 0.575, 1.72):
@@ -167,22 +165,54 @@ for x, wd, top in ((-20, 3.2, -14), (-41, 3.0, -15.5), (-108, 4.4, -9), (-131, 4
             panes.box(x + q - 0.4, x + q + 0.4, z, z + 3.6, H - 0.6, H - 0.55)
     for z in np.arange(-24.5, top + 1, 6.0):
         wall.box(x - wd - 0.2, x + wd + 0.2, z - 0.9, z - 0.5, H - 1.0, H - 0.3)
-# members at the lower windows, mid-argument
+# members at the lower windows, mid-argument: pairs who face each other, arms going
 folk = Mesh()
-for i in range(0, 9):
-    for q in (-1.15, 0.0, 1.15):
-        if rnd.random() < 0.45:
-            continue
-        for z in (-48.6, -41.6):
-            px, pz, H, k = X0 - (i + 0.5) * BAY + q + rnd.uniform(-0.12, 0.12), z + 0.1, -FY, rnd.choice((-1, 1))
-            hgt = rnd.uniform(1.6, 1.85)
-            folk.fan(circle(0.135, 14, (px + 0.03 * k, pz + hgt - 0.13)), 0.01, H - 0.49)
-            folk.fan([(px - 0.27, pz), (px + 0.27, pz), (px + 0.25, pz + hgt * 0.72), (px + 0.09, pz + hgt * 0.84), (px - 0.09, pz + hgt * 0.84), (px - 0.25, pz + hgt * 0.72)], 0.01, H - 0.49)
-            up = rnd.choice((0.2, 0.75, 1.0))  # one arm out, pointing or raised
-            folk.sweep([(px + 0.2 * k, pz + hgt * 0.74), (px + 0.36 * k, pz + hgt * (0.55 + 0.2 * up)), (px + 0.42 * k, pz + hgt * (0.62 + 0.45 * up))], rod(0.05, 0.01), base=H - 0.49)
+POSES = {  # elbow and hand, measured from the shoulder, in the direction the figure faces
+    "point": ((0.30, -0.04), (0.66, 0.08)),
+    "fist": ((0.32, 0.02), (0.38, 0.42)),
+    "plead": ((0.28, -0.18), (0.60, -0.02)),
+    "hip": ((-0.34, -0.24), (-0.14, -0.44)),
+    "down": ((-0.05, -0.30), (0.05, -0.60)),
+}
+
+
+def limb(p, q, w0, w1, H):
+    d = (np.array(q) - np.array(p)) / max(np.hypot(q[0] - p[0], q[1] - p[1]), 1e-6)
+    nx, nz = -d[1], d[0]
+    folk.fan([(p[0] + nx * w0, p[1] + nz * w0), (p[0] - nx * w0, p[1] - nz * w0), (q[0] - nx * w1, q[1] - nz * w1), (q[0] + nx * w1, q[1] + nz * w1)], 0.01, H)
+    for c, r in ((p, w0), (q, w1)):
+        folk.fan(circle(r, 10, c), 0.01, H)
+
+
+def member(x, z, H, face, front, back, h=2.15, lean=0.05):
+    """A person in outline, a little larger than life so they read on a phone."""
+    u = h / 1.8
+    X = lambda v: x + face * v * u  # noqa: E731
+    Z = lambda v: z + v * u  # noqa: E731
+    folk.fan([(X(-0.20), z), (X(0.18), z), (X(0.20 + lean), Z(0.95)), (X(0.25 + lean), Z(1.33)), (X(0.19 + lean), Z(1.43)), (X(0.07 + lean), Z(1.48)), (X(-0.07 + lean), Z(1.48)), (X(-0.20 + lean), Z(1.43)), (X(-0.26 + lean), Z(1.33)), (X(-0.20), Z(0.95))], 0.01, H)
+    folk.fan([(X(-0.06 + lean), Z(1.44)), (X(0.07 + lean), Z(1.44)), (X(0.07 + lean), Z(1.58)), (X(-0.06 + lean), Z(1.58))], 0.01, H)
+    folk.fan([(X(0.02 + lean * 1.3 + 0.125 * math.cos(t)), Z(1.68 + 0.145 * math.sin(t))) for t in np.linspace(0, 2 * math.pi, 16, endpoint=False)], 0.01, H)
+    folk.fan([(X(0.12 + lean * 1.3), Z(1.71)), (X(0.185 + lean * 1.3), Z(1.66)), (X(0.12 + lean * 1.3), Z(1.63))], 0.01, H)
+    for name in (front, back):
+        (ex, ez), (hx, hz) = POSES[name]
+        s0 = (X(0.02 + lean), Z(1.37))
+        e, hd = (X(0.02 + lean + ex), Z(1.37 + ez)), (X(0.02 + lean + hx), Z(1.37 + hz))
+        limb(s0, e, 0.075 * u, 0.055 * u, H)
+        limb(e, hd, 0.055 * u, 0.045 * u, H)
+
+
+ROWS = [("point", "hip", "plead", "down"), ("fist", "down", "point", "hip"), ("plead", "hip", "fist", "down"), ("point", "down", "fist", "hip"), ("fist", "hip", "plead", "down")]
+for i in range(5):
+    for r, z in enumerate((-48.6, -41.6)):
+        xc, H = X0 - (i + 0.5) * BAY, -FY - 0.49
+        f1, b1, f2, b2 = ROWS[(i * 2 + r) % 5]
+        member(xc - 1.02, z + 0.1, H, 1, f1, b1, h=2.4)
+        member(xc + 1.0, z + 0.1, H, -1, f2, b2, h=2.3)
+        folk.box(xc - 1.7, xc + 1.7, z, z + 1.02, H - 0.005, H + 0.03)  # the desk between them and the window
 folk.build("members", glow("black", (0, 0, 0), 0.0), smooth=False)
 wall.build("palace", stone, smooth=False)
 panes.build("panes", lit, smooth=False)
+unlit.build("unlit", metal("darkglass", (0.012, 0.016, 0.026), 0.08, metallic=0.0, bump=0.0, patch=0.0, coat=0.6), smooth=False)
 roofs = Mesh()
 s = len(roofs.v)
 roofs.v += [(X0, FY + 1.2, -26.5), (X0 - bays * BAY, FY + 1.2, -26.5), (X0 - bays * BAY, 0, -20.0), (X0, 0, -20.0)]
@@ -207,7 +237,7 @@ terr.build("terrace", stone, smooth=False)
 lamps = Mesh()
 for i in range(40):
     x = 10 - i * 7.6
-    lamps.fan(circle(0.34, 12, (x, GROUND + 7.2)), 0.5, 26.3)
+    lamps.fan(circle(0.24, 16, (x, GROUND + 7.2)), 0.4, 26.3)
 bulb = glow("bulb", (1.0, 0.72, 0.38), 9.0)
 lamps.build("terrace_lamps", bulb, smooth=False)
 
@@ -336,7 +366,7 @@ def only(group):
 CITY = [ob for ob in EVERY if ob not in BR and ob not in RAIL and ob not in BUS]
 if any(wanted(a, n) for n in ("city_back", "city_road", "city_rail", "city_bus")):
     camera((17, -238, GROUND + 15.5), (6.5, 0, -17.0), 54)
-    setup(a, 16 / 9, exposure=0.55, transparent=True)
+    setup(a, 16 / 9, exposure=0.55, transparent=True, zoom=1.6)
     meta = {"dial": project((0, 0, 0)), "bus": project((bx, by, DECK)), "lanes": {str(x): [project((x, y, DECK)) for y in np.linspace(-205, -30, 24)] for x in (31.5, 36.5, 41.5, 46.5)}}
     for name, group in (("city_back", CITY), ("city_road", BR), ("city_rail", RAIL)):
         if wanted(a, name):

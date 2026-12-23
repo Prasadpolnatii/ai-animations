@@ -11,7 +11,7 @@ sound in Remotion.
 | # | Time | Picture | Narration |
 | --- | --- | --- | --- |
 | 1 | 0–4 s | Macro on the wet minute hand, pull back to the whole dial, 20 seconds before ten | This sound… has hidden words. |
-| 2 | 4–9.3 s | Tower, Westminster Bridge and a bus in the rain, then a dive into the clock face | You've heard it in films. On doorbells. Maybe even at your school. |
+| 2 | 4–9.3 s | Three views cut on the narration: the city, the bridge with a bus, the tower; then a dive into the clock face | You've heard it in films. On doorbells. Maybe even at your school. |
 | 3a | 9.3–12.4 s | The wheels of the clock step on against the lit dial | But inside this tower, on a wall… |
 | 3b | 12.4–15 s | A lamp comes near and the plaque's lettering catches it | …there's a plaque. Listen. |
 | 4 | 15–28.3 s | Hammers strike the bells; each blurred word clears on its note | (the bells alone) |
@@ -53,10 +53,10 @@ bash scripts/render_shot.sh shot01 out/shot01                    # shot 1, frame
 bash scripts/grade.sh out/shot01 public/shots/shot01.mp4         # bloom, haze, vignette, grain
 
 $PYTHON blender/sky.py && bash scripts/render_plates.sh          # shots 2-7: 118 stills; re-run to resume
-npx remotion render Pictures out/pictures-raw.mp4 --scale=0.5 --crf=12   # camera moves, rain, traffic
-bash scripts/grade.sh out/pictures-raw.mp4 public/shots/story.mp4
+npx remotion render Pictures out/pictures-raw.mp4 --scale=0.5 --crf=12 --color-space=bt709   # camera moves, rain, traffic
+CRF=18 bash scripts/grade.sh out/pictures-raw.mp4 public/shots/story.mp4
 
-npx remotion render BigBen out/big-ben-raw.mp4 --scale=0.5       # titles, captions, sound
+npx remotion render BigBen out/big-ben-raw.mp4 --scale=0.5 --color-space=bt709       # titles, captions, sound
 bash scripts/master.sh out/big-ben-raw.mp4 out/big-ben-preview.mp4       # -15 LUFS, at most -1.5 dBTP
 ```
 

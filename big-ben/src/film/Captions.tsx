@@ -3,7 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import cards from "../captions.json";
 import { clamp, out } from "../ease";
 import { heavy } from "../fonts";
-import { frameAt, GOLD, SCORE, shot, type ShotName } from "../timeline";
+import { FPS, frameAt, GOLD, SCORE, shot, type ShotName } from "../timeline";
 
 /** How dark the band behind the words is, per shot (the bells and the page bring their own). */
 const VEIL: [ShotName, number][] = [
@@ -23,7 +23,10 @@ export const CaptionVeil: React.FC = () => {
   if (!found || frame >= frameAt(SCORE.strike) + 9) {
     return null;
   }
-  const k = found[1];
+  // stay out of the flash as the camera goes through the glass
+  const flash = SCORE.shots.gears[0] * FPS;
+  const k =
+    found[1] * interpolate(Math.abs(frame - flash), [3, 12], [0, 1], clamp);
   return (
     <AbsoluteFill
       style={{
@@ -42,13 +45,14 @@ export const Captions: React.FC = () => {
   if (!card) {
     return null;
   }
-  // over the Bible page the words sit lower, clear of the verse
-  const onPage =
-    card.from >= SCORE.shots.page[0] && card.from < SCORE.shots.page[1];
+  // over the river and under the verse the words sit lower, clear of the bus and the text
+  const during = (name: ShotName) =>
+    card.from >= SCORE.shots[name][0] && card.from < SCORE.shots[name][1];
+  const low = during("page") || during("city");
   return (
     <AbsoluteFill
       style={{
-        top: onPage ? 1430 : 1290,
+        top: low ? 1430 : 1290,
         alignItems: "center",
         opacity: interpolate(
           frame,

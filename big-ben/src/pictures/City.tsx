@@ -1,11 +1,12 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Easing,
   interpolate,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { clamp, into } from "../ease";
+import { clamp } from "../ease";
 import { SCORE } from "../timeline";
 import { info, Move, Plate } from "./Plate";
 import { Rain } from "./Rain";
@@ -81,6 +82,18 @@ const Lamps: React.FC<{ lane: string; u: number; color: string }> = ({
   );
 };
 
+/** Each view: when it starts (on a caption), and the point in the middle and closeness it moves between. */
+const START = SCORE.shots.city[0];
+const VIEWS: {
+  at: number;
+  from: [number, number, number];
+  to: [number, number, number];
+}[] = [
+  { at: 0, from: [0.5, 0.5, 1], to: [0.54, 0.51, 1.12] },
+  { at: 6.12 - START, from: [0.68, 0.63, 1.6], to: [0.66, 0.62, 1.72] },
+  { at: 7.55 - START, from: [0.42, 0.43, 1.5], to: [0.43, 0.42, 1.66] },
+];
+
 const LAYER: React.CSSProperties = { position: "absolute", inset: 0 };
 
 export const City: React.FC = () => {
@@ -88,18 +101,33 @@ export const City: React.FC = () => {
   const { fps, durationInFrames: n } = useVideoConfig();
   const t = frame / fps;
   const len = SCORE.shots.city[1] - SCORE.shots.city[0];
+  // three views, cut on the narration: the whole city, the bridge, the tower
+  const view = VIEWS.filter((v) => t >= v.at).length - 1;
+  const end = VIEWS[view + 1]?.at ?? len;
+  const p = interpolate(t, [VIEWS[view].at, end], [0, 1], clamp);
+  const { from, to } = VIEWS[view];
+  const [lookX, lookY, push] = [0, 1, 2].map(
+    (k) => from[k] + (to[k] - from[k]) * p,
+  );
   const drift = interpolate(frame, [0, n], [0, 1], clamp);
-  // the last second dives into the clock
-  const dive = interpolate(t, [len - 1.25, len], [0, 1], into);
-  // until then a steady push along the bridge, bringing the tower to the middle
-  const pan = Math.min(1, drift * 0.55 + dive);
-  const zoom = 1.0 * Math.pow(1.26, drift) * Math.pow(9, dive);
-  const about: [number, number] = [dial[0], dial[1]];
+  // the last stretch dives into the clock
+  const dive = interpolate(t, [len - 1.2, len], [0, 1], {
+    ...clamp,
+    easing: Easing.in(Easing.quad),
+  });
+  const look = [lookX, lookY];
+  // where that puts the clock face on screen, and where the dive takes it
+  const face = [
+    0.5 + (dial[0] - look[0]) * push,
+    0.5 + (dial[1] - look[1]) * push,
+  ];
+  const zoom = push * Math.pow(8, dive);
   const centre = {
-    x: (0.5 - dial[0]) * 1080 * pan,
-    y: (0.46 - dial[1]) * 1920 * dive,
+    x: (face[0] + (0.5 - face[0]) * dive - dial[0]) * 1080,
+    y: (face[1] + (0.46 - face[1]) * dive - dial[1]) * 1920,
   };
-  const near = Math.pow(1.12, drift);
+  const about: [number, number] = [dial[0], dial[1]];
+  const near = Math.pow(1.04, drift);
   return (
     <AbsoluteFill style={{ backgroundColor: "#03060d" }}>
       <svg width={0} height={0} style={{ position: "absolute" }}>
@@ -122,10 +150,10 @@ export const City: React.FC = () => {
         </filter>
       </svg>
       <Move
-        scale={1.12 * Math.pow(1.08, drift) * Math.pow(1.6, dive)}
+        scale={1.25 * Math.pow(1.05, drift) * Math.pow(1.6, dive)}
         about={about}
-        x={centre.x - t * 5}
-        y={centre.y - 130}
+        x={centre.x * 0.12 - t * 5}
+        y={centre.y * 0.12 - 110}
       >
         <Plate name="sky" />
       </Move>
@@ -159,7 +187,7 @@ export const City: React.FC = () => {
             color="rgba(255,240,214,0.95)"
           />
           <Lamps lane="36.5" u={0.62 + t * 0.07} color="rgba(255,34,16,0.9)" />
-          <Bus u={0.36 + t * 0.052} />
+          <Bus u={0.3 + t * 0.062} />
           <Plate name="city_rail" />
         </Move>
       </Move>
