@@ -29,7 +29,7 @@ struct Noise3{static constexpr int N=96;vector<float> d;
 };
 
 constexpr int MAXDYN=64;   // moving lights evaluated exactly at every shading point
-struct Surf{V3 p,n,ng,alb,emit;float rough=1,spec=0,metal=0,wrap=0,foliage=0,green=0;int mat=0;};
+struct Surf{V3 p,n,ng,alb,emit,vd;float rough=1,spec=0,metal=0,wrap=0,foliage=0,green=0;int mat=0;};
 
 struct Tracer{
   RTCDevice dev=nullptr;RTCScene top=nullptr;vector<Proto> protos;vector<Inst> insts;vector<Light> lights;vector<WBulb> bulbs;size_t nStatic=0;Env env;Noise3 cn;
@@ -118,7 +118,8 @@ struct Tracer{
       case M_BAUBLE:s.alb=I.tint[0];s.metal=1;s.spec=1;s.rough=0.035f;s.emit=I.tint[0]*(I.lit*0.16f);break;
       case M_LACQ:s.alb=hex(0xB80906);s.spec=0.032f;s.rough=0.10f;break;
       case M_STAR:{s.alb=V3{0.85f,0.53f,0.16f};s.metal=0.6f;s.spec=0.35f;s.rough=0.18f;float q=0.50f+0.95f*fabsf(0.9f*s.n.x+0.45f*s.n.y);s.emit=V3{1.0f,0.50f,0.115f}*(env.starOn*1.9f*q);break;}
-      case M_EMBER:s.alb=v3(0.1f);s.emit=V3{1.0f,0.50f*mix(0.45f,1.f,min(1.f,env.ember)),0.105f*mix(0.2f,1.f,min(1.f,env.ember))}*(env.ember*I.lit*(5+4*vnoise(po*6+V3{0,-env.time*2.2f,0})));break;
+      case M_EMBER:{s.alb=v3(0.1f);const float g=min(1.f,env.ember);float heat=0.75f;if(!cheap){V3 q=po*5.f;float n=0.65f*vnoise(q+V3{0,-env.time*0.7f,0})+0.35f*vnoise(q*2.3f+V3{0,-env.time*1.6f,4});heat=sat(powf(sat(-dot(s.n,s.vd)),0.9f)*(0.40f+1.15f*n));} // hottest where it faces us, with darker veins drifting up
+        s.emit=mix(V3{1.0f,0.20f*mix(0.6f,1.f,g),0.018f}*2.0f,V3{1.0f,0.56f*mix(0.45f,1.f,g),0.150f*mix(0.2f,1.f,g)}*11.f,heat*heat)*(env.ember*I.lit);break;}
       case M_LAMP:s.alb=V3{0.45f,0.48f,0.52f};s.emit=V3{1.0f,0.47f,0.12f}*(2.3f*I.lit);break;
       case M_TRAINWIN:{float f=cheap?1:0.75f+0.45f*vnoise({po.z*1.1f,2,po.x});s.alb=v3(0.05f);s.emit=V3{1.0f,0.46f,0.125f}*(1.15f*f*I.lit);s.spec=0.04f;s.rough=.05f;break;}
       case M_COACHWIN:{float c=floorf(u*6),x=(fract(u*6)-0.5f)*1.08f,y=v*0.65f;uint32_t h=hu((int)c+7,(int)(I.seed*1e5f),po.x>0?3:9);V3 e=V3{1.0f,0.47f,0.13f}*(0.85f+0.45f*v);if(!cheap){float cu=fabsf(x);e=mix(e,V3{0.55f,0.07f,0.04f},0.8f*smooth(0.33f,0.37f,cu+0.03f*sinf(y*14)));
@@ -129,7 +130,8 @@ struct Tracer{
       case M_ICE:s.alb=V3{0.62f,0.76f,0.90f};s.spec=0.06f;s.rough=.06f;s.wrap=.4f;break;case M_BLACK:s.alb=hex(0x1A1B20);s.spec=.045f;s.rough=.25f;break;
       case M_FARTREE:{float up=s.n.y;float n=cheap?0.5f:fbm(po*0.22f+v3(I.seed*50),3);float sn=smooth(0.53f,0.70f,up*0.45f+n*0.55f);s.alb=mix(V3{0.017f,0.160f,0.070f},V3{0.72f,0.80f,0.90f},sn);s.green=1-sn;s.wrap=.35f;
         float a=atan2f(po.z,po.x);float yy=po.y;float cu=floorf(a*22),cv=floorf(yy/3.1f);float h=hf((int)cu+900,(int)cv+900,(uint32_t)(I.seed*9999));if(h<0.30f){float fu=fract(a*22)-0.5f,fv=fract(yy/3.1f)-0.5f;float d2=fu*fu*4+fv*fv*4;s.emit=V3{1.0f,0.47f,0.12f}*(1.7f*I.lit*smooth(0.9f,0.1f,d2));}s.emit+=mix(V3{0.05f,0.40f,0.12f}*(0.150f*(1.2f-up)),V3{1.0f,0.74f,0.44f}*0.105f,sn)*I.lit;break;}
-      case M_FLAME:{float k=sat((po.y+0.245f)/0.07f);s.alb=v3(0.1f);s.emit=mix(V3{1.0f,0.62f,0.22f},V3{1.0f,0.40f,0.07f},k)*(9.f*I.lit);break;}
+      case M_FLAME:{float k=sat((po.y+0.245f)/0.07f);s.alb=v3(0.1f);s.emit=mix(V3{1.0f,0.64f,0.24f}*9.f,V3{1.0f,0.34f,0.045f}*4.2f,smooth(0.25f,1.f,k))*I.lit;break;}
+      case M_HEARTH:{float k=sat((po.y+0.90f)/0.27f),n=cheap?0.5f:vnoise({po.x*26,po.y*11-env.time*2.6f,2});s.alb=v3(0.1f);s.emit=mix(V3{1.0f,0.44f,0.075f}*1.9f,V3{1.0f,0.13f,0.012f}*0.75f,sat(k*1.15f+0.7f*(n-0.5f)))*((0.55f+0.9f*n)*I.lit);break;}
       case M_PLANK:{float x=po.x/0.21f+0.01f*sinf(po.y*2),c=floorf(x),f=fract(x);s.alb=hex(0x7A5136)*(0.70f+0.55f*hf((int)c+3000,(int)floorf(po.z*0.02f)+9))*mix(0.22f,1.f,smooth(0,0.07f,min(f,1-f)));if(!cheap){s.alb*=0.72f+0.55f*vnoise({po.x*26+c*7,po.y*2.4f+c*3,po.z*3});s.n=norm(s.n+s.ng*0.f+V3{0.18f*(f-0.5f),0,0});}s.rough=.6f;break;}
       case M_POND:{float n=cheap?0.5f:fbm({p.x*0.55f,3,p.z*0.55f},4),v=cheap?0:smooth(0.62f,0.74f,1-fabsf(2*vnoise({p.x*1.9f+n*2,5,p.z*1.9f})-1)*1.6f);float sc=0;if(!cheap&&dist<40)for(int k=0;k<4;k++){float a=k*0.83f+0.4f*vnoise({p.x*0.12f,(float)k*5,p.z*0.12f})*6;float q=(p.x*cosf(a)+p.z*sinf(a))*2.3f+k*3.7f;float l=fabsf(fract(q)-0.5f);sc=max(sc,smooth(0.030f,0.006f,l)*smooth(0.50f,0.62f,vnoise({p.x*0.5f+k*9,7,p.z*0.5f})));}
         s.alb=mix(V3{0.018f,0.070f,0.125f},V3{0.42f,0.58f,0.74f},sat(0.55f*smooth(0.52f,0.80f,n)+0.30f*v+0.55f*sc));s.spec=0.085f;s.rough=0.045f+0.10f*smooth(0.45f,0.75f,n)+0.12f*sc;if(!cheap)s.n=norm(s.n+V3{0.010f*(vnoise({p.x*1.3f,1,p.z*1.3f})-0.5f),0,0.010f*(vnoise({p.x*1.3f,9,p.z*1.3f})-0.5f)});break;}
@@ -144,7 +146,7 @@ struct Tracer{
   bool occ(V3 o,V3 d,float tn,float tf)const{RTCRay r;r.org_x=o.x;r.org_y=o.y;r.org_z=o.z;r.dir_x=d.x;r.dir_y=d.y;r.dir_z=d.z;r.tnear=tn;r.tfar=tf;r.time=0;r.mask=~0u;r.flags=0;RTCOccludedArguments a;rtcInitOccludedArguments(&a);a.flags=RTC_RAY_QUERY_FLAG_INCOHERENT;rtcOccluded1(top,&r,&a);return r.tfar<0;}
   void surface(const RTCRayHit&rh,V3 o,V3 d,bool cheap,Surf&s,V3*poOut=nullptr)const{const Inst&I=insts[instOf(rh)];const Mesh&m=protos[I.proto].m;uint32_t t=rh.hit.primID;uint32_t a=m.idx[t*3],b=m.idx[t*3+1],c=m.idx[t*3+2];float u=rh.hit.u,v=rh.hit.v,w=1-u-v;
     V3 po=m.p[a]*w+m.p[b]*u+m.p[c]*v;V3 n=m.n[a]*w+m.n[b]*u+m.n[c]*v;V3 ng=cross(m.p[b]-m.p[a],m.p[c]-m.p[a]);s.p=o+d*rh.ray.tfar;s.green=0;s.ng=I.x.nrm(ng);s.n=I.x.nrm(n);if(dot(s.ng,d)>0)s.ng=-s.ng;int mt=m.mat[t];if(mt!=M_NEEDLE&&dot(s.n,s.ng)<0)s.n=-s.n;
-    float uu=m.uv[a*2]*w+m.uv[b*2]*u+m.uv[c*2]*v,vv=m.uv[a*2+1]*w+m.uv[b*2+1]*u+m.uv[c*2+1]*v;if(poOut)*poOut=po;material(I,mt,po,uu,vv,rh.ray.tfar,cheap,s);if(mt!=M_NEEDLE&&dot(s.n,d)>-0.02f)s.n=norm(s.n-d*(dot(s.n,d)+0.02f));}
+    s.vd=d;float uu=m.uv[a*2]*w+m.uv[b*2]*u+m.uv[c*2]*v,vv=m.uv[a*2+1]*w+m.uv[b*2+1]*u+m.uv[c*2+1]*v;if(poOut)*poOut=po;material(I,mt,po,uu,vv,rh.ray.tfar,cheap,s);if(mt!=M_NEEDLE&&dot(s.n,d)>-0.02f)s.n=norm(s.n-d*(dot(s.n,d)+0.02f));}
   // exact unshadowed sum over the cell's lights, visibility from one importance-chosen light
   V3 local(const Surf&s,V3 V,float r1,float r2,float r3,bool shadow,V3*spec)const{
     float w[256];float wd[MAXDYN];float T=0;V3 sum{};const V3 p=s.p,n=s.n;float wr=s.wrap,iw=1/(1+wr);
