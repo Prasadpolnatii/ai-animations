@@ -16,6 +16,7 @@ struct State{ // everything that varies with time inside a shot
   float lightC=-1e9f;                          // set: the light spreads both ways from this arc position, lightS is its reach
   float emL=1,emAir=1;                         // ember: light on surfaces, light in the clouds
   float outS=1e9f;                             // everything beyond this arc position has gone out (the cold)
+  float walkA=0,walkB=-1e9f;                   // lantern-bearers on the line between these arc positions: their glow on the snow
   float gut=1,tl=1,slip=0;                     // ember strength, the train's own lights, wheel slip in metres
   V3 wind;bool turn=false;                     // storm wind (m/s); bystanders turn towards the light as it passes
   bool pane=false;Xf paneX;float paneR=0,breath=0,paneBlur=0;vector<V3> wipe;V3 glowP,glowC; // frosted window: wiped discs are (x,y,radius)
@@ -76,6 +77,7 @@ struct Film{ World&w;Tracer&T;Post&P;vector<Shot> shots;
     for(size_t i=0;i<T.nStatic;i++){Inst&I=T.insts[i];if(I.kind==5){int fi=0;(void)fi;continue;}I.lit=min(1.15f,ign(eS-arc(I.s),I.seed*0.6f,tAbs));if(cold)I.lit*=goOut(S.outS-I.s,I.seed,tAbs);}
     for(size_t f=0;f<w.far.size();f++)T.insts[w.far[f].inst].lit=min(1.2f,farOn(S.tFar,f,0.3f,0));
     for(auto&l:T.lights)l.on=l.type==0?S.lamp*ign(eS-arc(l.s),l.seed*0.7f,tAbs)*(cold?goOut(S.outS-l.s,l.seed,tAbs):1.f):l.type==1?0.62f*starWave(S.tStar,l.s,l.seed):l.type==3?0:0;
+    if(S.walkB>S.walkA)for(auto&l:T.lights)if(l.type==0&&l.rad==6.5f&&l.s>S.walkA&&l.s<S.walkB)l.on=max(l.on,1.5f*smooth(0,9,S.walkB-l.s)*(0.8f+0.4f*vnoise({tAbs*2.6f,l.seed*60,0})));
     T.updateGrid();
     float starOn=S.tStar<0?0:smooth(-0.09f,0.14f,S.tStar)*(1+1.6f*expf(-S.tStar*2.0f));T.env.starOn=starOn;
     // bulbs
@@ -105,7 +107,7 @@ struct Film{ World&w;Tracer&T;Post&P;vector<Shot> shots;
       for(int i=0;i<620;i++){float a=hf(i,51)*3.2f;float ss=s-a*27-2;V3 p=pos(ss)+V3{hf(i,52)-0.5f,hf(i,53)-0.5f,hf(i,54)-0.5f}*(0.8f+3.0f*a)-V3{0,1.6f*a*a,0};float k=1-a/3.2f;float tw=0.4f+0.6f*sinf(tAbs*9+i);sparks.push_back({p,p,V3{1.0f,0.72f,0.36f}*(8*k*k*max(0.f,tw)),0.13f});}}
     stageSets(sh,S,S0,t,tAbs);if(T.dyn.size()>(size_t)MAXDYN)T.dyn.resize(MAXDYN);
   }
-  void frame(const Shot&sh,float t,int spp,uint32_t fi,float t0Abs,vector<uint8_t>&rgb,bool verbose){double a=now();float dt=1/FPS;State S=sh.f(t),S0=sh.f(max(0.f,t-dt));if(t<dt*0.5f){State S1=sh.f(dt);S0=S;(void)S1;}float tAbs=t0Abs+t;T.env=S.env;T.env.time=tAbs+S.skyT;
+  void frame(const Shot&sh,float t,int spp,uint32_t fi,float t0Abs,vector<uint8_t>&rgb,bool verbose){double a=now();float dt=1/FPS;State S=sh.f(t),S0=sh.f(max(0.f,t-dt));if(t<dt*0.5f){State S1=sh.f(dt);S0=S;(void)S1;}float tAbs=t0Abs+t;T.env=S.env;T.env.time=tAbs+S.skyT;T.env.wind=S.wind;
     P.lift=S.lift;P.bank=S.bank;stage(sh,S,S0,t,tAbs);T.commit();double b=now();T.trace(S.cam,S0.cam,spp,fi);double c=now();T.denoise();double d=now();P.volumetrics(S.cam,fi,S.haze);double e=now();P.composite(S.cam);P.smoke(S.cam,puffs);P.sparks(S.cam,S0.cam,sparks);P.dof(S.cam);P.bulbs(S.cam,2.6f);if(S.mirror)P.mirrorBulbs(S.cam,2.6f,S.mirror,S.mirP,S.mirR);P.snow(S.cam,S0.cam,tAbs,dt*0.5f,S.snowN,S.snowBox,S.snowSize,S.snowAmt,S.wind,S.snowNear);if(S.pane)P.pane(S.cam,S.paneX,S.paneR,S.breath,S.wipe,S.glowP,S.glowC,S.paneBlur);P.motionBlur(0.5f);
     if(S.glare>0)P.glare(S.cam,{0,STARY,0},V3{1.0f,0.60f,0.21f}*(S.glare*3.2f),clampf(26.f/len(S.cam.p-V3{0,STARY,0})*0.9f,0.10f,0.55f),true);P.drawTitle(S.title,V3{1.0f,0.86f,0.62f}*1.35f,S.titleScale);P.bloom(S.bloom);P.grade(S.expo*1.45f,S.fade,fi,rgb);double f=now();
     if(verbose)printf("%s t=%.2f stage %.2f trace %.2f oidn %.2f vol %.2f post %.2f = %.2fs\n",sh.id,t,b-a,c-b,d-c,e-d,f-e,f-a);}

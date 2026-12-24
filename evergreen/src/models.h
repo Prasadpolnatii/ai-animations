@@ -182,7 +182,7 @@ inline B makeBaubleHome(uint32_t sd,float R,float chain,bool home){B b;Rnd r(sd)
 
 inline B makeStarTop(){B b;float R=5.4f,ri=2.3f,T=1.5f; // faceted five-point star, faces +-Z
   for(int k=0;k<5;k++){float a0=PI/2+TAU*k/5,a1=a0+TAU/10,am=a0-TAU/10;V3 tip{cosf(a0)*R,sinf(a0)*R,0},i1{cosf(a1)*ri,sinf(a1)*ri,0},i0{cosf(am)*ri,sinf(am)*ri,0};
-    for(int s=-1;s<=1;s+=2){V3 c{0,0,s*T};b.tri(c,tip,i1,M_STAR);b.tri(c,i0,tip,M_STAR);b.beam(c,tip,0.13f,0.13f,M_GOLD);b.beam(c,i1,0.10f,0.10f,M_GOLD);}b.beam(tip,i1,0.17f,0.17f,M_GOLD);b.beam(tip,i0,0.17f,0.17f,M_GOLD);b.sphere(tip,v3(0.2f),10,M_GOLD);
+    for(int s=-1;s<=1;s+=2){V3 c{0,0,s*T};b.tri(c,tip,i1,M_STAR);b.tri(c,i0,tip,M_STAR);b.beam(c,tip,0.13f,0.13f,M_GOLD);b.beam(c,i1,0.10f,0.10f,M_GOLD);}b.beam(tip,i1,0.17f,0.17f,M_GOLD);b.beam(tip,i0,0.17f,0.17f,M_GOLD);b.sphere(tip,v3(0.2f),10,M_GOLD);b.addB({tip,WARM2*2.4f,0.25f});
     for(int e=0;e<2;e++)for(int j=1;j<=7;j++)b.addB({mix(tip,e?i1:i0,j/8.f)+V3{0,0,0.0f},WARM2*1.5f,0.09f});}
   b.lathe({{0.9f,-9.2f},{0.55f,-7.5f},{0.4f,-5.6f},{0.75f,-5.2f},{0.4f,-4.6f},{0.3f,-2.3f}},16,M_GOLD);
   for(int k=0;k<4;k++){float a0=PI/2+TAU*k/5;(void)a0;}

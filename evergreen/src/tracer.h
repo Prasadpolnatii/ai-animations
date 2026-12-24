@@ -11,7 +11,7 @@ struct Inst{int proto;Xf x,prev;V3 tint[4]{{1,1,1},{1,1,1},{1,1,1},{1,1,1}};floa
 struct Light{V3 p,dir,col;float rad,hemi,s,seed;int type;float on=0;};      // type 0: ember wave, 1: star wave
 struct WBulb{V3 p,col;float r,s,seed;int type;};
 
-struct Env{V3 moonDir=norm({-0.55f,0.42f,-0.72f});V3 moonCol{0.300f,0.365f,0.485f};float duskAz=2.4f;float dusk=1;float aurora=0;float time=0;float ember=1;float starOn=0;float amb=1;float moonSize=0.034f;float cloudGlow=1;float auAz=0,auNear=1,leaf=1;};
+struct Env{V3 moonDir=norm({-0.55f,0.42f,-0.72f});V3 moonCol{0.300f,0.365f,0.485f};float duskAz=2.4f;float dusk=1;float aurora=0;float time=0;float ember=1;float starOn=0;float amb=1;float moonSize=0.034f;float cloudGlow=1;float auAz=0,auNear=1,leaf=1;float storm=0;V3 wind;};
 
 struct Cam{V3 p,f,r,u;float th;float asp=16/9.f;float focus=30,ap=0;
   void look(V3 pos,V3 tgt,float fovDeg,float roll=0){p=pos;f=norm(tgt-pos);r=norm(cross(f,V3{0,1,0}));u=cross(r,f);if(roll!=0){V3 r2=r*cosf(roll)+u*sinf(roll);u=u*cosf(roll)-r*sinf(roll);r=r2;}th=tanf(fovDeg*PI/360);}
