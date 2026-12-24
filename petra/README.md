@@ -105,6 +105,6 @@ To see the titles over the pictures in Remotion Studio, copy a finished film to 
 
 ## Credits for the video description
 
-Satellite pictures: Sentinel-2 cloudless 2016 by EOX IT Services GmbH, CC BY 4.0 (contains modified Copernicus Sentinel
-data 2016). Heights: Terrain Tiles (SRTM and others). Globe: NASA Blue Marble. Stone textures: Poly Haven (CC0).
+Satellite pictures: Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted (contains
+modified Copernicus Sentinel data 2016). Heights: Terrain Tiles (SRTM and others). Globe: NASA Blue Marble. Stone textures: Poly Haven (CC0).
 Orchestra samples: FluidR3 (MIT). Voice: Chatterbox. Music and sound: made for this channel.
