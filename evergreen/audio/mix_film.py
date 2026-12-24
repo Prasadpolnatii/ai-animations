@@ -55,14 +55,14 @@ put(pan(whistle, .1), at(6, .05), -8, .5); put(pan(sfx("departure_2", 4.45, 6.6)
 for t0, g in ((.45, -11), (1.75, -13)): put(pan(hp(sfx("departure_1", .4, 1.3), 300), .25), at(6, t0), g, .1, .08, .35)
 put(shape(sfx("departure_3", 2.4, 7.0), [(0, .6), (2, .9), (4.6, 1)]), at(6, .80), -3, .12, .1, .5)
 # ---- 07 beside the engine, on into the market
-bed(rate(train, 1.06), [(at(7, -.15), 0), (at(7, .05), .55), (at(7, 3.2), 1.0), (at(7, 7.4), .75), (at(8, .1), .36), (at(8, 3.1), .16), (at(8, 4.6), 0)], -5, .06)
+bed(rate(train, 1.06), [(at(7, -.15), 0), (at(7, .05), .55), (at(7, 3.2), 1.0), (at(7, 7.4), .75), (at(8, .1), .36), (at(8, 3.1), .16), (at(8, 4.6), 0)], -2.5, .06)
 bed(crackle, [(at(7, 2), 0), (at(7, 5), .8), (at(8, 0), 1), (at(8, .2), 0)], -14)
 # ---- 08 market lane: lamps wake ahead of us and the voices wake with them
 x = sfx("market_crowd"); put(shape(x[: int(10.9 * SR)], [(0, .12), (1.2, .5), (2.8, 1), (9.8, 1), (10.8, 0)]), at(8, -.1), -4, .12, .1, .3)
 tinks(at(8, .8), at(8, 7.6), 38, -11, -.3, .3, D_MIN); put(pan(sfx("sleigh_bells", 1.0), -.5), at(8, 4.2), -23, .4, .5, .8)
 # ---- 09 the bauble home: a hearth behind glass while the train goes by in the reflection
-bed(lp(rate(train, .96), 1500), [(at(9, -.2), .2), (at(9, .9), .9), (at(9, 2.6), .45), (at(9, 5.5), .1), (at(9, 7), 0)], -8, .2)
-bed(lp(crackle, 3500), [(at(9, .8), 0), (at(9, 4.5), .7), (at(9, 7.4), 1), (at(10, .1), 0)], -11, .10); tinks(at(9, .6), at(9, 7), 7, -19, -.5, .5, D_MIN, 0, .6)
+bed(lp(rate(train, .96), 1500), [(at(9, -.2), .2), (at(9, .9), .9), (at(9, 2.6), .45), (at(9, 5.5), .1), (at(9, 7), 0)], -5, .2)
+bed(lp(crackle, 3500), [(at(9, .8), 0), (at(9, 4.5), .7), (at(9, 7.4), 1), (at(10, .1), 0)], -7, .10); tinks(at(9, .6), at(9, 7), 7, -16, -.5, .5, D_MIN, 0, .6)
 # ---- 10 the pond: blades on ice, then the church doors
 x = sfx("skates_1"); put(shape(x, [(0, .4), (.8, 1), (6.5, .9), (8.6, .3), (9, 0)]), at(10, -.35), -7, .15, .3, .5)
 bed(hp(rate(sfx("market_crowd"), .97), 250), [(at(10, -.1), 0), (at(10, .8), .8), (at(10, 7.4), .8), (at(11, 0), 0)], -16, .25)
