@@ -1,6 +1,6 @@
 // EVERGREEN - hybrid path tracer: Embree rays, clustered exact many-light sum with sampled visibility, 1-bounce GI, OIDN
 #pragma once
-#include "models.h"
+#include "sets.h"
 #include <embree4/rtcore.h>
 #include <OpenImageDenoise/oidn.hpp>
 #include <chrono>
@@ -28,6 +28,7 @@ struct Noise3{static constexpr int N=96;vector<float> d;
     auto D=[&](int x,int y,int z){return d[(z*N+y)*N+x];};return mix(mix(mix(D(i,j,k),D(i1,j,k),a),mix(D(i,j1,k),D(i1,j1,k),a),b),mix(mix(D(i,j,k1),D(i1,j,k1),a),mix(D(i,j1,k1),D(i1,j1,k1),a),b),c);}
 };
 
+constexpr int MAXDYN=64;   // moving lights evaluated exactly at every shading point
 struct Surf{V3 p,n,ng,alb,emit;float rough=1,spec=0,metal=0,wrap=0,foliage=0,green=0;int mat=0;};
 
 struct Tracer{
@@ -36,7 +37,7 @@ struct Tracer{
   V3 gmin{-96,-34,-96};float gc=4;int gx=48,gy=56,gz=48;vector<uint32_t> cs;vector<uint32_t> ci;vector<float> px,py,pz,dx,dy,dz,hm,ir,cr,cg,cb;vector<Light> dyn;
   int W,H;vector<float> col,alb,nrm;vector<float> depth,alpha,mvx,mvy;vector<uint8_t> matid;vector<V3> out;
   oidn::DeviceRef od;oidn::FilterRef of;
-  void init(int w,int h){W=w;H=h;if(!dev){dev=rtcNewDevice("threads=4");cn.build();}
+  void init(int w,int h){W=w;H=h;if(!dev){dev=rtcNewDevice("threads=4,tri_accel=bvh8.triangle4");cn.build();}
     size_t n=(size_t)W*H;col.assign(n*3,0);alb.assign(n*3,0);nrm.assign(n*3,0);depth.assign(n,0);alpha.assign(n,0);mvx.assign(n,0);mvy.assign(n,0);matid.assign(n,0);out.assign(n,V3{});
     if(!od){od=oidn::newDevice(oidn::DeviceType::CPU);od.commit();}of=od.newFilter("RT");of.setImage("color",col.data(),oidn::Format::Float3,W,H);of.setImage("albedo",alb.data(),oidn::Format::Float3,W,H);of.setImage("normal",nrm.data(),oidn::Format::Float3,W,H);of.setImage("output",out.data(),oidn::Format::Float3,W,H);of.set("hdr",true);of.set("cleanAux",false);of.set("quality",oidn::Quality::High);of.commit();
     const char*e;if(od.getError(e)!=oidn::Error::None)printf("oidn: %s\n",e);}
@@ -78,13 +79,13 @@ struct Tracer{
       for(int k=0;k<3;k++){float ang=0.5f+k*0.35f;float X=qx*cosf(ang)+qz*sinf(ang),Y=-qx*sinf(ang)+qz*cosf(ang);float wv=0.9f*sinf(X*0.62f+k*2.1f+t*0.05f)+0.55f*sinf(X*1.37f+k*4+t*0.083f)+0.9f*(vnoise({X*0.8f,k*7.f,t*0.06f})-0.5f);float dd=Y-(k-1)*2.3f+0.8f-wv;float cur=expf(-fabsf(dd)*(dd>0?13.f:4.6f));float ray=0.32f+1.10f*smooth(0.22f,0.88f,0.60f*vnoise({saz*34+k*9.f+t*0.10f,k*3.f,t*0.20f})+0.40f*vnoise({saz*95+k*5.f-t*0.16f,k*5.f,t*0.32f}));float env2=smooth(0.25f,0.6f,vnoise({X*0.35f+k*5,3.3f,t*0.03f}));I+=cur*ray*env2;}
       float fall=powf(1-a,1.3f)*smooth(0,0.10f,a);V3 c=mix(V3{0.05f,1.0f,0.36f},V3{0.03f,0.72f,0.86f},smooth(0.12f,0.50f,a));c=mix(c,V3{0.85f,0.12f,1.05f},smooth(0.42f,0.85f,a));s+=c*(I*fall);}
     return s*(0.215f*26/34.f*env.aurora*smooth(0.015f,0.16f,d.y));}
-  V3 skyFull(V3 d)const{V3 c=skyBase(d);float m=dot(d,env.moonDir);
+  V3 skyFull(V3 d,V3 aur)const{V3 c=skyBase(d);float m=dot(d,env.moonDir);
     if(d.y>0){float R=150;V3 q=d*R;for(int l=0;l<2;l++){V3 c0{floorf(q.x),floorf(q.y),floorf(q.z)};uint32_t h=hu((int)c0.x*73856093^(int)c0.y*19349663,(int)c0.z*83492791+l);float pr=l?0.075f:0.032f;if(hf(h)<pr){V3 sp=c0+V3{0.3f+0.4f*hf(h+1),0.3f+0.4f*hf(h+2),0.3f+0.4f*hf(h+3)};V3 sd=norm(sp);float cosd=dot(sd,d);float ang2=2*(1-cosd);float mag=powf(hf(h+4),6);float sz=l?0.0007f:0.00085f+0.0006f*mag;float tw=0.75f+0.25f*sinf(env.time*(2+4*hf(h+5))+40*hf(h+6));
           V3 sc=mix(V3{0.7f,0.82f,1.0f},V3{1,0.82f,0.6f},hf(h+7));c+=sc*((0.16f+2.6f*mag)*tw*expf(-ang2/(sz*sz))*smooth(0.02f,0.3f,d.y)*(l?0.45f:1.f));}q=q*1.73f+v3(11.3f);}}
     // moon
     float ms=env.moonSize;float ang=acosf(clampf(m,-1,1));if(ang<ms){V3 a=norm(cross(env.moonDir,{0,1,0})),b=cross(a,env.moonDir);float u=dot(d,a)/ms,v=dot(d,b)/ms;float zz=sqrtf(max(0.f,1-u*u-v*v));float cr=0.65f*fbm({u*1.5f+3.7f,v*1.5f+1.2f,zz*1.5f+2.1f},5)+0.35f*fbm({u*4.3f+8.7f,v*4.3f+5.2f,zz*4.3f},3);float mare=smooth(0.40f,0.60f,cr);V3 mc=mix(V3{0.27f,0.30f,0.37f},V3{0.78f,0.76f,0.72f},mare);float limb=sqrtf(max(0.f,1-u*u-v*v));float e=smooth(1.0f,0.97f,ang/ms);c=mix(c,mc*(1.15f*(0.70f+0.30f*limb)),e);}
     c+=V3{0.24f,0.34f,0.62f}*(0.34f*expf(-max(0.f,ang-ms)*21))+V3{0.040f,0.070f,0.215f}*(0.24f*expf(-ang*5.5f));
-    return c+auroraCol(d)*mix(1.f,0.30f,smooth(1.0f,0.97f,ang/ms));}
+    return c+aur*mix(1.f,0.30f,smooth(1.0f,0.97f,ang/ms));}
 
   // ---- materials ----
   static V3 bump(V3 p,V3 n,float f,float a){const float e=0.12f/f;float c=vnoise(p*f);V3 g{vnoise((p+V3{e,0,0})*f)-c,vnoise((p+V3{0,e,0})*f)-c,vnoise((p+V3{0,0,e})*f)-c};g=g*(a/(e*f)*0.35f);return norm(n-(g-n*dot(g,n)));}
@@ -117,17 +118,25 @@ struct Tracer{
       case M_BAUBLE:s.alb=I.tint[0];s.metal=1;s.spec=1;s.rough=0.035f;s.emit=I.tint[0]*(I.lit*0.16f);break;
       case M_LACQ:s.alb=hex(0xB80906);s.spec=0.032f;s.rough=0.10f;break;
       case M_STAR:{s.alb=V3{0.85f,0.53f,0.16f};s.metal=0.6f;s.spec=0.35f;s.rough=0.18f;float q=0.50f+0.95f*fabsf(0.9f*s.n.x+0.45f*s.n.y);s.emit=V3{1.0f,0.50f,0.115f}*(env.starOn*1.9f*q);break;}
-      case M_EMBER:s.alb=v3(0.1f);s.emit=V3{1.0f,0.50f,0.105f}*(env.ember*(5+4*vnoise(po*6+V3{0,-env.time*2.2f,0})));break;
+      case M_EMBER:s.alb=v3(0.1f);s.emit=V3{1.0f,0.50f*mix(0.45f,1.f,min(1.f,env.ember)),0.105f*mix(0.2f,1.f,min(1.f,env.ember))}*(env.ember*I.lit*(5+4*vnoise(po*6+V3{0,-env.time*2.2f,0})));break;
       case M_LAMP:s.alb=V3{0.45f,0.48f,0.52f};s.emit=V3{1.0f,0.47f,0.12f}*(2.3f*I.lit);break;
-      case M_TRAINWIN:{float f=cheap?1:0.75f+0.45f*vnoise({po.z*1.1f,2,po.x});s.alb=v3(0.05f);s.emit=V3{1.0f,0.46f,0.125f}*(1.15f*f);s.spec=0.04f;s.rough=.05f;break;}
+      case M_TRAINWIN:{float f=cheap?1:0.75f+0.45f*vnoise({po.z*1.1f,2,po.x});s.alb=v3(0.05f);s.emit=V3{1.0f,0.46f,0.125f}*(1.15f*f*I.lit);s.spec=0.04f;s.rough=.05f;break;}
       case M_COACHWIN:{float c=floorf(u*6),x=(fract(u*6)-0.5f)*1.08f,y=v*0.65f;uint32_t h=hu((int)c+7,(int)(I.seed*1e5f),po.x>0?3:9);V3 e=V3{1.0f,0.47f,0.13f}*(0.85f+0.45f*v);if(!cheap){float cu=fabsf(x);e=mix(e,V3{0.55f,0.07f,0.04f},0.8f*smooth(0.33f,0.37f,cu+0.03f*sinf(y*14)));
           if(hf(h)<0.80f){float dx=x-(hf(h+1)-0.5f)*0.22f;float hd=(dx*dx)/(0.105f*0.105f)+(y-0.31f)*(y-0.31f)/(0.125f*0.125f);float sh=(dx*dx)/(0.21f*0.21f)+(y-0.0f)*(y-0.0f)/(0.21f*0.21f);float ht=(dx*dx)/(0.125f*0.125f)+(y-0.385f)*(y-0.385f)/(0.085f*0.085f);V3 cl=hf(h+2)<0.4f?V3{0.30f,0.03f,0.02f}:hf(h+2)<0.7f?V3{0.04f,0.10f,0.05f}:V3{0.05f,0.07f,0.16f};if(sh<1)e=cl*1.1f;if(hd<1)e=V3{0.42f,0.20f,0.10f};if(ht<1&&y>0.35f)e=cl*1.5f;}}
-        s.alb=v3(0.05f);s.emit=e*1.25f;s.spec=0.04f;s.rough=.05f;break;}
-      case M_HEADLAMP:s.alb=v3(0.3f);s.emit=V3{1.0f,0.66f,0.28f}*12.f;break;
+        s.alb=v3(0.05f);s.emit=e*(1.25f*I.lit);s.spec=0.04f;s.rough=.05f;break;}
+      case M_HEADLAMP:s.alb=v3(0.3f);s.emit=V3{1.0f,0.66f,0.28f}*(12.f*I.lit);break;
       case M_CLOCK:s.alb=hex(0xF4E6C4);s.emit=V3{1.0f,0.74f,0.42f}*(1.5f*I.lit);break;
       case M_ICE:s.alb=V3{0.62f,0.76f,0.90f};s.spec=0.06f;s.rough=.06f;s.wrap=.4f;break;case M_BLACK:s.alb=hex(0x1A1B20);s.spec=.045f;s.rough=.25f;break;
       case M_FARTREE:{float up=s.n.y;float n=cheap?0.5f:fbm(po*0.22f+v3(I.seed*50),3);float sn=smooth(0.53f,0.70f,up*0.45f+n*0.55f);s.alb=mix(V3{0.017f,0.160f,0.070f},V3{0.72f,0.80f,0.90f},sn);s.green=1-sn;s.wrap=.35f;
         float a=atan2f(po.z,po.x);float yy=po.y;float cu=floorf(a*22),cv=floorf(yy/3.1f);float h=hf((int)cu+900,(int)cv+900,(uint32_t)(I.seed*9999));if(h<0.30f){float fu=fract(a*22)-0.5f,fv=fract(yy/3.1f)-0.5f;float d2=fu*fu*4+fv*fv*4;s.emit=V3{1.0f,0.47f,0.12f}*(1.7f*I.lit*smooth(0.9f,0.1f,d2));}s.emit+=mix(V3{0.05f,0.40f,0.12f}*(0.150f*(1.2f-up)),V3{1.0f,0.74f,0.44f}*0.105f,sn)*I.lit;break;}
+      case M_FLAME:{float k=sat((po.y+0.245f)/0.07f);s.alb=v3(0.1f);s.emit=mix(V3{1.0f,0.62f,0.22f},V3{1.0f,0.40f,0.07f},k)*(9.f*I.lit);break;}
+      case M_PLANK:{float x=po.x/0.21f+0.01f*sinf(po.y*2),c=floorf(x),f=fract(x);s.alb=hex(0x7A5136)*(0.70f+0.55f*hf((int)c+3000,(int)floorf(po.z*0.02f)+9))*mix(0.22f,1.f,smooth(0,0.07f,min(f,1-f)));if(!cheap){s.alb*=0.72f+0.55f*vnoise({po.x*26+c*7,po.y*2.4f+c*3,po.z*3});s.n=norm(s.n+s.ng*0.f+V3{0.18f*(f-0.5f),0,0});}s.rough=.6f;break;}
+      case M_POND:{float n=cheap?0.5f:fbm({p.x*0.55f,3,p.z*0.55f},4),v=cheap?0:smooth(0.62f,0.74f,1-fabsf(2*vnoise({p.x*1.9f+n*2,5,p.z*1.9f})-1)*1.6f);float sc=0;if(!cheap&&dist<40)for(int k=0;k<4;k++){float a=k*0.83f+0.4f*vnoise({p.x*0.12f,(float)k*5,p.z*0.12f})*6;float q=(p.x*cosf(a)+p.z*sinf(a))*2.3f+k*3.7f;float l=fabsf(fract(q)-0.5f);sc=max(sc,smooth(0.030f,0.006f,l)*smooth(0.50f,0.62f,vnoise({p.x*0.5f+k*9,7,p.z*0.5f})));}
+        s.alb=mix(V3{0.018f,0.070f,0.125f},V3{0.42f,0.58f,0.74f},sat(0.55f*smooth(0.52f,0.80f,n)+0.30f*v+0.55f*sc));s.spec=0.085f;s.rough=0.045f+0.10f*smooth(0.45f,0.75f,n)+0.12f*sc;if(!cheap)s.n=norm(s.n+V3{0.010f*(vnoise({p.x*1.3f,1,p.z*1.3f})-0.5f),0,0.010f*(vnoise({p.x*1.3f,9,p.z*1.3f})-0.5f)});break;}
+      case M_DOORWAY:{float g=0.75f+0.55f*expf(-((u-0.5f)*(u-0.5f)*6+(v-0.45f)*(v-0.45f)*4));s.alb=v3(0.05f);s.emit=V3{1.0f,0.53f,0.17f}*(2.2f*g*I.lit);break;}
+      case M_SILVER:s.alb=I.tint[0];s.metal=1;s.spec=1;s.rough=0.02f;break;
+      case M_PAPER:{float a=fract(po.x*2.6f),b=fract(po.y*2.6f+(fract(po.x*1.3f)<0.5f?0.5f:0.f));float d=(a-0.5f)*(a-0.5f)+(b-0.5f)*(b-0.5f);s.alb=mix(hex(0xB8862E),hex(0x8E2A22),smooth(0.012f,0.020f,d));if(po.y<-0.30f)s.alb=hex(0x6E4326)*(0.8f+0.3f*vnoise({po.x*30,po.y*3,1}));break;}
+      case M_HAIR:{static const V3 c[6]={hex(0x4A2C1C),hex(0x241A18),hex(0xC4934A),hex(0x8E4522),hex(0x6B4428),hex(0xB4AFA8)};s.alb=c[(int)(I.seed*9973)%6];if(!cheap)s.alb*=0.72f+0.55f*vnoise({po.x*46,po.y*6,po.z*46});s.rough=.55f;s.spec=0.03f;break;}
       default:s.alb=v3(0.5f);}
   }
   bool hit(V3 o,V3 d,float tn,float tf,RTCRayHit&rh,bool coh)const{rh.ray.org_x=o.x;rh.ray.org_y=o.y;rh.ray.org_z=o.z;rh.ray.dir_x=d.x;rh.ray.dir_y=d.y;rh.ray.dir_z=d.z;rh.ray.tnear=tn;rh.ray.tfar=tf;rh.ray.time=0;rh.ray.mask=~0u;rh.ray.flags=0;rh.hit.geomID=RTC_INVALID_GEOMETRY_ID;rh.hit.instID[0]=RTC_INVALID_GEOMETRY_ID;
@@ -138,14 +147,14 @@ struct Tracer{
     float uu=m.uv[a*2]*w+m.uv[b*2]*u+m.uv[c*2]*v,vv=m.uv[a*2+1]*w+m.uv[b*2+1]*u+m.uv[c*2+1]*v;if(poOut)*poOut=po;material(I,mt,po,uu,vv,rh.ray.tfar,cheap,s);if(mt!=M_NEEDLE&&dot(s.n,d)>-0.02f)s.n=norm(s.n-d*(dot(s.n,d)+0.02f));}
   // exact unshadowed sum over the cell's lights, visibility from one importance-chosen light
   V3 local(const Surf&s,V3 V,float r1,float r2,float r3,bool shadow,V3*spec)const{
-    float w[256];int id[8];float wd[24];float T=0;V3 sum{};const V3 p=s.p,n=s.n;float wr=s.wrap,iw=1/(1+wr);
+    float w[256];float wd[MAXDYN];float T=0;V3 sum{};const V3 p=s.p,n=s.n;float wr=s.wrap,iw=1/(1+wr);
     int gxi=(int)floorf((p.x-gmin.x)/gc),gyi=(int)floorf((p.y-gmin.y)/gc),gzi=(int)floorf((p.z-gmin.z)/gc);size_t b=0,e=0;if(gxi>=0&&gyi>=0&&gzi>=0&&gxi<gx&&gyi<gy&&gzi<gz){size_t c=((size_t)gzi*gy+gyi)*gx+gxi;b=cs[c];e=cs[c+1];}int n0=(int)min<size_t>(256,e-b);
     const float*X=px.data()+b,*Y=py.data()+b,*Z=pz.data()+b,*DX=dx.data()+b,*DY=dy.data()+b,*DZ=dz.data()+b,*HM=hm.data()+b,*IR=ir.data()+b,*R=cr.data()+b,*G=cg.data()+b,*Bb=cb.data()+b;float sr=0,sg=0,sb=0;
     #pragma GCC ivdep
     for(int i=0;i<n0;i++){float lx=X[i]-p.x,ly=Y[i]-p.y,lz=Z[i]-p.z;float d2=lx*lx+ly*ly+lz*lz;float id1=1.f/sqrtf(d2+1e-6f);float nl=((lx*n.x+ly*n.y+lz*n.z)*id1+wr)*iw;nl=nl>0?nl:0;float q=d2*IR[i];float wn=1-q*q;wn=wn>0?wn*wn:0;float hl=-(lx*DX[i]+ly*DY[i]+lz*DZ[i])*id1;hl=hl>0?hl:0;float f=nl*wn/(d2+0.35f)*(1-HM[i]+HM[i]*hl);float a=R[i]*f,bb=G[i]*f,c=Bb[i]*f;sr+=a;sg+=bb;sb+=c;w[i]=a+bb+c;}
-    sum={sr,sg,sb};T=sr+sg+sb;int nd=min<int>(dyn.size(),24);
+    sum={sr,sg,sb};T=sr+sg+sb;int nd=min<int>(dyn.size(),MAXDYN);
     auto one=[&](const Light&l,V3&o)->float{V3 L=l.p-p;float d2=dot(L,L);if(d2>l.rad*l.rad){o={};return 0;}float id1=1/sqrtf(d2+1e-6f);float nl=max(0.f,(dot(L,n)*id1+wr)*iw);float q=d2/(l.rad*l.rad);float wn=1-q*q;float hl=max(0.f,-dot(L,l.dir)*id1);float ang=l.hemi>1?powf(hl,l.hemi):(1-l.hemi+l.hemi*hl);o=l.col*(l.on*nl*wn*wn/(d2+0.35f)*ang);return o.x+o.y+o.z;};
-    for(int i=0;i<nd;i++){V3 o;wd[i]=one(dyn[i],o);sum+=o;T+=wd[i];}(void)id;
+    for(int i=0;i<nd;i++){V3 o;wd[i]=one(dyn[i],o);sum+=o;T+=wd[i];}
     if(T<1e-6f)return {};if(T<0.012f)shadow=false;
     float vis=1;V3 lp;if(shadow||spec){float k=r1*T;int c=-1;for(int i=0;i<n0;i++){k-=w[i];if(k<=0){c=i;break;}}if(c<0){for(int i=0;i<nd;i++){k-=wd[i];if(k<=0){c=n0+i;break;}}}if(c<0)c=n0?0:n0;lp=c<n0?V3{X[c],Y[c],Z[c]}:dyn[c-n0].p;
       V3 j{r2-0.5f,r3-0.5f,fract(r2*7.3f+r3*3.1f)-0.5f};V3 L=lp+j*0.34f-p;float d=len(L);if(shadow&&d>0.55f){V3 o=p+s.ng*0.012f+n*0.01f;vis=occ(o,L/d,0.01f,d-0.45f)?0:1;}

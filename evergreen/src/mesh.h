@@ -3,7 +3,8 @@
 #include "core.h"
 enum Mat:uint16_t { M_SNOW,M_PATH,M_WALL,M_BRICK,M_TIMBER,M_TRIM,M_ROOF,M_DOOR,M_STONE,M_WINDOW,M_GOLD,M_IRON,M_WOOD,M_NEEDLE,M_BARK,
   M_RED,M_GREEN,M_WHITE,M_SKIN,M_T0,M_T1,M_T2,M_T3,M_BAUBLE,M_STAR,M_EMBER,M_LAMP,M_ICE,M_RAIL,M_BLACK,M_STRIPE,M_FARTREE,M_TRAINWIN,
-  M_HEADLAMP,M_FUR,M_LACQ,M_GLASS,M_CLOCK,M_FACE,M_CREAM,M_ORANGE,M_BLUE,M_PLASTER,M_DECK,M_COACHWIN,M_COUNT };
+  M_HEADLAMP,M_FUR,M_LACQ,M_GLASS,M_CLOCK,M_FACE,M_CREAM,M_ORANGE,M_BLUE,M_PLASTER,M_DECK,M_COACHWIN,
+  M_FLAME,M_PLANK,M_POND,M_DOORWAY,M_SILVER,M_PAPER,M_HAIR,M_COUNT };
 
 struct Mesh { vector<V3> p,n; vector<float> uv; vector<uint32_t> idx; vector<uint16_t> mat; };
 struct Bulb { V3 p; V3 col; float r; };                                   // tiny visible light, splatted as true bokeh

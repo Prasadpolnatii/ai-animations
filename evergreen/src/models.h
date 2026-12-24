@@ -41,11 +41,11 @@ inline void gableRoof(B&b,float w,float d,float H,float tp,float oh,Rnd&r,bool l
 }
 inline void chimney(B&b,float x,float y,float z,float h,Rnd&r){b.box({x,y+h/2,z},{0.36f,h/2,0.36f},M_BRICK);b.box({x,y+h,z},{0.44f,0.08f,0.44f},M_STONE);b.box({x,y+h+0.16f,z},{0.22f,0.12f,0.22f},M_BLACK);
   b.pillow({x-0.44f,y+h+0.08f,z-0.44f},{0.88f,0,0},{0,0,0.88f},{0,1,0},0.20f,r.i(999),8,8);b.addS({x,y+h+0.5f,z});}
-inline void doorSet(B&b,float cx,float w,float h,Rnd&r,bool canopy){
-  b.push(Tr(cx,0,0));b.box({0,h/2,0.05f},{w/2,h/2,0.05f},M_DOOR);for(int k=0;k<2;k++)b.box({(k?1:-1)*w*0.22f,h*0.28f,0.11f},{w*0.16f,h*0.17f,0.015f},M_DOOR,0.01f);
-  b.quad({-w*0.28f,h*0.62f,0.105f},{w*0.28f,h*0.62f,0.105f},{w*0.28f,h*0.88f,0.105f},{-w*0.28f,h*0.88f,0.105f},M_WINDOW);
+inline void doorSet(B&b,float cx,float w,float h,Rnd&r,bool canopy,bool open=false){
+  b.push(Tr(cx,0,0));if(open)b.quad({-w/2,0,0.03f},{w/2,0,0.03f},{w/2,h,0.03f},{-w/2,h,0.03f},M_DOORWAY);else{b.box({0,h/2,0.05f},{w/2,h/2,0.05f},M_DOOR);for(int k=0;k<2;k++)b.box({(k?1:-1)*w*0.22f,h*0.28f,0.11f},{w*0.16f,h*0.17f,0.015f},M_DOOR,0.01f);
+  b.quad({-w*0.28f,h*0.62f,0.105f},{w*0.28f,h*0.62f,0.105f},{w*0.28f,h*0.88f,0.105f},{-w*0.28f,h*0.88f,0.105f},M_WINDOW);}
   for(int s=-1;s<=1;s+=2)b.box({s*(w/2+0.07f),h/2,0.07f},{0.07f,h/2+0.07f,0.09f},M_TRIM);b.box({0,h+0.08f,0.07f},{w/2+0.14f,0.09f,0.10f},M_TRIM);
-  b.sphere({w*0.36f,h*0.48f,0.13f},v3(0.045f),8,M_GOLD);wreath(b,{0,h*0.56f,0.15f},{0,0,1},0.26f,r.i(9999));
+  uint32_t wsd=r.i(9999);if(!open){b.sphere({w*0.36f,h*0.48f,0.13f},v3(0.045f),8,M_GOLD);wreath(b,{0,h*0.56f,0.15f},{0,0,1},0.26f,wsd);}
   b.box({0,0.06f,0.45f},{w/2+0.3f,0.07f,0.42f},M_STONE);b.box({0,-0.06f,0.75f},{w/2+0.45f,0.06f,0.45f},M_STONE);
   if(canopy){float cw=w/2+0.45f;b.push(Tr(0,h+0.42f,0)*Rx(0.36f));b.box({0,0,0.55f},{cw,0.05f,0.60f},M_ROOF);b.pillow({-cw,0.05f,0.0f},{2*cw,0,0},{0,0,1.17f},{0,1,0},0.26f,r.i(999),14,9);b.pop();
     for(int s=-1;s<=1;s+=2)b.beam({s*(w/2+0.2f),h-0.25f,0.05f},{s*(w/2+0.2f),h+0.25f,0.85f},0.07f,0.07f,M_TRIM,{1,0,0});icicles(b,{-cw,h+0.0f,1.12f},{cw,h+0.0f,1.12f},8,r,0.28f);}
@@ -99,7 +99,7 @@ inline B makeChurch(uint32_t sd){B b;Rnd r(sd);HouseSpec s{6.2f,9,4.6f,1,0.95f,0
   for(int k=0;k<4;k++){b.push(Tr(0,0,tz)*Ry(k*PI/2)*Tr(0,0,tw));if(k!=2){b.push(Tr(0,TH*0.82f,0.05f));b.cyl({0,0,0},{0,0,0.10f},1.02f,1.02f,28,M_GOLD);b.cyl({0,0,0.10f},{0,0,0.13f},0.90f,0.90f,28,M_CLOCK);
       for(int i=0;i<12;i++){float a=TAU*i/12;b.box({sinf(a)*0.76f,cosf(a)*0.76f,0.15f},{0.035f,i%3?0.05f:0.09f,0.012f},M_BLACK,0);}b.beam({0,0,0.16f},{0.0f,0.68f,0.16f},0.06f,0.02f,M_BLACK);b.beam({0,0,0.17f},{-0.22f,0.42f,0.17f},0.08f,0.02f,M_BLACK);b.pop();
       window(b,0,TH*0.48f,0.75f,1.5f,false,true,r);b.addL({{0,TH*0.75f,1.0f},{0,-0.2f,0.97f},WARM2*4,11,0.6f});}b.pop();}
-  b.push(Tr(0,0,tz+tw));doorSet(b,0,1.3f,2.3f,r,true);b.pop();
+  b.push(Tr(0,0,tz+tw));doorSet(b,0,1.3f,2.3f,r,true,true);b.pop();
   // spire
   b.push(Tr(0,TH+0.12f,tz)*Ry(PI/4));b.lathe({{tw*1.52f,0},{tw*0.95f,1.3f},{tw*0.45f,3.6f},{0.05f,6.6f}},4,M_ROOF);b.pop();
   b.push(Tr(0,TH+0.12f,tz)*Ry(PI/4));b.grid(32,14,[&](float u,float v){float a=u*TAU;float sq=1.f/max(fabsf(cosf(fmodf(a,PI/2)-PI/4)),0.7f)*0.72f;float y=v*6.3f;float rr=y<1.3f?mix(tw*1.52f,tw*0.95f,y/1.3f):y<3.6f?mix(tw*0.95f,tw*0.45f,(y-1.3f)/2.3f):mix(tw*0.45f,0.05f,(y-3.6f)/3);
@@ -195,6 +195,7 @@ inline B makePersonBody(uint32_t sd,int kind){B b;Rnd r(sd);bool dress=kind&1;
   for(int k=0;k<3;k++)b.sphere({0,0.62f+k*0.145f,dress?0.285f-k*0.022f:0.258f},v3(0.021f),8,M_GOLD);
   b.torus({0,1.155f,0},{0,1,0},0.135f,0.070f,20,10,M_T1);b.beam({0.09f,1.12f,0.17f},{0.15f,0.74f,0.285f},0.115f,0.045f,M_T1,{0,0,1});
   V3 h{0,1.39f,0};b.sphere(h,{0.205f,0.205f,0.20f},24,M_SKIN);b.sphere(h+V3{0,-0.015f,0.205f},v3(0.028f),8,M_FACE);for(int s=-1;s<=1;s+=2){b.sphere(h+V3{s*0.073f,0.030f,0.183f},{0.019f,0.025f,0.014f},8,M_BLACK);b.sphere(h+V3{s*0.115f,-0.045f,0.158f},{0.036f,0.026f,0.018f},8,M_FACE);b.sphere(h+V3{s*0.205f,0.0f,-0.01f},{0.02f,0.04f,0.03f},6,M_SKIN);}
+  if(kind%3!=2){b.sphere(h+V3{0,-0.004f,-0.030f},{0.216f,0.204f,0.194f},20,M_HAIR,0.05f,14,sd);for(int q=0;q<9;q++){float a=PI*(1.08f+0.84f*q/8);b.sphere(h+V3{cosf(a)*0.168f,-0.118f-0.018f*(q&1),sinf(a)*0.150f-0.020f},{0.050f,0.066f,0.046f},8,M_HAIR,0.08f,18,sd+q);}}
   if(kind%3==0){b.grid(22,8,[&](float u,float v){float a=u*TAU,q=v*PI/2;return h+V3{0.222f*cosf(q)*cosf(a),0.055f+0.215f*sinf(q),0.222f*cosf(q)*sinf(a)};},M_T2,true);b.torus(h+V3{0,0.075f,0},{0,1,0},0.212f,0.040f,22,8,M_T1);b.sphere(h+V3{0,0.31f,0},v3(0.075f),12,M_T1,0.25f,20);}
   else if(kind%3==1){b.grid(22,10,[&](float u,float v){float a=u*TAU;float rr=0.215f*powf(1-v,0.8f)+0.02f;return h+V3{rr*cosf(a)+0.11f*v*v,0.06f+0.44f*v-0.10f*v*v*v,rr*sinf(a)-0.10f*v*v};},M_RED,true);b.sphere(h+V3{0.115f,0.40f,-0.105f},v3(0.065f),12,M_WHITE);b.torus(h+V3{0,0.075f,0},{0,1,0},0.210f,0.050f,22,8,M_WHITE);}
   else {b.sphere(h+V3{0,0.02f,-0.045f},{0.228f,0.222f,0.205f},16,M_FUR);b.lathe({{0.30f,0.095f},{0.31f,0.115f},{0.205f,0.125f},{0.195f,0.27f},{0.0f,0.29f}},22,M_T2,h);b.torus(h+V3{0,0.145f,0},{0,1,0},0.203f,0.022f,22,6,M_T1);}
