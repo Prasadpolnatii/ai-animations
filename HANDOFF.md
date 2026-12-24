@@ -48,7 +48,7 @@ satellite globe. Repo `prasadpolnatii/ai-animations`, branch **`claude/christian
   `src/story.ts` per-frame positions (ship/fish/Jonah, live "km from" counter), `src/components/StoryOverlays.tsx`
   (top-down ship + wake, storm clouds/rain/lightning, splash rings, fish shadow, day/night).
 - 3D shots: `src/StormTest.tsx` + `src/storm/` (ocean, sky, ship with lanterns and spray, rain, lightning) —
-  cut into the video as an insert (`STORM_IN/OUT`). Underwater test: `src/FishTest.tsx` + `src/deep/`.
+  cut into the video as an insert (`STORM_IN/OUT`). (The underwater test was removed; it is in git history, commit `18bd57d`.)
 - Intro: cloud-dive hook with a gold-bordered hook card. Outro with CTA pill.
 - Audio: score synthesised by `audio/compose.py` (mirrors timeline slots; re-run after timing changes);
   SFX made with earshot (`~/earshot/.venv/bin/earshot make ...`); narration `audio/split_vo.py` →

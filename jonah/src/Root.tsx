@@ -1,6 +1,5 @@
 import React from "react";
 import { Composition, Folder, Still } from "remotion";
-import { FishTest } from "./FishTest";
 import { Jonah } from "./Jonah";
 import { StormTest } from "./StormTest";
 import { ThumbnailGlobe, ThumbnailGlobeQ } from "./ThumbnailGlobe";
@@ -18,7 +17,6 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Tests">
       <Composition id="StormTest" component={StormTest} durationInFrames={150} fps={30} width={1080} height={1920} />
-      <Composition id="FishTest" component={FishTest} durationInFrames={186} fps={30} width={1080} height={1920} />
     </Folder>
   </>
 );

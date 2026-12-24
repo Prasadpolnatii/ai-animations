@@ -26,7 +26,7 @@ runs west ("← RUNNING WEST") and counts down to 0 as he finally goes east.
 
 ```bash
 npm i
-npm run dev                                   # Remotion Studio (Jonah, plus the StormTest / FishTest shots)
+npm run dev                                   # Remotion Studio (Jonah, plus the StormTest shot)
 # narration: split the ElevenLabs take into lines (word timings from Whisper), level, re-score
 whisper take.wav --model small --language en --word_timestamps True --output_format json
 python audio/split_vo.py take.wav take.json && python audio/level_vo.py && python audio/compose.py
@@ -43,7 +43,6 @@ npx remotion render Jonah out/raw.mp4 && bash scripts/master.sh out/raw.mp4 out/
 | Where the ship, storm, fish and Jonah are each frame | `src/story.ts` |
 | Ship and wake, storm on the globe, splash, fish shadow, day/night | `src/components/StoryOverlays.tsx` |
 | The 3D storm (sea, sky, ship, rain, lightning, lanterns, spray) | `src/storm/`, `src/StormTest.tsx` |
-| The 3D underwater test (optional) | `src/deep/`, `src/FishTest.tsx` |
 | Pacing (narration-driven), the storm insert window, word marks | `src/timeline.ts`, `src/narration.json` |
 | Score sections | `audio/compose.py` |
 | Sound effects | `src/components/Soundtrack.tsx`, `public/audio/` (made with earshot) |
