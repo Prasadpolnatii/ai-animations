@@ -390,80 +390,80 @@
   ]
  },
  {
-  "from": 43.12,
-  "to": 43.89,
+  "from": 43.32,
+  "to": 44.09,
   "words": [
    {
     "text": "So",
     "gold": false,
-    "at": 43.12
+    "at": 43.32
    },
    {
     "text": "his",
     "gold": false,
-    "at": 43.6
+    "at": 43.8
    },
    {
     "text": "friends",
     "gold": false,
-    "at": 43.7
+    "at": 43.9
    }
   ]
  },
  {
-  "from": 43.94,
-  "to": 45.04,
+  "from": 44.14,
+  "to": 45.442,
   "words": [
    {
     "text": "put",
     "gold": false,
-    "at": 43.94
+    "at": 44.14
    },
    {
     "text": "him",
     "gold": false,
-    "at": 44.18
+    "at": 44.38
    },
    {
     "text": "in",
     "gold": false,
-    "at": 44.26
+    "at": 44.46
    },
    {
     "text": "a",
     "gold": false,
-    "at": 44.34
+    "at": 44.54
    },
    {
     "text": "basket",
     "gold": true,
-    "at": 44.44
+    "at": 44.64
    }
   ]
  },
  {
-  "from": 45.53,
+  "from": 45.578,
   "to": 46.693,
   "words": [
    {
     "text": "and",
     "gold": false,
-    "at": 45.53
+    "at": 45.578
    },
    {
     "text": "let",
     "gold": false,
-    "at": 45.85
+    "at": 45.688
    },
    {
     "text": "him",
     "gold": false,
-    "at": 46.01
+    "at": 45.848
    },
    {
     "text": "down,",
     "gold": true,
-    "at": 46.13
+    "at": 45.968
    }
   ]
  },

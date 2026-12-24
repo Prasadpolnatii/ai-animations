@@ -37,11 +37,13 @@ def quietest(x, a, b):
     return a + int(level.argmin()) / SR
 
 
-def room_tone(x, gain, seconds):
+def room_tone(x, gain, seconds, spare):
     """The recording's own background, stretched: tiny overlapping pieces of the quiet right after the last word."""
     dice, grain = np.random.default_rng(3), int(0.03 * SR); hop = grain // 4
     level = np.convolve(x**2, np.ones(grain) / grain, "valid")
     calm = np.flatnonzero((level > 1e-6) & (level < 2.2e-5))  # hiss, but no voice and no dead silence
+    if len(calm) < 0.04 * SR:  # too little of it here: borrow from the rest of the take
+        return room_tone(spare, gain, seconds, spare)
     out = np.zeros(int(seconds * SR) + grain)
     for i in range(0, len(out) - grain, hop):
         k = dice.choice(calm)
@@ -68,6 +70,9 @@ def main():
         a = quietest(x, before - 0.03, heard[0][1] + 0.02)
         b = quietest(x, heard[-1][2] - 0.02, rest[0][1] + 0.02) if rest else min(len(x) / SR, heard[-1][2] + 0.30)
         a, b = max(a, heard[0][1] - 0.12), min(b, heard[-1][2] + 0.22)  # a cut inside a long pause leaves the pause out
+        for cut, outside, inner in ((a, a - 0.02, i > 0), (b, b + 0.002, bool(rest))):  # speech-to-text times can be off by a syllable: a fading s may be trimmed, a word may not be split
+            left_out = x[int(outside * SR) : int((outside + 0.018) * SR)]
+            assert not inner or np.sqrt(np.mean(left_out**2)) < 0.06, f"{take}: '{text}' is cut while he is still speaking, at {cut:.2f} s of the take"
         assert at >= last - 0.001, f"'{text}' at {at} starts before the last phrase ends ({last:.2f})"
         seg = x[int(a * SR) : int(b * SR)].copy()
         n = int(0.03 * SR)
@@ -81,7 +86,7 @@ def main():
         out[k : k + len(seg)] += seg[: len(out) - k]
         if joined:
             start, stop = before_end - 0.10, at + 0.06
-            tone = room_tone(x[int((before - 0.1) * SR) : int(heard[0][1] * SR)], (before_gain + gain) / 2, stop - start)
+            tone = room_tone(x[int((before - 0.1) * SR) : int(heard[0][1] * SR)], (before_gain + gain) / 2, stop - start, x)
             m = int(0.07 * SR)
             tone[:m] *= np.sin(np.linspace(0, np.pi / 2, m))
             tone[-m:] *= np.cos(np.linspace(0, np.pi / 2, m))
