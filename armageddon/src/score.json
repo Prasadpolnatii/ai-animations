@@ -1,0 +1,23 @@
+{
+  "fps": 30,
+  "duration": 58.8,
+  "marks": {
+    "drop": 0, "hill": 3.1, "why": 7.6, "sides": 9.6, "armies": 14.6, "battle": 18.9, "world": 21.7, "up": 26.4,
+    "brow": 30.0, "prince": 34.0, "dig": 38.0, "fish": 42.0, "words": 46.0, "end": 51.0,
+    "drops": 4.25, "count": 4.75, "strike": 40.70
+  },
+  "voice": [
+    ["A", 0.22, "~Armageddon is a real place."], ["A", 1.86, "It's right *here."],
+    ["B", 3.20, "~And this isn't a hill."], ["B", 4.62, "~It's 20 cities, | one on top | of another."],
+    ["C", 7.72, "~Why here?"], ["C", 8.62, "Look at the *map."],
+    ["D", 9.78, "~Sea on one side,"], ["D", 11.05, "~desert on the other,"], ["D", 12.40, "and the *road | between them | runs right past | *this *hill."],
+    ["E", 14.68, "So the *armies came."], ["E", 16.14, "~Pharaoh."], ["E", 17.00, "~The Crusaders."], ["E", 18.05, "~Napoleon."], ["E", 19.05, "~More than 30 battles."],
+    ["F", 21.90, "And in the last book | of the *Bible, | the *kings of the | *whole *world | gather here."],
+    ["G", 26.55, "~But look up,"], ["G", 27.50, "at that *ridge."], ["G", 28.62, "~That's Nazareth."],
+    ["H", 30.30, "This is the view | *Jesus grew up with."],
+    ["I", 34.25, "~The Prince of Peace | grew up looking | at *Armageddon."],
+    ["J", 38.15, "~And in 2005,"], ["J", 39.70, "a *prisoner | digging here | *hit a *floor,"], ["J", 42.20, "one of the | *oldest *churches | ever found."],
+    ["K", 46.15, "And written | in the *stones,"], ["K", 48.00, "~God, Jesus Christ."],
+    ["L", 51.25, "~So, who wins at Armageddon?"], ["L", 53.75, "The *answer | was already | on the *floor."]
+  ]
+}
