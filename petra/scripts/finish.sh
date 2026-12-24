@@ -7,8 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export width="${1:-1080}"; export scale=$((width / 1080)) out="out/$width"
 export total=$(python3 -c "import json; s=json.load(open('src/score.json')); print(round(s['duration']*s['fps']))") size=276
-[ "$(ls "$out/pictures" | wc -l)" = "$total" ] || { echo "pictures are not complete"; exit 1; }
-if [ "$width" -gt 1500 ]; then export rate="-crf 18 -maxrate 40M -bufsize 60M"; else export rate="-crf 16 -maxrate 24M -bufsize 36M"; fi
+[ "$(ls "$out/pictures" | grep -c "jpg$")" = "$total" ] || { echo "pictures are not complete"; exit 1; }
+if [ "$width" -gt 1500 ]; then export rate="-crf 18 -maxrate 40M -bufsize 60M" crisp=7:7:0.30; else export rate="-crf 16 -maxrate 24M -bufsize 36M" crisp=5:5:0.30; fi
 rm -rf "$out/bundle" "$out/film"; mkdir -p "$out/film" "$out/log"
 npx remotion bundle --out-dir="$out/bundle" --log=error
 part() { # words as see-through pictures over the film, then straight to video
@@ -18,7 +18,7 @@ part() { # words as see-through pictures over the film, then straight to video
   npx remotion render "$out/bundle" Words "$w" --sequence --image-format=png --frames="$a-$b" --scale="$scale" --concurrency=1 --log=error --muted > "$out/log/words-$1.log" 2>&1
   local all=("$w"/element-*.png) pad; pad=${all[0]##*-}; pad=${pad%.png}
   ffmpeg -v error -y -framerate 30 -start_number "$a" -i "$out/pictures/%05d.jpg" -framerate 30 -start_number "$a" -i "$w/element-%0${#pad}d.png" -frames:v $((b - a + 1)) -filter_complex \
-    "[0:v]scale=in_range=pc:in_color_matrix=bt601,format=gbrp[p];[1:v]format=gbrap[w];[p][w]overlay=format=gbrp:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" \
+    "[0:v]unsharp=$crisp:5:5:0,scale=in_range=pc:in_color_matrix=bt601,format=gbrp[p];[1:v]format=gbrap[w];[p][w]overlay=format=gbrp:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" \
     -map "[v]" -c:v libx264 -preset medium $rate -g 60 -threads 2 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv "$out/film/$(printf %05d "$a").mp4"
   rm -rf "$w"
 }

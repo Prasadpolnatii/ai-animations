@@ -17,10 +17,10 @@ No video clips, no AI pictures.
 | 0–2.0 s | Out of the dark slit, up the face of the Treasury, over, and straight down through the ground | **12 skeletons under this** |
 | 2.0–4.6 s | Hanging over the chamber; six hits, six pairs of lamps, then a dive to one of them | the count to **12**, "found in 2024" |
 | 4.6–6.6 s | Close orbit of a hand that never let go of its cup | **The Holy Grail?** then "Really a broken jug" |
-| 6.6–9.6 s | Backwards out of the black doorway until the whole front stands over us | "The Last Crusade, filmed right here, 1989" |
+| 6.6–9.6 s | Backwards out of the black doorway until the whole front stands over us | "The Last Crusade, 1989 film, shot right here" |
 | 9.6–14.5 s | Up a blank cliff; it cracks and falls away, top first, and the Treasury is behind it | **Nobody built this**, "39 metres tall" |
 | 14.5–16.8 s | From orbit, straight down onto one crack in one mountain | **The way in?** |
-| 16.8–19.5 s | 200 metres of canyon at the speed of an arrow | "1.2 km long, 3 metres wide" |
+| 16.8–19.5 s | 200 metres of canyon at the speed of an arrow | "1.2 km long, as narrow as 3 metres" |
 | 19.5–21.5 s | Slow motion, through the last slit | **Who was it for?** |
 | 21.5–25.0 s | A coin falls into the sand and the king turns to face us | "King Aretas IV, 9 BC – AD 40" |
 | 25.0–29.6 s | Night, four hundred candles; the verse flies in line by line until his name lands | the verse itself, "2 Corinthians 11:32" |

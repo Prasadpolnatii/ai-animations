@@ -38,8 +38,6 @@ struct Stage {
   float detail; World w; string set, look; vector<std::unique_ptr<Mesh>> keep; vector<Mesh*> fixed; vector<Chunk> chunks; ChunkFinder finder; std::unordered_map<string, int> tag; vector<Tex> words; int firstMoving = 0;
   Stage(string cacheDir, string lettersDir, string textures, string mapDir, float d) : cache(std::move(cacheDir)), letters(std::move(lettersDir)), maps(std::move(mapDir)), detail(d) { stones().load(textures); for (int i = 0; i < 5; i++) words.push_back(Tex::load(letters + "/verse-" + std::to_string(i) + ".png", false, 3, false)); w.paint = [this](const Surf& s, V3 view, float size, float dither, Shade& o) { paint(s, view, size, dither, o); }; }
 
-  /** Words of light on the canyon walls. */
-  struct Decal { V3 at, right, up, out; float w, h, power, cut; int tex; }; vector<Decal> decals;
   /** The planet's surface: real colour and slope, bare rock and scrub where the satellite runs out of detail, sea with a glint, and the torches' light on the road. */
   void paintEarth(const Surf& s, V3 view, float size, float dither, Shade& o) {
     const Globe& G = *globe; const Look& L = w.look; LL p = G.where(s.p); Globe::Ground g = G.read(p, size, dither); V3 u, e, n; G.frame(s.p, u, e, n); float relief = size > 400 ? 2.2f : 1.25f; V3 c = Globe::land(g.col); V3 bump{};
@@ -51,8 +49,6 @@ struct Stage {
   void paint(const Surf& s, V3 view, float size, float dither, Shade& o) {
     if (s.mat == M_EARTH) { paintEarth(s, view, size, dither, o); return; }
     paintBasic(w, s, view, size, dither, o);
-    for (auto& d : decals) { V3 q = s.p - d.at; float z = dot(q, d.out); if (fabsf(z) > 9 || dot(s.n, d.out) < .05f) continue; float u = dot(q, d.right) / d.w, v = dot(q, d.up) / d.h; if (fabsf(u) > .5f || fabsf(v) > .5f) continue; float m[3]; const Tex& t = words[d.tex]; float lv = t.lod(size / d.w * t.m[0].w); t.read(u + .5f, .5f - v, lv, dither, m); float a = smooth(.25f, .75f, m[0]), e = 2.2f / t.m[0].w, m2[3], m3[3]; t.read(u + .5f + e, .5f - v, lv, dither, m2); t.read(u + .5f, .5f - v - e, lv, dither, m3); o.n = norm(o.n + (d.right * (m2[0] - m[0]) + d.up * (m3[0] - m[0])) * 1.6f); float edge = 1 - fabsf(m[0] * 2 - 1);
-      float g = lum(o.col) / .35f; o.col = mix(o.col, o.col * .45f, a * d.cut); o.glow += V3{3.0f, 1.75f, .55f} * (d.power * (a * (.55f + .45f * g) + edge * .5f)); }
   }
 
   std::unordered_map<string, Tex> named; const Tex& word(const string& n) { auto i = named.find(n); if (i == named.end()) i = named.emplace(n, Tex::load(letters + "/" + n + ".png", false, 3, false)).first; return i->second; }
@@ -80,7 +76,7 @@ struct Stage {
   }
   void land(const string& name, std::function<Mesh()> make) { Mesh* m = piece(name, make); Body b; b.ambient = 0; tag[name] = w.add(m, b); }
   void open(const string& s, const string& l) {
-    Clock ck; if (s != set) { w.clear(); w.shared.clear(); keep.clear(); fixed.clear(); chunks.clear(); tag.clear(); resting.clear(); w.eps = s == "cup" ? .0006f : s == "tomb" ? .003f : s == "wall" ? .006f : s == "city" ? .04f : .010f; w.lamps.clear(); decals.clear(); w.fill = nullptr; set = s; look = ""; float k = 1 / detail;
+    Clock ck; if (s != set) { w.clear(); w.shared.clear(); keep.clear(); fixed.clear(); chunks.clear(); tag.clear(); resting.clear(); w.eps = s == "cup" ? .0006f : s == "tomb" ? .003f : s == "wall" ? .006f : s == "city" ? .04f : .010f; w.lamps.clear(); w.fill = nullptr; set = s; look = ""; float k = 1 / detail;
       if (s == "petra") petra();
       if (s == "dive") { petra(); Globe& G = earth(); G.exag = 1; int f = detail < .8f ? 2 : 1; land("dive-near", [&, f] { return G.patch(3, 1500 / f, 1500 / f, -1, false); }); land("dive-petra", [&, f] { return G.patch(2, 1000 / f, 1000 / f, 3, false); }); land("dive-levant", [&, f] { return G.patch(0, 900 / f, 1000 / f, 2, false); }); land("dive-ball", [&] { return G.ball(); }); }
       if (s == "north") { Globe& G = earth(); G.exag = 1.9f; int f = detail < .8f ? 2 : 1; land("north-road", [&, f] { return G.patch(1, 760 / f, 1900 / f, -2, false); }); land("north-levant", [&, f] { return G.patch(0, 900 / f, 1000 / f, 1, false); }); land("north-ball", [&] { return G.ball(); }); }
@@ -101,7 +97,7 @@ struct Stage {
       if (ok) { size_t o = 0; for (auto m : fixed) { m->light.assign(all.begin() + o, all.begin() + o + m->p.size()); o += m->p.size(); } } else { fprintf(stderr, " lighting %s as %s\n", set.c_str(), l.c_str()); auto kept = w.lamps; w.lamps = houseLights(); if (set == "dive") w.look = lookNamed("run"); w.bake(fixed, detail < .8f ? 40 : 110, set == "petra" ? 3 : 2, 3, l == "words"); w.lamps = kept; w.look = lookNamed(l); size_t o = 0; for (auto m : fixed) { std::copy(m->light.begin(), m->light.end(), all.begin() + o); o += m->p.size(); } FILE* q = fopen(f.c_str(), "wb"); if (!q) die("cannot write " + f); fwrite(all.data(), 12, n, q); fclose(q); } ck.say(("look " + l).c_str()); } }
     lit:
     for (size_t b = 0; b < w.bodies.size(); b++) if (!w.bodies[b].fixed) w.bodies[b].x = w.bodies[b].was = Sc(0); for (int b : resting) w.bodies[b].x = w.bodies[b].was = Xf{};
-    w.lamps.clear(); decals.clear(); w.fill = nullptr; w.cutBody = -1; w.look = lookNamed(l); wayGlow = wayHead = night = 0;
+    w.lamps.clear(); w.fill = nullptr; w.cutBody = -1; w.look = lookNamed(l); wayGlow = wayHead = night = 0;
   }
   /** The flames whose bounced light is baked in. */
   vector<Lamp> houseLights() const {

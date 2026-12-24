@@ -83,9 +83,9 @@ type TagSpec = { from: number; to: number; top?: number; text: string; sub?: str
 /** Small facts. Each has the top of the picture to itself. */
 const TAGS: TagSpec[] = [
   { from: M.cup + 1.24, to: M.grail - 0.02, text: "Really a broken jug", gold: true },
-  { from: M.grail + 0.5, to: M.carve - 0.12, text: "The Last Crusade", sub: "filmed right here, 1989" },
+  { from: M.grail + 0.5, to: M.carve - 0.12, text: "The Last Crusade", sub: "1989 film, shot right here" },
   { from: 13.62, to: M.map - 0.05, text: "39 metres tall", sub: "cut from one cliff", gold: true },
-  { from: M.run + 0.3, to: M.reveal - 0.15, text: "1.2 km long", sub: "3 metres wide", gold: true },
+  { from: M.run + 0.3, to: M.reveal - 0.15, text: "1.2 km long", sub: "as narrow as 3 metres", gold: true },
   { from: 23.32, to: M.verse - 0.18, text: "King Aretas IV", sub: "9 BC – AD 40", gold: true },
   { from: M.north + 0.15, to: 31.6, text: "364 km", sub: "Petra to Damascus", gold: true },
   { from: M.gate + 0.42, to: M.window - 0.1, text: "Acts 9:24", gold: true },
