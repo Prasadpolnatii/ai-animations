@@ -18,6 +18,6 @@ get() { printf '%s' "$stats" | python3 -c "import json,sys; print(json.load(sys.
 
 mode=$(ffmpeg -hide_banner -nostats -y -i "$in" -map 0:v -map 0:a -c:v copy -c:a aac -b:a 256k -ar 48000 \
   -af "$limiter,loudnorm=$target:measured_I=$(get input_i):measured_TP=$(get input_tp):measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh):offset=$(get target_offset):print_format=json" \
-  "$out" 2>&1 | sed -n '/^{/,/^}/p' | python3 -c "import json,sys; print(json.load(sys.stdin)['normalization_type'])")
+  -movflags +faststart "$out" 2>&1 | sed -n '/^{/,/^}/p' | python3 -c "import json,sys; print(json.load(sys.stdin)['normalization_type'])")
 echo "loudnorm mode: $mode"
 ffmpeg -hide_banner -nostats -i "$out" -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I:|Peak:"

@@ -8,7 +8,8 @@ Everything on screen is made by code. The pictures come from a small ray-tracing
 (`lens/`); the titles and captions are React + Remotion (`src/`); the score is played by our own scripts (`audio/`).
 No video clips, no AI pictures.
 
-**Status:** 1080×1920 preview delivered. The 4K render waits for approval; it takes about four and a half hours on four cores.
+**Status:** finished and delivered in 4K (`out/petra-2160x3840.mp4`: 2160×3840, 30 fps, 1,932 frames, 343 MB, −15 LUFS).
+Picture and sound were both approved on the 1080×1920 preview first.
 
 ## Storyboard: a hook at least every five seconds
 
@@ -93,7 +94,8 @@ bash scripts/pictures.sh 1080                                  # -> out/1080/pic
 bash scripts/finish.sh 1080                                    # words + sound -> out/petra-1080x1920.mp4
 ```
 
-For 4K use `2160` in the last two lines. One moment on its own: `build/lens still look.jpg 540 960 3.5,26.9`
+For 4K use `2160` in the last two lines: the pictures take about 4 h 10 min on four cores, words and sound another 16 minutes.
+One moment on its own: `build/lens still look.jpg 540 960 3.5,26.9`
 (`LENS_DETAIL=0.5 LENS_CACHE=cache-quick` is much faster while trying things out).
 
 To see the titles over the pictures in Remotion Studio, copy a finished film to `public/pictures.mp4`.
