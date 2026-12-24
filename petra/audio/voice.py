@@ -37,11 +37,26 @@ def quietest(x, a, b):
     return a + int(level.argmin()) / SR
 
 
+def room_tone(x, gain, seconds):
+    """The recording's own background, stretched: tiny overlapping pieces of the quiet right after the last word."""
+    dice, grain = np.random.default_rng(3), int(0.03 * SR); hop = grain // 4
+    level = np.convolve(x**2, np.ones(grain) / grain, "valid")
+    calm = np.flatnonzero((level > 1e-6) & (level < 2.2e-5))  # hiss, but no voice and no dead silence
+    out = np.zeros(int(seconds * SR) + grain)
+    for i in range(0, len(out) - grain, hop):
+        k = dice.choice(calm)
+        out[i : i + grain] += x[k : k + grain] * np.hanning(grain) * dice.choice([-1, 1])
+    out = out[: int(seconds * SR)]
+    return out * gain * np.sqrt(np.median(level[calm])) / np.sqrt(np.mean(out**2))
+
+
 def main():
     out = np.zeros(int(SCORE["duration"] * SR))
-    cards, last, used, sound = [], 0.0, {}, {}
+    cards, last, used, sound, before_gain, before_end = [], 0.0, {}, {}, 1.0, 0.0
     for take, at, text in SCORE["voice"]:
-        # "*" = gold, "|" = new caption card, a leading "~" = spoken but already written on the picture
+        # "*" = gold, "|" = new caption card, a leading "~" = spoken but already written on the picture,
+        # "&" before that = the room tone runs on from the phrase before, so no gap can be heard
+        joined, text = text.startswith("&"), text.lstrip("&")
         x = sound.setdefault(take, load(take))
         words = [w for w in text.lstrip("~").split() if w != "|"]
         i = used.get(take, 0)
@@ -60,9 +75,18 @@ def main():
         seg[-n:] *= np.linspace(1, 0, n)
         env = np.sqrt(sosfilt(butter(1, 12, "low", fs=SR, output="sos"), seg**2).clip(1e-9))
         seg *= np.minimum(1, (env / 0.063) ** (1 / 3 - 1))  # 3:1 above -24 dBFS
-        seg *= 0.16 / np.sqrt(np.mean(seg[np.abs(seg) > 0.01] ** 2))
+        gain = 0.16 / np.sqrt(np.mean(seg[np.abs(seg) > 0.01] ** 2))
+        seg *= gain
         k = int(at * SR)
         out[k : k + len(seg)] += seg[: len(out) - k]
+        if joined:
+            start, stop = before_end - 0.10, at + 0.06
+            tone = room_tone(x[int((before - 0.1) * SR) : int(heard[0][1] * SR)], (before_gain + gain) / 2, stop - start)
+            m = int(0.07 * SR)
+            tone[:m] *= np.sin(np.linspace(0, np.pi / 2, m))
+            tone[-m:] *= np.cos(np.linspace(0, np.pi / 2, m))
+            out[int(start * SR) : int(start * SR) + len(tone)] += tone
+        before_gain, before_end = gain, at + b - a
         last = at + b - a
         if text.startswith("~"):
             continue

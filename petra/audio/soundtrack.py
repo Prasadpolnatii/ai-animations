@@ -14,7 +14,7 @@ import soundfile as sf
 from instruments import SR, bandpass, bell, djembe, env, frame_drum, highpass, hz, lowpass, note, noise_riser, place, reverb, rng, taiko
 from orchestra import Part
 from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
-from scipy.signal import butter, sosfilt, sosfiltfilt
+from scipy.signal import butter, fftconvolve, sosfilt, sosfiltfilt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCORE = json.loads((ROOT / "src" / "score.json").read_text())
@@ -27,6 +27,13 @@ GATES = [M["city"] + 0.16 + i * 0.19 for i in range(7)]
 PULLS = [M["basket"] + 0.25 + i * 0.56 for i in range(12)]
 SENT = [M["letters"] + 0.75 + i * 0.155 for i in range(13)]
 LAND = M["coin"] + 0.92
+SCORE_LEVEL, MIX_LEVEL = 0.5345515490591264, 0.9777126276522292  # set once, on the approved mix: a fix in one place must not move the rest
+soft = np.random.default_rng(41)  # its own dice, so a change to one sound never re-rolls the noise in all the others
+
+
+def window(a, b, rise=0.15, fall=0.15):
+    """0 outside a..b, 1 inside, with smooth shoulders; one value per sample."""
+    t = np.arange(N + 6 * SR) / SR; ease = lambda x: x * x * (3 - 2 * x); return ease(np.clip((t - a + rise) / rise, 0, 1)) * ease(np.clip((b + fall - t) / fall, 0, 1))
 
 
 def buf():
@@ -53,7 +60,7 @@ def secs(d):
 
 # ---------------------------------------------------------------- the orchestra
 def orchestra():
-    p = {k: Part(k) for k in ("strings", "tremolo", "cello", "bass", "pizz", "horns", "trombones", "tuba", "choir", "oohs", "reed", "flute", "harp", "oud", "timpani", "taiko", "bells", "glock", "violins")}
+    p = {k: Part(k) for k in ("strings", "tremolo", "cello", "bass", "pizz", "horns", "trombones", "tuba", "choir", "oohs", "reed", "flute", "harp", "oud", "timpani", "taiko", "bells", "glock", "violins", "slow_strings")}
     low = lambda names, a, d, v=100: (p["trombones"].chord(names, a, d, v), p["tuba"].note(names.split()[0], a, d, v))
     drum = lambda t, v=110, k="D2": (p["taiko"].note(k, t, 0.5, v), p["taiko"].note("A1", t, 0.5, v * 0.8))
     # 1 out of the slit, over, and down
@@ -138,7 +145,7 @@ def orchestra():
     # 14 the king again, slower, with nobody left to hear it
     z = M["king"]; p["bass"].note("D1", z, 2.0, 84); p["cello"].chord("D2 A2 F3", z, 1.9, 74).chord("Bb1 F2 D3", z + 1.95, 1.4, 74).chord("G1 D2 Bb2", z + 3.35, 1.05, 74).chord("A1 E2 A2", z + 4.38, 1.6, 78); p["horns"].line([("D4", z + 0.2), ("Eb4", z + 0.8), ("F#4", z + 1.15), ("G4", z + 1.65), ("F4", z + 2.25), ("D4", z + 2.8), ("Bb3", z + 3.4), (None, z + 4.3)], 84); p["oohs"].chord("A3 E4 A4", z + 4.38, 1.7, 72); low("A1 A2", z + 4.38, 0.9, 74); drum(z + 4.38, 104); p["oud"].line([("A3", z + 4.75), ("Bb3", z + 5.05), ("A3", z + 5.3), (None, z + 6.1)], 96)
     # 15 your turn
-    y = M["ask"]; p["bass"].note("D1", y, 3.0, 70); p["harp"].line([("D5", y + 0.45), ("A4", y + 0.95), ("F5", y + 1.45), ("E5", y + 2.0), ("A4", y + 2.5), (None, y + 3.4)], 66); p["oohs"].chord("D4 E4 A4", y + 0.6, 2.7, 46).swell(y + 0.6, DUR, 50, 110); p["tremolo"].chord("E4 A4", y + 2.0, 1.75, 70).swell(y + 2.0, DUR, 10, 120)
+    y = M["ask"]; p["bass"].note("D1", y, 3.0, 70); p["harp"].line([("D5", y + 0.45), ("A4", y + 0.95), ("F5", y + 1.45), ("E5", y + 2.0), ("A4", y + 2.5), (None, y + 3.4)], 66); p["oohs"].chord("D4 E4 A4", y + 0.6, 2.7, 46).swell(y + 0.6, DUR, 50, 110); p["cello"].chord("D2 A2", y + 0.15, 3.6, 84).chord("D3", y + 0.95, 2.8, 70); p["slow_strings"].chord("D3 A3 E4", y + 1.15, 2.6, 62)
     with ThreadPoolExecutor(4) as ex:
         out = dict(zip(p, ex.map(lambda q: q.play(DUR + 6), p.values())))
     return out
@@ -148,25 +155,46 @@ def spread(x, pan, width=0.6):
     m, s = x.mean(1), (x[:, 0] - x[:, 1]) / 2 * width; return np.stack([(m + s) * np.cos((pan + 1) * np.pi / 4), (m - s) * np.sin((pan + 1) * np.pi / 4)], 1) * 1.414
 
 
+def mellow(x):
+    """Held brass, warmer: the 2-4 kHz edge eased off, the top rounded, and a second desk of players a few cents and milliseconds away."""
+    dip = sosfiltfilt(butter(2, [1900, 4300], "band", fs=SR, output="sos"), x, axis=0); x = x - 0.30 * dip; x = 0.82 * x + 0.18 * lowpass(x, 3800); out = 0.80 * x; t = np.arange(len(x))
+    for cents, late, side in ((5.5, 0.013, 0), (-6.5, 0.021, 1)):
+        at = t - late * SR + (2 ** (cents / 1200) - 1) * SR * 0.9 * np.sin(2 * np.pi * 0.31 * t / SR + side) / (2 * np.pi * 0.31); y = np.interp(at, t, x.mean(1), left=0, right=0); out[:, side] += 0.42 * y; out[:, 1 - side] += 0.16 * y
+    return out
+
+
+def big_room(x, seconds=3.6):
+    """A dark concert hall, used only for the held brass."""
+    n = int(seconds * SR); t = np.arange(n) / SR; ir = soft.standard_normal((n, 2)) * (np.exp(-t * 6.9 / seconds) * np.minimum(1, t / 0.018))[:, None]; ir = lowpass(ir, 2600); ir /= np.sqrt((ir**2).sum(0)); return np.stack([fftconvolve(x[:, c], ir[:, c])[: len(x)] for c in range(2)], 1)
+
+
 def music():
-    s = orchestra(); seat = dict(strings=(-0.15, 1.25), tremolo=(0.2, 1.1), cello=(0.35, 1.5), bass=(0.3, 2.6), pizz=(0.1, 0.95), horns=(-0.35, 1.25), trombones=(0.3, 1.25), tuba=(0.15, 1.7), choir=(0, 1.55), oohs=(0, 1.0), reed=(-0.1, 2.6), flute=(0, 1), harp=(-0.4, 1.15), oud=(0.15, 2.7), timpani=(0.05, 2.4), taiko=(0, 2.3), bells=(0.2, 1.1), glock=(0.3, 1.0), violins=(-0.3, 1.5))
-    dry, hall = buf(), buf()
+    s = orchestra(); seat = dict(strings=(-0.15, 1.25), tremolo=(0.2, 1.1), cello=(0.35, 1.5), bass=(0.3, 2.6), pizz=(0.1, 0.95), horns=(-0.35, 1.25), trombones=(0.3, 1.25), tuba=(0.15, 1.7), choir=(0, 1.55), oohs=(0, 1.0), reed=(-0.1, 2.6), flute=(0, 1), harp=(-0.4, 1.15), oud=(0.15, 2.7), timpani=(0.05, 2.4), taiko=(0, 2.3), bells=(0.2, 1.1), glock=(0.3, 1.0), violins=(-0.3, 1.5), slow_strings=(-0.1, 1.5))
+    dry, hall = buf(), buf(); held = np.maximum(window(26.98, 29.45, 0.22, 0.20), window(52.75, 54.42, 0.30, 0.15))[:, None]; velvet = buf()
     for k, x in s.items():
         pan, g = seat[k]; y = np.zeros_like(dry); y[: len(x)] = spread(x, pan)[: len(dry)] * g
         if k in ("violins", "strings", "tremolo", "choir"): y = highpass(y, 120)
-        far = 0.30 if k in ("taiko", "timpani", "bass", "tuba", "pizz") else 0.52; dry += y * (1 - far); hall += y * far
+        far = 0.30 if k in ("taiko", "timpani", "bass", "tuba", "pizz") else 0.52; 
+        if k in ("horns", "trombones", "tuba"):  # long notes on headphones: less edge, more room
+            w = mellow(y); velvet += w * held; y = y * (1 - held)
+        if k in ("strings", "violins", "choir"):  # the strings and voices holding the same chord: a lighter touch of the same
+            y = y - 0.34 * sosfiltfilt(butter(2, [1900, 4600], "band", fs=SR, output="sos"), y, axis=0) * held; velvet += lowpass(y, 2600) * held * 0.10
+        dry += y * (1 - far); hall += y * far
     deep = buf()                                                           # our own big drum doubles the orchestra's
     for t, v in [(0, 1.0), (M["dive"], 1.1)] + [(t, 0.6 + 0.07 * i) for i, t in enumerate(ROWS)] + [(BREAK, 1.35), (BREAK + 0.60, 0.8), (BREAK + 1.18, 0.8), (BREAK + 1.74, 0.85), (BREAK + 2.38, 1.1), (M["run"], 1.0), (M["reveal"], 1.2), (LAND, 0.55)] + [(t, 0.8) for t in WORDS[:3]] + [(WORDS[3], 1.5), (WORDS[4], 0.8), (M["north"], 0.9), (M["city"], 1.0)] + [(t, 0.55) for t in GATES] + [(M["gate"], 0.9), (M["moon"], 0.8), (48.98, 0.8), (M["letters"], 0.9), (M["king"] + 4.38, 0.9)]:
         place(deep, taiko(1.0), t, v)
     # a heartbeat under the quiet parts
-    for a, b in ((M["window"] + 0.4, M["moon"] - 0.2), (M["ask"] + 0.2, DUR - 0.5)):
+    for a, b in ((M["window"] + 0.4, M["moon"] - 0.2), (M["ask"] + 0.2, M["ask"] + 1.5)):
         t = a
         while t < b:
             place(deep, djembe("bass"), t, 0.50); place(deep, djembe("bass"), t + 0.24, 0.32); t += 1.12
     # braams: the sound of something enormous
     for t, L, v in ((0.0, 1.9, 0.5), (BREAK, 1.2, 0.8), (WORDS[3], 2.4, 1.0), (M["gate"], 1.1, 0.45), (M["king"] + 4.38, 1.6, 0.4)):
-        x = secs(L); f = 36.71; b = sum(np.sign(np.sin(2 * np.pi * f * k * x * (1 + 0.002 * j))) / k ** 1.1 for k in (1, 2, 3) for j in (-1, 1)); b = lowpass(b, 900) * (0.35 + 0.65 * np.exp(-x * 2.2)) * env(len(x), 0.012, 0.6); place(deep, np.tanh(b * 0.8), t, 0.34 * v)
-    return dry * 0.95 + reverb(hall, 3.4, 0.62) + reverb(deep, 1.8, 0.18) * 0.95
+        x = secs(L); f = 36.71; b = sum(np.sign(np.sin(2 * np.pi * f * k * x * (1 + 0.002 * j))) / k ** 1.1 for k in (1, 2, 3) for j in (-1, 1)); b = lowpass(b, 900) * (0.35 + 0.65 * np.exp(-x * 2.2)) * env(len(x), 0.012, 0.6); b = np.tanh(b * 0.8)
+        if t == WORDS[3]:  # the long one under his name belongs with the held brass
+            h = np.clip((x - 0.26) / 0.22, 0, 1); place(velvet, lowpass(b * h, 640), t, 0.34 * 1.42); b = b * (1 - h)
+        place(deep, b, t, 0.34 * v)
+    return dry * 0.95 + reverb(hall, 3.4, 0.62) + reverb(deep, 1.8, 0.18) * 0.95 + velvet * 0.608 + big_room(velvet) * 0.252      # as loud as before, 3 dB more hall
 
 
 # ---------------------------------------------------------------- effects
@@ -199,6 +227,20 @@ def fire(d, seed=0):
 
 def creak(d, f0):
     t = secs(d); rate = f0 * (1 + 0.5 * np.sin(np.pi * t / d)) * (1 + 0.05 * rng.standard_normal()); ph = np.cumsum(rate) / SR; clicks = np.diff(np.floor(ph), prepend=0); x = np.convolve(clicks, np.exp(-np.arange(700) / 130) * np.sin(np.arange(700) * 2 * np.pi * 620 / SR))[: len(t)]; return bandpass(x, 220, 2600) * np.sin(np.pi * t / d) ** 0.7
+
+
+def in_the_air(x, wet=0.30, seconds=0.9, top=2300):
+    """The same sound a few steps away: duller, with a little of the night round it."""
+    n = int(seconds * SR); t = np.arange(n) / SR; ir = lowpass(soft.standard_normal((n, 2)) * np.exp(-t * 6.9 / seconds)[:, None], 3000); ir /= np.sqrt((ir**2).sum(0)); x = lowpass(np.concatenate([x, np.zeros(n)]), top); return np.stack([x * (1 - wet) + fftconvolve(x, ir[:, c])[: len(x)] * wet for c in range(2)], 1)
+
+
+def deep_wind(a, b):
+    """A great body of air squeezed between two walls: low, round, leaning from side to side with the bends."""
+    out = buf(); t = secs(b - a); n = len(t); bend = np.sin(2 * np.pi * 0.72 * (t + a - M["run"])); gust = 0.62 + 0.38 * np.abs(np.sin(2 * np.pi * 1.44 * (t + a - M["run"]) / 2 + 0.4)); hum = np.zeros((n, 2)); steps_ = 40
+    air = soft.standard_normal((n, 2)); body = bandpass(air, 75, 300)
+    for k in range(steps_):  # the hollow note rises and falls as the walls close in
+        i, j = k * n // steps_, (k + 1) * n // steps_; f = 330 + 130 * bend[i]; hum[i:j] = bandpass(air[max(0, i - 3000) : j], f * 0.72, f * 1.5)[-(j - i) :]
+    hum = lowpass(hum, 900); x = (1.55 * body + 1.05 * hum) * gust[:, None] * np.stack([1 + 0.38 * bend, 1 - 0.38 * bend], 1) * env(n, 0.35, 0.40)[:, None] ** 1.3; place(out, x, a, 0.58); return out
 
 
 def ting(d=1.6, f=3150):
@@ -245,10 +287,10 @@ def effects():
     x = secs(1.6); add(np.sin(2 * np.pi * (95 * np.exp(-x * 2.4) + 30) * x) * np.exp(-x * 1.6), M["reveal"], 0.75); add(bed("wind", 2.1, 1.0, 0.5, 0.5), M["reveal"], 0.28)
     # 7 the coin
     d = LAND - M["coin"]; t = secs(d); spin = np.sin(2 * np.pi * 3150 * t) * 0.5 + np.sin(2 * np.pi * 4760 * t) * 0.35; add(spin * (0.5 + 0.5 * np.cos(2 * np.pi * 4.93 * t)) ** 3 * env(len(t), 0.05, 0.02), M["coin"], 0.10); add(swish(0.5, 900, 5200, 0.4), M["coin"], 0.25)
-    add(reverb(np.stack([ting()] * 2, 1), 1.8, 0.35), LAND, 0.20); add(burst(0.28, 160, 2600, 18), LAND, 0.50); add(swish(0.5, 300, 5200, 0.9), M["verse"] - 0.48, 0.60)
+    add(reverb(np.stack([ting()] * 2, 1), 1.8, 0.35), LAND, 0.20); add(burst(0.28, 160, 2600, 18), LAND, 0.50); add(swish(0.5, 300, 5200, 0.9), M["verse"] - 0.63, 0.60)  # over before he says "Now"
     # 8 the words land
     for i, t in enumerate(WORDS):
-        big = i == 3; add(swish(0.42 if big else 0.30, 200, 4800 if big else 3000, 0.9, ((-0.8, 0) if i % 2 else (0.8, 0)) if not big else (0, 0)), t - (0.38 if big else 0.25), 0.9 if big else 0.5); add(burst(0.5, 60, 900, 9), t, 0.9 if big else 0.45)
+        big = i == 3; add(swish(0.42 if big else 0.30, 200, 4800 if big else 3000, 0.9, ((-0.8, 0) if i % 2 else (0.8, 0)) if not big else (0, 0)), t - (0.38 if big else 0.40 if i == 0 else 0.25), 0.9 if big else 0.5); add(burst(0.5, 60, 900, 9), t, 0.9 if big else 0.45)
     add(sound("finale-hit"), WORDS[3] - 0.02, 0.85); add(sound("boom-1"), WORDS[3] - 0.02, 0.9); add(burst(2.6, 2200, 12000, 1.7), WORDS[3], 0.26); add(fire(4.5) * 1.0, M["verse"], 0.10); add(swish(0.8, 240, 4200, 0.9), M["north"] - 0.72, 0.8)
     # 9 an army on the road
     for k in range(5):
@@ -263,7 +305,11 @@ def effects():
     # 11-12 night, the watch, the rope
     v = M["window"]; add(night(M["letters"] - v), v, 0.020); add(bed("wind", M["letters"] - v, 1.0, 0.8, 0.5), v, 0.26); place(fx, steps(v + 0.1, v + 3.0, 0.40, 0.30, (-0.1, -0.9)), 0); add(fire(2.6, 7), v, 0.26, -0.3); add(swish(2.2, 140, 900, 0.7), v + 1.7, 0.35)
     for i, t in enumerate(PULLS):
-        add(creak(0.34, 34 + 7 * (i % 3)), t, 0.30, (-0.25, 0.2)[i % 2]); add(burst(0.10, 200, 1500, 40), t + 0.02, 0.10); add(creak(0.22, 60), t + 0.20, 0.10, 0.4)
+        rope, knock, answer = creak(0.34, 34 + 7 * (i % 3)), burst(0.10, 200, 1500, 40), creak(0.22, 60)
+        if i == 2:  # this one used to land on the word "basket": it waits for "let him down", softer and further off
+            add(in_the_air(rope), 45.96, 0.30 * 10 ** (-2.5 / 20), -0.25)
+        elif not 2 < i < 6:  # and nothing else pulls while that line is spoken
+            add(rope, t, 0.30, (-0.25, 0.2)[i % 2]); add(knock, t + 0.02, 0.10); add(answer, t + 0.20, 0.10, 0.4)
     place(fx, steps(M["basket"] + 0.1, M["moon"] - 0.1, 0.42, 0.16, (-0.2, 0.7)), 0); add(sound("bloom-major"), M["moon"] - 0.05, 0.22); touch = M["down"] + 2.04; add(burst(0.5, 70, 900, 11), touch, 0.75); add(burst(0.6, 1200, 6000, 7), touch, 0.16)
     # 13 letters fly, letters land
     for i, t in enumerate(SENT):
@@ -272,10 +318,9 @@ def effects():
     # 14 dust in an empty court
     z = M["king"]; add(bed("wind", M["ask"] - z, 1.0, 0.3, 0.8), z, 0.52); add(swish(0.7, 180, 2400, 0.35), z - 0.05, 0.5); add(sound("boom-3"), z + 4.38, 0.42)
     # 15 over the sill
-    y = M["ask"]; add(night(DUR - y), y, 0.020); add(bed("wind", DUR - y, 1.0, 0.3, 0.3), y, 0.30); place(fx, steps(y + 1.3, y + 3.4, 0.42, 0.10, (0.3, -0.4)), 0)
-    for t in (y + 0.7, y + 1.65, y + 2.55):
-        add(creak(0.7, 24), t, 0.26)
-    add(swish(1.3, 130, 3600, 0.96), DUR - 1.42, 0.85); return fx
+    y = M["ask"]; add(night(DUR - y), y, 0.024); add(bed("wind", DUR - y, 1.0, 0.3, 0.3), y, 0.30); add(in_the_air(creak(0.62, 21), 0.42, 1.3, 1500), y + 2.20, 0.13, 0.15)  # one creak, then the night
+    # the canyon: the hiss rolled off, the weight kept
+    c = window(16.66, 19.36, 0.12, 0.22)[:, None]; return fx * (1 - c) + (lowpass(fx, 2200) + 0.45 * lowpass(fx, 230)) * c + deep_wind(16.55, 19.62)
 
 
 def follow(x, seconds):
@@ -294,9 +339,11 @@ def make_room(voice, bed, clear=13.0):
 
 def main():
     voice, _ = sf.read(ROOT / "public" / "audio" / "voice.wav"); score, fx = music()[:N], effects()[:N]; score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 1.42
-    score *= 0.150 / np.sqrt(np.mean(score**2)); fx *= 0.62; both = make_room(voice, score + fx)
+    score *= SCORE_LEVEL; fx *= 0.62; both = make_room(voice, score + fx)
     parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
-    mix = np.tanh(sum(parts.values()) * 0.92); edge = int(0.06 * SR); mix[-edge:] *= np.linspace(1, 0, edge)[:, None]; mix *= 0.88 / np.abs(mix).max(); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
+    mix = np.tanh(sum(parts.values()) * 0.92); t = np.arange(N) / SR
+    mix *= (0.5 + 0.5 * np.cos(np.pi * np.clip((t - (DUR - 1.55)) / 1.50, 0, 1)))[:, None]  # the night closes over it
+    mix *= MIX_LEVEL; assert np.abs(mix).max() < 0.95; sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:
         for k, v in parts.items():
             sf.write(ROOT / "out" / f"{k}.wav", v, SR, subtype="FLOAT")

@@ -10,7 +10,7 @@
     ["B", 4.72, "One was still | *holding a *cup."], ["B", 6.75, "Right where | *Indiana *Jones | found the *Holy *Grail."],
     ["C", 9.75, "~And nobody built this."], ["C", 11.16, "It was *carved | from the *top *down."],
     ["D", 14.72, "~The way in?"], ["D", 15.72, "A *crack | in the *mountain."],
-    ["E", 20.25, "~So who was it for?"], ["E", 21.95, "Most likely, | a *king."], ["E", 23.30, "~Aretas."],
+    ["E", 20.25, "~So who was it for?"], ["E", 21.95, "Most likely, | a *king."], ["E", 23.30, "&~Aretas."],
     ["F", 25.15, "Now open | a *Bible."], ["F", 26.52, "His *name | is *in *it."],
     ["G", 29.80, "Far to the *north,"], ["G", 30.85, "in *Damascus,"], ["G", 31.70, "~his governor was hunting one man."],
     ["H", 34.38, "~Every gate was guarded."], ["H", 36.38, "*Day and *night."],
@@ -18,6 +18,6 @@
     ["J", 43.12, "So his friends | put him in a *basket"], ["J", 45.50, "and let him *down,"], ["J", 46.72, "in the *dark."],
     ["K", 48.30, "~That man was Paul."], ["K", 50.12, "*Thirteen books | of the Bible | carry *his *name."],
     ["L", 54.60, "The king got | *all of *this."], ["L", 56.38, "But the Bible | *remembers him | for *one *thing."], ["L", 58.78, "~The man he couldn't catch."],
-    ["M", 60.92, "~Would you have got in the basket?"]
+    ["M", 61.02, "~Would you get in the basket?"]
   ]
 }
