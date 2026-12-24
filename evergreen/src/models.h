@@ -1,8 +1,8 @@
 // EVERGREEN - prototype models (all procedural)
 #pragma once
 #include "mesh.h"
-static const V3 WARM{1.0f,0.56f,0.22f}, WARM2{1.0f,0.70f,0.41f};
-static const V3 FAIRY[6]={{1.0f,0.60f,0.22f},{1.0f,0.08f,0.05f},{0.10f,0.85f,0.18f},{0.14f,0.36f,1.0f},{1.0f,0.60f,0.22f},{1.0f,0.30f,0.05f}};
+static const V3 WARM{1.0f,0.47f,0.125f}, WARM2{1.0f,0.56f,0.205f}; // amber, honey
+static const V3 FAIRY[6]={{1.0f,0.52f,0.11f},{1.0f,0.045f,0.04f},{0.045f,0.85f,0.16f},{0.07f,0.29f,1.0f},{1.0f,0.52f,0.11f},{1.0f,0.23f,0.035f}};
 
 inline void icicles(B&b,V3 a,V3 c,int n,Rnd&r,float mx=0.5f){for(int i=0;i<n;i++){float t=(i+r.f())/n;if(r.f()<0.25f)continue;V3 p=mix(a,c,t);float l=r.r(0.10f,mx)*(0.5f+0.5f*vnoise(p*0.9f));b.cyl(p,p-V3{0,l,0},0.028f+l*0.05f,0.002f,5,M_ICE,false);}}
 inline void wreath(B&b,V3 c,V3 ax,float R,uint32_t sd){Rnd r(sd);V3 z=norm(ax);V3 X=norm(cross({0,1,0},z)),Y=cross(z,X);
