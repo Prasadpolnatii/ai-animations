@@ -1,0 +1,649 @@
+[
+ {
+  "from": 4.72,
+  "to": 5.37,
+  "words": [
+   {
+    "text": "One",
+    "gold": false,
+    "at": 4.72
+   },
+   {
+    "text": "was",
+    "gold": false,
+    "at": 5.02
+   },
+   {
+    "text": "still",
+    "gold": false,
+    "at": 5.18
+   }
+  ]
+ },
+ {
+  "from": 5.42,
+  "to": 6.491,
+  "words": [
+   {
+    "text": "holding",
+    "gold": true,
+    "at": 5.42
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 5.68
+   },
+   {
+    "text": "cup.",
+    "gold": true,
+    "at": 5.82
+   }
+  ]
+ },
+ {
+  "from": 6.87,
+  "to": 7.22,
+  "words": [
+   {
+    "text": "Right",
+    "gold": false,
+    "at": 6.87
+   },
+   {
+    "text": "where",
+    "gold": false,
+    "at": 7.07
+   }
+  ]
+ },
+ {
+  "from": 7.27,
+  "to": 7.86,
+  "words": [
+   {
+    "text": "Indiana",
+    "gold": true,
+    "at": 7.27
+   },
+   {
+    "text": "Jones",
+    "gold": true,
+    "at": 7.57
+   }
+  ]
+ },
+ {
+  "from": 7.91,
+  "to": 9.41,
+  "words": [
+   {
+    "text": "found",
+    "gold": false,
+    "at": 7.91
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 8.19
+   },
+   {
+    "text": "Holy",
+    "gold": true,
+    "at": 8.33
+   },
+   {
+    "text": "Grail.",
+    "gold": true,
+    "at": 8.53
+   }
+  ]
+ },
+ {
+  "from": 11.28,
+  "to": 11.95,
+  "words": [
+   {
+    "text": "It",
+    "gold": false,
+    "at": 11.28
+   },
+   {
+    "text": "was",
+    "gold": false,
+    "at": 11.48
+   },
+   {
+    "text": "carved",
+    "gold": true,
+    "at": 11.62
+   }
+  ]
+ },
+ {
+  "from": 12.0,
+  "to": 13.72,
+  "words": [
+   {
+    "text": "from",
+    "gold": false,
+    "at": 12.0
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 12.34
+   },
+   {
+    "text": "top",
+    "gold": true,
+    "at": 12.48
+   },
+   {
+    "text": "down.",
+    "gold": true,
+    "at": 12.68
+   }
+  ]
+ },
+ {
+  "from": 15.84,
+  "to": 16.13,
+  "words": [
+   {
+    "text": "A",
+    "gold": false,
+    "at": 15.84
+   },
+   {
+    "text": "crack",
+    "gold": true,
+    "at": 15.94
+   }
+  ]
+ },
+ {
+  "from": 16.18,
+  "to": 17.38,
+  "words": [
+   {
+    "text": "in",
+    "gold": false,
+    "at": 16.18
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 16.52
+   },
+   {
+    "text": "mountain.",
+    "gold": true,
+    "at": 16.6
+   }
+  ]
+ },
+ {
+  "from": 22.039,
+  "to": 22.469,
+  "words": [
+   {
+    "text": "Most",
+    "gold": false,
+    "at": 22.039
+   },
+   {
+    "text": "likely,",
+    "gold": false,
+    "at": 22.179
+   }
+  ]
+ },
+ {
+  "from": 22.519,
+  "to": 23.579,
+  "words": [
+   {
+    "text": "a",
+    "gold": false,
+    "at": 22.519
+   },
+   {
+    "text": "king.",
+    "gold": true,
+    "at": 22.819
+   }
+  ]
+ },
+ {
+  "from": 25.15,
+  "to": 25.82,
+  "words": [
+   {
+    "text": "Now",
+    "gold": false,
+    "at": 25.15
+   },
+   {
+    "text": "open",
+    "gold": false,
+    "at": 25.51
+   }
+  ]
+ },
+ {
+  "from": 25.87,
+  "to": 26.572,
+  "words": [
+   {
+    "text": "a",
+    "gold": false,
+    "at": 25.87
+   },
+   {
+    "text": "Bible.",
+    "gold": true,
+    "at": 25.99
+   }
+  ]
+ },
+ {
+  "from": 26.622,
+  "to": 26.972,
+  "words": [
+   {
+    "text": "His",
+    "gold": false,
+    "at": 26.622
+   },
+   {
+    "text": "name",
+    "gold": true,
+    "at": 26.782
+   }
+  ]
+ },
+ {
+  "from": 27.022,
+  "to": 27.982,
+  "words": [
+   {
+    "text": "is",
+    "gold": false,
+    "at": 27.022
+   },
+   {
+    "text": "in",
+    "gold": true,
+    "at": 27.242
+   },
+   {
+    "text": "it.",
+    "gold": true,
+    "at": 27.402
+   }
+  ]
+ },
+ {
+  "from": 29.8,
+  "to": 30.897,
+  "words": [
+   {
+    "text": "Far",
+    "gold": false,
+    "at": 29.8
+   },
+   {
+    "text": "to",
+    "gold": false,
+    "at": 30.04
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 30.18
+   },
+   {
+    "text": "north,",
+    "gold": true,
+    "at": 30.3
+   }
+  ]
+ },
+ {
+  "from": 30.947,
+  "to": 31.847,
+  "words": [
+   {
+    "text": "in",
+    "gold": false,
+    "at": 30.947
+   },
+   {
+    "text": "Damascus,",
+    "gold": true,
+    "at": 30.967
+   }
+  ]
+ },
+ {
+  "from": 36.46,
+  "to": 37.9,
+  "words": [
+   {
+    "text": "Day",
+    "gold": true,
+    "at": 36.46
+   },
+   {
+    "text": "and",
+    "gold": false,
+    "at": 36.72
+   },
+   {
+    "text": "night.",
+    "gold": true,
+    "at": 37.08
+   }
+  ]
+ },
+ {
+  "from": 40.845,
+  "to": 41.155,
+  "words": [
+   {
+    "text": "A",
+    "gold": false,
+    "at": 40.845
+   },
+   {
+    "text": "window,",
+    "gold": true,
+    "at": 40.905
+   }
+  ]
+ },
+ {
+  "from": 41.205,
+  "to": 42.605,
+  "words": [
+   {
+    "text": "high",
+    "gold": false,
+    "at": 41.205
+   },
+   {
+    "text": "in",
+    "gold": false,
+    "at": 41.605
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 41.745
+   },
+   {
+    "text": "wall.",
+    "gold": true,
+    "at": 41.845
+   }
+  ]
+ },
+ {
+  "from": 43.12,
+  "to": 43.89,
+  "words": [
+   {
+    "text": "So",
+    "gold": false,
+    "at": 43.12
+   },
+   {
+    "text": "his",
+    "gold": false,
+    "at": 43.6
+   },
+   {
+    "text": "friends",
+    "gold": false,
+    "at": 43.7
+   }
+  ]
+ },
+ {
+  "from": 43.94,
+  "to": 45.04,
+  "words": [
+   {
+    "text": "put",
+    "gold": false,
+    "at": 43.94
+   },
+   {
+    "text": "him",
+    "gold": false,
+    "at": 44.18
+   },
+   {
+    "text": "in",
+    "gold": false,
+    "at": 44.26
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 44.34
+   },
+   {
+    "text": "basket",
+    "gold": true,
+    "at": 44.44
+   }
+  ]
+ },
+ {
+  "from": 45.53,
+  "to": 46.693,
+  "words": [
+   {
+    "text": "and",
+    "gold": false,
+    "at": 45.53
+   },
+   {
+    "text": "let",
+    "gold": false,
+    "at": 45.85
+   },
+   {
+    "text": "him",
+    "gold": false,
+    "at": 46.01
+   },
+   {
+    "text": "down,",
+    "gold": true,
+    "at": 46.13
+   }
+  ]
+ },
+ {
+  "from": 46.743,
+  "to": 47.703,
+  "words": [
+   {
+    "text": "in",
+    "gold": false,
+    "at": 46.743
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 46.864
+   },
+   {
+    "text": "dark.",
+    "gold": true,
+    "at": 46.944
+   }
+  ]
+ },
+ {
+  "from": 50.24,
+  "to": 50.67,
+  "words": [
+   {
+    "text": "Thirteen",
+    "gold": true,
+    "at": 50.24
+   },
+   {
+    "text": "books",
+    "gold": false,
+    "at": 50.46
+   }
+  ]
+ },
+ {
+  "from": 50.72,
+  "to": 51.15,
+  "words": [
+   {
+    "text": "of",
+    "gold": false,
+    "at": 50.72
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 50.9
+   },
+   {
+    "text": "Bible",
+    "gold": false,
+    "at": 51.0
+   }
+  ]
+ },
+ {
+  "from": 51.2,
+  "to": 52.48,
+  "words": [
+   {
+    "text": "carry",
+    "gold": false,
+    "at": 51.2
+   },
+   {
+    "text": "his",
+    "gold": true,
+    "at": 51.46
+   },
+   {
+    "text": "name.",
+    "gold": true,
+    "at": 51.7
+   }
+  ]
+ },
+ {
+  "from": 54.6,
+  "to": 55.15,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 54.6
+   },
+   {
+    "text": "king",
+    "gold": false,
+    "at": 54.82
+   },
+   {
+    "text": "got",
+    "gold": false,
+    "at": 54.96
+   }
+  ]
+ },
+ {
+  "from": 55.2,
+  "to": 56.28,
+  "words": [
+   {
+    "text": "all",
+    "gold": true,
+    "at": 55.2
+   },
+   {
+    "text": "of",
+    "gold": false,
+    "at": 55.42
+   },
+   {
+    "text": "this.",
+    "gold": true,
+    "at": 55.56
+   }
+  ]
+ },
+ {
+  "from": 56.453,
+  "to": 56.943,
+  "words": [
+   {
+    "text": "But",
+    "gold": false,
+    "at": 56.453
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 56.673
+   },
+   {
+    "text": "Bible",
+    "gold": false,
+    "at": 56.793
+   }
+  ]
+ },
+ {
+  "from": 56.993,
+  "to": 57.623,
+  "words": [
+   {
+    "text": "remembers",
+    "gold": true,
+    "at": 56.993
+   },
+   {
+    "text": "him",
+    "gold": false,
+    "at": 57.453
+   }
+  ]
+ },
+ {
+  "from": 57.673,
+  "to": 58.893,
+  "words": [
+   {
+    "text": "for",
+    "gold": false,
+    "at": 57.673
+   },
+   {
+    "text": "one",
+    "gold": true,
+    "at": 57.833
+   },
+   {
+    "text": "thing.",
+    "gold": true,
+    "at": 58.053
+   }
+  ]
+ }
+]

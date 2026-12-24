@@ -1,0 +1,87 @@
+"""Lay the channel narrator's takes on the film's timeline, and write the caption timing.
+
+    python audio/voice.py     # audio/takes/*.wav + words.json -> public/audio/voice.wav, src/captions.json
+
+The narrator is the channel's own: Chatterbox's built-in voice, exaggeration 0.55, cfg 0.35 (see narrate.py),
+with the channel's "voice B" tone. Natural speed; only the pauses between phrases move.
+"""
+import json
+import pathlib
+import subprocess
+
+import numpy as np
+import soundfile as sf
+from scipy.signal import butter, sosfilt
+
+SR = 48000
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+SCORE = json.loads((ROOT / "src" / "score.json").read_text())
+TAKES = HERE / "takes"
+HEARD = json.loads((TAKES / "words.json").read_text())  # take -> [word, start, end]
+TONE = "highpass=f=50,lowshelf=g=6:f=170:w=0.7,equalizer=f=3200:t=q:w=1:g=1.5"
+
+
+def load(name):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(TAKES / f"{name}.wav"), "-af", f"aresample={SR},{TONE}", "-ac", "1", "-f", "f32le", "-"], check=True, capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).astype(float)
+
+
+def quietest(x, a, b):
+    """The quietest moment between two words, in seconds: the place to cut."""
+    a, b = max(0.0, a), min(len(x) / SR, b)
+    if b - a < 0.02:
+        return (a + b) / 2
+    n = int(0.012 * SR)
+    level = np.convolve(x[int(a * SR) : int(b * SR)] ** 2, np.ones(n) / n, "same")
+    return a + int(level.argmin()) / SR
+
+
+def main():
+    out = np.zeros(int(SCORE["duration"] * SR))
+    cards, last, used, sound = [], 0.0, {}, {}
+    for take, at, text in SCORE["voice"]:
+        # "*" = gold, "|" = new caption card, a leading "~" = spoken but already written on the picture
+        x = sound.setdefault(take, load(take))
+        words = [w for w in text.lstrip("~").split() if w != "|"]
+        i = used.get(take, 0)
+        heard = HEARD[take][i : i + len(words)]
+        used[take] = i + len(words)
+        assert len(heard) == len(words), f"{take}: '{text}' has more words than were heard"
+        before = HEARD[take][i - 1][2] if i else heard[0][1] - 0.16
+        rest = HEARD[take][i + len(words) :]
+        a = quietest(x, before - 0.03, heard[0][1] + 0.02)
+        b = quietest(x, heard[-1][2] - 0.02, rest[0][1] + 0.02) if rest else min(len(x) / SR, heard[-1][2] + 0.30)
+        a, b = max(a, heard[0][1] - 0.12), min(b, heard[-1][2] + 0.22)  # a cut inside a long pause leaves the pause out
+        assert at >= last - 0.001, f"'{text}' at {at} starts before the last phrase ends ({last:.2f})"
+        seg = x[int(a * SR) : int(b * SR)].copy()
+        n = int(0.03 * SR)
+        seg[:n] *= np.linspace(0, 1, n)
+        seg[-n:] *= np.linspace(1, 0, n)
+        env = np.sqrt(sosfilt(butter(1, 12, "low", fs=SR, output="sos"), seg**2).clip(1e-9))
+        seg *= np.minimum(1, (env / 0.063) ** (1 / 3 - 1))  # 3:1 above -24 dBFS
+        seg *= 0.16 / np.sqrt(np.mean(seg[np.abs(seg) > 0.01] ** 2))
+        k = int(at * SR)
+        out[k : k + len(seg)] += seg[: len(out) - k]
+        last = at + b - a
+        if text.startswith("~"):
+            continue
+        spoken = iter(heard)
+        for part in text.split("|"):
+            card = [{"text": w.replace("*", ""), "gold": "*" in w, "at": round(max(at, next(spoken)[1] - a + at), 3)} for w in part.split()]
+            cards.append({"from": card[0]["at"], "to": round(last, 3), "words": card})
+    for take, n in used.items():
+        assert n == len(HEARD[take]), f"{take}: {len(HEARD[take]) - n} spoken words are not placed"
+    out = np.tanh(out * 1.05)
+    (ROOT / "public" / "audio").mkdir(parents=True, exist_ok=True)
+    sf.write(ROOT / "public" / "audio" / "voice.wav", out, SR, subtype="PCM_16")
+    for a, b in zip(cards, cards[1:]):  # a card is fully gone before the next one arrives
+        a["to"] = round(min(a["to"] + 0.3, b["from"] - 0.05), 3)
+    cards[-1]["to"] = round(cards[-1]["to"] + 0.3, 3)
+    (ROOT / "src" / "captions.json").write_text(json.dumps(cards, indent=1) + "\n")
+    short = [" ".join(w["text"] for w in c["words"]) for c in cards if c["to"] - c["from"] < 0.28]
+    print("voice peak", round(float(np.abs(out).max()), 2), "|", len(cards), "caption cards | last word ends", round(last, 2), "| too short:", short)
+
+
+if __name__ == "__main__":
+    main()

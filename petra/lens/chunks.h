@@ -1,0 +1,35 @@
+// The blank rock face, already cracked into the pieces that will fall away, top first, to uncover the Treasury.
+#pragma once
+#include "light.h"
+#include "petra_set.h"
+
+struct Chunk { V3 c; Mesh m; float r; };
+constexpr float FACE = 2.75f;                                         // where the uncut face stands
+inline float faceTop(float x) { return 44.5f + 3.2f * smooth(-8, 12, x) - .035f * x * x * smooth(9, 17, fabsf(x)) + 1.4f * gnoise({x * .16f, 0, .5f}); }
+inline vector<Chunk> rockFace() {
+  struct Site { V3 p; bool real; }; vector<Site> s; const float A = 1.7f, B = 1.55f; const int NX = 22, NY = 34, NZ = 3; auto id = [&](int i, int j, int k) { return (k * NY + j) * NX + i; };
+  for (int k = 0; k < NZ; k++) for (int j = 0; j < NY; j++) for (int i = 0; i < NX; i++) { V3 r = hv(id(i, j, k), 401); V3 p{-18.0f + (i + .15f + .7f * r.x) * A, -3.2f + (j + .15f + .7f * r.y) * B, FACE + .9f - 1.75f * (k + .15f + .7f * r.z)}; if (k == 0) p.z = FACE + 1.1f + .4f * r.z; s.push_back({p, k > 0 && p.x > -16.6f && p.x < 17.0f && p.y < faceTop(p.x) + .8f && p.y > -2.6f}); }
+  vector<Chunk> out(s.size()); parfor(s.size(), [&](int q) { if (!s[q].real) return; int i0 = q % NX, j0 = (q / NX) % NY, k0 = q / NX / NY; V3 c = s[q].p;
+    // start from a cube and shave it by the plane half-way to each neighbour
+    vector<vector<V3>> f; float R = 2.6f; for (int a = 0; a < 3; a++) for (int t : {-1, 1}) { V3 n{}, u{}, v{}; (&n.x)[a] = t; (&u.x)[(a + 1) % 3] = 1; (&v.x)[(a + 2) % 3] = (float)t; f.push_back({c + (n - u - v) * R, c + (n + u - v) * R, c + (n + u + v) * R, c + (n - u + v) * R}); }
+    auto shave = [&](V3 n, float d) { vector<V3> rim; vector<vector<V3>> g; for (auto& p : f) { vector<V3> o; for (size_t a = 0; a < p.size(); a++) { V3 x = p[a], y = p[(a + 1) % p.size()]; float dx = dot(n, x) - d, dy = dot(n, y) - d; if (dx <= 0) o.push_back(x); if ((dx < 0) != (dy < 0)) { V3 z = mix(x, y, dx / (dx - dy)); o.push_back(z); rim.push_back(z); } } if (o.size() > 2) g.push_back(o); } if (rim.size() > 2) { V3 m{}; for (auto& x : rim) m += x; m = m / rim.size(); V3 u = norm(cross(n, fabsf(n.y) < .9f ? V3{0, 1, 0} : V3{1, 0, 0})), v = cross(n, u); std::sort(rim.begin(), rim.end(), [&](V3 a, V3 b) { return atan2f(dot(a - m, v), dot(a - m, u)) < atan2f(dot(b - m, v), dot(b - m, u)); }); g.push_back(rim); } f = g; };
+    for (int k = max(0, k0 - 2); k <= min(NZ - 1, k0 + 2); k++) for (int j = max(0, j0 - 2); j <= min(NY - 1, j0 + 2); j++) for (int i = max(0, i0 - 2); i <= min(NX - 1, i0 + 2); i++) { int o = id(i, j, k); if (o == q) continue; V3 n = norm(s[o].p - c); shave(n, dot(n, (s[o].p + c) * .5f)); }
+    shave({0, 0, 1}, FACE - .30f); for (auto& p : f) { vector<V3> o; for (auto& x : p) if (o.empty() || (len(x - o.back()) > 2e-3f && len(x - o[0]) > 2e-3f)) o.push_back(x); p = o; } f.erase(std::remove_if(f.begin(), f.end(), [](auto& p) { return p.size() < 3; }), f.end()); Chunk& h = out[q]; h.c = c; float far = 0;
+    for (auto& p : f) { V3 n{}, m{}; for (auto& x : p) m += x; m = m / p.size(); for (size_t a = 0; a < p.size(); a++) n += cross(p[a] - m, p[(a + 1) % p.size()] - m); n = norm(n); if (dot(n, m - c) < 0) n = -n; // each face in a fan of small triangles, roughened
+      const int S = 3; for (size_t a = 0; a < p.size(); a++) { V3 A0 = m, B0 = p[a], C0 = p[(a + 1) % p.size()]; if (dot(cross(B0 - A0, C0 - A0), n) < 0) std::swap(B0, C0); uint32_t base = h.m.p.size(); for (int i = 0; i <= S; i++) for (int j = 0; j <= i; j++) { V3 x = A0 + (B0 - A0) * ((float)(i - j) / S) + (C0 - A0) * ((float)j / S); auto rough = [&](V3 y) { V3 e = y; e += (V3{gnoise(y * 1.3f), gnoise(y * 1.3f + v3(9)), gnoise(y * 1.3f + v3(17))}) * .16f + (V3{gnoise(y * 4.1f), gnoise(y * 4.1f + v3(5)), gnoise(y * 4.1f + v3(7))}) * .05f; return e; }; V3 z = rough(x); V3 u = norm(B0 - A0), v = cross(n, u); V3 nn = norm(cross(rough(x + u * .06f) - z, rough(x + v * .06f) - z)); if (dot(nn, n) < 0) nn = -nn; float b = bedding(z); h.m.add(z, nn, M_ROCK, clampf(128 + 90 * gnoise({z.x * .02f, b * .55f, z.z * .02f}) + 40 * gnoise({z.x * .04f, b * 1.9f, z.z * .04f}), 0, 255)); far = max(far, len(z - c)); } for (int i = 0; i < S; i++) for (int j = 0; j <= i; j++) { uint32_t t0 = base + i * (i + 1) / 2 + j, t1 = base + (i + 1) * (i + 2) / 2 + j; h.m.tri(t0, t1, t1 + 1); if (j < i) h.m.tri(t0, t1 + 1, t0 + 1); } } }
+    h.r = far; }, 8);
+  vector<Chunk> r; for (auto& c : out) if (!c.m.idx.empty()) r.push_back(std::move(c)); return r;
+}
+/** Which piece a point of the uncut face belongs to: the nearest seed. */
+struct ChunkFinder { const vector<Chunk>* v = nullptr; vector<vector<int>> cell; static constexpr float S = 2; static constexpr int NX = 20, NY = 28;
+  void set(const vector<Chunk>& c) { v = &c; cell.assign(NX * NY, {}); for (size_t i = 0; i < c.size(); i++) { int x = (c[i].c.x + 20) / S, y = (c[i].c.y + 5) / S; for (int b = -1; b <= 1; b++) for (int a = -1; a <= 1; a++) if (x + a >= 0 && y + b >= 0 && x + a < NX && y + b < NY) cell[(y + b) * NX + x + a].push_back(i); } }
+  int at(V3 p) const { int x = (p.x + 20) / S, y = (p.y + 5) / S; if (x < 0 || y < 0 || x >= NX || y >= NY) return -1; float best = 1e9f; int k = -1; for (int i : cell[y * NX + x]) { V3 d = (*v)[i].c - p; float q = dot(d, d); if (q < best) { best = q; k = i; } } return k; } };
+/** The face before anyone touched it: ordinary cliff, standing just in front of everything that will be carved. */
+inline Mesh blankFace(float h) {
+  Sculpt s; s.add({{-19, -4, -2}, {19.5f, 52, 6}}, [](V3 p) { return max(max(p.z - FACE - .45f * gnoise({p.x * .07f, p.y * .06f, 4}), -p.z), max(max(-17.2f - p.x, p.x - 17.6f), p.y - faceTop(p.x) - 1.6f)); });
+  s.skin = [](V3 p) { float b = bedding(p); return -(.16f * gnoise({p.x * .03f, b * .9f, 1}) + .09f * gnoise({p.x * .06f, b * 2.3f, 1}) + powf(1 - fabsf(2 * fract(b * .83f + .35f * gnoise(p * .13f)) - 1), 9) * .075f + fbm(p * .55f, 3) * .24f + fbm(p * 2.3f, 3) * .055f); }; s.skinReach = .45f;
+  s.look = [](V3 p, V3) { float b = bedding(p); return std::pair<uint8_t, uint8_t>{M_ROCK, (uint8_t)clampf(128 + 90 * gnoise({p.x * .02f, b * .55f, p.z * .02f}) + 40 * gnoise({p.x * .04f, b * 1.9f, p.z * .04f}), 0, 255)}; }; return s.mesh({{-17.6f, -2.6f, 1.2f}, {18, 51, 4.4f}}, h);
+}
+/** Where a piece is, `t` seconds after it lets go: blown outward and tumbling. Most crumble to dust on the way; the big ones come at the camera. */
+inline Xf fallen(const Chunk& h, int i, float t) {
+  if (t <= 0) return Xf{}; V3 r = hv(i, 611), q = hv(i, 612); bool big = q.z < .085f; float gone = big ? 9 : .20f + .40f * q.x; if (t > gone) return Sc(0); V3 kick{(r.x - .5f) * 8, 1.5f - 7 * r.y, big ? 7 + 9 * r.z : 4 + 6 * r.z}; V3 move = kick * ((1 - expf(-.30f * t)) / .30f) + V3{0, -5.6f * t * t, 0}; if (h.c.y + move.y < COURT - h.r) return Sc(0); V3 axis = norm(hv(i, 733) - v3(.5f)); float k = big ? 1 - .10f * smooth(0, .12f, t) - .25f * smooth(.5f, 2, t) : 1 - .92f * powf(t / gone, 1.6f); return Tr(h.c + move) * Turn(axis, t * (1.5f + 4.5f * q.y)) * Sc(k) * Tr(-h.c); }
