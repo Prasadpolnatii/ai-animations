@@ -32,33 +32,40 @@ Kept from the reference, because it is what you liked: blue-hour snow against tu
 
 ## Storyboard
 
-Timed to the delivered score, *Winter Journey* (2:58, 96 BPM). **Built** means the shot is in the sample and will be extended, not redone.
+Timed to the delivered score, *Winter Journey* (2:58, 96 BPM). 22 shots, 4,272 frames. Shot numbers match `src/feature.h`.
 
-| Time | Music | Shot | Status |
+| Shot | Time | Music | What happens |
 |---|---|---|---|
-| **I. The dark** | | | |
-| 0:00–0:11.3 | Theme, alone | Cloud viaduct. The train tears past the lens; the camera cranes up and the dark giant is revealed. | Built (A) |
-| 0:11.3–0:18.7 | 2nd phrase | Inside a dark attic. A child breathes on a frosted pane, wipes a circle, and sees one light moving on the clouds. | New |
-| 0:18.7–0:26.3 | 3rd phrase | The dead star, crusted with snow. The camera falls down the black trunk to the tiny train below. | New |
-| 0:26.3–0:34 | 4th phrase | The train curls in to Root Station. Dark platform, waiting faces. | New |
-| 0:34–0:39 | **Silence** | The stationmaster holds up an unlit lantern. The ember slides past the glass. | New |
-| **II. The climb** | | | |
-| **0:39.1** | Entry | The lantern catches: the first warm light in the village. | New |
-| 0:41.5–0:54.4 | Piano, pizzicato | Beside the locomotive as the first street wakes, window by window. | Built (B) |
-| 0:54.4–1:05 | Strings enter | The market lane: a wave of bulbs runs overhead and the crowd turns to look. | Built (C) |
-| 1:05–1:13 | | A bauble home. The whole village curves across its glass while a family lights up inside. | New |
-| 1:13–1:20.5 | | A skating pond on a ledge, the train reflected in the ice; the church doors open. | New |
-| 1:20.5–1:36 | Racing up | Time-lapse orbit: the line of light winds up the tree. | Built (D) |
-| **III. The cold** | | | |
-| 1:36–1:44 | Breaks off | A storm. One turn from the top the train stalls, the ember gutters, the windows below go out one by one. | New |
-| 1:44.1–2:02 | Theme returns, tender | The villagers come. A thread of hand lanterns climbs the snow and each gives its flame back to the ember. | New |
-| **IV. The star** | | | |
-| 2:02–2:08 | Held breath | The ember leaves its lantern and rises. | Built (E) |
-| **2:08.2** | **The hit** | **The star ignites.** | Built (E) |
-| 2:08–2:20 | Full orchestra | Colour pours down the tree. | Built (E) |
-| **V. The world** | | | |
-| 2:20–2:45.6 | Theme complete | The other trees answer, one by one, to the horizon. Aurora. The sleigh crosses the moon. | Built (F) |
-| 2:45.6–2:53 | Coda | Title. | Built (F) |
-| 2:53–2:58 | Last notes | One tree at the edge of the world is still dark. A tiny headlamp sets out towards it. | New |
+| | | | **I. The dark** |
+| 01 | 0:00 | Theme, alone | The cloud viaduct. The train tears past the lens; the camera cranes up and the dark giant is revealed. |
+| 02 | 0:11.3 | 2nd phrase | A dark attic. A child breathes on a frosted pane, wipes a circle, and sees one light moving on the clouds. |
+| 03 | 0:18.7 | 3rd phrase | The dead star, crusted with snow. The camera falls past it to the tiny train far below. |
+| 04 | 0:26.3 | 4th phrase | Root Station. A dark platform, waiting faces, a train rolling in. |
+| 05 | 0:34.0 | **Near silence** | The same take, unbroken: the camera drifts in on the stationmaster, who holds a cold lantern up to the ember. **At 0:39.1 it catches.** |
+| | | | **II. The climb** |
+| 06 | 0:41.9 | Pizzicato | Steam, rods and wheels. She takes the hill. |
+| 07 | 0:46.9 | Piano | Beside the locomotive as the first street wakes, window by window. |
+| 08 | 0:54.4 | Strings enter | The market lane. A wave of bulbs runs overhead and heads turn. |
+| 09 | 1:04.9 | | A bauble home. The whole village curves across its glass, then through the round window a family lights its own small tree. |
+| 10 | 1:12.5 | | A skating pond. The train crosses the ice upside down; the church doors open. |
+| 11 | 1:20.5 | Racing up | Time-lapse: the line of light winds up the tree, into weather. |
+| | | | **III. The cold** |
+| 12 | 1:34.9 | Breaks off | The storm. One turn from the top the train stalls and the ember gutters. |
+| 13 | 1:39.2 | Very low | From far out: the windows go dark, down and down, until one dull coal is left. |
+| 14 | 1:44.1 | Theme returns, tender | The child has the stationmaster's lantern, and does not wait for anyone. |
+| 15 | 1:50.0 | | A thread of hand lanterns climbs the tree. |
+| 16 | 1:55.2 | Swell | Each villager gives a flame back. The great ember answers. |
+| | | | **IV. The star** |
+| 17 | 2:01.5 | Held breath | The ember leaves its lantern and rises. **At 2:08.1 the star ignites.** |
+| 18 | 2:13.1 | Full orchestra | Colour pours down the tree onto a cheering crowd. |
+| | | | **V. The world** |
+| 19 | 2:19.9 | Theme complete | Beside the star: across the clouds, the other trees begin to answer. |
+| 20 | 2:28.9 | Cymbal | The child on the stationmaster's shoulders. The sleigh goes by, close enough to wave at. |
+| 21 | 2:36.6 | | The whole world lit. The title at 2:45.6. |
+| 22 | 2:53.0 | Last notes | One tree at the edge of the world is still dark. A tiny headlamp sets out towards it. |
 
-Act III is the heart of the full film. The ember gave the village its light; now the village gives it back. The sample skips that act on purpose.
+Act III is the heart of the film. The ember gave the village its light; now the village gives it back.
+
+## Sound
+
+Effects by ElevenLabs, placed by `audio/mix_film.py` against the cut above and tuned to the score: the whistle and the bells are re-pitched to whichever key the music is in at that moment (F major to D minor, A major under the storm, D major once the star is lit).
