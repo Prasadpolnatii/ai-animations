@@ -22,7 +22,7 @@ const HOOKS: HookSpec[] = [
   { from: 31.7, to: 33.95, lines: [{ text: "HUNTING", size: 150, at: 31.7 }, { text: "ONE MAN", gold: true, size: 168, at: 32.2 }] },
   { from: M.city + 0.14, to: M.gate + 0.3, lines: [{ text: "EVERY GATE", size: 134 }, { text: "GUARDED", gold: true, size: 162, at: 35.0 }] },
   { from: M.window + 0.18, to: M.window + 1.95, lines: [{ text: "ONLY ONE", size: 140 }, { text: "WAY OUT", gold: true, size: 168, at: 39.45 }] },
-  { from: M.basket + 0.1, to: M.moon + 0.5, lines: [{ text: "THE", size: 110 }, { text: "ESCAPE", gold: true, size: 186 }] },
+  { from: M.basket + 0.1, to: M.basket + 1.4, lines: [{ text: "THE", size: 110 }, { text: "ESCAPE", gold: true, size: 186 }] },
   { from: 48.32, to: M.letters - 0.02, lines: [{ text: "THAT MAN WAS", size: 100 }, { text: "PAUL", gold: true, size: 268, at: 48.98 }] },
   { from: 58.72, to: M.ask - 0.12, top: 300, lines: [{ text: "THE MAN HE", size: 128 }, { text: "COULDN'T", gold: true, size: 158, at: 59.18 }, { text: "CATCH", gold: true, size: 200, at: 59.48 }] },
   { from: M.ask + 0.3, to: M.ask + 3.4, lines: [{ text: "WOULD YOU", size: 142 }, { text: "GET IN?", gold: true, size: 190, at: 61.45 }] },

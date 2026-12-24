@@ -16,6 +16,12 @@ struct Builder { Mesh m;
   void tree(V3 b, float r, uint32_t seed) { int n = 7; for (int k = 0; k < 2; k++) { float y0 = b.y + r * (.5f + k * .7f), R = r * (1 - .32f * k); uint32_t top = m.add({b.x, y0 + R * 1.0f, b.z}, {0, 1, 0}, M_TREE, 100 + 90 * hf(seed)); uint32_t o = m.p.size(); for (int i = 0; i < n; i++) { float a = i * TAU / n + k; float q = R * (.8f + .4f * hf(seed, i, k)); V3 d{sinf(a), 0, cosf(a)}; m.add({b.x + d.x * q, y0 - .15f * q, b.z + d.z * q}, norm(d + V3{0, .45f, 0}), M_TREE, 100 + 90 * hf(seed)); } for (int i = 0; i < n; i++) m.tri(top, o + i, o + (i + 1) % n); } }
 };
 
+/** An olive tree: a few round clumps of leaves on a crooked trunk. */
+inline void olive(Builder& b, V3 p, float r, uint32_t seed, bool near) {
+  const int n = near ? 11 : 7, m = near ? 8 : 5; if (near) b.column(p, r * .11f, r * .8f, M_WOOD, 120);
+  for (int k = 0; k < 4; k++) { V3 h = hv(seed, 40 + k); float R = r * (.52f + .22f * h.x); V3 c = p + V3{(h.y - .5f) * r * 1.15f, r * (.95f + .45f * h.z), (h.x - .5f) * r * 1.15f}; uint32_t o = b.m.p.size(); uint8_t tone = 70 + 140 * h.z; for (int i = 0; i <= m; i++) for (int j = 0; j <= n; j++) { float t = i * PI / m, u = j * TAU / n; V3 d{sinf(t) * cosf(u), cosf(t), sinf(t) * sinf(u)}; b.m.add(c + d * V3{R, R * .78f, R} * (1 + .28f * gnoise(d * 2.6f + v3(seed * .37f + k)) + .16f * gnoise(d * 6.f + v3(seed * .11f))), d, M_TREE, tone); }
+    for (int i = 0; i < m; i++) for (int j = 0; j < n; j++) { uint32_t a = o + i * (n + 1) + j; b.m.tri(a, a + 1, a + n + 1); b.m.tri(a + 1, a + n + 2, a + n + 1); } } }
+
 struct Gate { const char* name; float x, z; };
 inline const vector<Gate>& gates() { static const vector<Gate> g{{"east", 672, 36}, {"kisan", 420, 372}, {"small", -120, 380}, {"west", -668, 40}, {"garden", -330, -368}, {"paradise", 40, -376}, {"tuma", 430, -366}}; return g; }
 /** The line of the wall: a long rectangle with softened corners. Returns points in order. */
@@ -76,3 +82,12 @@ inline Sculpt wallSet() {
 }
 /** Roofs seen over the wall. */
 inline Mesh wallTown() { Builder b; for (int i = 0; i < 11; i++) { float x = WINDOW_X - 3.75f + i * .75f; b.block({x, 6.79f, .22f}, {.075f, .085f, .56f + .05f * hf(i, 7)}, .03f * (hf(i, 8) - .5f), M_WOOD, M_WOOD, 90 + 80 * hf(i, 9)); } for (int i = 0; i < 70; i++) { V3 r = hv(i, 91); float x = r.x * 170 - 70, z = -10 - r.y * 60, h = 6 + 6 * r.z + r.y * 5; if (fabsf(x - WINDOW_X) < 9 && z > -20) continue; b.house({x, 0, z}, 3.5f + 3 * hf(i, 92), h, 3.5f + 3 * hf(i, 93), .1f * (r.x - .5f), i * 13 + 5); } return std::move(b.m); }
+/** What the window looks out on: orchards, a few farms, and the hills. Only the last shot faces this way. */
+inline Mesh outside() {
+  Builder b; const int NX = 170, NZ = 150; auto wide = [](float u) { float v = u * 2 - 1; return 31 + (v * .12f + v * v * v * .88f) * 2600; }; auto deep = [](float u) { return 33 + 3000 * powf(u, 2.8f); };
+  auto top = [](float x, float z) { return -.12f + .8f * gnoise({x * .02f, 1, z * .02f}) * smooth(36, 110, z) + smooth(330, 1900, z + 300 * gnoise({x * .0015f, 3, 2})) * (70 + 260 * max(0.f, .5f + fbm({x * .0021f, 5, z * .0021f}, 5))); };
+  vector<V3> P((size_t)(NX + 1) * (NZ + 1)); for (int j = 0; j <= NZ; j++) for (int i = 0; i <= NX; i++) { float x = wide((float)i / NX), z = deep((float)j / NZ); P[(size_t)j * (NX + 1) + i] = {x, top(x, z), z}; } auto at = [&](int i, int j) { return P[(size_t)min(NZ, max(0, j)) * (NX + 1) + min(NX, max(0, i))]; };
+  for (int j = 0; j <= NZ; j++) for (int i = 0; i <= NX; i++) b.m.add(at(i, j), norm(cross(at(i, j + 1) - at(i, j - 1), at(i + 1, j) - at(i - 1, j))), M_GROUND, 128); for (int j = 0; j < NZ; j++) for (int i = 0; i < NX; i++) { uint32_t a = j * (NX + 1) + i; b.m.tri(a, a + NX + 1, a + 1); b.m.tri(a + 1, a + NX + 1, a + NX + 2); }
+  for (int i = 0; i < 5200; i++) { V3 r = hv(i, 731); float z = 38 + 760 * r.y * r.y, x = 31 + (r.x - .5f) * (90 + z * 1.7f); if (fabsf(x - 24 - 16 * sinf(z * .018f)) < 3.5f || gnoise({x * .012f, 4, z * .012f}) + .5f * gnoise({x * .05f, 6, z * .05f}) < .02f) continue; olive(b, {x, top(x, z) - .2f, z}, 1.5f + 1.1f * r.z, i, z < 130); }
+  for (int i = 0; i < 26; i++) { V3 r = hv(i, 741); float z = 95 + 420 * r.y, x = 31 + (r.x - .5f) * (60 + z * 1.2f); b.house({x, top(x, z) - .2f, z}, 3.5f + 2 * r.z, 3.6f, 3.5f + 2 * hf(i, 742), r.z * 3, i * 7 + 2); } return std::move(b.m);
+}

@@ -38,7 +38,7 @@ inline void paintBasic(const World& w, const Surf& s, V3 view, float size, float
     case M_TOMB: { V3 a = T.read(Stones::SANDSTONE, p, s.n, bend, size, dither, .8f), b = T.read(Stones::WORN, p, s.n, bend, size, dither, .5f); float g = mix(lum(a), lum(b), .5f); c = sandstone(p, .25f + .5f * s.tone + .25f * bedding2(p * 1.5f), true) * mix(1.f, g, .95f) * .82f; turn(); break; }
     case M_DUST: { V3 a = T.read(Stones::FINE, p, s.n, bend, size, dither, .7f, .55f), b = T.read(Stones::PEBBLES, p, s.n, bend, size, dither, .4f, .7f); c = hex(0x9C7E5A) * mix(lum(a), lum(b), .35f) * (.88f + .3f * gnoise(p * 1.3f)); turn(); break; }
     case M_WINDOW: { c = hex(0x3A2A1C); float q = hf((int)(s.tone * 255), 4); o.glow = mix(V3{3.2f, 1.55f, .52f}, V3{3.4f, 2.0f, .85f}, q) * ((.9f + 1.5f * q) * (s.b->glow > 0 ? s.b->glow : 1.f)); break; }
-    case M_TREE: { c = mix(hex(0x2E3A1E), hex(0x5B6B3A), .5f * s.tone + .5f * vnoise(p * 1.3f)); o.wrap = .25f; break; }
+    case M_TREE: { c = mix(hex(0x363A2C), hex(0x71785F), .5f * s.tone + .5f * vnoise(p * 1.3f)); o.wrap = .25f; break; }
     case M_GOLD: { float n = .5f + .5f * gnoise(s.po * 2.3f), w2 = fbm(s.po * 5.f, 3); c = mix(hex(0xD8860F), hex(0xFFC648), sat(.45f + .8f * w2 + .2f * n)); o.metal = .62f; o.gloss = 1; o.rough = .34f + .10f * w2; o.glow = V3{1.05f, .56f, .10f} * (max(0.f, s.b->glow) * (.55f + .45f * n)); break; }
     default: { c = fullColour(s.mat, s.tone, p); V3 a = T.read(Stones::FINE, p, s.n, bend, size, dither, .3f * close); c = c * lum(a); turn(); }
   }
