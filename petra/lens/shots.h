@@ -50,7 +50,7 @@ inline Frame shotTomb(Stage&, float t) {
 inline Frame shotCup(Stage&, float t) {
   Frame f; float a = (t - M("cup")) / (M("grail") - M("cup")); V3 c{.36f, .215f, .035f}; float an = rad(mix(-58.f, 22.f, ease(a * .9f + .05f))), r = mix(.62f, .40f, easeOut(a, 1.6f)); V3 p = c + V3{sinf(an) * r, mix(.02f, .16f, ease(a)), cosf(an) * r}; f.cam.look(p, c + V3{0, .005f, 0}, 34, mix(-7.f, 3.f, a)); f.cam.focus = len(p - c) - .035f; f.cam.blur = .030f; shake(f.cam, t, .05f);
   f.lamps.push_back({{.95f - .25f * a, .62f, .55f}, V3{1.0f, .66f, .36f} * (.62f * Stage::flicker(t, 1)), .045f, 6}); f.lamps.push_back({{-.35f, .55f, -.75f}, V3{.42f, .62f, 1.0f} * .34f, .06f, 6}); motes(f, c, {1.0f, .6f, 1.0f}, 420, t, V3{1.1f, .85f, .55f}, .0011f, 77, {.012f, .006f, .009f}); for (int i = 0; i < 12; i++) { float q = i * TAU / 12 + .3f; f.sparks.push_back({{sinf(q) * 3.1f, .35f + .45f * hf(i, 6), cosf(q) * 3.1f}, {}, V3{5.5f, 3.1f, 1.3f} * (.5f + .8f * hf(i, 8)), .035f}); }
-  f.g.exposure = 1.45f; f.g.vignette = .55f; f.g.bloom = .12f; f.g.zoom = .12f * hit(t, M("cup"), 9) + .5f * smooth(.93f, 1.0f, a); f.g.fade = smooth(.955f, 1.f, a); return f; }
+  f.g.exposure = 1.45f; f.g.vignette = .55f; f.g.bloom = .12f; f.g.zoom = .12f * hit(t, M("cup"), 9) + .5f * smooth(.93f, 1.0f, a); f.g.fade = smooth(.955f, 1.f, a); f.shutter = .28f; return f; }
 
 // 4. Backwards out of the black doorway until the whole face stands over us.
 inline Frame shotGrail(Stage&, float t) {

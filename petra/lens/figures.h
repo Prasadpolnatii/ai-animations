@@ -34,12 +34,16 @@ inline float jug(V3 p) {
   d = min(d, max(sdRing(Rx(PI / 2).pt(p - V3{.036f, .046f, 0}), {}, .022f, .0062f), p.y - .058f - .004f * gnoise(p * 80.f)));    // stump of the handle
   d += .00028f * (sinf(p.y * 900 + 2 * gnoise(p * 30.f)) + .8f * sinf(p.y * 2100)) * smooth(.07f, .09f, p.y) + .0006f * gnoise(p * 130.f) + .0011f * smooth(.25f, .6f, gnoise(p * 45.f)); return d * .85f;
 }
-/** Finger bones closed round the jug's stem, wrist coming in from below. */
+/** One long bone: slim in the middle, wider at both ends, and a hair short of its neighbours. */
+inline void bone(Bits& b, V3 p, V3 a, V3 c, float r, bool tip = false) { V3 d = norm(c - a); a += d * .0010f; c -= d * .0010f; b.d = min(b.d, [&] { float k = sdRod(p, a, c, r * .62f, r * (tip ? .42f : .56f)); k = smin(k, sdEgg(p, a + d * (r * .9f), v3(r * 1.06f)), r * .9f); if (!tip) k = smin(k, sdEgg(p, c - d * (r * .8f), v3(r)), r * .9f); return k; }()); }
+/** The bones of a hand closed round the jug's stem, wrist coming in from below. */
 inline float grip(V3 p) {
-  Bits b; V3 w{.02f, -.030f, .072f}; b.egg(p, w, {.020f, .017f, .017f}); b.rod(p, w, w + V3{.05f, -.12f, .10f}, .0085f, .010f); b.rod(p, w + V3{-.018f, -.004f, 0}, w + V3{.024f, -.128f, .104f}, .0075f, .009f);
-  for (int f = 0; f < 4; f++) { float y = .008f + f * .0175f, R = .036f + .003f * sinf(f * 2.f); V3 a = w + V3{-.012f + .007f * f, .012f + .004f * f, -.005f}; for (int k = 0; k < 4; k++) { float t0 = .35f + k * .78f; V3 c = V3{-sinf(t0) * R * (k == 3 ? .96f : 1.f), y + .003f * k, cosf(t0) * R}; if (k == 0) c = {-.012f, y, R + .010f}; b.rod(p, a, c, k ? .0052f : .0058f, k > 2 ? .0040f : .0056f); b.egg(p, c, v3(k > 2 ? .0046f : .0066f), .003f); a = c; } }
-  { V3 a = w + V3{.012f, .014f, -.006f}, c{.034f, .030f, .024f}, e{.028f, .052f, -.010f}; b.rod(p, a, c, .0066f, .0058f); b.egg(p, c, v3(.0072f), .003f); b.rod(p, c, e, .0058f, .0046f); }
-  return b.d + .0007f * gnoise(p * 210.f);
+  Bits b; const V3 w{.020f, -.026f, .070f}; for (int i = 0; i < 7; i++) { V3 r = hv(i, 641); b.egg(p, w + V3{-.016f + .0105f * (i % 4), .003f + .0095f * (i / 4), (r.z - .5f) * .006f}, V3{.0068f, .0056f, .0062f} * (.85f + .35f * r.x), .0012f); }
+  bone(b, p, w + V3{.006f, -.006f, .004f}, w + V3{.056f, -.126f, .104f}, .0098f); bone(b, p, w + V3{-.014f, -.007f, .003f}, w + V3{.030f, -.132f, .106f}, .0080f);
+  static const float high[4] = {.029f, .0415f, .0540f, .0660f}, round_[4] = {.0335f, .0292f, .0296f, .0372f}, long_[4] = {.88f, 1.0f, 1.06f, .98f};
+  for (int f2 = 0; f2 < 4; f2++) { float y = high[f2], R = round_[f2]; V3 a = w + V3{-.015f + .0092f * f2, .013f, -.002f}; for (int k = 0; k < 4; k++) { float t0 = -.10f + (k == 0 ? 0 : k == 1 ? 1.02f : k == 2 ? 1.86f : 2.52f) * long_[f2]; V3 c{-sinf(t0) * R, y + .0022f * k * (1 - k * .2f), cosf(t0) * R}; if (k == 0) c = {.002f - .001f * f2, y + .002f, R + .0105f}; bone(b, p, a, c, k == 0 ? .0066f : k == 1 ? .0060f : k == 2 ? .0052f : .0046f, k == 3); a = c; } }
+  { V3 a = w + V3{.019f, .010f, -.004f}, c{.0365f, .020f, .034f}, e{.0300f, .045f, .004f}, g{.0215f, .054f, -.016f}; bone(b, p, a, c, .0076f); bone(b, p, c, e, .0066f); bone(b, p, e, g, .0054f, true); }
+  return b.d + .00022f * gnoise(p * 220.f) + .00010f * gnoise(p * 600.f);
 }
 
 // ---- the living. y up, facing +z, feet at 0, about 1.75 tall ----
