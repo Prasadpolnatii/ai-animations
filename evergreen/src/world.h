@@ -16,7 +16,7 @@ inline V3 htan(float u,float o=TRK){return norm(hp(u+0.0005f,o)-hp(u-0.0005f,o))
 struct Path{ // s=0 at helix start; negative = viaduct
   vector<V3> neg,pos;vector<float> us;float ds=0.25f;float smax=0;
   void build(){float u=0;V3 p=hp(0,TRK);pos.push_back(p);us.push_back(0);while(u<UTOP-0.02f){float st=ds;V3 a=hp(u,TRK),b=hp(u+0.001f,TRK);u+=0.001f*st/len(b-a);pos.push_back(hp(u,TRK));us.push_back(u);}smax=(pos.size()-1)*ds;
-    V3 t=htan(0);float ang=atan2f(-t.z,-t.x);p=pos[0];neg.push_back(p);float y0=p.y;for(int i=1;i<5200;i++){float s=i*ds;float k=(1/59.f)*expf(-powf(s/42.f,2))-0.0030f*smooth(70,190,s)*(1-smooth(330,470,s))+0.0022f*smooth(520,700,s);ang-=k*ds;p=p+V3{cosf(ang)*ds,0,sinf(ang)*ds};p.y=y0-1.2f*smooth(10,90,s);neg.push_back(p);}}
+    V3 t=htan(0);float ang=atan2f(-t.z,-t.x);p=pos[0];neg.push_back(p);float y0=p.y;for(int i=1;i<5200;i++){float s=i*ds;float k=(1/59.f)*expf(-powf(s/42.f,2))-0.0030f*smooth(70,190,s)*(1-smooth(330,470,s))+0.0022f*smooth(520,700,s);ang-=k*ds;p=p+V3{cosf(ang)*ds,0,sinf(ang)*ds};p.y=y0-1.2f*smooth(10,90,s)-62*powf(sat((s-650)/250),2.f);neg.push_back(p);}}
   V3 at(float s)const{const auto&v=s<0?neg:pos;float f=fabsf(s)/ds;int i=min((int)v.size()-2,(int)f);return mix(v[i],v[i+1],sat(f-i));}
   V3 tan(float s)const{return norm(at(s+0.4f)-at(s-0.4f));}
   float u(float s)const{if(s<=0)return s/370.f;float f=s/ds;int i=min((int)us.size()-2,(int)f);return mix(us[i],us[i+1],sat(f-i));}
