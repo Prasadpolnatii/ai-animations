@@ -5,7 +5,7 @@ The score moves from F major / D minor into D major exactly when the star ignite
 the whistle is E-A-D throughout, glass tinks use the local pentatonic, the church bell is D under the pond and B under the title."""
 import os, sys
 import numpy as np
-from kit import SR, Mixer, conv, curve, hall, hp, level, load, loop, lp, master, onset, pan, rate, semis, sfx
+from kit import SR, Mixer, conv, curve, hall, hp, level, load, loop, lp, master, onset, pan, rate, semis, sfx, tame
 
 CUT = np.array([0, 270, 448, 630, 815, 1005, 1125, 1306, 1558, 1740, 1933, 2278, 2381, 2499, 2639, 2764, 2916, 3195, 3358, 3573, 3758, 4152, 4272]) / 24
 DUR = 178.0; IGNITE = 128.145; TITLE = 165.570
@@ -21,7 +21,7 @@ def tinks(t0, t1, n, g, p0, p1, scale, climb=0.0, send=.30):
         u = (k + rng.random()) / n; i = rng.integers(len(scale)) if climb == 0 else int(np.clip((u if climb > 0 else 1 - u) * len(scale) + rng.normal(0, .7), 0, len(scale) - 1))
         put(pan(rate(tink, .964 * scale[i]), np.clip(p0 + (p1 - p0) * u + rng.uniform(-.25, .25), -1, 1)), t0 + (t1 - t0) * u, g + rng.uniform(-7, 0), send, .001, .3)
 
-wind, train, crackle = sfx("wind"), sfx("train_close"), sfx("ember_crackle")
+wind, train, crackle = sfx("wind"), sfx("train_close"), tame(sfx("ember_crackle"), .30)
 whistle = rate(sfx("whistle_far"), semis(-2, 43)); bell = sfx("church_bell"); cascade = sfx("light_cascade"); chime = sfx("tree_chime"); steam = sfx("station_arrive_2", 4.5, 9.4)
 
 # ---- the air: open wind outside, the same wind behind glass in the attic

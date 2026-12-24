@@ -36,6 +36,8 @@ def rate(x, r):                             # tape speed: pitch and tempo togeth
 def semis(n, cents=0.0): return 2 ** ((n + cents / 100) / 12)
 
 
+def tame(x, lim):  # round off stray peaks (a fire pop) without touching the body of the sound
+    return np.tanh(x / lim) * lim
 def lp(x, fc):                              # zero-phase low-pass in the frequency domain
     m = len(x); X = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(m, 1 / SR); return np.fft.irfft(X / (1 + (f / fc) ** 4)[:, None], m, axis=0)
 
