@@ -40,7 +40,7 @@ struct CoinArt {
       for (int i = 0; i < R; i++) for (int j = 0; j < S; j++) { uint32_t a = base + i * S + j, b = base + i * S + (j + 1) % S, c = a + S, d = b + S; if (side > 0) { m.tri(a, b, d); m.tri(a, d, c); } else { m.tri(a, d, b); m.tri(a, c, d); } } }
     int S = n * 2, half = m.p.size() / 2; uint32_t e = m.p.size(); for (int j = 0; j < S; j++) for (int k = 0; k < 2; k++) { V3 q = m.p[(k ? half : 0) + (half - S) + j]; m.add(q, norm({q.x, 0, q.z}), M_COIN); } for (int j = 0; j < S; j++) { uint32_t a = e + j * 2, b = e + (j + 1) % S * 2; m.tri(a, a + 1, b); m.tri(b, a + 1, b + 1); }
     // grime settles in the hollows: store how sheltered each point is
-    for (int s = 0; s < 2; s++) { int R = n / 2, S2 = n * 2, o = s * half; for (int i = 0; i <= R; i++) for (int j = 0; j < S2; j++) { float h = fabsf(m.p[o + i * S2 + j].y), sum = 0; int c = 0; for (int k = 0; k < 12; k++) { float a = k * TAU / 12; int di = lroundf(cosf(a) * 7), dj = lroundf(sinf(a) * 7 * R / max(20.f, (float)i) * .32f); int ii = min(R - 2, max(0, i + di)); sum += fabsf(m.p[o + ii * S2 + ((j + dj) % S2 + S2) % S2].y); c++; } m.tone[o + i * S2 + j] = clampf(128 + (h - sum / c) * 3300, 0, 255); } }
+    for (int s = 0; s < 2; s++) { int R = n / 2, S2 = n * 2, o = s * half; for (int i = 0; i <= R; i++) for (int j = 0; j < S2; j++) { float h = fabsf(m.p[o + i * S2 + j].y), sum = 0; int c = 0; for (int k = 0; k < 12; k++) { float a = k * TAU / 12; const float reach = 7 * n / 560.f; int di = lroundf(cosf(a) * reach), dj = lroundf(sinf(a) * reach * R / max(20.f, (float)i) * .32f); int ii = min(R - 2, max(0, i + di)); sum += fabsf(m.p[o + ii * S2 + ((j + dj) % S2 + S2) % S2].y); c++; } m.tone[o + i * S2 + j] = clampf(128 + (h - sum / c) * 3300, 0, 255); } }
     return m;
   }
 };
