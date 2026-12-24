@@ -3,7 +3,7 @@
     python audio/voice.py && python audio/soundtrack.py    # -> public/audio/mix.wav
 
 War is in D minor, on drums and brass. From the ridge above Nazareth on, the same notes stand in D major.
-The last bar leans on A, so that the film can start again on D.
+The last bar leans on A and fades, so that the film can start again on D.
 """
 import json
 import pathlib
@@ -92,20 +92,20 @@ def orchestra():
         elif s2 in (2, 5, 7): drum(t, g - 14, "G2")
         p["cello"].note(("D3", "D3", "Eb3", "D3", "F3", "D3", "Eb3", "C3")[s2], t, 0.11, g + 6); p["violins"].note(("D4", "A4", "D4", "Bb4", "D4", "A4", "Eb4", "G4")[s2], t, 0.10, g); p["bass"].note("D2", t, 0.11, g); t += beat / 4; i += 1
     for n, (t, k) in enumerate(zip(ARMIES, ("D2 A2 D3", "F2 C3 F3", "G2 D3 G3"))): low(k, t, 0.62, 116 + 3 * n); p["timpani"].note(k.split()[0], t, 0.7, 120); drum(t, 124); p["horns"].chord(k.split()[1].replace("3", "4").replace("2", "3") + " " + k.split()[2].replace("3", "4"), t, 0.6, 112); p["choir"].chord(("D4 A4", "F4 C5", "G4 D5")[n], t, 0.7, 92 + 6 * n)
-    p["reed"].line([("D4", 15.55), ("Eb4", 15.75), ("F#4", 15.95), ("G4", 16.12), (None, 16.35)], 118); p["horns"].line([("C4", 16.92), ("F4", 17.12), (None, 17.34)], 112); p["trumpet"].line([("D5", 17.72), ("D5", 17.86), ("D5", 17.94), ("G5", 18.05), (None, 18.36)], 100)
+    p["reed"].line([("D4", 15.32), ("Eb4", 15.52), ("F#4", 15.72), ("G4", 15.89), (None, 16.12)], 112); p["horns"].line([("C4", 16.62), ("F4", 16.80), (None, 16.99)], 104); p["trumpet"].line([("D5", 17.50), ("D5", 17.64), ("D5", 17.72), ("G5", 17.84), (None, 18.06)], 90)
     # 6 the charge
     a, b = M["battle"], M["world"] - 0.20; t, i = a, 0
     while t < b:
         g = 100 + 26 * (t - a) / (b - a); drum(t, 122 if i % 4 == 0 else g - 18, "D2" if i % 2 == 0 else "G1"); k = ("D2 D3", "D2 D3", "Eb2 Eb3", "D2 D3", "F2 F3", "D2 D3", "Eb2 Eb3", "C2 C3")[i % 8]
         if i % 2 == 0: low(k, t, 0.16, g)
         p["cello"].note(k.split()[1], t, 0.09, g); p["violins"].note(("D5", "A4", "Bb4", "A4", "D5", "F5", "Eb5", "D5")[i % 8], t, 0.09, g); t += 0.1178; i += 1
-    p["choir"].chord("D4 F4 A4 D5", a + 0.05, 1.2, 108).chord("Eb4 G4 Bb4 Eb5", a + 1.25, 1.3, 120); p["horns"].line([("D4", a), ("F4", a + 0.47), ("A4", a + 0.94), ("Bb4", a + 1.41), ("D5", a + 1.88), (None, b)], 122); p["tremolo"].chord("A4 D5 F5", a + 1.0, b - a - 1.0, 104).swell(a + 1.0, b, 70, 127); p["trumpet"].line([("A4", a + 0.94), ("Bb4", a + 1.41), ("D5", a + 1.88), (None, b)], 104)
+    p["choir"].chord("D4 F4 A4 D5", a + 0.05, 1.2, 108).chord("Eb4 G4 Bb4 Eb5", a + 1.25, 1.3, 120); p["horns"].line([("D4", a), ("F4", a + 0.47), ("A4", a + 0.94), ("Bb4", a + 1.41), ("D5", a + 1.88), (None, b)], 122); p["tremolo"].chord("A4 D5 F5", a + 1.0, b - a - 1.0, 88).swell(a + 1.0, b, 70, 127); p["trumpet"].line([("A4", a + 0.94), ("Bb4", a + 1.41), ("D5", a + 1.88), (None, b)], 104)
     # 7 from every edge of the world
     v, u = M["world"], M["up"]; p["bass"].note("D1", v, 4.4, 92); p["oohs"].chord("D4 Eb4", v + 0.1, 4.2, 70).swell(v, u - 0.2, 50, 120); p["choir"].chord("D3 A3", v + 0.2, 2.2, 74).chord("Eb3 Bb3 Eb4", v + 2.4, 1.0, 92).chord("D3 A3 D4 F4", v + 3.4, 1.1, 116); p["tremolo"].chord("D5 A5", v + 0.3, 4.1, 58).swell(v + 0.3, u - 0.2, 30, 127); p["slow_strings"].chord("D2 A2 D3", v + 0.2, 4.2, 72); t, gap, i = v + 0.35, 0.62, 0
     while t < u - 0.35: drum(t, 70 + 9 * min(i, 6)); p["timpani"].note("D2", t, 0.4, 64 + 8 * min(i, 7)); gap = max(0.13, gap * 0.865); t += gap; i += 1
     low("D2 A2 D3", v + 3.4, 1.1, 104); p["horns"].line([("A3", v + 2.3), ("D4", v + 2.75), ("Eb4", v + 3.1), ("F4", v + 3.4), (None, u - 0.2)], 112)
     # 8 look up: the key turns
-    y = M["up"]; p["violins"].chord("A5", y + 0.25, 3.2, 40); p["strings"].chord("G2 D3 B3", y + 0.45, 1.2, 62).chord("A2 E3 C#4 E4", y + 1.65, 0.6, 70).chord("D3 A3 D4 F#4 A4", y + 2.22, 1.5, 92); p["flute"].line([("D5", y + 0.55), ("E5", y + 0.95), ("F#5", y + 1.3), ("A5", y + 1.7), ("F#5", y + 2.22), (None, y + 3.4)], 84); p["choir"].chord("D4 F#4 A4", y + 2.22, 1.45, 86); p["bass"].note("D2", y + 2.22, 1.4, 88); p["horns"].chord("D4 F#4 A4", y + 2.22, 1.2, 76); drum(y + 2.22, 86); run(p["harp"], "D4 F#4 A4 D5 F#5 A5 D6", y + 2.22, 0.06, 84, 0.8)
+    y = M["up"]; p["violins"].chord("A5", y + 0.95, 2.5, 38); p["strings"].chord("G2 D3 B3", y + 0.72, 0.95, 56).chord("A2 E3 C#4 E4", y + 1.65, 0.6, 66).chord("D3 A3 D4 F#4 A4", y + 2.22, 1.5, 92); p["flute"].line([("D5", y + 0.74), ("E5", y + 1.02), ("F#5", y + 1.3), ("A5", y + 1.7), ("F#5", y + 2.22), (None, y + 3.4)], 84); p["choir"].chord("D4 F#4 A4", y + 2.22, 1.45, 86); p["bass"].note("D2", y + 2.22, 1.4, 88); p["horns"].chord("D4 F#4 A4", y + 2.22, 1.2, 76); drum(y + 2.22, 86); run(p["harp"], "D4 F#4 A4 D5 F#5 A5 D6", y + 2.22, 0.06, 84, 0.8)
     # 9 the boy
     r = M["brow"]
     for i, k in enumerate("D3 A3 F#4 A3 D4 A3 F#4 A3 G2 D3 B3 D4 G3 D4 B3 D4".split()): p["harp"].note(k, r + 0.05 + 0.245 * i, 1.0, 74)
@@ -130,7 +130,7 @@ def orchestra():
     # 14 who wins: up and away
     z = M["end"]; p["tremolo"].chord("A4 D5 F#5", z + 0.2, LEAVE - z - 0.2, 74).swell(z + 0.2, LEAVE, 40, 124); bars = [("D3 A3 D4 F#4 A4 D5", "D2 A2", 0.0), ("G2 D3 B3 D4 G4", "G1 D2", 1.35), ("B2 F#3 D4 F#4 B4", "B1 F#2", 2.7), ("A2 E3 A3 D4 E4", "A1 E2", 4.05)]
     for i, (hi, lo, s5) in enumerate(bars): L = 1.38 if i < 3 else DUR - LEAVE - 4.05 + 0.3; p["strings"].chord(hi, LEAVE + s5, L, 98 - 3 * i); low(lo, LEAVE + s5, min(L, 1.3), 88 - 5 * i); p["choir"].chord(" ".join(hi.split()[-3:]), LEAVE + s5, L, 96 - 3 * i); p["bass"].note(lo.split()[0], LEAVE + s5, L, 94); drum(LEAVE + s5, 106 - 6 * i)
-    p["horns"].line([("A3", LEAVE), ("D4", LEAVE + 0.45), ("F#4", LEAVE + 0.9), ("G4", LEAVE + 1.35), ("B4", LEAVE + 2.0), ("A4", LEAVE + 2.7), ("F#4", LEAVE + 3.4), ("E4", LEAVE + 4.05), (None, LEAVE + 5.2)], 104); p["violins"].line([("D5", LEAVE + 0.9), ("B5", LEAVE + 1.35), ("D6", LEAVE + 2.0), ("F#5", LEAVE + 2.7), ("A5", LEAVE + 3.4), ("E5", LEAVE + 4.05), (None, DUR + 0.2)], 76); p["timpani"].note("D2", LEAVE, 1.2, 116); p["bells"].note("D4", LEAVE, 2.5, 84); p["tremolo"].chord("A4 E5 A5", DUR - 1.3, 1.4, 74).swell(DUR - 1.3, DUR, 30, 122)
+    p["horns"].line([("A3", LEAVE), ("D4", LEAVE + 0.45), ("F#4", LEAVE + 0.9), ("G4", LEAVE + 1.35), ("B4", LEAVE + 2.0), ("A4", LEAVE + 2.7), ("F#4", LEAVE + 3.4), ("E4", LEAVE + 4.05), (None, LEAVE + 5.2)], 104); p["violins"].line([("D5", LEAVE + 0.9), ("B5", LEAVE + 1.35), ("D6", LEAVE + 2.0), ("F#5", LEAVE + 2.7), ("A5", LEAVE + 3.4), ("E5", LEAVE + 4.05), (None, DUR + 0.2)], 60); p["timpani"].note("D2", LEAVE, 1.2, 116); p["bells"].note("D4", LEAVE, 2.5, 84)
     with ThreadPoolExecutor(4) as ex:
         return dict(zip(p, ex.map(lambda k: k.play(DUR + 6), p.values())))
 
@@ -218,7 +218,7 @@ def steps(a, b, rate, gain, pan):
 
 def clang(d=1.5):
     """A steel spade on something hard and very old."""
-    t = secs(d); return sum(g * np.sin(2 * np.pi * f * t + k) * np.exp(-t * q) for k, (f, g, q) in enumerate(((612, 0.8, 9), (1497, 1.0, 11), (2316, 0.8, 14), (3420, 0.6, 18), (5120, 0.4, 26), (7050, 0.25, 34))))
+    t = secs(d); return sum(g * np.sin(2 * np.pi * f * t + k) * np.exp(-t * q) for k, (f, g, q) in enumerate(((612, 0.8, 9), (1497, 1.0, 11), (2316, 0.6, 15), (3420, 0.36, 20), (5120, 0.16, 28), (7050, 0.06, 36))))
 
 
 def crowd(d, seed=0):
@@ -238,7 +238,7 @@ def snare(a, b, rate, gain, pan=0.3):
 def effects():
     fx = buf(); add = lambda x, t, g, pan=0.0: place(fx, x, max(0, t), g, pan)
     # 1 the fall
-    add(sound("boom-1"), 0, 0.8); add(swish(3.0, 130, 5200, 0.93), 0.05, 1.05); add(sound("flight-2"), 0.2, 0.55); add(sound("boom-3"), 1.84, 0.45); add(bed("deep-rumble", 3.1, 1.0, 0.1, 0.3), 0, 0.35)
+    add(sound("boom-1"), 0, 0.8); add(swish(3.0, 130, 3400, 0.93), 0.05, 1.05); add(sound("flight-2"), 0.2, 0.55); add(sound("boom-3"), 1.84, 0.45); add(bed("deep-rumble", 3.1, 1.0, 0.1, 0.3), 0, 0.35)
     # 2 the hill: a held breath, then the front of it goes
     h = M["hill"]; add(bed("wind", M["why"] - h, 1.0, 0.3, 0.4), h, 0.34); add(burst(0.5, 70, 700, 10), h, 0.5)
     for t, g in ((FALLS - 0.45, 0.4), (FALLS - 0.24, 0.6), (FALLS - 0.08, 0.8)): add(burst(0.22, 700, 6000, 30, 0.001), t, g * 0.6, rng.uniform(-0.5, 0.5)); add(burst(0.35, 60, 300, 12), t, g * 0.8)
@@ -248,23 +248,23 @@ def effects():
     # 3 up
     w = M["why"]; add(swish(1.5, 5200, 180, 0.12), w - 0.05, 0.95); add(sound("flight-4"), w, 0.5); add(sound("boom-3"), w + 0.75, 0.35)
     # 4 sea, desert, road
-    s = M["sides"]; sea = np.stack([lowpass(rng.standard_normal(int(1.7 * SR)), 900) for _ in range(2)], 1); t = secs(1.7); add(sea * (np.sin(np.pi * np.clip(t / 1.7, 0, 1)) ** 1.3)[:, None], s + 0.02, 0.75); add(bed("wind", 1.7, 1.0, 0.4, 0.5), s + 1.35, 0.60); add(swish(1.3, 260, 3200, 0.8, (-0.6, 0.2)), 12.2, 0.55); add(swish(1.2, 220, 3800, 0.92), M["armies"] - 1.1, 0.7)
+    s = M["sides"]; sea = np.stack([lowpass(rng.standard_normal(int(1.7 * SR)), 900) for _ in range(2)], 1); t = secs(1.7); add(sea * (np.sin(np.pi * np.clip(t / 1.7, 0, 1)) ** 1.3)[:, None], s + 0.02, 0.75); add(bed("wind", 1.7, 1.0, 0.4, 0.5), s + 1.35, 0.60); add(swish(1.3, 260, 3200, 0.8, (-0.6, 0.2)), 12.2, 0.55); add(swish(1.2, 180, 2400, 0.90), M["armies"] - 1.15, 0.65)
     # 5 the armies march in
     a = M["armies"]
     for k in range(5): place(fx, steps(a + 0.04 * k, M["battle"] - 0.05, 0.2355, 0.15, (-0.8 + 0.4 * k, 0.8 - 0.4 * k)), 0)
-    add(fire(M["battle"] - a, 5), a, 0.18); place(fx, snare(17.55, 18.38, 0.059, 0.10), 0)
-    for i, t in enumerate(ARMIES): add(swish(0.55, 200, 4200, 0.9, ((-0.8, 0), (0.0, 0.0), (0.8, 0))[i]), t - 0.5, 0.75); add(sound(("boom-1", "boom-2", "boom-1")[i]), t - 0.02, 0.75); add(burst(1.0, 300, 6000, 4.5), t, 0.30)
+    add(fire(M["battle"] - a, 5), a, 0.18); place(fx, snare(17.42, 18.02, 0.059, 0.09), 0)
+    for i, t in enumerate(ARMIES): add(swish(0.62, 160, 1900, 0.62, ((-0.8, 0), (0.0, 0.0), (0.8, 0))[i]), (15.52, 16.40, 17.44)[i], 0.55); add(sound(("boom-1", "boom-2", "boom-1")[i]), t - 0.02, 0.75); add(burst(1.0, 300, 6000, 4.5), t, 0.30)
     # 6 the charge
-    b, e = M["battle"], M["world"]; add(crowd(e - b + 0.05, 1), b - 0.05, 1.25); add(sound("boom-2"), b - 0.02, 0.9); add(bed("deep-rumble", e - b, 1.0, 0.1, 0.1), b, 0.85)
+    b, e = M["battle"], M["world"]; add(crowd(e - b + 0.05, 1), b - 0.05, 1.05); add(sound("boom-2"), b - 0.02, 0.9); add(bed("deep-rumble", e - b, 1.0, 0.1, 0.1), b, 0.85)
     for k in range(9): place(fx, steps(b + 0.021 * k, e - 0.22, 0.17, 0.17, (-0.9 + 0.22 * k, 0.9 - 0.22 * k)), 0)
     for _ in range(70): t = b + (e - b - 0.3) * rng.random(); add(np.stack([ting(0.35, rng.uniform(1700, 4200))] * 2, 1) * 0.4, t, 0.05 + 0.05 * rng.random(), rng.uniform(-0.9, 0.9))
-    add(swish(1.3, 200, 6500, 0.97), e - 1.45, 1.0)
+    add(swish(1.3, 140, 1500, 0.95), e - 1.45, 1.0)
     # 7 the world: one deep note after the noise, then lines of light
     x = secs(2.4); add(np.sin(2 * np.pi * (88 * np.exp(-x * 2.2) + 29) * x) * np.exp(-x * 1.5), e - 0.02, 0.95)
     for i in range(26): t = e + 0.3 + 2.6 * rng.random(); add(swish(0.95, 420, 4200, 0.88, (rng.uniform(-0.95, 0.95), 0)), t, 0.20)
-    add(sound("rise"), M["up"] - 1.05, 0.6); add(swish(1.4, 180, 6200, 0.98), M["up"] - 1.52, 0.9)
+    add(lowpass(sound("rise"), 3000), M["up"] - 1.05, 0.55); add(swish(1.4, 130, 1500, 0.95), M["up"] - 1.52, 0.9)
     # 8-9 morning, a valley, a boy
-    y = M["up"]; add(bed("wind", M["dig"] - y, 1.0, 0.8, 1.0), y + 0.1, 0.30); add(sound("flight-1"), y + 0.85, 0.5); birds = buf()
+    y = M["up"]; add(bed("wind", M["dig"] - y - 0.9, 1.0, 1.0, 1.0), y + 0.85, 0.28); add(sound("flight-1"), y + 0.85, 0.5); birds = buf()
     for _ in range(26):
         t = y + 0.6 + (M["dig"] - y - 1.2) * rng.random(); f = rng.uniform(2600, 4300); d = rng.uniform(0.05, 0.11)
         for k in range(rng.integers(2, 6)): q = secs(d); place(birds, np.sin(2 * np.pi * np.cumsum(f * (1 + 0.16 * np.sin(np.pi * q / d) * (-1) ** k)) / SR) * np.sin(np.pi * q / d) ** 2, t + k * d * 1.35, 0.022, rng.uniform(-0.9, 0.9))
@@ -281,7 +281,7 @@ def effects():
     for i, t in enumerate(SAYS): add(burst(1.4, 2600, 12000, 2.4, 0.01), t, 0.10 + 0.05 * i); add(sound("bloom-major"), t - 0.02, 0.14 + 0.08 * i)
     add(sound("finale-hit"), SAYS[2] - 0.02, 0.55)
     # 14 up and away
-    add(swish(1.5, 180, 5200, 0.96), LEAVE - 1.45, 0.75); add(sound("boom-1"), LEAVE - 0.02, 0.85); add(burst(2.4, 2400, 12000, 1.8), LEAVE, 0.18); add(swish(4.2, 3600, 140, 0.10), LEAVE, 0.75); add(sound("flight-2"), LEAVE + 0.5, 0.40); add(swish(1.2, 180, 4200, 0.97), DUR - 1.2, 0.55); return fx
+    add(swish(1.5, 160, 2900, 0.94), LEAVE - 1.45, 0.75); add(sound("boom-1"), LEAVE - 0.02, 0.85); add(burst(2.4, 2000, 7000, 1.8), LEAVE, 0.12); add(swish(4.2, 3600, 140, 0.10), LEAVE, 0.75); add(sound("flight-2"), LEAVE + 0.5, 0.40); return 0.62 * fx + 0.38 * lowpass(fx, 4200)      # the top rounded off
 
 
 def follow(x, seconds):
@@ -302,7 +302,7 @@ def main():
     voice, _ = sf.read(ROOT / "public" / "audio" / "voice.wav"); score, fx = music()[:N], effects()[:N]; score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 1.42
     score *= SCORE_LEVEL; fx *= 0.60; hush = 1 - 0.93 * np.maximum(window(M["world"] - 0.19, M["world"] - 0.04, 0.03, 0.02), window(M["up"] - 0.15, M["up"] + 0.12, 0.05, 0.2))[:N, None]; score *= hush; fx *= hush        # two held breaths
     both = make_room(voice, score + fx); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
-    mix = np.tanh(sum(parts.values()) * 0.92); t = np.arange(N) / SR; mix *= np.clip((DUR - t) / 0.03, 0, 1)[:, None] * np.clip(t / 0.004, 0, 1)[:, None]      # cut on the beat, so the film can start again
+    mix = np.tanh(sum(parts.values()) * 0.92); t = np.arange(N) / SR; mix *= (0.5 + 0.5 * np.cos(np.pi * np.clip((t - (DUR - 1.35)) / 1.28, 0, 1)))[:, None] * np.clip(t / 0.004, 0, 1)[:, None]      # the last chord fades, and the film can start again
     mix *= MIX_LEVEL; assert np.abs(mix).max() < 0.95, np.abs(mix).max(); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:
         for k, v in parts.items(): sf.write(ROOT / "out" / f"{k}.wav", v, SR, subtype="FLOAT")

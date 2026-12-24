@@ -16,7 +16,7 @@ type HookSpec = { from: number; to: number; top?: number; lines: Line[]; sub?: s
 const HOOKS: HookSpec[] = [
   { from: -1, to: M.hill - 0.12, lines: [{ text: "ARMAGEDDON", gold: true, size: 122 }, { text: "IS A REAL PLACE", size: 102 }] },
   { from: M.hill + 0.1, to: M.count - 0.1, lines: [{ text: "THIS ISN'T", size: 134 }, { text: "A HILL", gold: true, size: 206 }] },
-  { from: M.why + 0.1, to: M.sides - 0.15, lines: [{ text: "WHY HERE?", gold: true, size: 150 }] },
+  { from: M.why + 0.1, to: M.sides - 0.15, top: 164, lines: [{ text: "WHY HERE?", gold: true, size: 150 }] },
   { from: 12.42, to: M.armies - 0.12, lines: [{ text: "ONE ROAD", size: 158 }, { text: "FOR EVERY ARMY", gold: true, size: 102, at: 12.95 }] },
   { from: 16.12, to: 16.92, lines: [{ text: "PHARAOH", gold: true, size: 172 }], sub: "about 1457 BC" },
   { from: 16.98, to: 17.96, lines: [{ text: "CRUSADERS", size: 142 }], sub: "AD 1183" },
@@ -90,7 +90,7 @@ type TagSpec = { from: number; to: number; top?: number; text: string; sub?: str
 /** Small facts. Each has the top of the picture to itself. */
 const TAGS: TagSpec[] = [
   { from: 24.45, to: M.up - 0.2, text: "Revelation 16:16", gold: true },
-  { from: M.brow + 0.55, to: M.prince - 0.12, text: "The real view", sub: "from the ridge above Nazareth", gold: true },
+  { from: M.brow + 0.55, to: M.prince - 0.12, top: 216, text: "The real view", sub: "from the ridge above Nazareth", gold: true },
 ];
 const Tag: React.FC = () => {
   const t = useTime();
