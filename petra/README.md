@@ -8,7 +8,7 @@ Everything on screen is made by code. The pictures come from a small ray-tracing
 (`lens/`); the titles and captions are React + Remotion (`src/`); the score is played by our own scripts (`audio/`).
 No video clips, no AI pictures.
 
-**Status:** 1080×1920 preview. The 4K render waits for approval.
+**Status:** 1080×1920 preview delivered. The 4K render waits for approval; it takes about four and a half hours on four cores.
 
 ## Storyboard: a hook at least every five seconds
 
@@ -31,7 +31,7 @@ No video clips, no AI pictures.
 | 43.0–49.9 s | The basket: from above, against the moon, from below | **The escape**, "Acts 9:25", **That man was Paul** |
 | 49.9–54.4 s | Thirteen letters leave for the west | the count to **13** of 27 books |
 | 54.4–60.6 s | Back away from the empty monument until the mountain shuts on it | "So who won?", **The man he couldn't catch** |
-| 60.6–64.4 s | Your own eyes: over the sill, and there it hangs, empty | **Would you get in?** |
+| 60.6–64.4 s | Your own eyes: out of the window, over the sill, and there it hangs, empty, with the watch passing underneath | **Would you get in?** |
 
 ## Facts and sources
 
