@@ -42,6 +42,7 @@ jobs:
             .github
             one-prayer
             eden
+            his-move
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)
@@ -175,6 +176,7 @@ jobs:
         run: |
           lscpu | grep "Model name"
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends $TOOLS > /dev/null
+          if [ -f scripts/tools.sh ]; then export OIDN=$(bash scripts/tools.sh); fi      # a film that needs the denoiser
           bash lens/build.sh & npm ci --no-audit --no-fund --loglevel=error; npx remotion browser ensure > /dev/null; wait
       - name: Draw, add the words, make the video
         working-directory: ${{ needs.plan.outputs.film }}

@@ -1,0 +1,205 @@
+{
+  "fps": 30,
+  "duration": 66.0,
+  "marks": {
+    "dice": 0,
+    "pip": 3.2,
+    "book": 3.86,
+    "zero": 6.9,
+    "map": 7.95,
+    "empire": 9.45,
+    "india": 11.75,
+    "order": 13.9,
+    "jews": 16.1,
+    "else": 18.3,
+    "one": 20.4,
+    "hall": 25.0,
+    "die": 26.95,
+    "walk": 27.6,
+    "yod": 29.2,
+    "two": 29.8,
+    "he": 31.6,
+    "three": 33.0,
+    "page": 33.2,
+    "jew": 37.7,
+    "vav": 38.2,
+    "four": 39.0,
+    "he2": 42.3,
+    "trap": 43.9,
+    "mate": 46.2,
+    "above": 48.2,
+    "grid": 50.3,
+    "name": 55.66,
+    "never": 57.9,
+    "dive": 59.5,
+    "last": 62.3,
+    "end": 66.0
+  },
+  "voice": [
+    [
+      "A",
+      0.08,
+      "~He rolled dice to | choose the *day | ~a whole nation would die."
+    ],
+    [
+      "B",
+      4.1,
+      "~This is in the Bible,"
+    ],
+    [
+      "B",
+      5.32,
+      "in a book that | *never *mentions *God,"
+    ],
+    [
+      "B",
+      6.98,
+      "~not once."
+    ],
+    [
+      "C",
+      8.12,
+      "The *board: *Persia."
+    ],
+    [
+      "P",
+      9.42,
+      "~127 provinces,"
+    ],
+    [
+      "P",
+      11.4,
+      "~from India | ~all the way to Ethiopia."
+    ],
+    [
+      "D",
+      13.98,
+      "*His *order goes out to *all of them."
+    ],
+    [
+      "D",
+      15.42,
+      "~One day,"
+    ],
+    [
+      "D",
+      16.08,
+      "~every Jew."
+    ],
+    [
+      "E",
+      18.82,
+      "~But someone else is playing."
+    ],
+    [
+      "F",
+      20.82,
+      "~Move one."
+    ],
+    [
+      "F",
+      21.58,
+      "An *orphan girl | becomes *queen."
+    ],
+    [
+      "F",
+      23.2,
+      "~Nobody knows | that she is *Jewish."
+    ],
+    [
+      "G",
+      25.22,
+      "Walk into the king | ~uninvited | ~and you die,"
+    ],
+    [
+      "G",
+      27.7,
+      "~she walks in."
+    ],
+    [
+      "H",
+      30.22,
+      "~Move two."
+    ],
+    [
+      "H",
+      30.98,
+      "That same *night, | the king *can't *sleep."
+    ],
+    [
+      "I",
+      33.42,
+      "~Move three."
+    ],
+    [
+      "I",
+      34.25,
+      "He asks for a *book,"
+    ],
+    [
+      "I",
+      35.36,
+      "and it opens | on the man who once | *saved *his *life,"
+    ],
+    [
+      "I",
+      37.71,
+      "~a Jew."
+    ],
+    [
+      "J",
+      39.42,
+      "~Move four."
+    ],
+    [
+      "J",
+      40.19,
+      "Who walks in, at that *very *moment?"
+    ],
+    [
+      "J",
+      41.95,
+      "~The man with the dice."
+    ],
+    [
+      "K",
+      43.92,
+      "One day later, | he *falls into *his *own *trap."
+    ],
+    [
+      "K",
+      46.24,
+      "~Checkmate."
+    ],
+    [
+      "L",
+      48.62,
+      "~Four moves, | and *nobody *saw *the *player,"
+    ],
+    [
+      "L",
+      50.66,
+      "~now look from above."
+    ],
+    [
+      "M",
+      52.52,
+      "*Four *words | the queen said, | in *Hebrew."
+    ],
+    [
+      "M",
+      54.96,
+      "The *first *letters | ~spell the name of God."
+    ],
+    [
+      "N",
+      57.96,
+      "~Never mentioned, | ~never missing."
+    ],
+    [
+      "O",
+      60.52,
+      "When *God seems *silent, | it may be *His *move."
+    ]
+  ]
+}

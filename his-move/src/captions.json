@@ -1,0 +1,637 @@
+[
+ {
+  "from": 1.22,
+  "to": 1.86,
+  "words": [
+   {
+    "text": "choose",
+    "gold": false,
+    "at": 1.22
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 1.48
+   },
+   {
+    "text": "day",
+    "gold": true,
+    "at": 1.62
+   }
+  ]
+ },
+ {
+  "from": 5.44,
+  "to": 5.92,
+  "words": [
+   {
+    "text": "in",
+    "gold": false,
+    "at": 5.44
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 5.53
+   },
+   {
+    "text": "book",
+    "gold": false,
+    "at": 5.63
+   },
+   {
+    "text": "that",
+    "gold": false,
+    "at": 5.77
+   }
+  ]
+ },
+ {
+  "from": 5.97,
+  "to": 7.278,
+  "words": [
+   {
+    "text": "never",
+    "gold": true,
+    "at": 5.97
+   },
+   {
+    "text": "mentions",
+    "gold": true,
+    "at": 6.21
+   },
+   {
+    "text": "God,",
+    "gold": true,
+    "at": 6.51
+   }
+  ]
+ },
+ {
+  "from": 8.24,
+  "to": 9.71,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 8.24
+   },
+   {
+    "text": "board:",
+    "gold": true,
+    "at": 8.31
+   },
+   {
+    "text": "Persia.",
+    "gold": true,
+    "at": 8.81
+   }
+  ]
+ },
+ {
+  "from": 13.98,
+  "to": 15.684,
+  "words": [
+   {
+    "text": "His",
+    "gold": true,
+    "at": 13.98
+   },
+   {
+    "text": "order",
+    "gold": true,
+    "at": 14.12
+   },
+   {
+    "text": "goes",
+    "gold": false,
+    "at": 14.3
+   },
+   {
+    "text": "out",
+    "gold": false,
+    "at": 14.48
+   },
+   {
+    "text": "to",
+    "gold": false,
+    "at": 14.64
+   },
+   {
+    "text": "all",
+    "gold": true,
+    "at": 14.76
+   },
+   {
+    "text": "of",
+    "gold": false,
+    "at": 14.88
+   },
+   {
+    "text": "them.",
+    "gold": false,
+    "at": 15.0
+   }
+  ]
+ },
+ {
+  "from": 21.7,
+  "to": 22.26,
+  "words": [
+   {
+    "text": "An",
+    "gold": false,
+    "at": 21.7
+   },
+   {
+    "text": "orphan",
+    "gold": true,
+    "at": 21.81
+   },
+   {
+    "text": "girl",
+    "gold": false,
+    "at": 22.03
+   }
+  ]
+ },
+ {
+  "from": 22.31,
+  "to": 23.443,
+  "words": [
+   {
+    "text": "becomes",
+    "gold": false,
+    "at": 22.31
+   },
+   {
+    "text": "queen.",
+    "gold": true,
+    "at": 22.59
+   }
+  ]
+ },
+ {
+  "from": 23.827,
+  "to": 24.97,
+  "words": [
+   {
+    "text": "that",
+    "gold": false,
+    "at": 23.827
+   },
+   {
+    "text": "she",
+    "gold": false,
+    "at": 24.027
+   },
+   {
+    "text": "is",
+    "gold": false,
+    "at": 24.147
+   },
+   {
+    "text": "Jewish.",
+    "gold": true,
+    "at": 24.307
+   }
+  ]
+ },
+ {
+  "from": 25.315,
+  "to": 26.18,
+  "words": [
+   {
+    "text": "Walk",
+    "gold": false,
+    "at": 25.315
+   },
+   {
+    "text": "into",
+    "gold": false,
+    "at": 25.5
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 25.74
+   },
+   {
+    "text": "king",
+    "gold": false,
+    "at": 25.86
+   }
+  ]
+ },
+ {
+  "from": 31.08,
+  "to": 31.79,
+  "words": [
+   {
+    "text": "That",
+    "gold": false,
+    "at": 31.08
+   },
+   {
+    "text": "same",
+    "gold": false,
+    "at": 31.235
+   },
+   {
+    "text": "night,",
+    "gold": true,
+    "at": 31.415
+   }
+  ]
+ },
+ {
+  "from": 31.84,
+  "to": 32.97,
+  "words": [
+   {
+    "text": "the",
+    "gold": false,
+    "at": 31.84
+   },
+   {
+    "text": "king",
+    "gold": false,
+    "at": 31.935
+   },
+   {
+    "text": "can't",
+    "gold": true,
+    "at": 32.095
+   },
+   {
+    "text": "sleep.",
+    "gold": true,
+    "at": 32.435
+   }
+  ]
+ },
+ {
+  "from": 34.325,
+  "to": 35.43,
+  "words": [
+   {
+    "text": "He",
+    "gold": false,
+    "at": 34.325
+   },
+   {
+    "text": "asks",
+    "gold": false,
+    "at": 34.395
+   },
+   {
+    "text": "for",
+    "gold": false,
+    "at": 34.595
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 34.875
+   },
+   {
+    "text": "book,",
+    "gold": true,
+    "at": 34.975
+   }
+  ]
+ },
+ {
+  "from": 35.48,
+  "to": 35.84,
+  "words": [
+   {
+    "text": "and",
+    "gold": false,
+    "at": 35.48
+   },
+   {
+    "text": "it",
+    "gold": false,
+    "at": 35.59
+   },
+   {
+    "text": "opens",
+    "gold": false,
+    "at": 35.67
+   }
+  ]
+ },
+ {
+  "from": 35.89,
+  "to": 36.68,
+  "words": [
+   {
+    "text": "on",
+    "gold": false,
+    "at": 35.89
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 36.09
+   },
+   {
+    "text": "man",
+    "gold": false,
+    "at": 36.17
+   },
+   {
+    "text": "who",
+    "gold": false,
+    "at": 36.37
+   },
+   {
+    "text": "once",
+    "gold": false,
+    "at": 36.57
+   }
+  ]
+ },
+ {
+  "from": 36.73,
+  "to": 38.005,
+  "words": [
+   {
+    "text": "saved",
+    "gold": true,
+    "at": 36.73
+   },
+   {
+    "text": "his",
+    "gold": true,
+    "at": 37.05
+   },
+   {
+    "text": "life,",
+    "gold": true,
+    "at": 37.23
+   }
+  ]
+ },
+ {
+  "from": 40.19,
+  "to": 42.242,
+  "words": [
+   {
+    "text": "Who",
+    "gold": false,
+    "at": 40.19
+   },
+   {
+    "text": "walks",
+    "gold": false,
+    "at": 40.285
+   },
+   {
+    "text": "in,",
+    "gold": false,
+    "at": 40.505
+   },
+   {
+    "text": "at",
+    "gold": false,
+    "at": 40.745
+   },
+   {
+    "text": "that",
+    "gold": false,
+    "at": 40.945
+   },
+   {
+    "text": "very",
+    "gold": true,
+    "at": 41.105
+   },
+   {
+    "text": "moment?",
+    "gold": true,
+    "at": 41.285
+   }
+  ]
+ },
+ {
+  "from": 44.0,
+  "to": 44.71,
+  "words": [
+   {
+    "text": "One",
+    "gold": false,
+    "at": 44.0
+   },
+   {
+    "text": "day",
+    "gold": false,
+    "at": 44.18
+   },
+   {
+    "text": "later,",
+    "gold": false,
+    "at": 44.36
+   }
+  ]
+ },
+ {
+  "from": 44.76,
+  "to": 46.17,
+  "words": [
+   {
+    "text": "he",
+    "gold": false,
+    "at": 44.76
+   },
+   {
+    "text": "falls",
+    "gold": true,
+    "at": 44.86
+   },
+   {
+    "text": "into",
+    "gold": false,
+    "at": 45.04
+   },
+   {
+    "text": "his",
+    "gold": true,
+    "at": 45.3
+   },
+   {
+    "text": "own",
+    "gold": true,
+    "at": 45.46
+   },
+   {
+    "text": "trap.",
+    "gold": true,
+    "at": 45.68
+   }
+  ]
+ },
+ {
+  "from": 49.475,
+  "to": 50.87,
+  "words": [
+   {
+    "text": "and",
+    "gold": false,
+    "at": 49.475
+   },
+   {
+    "text": "nobody",
+    "gold": true,
+    "at": 49.58
+   },
+   {
+    "text": "saw",
+    "gold": true,
+    "at": 49.78
+   },
+   {
+    "text": "the",
+    "gold": true,
+    "at": 50.02
+   },
+   {
+    "text": "player,",
+    "gold": true,
+    "at": 50.16
+   }
+  ]
+ },
+ {
+  "from": 52.6,
+  "to": 53.27,
+  "words": [
+   {
+    "text": "Four",
+    "gold": true,
+    "at": 52.6
+   },
+   {
+    "text": "words",
+    "gold": true,
+    "at": 52.82
+   }
+  ]
+ },
+ {
+  "from": 53.32,
+  "to": 54.045,
+  "words": [
+   {
+    "text": "the",
+    "gold": false,
+    "at": 53.32
+   },
+   {
+    "text": "queen",
+    "gold": false,
+    "at": 53.36
+   },
+   {
+    "text": "said,",
+    "gold": false,
+    "at": 53.52
+   }
+  ]
+ },
+ {
+  "from": 54.095,
+  "to": 55.03,
+  "words": [
+   {
+    "text": "in",
+    "gold": false,
+    "at": 54.095
+   },
+   {
+    "text": "Hebrew.",
+    "gold": true,
+    "at": 54.26
+   }
+  ]
+ },
+ {
+  "from": 55.08,
+  "to": 55.835,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 55.08
+   },
+   {
+    "text": "first",
+    "gold": true,
+    "at": 55.175
+   },
+   {
+    "text": "letters",
+    "gold": true,
+    "at": 55.375
+   }
+  ]
+ },
+ {
+  "from": 60.59,
+  "to": 62.17,
+  "words": [
+   {
+    "text": "When",
+    "gold": false,
+    "at": 60.59
+   },
+   {
+    "text": "God",
+    "gold": true,
+    "at": 60.75
+   },
+   {
+    "text": "seems",
+    "gold": false,
+    "at": 61.12
+   },
+   {
+    "text": "silent,",
+    "gold": true,
+    "at": 61.4
+   }
+  ]
+ },
+ {
+  "from": 62.22,
+  "to": 63.78,
+  "words": [
+   {
+    "text": "it",
+    "gold": false,
+    "at": 62.22
+   },
+   {
+    "text": "may",
+    "gold": false,
+    "at": 62.22
+   },
+   {
+    "text": "be",
+    "gold": false,
+    "at": 62.5
+   },
+   {
+    "text": "His",
+    "gold": true,
+    "at": 62.72
+   },
+   {
+    "text": "move.",
+    "gold": true,
+    "at": 62.86
+   }
+  ]
+ }
+]
