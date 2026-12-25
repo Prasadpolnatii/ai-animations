@@ -6,6 +6,7 @@ name: Render a film
 # To start: change .github/render.json (film, width 1080 or 2160, how many pieces) and push. The film is then under
 # "Artifacts" at the bottom of the run's page for one day.
 # To redraw only some pieces after a change, name them: "only": ["03", "17"]. They are then joined by hand (scripts/join.sh).
+# When the last pieces of a run sit on slow computers, let the free ones draw parts of them as well: "list": [{"n": "57a", "from": 1888, "to": 1902}, ...].
 on:
   push:
     branches: ["claude/awesome-brahmagupta-vdnzt3"]
@@ -48,6 +49,7 @@ jobs:
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)
           only=$(jq -c '.only // []' .github/render.json); pieces=$(python3 "$film/scripts/split.py" "$(jq -r .pieces .github/render.json)" | jq -c --argjson only "$only" 'if ($only | length) > 0 then map(select(.n as $n | $only | index($n) != null)) else . end')
+          list=$(jq -c '.list // []' .github/render.json); if [ "$list" != "[]" ]; then pieces=$list only=list; fi
           { echo "film=$film"; echo "width=$width"; echo "pieces=$pieces"; echo "whole=$([ "$only" = "[]" ] && echo yes || echo no)"; } | tee -a "$GITHUB_OUTPUT"
       - id: keys
         run: |
