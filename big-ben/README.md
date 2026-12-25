@@ -4,7 +4,8 @@ A 9:16 Short (1080×1920, 30 fps, about 45 s) for @CalledtoServe. It opens on so
 knows, the chime of Big Ben, and reveals the prayer hidden in it. 3D in Blender (Cycles), titles and
 sound in Remotion.
 
-**Status:** all seven shots are built; `scripts/render_final.sh` makes the 1080×1920 film.
+**Status:** finished, also in 4K (2160×3840). The 4K version is drawn on GitHub's computers: change `.github/big-ben.json` and push
+(`.github/workflows/big-ben.yml`, `scripts/split.py`, `scripts/draw.sh`, `scripts/piece.sh`, `scripts/join.sh`).
 
 ## Storyboard and narration
 

@@ -379,6 +379,8 @@ def composed():
 def main():
     voice, _ = sf.read(ROOT / "public" / "audio" / "voice.wav"); pool = ProcessPoolExecutor(2); a, b = pool.submit(effects), pool.submit(composed if COMPOSED else music); fx, score = a.result()[:N], b.result()[:N]; pool.shutdown(); score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 1.42
     score *= SCORE_LEVEL; fx *= FX_LEVEL
+    # the quiet scenes come closer: the queen, the night, the king's book, the four words, and His move
+    lift = 1 + 0.95 * window(M["one"] + 0.2, M["hall"] + 0.1, 0.5, 0.4) + 0.45 * window(M["two"] + 0.2, M["three"], 0.4, 0.3) + 1.05 * window(M["page"] + 0.1, M["jew"] - 0.1, 0.5, 0.3) + 0.55 * window(M["vav"] + 0.2, M["four"], 0.4, 0.2) + 0.85 * window(M["grid"] + 2.2, M["name"] - 0.15, 0.5, 0.15) + 0.55 * window(M["last"] + 0.1, 63.9, 0.4, 0.2); score *= lift[:N, None]
     # held breaths: before the flood of light in the die, before the order, when the map is black, before checkmate, and when God seems silent
     hush = 1 - np.maximum.reduce([0.9 * window(M["book"] - 0.01, M["book"] + 0.10, 0.02, 0.25), 0.85 * window(7.42, M["map"] - 0.05, 0.12, 0.15), 0.6 * window(M["order"] - 0.06, M["order"] - 0.015, 0.03, 0.012), 0.88 * window(M["else"] + 0.12, M["else"] + 0.66, 0.55, 0.05), 0.7 * window(M["die"] + 0.62, M["die"] + 0.75, 0.05, 0.1), 0.7 * window(M["mate"] - 0.07, M["mate"] - 0.015, 0.03, 0.012), 0.6 * window(LETTERS[0] - 0.12, LETTERS[0] - 0.02, 0.10, 0.02)])[:N, None]; score *= hush
     fx *= 1 - 0.85 * window(M["else"] + 0.12, M["else"] + 0.62, 0.4, 0.04)[:N, None]; score *= 1 - 0.80 * window(M["dive"] + 1.08, M["last"] - 0.12, 0.06, 0.12)[:N, None]; fx *= 1 - 0.45 * window(M["dive"] + 1.15, M["last"] - 0.9, 0.2, 0.2)[:N, None]
