@@ -7,7 +7,7 @@ everything round. Seen from above, the four moves are four letters.
 In Esther 5:4 the queen says four words in a row, "let the king and Haman come today": יבוא המלך והמן היום. Their first letters are
 י ה ו ה, the name of God.
 
-**Status:** 1080p preview.
+**Status:** the 1080p preview is finished and passed every check. The 4K version follows once it is approved.
 
 ## The film
 
