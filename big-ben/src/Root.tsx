@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Film } from "./film/Film";
+import { Words } from "./film/Words";
 import { Pictures } from "./pictures/Pictures";
 import { FPS, HEIGHT, shot, TOTAL, WIDTH } from "./timeline";
 
@@ -11,6 +12,12 @@ export const Root: React.FC = () => (
     <Composition
       id="BigBen"
       component={Film}
+      durationInFrames={TOTAL}
+      {...size}
+    />
+    <Composition
+      id="Words"
+      component={Words}
       durationInFrames={TOTAL}
       {...size}
     />

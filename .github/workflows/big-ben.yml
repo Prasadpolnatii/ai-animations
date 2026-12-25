@@ -1,0 +1,146 @@
+name: Big Ben in 4K
+
+# Makes big-ben/ (Blender pictures, filmed and titled in Remotion) at 2160x3840 on GitHub's own computers. First they share
+# the Blender pictures: shot 1 frame by frame and the stills of the other shots. Then each makes one piece of the finished
+# film from them. The pieces are joined with the approved sound by big-ben/scripts/join.sh, on the computer that has it.
+#
+# To start: change .github/big-ben.json and push.
+#   "draw"   how many computers draw Blender pictures; 0 uses the pictures of the run in "pictures"
+#   "only"   draw just the pictures whose names start like this, e.g. "gears page_gold"; the rest comes from "pictures"
+#   "film"   how many pieces the film is cut into; 0 stops after the pictures
+on:
+  push:
+    branches: ["claude/awesome-brahmagupta-vdnzt3"]
+    paths: [".github/big-ben.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: big-ben
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: big-ben
+
+jobs:
+  plan:
+    name: Share the work
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      draw: ${{ steps.plan.outputs.draw }}
+      film: ${{ steps.plan.outputs.film }}
+      pictures: ${{ steps.plan.outputs.pictures }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            big-ben/scripts
+            big-ben/src
+      - id: plan
+        run: |
+          get() { jq -r ".$1 // \"$2\"" ../.github/big-ben.json; }
+          draw=$(get draw 0); film=$(get film 0)
+          { echo "draw=$([ "$draw" = 0 ] && echo '[]' || python3 scripts/split.py draw "$draw" $(get only ''))"
+            echo "film=$([ "$film" = 0 ] && echo '[]' || python3 scripts/split.py film "$film")"
+            echo "pictures=$(get pictures '')"; } | tee -a "$GITHUB_OUTPUT"
+
+  draw:
+    name: Pictures ${{ matrix.piece.n }}
+    needs: plan
+    if: needs.plan.outputs.draw != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        piece: ${{ fromJSON(needs.plan.outputs.draw) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: big-ben
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender
+        run: |
+          lscpu | grep "Model name"; free -g | sed -n 2p
+          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libgl1 libsm6 libice6 libxext6 libxfixes3 libxi6 libxrender1 libxkbcommon0 > /dev/null) &
+          pip install -q bpy==5.3.1 scipy pillow; wait
+          python -c "import bpy; print('Blender', bpy.app.version_string)"
+      - name: Draw
+        env:
+          JOBS: ${{ matrix.piece.jobs }}
+        run: |
+          IFS=';' read -ra jobs <<< "$JOBS"; printf '%s\n' "${jobs[@]}"
+          PYTHON=python bash scripts/draw.sh 2160 "${jobs[@]}"
+          du -sh out/2160/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shot1-${{ matrix.piece.n }}
+          path: big-ben/out/2160/shot1/*.png
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plates-${{ matrix.piece.n }}
+          path: big-ben/out/2160/plates/*
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: ignore
+
+  film:
+    name: Film ${{ matrix.piece.n }} (${{ matrix.piece.from }} to ${{ matrix.piece.to }})
+    needs: [plan, draw]
+    if: ${{ !cancelled() && needs.plan.outputs.film != '[]' && (needs.draw.result == 'success' || needs.draw.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        piece: ${{ fromJSON(needs.plan.outputs.film) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: big-ben
+      - name: Pictures of an earlier run
+        if: needs.plan.outputs.pictures != ''
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ needs.plan.outputs.pictures }}
+          github-token: ${{ github.token }}
+          pattern: ${{ matrix.piece.pictures }}-*
+          merge-multiple: true
+          path: big-ben/out/2160/${{ matrix.piece.pictures }}
+      - name: Pictures of this run
+        if: needs.draw.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ matrix.piece.pictures }}-*
+          merge-multiple: true
+          path: big-ben/out/2160/${{ matrix.piece.pictures }}
+      - name: Tools
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null) &
+          npm ci --no-audit --no-fund --loglevel=error; npx remotion browser ensure > /dev/null; wait
+          ls out/2160/${{ matrix.piece.pictures }} | wc -l
+      - name: Film, grade, titles
+        env: { AT_ONCE: 4 }
+        run: |
+          time bash scripts/piece.sh 2160 ${{ matrix.piece.from }} ${{ matrix.piece.to }}
+          ls -la out/2160/film
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ matrix.piece.n }}
+          path: big-ben/out/2160/film/*.mp4
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error

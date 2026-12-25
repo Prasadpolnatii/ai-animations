@@ -1,14 +1,17 @@
 """The night sky behind shots 2 and 6: low cloud lit orange from the city, blue higher up.
 
-    python blender/sky.py     # -> public/plates/sky.jpg  (no Blender needed)
+    python blender/sky.py                      # -> public/plates/sky.jpg  (no Blender needed)
+    python blender/sky.py 2 out/2160/plates    # the same clouds at twice the size, for the 4K film
 """
 import pathlib
+import sys
 
 import numpy as np
 from PIL import Image
 from scipy.ndimage import zoom
 
-W, H = 1400, 2400
+SIZE = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+W, H = 1400 * SIZE, 2400 * SIZE
 rng = np.random.default_rng(37)
 
 
@@ -31,6 +34,6 @@ base = np.stack([0.030 + 0.034 * y, 0.048 + 0.040 * y, 0.100 + 0.044 * y], -1) *
 lit = np.stack([0.105 + 0.36 * y**2, 0.115 + 0.20 * y**2, 0.165 + 0.09 * y**2], -1)
 img = base * (1 - m[..., None]) + lit * m[..., None]
 img = np.clip(img + rng.normal(0, 0.004, img.shape), 0, 1)
-out = pathlib.Path(__file__).resolve().parent.parent / "public" / "plates"
+out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path(__file__).resolve().parent.parent / "public" / "plates"
 out.mkdir(parents=True, exist_ok=True)
-Image.fromarray((img * 255).astype(np.uint8)).save(out / "sky.jpg", quality=92)
+Image.fromarray((img * 255).astype(np.uint8)).save(out / "sky.jpg", quality=92 if SIZE == 1 else 96)
