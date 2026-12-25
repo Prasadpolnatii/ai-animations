@@ -9,6 +9,6 @@ cd "$(dirname "$0")/.."
 mkdir -p assets/map assets/letters cache/tiles
 python3 assets/textures.py assets/textures
 python3 assets/lettering.py assets/fonts assets/letters
-python3 assets/relics.py assets/letters
+python3 assets/relics.py assets/fonts assets/letters
 cp -n ../ends-of-the-earth/public/map/{earth-8k.jpg,earth-europe-mena.jpg,globe-rel.jpg,globe-wat.png,clouds.jpg} assets/map/
 python3 map/build_map.py cache/tiles assets/map
