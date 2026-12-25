@@ -1,8 +1,13 @@
 [
  {
-  "from": 1.22,
+  "from": 0.76,
   "to": 1.86,
   "words": [
+   {
+    "text": "to",
+    "gold": false,
+    "at": 0.76
+   },
    {
     "text": "choose",
     "gold": false,

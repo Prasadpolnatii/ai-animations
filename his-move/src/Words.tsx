@@ -100,8 +100,11 @@ const Hook: React.FC = () => {
   );
 };
 
-/** A caption leaves before a title arrives: never two texts at once. */
-const CARDS = captions.map((c) => ({ ...c, to: Math.min(c.to, ...HOOKS.filter((h) => h.from > c.from).map((h) => h.from - 0.04)) }));
+/** A caption leaves before a title arrives, and waits until one has gone: never two texts at once. */
+const CARDS = captions.map((c) => {
+  const from = Math.max(c.from, ...HOOKS.filter((h) => h.from < c.from && h.to > c.from).map((h) => h.to));
+  return { from, to: Math.min(c.to, ...HOOKS.filter((h) => h.from > c.from).map((h) => h.from - 0.04)), words: c.words.map((w) => ({ ...w, at: Math.max(w.at, from) })) };
+});
 
 /** The narration, a card at a time and a word at a time. Times come from audio/voice.py. */
 const Captions: React.FC = () => {

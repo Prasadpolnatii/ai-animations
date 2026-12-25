@@ -5,6 +5,7 @@ name: Render a film
 #
 # To start: change .github/render.json (film, width 1080 or 2160, how many pieces) and push. The film is then under
 # "Artifacts" at the bottom of the run's page for one day.
+# To redraw only some pieces after a change, name them: "only": ["03", "17"]. They are then joined by hand (scripts/join.sh).
 on:
   push:
     branches: ["claude/awesome-brahmagupta-vdnzt3"]
@@ -15,8 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: render
-  cancel-in-progress: true
+  group: render-${{ github.sha }}
 
 env:
   GLIBC_TUNABLES: glibc.malloc.hugetlb=1
@@ -31,6 +31,7 @@ jobs:
       film: ${{ steps.order.outputs.film }}
       width: ${{ steps.order.outputs.width }}
       pieces: ${{ steps.order.outputs.pieces }}
+      whole: ${{ steps.order.outputs.whole }}
       things: ${{ steps.keys.outputs.things }}
       sets: ${{ steps.keys.outputs.sets }}
       groups: ${{ steps.keys.outputs.groups }}
@@ -46,7 +47,8 @@ jobs:
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)
-          { echo "film=$film"; echo "width=$width"; echo "pieces=$(python3 "$film/scripts/split.py" "$(jq -r .pieces .github/render.json)")"; } | tee -a "$GITHUB_OUTPUT"
+          only=$(jq -c '.only // []' .github/render.json); pieces=$(python3 "$film/scripts/split.py" "$(jq -r .pieces .github/render.json)" | jq -c --argjson only "$only" 'if ($only | length) > 0 then map(select(.n as $n | $only | index($n) != null)) else . end')
+          { echo "film=$film"; echo "width=$width"; echo "pieces=$pieces"; echo "whole=$([ "$only" = "[]" ] && echo yes || echo no)"; } | tee -a "$GITHUB_OUTPUT"
       - id: keys
         run: |
           cd "${{ steps.order.outputs.film }}"
@@ -195,7 +197,7 @@ jobs:
   join:
     name: Join the pieces and add the sound
     needs: [plan, draw]
-    if: ${{ !cancelled() && needs.draw.result == 'success' }}
+    if: ${{ !cancelled() && needs.draw.result == 'success' && needs.plan.outputs.whole == 'yes' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
