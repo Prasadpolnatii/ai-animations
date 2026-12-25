@@ -1,0 +1,769 @@
+# Titles, descriptions and tags for all 4K videos
+
+@CalledtoServe · YouTube and Instagram · one section for each film in the Drive folder "4K Videos"
+
+- **1 to 6** are vertical: upload them as YouTube Shorts and as Instagram Reels.
+- **7 to 9** are horizontal: normal YouTube videos. For 8 and 9, use their short vertical trailers on Instagram.
+- **10** is the new film. Its 4K version comes after your OK of the preview.
+- When you upload, YouTube asks about **"AI use"** (under Attributes). The right answer is written with each film. YouTube wants a Yes for AI-made realistic scenes and for AI-made music. A Yes does not limit who sees the video.
+
+---
+
+## 1. Directions to Eden
+
+File: `Directions to Eden - 4K (2160x3840).mp4` · 1:08 · vertical
+
+### YouTube title
+
+The Bible Gives Directions to the Garden of Eden #shorts
+
+### Other titles
+
+- They Drained the Sea on a Map. Look What Was Under It #shorts
+- 4 Rivers Lead to Eden. One Was Found From Space #shorts
+- What Is Under This Sea? Genesis 2 Explained on a Map #shorts
+
+### YouTube description
+
+The Bible gives directions to the Garden of Eden: four rivers. Two are still on every map. One may be in Iran. And one was gone, until a scientist looked at Arabia from space.
+
+Put all four on one map, and they meet under the sea.
+
+📖 Genesis 2:8–14 · Genesis 3:24 · Revelation 21:25 · Revelation 22:1–2 · John 14:6
+
+What is known:
+• The Tigris and the Euphrates are still there
+• A dry river bed, in places about 5 km wide, runs from western Arabia to Kuwait, partly under the dunes. It was traced on satellite pictures
+• Mahd adh-Dhahab, the "Cradle of Gold", is a real ancient gold mine in Saudi Arabia
+• The floor of the Persian Gulf was land until about 8,000 years ago
+
+What is still debated: whether that dry river is the Pishon, whether the Karun is the Gihon, and whether Eden was here at all. No one can prove it.
+
+The garden, the gate and the sword are our own 3D pictures. The map is real satellite data; the old river courses are worked out from today's heights and depths.
+
+Genesis says the sword was there "to guard the way". Jesus said: "I am the way." Comment: THE WAY 🙏
+
+🛰 Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted (contains modified Copernicus Sentinel data 2016). Heights and depths: Terrain Tiles (SRTM, ETOPO1 and others). Globe: NASA Blue Marble. Rivers: Natural Earth. Bible text: World English Bible. Stone textures: Poly Haven (CC0).
+
+#bible #gardenofeden #genesis #biblehistory #shorts
+
+### YouTube tags
+
+garden of eden, where is the garden of eden, garden of eden location, four rivers of eden, pishon river, gihon river, tigris, euphrates, karun river, persian gulf, gulf oasis, cradle of gold, genesis 2, genesis 3, flaming sword, cherubim, tree of life, revelation 22, i am the way, john 14 6, bible map, bible mysteries, bible animation, biblical archaeology, christian shorts, bible shorts
+
+### AI use
+
+No. It is 3D animation, with our own music.
+
+### Pinned comment
+
+Which of the four rivers did you not know about? 👇
+
+### Instagram caption
+
+The Bible gives directions to the Garden of Eden. 🗺️
+
+Four rivers. Two are still on every map. One may be in Iran. And one was found from space, under the sand of Arabia. Put all four on one map, and they meet under the sea. (Genesis 2:10–14)
+
+Was it Eden? No one can prove it. But Genesis says a sword of fire was set "to guard the way". And Jesus said: "I am the way." (John 14:6)
+
+Comment THE WAY if you are coming. 🙏
+
+🛰 Map: Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted.
+
+#gardenofeden #bible #genesis #biblehistory #christianreels
+
+### Cover picture
+
+The first frame (the phone in the sand), or 0:50 (the sword of fire).
+
+---
+
+## 2. 185,000 vs One Prayer
+
+File: `185,000 vs One Prayer - 4K (2160x3840).mp4` · 1:14 · vertical
+
+### YouTube title
+
+185,000 Soldiers vs One Prayer | 2 Kings 19 #shorts
+
+### Other titles
+
+- He Took 46 Cities. Then He Met One Prayer. #shorts
+- One King. One Prayer. One Night. #shorts #bible
+- You Can Still Walk Through This Bible Tunnel #shorts
+
+### YouTube description
+
+They came from Nineveh. 46 cities had already fallen. Next: Jerusalem.
+
+King Hezekiah laid the enemy's letter before God, and he prayed. By morning, it was over.
+
+📖 2 Kings 18–20 · Isaiah 37 · 2 Chronicles 32:30 · John 9:1–7
+
+What you can still see today:
+• Hezekiah's Tunnel in Jerusalem: 533 metres through solid rock, and you can walk through it
+• The words of the men who dug it, found in 1880
+• The Assyrian siege ramp at Lachish
+• The enemy king's own record, in the British Museum: he says he took 46 cities and shut Hezekiah in "like a caged bird". He never says he took Jerusalem.
+• A clay impression of Hezekiah's own seal, dug up in 2009
+
+What historians still discuss: the Bible says the angel of the Lord struck the camp. The Assyrian record says Hezekiah paid tribute. Neither one says Jerusalem was taken.
+
+The city, the camps and the people are our own 3D pictures. The map is real satellite data.
+
+Surrounded tonight? Comment: ONE NIGHT 🙏
+
+🎵 "March of Kings", made with Flow Music
+🛰 Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted (contains modified Copernicus Sentinel data 2016). Heights: Terrain Tiles (SRTM and others). Globe: NASA Blue Marble. Stone textures: Poly Haven (CC0).
+
+#bible #hezekiah #jerusalem #prayer #shorts
+
+### YouTube tags
+
+hezekiah, 185000 soldiers, one prayer, 2 kings 19, sennacherib, assyrian army, siege of jerusalem, hezekiahs tunnel, siloam tunnel, pool of siloam, lachish, nineveh, angel of the lord, bible story, bible history, biblical archaeology, bible map, bible animation, old testament, john 9, power of prayer, christian shorts, bible shorts
+
+### AI use
+
+Yes, because of the AI-made music (Flow Music).
+
+### Pinned comment
+
+Which one would you visit first: the tunnel, the siege ramp, or the Pool of Siloam? 👇
+
+### Instagram caption
+
+185,000 soldiers. Against one prayer. 🙏
+
+46 cities had fallen, and Jerusalem was next. King Hezekiah took the enemy's letter, laid it before God, and prayed.
+
+One night later, it was over. (2 Kings 19:35)
+
+And the tunnel he cut to save the water? You can still walk through it today.
+
+Surrounded tonight? Comment ONE NIGHT. 👇
+
+🎵 March of Kings (Flow Music)
+🛰 Map: Sentinel-2 cloudless 2016 by EOX, CC BY 4.0, colours adapted
+
+#bible #hezekiah #jerusalem #prayer #biblehistory
+
+### Cover picture
+
+Any strong frame, with the words "185,000 vs ONE PRAYER".
+
+---
+
+## 3. Armageddon Is a Real Place
+
+File: `Armageddon Is a Real Place - 4K (2160x3840).mp4` · 0:58 · vertical
+
+### YouTube title
+
+Armageddon Is a Real Place. Look What a Prisoner Found There #shorts
+
+### Other titles
+
+- This Isn't a Hill. It's 20 Cities #shorts
+- You Can See Armageddon From the Hill Above Nazareth #shorts
+- Who Wins at Armageddon? The Answer Was on the Floor #shorts
+
+### YouTube description
+
+Armageddon is a real place. You can walk on it.
+
+Its name is Megiddo, in the north of Israel, and it isn't really a hill. It is about 20 cities, one on top of another. The road between the sea and the desert ran right past it, so the armies came: Pharaoh, the Crusaders, Napoleon. More than 30 battles.
+
+Now look up, at the ridge above the valley. That is Nazareth. The Prince of Peace grew up looking at Armageddon.
+
+And in 2005, a prisoner digging near the hill hit a floor: one of the oldest churches ever found. Written in its stones: God, Jesus Christ.
+
+📖 Revelation 16:16 · Isaiah 9:6 · Luke 4:29
+
+Good to know:
+• "Armageddon" stands once in the whole Bible. It is usually read as Har Megiddo, "the hill of Megiddo". Scholars still discuss it
+• More than 30 battles in about 4,000 years, at Megiddo and in the valley beside it (Eric H. Cline, The Battles of Armageddon)
+• The view is real: 15 km from the ridge above Nazareth to Megiddo, checked with measured heights. The boy sitting there is our picture
+• The floor was found in the yard of Megiddo prison. It is usually dated to about AD 230. Some scholars say later
+• The whole line reads: "The God-loving Akeptous has offered the table to God Jesus Christ as a memorial"
+
+The hill, the armies and the floor are our own 3D pictures. The map is real satellite data.
+
+So who wins at Armageddon? Say His name in the comments. 🙏
+
+🛰 Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted (contains modified Copernicus Sentinel data 2016). Heights: Terrain Tiles (SRTM and others). Globe: NASA Blue Marble. Stone textures: Poly Haven (CC0).
+
+#bible #armageddon #jesus #biblehistory #shorts
+
+### YouTube tags
+
+armageddon, where is armageddon, armageddon real place, megiddo, tel megiddo, har megiddo, battle of armageddon, revelation 16, book of revelation, end times, jezreel valley, nazareth, jesus hometown, prince of peace, megiddo mosaic, megiddo church, oldest church, thutmose, crusaders, napoleon, bible map, bible history, biblical archaeology, bible animation, christian shorts, bible shorts
+
+### AI use
+
+No. It is 3D animation, with our own music.
+
+### Pinned comment
+
+Who wins at Armageddon? Say His name 👇
+
+### Instagram caption
+
+Armageddon is a real place. 🌍
+
+It's called Megiddo, and it isn't really a hill. It's about 20 cities, one on top of another. Pharaoh, the Crusaders and Napoleon all fought in this valley. More than 30 battles.
+
+Now look up. That ridge is Nazareth. The Prince of Peace grew up looking at Armageddon.
+
+And in 2005, a prisoner digging here hit a floor: one of the oldest churches ever found. Written in its stones: God, Jesus Christ.
+
+So who wins at Armageddon? Say His name. 👇
+
+🛰 Map: Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted.
+
+#armageddon #bible #jesus #biblehistory #christianreels
+
+### Cover picture
+
+0:01 ("ARMAGEDDON IS A REAL PLACE" over the map), or 0:49 (the golden words in the floor).
+
+---
+
+## 4. The Man He Couldn't Catch (Petra)
+
+File: `The Man He Couldn't Catch (Petra) - 4K (2160x3840).mp4` · 1:04 · vertical
+
+### YouTube title
+
+They Found 12 Skeletons Under Petra. Its King Is in the Bible #shorts
+
+### Other titles
+
+- Every Gate Was Guarded. He Got Out in a Basket #shorts
+- The King of Petra Hunted One Man in the Bible #shorts
+- Nobody Built This. It Was Carved From the Top Down #shorts
+
+### YouTube description
+
+In 2024, twelve skeletons were found under Petra's Treasury, the building from Indiana Jones and the Last Crusade.
+
+So who was it carved for? Most likely a king: Aretas IV. And his name is in the Bible.
+
+Far to the north, in Damascus, his governor was hunting one man. Every gate was guarded, day and night. There was only one way out: a window, high in the wall, and a basket. That man was Paul.
+
+📖 2 Corinthians 11:32–33 · Acts 9:23–25
+
+Good to know:
+• The skeletons were in a tomb under the Treasury, dug out in August 2024. One held what looked like the Holy Grail from the film. It was the top of a broken jug
+• Nobody built the Treasury. It was carved out of the cliff, from the top down, and it is about 39 metres high
+• The way in is the Siq, a natural crack in the mountain, about 1.2 km long
+• Thirteen letters in the New Testament carry Paul's name
+
+What is still debated: nobody signed the Treasury. King Aretas IV is the most widely held answer, not a proven one. And scholars still discuss whether Paul wrote all thirteen letters himself.
+
+Petra, Damascus and the people are our own 3D pictures. The map is real satellite data.
+
+Would you get in the basket? Comment: BASKET 🙏
+
+🛰 Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted (contains modified Copernicus Sentinel data 2016). Heights: Terrain Tiles (SRTM and others). Globe: NASA Blue Marble. Stone textures: Poly Haven (CC0).
+
+#bible #petra #apostlepaul #biblehistory #shorts
+
+### YouTube tags
+
+petra, petra jordan, petra treasury, al khazneh, petra skeletons, petra tomb discovery, indiana jones, last crusade, holy grail, king aretas, aretas iv, nabataeans, siq, apostle paul, paul in a basket, saul of tarsus, damascus, acts 9, 2 corinthians 11, bible history, biblical archaeology, bible map, bible animation, christian shorts, bible shorts
+
+### AI use
+
+No. It is 3D animation, with our own music.
+
+### Pinned comment
+
+Every gate is guarded. One basket, one rope, in the dark. Would you get in? 👇
+
+### Instagram caption
+
+12 skeletons were found under this building. 💀
+
+It's the Treasury at Petra, where Indiana Jones found the Holy Grail. Nobody built it. It was carved from the top down, most likely for a king: Aretas. And his name is in the Bible.
+
+His governor in Damascus was hunting one man. Every gate was guarded. So his friends put him in a basket and let him down through a window in the wall. That man was Paul. (2 Corinthians 11:32–33)
+
+The king got all of this. The Bible remembers him for the man he couldn't catch.
+
+Would you get in the basket? 👇
+
+🛰 Map: Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted.
+
+#petra #bible #apostlepaul #biblehistory #christianreels
+
+### Cover picture
+
+0:01 ("12 SKELETONS UNDER THIS" in front of the Treasury), or 0:46 (the basket against the moon).
+
+---
+
+## 5. The Ends of the Earth
+
+File: `The Ends of the Earth - 4K (2160x3840).mp4` · 1:17 · vertical
+
+### YouTube title
+
+If You Dug a Hole Right Here, You'd Come Out Where Nobody Lives #shorts
+
+### Other titles
+
+- The Island at the Far End of the Earth From Jerusalem #shorts
+- 450 People, No Airport, and a No. 1 World Album #shorts
+- Dig Straight Through the Earth From This City #shorts
+
+### YouTube description
+
+If you dug a hole right here, straight through the centre of the Earth, where would you come out?
+
+In the middle of the ocean. No land. No people. The closest humans are 460 kilometres away, on an island called Rapa: about 450 people, no airport, a ship every couple of months. But in 1993, their choir had the number one world album in America.
+
+They call that kind of singing himene. It comes from the English word hymn. So who brought hymns out here? Go back to the other end of the hole. It's Jerusalem.
+
+📖 Acts 1:8: "Ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth." (KJV)
+
+Good to know:
+• The point exactly opposite Jerusalem is open ocean in the South Pacific. Rapa is the nearest island where people live, 464 km from it
+• "Rapa Iti" by the Tahitian Choir was No. 1 on Billboard's World Albums chart in February 1993
+• The mission ship Duff left England in August 1796 and reached Tahiti in March 1797
+• The teachers who stayed on Rapa in 1826 were not British. They were Tahitian
+• The hard part: contact with the outside world also brought epidemics. Rapa fell from about 2,000 people in 1826 to about 500 by 1829
+
+The singing in this video is our own, not the choir's recording. The real choir is worth hearing too.
+
+The map is real: satellite pictures, measured heights and the buildings of today's Jerusalem. The hole, sadly, is impossible.
+
+So where would your hole come out? Tell us 👇
+
+🛰 Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted (contains modified Copernicus Sentinel data 2016), and Copernicus Sentinel-2, 2021. Heights: Copernicus GLO-30 and Terrain Tiles. Buildings: © OpenStreetMap contributors, via OpenFreeMap. Coastlines: Natural Earth. Globe: NASA Blue Marble. Clouds: three-globe.
+
+#bible #jerusalem #geography #biblehistory #shorts
+
+### YouTube tags
+
+dig a hole through the earth, other side of the world, antipodes, antipode of jerusalem, jerusalem, mount of olives, acts 1 8, ends of the earth, uttermost part of the earth, great commission, rapa iti, rapa island, french polynesia, tahitian choir, himene, hymns, tahiti, duff ship, london missionary society, christian history, geography facts, bible map, bible facts, bible animation, christian shorts, bible shorts
+
+### AI use
+
+No. It is 3D animation, with our own music.
+
+### Pinned comment
+
+Where would your hole come out? Tell us your city 👇
+
+### Instagram caption
+
+If you dug a hole right here, where would you come out? 🌍
+
+In the middle of the ocean. The closest humans are 460 km away, on an island called Rapa: 450 people, no airport, a ship every couple of months. And in 1993, their choir had the number one world album in America.
+
+They call that singing himene. It comes from the word hymn. So who brought hymns out here?
+
+The other end of the hole is Jerusalem. That's where Jesus said: "unto the uttermost part of the earth." (Acts 1:8)
+
+They're still singing there. 🎶
+
+Where would your hole come out? 👇
+
+🛰 Map: Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted. Buildings: © OpenStreetMap contributors.
+
+#bible #jerusalem #geography #biblehistory #christianreels
+
+### Cover picture
+
+0:02 ("IF YOU DUG A HOLE RIGHT HERE"), or 0:18 (the island with "RAPA").
+
+---
+
+## 6. Big Ben: This Sound Has Hidden Words
+
+File: `Big Ben - This Sound Has Hidden Words - 4K (2160x3840).mp4` · 0:45 · vertical
+
+### YouTube title
+
+Big Ben's Chime Has Hidden Words 🔔 #shorts
+
+### Other titles
+
+- The Prayer Hidden in Big Ben's Chime #shorts
+- What Big Ben Really Says Every Hour #shorts
+- You Know This Sound. Do You Know the Prayer in It? #shorts
+
+### YouTube description
+
+You've heard it in films, on doorbells, maybe even at your school. But Big Ben's chime has words, and they are a prayer:
+
+All through this hour
+Lord, be my guide
+That by Thy power
+No foot shall slide
+
+The words are on a plaque inside the tower in London, in the clock room. They echo Psalm 37: "None of his steps shall slide."
+
+📖 Psalm 37:31 (KJV)
+
+Good to know:
+• The tune is older than Big Ben. It was written in 1793 for a church clock in Cambridge.
+• "Big Ben" is the big bell that strikes the hour. Four smaller bells ring the tune.
+• "No foot shall slide" is a line of the chime, not a Bible verse. Psalm 37:31 is the verse it echoes.
+
+The tower, the bells and the Bible page are our own 3D pictures. The words on the plaque are the real ones; its look is ours.
+
+Next time you hear it… sing it. 🎶
+
+#bigben #london #bible #psalms #shorts
+
+### YouTube tags
+
+big ben, big ben chimes, big ben sound, big ben song lyrics, big ben hidden words, big ben prayer, westminster chimes, westminster quarters, westminster chimes lyrics, elizabeth tower, london, clock tower, school bell, psalm 37, psalm 37 31, all through this hour, lord be my guide, no foot shall slide, hidden prayer, bible facts, christian history, christian shorts, bible shorts
+
+### AI use
+
+No. It is 3D animation, with our own music.
+
+### Pinned comment
+
+Where have you heard this chime: at school, on a doorbell or in a film? 👇
+
+### Instagram caption
+
+This sound has hidden words. 🔔
+
+You've heard Big Ben's chime in films, on doorbells, maybe even at your school. On a wall inside the tower, a plaque has the words:
+
+All through this hour
+Lord, be my guide
+That by Thy power
+No foot shall slide
+
+It's a prayer, and it echoes Psalm 37: "None of his steps shall slide." (Psalm 37:31)
+
+Save this, and next time you hear it… sing it. 🎶
+Send it to someone who needs this prayer today. 🙏
+
+#bigben #london #bible #psalms #christianreels
+
+### Cover picture
+
+0:03, the whole clock face with "THIS SOUND HAS HIDDEN WORDS".
+
+---
+
+## 7. EVERGREEN
+
+File: `EVERGREEN_final_4K.mp4` · 2:58 · horizontal
+
+### YouTube title
+
+A Whole Village Grew on This Christmas Tree 🎄 EVERGREEN | 4K Animated Short Film
+
+### Other titles
+
+- One Small Light Wakes the World | EVERGREEN, a Christmas Short Film (4K)
+- This Christmas Film Is Made of Code | EVERGREEN (4K)
+- The Village on the Christmas Tree | 4K Animated Short Film
+
+### YouTube description
+
+Far above the clouds stands one giant tree, and a whole village has grown on it. Every winter its star goes dark, and the village goes dark with it.
+
+Once a year a small red train, the Ember Express, crosses the clouds with a single glowing ember. One small light wakes the world. 🎄
+
+Every picture in this film is made of code. No game engine, no stock footage, no AI video. Every house, lamp, villager and cloud comes from about 1,400 lines of C++, and every one of the 4,272 pictures is path traced: the computer follows the light, the way it moves in the real world.
+
+⏱ Chapters
+0:00 The dark
+0:42 The climb
+1:35 The cold
+2:02 The star
+2:20 The world answers
+
+"The light shines in the darkness, and the darkness hasn't overcome it." John 1:5 (WEB)
+
+Best in 4K, with the sound on.
+
+Which moment did you like most? 👇
+🔔 Subscribe to @CalledtoServe for more.
+
+🎵 "Winter Journey", made with Google Flow Music. Sound effects: ElevenLabs.
+🛠 Embree (ray tracing), Open Image Denoise, ffmpeg.
+
+#christmas #animation #shortfilm
+
+### YouTube tags
+
+christmas short film, christmas animation, animated short film, 3d animation, christmas 2026, christmas village, christmas train, christmas tree village, steam train, snow village, winter wonderland, cozy christmas, christmas 4k, animated christmas movie, made with code, creative coding, c++, path tracing, ray tracing, procedural animation, computer graphics, evergreen short film, john 1 5, light in the darkness
+
+### AI use
+
+Yes, because of the AI-made music (Flow Music).
+
+### Pinned comment
+
+Which moment did you like most: the first street waking up, the lanterns on the tree, or the star? 👇
+
+### Instagram caption
+
+A whole village grew on this Christmas tree. 🎄
+
+Every winter its star goes dark. Once a year, a small red train crosses the clouds with one glowing ember. One small light wakes the world.
+
+And every picture is made of code. No game engine, no AI video. Just C++ and light.
+
+"The light shines in the darkness, and the darkness hasn't overcome it." (John 1:5)
+
+Which moment did you like most? 👇
+
+🎵 Winter Journey (Google Flow Music)
+
+#christmas #animation #shortfilm #3danimation #creativecoding
+
+### Cover picture
+
+`EVERGREEN_thumbnail.jpg`, in the Drive folder "EVERGREEN music". On Instagram: 2:49, the title over the lit world.
+
+---
+
+## 8. To the Ends of the Earth: How Christianity Spread Across the World
+
+File: `To the Ends of the Earth - 4K (3840x2160).mp4` · 11:10 · horizontal
+
+### YouTube title
+
+How Christianity Spread Across the World (Map Animation) 🌍
+
+### Other titles
+
+- From One City to the Ends of the Earth: 2,000 Years on the Map 🌍
+- How a Faith From One City Reached Almost Every Country
+- 120 People. One City. Today 2.3 Billion | How Christianity Spread
+
+### YouTube description
+
+A man executed by Rome. A small group of followers in one city. And a promise that sounded impossible. Today, 2.3 billion people call themselves Christians. How did it happen? 🌍 Two thousand years on the map, from Jerusalem to the ends of the earth: verified history only.
+
+⏱️ Chapters
+0:00 The promise
+0:48 I · Jerusalem
+2:13 II · The Empire
+3:55 III · Beyond the Frontiers
+5:06 IV · Crescent, Crown and Cross
+7:15 V · New Worlds
+9:20 VI · To the Ends of the Earth
+
+👇 Where did the faith first reach your family? Tell us in the comments.
+🔔 Subscribe to @CalledtoServe for more history on the map.
+
+ℹ️ Every claim on screen is Scripture or documented history, tagged on screen with its source. No traditions or legends. Borders and territories are approximate and labelled so; journeys drawn between places (ships, travellers, routes) are illustrative. Hard chapters (persecution, conquest, the slave trade) are shown symbolically. "est. Christians" figures appear only where Pew Research Center gives them (1910 and 2020).
+
+📚 Main sources: the Bible (Acts 1–28); Tacitus, Annals 15.44; Pliny, Letters 10.96; The Passion of Perpetua and Felicity; the Dura-Europos excavation (Yale); Lactantius, On the Deaths of the Persecutors; Eusebius, Life of Constantine; Ezana's coins; the Theodosian Code 16.1.2; Ammianus Marcellinus 31; Philostorgius; the Codex Argenteus (Uppsala); Patrick, Confessio; Bede; the Xi'an Stele (781); the Jelling stone; Ari, Íslendingabók; Afonso I's letters (1526); the Treaty of Tordesillas (1494); Las Casas; SlaveVoyages (Trans-Atlantic Slave Trade Database); Luther's letter of 31 October 1517; Xavier's letters; the Eliot Bible (1663); Pew Research Center (2011, 2025).
+
+🖼️ Image credits
+Ezana's gold coins: British Museum 1989,0518.41 (photo: Ismoon / Wikimedia Commons, CC BY-SA 4.0) · Classical Numismatic Group / Wikimedia Commons (CC BY-SA 3.0)
+The house church at Dura-Europos: Heretiq / Wikimedia Commons (CC BY-SA 2.5)
+The Dura-Europos baptistery and its painting: Yale University Art Gallery, Dura-Europos archive (CC0)
+The Codex Argenteus: Uppsala University Library (CC0)
+The Jelling runestone: Per Meistrup / Wikimedia Commons (CC BY-SA 4.0)
+The Xi'an Stele: Gary Todd / Wikimedia Commons (CC0)
+The Eliot Bible, 1663: Houghton Library, Harvard (public domain)
+Satellite map: NASA Blue Marble (public domain) · icons: Lucide (ISC)
+Music: Google Flow Music
+
+🎬 Made with AI: the Pentecost room, Paul's ship, Perpetua's cell, Nicaea, the Danube crossing, Patrick's boat, the Xi'an Stele dig, Constantinople's walls, Hagia Sophia and Mosi-oa-Tunya were made with Google Flow (Veo). The map, the coins and paintings, the ocean scenes and all the graphics were made in code.
+
+#Christianity #ChurchHistory #History #MapAnimation #Bible
+
+### YouTube tags
+
+how christianity spread, spread of christianity, history of christianity, christianity map, map animation, church history, early church, acts 1 8, ends of the earth, jerusalem, apostle paul, roman empire, constantine, council of nicaea, saint patrick, xian stele, great schism, constantinople 1453, reformation, missionaries, history documentary, christian documentary, bible history, called to serve
+
+### AI use
+
+Yes, because of the AI-made scenes (Google Flow) and music (Flow Music).
+
+### Pinned comment
+
+Where did the faith first reach your family? Tell us the country and the year, if you know it 👇
+
+### Instagram caption
+
+One city. About 120 people. Today: 2.3 billion. 🌍
+
+How did a faith from Jerusalem reach almost every country in the world? A former slave. An emperor. A stone slab dug up in China. A king who begged another king to stop the slave trade.
+
+2,000 years on one map, from Acts 1:8 to today. Every claim has its source on screen.
+
+▶️ The full film is on YouTube: @CalledtoServe
+
+Where did the faith first reach your family? 👇
+
+#christianity #churchhistory #bible #history #christianreels
+
+### Cover picture
+
+YouTube: the "120 → 2.3 billion" thumbnail. Instagram: post the 60-second vertical trailer with its own cover.
+
+---
+
+## 9. Written by the Enemy
+
+File: `written_by_the_enemy_FINAL_4K.mp4` · 31:11 · horizontal
+
+### YouTube title
+
+Israel's Enemies Wrote These, and Israel Wrote Back | Bible Archaeology Documentary (4K)
+
+### Other titles
+
+- They Broke This Stone. It Names a King From the Bible | Full Documentary
+- 14 Real Objects From the World of the Bible | Full Documentary (4K)
+- The Bible's Enemies Left Receipts: 14 Real Objects
+
+### YouTube description
+
+In 1869, a group of tribesmen lit a fire around a black stone, poured cold water over it and broke it into pieces. But a wet sheet of paper had already copied its letters. That stone was carved by an enemy of Israel. And it names Israel's king.
+
+14 real objects. Two voices. The enemies of Israel, who carved their wars in stone. And Judah, who answered on silver, on broken pottery and in a cave. For every object you get the Bible verse, an honest rating, and what the two sides disagree on.
+
+Archaeology can't prove faith. But it can test whether the Bible's world was real: its kings, its cities, its wars.
+
+⏱️ Chapters
+0:00 They Blew It Up
+0:56 The Rules and the Evidence Meter
+2:08 1. The Mesha Stele
+4:12 2. The Black Obelisk & "Son of a Nobody"
+6:56 3. Tel Dan Stele: "House of David"
+8:48 4. Hezekiah's Tunnel & the King's Seal
+11:19 5. The Lachish Reliefs
+13:15 6. Sennacherib's Prism: "Like a Bird in a Cage"
+15:21 7. Ketef Hinnom: The Oldest Bible Verses
+16:59 8. Babylonian Chronicle & "We Cannot See Azekah"
+19:30 9. Jehoiachin's Ration Tablets
+21:15 10. The Cyrus Cylinder
+22:52 11. The Dead Sea Scrolls
+24:47 12. The Caiaphas Ossuary
+26:07 13. The Pilate Stone
+27:25 14. Yehohanan: The Nail
+29:24 The Roman Clock
+
+📖 2 Kings 3 · 8–10 · 18–20 · 24–25 · 2 Chronicles 32 · Numbers 6:24–26 · Jeremiah 34:7 · Ezra 1:1–3 · Isaiah 53 · Matthew 26:57 · Luke 3:1 · John 20:25 · Acts 18:12 (KJV)
+
+👇 Which object surprised you most? And vote for Part 2: the lost Hittite Empire, the cities of the Apostle Paul, or the printing mistakes behind the "Wicked Bible".
+🔔 Subscribe to @CalledtoServe for more.
+
+ℹ️ The objects are shown in real photos and old drawings. Scenes marked RECONSTRUCTION are AI-made illustrations. Copies are marked REPLICA.
+
+📚 Main sources: British Museum · Louvre · Israel Museum · Biblical Archaeology Society · Nature, 2003 (dating of the tunnel) · Livius (Babylonian Chronicle) · Israel Exploration Journal 35, 1985 (Yehohanan) · University of Cambridge, 2021 (Fenstanton) · Tacitus, Annals 15.44
+
+🖼️ Photos from Wikimedia Commons, also credited on screen: Mbzt (CC BY-SA 4.0, CC BY 3.0) · Mohammad hajeer, Davidbena, Mike Peel, DaringDonna, Mboesch, Osama Shukir Muhammed Amin FRCP(Glasg), Gérard, Joyofmuseums, Scallaham, Peter van der Sluijs (CC BY-SA 4.0) · Rama (CC BY-SA 3.0 fr) · Deror_avi, Bachrach44 (CC BY-SA 3.0) · Ian Scott (CC BY-SA 2.0) · Nate Loper, Larry Koester (CC BY 2.0) · Gary Todd, Daderot, BRBurton, SalemOptix (CC0) · David Castor, Tangopaso, Wikikati, Ardon Bar Hama, Library of Congress, Israel Museum (public domain)
+Maps: Natural Earth. Music: made for this film.
+
+#BiblicalArchaeology #Bible #History #Documentary #Archaeology
+
+### YouTube tags
+
+biblical archaeology, bible archaeology, bible documentary, mesha stele, black obelisk, tel dan stele, house of david, hezekiahs tunnel, lachish reliefs, sennacherib prism, bird in a cage, ketef hinnom, lachish letters, jehoiachin, cyrus cylinder, dead sea scrolls, great isaiah scroll, caiaphas ossuary, pilate stone, crucifixion nail, ancient israel, bible history, history documentary, called to serve
+
+### AI use
+
+Yes, because of the AI-made reconstruction scenes.
+
+### Pinned comment
+
+Which object surprised you most? Tell us the number 👇
+
+### Instagram caption
+
+They lit a fire around this stone and broke it into pieces. 🔥
+
+It was carved by an enemy of Israel. And it names Israel's king.
+
+14 real objects, from kings who invaded, emperors who deported and governors who executed. And Judah's answer: on silver, on broken pottery, hidden in a cave. The last one is a heel bone, with a Roman nail still in it.
+
+▶️ The full 31-minute documentary is on YouTube: @CalledtoServe
+
+Which one would you want to see in real life? 👇
+
+#biblicalarchaeology #bible #history #archaeology #christianreels
+
+### Cover picture
+
+YouTube: the black stone in the fire, with the words "They blew it up". Instagram: post the vertical trailer; its first picture works as the cover.
+
+---
+
+## 10. The Hidden Player
+
+File: not in the folder yet (4K comes after your OK) · 1:06 · vertical
+
+### YouTube title
+
+This Bible Book Never Mentions God. Now Look From Above #shorts
+
+### Other titles
+
+- He Rolled Dice to Erase a Nation. Then Someone Else Moved #shorts
+- God's Name Is Hidden in These 4 Words #shorts
+- 4 Moves. Nobody Saw the Player #shorts
+
+### YouTube description
+
+A man rolls dice to choose the day a whole nation will die. It is in the Bible, in a book that never mentions God. Not once.
+
+But someone else is playing. An orphan becomes queen. A king cannot sleep. A book opens on the right page. And the wrong man walks in at the right moment. Four moves. Now look from above.
+
+📖 The Book of Esther: 1:1 · 2:17 · 3:7 · 3:13 · 4:11 · 4:16 · 5:4 · 6:1–4 · 7:10
+
+The four words: in Esther 5:4 the queen says "let the king and Haman come today". In Hebrew: יבוא המלך והמן היום. The first letters are י ה ו ה (YHWH), the name of God.
+
+Good to know:
+• In the Hebrew text of Esther, God's name appears 0 times. (The old Greek version has additions that do mention Him.)
+• The four hidden letters have been pointed out for more than 700 years. Whether the writer meant them, no one can prove
+• The Bible says Haman cast "Pur, that is, the lot". We show it as dice
+• "Checkmate" comes from Persian: shāh māt, "the king is helpless"
+• Chess came to Persia long after Esther. The game is our picture for the story
+
+The map is real: heights, coasts and rivers from India to Ethiopia. Only the borders of the 127 provinces are ours, because nobody knows them.
+
+When God seems silent, it may be His move. Comment: YOUR MOVE, LORD 🙏
+
+🗺 Heights: Terrain Tiles (SRTM, ETOPO1 and others). Coasts and rivers: Natural Earth. Bible quotes: World English Bible.
+
+#bible #esther #bookofesther #hiddeninthebible #shorts
+
+### YouTube tags
+
+book of esther, esther, queen esther, haman, mordecai, purim, god not mentioned in esther, hidden name of god, yhwh in esther, esther 5 4, hebrew acrostic, name of god hidden in the bible, bible mysteries, hidden in the bible, bible facts, if i perish i perish, for such a time as this, king ahasuerus, xerxes, persia, persian empire, 127 provinces, god is silent, bible animation, 3d bible story, christian shorts, bible shorts
+
+### AI use
+
+No. It is 3D animation, with our own music.
+
+### Pinned comment
+
+Where in your life did you find out only later that it was His move? 👇
+
+### Instagram caption
+
+A Bible book that never mentions God. Not once. 🎲
+
+A man rolls dice to choose the day a whole nation will die. Then four strange moves turn everything around, and nobody sees the player. Now look from above.
+
+In Esther 5:4 the queen says four words. In Hebrew, their first letters spell the name of God. Never mentioned. Never missing.
+
+When God seems silent, it may be His move.
+
+Comment YOUR MOVE, LORD if you are waiting for Him. 🙏
+
+🗺 Map: Terrain Tiles, Natural Earth.
+
+#bible #esther #queenesther #biblehistory #christianreels
+
+### Cover picture
+
+0:57 (the four golden letters), or the first frame (the dice).
