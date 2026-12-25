@@ -82,6 +82,10 @@ void Film::defineFilm(){ Path&H=w.path;static char id[23][8];auto fB=shots[1].f;
     s.sleigh=true;s.slT=6.4f;s.slS=(t-s.slT)*27;s.chim=false;return s;});
   // 22 - and out there, one tree is still dark
   shot(22,[&](float t){State s;s.v=17;s.s=-508+17*t;s.lightS=-1e6f;s.tStar=-1;s.tFar=200;float k=easeIO(t/5.0f,0.4f);V3 a=H.at(-640),b=H.at(-470);V3 fw=flat(b-a),sd=cross(fw,V3{0,1,0});V3 p=a+V3{0,mix(25.f,31.f,k),0}+sd*mix(15.f,13.f,k)+fw*mix(0.f,7.f,k);V3 q{0,mix(58,66,k),0};s.cam.look(p,q,mix(34,33,k));handheld(s.cam,t,0.006f);s.expo=1.16f;s.env.aurora=0.95f;s.env.auAz=atan2f(-p.z,-p.x)-3.5f+0.42f;s.env.dusk=0.50f;s.env.moonDir=norm({0.75f,0.45f,0.35f});s.env.leaf=1.5f;s.emAir=2.0f;s.bloom=0.080f;s.lift=14;s.snowN=3500;s.snowBox={90,60,100};s.snowSize=0.028f;s.snowAmt=0.6f;s.smokeScale=1.4f;s.smokeRate=1.6f;s.chim=false;s.fade=smooth(0.f,0.55f,t)*(1-smooth(3.35f,4.75f,t));return s;});
+  // key - art for the thumbnail, not in the film: the train steams towards us, away from the lit tree (make_thumbnail.py mirrors the picture and adds the words)
+  shots.push_back({"key",4,[&](float){State s;H.rev=false;s.s=-262;s.v=17;V3 a=H.at(s.s-11.5f),b=H.at(s.s-10.5f),fw=flat(b-a),sd=cross(fw,V3{0,1,0});V3 p=a-sd*6.2f+V3{0,1.2f,0};const float A=atan2f(-p.z,-p.x);V3 rt=norm(cross(V3{cosf(A),0,sinf(A)},V3{0,1,0}));s.cam.look(p,rt*74.f+V3{0,77,0},49);
+    s.lightS=1e5f;s.tStar=20;s.tFar=200;s.both=true;s.boost=4.4f;s.bulbPx=6.4f;s.bulbK=1.6f;s.lamp=2.3f;s.keyP=p+fw*1.5f+sd*4.5f+V3{0,5.5f,0};s.keyC=V3{1.0f,0.80f,0.58f}*135.f;s.expo=1.30f;s.bloom=0.080f;s.glare=0.42f;s.lift=15;s.smokeScale=1.45f;s.smokeRate=1.7f;s.chim=false;s.sleigh=true;s.slT=0;s.slS=-10;s.snowN=5200;s.snowBox={60,40,70};s.snowSize=0.018f;s.snowAmt=0.7f;
+    s.env.dusk=0.55f;s.env.amb=1.4f;s.env.leaf=1.35f;s.env.aurora=1.05f;s.env.auAz=A-2.18f;s.env.moonDir=norm(V3{cosf(A-0.27f)*cosf(0.46f),sinf(0.46f),sinf(A-0.27f)*cosf(0.46f)});s.env.moonSize=0.070f;H.rev=true;H.rS=s.s;return s;}});
   std::sort(shots.begin()+6,shots.end(),[](const Shot&a,const Shot&b){return strcmp(a.id,b.id)<0;});
 }
 

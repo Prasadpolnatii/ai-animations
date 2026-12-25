@@ -24,6 +24,9 @@ MINUTES=110 ./render_film.sh out/ audio/music/winter_journey.flac
 SHOTS="17 18" ./render_film.sh out/
 # stills, one scene load
 ./build/evergreen --stills "17:6.8:star,21:11:title" --size 1920 1080 --title assets/title.gray
+# the thumbnail: key art (a shot that is not in the film), then the lettering in Cinzel 800 and 900
+./build/evergreen --stills "key:2:key" --size 1920 1080 --spp 64
+python3 make_thumbnail.py key.ppm cinzel-800.woff cinzel-900.woff thumbnail.jpg "THIS IS" "CODE"
 # quick motion draft; each line of jobs.txt is "SHOT FROM TO FILE.mp4"
 ./build/evergreen --jobs jobs.txt --size 384 216 --spp 2 --step 2
 # sound only
