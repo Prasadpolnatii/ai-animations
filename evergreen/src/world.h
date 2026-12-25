@@ -58,18 +58,19 @@ struct World{ Tracer&T;Path path;
     path.build();Rnd R(2024);
     HouseSpec hs[10]={{5.6f,6.2f,5.2f,2,0.92f,1,false,true,false,false,11},{5.4f,6.4f,7.8f,3,0.98f,2,false,true,false,false,12},{7.6f,5.8f,5.0f,2,0.80f,0,true,true,false,true,13},{6.4f,6.2f,5.8f,2,0.90f,0,false,false,true,false,14},{5.8f,6.2f,8.2f,3,0.95f,1,false,false,true,false,15},
       {5.6f,5.0f,3.1f,1,0.95f,0,false,true,false,false,16},{6.6f,4.8f,3.1f,1,0.92f,1,true,true,false,true,17},{4.2f,3.6f,2.7f,1,0.95f,0,false,false,false,false,18},{3.8f,3.4f,2.7f,1,0.95f,1,false,false,false,false,19},{6.2f,6.0f,5.4f,2,0.86f,2,true,false,true,true,20}};
+    const bool fine=B::fine;B::fine=false; // houses, branches and small baubles are copied by the thousand and never fill the frame
     for(int i=0;i<10;i++){B b=makeHouse(hs[i]);pHouse[i]=cap(hs[i].style?plaster(std::move(b)):std::move(b));}
-    pChurch=cap(makeChurch(31));pStation=cap(makeStation(32));for(int i=0;i<3;i++)pStall[i]=cap(makeStall(40+i,i));pLamp=cap(makeLamp());
-    for(int i=0;i<5;i++)pBoughL[i]=cap(makeBough(50+i,9.0f,0.26f,30,0.62f,0.80f,0.30f));for(int i=0;i<4;i++)pBoughM[i]=cap(makeBough(60+i,4.6f,0.24f,20,0.42f,0.42f,0.36f));
+    B::fine=fine;pChurch=cap(makeChurch(31));pStation=cap(makeStation(32));for(int i=0;i<3;i++)pStall[i]=cap(makeStall(40+i,i));pLamp=cap(makeLamp());
+    B::fine=false;for(int i=0;i<5;i++)pBoughL[i]=cap(makeBough(50+i,9.0f,0.26f,30,0.62f,0.80f,0.30f));for(int i=0;i<4;i++)pBoughM[i]=cap(makeBough(60+i,4.6f,0.24f,20,0.42f,0.42f,0.36f));
     for(int i=0;i<4;i++)pPine[i]=cap(makePine(70+i,4.0f+1.3f*i,false));for(int i=0;i<3;i++)pPineLit[i]=cap(makePine(80+i,2.6f+1.5f*i,true));
-    pHome[0]=cap(makeBaubleHome(90,2.5f,2.2f,true));pHome[1]=cap(makeBaubleHome(91,2.2f,4.0f,true));pBall=cap(makeBaubleHome(92,1.0f,1.3f,false));pStar=cap(makeStarTop());
+    pBall=cap(makeBaubleHome(92,1.0f,1.3f,false));B::fine=fine;pHome[0]=cap(makeBaubleHome(90,2.5f,2.2f,true));pHome[1]=cap(makeBaubleHome(91,2.2f,4.0f,true));pStar=cap(makeStarTop());
     for(int i=0;i<6;i++)pBody[i]=cap(makePersonBody(100+i,i));pLeg=cap(makeLeg());pArm=cap(makeArm());pSnowman=cap(makeSnowman());for(int i=0;i<3;i++)pGifts[i]=cap(makeGifts(110+i));pBench=cap(makeBench());for(int i=0;i<2;i++){pBarrel[i]=cap(makeBarrel(200+i));pHeap[i]=cap(makeSnowHeap(210+i));}pPost=cap(makeFencePost());pSleeper=cap(makeSleeper());pBeam=cap(makeUnderBeam());
     pLoco=cap(makeLoco());pTender=cap(makeTender());pEmber=cap(makeEmberCar());pCoach[0]=cap(makeCoach(0));pCoach[1]=cap(makeCoach(1));pBay=cap(makeViaductBay());pAxle[0]=cap(makeAxle(0.56f,0.78f,10));pAxle[1]=cap(makeAxle(0.36f,0.70f,8));pAxle[2]=cap(makeAxle(0.40f,0.74f,8));pAxle[3]=cap(makeAxle(0.38f,0.74f,8));pRod=cap(makeSideRod());pMain=cap(makeMainRod());pSleigh=cap(makeSleigh());pDeer=cap(makeReindeer());
     pKid=cap(makeKid());pCord=cap(makeCord());pStarSnow=cap(makeStarSnow());pAttic=cap(makeAttic());pHandLamp=cap(makeHandLamp());pFlame=cap(makeFlame());pMaster=cap(makeStationmaster());pHero=cap(makeHeroHome());pPond=cap(makePond());pLeaf=cap(makeDoorLeaf());
-    {B b;auto rad=[](float y){return 62*powf(max(0.f,1-y/178.f),0.92f)+1.0f;};b.grid(64,16,[&](float u,float v){float a=u*TAU,y=-20+196*v;float r=rad(max(y,0.f))*0.80f;return V3{r*cosf(a),y,r*sinf(a)};},M_FARTREE,true);
+    B::fine=false;{B b;auto rad=[](float y){return 62*powf(max(0.f,1-y/178.f),0.92f)+1.0f;};b.grid(64,16,[&](float u,float v){float a=u*TAU,y=-20+196*v;float r=rad(max(y,0.f))*0.80f;return V3{r*cosf(a),y,r*sinf(a)};},M_FARTREE,true);
       vector<B> bs;for(int i=0;i<5;i++)bs.push_back(makeBough(300+i,1.0f,0.30f,10,0.17f,0.85f,0.46f,5,5));Rnd r(310);
       for(int k=0;k<15;k++){float y=-8+184*powf(k/15.f,0.94f);float R0=rad(max(0.f,y));float L=clampf(R0*0.55f,3.0f,23);int n=max(9,(int)(TAU*R0*0.80f/(L*0.40f)));for(int i=0;i<n;i++){float a=TAU*(i+r.r(-.25f,.25f))/n+k;float an=r.r(0.42f,0.72f);V3 d{cosf(a),0,sinf(a)};V3 p=d*(R0*0.62f);p.y=y+7+r.r(-1.5f,1.5f);Xf f=Frame(p,norm(d*cosf(an)-V3{0,sinf(an),0}))*Sc(L*r.r(0.9f,1.15f));const B&q=bs[r.i(5)];uint32_t b0=b.m.p.size();for(size_t j=0;j<q.m.p.size();j++){b.m.p.push_back(f.pt(q.m.p[j]));b.m.n.push_back(f.nrm(q.m.n[j]));}b.m.uv.resize(b.m.p.size()*2,0);for(auto id:q.m.idx)b.m.idx.push_back(id+b0);b.m.mat.insert(b.m.mat.end(),q.m.mat.begin(),q.m.mat.end());}}
-      pFar=cap(std::move(b));}
+      pFar=cap(std::move(b));}B::fine=fine;
 
     for(float u=UBOT;u<UTOP-0.01f;u+=0.45f)ledge(u,min(UTOP,u+0.45f));
     // top cap

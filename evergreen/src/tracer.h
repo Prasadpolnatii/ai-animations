@@ -37,7 +37,7 @@ struct Tracer{
   V3 gmin{-96,-34,-96};float gc=4;int gx=48,gy=56,gz=48;vector<uint32_t> cs;vector<uint32_t> ci;vector<float> px,py,pz,dx,dy,dz,hm,ir,cr,cg,cb;vector<Light> dyn;
   int W,H;vector<float> col,alb,nrm;vector<float> depth,alpha,mvx,mvy;vector<uint8_t> matid;vector<V3> out;
   oidn::DeviceRef od;oidn::FilterRef of;
-  void init(int w,int h){W=w;H=h;if(!dev){dev=rtcNewDevice("threads=4,tri_accel=bvh8.triangle4");cn.build();}
+  void init(int w,int h){W=w;H=h;if(!dev){dev=rtcNewDevice("threads=4,tri_accel=bvh8.triangle4");rtcSetDeviceErrorFunction(dev,[](void*,RTCError,const char*s){fprintf(stderr,"embree: %s\n",s);exit(4);},nullptr);cn.build();} // never draw a film with half the world missing
     size_t n=(size_t)W*H;col.assign(n*3,0);alb.assign(n*3,0);nrm.assign(n*3,0);depth.assign(n,0);alpha.assign(n,0);mvx.assign(n,0);mvy.assign(n,0);matid.assign(n,0);out.assign(n,V3{});
     if(!od){od=oidn::newDevice(oidn::DeviceType::CPU);od.commit();}of=od.newFilter("RT");of.setImage("color",col.data(),oidn::Format::Float3,W,H);of.setImage("albedo",alb.data(),oidn::Format::Float3,W,H);of.setImage("normal",nrm.data(),oidn::Format::Float3,W,H);of.setImage("output",out.data(),oidn::Format::Float3,W,H);of.set("hdr",true);of.set("cleanAux",false);of.set("quality",oidn::Quality::High);of.commit();
     const char*e;if(od.getError(e)!=oidn::Error::None)printf("oidn: %s\n",e);}

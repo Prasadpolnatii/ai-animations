@@ -12,6 +12,9 @@ struct LightP { V3 p; V3 dir; V3 col; float rad; float hemi; };           // ill
 
 struct B {                       // builder
   Mesh m; vector<Bulb> bulbs; vector<LightP> lights; vector<V3> smoke; Xf x; vector<Xf> st; int mat=M_WHITE;
+  // for 4K: a round shape gets as many sides as its size deserves (shapes that are meant to have corners stay as they are)
+  static inline bool fine=false;
+  static int sides(int seg,float r,int least){return fine&&seg>=least?max(seg,min(96,2*(int)lroundf(57*sqrtf(max(0.f,r))))):seg;}
   void addB(Bulb q){q.p=x.pt(q.p);bulbs.push_back(q);} void addL(LightP q){q.p=x.pt(q.p);q.dir=norm(x.vec(q.dir));lights.push_back(q);} void addS(V3 q){smoke.push_back(x.pt(q));}
   void push(const Xf&a){st.push_back(x);x=x*a;} void pop(){x=st.back();st.pop_back();}
   uint32_t vtx(V3 p,V3 n,float u=0,float v=0){m.p.push_back(x.pt(p));m.n.push_back(x.nrm(n));m.uv.push_back(u);m.uv.push_back(v);return m.p.size()-1;}
@@ -44,18 +47,21 @@ struct B {                       // builder
   }
   // box beam between two points
   void beam(V3 a,V3 b,float w,float d,int mt,V3 up={0,0,1}){V3 dir=b-a;float L=len(dir);if(L<1e-5f)return;V3 z=dir/L;if(fabsf(dot(z,up))>0.95f)up={1,0,0};Xf f=Frame((a+b)*0.5f,z,up);push(f);box({0,0,0},{w*0.5f,d*0.5f,L*0.5f},mt);pop();}
-  void cyl(V3 a,V3 b,float r0,float r1,int seg,int mt,bool caps=true){V3 z=norm(b-a);V3 up=fabsf(z.y)>0.9f?V3{1,0,0}:V3{0,1,0};V3 X=norm(cross(up,z)),Y=cross(z,X);
+  void cyl(V3 a,V3 b,float r0,float r1,int seg,int mt,bool caps=true){seg=sides(seg,max(r0,r1),6);V3 z=norm(b-a);V3 up=fabsf(z.y)>0.9f?V3{1,0,0}:V3{0,1,0};V3 X=norm(cross(up,z)),Y=cross(z,X);
     grid(seg,1,[&](float u,float v){float t=u*TAU;return mix(a,b,v)+(X*cosf(t)+Y*sinf(t))*mix(r0,r1,v);},mt,true);
     if(caps)for(int i=0;i<seg;i++){float t0=TAU*i/seg,t1=TAU*(i+1)/seg;V3 d0=X*cosf(t0)+Y*sinf(t0),d1=X*cosf(t1)+Y*sinf(t1);if(r0>0)tri(a,a+d0*r0,a+d1*r0,mt);if(r1>0)tri(b,b+d0*r1,b+d1*r1,mt);}}
-  void sphere(V3 c,V3 r,int seg,int mt,float bump=0,float bf=2,uint32_t sd=0){grid(seg,max(4,seg/2),[&](float u,float v){float t=u*TAU,q=v*PI;V3 d{sinf(q)*cosf(t),cosf(q),sinf(q)*sinf(t)};
+  void sphere(V3 c,V3 r,int seg,int mt,float bump=0,float bf=2,uint32_t sd=0){seg=sides(seg,max(r.x,max(r.y,r.z)),6);if(fine&&bump>0){seg=seg*3/2;bf=min(bf,seg/25.f);bump*=0.6f;} // lumps no finer than the mesh that carries them
+    grid(seg,max(4,seg/2),[&](float u,float v){float t=u*TAU,q=v*PI;V3 d{sinf(q)*cosf(t),cosf(q),sinf(q)*sinf(t)};
       float k=1;if(bump>0){k+=bump*(vnoise(d*bf+V3{sd*3.7f,sd*1.3f,1})*2-1);}return c+d*r*k;},mt,true);}
   // profile (r,y) revolved about local Y
-  void lathe(const vector<std::pair<float,float>>&pr,int seg,int mt,V3 o={0,0,0}){int n=pr.size()-1;grid(seg,n,[&](float u,float v){int j=min(n,(int)lroundf(v*n));float t=u*TAU;return o+V3{pr[j].first*cosf(t),pr[j].second,pr[j].first*sinf(t)};},mt,true);}
-  void torus(V3 c,V3 ax,float R,float r,int s1,int s2,int mt){V3 z=norm(ax);V3 up=fabsf(z.y)>0.9f?V3{1,0,0}:V3{0,1,0};V3 X=norm(cross(up,z)),Y=cross(z,X);
+  void lathe(const vector<std::pair<float,float>>&pro,int seg,int mt,V3 o={0,0,0}){vector<std::pair<float,float>> pr=pro;
+    if(fine&&seg>=10){pr.clear();pr.push_back(pro[0]);for(size_t i=1;i+1<pro.size();i++){auto a=pro[i-1],b=pro[i],c=pro[i+1];const float t=0.30f;auto at=[&](std::pair<float,float> p,std::pair<float,float> q,float k){return std::make_pair(p.first+(q.first-p.first)*k,p.second+(q.second-p.second)*k);};auto u=at(b,a,t),v=at(b,c,t);for(int k=0;k<=4;k++){float s=k/4.f;pr.push_back(at(at(u,b,s),at(b,v,s),s));}}pr.push_back(pro.back());}
+    int n=pr.size()-1;float R=0;for(auto&q:pr)R=max(R,q.first);seg=sides(seg,R,10);grid(seg,n,[&](float u,float v){int j=min(n,(int)lroundf(v*n));float t=u*TAU;return o+V3{pr[j].first*cosf(t),pr[j].second,pr[j].first*sinf(t)};},mt,true);}
+  void torus(V3 c,V3 ax,float R,float r,int s1,int s2,int mt){s1=sides(s1,R,10);s2=sides(s2,r,6);V3 z=norm(ax);V3 up=fabsf(z.y)>0.9f?V3{1,0,0}:V3{0,1,0};V3 X=norm(cross(up,z)),Y=cross(z,X);
     grid(s1,s2,[&](float u,float v){float a=u*TAU,b=v*TAU;V3 d=X*cosf(a)+Y*sinf(a);return c+d*(R+r*cosf(b))+z*(r*sinf(b));},mt,true,true);}
-  void tube(const vector<V3>&P,float r,int seg,int mt){int n=P.size()-1;if(n<1)return;grid(seg,n,[&](float u,float v){int j=min(n,(int)lroundf(v*n));V3 t=norm(P[min(n,j+1)]-P[max(0,j-1)]);V3 up=fabsf(t.y)>0.9f?V3{1,0,0}:V3{0,1,0};V3 X=norm(cross(up,t)),Y=cross(t,X);float a=u*TAU;return P[j]+(X*cosf(a)+Y*sinf(a))*r;},mt,true);}
+  void tube(const vector<V3>&P,float r,int seg,int mt){int n=P.size()-1;if(n<1)return;seg=sides(seg,r,6);grid(seg,n,[&](float u,float v){int j=min(n,(int)lroundf(v*n));V3 t=norm(P[min(n,j+1)]-P[max(0,j-1)]);V3 up=fabsf(t.y)>0.9f?V3{1,0,0}:V3{0,1,0};V3 X=norm(cross(up,t)),Y=cross(t,X);float a=u*TAU;return P[j]+(X*cosf(a)+Y*sinf(a))*r;},mt,true);}
   // soft pillow of snow on a parallelogram (o corner, ex, ey edges, en normal)
-  void pillow(V3 o,V3 ex,V3 ey,V3 en,float T,uint32_t sd,int nu=14,int nv=10,float lump=0.35f,int mt=M_SNOW){
+  void pillow(V3 o,V3 ex,V3 ey,V3 en,float T,uint32_t sd,int nu=14,int nv=10,float lump=0.35f,int mt=M_SNOW){if(fine){nu*=2;nv*=2;}
     grid(nu,nv,[&](float a,float b){float u=0.5f-0.5f*cosf(a*PI),v=0.5f-0.5f*cosf(b*PI);u=mix(a,u,0.8f);v=mix(b,v,0.8f);
       float eu=1-powf(fabsf(2*u-1),7),ev=1-powf(fabsf(2*v-1),7);float h=T*sqrtf(max(0.f,eu*ev));V3 p=o+ex*u+ey*v;
       h*=1+lump*(vnoise(p*1.7f+V3{(float)(sd%97)*3.1f,0,0})*2-1);return p+en*h;},mt);}

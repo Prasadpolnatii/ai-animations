@@ -1,0 +1,128 @@
+name: EVERGREEN in 4K
+
+# Renders evergreen/ (the 2:58 Christmas film) at 3840x2160 on GitHub's own computers: one builds the engine and cuts the
+# film into pieces that take equally long, up to 20 at a time draw them, and the last one joins them and adds the sound.
+#
+# To start: set "pieces" in .github/evergreen-4k.json (a number, or "test" for a few pictures) and push. The film is then
+# under "Artifacts" at the bottom of the run's page for two days.
+on:
+  push:
+    branches: ["claude/kind-tesla-g6xyhd"]
+    paths: [".github/evergreen-4k.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evergreen-4k
+  cancel-in-progress: false
+
+env:
+  # delivery quality; every piece starts with a full picture, so the pieces can be joined without a second encode
+  ENCODE: >-
+    -vf 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p' -c:v libx264 -preset slow -crf 17
+    -profile:v high -level:v 5.1 -g 48 -maxrate 100M -bufsize 100M
+
+jobs:
+  engine:
+    name: Build the engine, cut the film into pieces
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      what: ${{ steps.plan.outputs.what }}
+      pieces: ${{ steps.plan.outputs.pieces }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            evergreen
+      - id: plan
+        run: |
+          what=$(jq -r .pieces .github/evergreen-4k.json)
+          { echo "what=$what"; echo "pieces=$(python3 evergreen/github_plan.py "$what")"; } | tee -a "$GITHUB_OUTPUT"
+      - name: Build
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libembree-dev ffmpeg > /dev/null
+          curl -fsSL --retry 5 -o oidn.tgz https://github.com/RenderKit/oidn/releases/download/v2.3.3/oidn-2.3.3.x86_64.linux.tar.gz
+          echo "3c385230d9e6f63527ba72f2229594dbac5051674219d72e0044b5d0b841796f  oidn.tgz" | sha256sum -c
+          tar xzf oidn.tgz
+          ARCH=x86-64-v3 OIDN=$PWD/oidn-2.3.3.x86_64.linux evergreen/build.sh   # one build that runs on every machine type here
+          bash evergreen/github_bundle.sh oidn-2.3.3.x86_64.linux engine
+          engine/evergreen --stills "05:5:trial" --size 320 180 --spp 1 --title engine/title_4k.gray && ls -la trial.ppm engine engine/lib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine
+          path: engine
+          retention-days: 2
+          if-no-files-found: error
+
+  draw:
+    name: Piece ${{ matrix.piece.n }} (${{ matrix.piece.pictures }} pictures)
+    needs: engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        piece: ${{ fromJSON(needs.engine.outputs.pieces) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine
+          path: engine
+      - name: Draw
+        env:
+          RUNS: ${{ matrix.piece.runs }}
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)"; free -g | sed -n 2p
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null && break; sleep 15; done
+          chmod +x engine/evergreen; mkdir out
+          echo "$RUNS" | tr ';' '\n' | while read -r s a b; do printf '%s %d %d %s/out/%s_%04d.mp4\n' "$s" "$a" "$b" "$PWD" "$s" "$a"; done | tee jobs.txt
+          engine/evergreen --jobs jobs.txt --size 3840 2160 --spp 4 --title engine/title_4k.gray
+          while read -r s a b f; do
+            n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$f" </dev/null | tr -d ,)
+            [ "$n" = $((b - a)) ] || { echo "$f has $n pictures, expected $((b - a))"; exit 1; }
+          done < jobs.txt
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piece-${{ matrix.piece.n }}
+          path: out/*.mp4
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  join:
+    name: Join the pieces and add the sound
+    needs: [engine, draw]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: evergreen
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: piece-*
+          merge-multiple: true
+          path: out
+      - name: Join
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy > /dev/null
+          if [ "${{ needs.engine.outputs.what }}" = test ]; then
+            ls "$PWD"/out/*.mp4 | sed "s/.*/file '&'/" > list.txt; ffmpeg -v error -f concat -safe 0 -i list.txt -c copy EVERGREEN_4K.mp4
+          else
+            COPY=1 evergreen/finish_film.sh out evergreen/audio/music/winter_journey.flac; mv out/evergreen.mp4 EVERGREEN_4K.mp4
+          fi
+          ls -la EVERGREEN_4K.mp4; ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration,bit_rate -of csv=p=0 EVERGREEN_4K.mp4
+          ffmpeg -v error -i EVERGREEN_4K.mp4 -f null - 2>&1 | head -5; echo "decoded from start to finish"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evergreen-4k
+          path: EVERGREEN_4K.mp4
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
