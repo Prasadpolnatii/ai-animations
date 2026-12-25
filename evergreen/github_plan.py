@@ -1,5 +1,5 @@
 """Cut the film into pieces that take equally long, one per computer: prints the matrix for .github/workflows/evergreen-4k.yml.
-github_plan.py PIECES        the whole film
+github_plan.py PIECES        the whole film; numbers after it draw just those pieces: github_plan.py 100 007 012
 github_plan.py test          a few pictures from six shots, to try the machinery
 A piece is a list of runs "SHOT FROM TO"; every run becomes one closed video file, so the join needs no second encode."""
 import json, sys
@@ -20,7 +20,7 @@ def whole(n):
     if now: pieces.append(now)
     return pieces
 
-def main(what):
+def main(what, *only):
     pieces = [[(5, 118, 121), (1, 100, 103)], [(12, 60, 63), (21, 262, 265)], [(18, 130, 133), (22, 40, 43)]] if what == "test" else whole(int(what))
     if what != "test":
         got = sorted(r for p in pieces for r in p); want = 0
@@ -32,6 +32,7 @@ def main(what):
         assert want == 4272
     cost = lambda p: sum((b - a) * COST[s - 1] for s, a, b in p)
     pieces.sort(key=cost, reverse=True)   # the longest first, so no computer is left with a long piece at the end
-    print(json.dumps([{"n": f"{i + 1:03d}", "runs": "; ".join(f"{s:02d} {a} {b}" for s, a, b in p), "pictures": sum(b - a for _, a, b in p)} for i, p in enumerate(pieces)]))
+    matrix = [{"n": f"{i + 1:03d}", "runs": "; ".join(f"{s:02d} {a} {b}" for s, a, b in p), "pictures": sum(b - a for _, a, b in p)} for i, p in enumerate(pieces)]
+    print(json.dumps([m for m in matrix if not only or m["n"] in only]))
 
-main(sys.argv[1])
+main(*sys.argv[1:])

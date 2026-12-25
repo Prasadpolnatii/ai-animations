@@ -4,7 +4,8 @@ name: EVERGREEN in 4K
 # film into pieces that take equally long, up to 20 at a time draw them, and the last one joins them and adds the sound.
 #
 # To start: set "pieces" in .github/evergreen-4k.json (a number, or "test" for a few pictures) and push. The film is then
-# under "Artifacts" at the bottom of the run's page for two days.
+# under "Artifacts" at the bottom of the run's page for two days. "only": "007 012" draws just those pieces again, without
+# the join: fetch them and run COPY=1 evergreen/finish_film.sh on the complete set.
 on:
   push:
     branches: ["claude/kind-tesla-g6xyhd"]
@@ -13,10 +14,6 @@ on:
 
 permissions:
   contents: read
-
-concurrency:
-  group: evergreen-4k
-  cancel-in-progress: false
 
 env:
   # delivery quality; every piece starts with a full picture, so the pieces can be joined without a second encode
@@ -31,6 +28,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       what: ${{ steps.plan.outputs.what }}
+      only: ${{ steps.plan.outputs.only }}
       pieces: ${{ steps.plan.outputs.pieces }}
     steps:
       - uses: actions/checkout@v4
@@ -40,8 +38,8 @@ jobs:
             evergreen
       - id: plan
         run: |
-          what=$(jq -r .pieces .github/evergreen-4k.json)
-          { echo "what=$what"; echo "pieces=$(python3 evergreen/github_plan.py "$what")"; } | tee -a "$GITHUB_OUTPUT"
+          what=$(jq -r .pieces .github/evergreen-4k.json); only=$(jq -r '.only // ""' .github/evergreen-4k.json)
+          { echo "what=$what"; echo "only=$only"; echo "pieces=$(python3 evergreen/github_plan.py "$what" $only)"; } | tee -a "$GITHUB_OUTPUT"
       - name: Build
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libembree-dev ffmpeg > /dev/null
@@ -51,12 +49,10 @@ jobs:
           ARCH=x86-64-v3 OIDN=$PWD/oidn-2.3.3.x86_64.linux evergreen/build.sh   # one build that runs on every machine type here
           bash evergreen/github_bundle.sh oidn-2.3.3.x86_64.linux engine
           engine/evergreen --stills "05:5:trial" --size 320 180 --spp 1 --title engine/title_4k.gray && ls -la trial.ppm engine engine/lib
-      - uses: actions/upload-artifact@v4
+      - uses: actions/cache/save@v4   # not an artifact: other work in this repository clears those
         with:
-          name: engine
+          key: evergreen-engine-${{ github.sha }}
           path: engine
-          retention-days: 2
-          if-no-files-found: error
 
   draw:
     name: Piece ${{ matrix.piece.n }} (${{ matrix.piece.pictures }} pictures)
@@ -69,10 +65,11 @@ jobs:
       matrix:
         piece: ${{ fromJSON(needs.engine.outputs.pieces) }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/cache/restore@v4
         with:
-          name: engine
+          key: evergreen-engine-${{ github.sha }}
           path: engine
+          fail-on-cache-miss: true
       - name: Draw
         env:
           RUNS: ${{ matrix.piece.runs }}
@@ -98,6 +95,7 @@ jobs:
   join:
     name: Join the pieces and add the sound
     needs: [engine, draw]
+    if: needs.engine.outputs.only == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
