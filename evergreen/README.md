@@ -35,6 +35,12 @@ python3 audio/mix_film.py mix.wav audio/music/winter_journey.flac
 ./render_sample.sh out/ audio/music/winter_crossing.flac
 ```
 
+### 4K, on GitHub's computers
+
+`.github/workflows/evergreen-4k.yml` draws the film at 3840x2160 with up to 20 computers at once (about 80 minutes when it has all 20). Set `"pieces": 100` in `.github/evergreen-4k.json` and push; the joined film is under "Artifacts" on the run's page for two days. `"pieces": "test"` tries the machinery with 18 pictures, and `"only": "007 012"` draws single pieces again.
+
+Above 1080 lines the engine builds people, train, lamps and sets with more sides, and rounds the snow on the branches. It needs about 11 GB of memory.
+
 ## Code map
 
 | File | What it does |
