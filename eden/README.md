@@ -7,7 +7,7 @@ meet under the sea.
 Genesis 3:24 sets a flaming sword "to guard **the way** to the tree of life". In John 14:6 Jesus says "I am **the way**". The film is
 built on those two words.
 
-**Status:** 1080×1920 preview.
+**Status:** the 1080×1920 preview is approved, and the 4K film (2160×3840) is made from the same code.
 
 ## The film
 
