@@ -6,8 +6,9 @@ kneels with the enemy's letter in front of him. The film ends in that same water
 that is still burning.
 
 Everything on screen is made by code. The pictures come from our own ray-tracing engine in C++ (`lens/`, grown out of the
-one in `../armageddon`); the titles and captions are React + Remotion (`src/`); the score is played by our own scripts
-(`audio/`). No video clips, no AI pictures.
+one in `../armageddon`); the titles and captions are React + Remotion (`src/`). The music is *March of Kings*,
+made in Flow Music for this film and cut to the picture on its own beats (`audio/cue.py`); the sound effects are made by our own
+scripts (`audio/`). No video clips, no AI pictures.
 
 **Status:** the 1080×1920 preview comes first; the 4K version (2160×3840) is made from the same code after approval.
 
@@ -101,13 +102,13 @@ from formulas, and traces each frame with real shadows, haze, focus and motion b
 ## Build
 
 ```bash
-apt-get install g++ libembree-dev libstb-dev libjpeg-dev ffmpeg fluidsynth fluid-soundfont-gm
+apt-get install g++ libembree-dev libstb-dev libjpeg-dev ffmpeg rubberband-cli fluidsynth fluid-soundfont-gm
 npm i
 python3 -m venv .venv && .venv/bin/pip install numpy scipy soundfile pillow opencv-python-headless fonttools brotli
 source .venv/bin/activate
 
 bash scripts/assets.sh                                         # textures, lettering, seal, inscriptions, map
-python audio/voice.py && python audio/soundtrack.py            # -> public/audio/mix.wav
+python audio/cue.py && python audio/voice.py && python audio/soundtrack.py    # music cut to the film, voice, mix
 bash scripts/pictures.sh 1080                                  # -> out/1080/pictures; stop and restart any time
 bash scripts/finish.sh 1080                                    # words + sound -> out/one-prayer-1080x1920.mp4
 ```
@@ -118,6 +119,9 @@ For 4K use `2160` in the last two lines. One moment on its own: `build/lens stil
 **Checks:** `node checks/hooks.mjs` (a new hook at least every five seconds, never two at once), `python checks/hear_mix.py public/audio/mix.wav`
 (every spoken word understood through the music), `python checks/frames.py`, `python checks/sync.py` and `bash checks/film.sh` on the finished film.
 
+**The music.** `audio/music/march-of-kings.flac` is the track as it was made; `audio/cue.py` says in plain words where it is cut and why.
+From the king on his wall to the prayer it is untouched. `python audio/soundtrack.py --own-score` mixes the film with our own orchestra instead.
+
 **The voice** is the channel's own Chatterbox narrator: built-in voice, exaggeration 0.55, cfg 0.35, "voice B" tone.
 `audio/narrate.py` holds every line with its seed; the chosen takes are in `audio/takes`. `audio/hear.py` finds the word times
 and moves every word edge onto the real silences, so that no cut can split a word.
@@ -126,5 +130,5 @@ and moves every word edge onto the real silences, so that no cut can split a wor
 
 Satellite pictures: Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted (contains
 modified Copernicus Sentinel data 2016). Heights: Terrain Tiles (SRTM and others). Globe: NASA Blue Marble. Stone textures: Poly Haven (CC0).
-Ancient letters: Noto Sans Phoenician and Noto Sans Cuneiform (OFL). Orchestra samples: FluidR3 (MIT). Voice: Chatterbox. Music and
-sound: made for this channel.
+Ancient letters: Noto Sans Phoenician and Noto Sans Cuneiform (OFL). Music: "March of Kings", made with Flow Music.
+Voice: Chatterbox. Sound effects: made for this channel.

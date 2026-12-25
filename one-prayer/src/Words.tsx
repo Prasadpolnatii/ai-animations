@@ -34,7 +34,7 @@ const HOOKS: HookSpec[] = [
   { from: 57.5, to: M.today - 0.15, lines: [{ text: "LIKE A", size: 142 }, { text: "CAGED BIRD", gold: true, size: 142, at: 57.8 }], sub: "his own words about Hezekiah" },
   { from: 60.55, to: M.pool - 0.14, lines: [{ text: "YOU CAN", size: 146 }, { text: "WALK IT", size: 156, at: 61.62 }, { text: "TODAY", gold: true, size: 214, at: 61.98 }] },
   { from: 63.36, to: 65.72, lines: [{ text: "700 YEARS", gold: true, size: 158 }, { text: "LATER", size: 184, at: 63.95 }] },
-  { from: 67.3, to: M.end - 0.12, lines: [{ text: "HE COULD", size: 152 }, { text: "SEE", gold: true, size: 330, at: 67.72 }] },
+  { from: 67.54, to: M.end - 0.12, lines: [{ text: "HE COULD", size: 152 }, { text: "SEE", gold: true, size: 330, at: 67.98 }] },
   { from: 69.94, to: 72.32, lines: [{ text: "SURROUNDED", size: 126 }, { text: "TONIGHT?", gold: true, size: 176, at: 70.42 }] },
   { from: 72.5, to: 99, lines: [{ text: "COMMENT:", size: 118 }, { text: "ONE NIGHT", gold: true, size: 168, at: 72.72 }] },
 ];

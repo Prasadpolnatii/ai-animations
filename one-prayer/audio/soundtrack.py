@@ -1,8 +1,9 @@
 """The whole soundtrack on the clock in src/score.json: orchestra, drums, effects, and the voice on top.
 
-    python audio/voice.py && python audio/soundtrack.py    # -> public/audio/mix.wav
+    python audio/cue.py && python audio/voice.py && python audio/soundtrack.py    # -> public/audio/mix.wav
 
-War is in D minor, on drums and brass. The two teams in the rock are two tunes, one climbing and one coming down, until they meet on
+The music is the composed track in audio/music, cut to the film by cue.py. Our own score is still here, for a film without one
+(--own-score). In it, war is in D minor, on drums and brass. The two teams in the rock are two tunes, one climbing and one coming down, until they meet on
 the same note. For the prayer every drum stops. After that night the same notes stand in D major.
 The last bar leans on A and fades, so that the film can start again on D.
 """
@@ -25,6 +26,10 @@ N = int(DUR * SR)
 TOWNS = [M["count"] + 2.35 * (i / 45) ** 0.72 for i in range(46)]
 STEP = 1 / 0.95 / 2                                  # the army's step
 PICKS = (M["voice"] + 0.38, M["voice"] + 1.06)
+TRACK = pathlib.Path(__file__).resolve().parent / "music" / "fitted.wav"      # the composed track, cut to the film by cue.py; without it (or with --own-score) our own orchestra plays
+COMPOSED = TRACK.exists() and "--own-score" not in sys.argv
+FEET = 0.5432 if COMPOSED else STEP                   # the marching feet keep to the drums
+TRACK_LEVEL = 0.92
 SCORE_LEVEL, MIX_LEVEL = 0.52, 0.95                  # set once: a fix in one place must not move the rest
 soft = np.random.default_rng(41)
 
@@ -172,9 +177,7 @@ def music():
         dry += y * (1 - far); hall += y * far
     deep = buf()                                                           # our own big drum doubles the orchestra's
     for t, v in [(0, 1.3), (2 * STEP, 0.9), (M["map"], 1.1), (M["count"], 0.7), (TOWNS[-1], 1.1), (M["ram"], 1.0), (M["breach"], 1.7), (M["next"], 0.9), (M["break"], 1.5), (M["ride"], 1.1), (M["ride"] + 1.05, 1.0), (M["ring"] + 0.05, 0.9), (M["ring"] + 2.68, 1.2), (M["ring"] + 3.34, 1.1), (M["night"] + 0.30, 1.2), (M["home"], 0.6), (M["home"] + 1.90, 0.7), (M["prism"] + 2.42, 0.7), (M["see"], 0.9), (M["end"], 1.3)]: place(deep, taiko(1.0), t, v)
-    for a, b in ((M["listen"] + 0.2, M["break"] - 0.5), (M["pray"] + 1.1, M["pray"] + 3.3), (M["wash"] - 0.05, M["see"] - 0.1)):      # a heartbeat under the quiet parts
-        t = a
-        while t < b: place(deep, djembe("bass"), t, 0.40); place(deep, djembe("bass"), t + 0.24, 0.24); t += 0.94
+    heartbeat(deep)
     for t, L, v in ((0.0, 1.9, 0.6), (M["map"], 1.2, 0.5), (TOWNS[-1], 0.5, 0.5), (M["breach"], 1.3, 0.9), (M["break"], 0.7, 0.5), (M["ring"], 1.6, 0.6), (M["ring"] + 2.68, 0.7, 0.7), (M["night"] + 0.30, 1.6, 0.5)):      # the sound of something enormous
         x = secs(L); f = 36.71; b = sum(np.sign(np.sin(2 * np.pi * f * k * x * (1 + 0.002 * j))) / k ** 1.1 for k in (1, 2, 3) for j in (-1, 1)); b = lowpass(b, 900) * (0.35 + 0.65 * np.exp(-x * 2.2)) * env(len(x), 0.012, 0.6); place(deep, np.tanh(b * 0.8), t, 0.34 * v)
     return dry * 0.95 + reverb(hall, 3.4, 0.62) + reverb(deep, 1.8, 0.18) * 0.95 + velvet * 0.608 + big_room(velvet) * 0.252
@@ -261,11 +264,19 @@ def wings(a, b, rate, gain, pan=(0, 0)):
     return out
 
 
+def heartbeat(out, level=1.0):
+    """Under the quiet parts: at the voice in the rock, before the prayer is heard, before he sees."""
+    for a, b in ((M["listen"] + 0.2, M["break"] - 0.5), (M["pray"] + 1.1, M["pray"] + (2.5 if COMPOSED else 3.3)), (M["wash"] - 0.05, M["see"] - 0.1)):
+        t = a
+        while t < b: place(out, djembe("bass"), t, 0.40 * level); place(out, djembe("bass"), t + 0.24, 0.24 * level); t += 0.94
+
+
 def effects():
-    fx = buf(); add = lambda x, t, g, pan=0.0: place(fx, x, max(0, t), g, pan)
+    fx = buf(); add = lambda x, t, g, pan=0.0: place(fx, x, max(0, t), g, pan); ours = lambda name: np.zeros((SR // 10, 2)) if COMPOSED else sound(name)
+    if COMPOSED: heartbeat(fx, 0.85)
     # 1 a hundred thousand feet
     e = M["map"]; add(sound("boom-1"), 0, 0.9); add(bed("deep-rumble", e, 1.0, 0.05, 0.4), 0, 0.75); add(swish(2.4, 160, 2600, 0.9), 0.05, 0.75); add(sound("flight-2"), 1.3, 0.5)
-    for k in range(10): place(fx, steps(0.012 * k, e, STEP, 0.26 if k < 5 else 0.14, (-0.9 + 0.2 * k, 0.9 - 0.2 * k)), 0)
+    for k in range(10): place(fx, steps(0.012 * k, e, FEET, 0.26 if k < 5 else 0.14, (-0.9 + 0.2 * k, 0.9 - 0.2 * k)), 0)
     for _ in range(90): t = e * rng.random(); add(np.stack([ting(0.3, rng.uniform(1900, 4800))] * 2, 1) * 0.4, t, 0.03 + 0.04 * rng.random(), rng.uniform(-0.9, 0.9))
     add(crowd(2.2, 4), 0.1, 0.40); add(bed("wind", 1.6, 1.0, 0.5, 0.3), M["light"] - 0.2, 0.40)
     # 2 the line burns, the towns fall
@@ -286,7 +297,7 @@ def effects():
     # 7 glass, and two teams at work
     g = M["glass"]; add(swish(1.3, 300, 5200, 0.55), g - 0.25, 0.40); t, i = g + 0.55, 0
     while t < M["voice"] - 0.5: add(in_the_air(clang(0.5)[: int(0.5 * SR)], 0.55, 1.0, 1700), t, 0.10, -0.75 if i % 2 else 0.75); add(burst(0.12, 200, 1800, 30), t, 0.14, -0.75 if i % 2 else 0.75); t += 0.235; i += 1
-    add(sound("bloom-major"), M["voice"] - 0.44, 0.30); add(swish(0.5, 240, 2400, 0.9), M["voice"] - 0.5, 0.35)
+    add(ours("bloom-major"), M["voice"] - 0.44, 0.30); add(swish(0.5, 240, 2400, 0.9), M["voice"] - 0.5, 0.35)
     # 8 picks; then nothing; then a voice
     cave = lambda x, wet=0.45: reverb(np.stack([x] * 2, 1) if x.ndim == 1 else x, 1.5, wet)
     for t in PICKS: add(cave(clang(0.9)), t, 0.30); add(burst(0.4, 80, 1400, 12), t, 0.75); add(burst(0.5, 900, 5200, 9), t + 0.01, 0.20); place(fx, rubble(t + 0.05, t + 0.6, 22, 0.16), 0)
@@ -296,7 +307,7 @@ def effects():
     # 9 the last wall, the water
     k, r, z = M["break"], M["ride"], M["fill"]; add(cave(clang(0.9)), k, 0.28); add(sound("boom-2"), k - 0.01, 0.9); add(burst(1.2, 80, 3600, 3.4), k, 0.95); place(fx, rubble(k, k + 0.75, 120, 0.40), 0); add(splash(z - k + 1.0) * env(int((z - k + 1.0) * SR), 0.7, 0.9)[:, None], k + 0.25, 0.80); add(bed("deep-rumble", z - r + 0.3, 1.0, 0.1, 0.4), r, 0.80); add(swish(z - r + 0.1, 150, 2600, 0.92), r, 0.95)
     for i in range(9): add(swish(0.30, 300, 1900, 0.5, (0.9, -0.9) if i % 2 else (-0.9, 0.9)), r + 0.18 + 0.255 * i, 0.30)
-    add(splash(1.4) * (np.exp(-secs(1.4) * 1.6))[:, None], z - 0.03, 0.75); add(sound("bloom-major"), z - 0.02, 0.30)
+    add(splash(1.4) * (np.exp(-secs(1.4) * 1.6))[:, None], z - 0.03, 0.75); add(ours("bloom-major"), z - 0.02, 0.30)
     # 10 fires, all round
     a, b = M["ring"], M["pray"]; add(bed("deep-rumble", b - a, 1.0, 0.4, 0.05), a, 0.75); add(crowd(b - a - 0.1, 2) * np.linspace(0.25, 1, int((b - a - 0.1) * SR))[:, None], a, 0.62)
     for i in range(34): t = a + 0.2 + 3.2 * i / 34; s2 = 1 - i / 34; add(burst(0.55, 110, 1500, 6, 0.05), t, 0.20, (-0.95 if i % 2 else 0.95) * (0.2 + 0.8 * s2))
@@ -328,7 +339,7 @@ def effects():
     # 15 the pool; water over the eyes; light
     a, w, s0 = M["pool"], M["wash"], M["see"]; add(splash(w - a + 0.1, 0.35) * env(int((w - a + 0.1) * SR), 0.3, 0.2)[:, None], a, 0.14); add(bandpass(crowd(w - a, 9), 300, 1400), a, 0.10)
     for t in (a + 1.5, a + 2.1, a + 2.7): add(splash(0.5) * np.exp(-secs(0.5) * 7)[:, None], t, 0.24, 0.1)
-    add(splash(0.9) * np.exp(-secs(0.9) * 4)[:, None], w - 0.03, 0.75); add(lowpass(splash(s0 - w), 340), w, 0.50); add(lowpass(sound("rise"), 3400), s0 - 1.05, 0.35); add(sound("finale-hit"), s0 - 0.02, 0.42); add(sound("bloom-major"), s0 - 0.02, 0.36); add(burst(2.0, 2400, 9000, 2.0, 0.01), s0, 0.09); add(splash(M["end"] - s0, 0.3) * env(int((M["end"] - s0) * SR), 0.5, 0.4)[:, None], s0, 0.10)
+    add(splash(0.9) * np.exp(-secs(0.9) * 4)[:, None], w - 0.03, 0.75); add(lowpass(splash(s0 - w), 340), w, 0.50); add(lowpass(ours("rise"), 3400), s0 - 1.05, 0.35); add(ours("finale-hit"), s0 - 0.02, 0.42); add(ours("bloom-major"), s0 - 0.02, 0.36); add(burst(2.0, 2400, 9000, 2.0, 0.01), s0, 0.09); add(splash(M["end"] - s0, 0.3) * env(int((M["end"] - s0) * SR), 0.5, 0.4)[:, None], s0, 0.10)
     # 16 up over the dark land
     z = M["end"]; add(swish(1.2, 180, 2700, 0.94), z - 1.15, 0.55); add(sound("boom-1"), z - 0.02, 0.8); add(swish(3.6, 3400, 150, 0.10), z, 0.65); add(sound("flight-2"), z + 0.4, 0.38); return 0.62 * fx + 0.38 * lowpass(fx, 4200)      # the top rounded off
 
@@ -347,13 +358,19 @@ def make_room(voice, bed, clear=13.0):
     return low * (1 - 0.22 * talk)[:, None] + mid * gain[:, None] + high * np.sqrt(gain)[:, None]
 
 
+def composed():
+    """The composed track, with a little more weight in the deepest drums."""
+    y = np.pad(sf.read(TRACK, always_2d=True)[0], ((0, SR), (0, 0)))[:N]; return (y + 0.45 * sosfiltfilt(butter(2, [28, 75], "band", fs=SR, output="sos"), y, axis=0)) * (TRACK_LEVEL / SCORE_LEVEL)
+
+
 def main():
-    voice, _ = sf.read(ROOT / "public" / "audio" / "voice.wav"); score, fx = music()[:N], effects()[:N]; score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 1.42
+    voice, _ = sf.read(ROOT / "public" / "audio" / "voice.wav"); fx = effects()[:N]; score = composed() if COMPOSED else music()[:N]; score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 1.42
     score *= SCORE_LEVEL; fx *= 0.60; hush = 1 - np.maximum.reduce([0.985 * window(M["pray"] + 0.02, M["pray"] + 0.34, 0.03, 0.45), 0.80 * window(M["breach"] - 0.10, M["breach"] - 0.035, 0.03, 0.02), 0.90 * window(M["listen"] - 0.02, M["listen"] + 0.45, 0.10, 0.5), 0.72 * window(M["wash"] + 0.12, M["see"] - 0.12, 0.12, 0.10)])[:N, None]; score *= hush; fx *= hush        # held breaths: before the blow, at the voice, before the prayer, before he sees
-    both = make_room(voice, score + fx); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
+    both = make_room(voice, score + fx, 14.0 if COMPOSED else 13.0); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}; print("music:", "the composed track" if COMPOSED else "our own score")
     mix = np.tanh(sum(parts.values()) * 0.92); t = np.arange(N) / SR; mix *= (0.5 + 0.5 * np.cos(np.pi * np.clip((t - (DUR - 1.35)) / 1.28, 0, 1)))[:, None] * np.clip(t / 0.004, 0, 1)[:, None]      # the last chord fades, and the film can start again
     mix *= MIX_LEVEL; assert np.abs(mix).max() < 0.95, np.abs(mix).max(); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:
+        sf.write(ROOT / "out" / "music.wav", score, SR, subtype="FLOAT"); sf.write(ROOT / "out" / "fx.wav", fx, SR, subtype="FLOAT")
         for k, v in parts.items(): sf.write(ROOT / "out" / f"{k}.wav", v, SR, subtype="FLOAT")
     db = lambda x: 20 * np.log10(np.sqrt(np.mean(x**2)) + 1e-9); cuts = sorted(M.values()) + [DUR]; names = {v: k for k, v in M.items()}
     for a, b in zip(cuts, cuts[1:]):
