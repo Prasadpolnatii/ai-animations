@@ -33,12 +33,15 @@ jobs:
       pieces: ${{ steps.order.outputs.pieces }}
       things: ${{ steps.keys.outputs.things }}
       sets: ${{ steps.keys.outputs.sets }}
+      groups: ${{ steps.keys.outputs.groups }}
+      apart: ${{ steps.keys.outputs.apart }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             .github
             one-prayer
+            eden
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)
@@ -46,12 +49,14 @@ jobs:
       - id: keys
         run: |
           cd "${{ steps.order.outputs.film }}"
-          things=$(cat assets/*.py map/*.py scripts/assets.sh | sha256sum | cut -c1-16)
-          sets=$(cat lens/{core,sculpt,lens,shapes,people,army,zion,siege,tunnel,relics,stage,earth}.h | sha256sum | cut -c1-16)
-          { echo "things=things-$things"; echo "sets=sets-$things-$sets"; } | tee -a "$GITHUB_OUTPUT"
+          things=$(cat $(ls assets/*.py assets/*.json map/*.py scripts/assets.sh 2>/dev/null) | sha256sum | cut -c1-16)
+          sets=$(cat $(ls lens/*.h | grep -v -E "/(shots|film|fx|paint|light|img)\.h") | sha256sum | cut -c1-16)
+          # a film whose sets take long to build lists them in scripts/sets.json; otherwise every computer builds the few it needs
+          if [ -f scripts/sets.json ]; then groups=$(jq -c . scripts/sets.json) apart=true; else groups='[{"name":"none","moments":"0"}]' apart=false; fi
+          { echo "things=things-$things"; echo "sets=sets-$things-$sets"; echo "groups=$groups"; echo "apart=$apart"; } | tee -a "$GITHUB_OUTPUT"
 
   things:
-    name: Map, stone textures, ancient letters
+    name: Map, stone textures, letters and carvings
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -75,7 +80,7 @@ jobs:
         working-directory: ${{ needs.plan.outputs.film }}
         run: |
           python3 -m venv ~/py && source ~/py/bin/activate
-          pip install -q numpy scipy pillow opencv-python-headless fonttools brotli
+          pip install -q numpy scipy pillow opencv-python-headless fonttools brotli pyshp
           bash scripts/assets.sh
           du -sh assets/*
       - if: steps.have.outputs.cache-hit != 'true'
@@ -90,15 +95,12 @@ jobs:
   sets:
     name: Build the sets (${{ matrix.group.name }})
     needs: [plan, things]
+    if: needs.plan.outputs.apart == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       matrix:
-        group:       # one moment in every set; the army and the city share pieces, so they are built together
-          - { name: city, moments: "1,18" }
-          - { name: map, moments: "4.5,12" }
-          - { name: wall, moments: "9,14" }
-          - { name: tunnel, moments: "26,56" }
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}       # one moment in every set
     steps:
       - uses: actions/cache/restore@v4
         id: have
@@ -136,6 +138,7 @@ jobs:
   draw:
     name: Piece ${{ matrix.piece.n }} (pictures ${{ matrix.piece.from }} to ${{ matrix.piece.to }})
     needs: [plan, things, sets]
+    if: ${{ !cancelled() && needs.things.result == 'success' && (needs.sets.result == 'success' || needs.sets.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     strategy:
@@ -156,12 +159,16 @@ jobs:
             ${{ needs.plan.outputs.film }}/assets/textures
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
+        if: needs.plan.outputs.apart == 'true' && contains(needs.plan.outputs.groups, '"city"')
         with: { key: "${{ needs.plan.outputs.sets }}-city", path: "${{ needs.plan.outputs.film }}/cache", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
+        if: needs.plan.outputs.apart == 'true' && contains(needs.plan.outputs.groups, '"map"')
         with: { key: "${{ needs.plan.outputs.sets }}-map", path: "${{ needs.plan.outputs.film }}/cache", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
+        if: needs.plan.outputs.apart == 'true' && contains(needs.plan.outputs.groups, '"wall"')
         with: { key: "${{ needs.plan.outputs.sets }}-wall", path: "${{ needs.plan.outputs.film }}/cache", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
+        if: needs.plan.outputs.apart == 'true' && contains(needs.plan.outputs.groups, '"tunnel"')
         with: { key: "${{ needs.plan.outputs.sets }}-tunnel", path: "${{ needs.plan.outputs.film }}/cache", fail-on-cache-miss: true }
       - name: Tools
         working-directory: ${{ needs.plan.outputs.film }}
@@ -186,6 +193,7 @@ jobs:
   join:
     name: Join the pieces and add the sound
     needs: [plan, draw]
+    if: ${{ !cancelled() && needs.draw.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

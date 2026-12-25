@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Fetch and build everything the picture engine reads (about 230 MB, all outside Git):
+# Fetch and build everything the picture engine reads (about 390 MB, all outside Git):
 #   assets/textures   photographed stone and sand, Poly Haven (CC0)
-#   assets/letters    the map names, the king's seal, the words in the tunnel and the enemy's record
-#   assets/map        satellite colour and heights, from Assyria down to Jerusalem, and the army's roads
-# Needs python3 with numpy, scipy, pillow, opencv-python-headless, fonttools and brotli.
+#   assets/letters    the names of the rivers, the phone's search, the carved doors, the last pages of the Bible
+#   assets/map        satellite colour, heights and sea floor, the four rivers and the lost river systems
+# Needs python3 with numpy, scipy, pillow, opencv-python-headless, fonttools, brotli and pyshp.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p assets/map assets/letters cache/tiles
