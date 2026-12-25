@@ -34,7 +34,7 @@ sink, go black and turn to gold, and each new picture is made of the one before.
 | 59.5–62.3 | Down, and between the golden letters as through a canyon | |
 | 62.3–66 | Time runs backwards: the dice rise to where they began, and the film can start again without a seam | COMMENT: YOUR MOVE LORD |
 
-25 hooks, never more than 5 seconds apart, and never two texts at once (`node checks/hooks.mjs`).
+26 hooks, never more than 5 seconds apart, and never two texts at once (`node checks/hooks.mjs`).
 
 ## Facts and sources
 
