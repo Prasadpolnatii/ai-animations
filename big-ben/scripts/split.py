@@ -60,13 +60,19 @@ def draw(n, only):
     return out
 
 
-# seconds for one finished 4K frame of each shot on four cores
-EFFORT = {"hook": 1.6, "city": 5.2, "gears": 3.2, "plaque": 3.2, "bells": 3.4, "page": 3.6, "parliament": 5.0, "strike": 3.6}
+# seconds for one finished 4K frame of each shot on four cores, measured
+EFFORT = {"hook": 1.3, "city": 6.5, "gears": 2.0, "plaque": 2.2, "bells": 2.0, "page": 2.5, "parliament": 2.4, "strike": 2.2}
+DIVE = 1.2, 15  # the city's last seconds go into the clock face: a huge picture, and slow
+
+
+def effort(f):
+    name, end = next((k, b) for k, (a, b) in SCORE["shots"].items() if at(a) <= f < at(b))
+    return DIVE[1] if name == "city" and f >= at(end - DIVE[0]) else EFFORT[name]
 
 
 def film(n):
     total, hook = at(SCORE["duration"]), at(SCORE["shots"]["hook"][1])  # shot 1 has its own pictures, so no piece runs across its end
-    cost = [next(EFFORT[k] for k, (a, b) in SCORE["shots"].items() if at(a) <= f < at(b)) for f in range(total)]
+    cost = [effort(f) for f in range(total)]
     first = max(1, round(n * sum(cost[:hook]) / sum(cost)))
     out = []
     for a, b, pieces, pictures_from in ((0, hook, first, "shot1"), (hook, total, n - first, "plates")):
