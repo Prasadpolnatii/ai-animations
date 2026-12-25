@@ -11,7 +11,7 @@ import subprocess
 
 import numpy as np
 import soundfile as sf
-from scipy.signal import butter, sosfilt
+from scipy.signal import butter, sosfilt, sosfiltfilt
 
 SR = 48000
 HERE = pathlib.Path(__file__).resolve().parent
@@ -50,6 +50,11 @@ def room_tone(x, gain, seconds, spare):
         out[i : i + grain] += x[k : k + grain] * np.hanning(grain) * dice.choice([-1, 1])
     out = out[: int(seconds * SR)]
     return out * gain * np.sqrt(np.median(level[calm])) / np.sqrt(np.mean(out**2))
+
+
+def gentle_s(x, limit=0.085):
+    """Holds back only the sharpest "s" sounds: the 4.3-10 kHz band, and only where it rises above `limit`."""
+    band = sosfiltfilt(butter(2, [4300, 10000], "band", fs=SR, output="sos"), x); level = np.sqrt(sosfiltfilt(butter(1, 45, "low", fs=SR, output="sos"), band**2).clip(1e-9)); return x + band * (np.minimum(1, (limit / level) ** 0.75) - 1)
 
 
 def main():
@@ -101,7 +106,7 @@ def main():
             cards.append({"from": card[0]["at"], "to": round(last, 3), "words": card})
     for take, n in used.items():
         assert n == len(HEARD[take]), f"{take}: {len(HEARD[take]) - n} spoken words are not placed"
-    out = np.tanh(out * 1.05)
+    out = gentle_s(np.tanh(out * 1.05))
     (ROOT / "public" / "audio").mkdir(parents=True, exist_ok=True)
     sf.write(ROOT / "public" / "audio" / "voice.wav", out, SR, subtype="PCM_16")
     for a, b in zip(cards, cards[1:]):  # a card is fully gone before the next one arrives
