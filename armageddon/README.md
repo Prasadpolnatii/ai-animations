@@ -8,7 +8,7 @@ Everything on screen is made by code. The pictures come from our own ray-tracing
 one in `../petra`); the titles and captions are React + Remotion (`src/`); the score is played by our own scripts
 (`audio/`). No video clips, no AI pictures.
 
-**Status:** the 1080×1920 preview is approved; the 4K version is being rendered.
+**Status:** the 1080×1920 preview is approved, and the 4K version (2160×3840) is made from the same code.
 
 ## Storyboard: a hook at least every five seconds
 
