@@ -1,6 +1,6 @@
 # 185,000 vs One Prayer
 
-A 9:16 Short (30 fps, 71.2 s) for @CalledtoServe about **Hezekiah and the night of 701 BC** (2 Kings 18–20). An empire marches
+A 9:16 Short (30 fps, 74.2 s) for @CalledtoServe about **Hezekiah and the night of 701 BC** (2 Kings 18–20). An empire marches
 from Nineveh down the real map, forty-six towns fall, and one city is left. Its king cuts a tunnel to save the water, then
 kneels with the enemy's letter in front of him. The film ends in that same water, seven hundred years later, and on one light
 that is still burning.
@@ -27,16 +27,17 @@ one in `../armageddon`); the titles and captions are React + Remotion (`src/`); 
 | 34.1–39.0 s | Up from the pool until the city lies in a ring of enemy fires | **Surrounded**, **"Your God can't save you"** |
 | 39.0–44.4 s | The king on the floor of the temple court, his crown beside him; then straight up into the night | **He prayed** |
 | 44.4–50.4 s | One circle of light, and every fire goes out. Morning over an empty camp | **One night**, "2 Kings 19:35" |
-| 50.4–57.3 s | Along the enemy's clay record; its words become a cage, and the bird leaves it | **The enemy's own record**, **Like a caged bird** |
-| 57.3–60.1 s | Wading through the tunnel as it is today | **You can walk it today** |
-| 60.1–66.6 s | A blind man bends over the same water; it goes dark; we open our eyes with him | **700 years later**, **He could see** |
-| 66.6–71.2 s | Up from Jerusalem until the whole land is dark and one light still burns | **Surrounded tonight?**, **Comment: One night** |
+| 50.4–53.4 s | The real map again, the other way round: the line lets go of Judah, runs back up the coast, and we fall onto Nineveh | **He went home**, NINEVEH |
+| 53.4–60.3 s | Out of the map into the enemy's clay record; its words become a cage, and the bird leaves it | **The enemy's own record**, **Like a caged bird** |
+| 60.3–63.1 s | Wading through the tunnel as it is today | **You can walk it today** |
+| 63.1–69.6 s | A blind man bends over the same water; it goes dark; we open our eyes with him | **700 years later**, **He could see** |
+| 69.6–74.2 s | Up from Jerusalem until the whole land is dark and one light still burns | **Surrounded tonight?**, **Comment: One night** |
 
 ## Facts and sources
 
 - **The story.** 2 Kings 18–20, told again in Isaiah 36–39 and 2 Chronicles 32. On screen: the fortified towns fall (18:13), the
   message that no god has saved anyone from Assyria (18:33–35, 19:10–13; "Your God can't save you" is our short form of it), the
-  letter laid out before God (19:14), the night (19:35), the pool and the tunnel (20:20). He goes in sackcloth (19:1), so his
+  letter laid out before God (19:14), the night (19:35), the king of Assyria back in Nineveh (19:36), the pool and the tunnel (20:20). He goes in sackcloth (19:1), so his
   crown is on the floor.
 - **185,000** is the Bible's number, in 2 Kings 19:35 and Isaiah 37:36. No other ancient text gives one.
 - **46 cities.** Sennacherib's own annals: 46 strong walled cities of Judah, and small towns without number
@@ -53,7 +54,7 @@ one in `../armageddon`); the titles and captions are React + Remotion (`src/`); 
   "the voice of a man calling to his fellow" was heard; then they broke through, pick against pick, and the water ran
   ([Siloam inscription](https://en.wikipedia.org/wiki/Siloam_inscription), now in Istanbul). The letters that shine on the wall in the film are
   those real words, in the real script.
-- **The enemy's record.** Clay prisms in London, Chicago and Jerusalem. The Taylor Prism is in the British Museum. Sennacherib says he shut
+- **The enemy's record.** Clay prisms in London, Chicago and Jerusalem. The Taylor Prism, in the British Museum, was found in the ruins of Nineveh in 1830. Sennacherib says he shut
   Hezekiah in Jerusalem "like a caged bird"; he never says he took the city
   ([Biblical Archaeology Society](https://library.biblicalarchaeology.org/sidebar/sennacherib-boasts-of-his-conquests-in-judah/)).
 - **The pool.** Jesus sends the blind man to "wash in the Pool of Siloam" (John 9:7). The steps of the pool of his day were found in 2004;

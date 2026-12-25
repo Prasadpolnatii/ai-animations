@@ -334,201 +334,243 @@
   ]
  },
  {
-  "from": 52.837,
-  "to": 53.867,
+  "from": 50.74,
+  "to": 51.28,
   "words": [
    {
-    "text": "46",
+    "text": "The",
     "gold": false,
-    "at": 52.837
+    "at": 50.74
    },
    {
-    "text": "cities,",
+    "text": "king",
     "gold": false,
-    "at": 53.177
+    "at": 50.83
+   },
+   {
+    "text": "went",
+    "gold": false,
+    "at": 50.95
+   },
+   {
+    "text": "home",
+    "gold": false,
+    "at": 51.13
    }
   ]
  },
  {
-  "from": 53.917,
-  "to": 54.57,
-  "words": [
-   {
-    "text": "taken.",
-    "gold": true,
-    "at": 53.917
-   }
-  ]
- },
- {
-  "from": 54.62,
-  "to": 55.81,
-  "words": [
-   {
-    "text": "But",
-    "gold": false,
-    "at": 54.62
-   },
-   {
-    "text": "Jerusalem?",
-    "gold": true,
-    "at": 54.745
-   }
-  ]
- },
- {
-  "from": 55.87,
-  "to": 57.265,
-  "words": [
-   {
-    "text": "He",
-    "gold": false,
-    "at": 55.87
-   },
-   {
-    "text": "never",
-    "gold": true,
-    "at": 55.945
-   },
-   {
-    "text": "says",
-    "gold": false,
-    "at": 56.105
-   },
-   {
-    "text": "he",
-    "gold": false,
-    "at": 56.265
-   },
-   {
-    "text": "took",
-    "gold": true,
-    "at": 56.425
-   },
-   {
-    "text": "it.",
-    "gold": false,
-    "at": 56.565
-   }
-  ]
- },
- {
-  "from": 57.5,
-  "to": 58.828,
-  "words": [
-   {
-    "text": "And",
-    "gold": false,
-    "at": 57.5
-   },
-   {
-    "text": "that",
-    "gold": false,
-    "at": 57.8
-   },
-   {
-    "text": "tunnel?",
-    "gold": true,
-    "at": 58.04
-   }
-  ]
- },
- {
-  "from": 61.795,
-  "to": 62.785,
-  "words": [
-   {
-    "text": "Jesus",
-    "gold": true,
-    "at": 61.795
-   },
-   {
-    "text": "sent",
-    "gold": false,
-    "at": 61.975
-   },
-   {
-    "text": "a",
-    "gold": false,
-    "at": 62.215
-   },
-   {
-    "text": "blind",
-    "gold": true,
-    "at": 62.355
-   },
-   {
-    "text": "man",
-    "gold": false,
-    "at": 62.555
-   }
-  ]
- },
- {
-  "from": 62.835,
-  "to": 64.43,
+  "from": 51.33,
+  "to": 52.33,
   "words": [
    {
     "text": "to",
     "gold": false,
-    "at": 62.835
+    "at": 51.33
+   },
+   {
+    "text": "Nineveh.",
+    "gold": true,
+    "at": 51.47
+   }
+  ]
+ },
+ {
+  "from": 55.862,
+  "to": 56.702,
+  "words": [
+   {
+    "text": "46",
+    "gold": false,
+    "at": 55.862
+   },
+   {
+    "text": "cities,",
+    "gold": false,
+    "at": 56.192
+   }
+  ]
+ },
+ {
+  "from": 56.752,
+  "to": 57.549,
+  "words": [
+   {
+    "text": "taken.",
+    "gold": true,
+    "at": 56.752
+   }
+  ]
+ },
+ {
+  "from": 57.599,
+  "to": 58.79,
+  "words": [
+   {
+    "text": "But",
+    "gold": false,
+    "at": 57.599
+   },
+   {
+    "text": "Jerusalem?",
+    "gold": true,
+    "at": 57.814
+   }
+  ]
+ },
+ {
+  "from": 58.84,
+  "to": 60.2,
+  "words": [
+   {
+    "text": "He",
+    "gold": false,
+    "at": 58.84
+   },
+   {
+    "text": "never",
+    "gold": true,
+    "at": 58.91
+   },
+   {
+    "text": "says",
+    "gold": false,
+    "at": 59.07
+   },
+   {
+    "text": "he",
+    "gold": false,
+    "at": 59.23
+   },
+   {
+    "text": "took",
+    "gold": true,
+    "at": 59.37
+   },
+   {
+    "text": "it.",
+    "gold": false,
+    "at": 59.49
+   }
+  ]
+ },
+ {
+  "from": 60.5,
+  "to": 61.828,
+  "words": [
+   {
+    "text": "And",
+    "gold": false,
+    "at": 60.5
+   },
+   {
+    "text": "that",
+    "gold": false,
+    "at": 60.8
+   },
+   {
+    "text": "tunnel?",
+    "gold": true,
+    "at": 61.04
+   }
+  ]
+ },
+ {
+  "from": 64.795,
+  "to": 65.785,
+  "words": [
+   {
+    "text": "Jesus",
+    "gold": true,
+    "at": 64.795
+   },
+   {
+    "text": "sent",
+    "gold": false,
+    "at": 64.975
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 65.215
+   },
+   {
+    "text": "blind",
+    "gold": true,
+    "at": 65.355
+   },
+   {
+    "text": "man",
+    "gold": false,
+    "at": 65.555
+   }
+  ]
+ },
+ {
+  "from": 65.835,
+  "to": 67.43,
+  "words": [
+   {
+    "text": "to",
+    "gold": false,
+    "at": 65.835
    },
    {
     "text": "wash",
     "gold": true,
-    "at": 62.995
+    "at": 65.995
    },
    {
     "text": "in",
     "gold": false,
-    "at": 63.215
+    "at": 66.215
    },
    {
     "text": "its",
     "gold": false,
-    "at": 63.335
+    "at": 66.335
    },
    {
     "text": "water.",
     "gold": false,
-    "at": 63.455
+    "at": 66.455
    }
   ]
  },
  {
-  "from": 68.67,
-  "to": 69.505,
+  "from": 71.67,
+  "to": 72.505,
   "words": [
    {
     "text": "God",
     "gold": false,
-    "at": 68.67
+    "at": 71.67
    },
    {
     "text": "only",
     "gold": false,
-    "at": 68.935
+    "at": 71.935
    },
    {
     "text": "needed",
     "gold": false,
-    "at": 69.295
+    "at": 72.295
    }
   ]
  },
  {
-  "from": 69.555,
-  "to": 70.795,
+  "from": 72.555,
+  "to": 73.795,
   "words": [
    {
     "text": "one",
     "gold": true,
-    "at": 69.555
+    "at": 72.555
    },
    {
     "text": "night.",
     "gold": true,
-    "at": 69.895
+    "at": 72.895
    }
   ]
  }

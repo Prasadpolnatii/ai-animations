@@ -20,6 +20,7 @@ inline V3 compass(float bearing, float el = 0) { return {sinf(rad(bearing)) * co
 /** The lighting set-ups. */
 inline Look lookNamed(const string& n) {
   Look L; L.fog = 0; L.shafts = 0; L.sky = 1; const V3 moon{.30f, .46f, .95f};
+  if (n == "mapdawn") { L.zenith = L.horizon = L.glow = {}; L.fill = {.32f, .39f, .52f}; L.sun = compass(102, 27); L.sunCol = {3.9f, 3.25f, 2.45f}; L.stars = .6f; }
   if (n == "map" || n == "late") { L.zenith = L.horizon = L.glow = {}; L.fill = {.34f, .40f, .50f}; L.sun = n == "map" ? compass(238, 38) : compass(262, 24); L.sunCol = n == "map" ? V3{3.7f, 3.3f, 2.75f} : V3{3.8f, 3.05f, 2.15f}; L.stars = n == "map" ? .6f : 0; }
   if (n == "mapnight") { L.zenith = L.horizon = L.glow = {}; L.sun = compass(200, 34); L.sunCol = moon * .8f; L.sky = .10f; L.stars = 5; L.night = 1; L.fill = {.03f, .04f, .07f}; }
   if (n == "dusk") { L.sun = compass(282, 8); L.sunCol = V3{4.0f, 3.05f, 2.1f}; L.zenith = {.09f, .17f, .34f}; L.horizon = {.46f, .42f, .40f}; L.glow = {.70f, .44f, .20f}; L.fill = {.24f, .25f, .29f}; L.open = {.20f, .235f, .31f}; L.fog = .00030f; L.fogFall = .006f; L.shafts = .8f; L.fogCol = {.34f, .33f, .34f}; L.clouds = .8f; }

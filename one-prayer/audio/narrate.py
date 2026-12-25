@@ -21,7 +21,7 @@ LINES = {
     "F": (72, "Then the army came, with a message: Your God can't save you."),
     "G": (72, "Hezekiah laid that message before God. And he prayed."),
     "H": (86, "That night, the angel of the Lord went out. By morning, it was over."),
-    "I": (72, "The enemy king left his own record. Forty-six cities, taken. But Jerusalem? He never says he took it."),
+    "I": (74, "The king went home to Nineveh. There, he left his own record. Forty-six cities, taken. But Jerusalem? He never says he took it."),
     "J": (83, "And that tunnel? You can still walk through it."),
     "K": (86, "Seven hundred years later, Jesus sent a blind man to wash in its water. He came back seeing."),
     "M": (85, "Surrounded tonight? God only needed one night."),

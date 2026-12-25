@@ -121,13 +121,17 @@ def orchestra():
     # 12 one night
     n = M["night"]; p["bass"].note("D1", n + 0.3, 2.6, 104); p["tremolo"].chord("D5 F#5 A5", n + 0.3, 2.2, 64).swell(n + 0.3, n + 2.4, 118, 26); p["choir"].chord("D4 A4 D5", n + 0.3, 1.0, 96).chord("D4 F#4 A4 D5", n + 1.3, 1.5, 84).swell(n + 0.3, n + 2.8, 124, 50); p["strings"].chord("D3 A3 D4 F#4", n + 0.3, 2.3, 84).swell(n + 0.3, n + 2.8, 120, 36); run(p["harp"], "D4 A4 D5 F#5 A5 D6 F#6 A6", n + 0.32, 0.08, 78, 0.9); drum(n + 0.3, 112); p["bells"].note("D4", n + 0.32, 2.6, 84)
     m = M["morning"]; p["flute"].line([("A5", m + 0.35), ("F#5", m + 0.95), ("E5", m + 1.3), ("D5", m + 1.75), (None, m + 2.8)], 62); p["slow_strings"].chord("G2 D3 B3", m + 0.1, 1.5, 46).chord("D3 A3 F#4", m + 1.6, 1.4, 48); p["harp"].line([("G3", m + 0.1), ("D4", m + 0.45), ("B4", m + 0.8), ("D3", m + 1.6), ("A3", m + 1.95), ("F#4", m + 2.3), (None, m + 3.0)], 66)
+    # 12b the army's own tune, walking away: fewer steps, further off, and the last note already in the major
+    h, e2 = M["home"], M["prism"]; p["horns"].line([("A4", h + 0.05), ("Bb4", h + 0.50), ("A4", h + 0.78), ("G4", h + 1.16), ("F4", h + 1.45), ("D4", h + 1.80), (None, h + 2.75)], 78); p["slow_strings"].chord("D3 A3 D4 F4", h, 1.15, 66).chord("Bb2 F3 D4", h + 1.16, 0.75, 64).chord("D3 A3 D4 F#4", h + 1.90, 1.0, 66); p["bass"].note("D2", h, 1.1, 84).note("Bb1", h + 1.16, 0.7, 82).note("D2", h + 1.90, 1.0, 84); run(p["harp"], "D6 A5 F5 D5 A4 F4 D4", h + 0.40, 0.13, 70, 0.7); p["tremolo"].chord("A4 D5", h + 0.3, 1.6, 48).swell(h + 0.3, h + 1.9, 90, 30)
+    for x, v in ((0.0, 96), (0.27, 80), (0.56, 74), (0.88, 64), (1.24, 54), (1.66, 42)): drum(h + x, v); p["cello"].note("D3", h + x, 0.18, v)
+    p["timpani"].note("D2", h + 1.90, 1.2, 70); p["bells"].note("D4", h + 1.92, 1.4, 60)
     # 13 the enemy's record: a riddle, then a cage, then wings
     c, o = M["prism"], M["open"]; seq = "D3 A3 F4 A3 E4 A3 F4 A3".split(); t, i = c + 0.1, 0
     while t < o - 0.25: p["pizz"].note(seq[i % 8], t, 0.2, 78); p["oud"].note(seq[(i + 2) % 8], t + 0.12, 0.2, 64) if i % 2 else None; t += 0.235; i += 1
     p["bass"].note("D2", c + 0.1, 2.2, 78).note("Bb1", c + 2.4, 1.6, 82).note("A1", c + 4.1, o - c - 4.3, 80); p["cello"].chord("D3 F3", c + 0.1, 2.2, 54).chord("Bb2 F3", c + 2.4, 1.6, 60).chord("A2 E3 C#4", c + 4.1, o - c - 4.3, 64); [(low("D2 D3", x, 0.3, 104), drum(x, 108)) for x in (c + 2.42, c + 3.16)]; run(p["glock"], "A5 D6 E6 F6 A6 D7", c + 2.85, 0.17, 56, 0.3); p["tremolo"].chord("A4 E5", c + 4.1, o - c - 4.2, 50).swell(c + 4.1, o, 24, 96)
     e = M["today"]; run(p["harp"], "A4 D5 F#5 A5 B5 D6 F#6 A6", o + 0.30, 0.075, 86, 0.9); p["strings"].chord("D3 A3 D4 F#4 A4", o + 0.32, 1.45, 92); p["flute"].line([("F#5", o + 0.35), ("A5", o + 0.65), ("B5", o + 0.95), ("D6", o + 1.25), (None, e + 0.2)], 82); p["choir"].chord("F#4 A4 D5", o + 0.32, 1.45, 84); p["bass"].note("D2", o + 0.32, 1.4, 88); p["horns"].chord("A3 D4 F#4", o + 0.32, 1.3, 74)
     # 14 the tunnel today
-    [p["harp"].note(x, e + 0.15 + 0.31 * j, 0.9, 64) for j, x in enumerate("B2 F#3 D4 F#4 B3 D4 F#4 A4".split())]; p["slow_strings"].chord("B2 F#3 D4", e + 0.1, 1.45, 56).chord("G2 D3 B3", e + 1.55, 1.25, 62); p["bass"].note("B1", e + 0.1, 1.4, 66).note("G1", e + 1.55, 1.2, 70); p["oohs"].chord("D4 F#4", e + 0.6, 2.0, 48)
+    [p["harp"].note(x, e + 0.15 + 0.31 * j, 0.9, 64) for j, x in enumerate("B2 F#3 D4 F#4 B3 D4 F#4 A4".split())]; p["slow_strings"].chord("B2 F#3 D4", e + 0.1, 1.45, 56).chord("G2 D3 B3", e + 1.55, 1.25, 62); p["bass"].note("B1", e + 0.1, 1.4, 66).note("G1", e + 1.55, 1.2, 70); p["oohs"].chord("D4 F#4", e + 1.75, 1.0, 46)
     # 15 seven hundred years later
     a, s0 = M["pool"], M["see"]; p["slow_strings"].chord("D3 A3 D4 F#4", a, 1.6, 74).chord("G2 D3 B3 D4", a + 1.6, 1.5, 78); p["cello"].line([("A3", a + 0.1), ("D4", a + 0.6), ("E4", a + 1.1), ("F#4", a + 1.6), ("E4", a + 2.1), ("D4", a + 2.45), (None, M["wash"])], 88); [p["harp"].note(x, a + 0.1 + 0.25 * j, 0.8, 68) for j, x in enumerate("D3 A3 D4 F#4 A4 F#4 G3 D4 G4 B4 D5 B4".split())]; p["bass"].note("D2", a, 1.55, 74).note("G1", a + 1.6, 1.45, 76); p["flute"].line([("A5", a + 0.6), ("B5", a + 1.35), ("A5", a + 1.6), (None, a + 2.6)], 54)
     p["tremolo"].chord("A4 E5", M["wash"] + 0.1, s0 - M["wash"] - 0.05, 40).swell(M["wash"] + 0.1, s0, 14, 110); L = M["end"] - s0; p["choir"].chord("D4 F#4 A4 D5", s0, 1.35, 116).chord("B3 D4 G4 B4", s0 + 1.35, L - 1.35, 110); p["strings"].chord("D3 A3 D4 F#4 A4", s0, 1.35, 112).chord("G2 D3 B3 D4 G4", s0 + 1.35, L - 1.35, 106); p["violins"].line([("F#5", s0), ("A5", s0 + 0.5), ("D6", s0 + 0.95), ("B5", s0 + 1.35), ("A5", s0 + 1.95), (None, M["end"] + 0.1)], 72); p["bells"].note("D4", s0, 2.6, 96).note("A4", s0, 2.6, 74); run(p["harp"], "D4 F#4 A4 D5 F#5 A5 D6 F#6", s0, 0.05, 90, 0.8); p["bass"].note("D2", s0, 1.3, 98).note("G1", s0 + 1.35, L - 1.35, 98); p["horns"].line([("A3", s0), ("D4", s0 + 0.45), ("F#4", s0 + 0.9), ("G4", s0 + 1.35), ("B4", s0 + 1.95), (None, M["end"])], 92); drum(s0, 96)
@@ -158,7 +162,7 @@ def big_room(x, seconds=3.6):
 
 def music():
     s = orchestra(); seat = dict(strings=(-0.15, 1.25), tremolo=(0.2, 1.1), cello=(0.35, 1.5), bass=(0.3, 2.6), pizz=(0.1, 1.05), horns=(-0.35, 1.2), trombones=(0.3, 1.2), tuba=(0.15, 1.7), trumpet=(0.25, 0.8), choir=(0, 1.55), oohs=(0, 1.05), reed=(-0.1, 2.4), flute=(-0.2, 1.7), harp=(-0.4, 1.2), oud=(0.15, 2.7), timpani=(0.05, 2.4), taiko=(0, 2.3), bells=(0.2, 1.1), glock=(0.3, 0.9), celesta=(0.25, 1.5), violins=(-0.3, 1.5), slow_strings=(-0.1, 1.5), frame=(-0.2, 1.4))
-    dry, hall, velvet = buf(), buf(), buf(); held = np.maximum.reduce([window(TOWNS[-1], M["ram"], 0.1, 0.1), window(M["next"], M["king"], 0.15, 0.2), window(M["ride"], M["fill"] + 0.3, 0.15, 0.25), window(M["night"] + 0.3, M["morning"], 0.15, 0.3), window(M["open"] + 0.3, M["today"], 0.15, 0.3), window(M["see"], DUR, 0.12, 0.2)])[:, None]
+    dry, hall, velvet = buf(), buf(), buf(); held = np.maximum.reduce([window(TOWNS[-1], M["ram"], 0.1, 0.1), window(M["next"], M["king"], 0.15, 0.2), window(M["ride"], M["fill"] + 0.3, 0.15, 0.25), window(M["night"] + 0.3, M["morning"], 0.15, 0.3), window(M["home"], M["prism"], 0.2, 0.3) * 0.6, window(M["open"] + 0.3, M["today"], 0.15, 0.3), window(M["see"], DUR, 0.12, 0.2)])[:, None]
     for k, x in s.items():
         pan, g = seat[k]; y = np.zeros_like(dry); y[: len(x)] = spread(x, pan)[: len(dry)] * g
         if k in ("violins", "strings", "tremolo", "choir"): y = highpass(y, 120)
@@ -167,7 +171,7 @@ def music():
         if k in ("strings", "violins", "choir"): y = y - 0.34 * sosfiltfilt(butter(2, [1900, 4600], "band", fs=SR, output="sos"), y, axis=0) * held; velvet += lowpass(y, 2600) * held * 0.10
         dry += y * (1 - far); hall += y * far
     deep = buf()                                                           # our own big drum doubles the orchestra's
-    for t, v in [(0, 1.3), (2 * STEP, 0.9), (M["map"], 1.1), (M["count"], 0.7), (TOWNS[-1], 1.1), (M["ram"], 1.0), (M["breach"], 1.7), (M["next"], 0.9), (M["break"], 1.5), (M["ride"], 1.1), (M["ride"] + 1.05, 1.0), (M["ring"] + 0.05, 0.9), (M["ring"] + 2.68, 1.2), (M["ring"] + 3.34, 1.1), (M["night"] + 0.30, 1.2), (M["prism"] + 2.42, 0.7), (M["see"], 0.9), (M["end"], 1.3)]: place(deep, taiko(1.0), t, v)
+    for t, v in [(0, 1.3), (2 * STEP, 0.9), (M["map"], 1.1), (M["count"], 0.7), (TOWNS[-1], 1.1), (M["ram"], 1.0), (M["breach"], 1.7), (M["next"], 0.9), (M["break"], 1.5), (M["ride"], 1.1), (M["ride"] + 1.05, 1.0), (M["ring"] + 0.05, 0.9), (M["ring"] + 2.68, 1.2), (M["ring"] + 3.34, 1.1), (M["night"] + 0.30, 1.2), (M["home"], 0.6), (M["home"] + 1.90, 0.7), (M["prism"] + 2.42, 0.7), (M["see"], 0.9), (M["end"], 1.3)]: place(deep, taiko(1.0), t, v)
     for a, b in ((M["listen"] + 0.2, M["break"] - 0.5), (M["pray"] + 1.1, M["pray"] + 3.3), (M["wash"] - 0.05, M["see"] - 0.1)):      # a heartbeat under the quiet parts
         t = a
         while t < b: place(deep, djembe("bass"), t, 0.40); place(deep, djembe("bass"), t + 0.24, 0.24); t += 0.94
@@ -302,20 +306,23 @@ def effects():
     # 12 the circle of light
     n = M["night"]; x = secs(2.6); add(np.sin(2 * np.pi * (74 * np.exp(-x * 1.9) + 27) * x) * np.exp(-x * 1.3), n + 0.28, 0.95); add(swish(2.6, 900, 5200, 0.22, (0, 0)), n + 0.22, 0.55); add(swish(2.6, 160, 1500, 0.45), n + 0.25, 0.80); add(bed("wind", 2.9, 1.0, 0.3, 0.8), n + 0.3, 0.60)
     for i in range(46): t = n + 0.45 + 1.9 * rng.random() ** 1.3; add(burst(0.34, 700, 3200, 9, 0.03), t, 0.075, rng.uniform(-0.95, 0.95))
-    m = M["morning"]; add(bed("wind", M["prism"] - m + 0.1, 1.0, 0.6, 0.6), m - 0.1, 0.26); birds = buf()
+    m = M["morning"]; add(bed("wind", M["home"] - m + 0.1, 1.0, 0.6, 0.6), m - 0.1, 0.26); birds = buf()
     def tweet(a, b, count, gain):
         for _ in range(count):
             t = a + (b - a) * rng.random(); f = rng.uniform(2500, 4200); d = rng.uniform(0.05, 0.11)
             for k in range(rng.integers(2, 6)): q = secs(d); place(birds, np.sin(2 * np.pi * np.cumsum(f * (1 + 0.16 * np.sin(np.pi * q / d) * (-1) ** k)) / SR) * np.sin(np.pi * q / d) ** 2, t + k * d * 1.35, gain, rng.uniform(-0.9, 0.9))
-    tweet(m + 0.5, M["prism"] - 0.3, 9, 0.020); tweet(M["pool"] + 0.2, M["wash"] - 0.2, 12, 0.020); tweet(M["see"] + 0.2, M["end"] - 0.2, 14, 0.024); fx += reverb(birds, 1.6, 0.4)
+    tweet(m + 0.5, M["home"] - 0.3, 9, 0.020); tweet(M["pool"] + 0.2, M["wash"] - 0.2, 12, 0.020); tweet(M["see"] + 0.2, M["end"] - 0.2, 14, 0.024); fx += reverb(birds, 1.6, 0.4)
     for i in range(7): add(burst(0.20, 160, 1100, 14, 0.04), m + 0.4 + 0.38 * i, 0.07, rng.uniform(-0.6, 0.6))
+    # 12b the line lets go, and runs home
+    h = M["home"]; add(swish(1.0, 260, 1500, 0.75, (-0.1, -0.3)), h - 0.05, 0.40); add(swish(1.9, 3600, 200, 0.42, (-0.4, 0.6)), h + 0.55, 0.62); add(sound("flight-4"), h + 0.55, 0.40); add(fire(1.2, 17) * np.exp(-secs(1.2) * 2.6), h, 0.22); add(bed("wind", 2.9, 1.0, 0.5, 0.5), h + 0.1, 0.34); add(bed("deep-rumble", 1.1, 1.0, 0.7, 0.2), M["prism"] - 1.1, 0.34); add(swish(1.0, 190, 2700, 0.92), M["prism"] - 0.95, 0.42)
+    for k in range(5): place(fx, steps(h + 0.013 * k, h + 1.7, 0.30 + 0.02 * k, 0.12, (-0.5 + 0.2 * k, 0.9)) * np.interp(np.arange(len(fx)) / SR, [h, h + 1.7], [1, 0.15])[:, None], 0)
     # 13 clay, gold, wings
     c, o = M["prism"], M["open"]; add(swish(1.8, 200, 1500, 0.5, (0.5, -0.5)), c, 0.28); grow = np.arange(c + 2.75, c + 3.9, 0.048)
     for i, t in enumerate(grow): add(np.stack([ting(0.7, 1500 * 2 ** (i / 26))] * 2, 1), t, 0.030, np.sin(i * 1.3) * 0.8)
-    add(np.stack([ting(1.8, 1180)] * 2, 1), grow[-1] + 0.05, 0.09); fx += wings(c + 3.2, o + 0.3, 0.294, 0.10); d = 0.42; x = secs(d); add(np.tanh(2 * np.sin(2 * np.pi * np.cumsum(620 * (1 + 0.35 * x / d + 0.05 * np.sin(2 * np.pi * 21 * x))) / SR)) * np.sin(np.pi * x / d) ** 1.5, o - 0.02, 0.035, -0.3); add(np.stack([ting(1.0, 2050)] * 2, 1), o + 0.40, 0.06, -0.3); fx += wings(o + 0.32, M["today"] - 0.05, 0.205, 0.30, (0, -0.1)); add(swish(1.2, 260, 3000, 0.88), M["today"] - 1.12, 0.40)
+    add(np.stack([ting(1.8, 1180)] * 2, 1), grow[-1] + 0.05, 0.09); fx += wings(c + 3.2, o + 0.3, 0.294, 0.065); d = 0.42; x = secs(d); add(np.tanh(2 * np.sin(2 * np.pi * np.cumsum(620 * (1 + 0.35 * x / d + 0.05 * np.sin(2 * np.pi * 21 * x))) / SR)) * np.sin(np.pi * x / d) ** 1.5, o - 0.02, 0.035, -0.3); add(np.stack([ting(1.0, 2050)] * 2, 1), o + 0.40, 0.06, -0.3); fx += wings(o + 0.32, M["today"] - 0.05, 0.205, 0.30, (0, -0.1)); add(swish(1.2, 260, 3000, 0.88), M["today"] - 1.12, 0.40)
     # 14 wading
     e = M["today"]; hollow = buf(); place(hollow, splash(2.9, 0.35) * env(int(2.9 * SR), 0.4, 0.5)[:, None], e, 0.12)
-    for i in range(6): place(hollow, splash(0.42, 0.9) * (np.sin(np.pi * np.clip(secs(0.42) / 0.42, 0, 1)) ** 1.4)[:, None], e + 0.12 + 0.49 * i, 0.26, 0.25 if i % 2 else -0.25)
+    for i in range(6): place(hollow, splash(0.42, 0.9) * (np.sin(np.pi * np.clip(secs(0.42) / 0.42, 0, 1)) ** 1.4)[:, None], e + 0.12 + 0.49 * i, 0.10 if i == 2 else 0.24, 0.25 if i % 2 else -0.25)      # the third step is a soft one: he is just starting to speak
     for _ in range(14): place(hollow, drip(rng.uniform(700, 1700)), e + 2.7 * rng.random(), 0.13, rng.uniform(-0.8, 0.8))
     fx += reverb(hollow, 2.4, 0.5)
     # 15 the pool; water over the eyes; light

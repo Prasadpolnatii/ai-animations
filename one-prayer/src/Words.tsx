@@ -29,13 +29,14 @@ const HOOKS: HookSpec[] = [
   { from: 36.76, to: M.pray - 0.05, lines: [{ text: "“YOUR GOD", size: 146 }, { text: "CAN'T", gold: true, size: 214, at: 37.18 }, { text: "SAVE YOU”", size: 146, at: 37.6 }] },
   { from: 41.72, to: 43.95, lines: [{ text: "HE PRAYED", gold: true, size: 158 }] },
   { from: M.night + 0.12, to: M.morning - 0.28, lines: [{ text: "ONE", size: 178 }, { text: "NIGHT", gold: true, size: 236, at: 44.8 }] },
-  { from: 50.78, to: 52.62, lines: [{ text: "THE ENEMY'S", size: 126 }, { text: "OWN RECORD", gold: true, size: 134, at: 51.15 }], sub: "now in the British Museum" },
-  { from: 54.5, to: M.today - 0.15, lines: [{ text: "LIKE A", size: 142 }, { text: "CAGED BIRD", gold: true, size: 142, at: 54.8 }], sub: "his own words about Hezekiah" },
-  { from: 57.55, to: M.pool - 0.14, lines: [{ text: "YOU CAN", size: 146 }, { text: "WALK IT", size: 156, at: 58.62 }, { text: "TODAY", gold: true, size: 214, at: 58.98 }] },
-  { from: 60.36, to: 62.72, lines: [{ text: "700 YEARS", gold: true, size: 158 }, { text: "LATER", size: 184, at: 60.95 }] },
-  { from: 64.3, to: M.end - 0.12, lines: [{ text: "HE COULD", size: 152 }, { text: "SEE", gold: true, size: 330, at: 64.72 }] },
-  { from: 66.94, to: 69.32, lines: [{ text: "SURROUNDED", size: 126 }, { text: "TONIGHT?", gold: true, size: 176, at: 67.42 }] },
-  { from: 69.5, to: 99, lines: [{ text: "COMMENT:", size: 118 }, { text: "ONE NIGHT", gold: true, size: 168, at: 69.72 }] },
+  { from: 50.55, to: 52.28, lines: [{ text: "HE WENT", size: 158 }, { text: "HOME", gold: true, size: 230, at: 51.05 }] },
+  { from: 53.78, to: 55.62, lines: [{ text: "THE ENEMY'S", size: 126 }, { text: "OWN RECORD", gold: true, size: 134, at: 54.15 }], sub: "now in the British Museum" },
+  { from: 57.5, to: M.today - 0.15, lines: [{ text: "LIKE A", size: 142 }, { text: "CAGED BIRD", gold: true, size: 142, at: 57.8 }], sub: "his own words about Hezekiah" },
+  { from: 60.55, to: M.pool - 0.14, lines: [{ text: "YOU CAN", size: 146 }, { text: "WALK IT", size: 156, at: 61.62 }, { text: "TODAY", gold: true, size: 214, at: 61.98 }] },
+  { from: 63.36, to: 65.72, lines: [{ text: "700 YEARS", gold: true, size: 158 }, { text: "LATER", size: 184, at: 63.95 }] },
+  { from: 67.3, to: M.end - 0.12, lines: [{ text: "HE COULD", size: 152 }, { text: "SEE", gold: true, size: 330, at: 67.72 }] },
+  { from: 69.94, to: 72.32, lines: [{ text: "SURROUNDED", size: 126 }, { text: "TONIGHT?", gold: true, size: 176, at: 70.42 }] },
+  { from: 72.5, to: 99, lines: [{ text: "COMMENT:", size: 118 }, { text: "ONE NIGHT", gold: true, size: 168, at: 72.72 }] },
 ];
 
 /** Gold that catches the light once as it lands. */
@@ -93,7 +94,7 @@ const Hook: React.FC = () => {
 type TagSpec = { from: number; to: number; top?: number; text: string; sub?: string; gold?: boolean };
 /** Small facts. Each has the top of the picture to itself. */
 const TAGS: TagSpec[] = [
-  { from: 48.6, to: M.prism - 0.2, text: "2 Kings 19:35", gold: true },
+  { from: 48.6, to: M.home - 0.2, text: "2 Kings 19:35", gold: true },
 ];
 const Tag: React.FC = () => {
   const t = useTime();
