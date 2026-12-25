@@ -4,7 +4,7 @@ github_plan.py test          a few pictures from six shots, to try the machinery
 A piece is a list of runs "SHOT FROM TO"; every run becomes one closed video file, so the join needs no second encode."""
 import json, sys
 CUT = [0, 270, 448, 630, 815, 1005, 1125, 1306, 1558, 1740, 1933, 2278, 2381, 2499, 2639, 2764, 2916, 3195, 3358, 3573, 3758, 4152, 4272]  # as in src/feature.h
-COST = [4.4, 9.4, 2.8, 12.2, 12.7, 12.8, 11.0, 11.2, 9.5, 9.5, 4.4, 8.0, 4.5, 9.6, 4.9, 8.8, 4.5, 10.0, 4.3, 6.7, 4.5, 4.7]             # seconds per picture, measured at 1080p
+COST = [11.8, 22.7, 11.4, 36.3, 38.0, 37.4, 33.5, 44.2, 33.8, 33.3, 14.8, 27.0, 12.0, 29.0, 14.2, 29.5, 17.0, 31.0, 12.0, 21.1, 15.4, 14.1]   # seconds per 4K picture, measured on one machine
 LEAST = 8   # pictures in the shortest run
 
 def whole(n):

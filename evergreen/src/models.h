@@ -148,7 +148,7 @@ inline B makeBough(uint32_t sd,float L,float droop,int stations,float nl,float s
     for(int s=-1;s<=1;s+=2){V3 d=norm(sd2*(float)s*0.85f+tg*r.r(0.55f,0.8f)+V3{0,r.r(-0.16f,0.05f),0});needles(p,d,l,nl,nl*0.115f);}
     if(i%2==0)needles(p,norm(tg+V3{r.r(-.2f,.2f),0.35f,0}),nl*1.2f,nl*0.8f,nl*0.10f);}
   needles(C(0.93f),norm(C(1)-C(0.95f)),0.08f*L,nl,nl*0.12f);
-  if(snow>0){int n=sn;for(int i=0;i<n;i++){float t=0.10f+0.84f*(i+r.f()*0.7f)/n;if(r.f()>snow)continue;V3 p=C(t);float wd=wr*L*powf(1-t,0.6f)*r.r(0.40f,0.62f)+0.02f*L;b.push(Tr(p+V3{r.r(-0.3f,0.3f)*wd,0.012f*L,0})*Rx(atanf(droop*1.7f*powf(t,0.7f))));b.sphere({0,0,0},{wd,0.030f*L*r.r(0.8f,1.4f),L*(0.76f/sn)},sseg,M_SNOW,0.35f,2.2f/wd,sd*31+i);b.pop();}}
+  if(snow>0){int n=sn;for(int i=0;i<n;i++){float t=0.10f+0.84f*(i+r.f()*0.7f)/n;if(r.f()>snow)continue;V3 p=C(t);float wd=wr*L*powf(1-t,0.6f)*r.r(0.40f,0.62f)+0.02f*L;b.push(Tr(p+V3{r.r(-0.3f,0.3f)*wd,0.012f*L,0})*Rx(atanf(droop*1.7f*powf(t,0.7f))));b.sphere({0,0,0},{wd,0.030f*L*r.r(0.8f,1.4f),L*(0.76f/sn)},sseg,M_SNOW,sseg>20?0.26f:sseg>10?0.40f:0.35f,sseg>10?min(2.2f/wd,sseg/(sseg>20?12.f:7.f)):2.2f/wd,sd*31+i);b.pop();}}
   return b;}
 
 inline B makePine(uint32_t sd,float H,bool lit){B b;Rnd r(sd);b.cyl({0,-0.3f,0},{0,H*0.9f,0},H*0.028f,H*0.006f,7,M_BARK,false);

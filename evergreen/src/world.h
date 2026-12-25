@@ -27,7 +27,7 @@ struct Walker{bool skip=false;float u,o,dir,speed,phase,seed;int body;float scal
 struct FarTree{V3 p;float sc,seed;float t;int inst;};
 
 struct World{ Tracer&T;Path path;
-  int pHouse[10],pChurch,pStation,pStall[3],pLamp,pBoughL[5],pBoughM[4],pPine[4],pPineLit[3],pHome[2],pBall,pStar,pBody[6],pLeg,pArm,pSnowman,pGifts[3],pBench,pBarrel[2],pHeap[2],pPost,pSleeper,pBeam,pLoco,pTender,pEmber,pCoach[2],pBay,pAxle[4],pRod,pMain,pSleigh,pDeer,pFar;
+  int pHouse[10],pChurch,pStation,pStall[3],pLamp,pBoughL[5],pBoughM[4],pBoughTop[5],pPine[4],pPineLit[3],pHome[2],pBall,pStar,pBody[6],pLeg,pArm,pSnowman,pGifts[3],pBench,pBarrel[2],pHeap[2],pPost,pSleeper,pBeam,pLoco,pTender,pEmber,pCoach[2],pBay,pAxle[4],pRod,pMain,pSleigh,pDeer,pFar;
   int pKid,pCord,pStarSnow,pAttic,pHandLamp,pFlame,pMaster,pHero,pPond,pLeaf;Xf xChurch,xStation,xPond;float uChurch=0,uStation=0,uPond=0;static constexpr float UPLAZA=6.65f; // clearing beside the track where the train is stopped by the storm
   V3 churchTint[4];vector<Walker> walkers;vector<FarTree> far;vector<V3> chimneys;vector<float> chimS;int starInst=-1;vector<std::pair<int,float>> litInst;
   World(Tracer&t):T(t){}
@@ -61,7 +61,8 @@ struct World{ Tracer&T;Path path;
     const bool fine=B::fine;B::fine=false; // houses, branches and small baubles are copied by the thousand and never fill the frame
     for(int i=0;i<10;i++){B b=makeHouse(hs[i]);pHouse[i]=cap(hs[i].style?plaster(std::move(b)):std::move(b));}
     B::fine=fine;pChurch=cap(makeChurch(31));pStation=cap(makeStation(32));for(int i=0;i<3;i++)pStall[i]=cap(makeStall(40+i,i));pLamp=cap(makeLamp());
-    B::fine=false;for(int i=0;i<5;i++)pBoughL[i]=cap(makeBough(50+i,9.0f,0.26f,30,0.62f,0.80f,0.30f));for(int i=0;i<4;i++)pBoughM[i]=cap(makeBough(60+i,4.6f,0.24f,20,0.42f,0.42f,0.36f));
+    B::fine=false;for(int i=0;i<5;i++)pBoughL[i]=cap(makeBough(50+i,9.0f,0.26f,30,0.62f,0.80f,0.30f,fine?16:10));for(int i=0;i<4;i++)pBoughM[i]=cap(makeBough(60+i,4.6f,0.24f,20,0.42f,0.42f,0.36f,fine?16:10));
+    for(int i=0;i<5;i++)pBoughTop[i]=fine?cap(makeBough(50+i,9.0f,0.26f,30,0.62f,0.80f,0.30f,36)):pBoughL[i]; // the crown is seen from close by in shot 17
     for(int i=0;i<4;i++)pPine[i]=cap(makePine(70+i,4.0f+1.3f*i,false));for(int i=0;i<3;i++)pPineLit[i]=cap(makePine(80+i,2.6f+1.5f*i,true));
     pBall=cap(makeBaubleHome(92,1.0f,1.3f,false));B::fine=fine;pHome[0]=cap(makeBaubleHome(90,2.5f,2.2f,true));pHome[1]=cap(makeBaubleHome(91,2.2f,4.0f,true));pStar=cap(makeStarTop());
     for(int i=0;i<6;i++)pBody[i]=cap(makePersonBody(100+i,i));pLeg=cap(makeLeg());pArm=cap(makeArm());pSnowman=cap(makeSnowman());for(int i=0;i<3;i++)pGifts[i]=cap(makeGifts(110+i));pBench=cap(makeBench());for(int i=0;i<2;i++){pBarrel[i]=cap(makeBarrel(200+i));pHeap[i]=cap(makeSnowHeap(210+i));}pPost=cap(makeFencePost());pSleeper=cap(makeSleeper());pBeam=cap(makeUnderBeam());
@@ -86,7 +87,7 @@ struct World{ Tracer&T;Path path;
     for(int i=0;;i++){static float u=UBOT;float r=hR(u)-hW(u);if(u>7.9f)break;Rnd q(hu(i,77));float gap=(u<7?hPitch(u):14.f)-1.5f;float r1=hR(u+1)-hW(u+1)*0.55f;float hs0=u>0.0f?2.2f:0.2f;for(float h=hs0+q.r(0,1.5f);h<gap;h+=q.r(1.7f,2.5f)){float v=h/gap;V3 rd=hrad(u+q.r(-.002f,.002f));float rr=mix(r-0.6f,min(r-0.6f,max(1.5f,r1)),v)+0.1f;V3 p=rd*rr;p.y=hy(u)+h;float a=1.02f+q.r(-0.15f,0.15f);V3 tg=htan(u);V3 d=norm(rd*cosf(a)+tg*q.r(-0.3f,0.3f)-V3{0,sinf(a),0});add(pBoughM[q.i(4)],Frame(p,d,rd)*Sc(q.r(0.8f,1.1f)),0,q.f());}
       u+=1.75f/(TAU*max(4.f,r));}
     for(int i=0;;i++){static float u=0.0f;if(u>7.0f)break;Rnd q(hu(i,78));float W=hW(u);V3 rd=hrad(u);float o=q.r(1.5f,min(W*0.8f,9.f));float a=q.r(0.9f,1.35f);add(pBoughM[q.i(4)],Frame(hp(u,o,-1.1f),norm(rd*cosf(a)*(o>5&&q.f()<0.5f?-1.f:1.f)-V3{0,sinf(a),0}),rd)*Sc(q.r(0.55f,0.8f)),0,q.f());u+=1.5f/(TAU*hR(u));}
-    {Rnd q(515);for(int i=0;i<900;i++){float t=powf((i+q.f())/900,0.85f);float y=YTOP+0.5f+t*24.5f;float r=mix(hR(UTOP)*0.70f,0.6f,powf(t,0.8f));float L=mix(6.2f,1.5f,t);float a=i*2.399963f;V3 d{cosf(a),0,sinf(a)};float an=q.r(0.45f,0.85f);V3 p=d*(r*0.8f);p.y=y+1;Xf f=Frame(p,norm(d*cosf(an)-V3{0,sinf(an),0}))*Sc(L/9*q.r(0.85f,1.15f));add(pBoughL[q.i(5)],f,sEnd,q.f());for(int k=0;k<2;k++){float z=0.45f+0.4f*k+q.r(-0.1f,0.1f);T.bulbs.push_back({f.pt({q.r(-0.8f,0.8f),-0.26f*9*powf(z,1.7f)+0.5f,z*9}),FAIRY[q.i(6)]*1.55f,0.085f,STARY-y,q.f(),1});}}}
+    {Rnd q(515);for(int i=0;i<900;i++){float t=powf((i+q.f())/900,0.85f);float y=YTOP+0.5f+t*24.5f;float r=mix(hR(UTOP)*0.70f,0.6f,powf(t,0.8f));float L=mix(6.2f,1.5f,t);float a=i*2.399963f;V3 d{cosf(a),0,sinf(a)};float an=q.r(0.45f,0.85f);V3 p=d*(r*0.8f);p.y=y+1;Xf f=Frame(p,norm(d*cosf(an)-V3{0,sinf(an),0}))*Sc(L/9*q.r(0.85f,1.15f));add(pBoughTop[q.i(5)],f,sEnd,q.f());for(int k=0;k<2;k++){float z=0.45f+0.4f*k+q.r(-0.1f,0.1f);T.bulbs.push_back({f.pt({q.r(-0.8f,0.8f),-0.26f*9*powf(z,1.7f)+0.5f,z*9}),FAIRY[q.i(6)]*1.55f,0.085f,STARY-y,q.f(),1});}}}
     // radial beams under the deck
     for(float u=0;u<7.2f;u+=3.2f/(TAU*hR(u))){float W=hW(u);V3 a=hp(u,0.6f,-1.32f),b=hp(u,W,-1.32f);Xf f=Frame((a+b)*0.5f,norm(b-a));f.Z=f.Z*(len(b-a));add(pBeam,f,0,.3f);}
     // ---- railway
