@@ -25,7 +25,7 @@ inline V3 skyAt(const Look& L, V3 d, bool sharp = false) {
 
 struct Lamp { V3 p, col; float soft = .25f; float reach = 40; };   // a flame or lamp: position, strength, size of the flame
 
-enum Mat : uint8_t { M_ROCK, M_CARVED, M_SAND, M_STEP, M_BONE, M_CLAY, M_TOMB, M_DUST, M_CLOTH, M_IRON, M_BRONZE, M_WOOD, M_WICKER, M_ROPE, M_BLOCK, M_PLASTER, M_SKIN, M_FLAME, M_COIN, M_EARTH, M_CAMEL, M_WINDOW, M_LEAF, M_GROUND, M_ROOF, M_TREE, M_GOLD, M_HAIR, M_STRATA, M_TILE, M_LIME, M_GRASS, M_COUNT };
+enum Mat : uint8_t { M_ROCK, M_CARVED, M_SAND, M_STEP, M_BONE, M_CLAY, M_TOMB, M_DUST, M_CLOTH, M_IRON, M_BRONZE, M_WOOD, M_WICKER, M_ROPE, M_BLOCK, M_PLASTER, M_SKIN, M_FLAME, M_COIN, M_EARTH, M_CAMEL, M_WINDOW, M_LEAF, M_GROUND, M_ROOF, M_TREE, M_GOLD, M_HAIR, M_STRATA, M_TILE, M_LIME, M_GRASS, M_CURL, M_COUNT };
 
 struct Stone { Tex col, nor; float metres; V3 mean; };              // one photographed surface: size of a tile in metres and its average colour
 struct Stones {

@@ -34,13 +34,29 @@ inline float runner(V3 p, float beat, int kind, uint8_t* part = nullptr) {
 }
 inline Mesh runnerMesh(float beat, int kind, float h) { return shape([=](V3 p) { return runner(p, beat, kind); }, {{-.75f, -.02f, -1.35f}, {.75f, 2.12f, 1.85f}}, h, [=](V3 p) { uint8_t m; runner(p, beat, kind, &m); return m; }); }
 
+/** The outline of his hair, around the middle of his head. */
+inline float cap(V3 h) { float c = sdEgg(h, {0, .012f, -.006f}, {.098f, .108f, .112f}); c = smin(c, sdEgg(h, {0, -.070f, -.045f}, {.078f, .070f, .060f}), .04f); return max(c, -sdEgg(h, {0, -.045f, .115f}, {.066f, .080f, .090f})); }
+const V3 HEAD{0, .782f, -.022f};
+/** His hair, strand by strand: short dark curls that wind out of the scalp and fall under their own weight. */
+inline Mesh curlsMesh() {
+  Mesh m; const int LOCKS = 2600, HAIRS = 13, SEG = 16; auto up = [](V3 h) { const float e = .002f; return norm(V3{cap(h + V3{e, 0, 0}) - cap(h - V3{e, 0, 0}), cap(h + V3{0, e, 0}) - cap(h - V3{0, e, 0}), cap(h + V3{0, 0, e}) - cap(h - V3{0, 0, e})}); };
+  for (int c = 0; c < LOCKS; c++) {
+    float y = 1 - 2 * (c + .5f) / LOCKS, r = sqrtf(1 - y * y), az = c * 2.39996f; V3 d{r * cosf(az), y, r * sinf(az)}, h = d * .04f + V3{0, -.01f, -.015f}; for (int i = 0; i < 48; i++) h += d * (.8f * max(0.f, -.004f - cap(h)));                       // from the middle of the head out to the scalp
+    if (sdEgg(h, {0, -.045f, .115f}, {.066f, .080f, .090f}) < .007f || h.y < -.128f) continue;      // none on the face, none on the neck
+    V3 k = hv(c, 861), l = hv(c, 862), n = up(h), any = norm(cross(n, hv(c, 863) - V3{.5f, .5f, .5f})), dir = norm((V3{0, -1, 0} + n * n.y) * .9f + any * .75f); float L = .024f + .020f * k.x, R = .0028f + .0022f * k.y, turns = (1.3f + 1.7f * k.z) * (l.x < .5f ? -1 : 1), ph = l.y * TAU, lift = .004f + .006f * l.z; V3 at = h, mid[SEG + 1], from[SEG + 1], out[SEG + 1];
+    for (int i = 0; i <= SEG; i++) { float u = (float)i / SEG; if (i) at += dir * (L / SEG); V3 nn = up(at); at += nn * (-.004f + lift * sinf(PI * min(1.f, .05f + .85f * u)) - cap(at)); dir = norm(dir - nn * dot(dir, nn) + V3{0, -.10f, 0}); V3 b = cross(dir, nn); float a = ph + turns * TAU * u; from[i] = nn * cosf(a) + b * sinf(a); out[i] = nn; mid[i] = at + from[i] * (R * smooth(0, .3f, u)); }
+    for (int j = 0; j < HAIRS; j++) { V3 q = hv(c * 31 + j, 871); float a0 = q.x * TAU, s0 = .0016f * sqrtf(q.y), loose = hf(c * 31 + j, 872) < .08f ? 3.2f : .4f; uint32_t f = m.p.size();
+      for (int i = 0; i <= SEG; i++) { float u = (float)i / SEG, a = a0 + 2.5f * (q.z - .5f) * u; V3 T = norm(mid[min(i + 1, SEG)] - mid[max(i - 1, 0)]), B = norm(cross(T, from[i])), S = cross(B, T), off = S * cosf(a) + B * sinf(a), p = mid[i] + off * (s0 * (1 + loose * u * u)), nn = norm(off * .7f + from[i] * .35f + out[i] * .45f), side = norm(cross(T, nn)) * (.00026f * (1 - .75f * u * u)); uint8_t tone = (uint8_t)(18 + 215 * sat((cap(p) + .004f) / .013f)); m.add(HEAD + p - side, nn, M_CURL, tone); m.add(HEAD + p + side, nn, M_CURL, tone); }
+      for (int i = 0; i < SEG; i++) { uint32_t a = f + i * 2; m.tri(a, a + 1, a + 2); m.tri(a + 1, a + 3, a + 2); } } }
+  return m; }
 /** A boy of about ten sitting on the ground with his arms round his knees, looking out along +z. The ground is y = 0. */
 inline float boy(V3 p, uint8_t* part = nullptr) {
   V3 q = p; float a = atan2f(q.x, q.z); const V3 hip{0, .13f, -.05f}, chest{0, .47f, -.075f}; float cloth = sdEgg(q, {0, .15f, -.04f}, {.175f, .135f, .165f}); cloth = smin(cloth, sdRod(q, hip, chest, .125f, .118f), .07f); cloth = smin(cloth, sdEgg(q, {0, .53f, -.075f}, {.160f, .075f, .090f}), .05f);
   Bits l; for (int i : {-1, 1}) { V3 h{i * .085f, .13f, .02f}, k{i * .095f, .40f, .27f}, f{i * .085f, .045f, .42f}; cloth = smin(cloth, sdRod(q, h, k, .078f, .062f), .05f); cloth = smin(cloth, sdRod(q, k, mix(k, f, .62f), .060f, .070f), .03f); l.rod(q, mix(k, f, .55f), f, .038f, .030f, .01f); l.rod(q, f, f + V3{i * .012f, -.012f, .12f}, .032f, .024f, .02f); V3 s{i * .150f, .52f, -.065f}, e{i * .215f, .34f, .13f}, w{i * .055f, .30f, .33f}; cloth = smin(cloth, sdRod(q, s, e, .052f, .050f), .03f); cloth = smin(cloth, sdRod(q, e, mix(e, w, .45f), .050f, .046f), .02f); l.rod(q, mix(e, w, .4f), w, .029f, .023f, .01f); l.egg(q, w + V3{-i * .02f, .0f, .015f}, {.036f, .024f, .028f}, .01f); }
   cloth += .007f * folds(a, q.y * 6, 7, 3) * smooth(.62f, .40f, q.y) + .004f * gnoise(q * 14.f) + .004f * sinf(q.y * 46 + 4 * sinf(a * 2)) * smooth(.30f, .12f, q.y); cloth = min(cloth, sdRing(Rx(-.16f).pt(q - V3{0, .255f, -.062f}), {}, .137f, .010f) + .002f * sinf(a * 40));                    // a cord round the waist
   float neck = sdRod(q, {0, .56f, -.065f}, {0, .67f, -.035f}, .042f, .040f); const V3 fc{0, .765f, -.005f}; float hair, eye, head = face(q, fc, .93f, hair, &eye); (void)hair; float skin = min(min(l.d, neck), head);
-  V3 h = q - V3{0, .782f, -.022f}; float curl = sdEgg(h, {0, .012f, -.006f}, {.098f, .108f, .112f}); curl = smin(curl, sdEgg(h, {0, -.070f, -.045f}, {.078f, .070f, .060f}), .04f); curl = max(curl, -sdEgg(h, {0, -.045f, .115f}, {.066f, .080f, .090f})); V3 g = h * 46.f; curl += .0085f * sinf(g.x + 2 * sinf(g.y * .7f)) * sinf(g.y + 1.3f * sinf(g.z * .8f)) * sinf(g.z + 1.7f * sinf(g.x * .6f)) + .003f * gnoise(h * 120.f);     // curly hair
-  float d = min(min(cloth, skin), min(curl, eye)); if (part) *part = d == eye ? eyeAt(q, fc, .93f) : d == curl ? M_HAIR : d == skin ? M_SKIN : M_CLOTH; return d * .85f;
+  cloth = min(cloth, sdRing(Rx(-.265f).pt(q - V3{0, .598f, -.055f}), {}, .0465f, .0062f));      // the hem at his neck
+  float curl = cap(q - HEAD) + .005f;                                                           // the dark under his curls
+  float d = min(min(cloth, skin), min(curl, eye)); if (part) *part = d == eye ? eyeAt(q, fc, .93f) : d == curl ? M_CURL : d == skin ? M_SKIN : M_CLOTH; return d * .85f;
 }
 inline Mesh boyMesh(float h) { return shape([](V3 p) { return boy(p); }, {{-.34f, -.02f, -.30f}, {.34f, .95f, .62f}}, h, [](V3 p) { uint8_t m; boy(p, &m); return m; }); }

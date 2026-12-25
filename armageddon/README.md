@@ -8,7 +8,7 @@ Everything on screen is made by code. The pictures come from our own ray-tracing
 one in `../petra`); the titles and captions are React + Remotion (`src/`); the score is played by our own scripts
 (`audio/`). No video clips, no AI pictures.
 
-**Status:** 1080×1920 preview. The 4K render waits for approval.
+**Status:** the 1080×1920 preview is approved; the 4K version is being rendered.
 
 ## Storyboard: a hook at least every five seconds
 
@@ -71,10 +71,10 @@ from formulas, and traces each frame with real shadows, haze, focus and motion b
 | --- | --- |
 | `shots.h` | every shot: camera, light, dust, torches. **Start here to change the film** |
 | `earth.h` | the real planet from orbit to a field, centred on any place, and the routes that light the ground |
-| `hill.h` | Tel Megiddo, its ruins, and the slice with twenty towns |
-| `people.h` | the running soldiers and the boy |
+| `hill.h` | Tel Megiddo, its ruins and palms, and the slice with twenty towns |
+| `people.h` | the running soldiers, and the boy with his hair strand by strand |
 | `floor.h` | the mosaic (each of its 95,000 stones is a piece of its own), the earth on top, the spade, the ridge above Nazareth |
-| `fx.h` | glowing routes, volumes of light and smoke |
+| `fx.h` | glowing routes |
 | `stage.h` | sets, light, and what every surface looks like |
 | `core.h`, `sculpt.h`, `lens.h`, `film.h`, `light.h`, `paint.h`, `img.h` | the engine |
 

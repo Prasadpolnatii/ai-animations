@@ -18,6 +18,7 @@ inline void paintBasic(const World& w, const Surf& s, V3 view, float size, float
       c = hex(0xD2B794) * mix(lum(a), lum(b), .25f + .5f * m) * mix(1.f, lum(e), .7f) * (.92f + .22f * gnoise(p * V3{.13f, 0, .13f}) + .12f * gnoise(p * V3{.6f, 0, .6f})); turn(); break; }
     case M_COIN: { float up = s.tone; c = mix(hex(0x5A4C3A), hex(0xEFE6D2), smooth(.18f, .60f, up)); c = mix(c, hex(0xA58F66), .30f * smooth(-.2f, .5f, gnoise(s.po * 5.f))); o.metal = .68f; o.gloss = mix(.35f, 1.f, smooth(.3f, .6f, up)); o.rough = mix(.60f, .27f, smooth(.35f, .75f, up)) + .06f * gnoise(s.po * 40.f); break; }
     case M_BRONZE: { V3 a = T.read(Stones::WORN, s.po, s.n, bend, size, dither, .06f, .9f); float g = lum(a); c = mix(hex(0x5E4A30), hex(0xB48E58), smooth(.6f, 1.2f, g)); o.metal = .80f; o.gloss = .8f; o.rough = .52f; turn(); break; }
+    case M_CURL: { c = hex(0x3B2B20) * ((.22f + 1.35f * s.tone) * (.85f + .3f * vnoise(s.po * V3{300, 90, 300}))); o.wrap = .22f; o.gloss = .30f; o.rough = .45f; break; }      // tone: how far out of the shadow of the others
     case M_HAIR: { c = hex(0x3B2B20) * (.75f + .5f * vnoise(s.po * V3{420, 60, 420})); o.wrap = .10f; o.gloss = .12f; o.rough = .7f; break; }
     case M_IRON: { c = hex(0x6B6660); o.metal = .8f; o.gloss = .7f; o.rough = .45f; break; }
     case M_SKIN: { c = hex(0x8A6348) * (.9f + .2f * gnoise(s.po * 20.f)); o.wrap = .15f; o.gloss = .25f; o.rough = .6f; break; }
