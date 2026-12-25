@@ -58,7 +58,7 @@ def gentle_s(x, limit=0.085):
 
 
 def main():
-    out = np.zeros(int(SCORE["duration"] * SR))
+    out = np.zeros(round(SCORE["duration"] * SR))
     cards, last, used, sound, before_gain, before_end = [], 0.0, {}, {}, 1.0, 0.0
     for take, at, text in SCORE["voice"]:
         # "*" = gold, "|" = new caption card, a card with a leading "~" = spoken but already written on the picture,
@@ -112,6 +112,10 @@ def main():
     for a, b in zip(cards, cards[1:]):  # a card is fully gone before the next one arrives
         a["to"] = round(min(a["to"] + 0.3, b["from"] - 0.05), 3)
     cards[-1]["to"] = round(cards[-1]["to"] + 0.3, 3)
+    scenes = [SCORE["marks"][k] for k in ("rivers", "karun", "gone", "space", "dune", "gold", "mine", "meet", "sea", "garden", "gate", "sword", "page", "open", "way", "end")]
+    for c in cards:                                      # a caption leaves with its scene, unless its words are still being said
+        cut = next((x for x in scenes if c["from"] < x < c["to"]), None)
+        if cut and cut >= c["words"][-1]["at"] + 0.30: c["to"] = round(cut - 0.03, 3)
     (ROOT / "src" / "captions.json").write_text(json.dumps(cards, indent=1) + "\n")
     short = [" ".join(w["text"] for w in c["words"]) for c in cards if c["to"] - c["from"] < 0.28]
     print("voice peak", round(float(np.abs(out).max()), 2), "|", len(cards), "caption cards | last word ends", round(last, 2), "| too short:", short)

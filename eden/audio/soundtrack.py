@@ -22,7 +22,7 @@ from scipy.signal import butter, fftconvolve, sosfiltfilt
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCORE = json.loads((ROOT / "src" / "score.json").read_text())
 M, DUR = SCORE["marks"], SCORE["duration"]
-N = int(DUR * SR)
+N = round(DUR * SR)
 TRACK = pathlib.Path(__file__).resolve().parent / "music" / "fitted.wav"
 COMPOSED = TRACK.exists() and "--own-score" not in sys.argv
 TRACK_LEVEL = 0.92
