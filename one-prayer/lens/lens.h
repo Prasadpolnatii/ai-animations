@@ -61,7 +61,8 @@ struct World {
     const Body& b = bodyOf(r.hit); const Mesh& m = *b.m; uint32_t i = r.hit.primID * 3, A = m.idx[i], B = m.idx[i + 1], C = m.idx[i + 2]; float u = r.hit.u, v = r.hit.v, w = 1 - u - v;
     s.b = &b; s.t = r.ray.tfar; s.p = o + d * s.t; s.prim = r.hit.primID; s.po = m.p[A] * w + m.p[B] * u + m.p[C] * v; V3 n = m.n[A] * w + m.n[B] * u + m.n[C] * v, g = cross(m.p[B] - m.p[A], m.p[C] - m.p[A]);
     if (!b.fixed) { n = b.x.nrm(n); g = b.x.nrm(g); } s.n = norm(n); s.ng = norm(g); if (dot(s.ng, d) > 0) s.ng = -s.ng; if (dot(s.n, s.ng) < 0) s.n = -s.n;
-    s.mat = m.mat[w > u ? (w > v ? A : C) : (u > v ? B : C)]; s.tone = (m.tone[A] * w + m.tone[B] * u + m.tone[C] * v) / 255.f; s.light = m.light.empty() ? v3(-1) : m.light[A] * w + m.light[B] * u + m.light[C] * v;
+    s.mat = m.mat[w > u ? (w > v ? A : C) : (u > v ? B : C)]; float ta = m.mat[A] == s.mat ? w : 0, tb = m.mat[B] == s.mat ? u : 0, tc = m.mat[C] == s.mat ? v : 0; s.tone = (m.tone[A] * ta + m.tone[B] * tb + m.tone[C] * tc) / (ta + tb + tc) / 255.f;      // the dye of one cloth never runs into the next thing
+    s.light = m.light.empty() ? v3(-1) : m.light[A] * w + m.light[B] * u + m.light[C] * v;
   }
 
   V3 towardSun(float a, float b) const { V3 x = norm(cross(look.sun, fabsf(look.sun.y) > .99f ? V3{1, 0, 0} : V3{0, 1, 0})), y = cross(x, look.sun); float r = sqrtf(a) * look.sunSize, q = b * TAU; return norm(look.sun + x * (r * cosf(q)) + y * (r * sinf(q))); }

@@ -48,7 +48,7 @@ for s in (-1, 1):                                                      # wings, 
     x = c + s * 3.55 * mm; d.ellipse([x - .30 * mm, c - .72 * mm, x + .30 * mm, c - .02 * mm], outline=255, width=int(.15 * mm)); d.line([x, c - .02 * mm, x, c + .95 * mm], fill=255, width=int(.16 * mm)); d.line([x - .42 * mm, c + .14 * mm, x + .42 * mm, c + .14 * mm], fill=255, width=int(.15 * mm))      # the sign of life
 h = carve(im, .16 * mm); Y, X = np.mgrid[0:N, 0:N]; r = np.hypot((X - c) / 4.85, (Y - c) / 4.30) / mm; inside = np.clip((1.02 - r) / .10, 0, 1); rim = np.exp(-((r - 1.05) / .07) ** 2)
 wear = gaussian_filter(dice.normal(size=(N, N)), 26); wear /= wear.std(); h = np.where(True, .30 + .34 * h * (1 - .22 * np.clip(wear, 0, 2)) * inside + (1 - inside) * .34 + .16 * rim, 0) + .012 * wear
-Image.fromarray(np.clip(gaussian_filter(h, 2.2) * 255, 0, 255).astype(np.uint8)).save(f"{OUT}/seal.png")
+v = np.clip(gaussian_filter(h, 2.2), 0, .999) * 255; whole = np.floor(v); Image.fromarray(np.dstack([whole, np.floor((v - whole) * 256), whole * 0]).astype(np.uint8)).save(f"{OUT}/seal.png")      # red: height; green: 256 finer steps between, so that no terraces show up close
 
 # ---- the diggers' words ----
 LINES = ["תמה . הנקבה . וזה . היה . דבר . הנקבה . בעוד . החצבם . מנפם . את", "הגרזן . אש . אל . רעו . ובעוד . שלש . אמת . להנקב . נשמע . קל . אש . ק", "רא . אל . רעו . כי . הית . זדה . בצר . מימן . ומשמאל . ובים . ה", "נקבה . הכו . החצבם . אש . לקרת . רעו . גרזן . על . גרזן . וילכו", "המים . מן . המוצא . אל . הברכה . במאתים . ואלף . אמה . ומא", "ת . אמה . היה . גבה . הצר . על . ראש . החצבם"]

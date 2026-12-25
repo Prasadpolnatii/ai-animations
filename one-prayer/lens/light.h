@@ -8,7 +8,7 @@ struct Look {                                            // one lighting set-up
   float sky = 1.25f, stars = 0, moon = 0;                     // moon: apparent half-width in radians; it hangs in the direction `sun`
   float fog = .0009f, fogFall = .012f, shafts = 1, mie = .62f; V3 fogCol{.34f, .35f, .37f};  // haze per metre, how fast it thins with height, light shafts, forward glow
   V3 fill{.36f, .30f, .23f};                              // light bounced onto moving things, which have no baked light of their own
-  float exposure = 1, night = 0; float clouds = 0; V3 open{};                  // open: colour of the light from the whole sky, for sets that only know how much sky each spot sees
+  float exposure = 1, night = 0; float clouds = 0; V3 beyond{}, open{};                  // open: colour of the light from the whole sky, for sets that only know how much sky each spot sees
 };
 inline V3 starsAt(V3 d) {
   V3 c{}; for (int l = 0; l < 2; l++) { float R = l ? 210.f : 120.f; V3 q = d * R, i{floorf(q.x), floorf(q.y), floorf(q.z)}; uint32_t h = cell3(i.x + 900, i.y + 900, i.z + 900 + l * 77); if (hf(h) > (l ? .030f : .020f)) continue; V3 s = norm(i + V3{.3f + .4f * hf(h + 1), .3f + .4f * hf(h + 2), .3f + .4f * hf(h + 3)}); float a2 = 2 * (1 - dot(s, d)), big = powf(hf(h + 4), 5), w = l ? .0010f : .0011f + .0009f * big; c += mix(V3{.75f, .85f, 1}, V3{1, .86f, .68f}, hf(h + 5)) * ((.10f + 1.7f * big) * (l ? .5f : 1.f) * expf(-a2 / (w * w))); }

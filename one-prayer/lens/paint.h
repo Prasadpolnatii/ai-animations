@@ -43,5 +43,5 @@ inline void paintBasic(const World& w, const Surf& s, V3 view, float size, float
     case M_GOLD: { float n = .5f + .5f * gnoise(s.po * 2.3f), w2 = fbm(s.po * 5.f, 3); c = mix(hex(0xD8860F), hex(0xFFC648), sat(.45f + .8f * w2 + .2f * n)); o.metal = .62f; o.gloss = 1; o.rough = .34f + .10f * w2; o.glow = V3{1.05f, .56f, .10f} * (max(0.f, s.b->glow) * (.55f + .45f * n)); break; }
     default: { c = fullColour(s.mat, s.tone, p); V3 a = T.read(Stones::FINE, p, s.n, bend, size, dither, .3f * close); c = c * lum(a); turn(); }
   }
-  o.col = vmin(c * s.b->tint, v3(.92f)); (void)w;
+  o.col = vmin(s.mat == M_SKIN ? c : c * s.b->tint, v3(.92f)); (void)w;
 }

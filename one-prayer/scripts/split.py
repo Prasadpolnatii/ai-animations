@@ -2,11 +2,11 @@
 import json, pathlib, sys
 
 S = json.loads((pathlib.Path(__file__).resolve().parent.parent / "src" / "score.json").read_text()); M, FPS, N = S["marks"], S["fps"], round(S["duration"] * S["fps"])
-# measured seconds for one picture of each scene at 1080x1920 on four cores; plus the words and the video, about the same everywhere
-EFFORT = dict(march=7, map=4.6, ram=4.6, next=4.2, king=6.2, spring=6, glass=4.5, voice=10.5, flood=10.5, fill=8.1, ring=4.3, pray=5.8, night=4.5, morning=6, home=3.8, prism=4.3, today=8.4, pool=7.1, end=4.2); WORDS = 0.6
+# measured seconds for one finished 4K picture of each scene on a GitHub computer (1080p keeps about the same proportions)
+EFFORT = dict(march=11.5, map=6.5, ram=7, next=8, king=9, spring=8.5, glass=6.7, voice=15, flood=12.5, fill=10, ring=7, pray=11, night=7, morning=11.5, home=9.5, prism=8.5, today=10.5, pool=11.7, end=6.5)
 
 def effort(frame):
-    return max((M[k], v) for k, v in EFFORT.items() if M[k] <= frame / FPS + 1e-4)[1] + WORDS
+    return max((M[k], v) for k, v in EFFORT.items() if M[k] <= frame / FPS + 1e-4)[1]
 
 pieces = int(sys.argv[1]); cost = [effort(f) for f in range(N)]; share = sum(cost) / pieces; cuts, run = [0], 0.0
 for f, c in enumerate(cost):
