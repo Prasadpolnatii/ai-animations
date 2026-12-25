@@ -1,6 +1,6 @@
 #!/bin/bash
 # Everything a finished film has to pass: size, frames, colour, freezes, black moments, loudness.
-#   bash checks/film.sh out/one-prayer-2160x3840.mp4
+#   bash checks/film.sh out/eden-2160x3840.mp4
 f="$1"
 ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,color_space,color_primaries,color_transfer,color_range,nb_read_packets -of csv=p=0 "$f"
 ffprobe -v error -show_entries format=duration,size,bit_rate -of csv=p=0 "$f"

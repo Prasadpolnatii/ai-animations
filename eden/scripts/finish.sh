@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Put the words and the sound on the finished pictures.
 #
-#   bash scripts/finish.sh 1080      # out/1080/pictures -> out/one-prayer-1080x1920.mp4
-#   bash scripts/finish.sh 2160      # out/2160/pictures -> out/one-prayer-2160x3840.mp4
+#   bash scripts/finish.sh 1080      # out/1080/pictures -> out/eden-1080x1920.mp4
+#   bash scripts/finish.sh 2160      # out/2160/pictures -> out/eden-2160x3840.mp4
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export width="${1:-1080}" size=276; out="out/$width"

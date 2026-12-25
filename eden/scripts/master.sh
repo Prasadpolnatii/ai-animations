@@ -2,7 +2,7 @@
 # Master the rendered video's soundtrack: two-pass EBU R128 loudness normalisation to -15 LUFS
 # with a -1.5 dBTP true-peak ceiling (YouTube-safe). The picture is copied untouched.
 #
-#   bash scripts/master.sh out/1080/raw.mov out/one-prayer-1080x1920.mp4
+#   bash scripts/master.sh out/1080/raw.mov out/eden-1080x1920.mp4
 #
 # Narration, effects and the score can stack for a moment; this keeps those moments clean
 # instead of turning the whole mix down.

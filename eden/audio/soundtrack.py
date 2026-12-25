@@ -278,8 +278,8 @@ def effects():
     put(q["gate"] + 0.2, swish(1.7, 120, 900, 0.6), 0.5); put(q["sword"], sound("boom-2", 0, 2.4), 0.8); put(q["sword"], ting(2.2, 1310), 0.10); put(q["page"] - 0.3, swish(0.32, 400, 3000, 0.8), 0.3)
     # 12 pages; then leaves
     t = q["page"] + 0.04
-    while t < q["page"] + 1.66: x = secs(0.07); put(t, bandpass(rng.standard_normal(len(x)), 900, 6800) * np.sin(np.pi * x / 0.07) ** 0.8, 0.22 * (0.6 + 0.6 * rng.random()), rng.uniform(-0.5, 0.5)); t += 0.046
-    x = secs(0.16); put(q["page"] + 1.68, (bandpass(rng.standard_normal(len(x)), 260, 3800) * np.exp(-x * 34)), 0.62); put(q["tree"] - 0.45, sound("bloom-major", 0, 2.6, 0.2), 0.36); place(out, shimmer(q["tree"] - 0.2, q["open"], 120, 0.062, 2600, 7400), 0)
+    while t < q["page"] + 1.98: x = secs(0.07); put(t, bandpass(rng.standard_normal(len(x)), 900, 6800) * np.sin(np.pi * x / 0.07) ** 0.8, 0.22 * (0.6 + 0.6 * rng.random()), rng.uniform(-0.5, 0.5)); t += 0.046
+    x = secs(0.16); put(q["page"] + 2.04, (bandpass(rng.standard_normal(len(x)), 260, 3800) * np.exp(-x * 34)), 0.62); put(q["tree"] - 0.45, sound("bloom-major", 0, 2.6, 0.2), 0.36); place(out, shimmer(q["tree"] - 0.2, q["open"], 120, 0.062, 2600, 7400), 0)
     for _ in range(46): x = secs(0.05 + 0.08 * rng.random()); put(q["tree"] + 0.15 + 2.3 * rng.random(), bandpass(rng.standard_normal(len(x)), 1200, 6000) * np.sin(np.pi * x / x[-1]).clip(0) ** 1.2, 0.09, rng.uniform(-0.6, 0.6))
     for _ in range(10): x = secs(0.12); put(q["tree"] + 0.1 + 1.6 * rng.random(), np.sin(2 * np.pi * rng.uniform(120, 260) * x * (1 + 0.6 * x)) * np.exp(-x * 30), 0.16)
     # 13 the gates

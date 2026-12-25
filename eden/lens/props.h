@@ -3,7 +3,7 @@
 #include "shapes.h"
 
 /** A map pin, its point at the origin, 1.42 tall: a ball and the cone that just touches it, with a round eye. */
-inline Mesh pinMesh(float h) { return shape([](V3 p) { const float R = .41f, C = 1.01f; V3 k{p.x, p.y, p.z * 1.28f}; float r = hypotf(k.x, k.z), b = R / C, a = sqrtf(1 - b * b), m = -b * r + a * k.y; (void)m; float u = r * b + k.y * a, d; if (u < 0) d = hypotf(r, k.y); else if (r * -b + k.y * a > a * a * C + 0 || k.y > C) d = hypotf(r, k.y - C) - R; else d = r * a - k.y * b; d *= .80f; float eye = hypotf(p.x, p.y - C) - .185f; d = smax(d, -eye, .045f); return d; }, {{-.46f, -.03f, -.36f}, {.46f, 1.46f, .36f}}, h, [](V3) { return M_GOLD; }); }
+inline Mesh pinMesh(float h) { return shape([](V3 p) { const float R = .41f, C = 1.01f, b = -R / C, a = sqrtf(1 - b * b); float r = hypotf(p.x, p.z * 1.28f), k = -b * r + a * p.y, d = k < 0 ? hypotf(r, p.y) : k > a * C ? hypotf(r, p.y - C) - R : a * r + b * p.y; d *= .80f; return smax(d, -(hypotf(p.x, p.y - C) - .185f), .045f); }, {{-.46f, -.03f, -.36f}, {.46f, 1.46f, .36f}}, h, [](V3) { return M_GOLD; }); }
 
 namespace phone {
 constexpr float W = .0372f, H = .0775f, T = .0040f, R = .0105f, SW = .0350f, SH = .0752f;        // half sizes in metres: body, its thickness, its corners, the lit screen
