@@ -14,6 +14,9 @@
 #include <thread>
 #include <unordered_map>
 #include <vector>
+#ifdef __AVX2__
+#include <immintrin.h>
+#endif
 using std::max; using std::min; using std::string; using std::vector;
 constexpr float PI = 3.14159265358979f, TAU = 6.28318530717959f;
 
@@ -93,6 +96,19 @@ inline float gnoise(V3 p) {
   int ix = (int)fx, iy = (int)fy, iz = (int)fz;
   float x = p.x - fx, y = p.y - fy, z = p.z - fz;
   float u = x * x * x * (x * (x * 6 - 15) + 10), v = y * y * y * (y * (y * 6 - 15) + 10), w = z * z * z * (z * (z * 6 - 15) + 10);
+#ifdef __AVX2__  // the same sums as below, but all eight corners in one go: corner k is (k & 1, k >> 1 & 1, k >> 2)
+  auto all = [](uint32_t i) { return _mm256_set1_epi32((int)i); };
+  const __m256i A = _mm256_setr_epi32(0, -1, 0, -1, 0, -1, 0, -1), B = _mm256_setr_epi32(0, 0, -1, -1, 0, 0, -1, -1), C = _mm256_setr_epi32(0, 0, 0, 0, -1, -1, -1, -1);
+  __m256i n = _mm256_xor_si256(_mm256_xor_si256(_mm256_add_epi32(all((uint32_t)ix * 73856093u), _mm256_and_si256(A, all(73856093u))), _mm256_add_epi32(all((uint32_t)iy * 19349663u), _mm256_and_si256(B, all(19349663u)))), _mm256_add_epi32(all((uint32_t)iz * 83492791u), _mm256_and_si256(C, all(83492791u))));
+  n = _mm256_mullo_epi32(_mm256_xor_si256(n, _mm256_srli_epi32(n, 15)), all(0x2c1b3c6du)); n = _mm256_mullo_epi32(_mm256_xor_si256(n, _mm256_srli_epi32(n, 12)), all(0x297a2d39u)); n = _mm256_xor_si256(n, _mm256_srli_epi32(n, 15));
+  const __m256 one = _mm256_set1_ps(1), sign = _mm256_set1_ps(-0.f); auto off = [&](float c, __m256i corner) { return _mm256_sub_ps(_mm256_set1_ps(c), _mm256_and_ps(_mm256_castsi256_ps(corner), one)); };
+  __m256 X = off(x, A), Y = off(y, B), Z = off(z, C), h16 = _mm256_castsi256_ps(n), h8 = _mm256_castsi256_ps(_mm256_slli_epi32(n, 1));
+  __m256 p1 = _mm256_blendv_ps(X, Y, _mm256_andnot_ps(h8, h16)), p2 = _mm256_blendv_ps(_mm256_blendv_ps(Y, X, h16), Z, h8);
+  p1 = _mm256_xor_ps(p1, _mm256_and_ps(_mm256_castsi256_ps(_mm256_slli_epi32(n, 4)), sign)); p2 = _mm256_xor_ps(p2, _mm256_and_ps(_mm256_castsi256_ps(_mm256_slli_epi32(n, 3)), sign));
+  __m256 g = _mm256_add_ps(p1, p2), g0 = _mm256_shuffle_ps(g, g, _MM_SHUFFLE(2, 0, 2, 0)), g1 = _mm256_shuffle_ps(g, g, _MM_SHUFFLE(3, 1, 3, 1)), m = _mm256_add_ps(g0, _mm256_mul_ps(_mm256_sub_ps(g1, g0), _mm256_set1_ps(u)));
+  __m128 q = _mm_unpacklo_ps(_mm256_castps256_ps128(m), _mm256_extractf128_ps(m, 1)), t = _mm_add_ps(q, _mm_mul_ps(_mm_sub_ps(_mm_movehl_ps(q, q), q), _mm_set1_ps(v)));
+  return mix(_mm_cvtss_f32(t), _mm_cvtss_f32(_mm_movehdup_ps(t)), w);
+#else
   auto g = [&](int a, int b, int c) {
     uint32_t h = cell3(ix + a, iy + b, iz + c) >> 27; float X = x - a, Y = y - b, Z = z - c;
     float p1 = h & 16 ? Y : X, p2 = h & 8 ? Z : (h & 16 ? X : Y);
@@ -100,6 +116,7 @@ inline float gnoise(V3 p) {
     return ((h & 1) ? -p1 : p1) + ((h & 2) ? -p2 : p2);
   };
   return mix(mix(mix(g(0, 0, 0), g(1, 0, 0), u), mix(g(0, 1, 0), g(1, 1, 0), u), v), mix(mix(g(0, 0, 1), g(1, 0, 1), u), mix(g(0, 1, 1), g(1, 1, 1), u), v), w);
+#endif
 }
 /** Value noise, 0..1. */
 inline float vnoise(V3 p) {
