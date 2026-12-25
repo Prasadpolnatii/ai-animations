@@ -21,7 +21,7 @@ sink, go black and turn to gold, and each new picture is made of the one before.
 | 8–9.4 | The map comes as a flood of turning blocks, taller than the camera, and throws us into the sky | |
 | 9.4–11 | Straight down on the empire: its provinces jump up, one after another, in gold | 127 PROVINCES |
 | 11–13.6 | A dive through the letter D of INDIA, over Persia, to ETHIOPIA | INDIA · ETHIOPIA |
-| 13.6–18.3 | The order falls on Susa. Black knights leap out, a black tide follows; for a moment the empire is one small planet; a horse jumps over the lens | ONE DAY · EVERY JEW |
+| 13.6–18.3 | The order falls on Susa. Black knights leap out, a black tide follows; for a moment the empire is one small planet; a horse jumps over the lens | ONE DAY · EVERY JEW · YOUNG AND OLD · MUST DIE |
 | 18.3–20.4 | From above: the map in the dark, only its coasts in gold. One square turns over by itself | SOMEONE ELSE IS PLAYING |
 | 20.4–25 | A queen rises out of the stone | MOVE 1 · NOBODY KNOWS |
 | 25–29.8 | The hall shoots up, spears cross; over her crown, head over heels, and down in front of her as she walks | UNINVITED = DEATH · SHE WALKS IN |
