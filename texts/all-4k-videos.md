@@ -2,9 +2,8 @@
 
 @CalledtoServe · YouTube and Instagram · one section for each film in the Drive folder "4K Videos"
 
-- **1 to 6** are vertical: upload them as YouTube Shorts and as Instagram Reels.
+- **1 to 6 and 10** are vertical: upload them as YouTube Shorts and as Instagram Reels.
 - **7 to 9** are horizontal: normal YouTube videos. For 8 and 9, use their short vertical trailers on Instagram.
-- **10** is the new film. Its 4K version comes after your OK of the preview.
 - When you upload, YouTube asks about **"AI use"** (under Attributes). The right answer is written with each film. YouTube wants a Yes for AI-made realistic scenes and for AI-made music. A Yes does not limit who sees the video.
 
 ---
@@ -699,7 +698,7 @@ YouTube: the black stone in the fire, with the words "They blew it up". Instagra
 
 ## 10. The Hidden Player
 
-File: not in the folder yet (4K comes after your OK) · 1:06 · vertical
+File: `The Hidden Player - 4K (2160x3840).mp4` · 1:06 · vertical
 
 ### YouTube title
 

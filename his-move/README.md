@@ -7,7 +7,7 @@ everything round. Seen from above, the four moves are four letters.
 In Esther 5:4 the queen says four words in a row, "let the king and Haman come today": יבוא המלך והמן היום. Their first letters are
 י ה ו ה, the name of God.
 
-**Status:** the 1080p preview is finished and passed every check. The 4K version follows once it is approved.
+**Status:** finished in 4K (2160×3840, 30 pictures a second, 66 seconds).
 
 ## The film
 
@@ -73,6 +73,9 @@ build/lens sound audio/heard.json 0 0 0             # what the sound needs to kn
 python audio/narrate.py && python audio/hear.py && python audio/voice.py && python audio/soundtrack.py
 bash scripts/pictures.sh 1080 && bash scripts/finish.sh 1080      # -> out/his-move-1080x1920.mp4
 ```
+
+Checks for the finished film: `bash checks/film.sh FILM`, `python checks/steps.py FILM` (does every picture move on?), `python checks/stones.py REF FILM` (is every title
+stone there?), `python checks/sync.py FILM` and `python checks/hear_mix.py public/audio/mix.wav`.
 
 Or let GitHub's computers draw it: set `"film": "his-move"` in `.github/render.json` and push (`.github/workflows/render.yml`). About 60 pieces are best: GitHub's computers
 differ up to two and a half times in speed, and the fast ones then take more of them. Before starting, look whether another film is being drawn. Afterwards, clear only

@@ -8,8 +8,9 @@ for name in sys.argv[2:]:
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "2", "-i", name, "-an", "-vf", f"scale={W}:{H}:flags=area,format=bgr24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE); bad = []; worst = first = f; most = 0
     while len(b := p.stdout.read(W * H * 3)) == W * H * 3:
         r = cv2.imread(ref[f], -1).astype(np.int16); solid = r[..., 3] >= 250                                      # only where the words cover the picture completely
-        n = int(((np.abs(np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.int16) - r[..., :3]).max(2) > 70) & solid).sum()); (worst, most) = (f, n) if n > most else (worst, most)
-        if n > 1100: bad.append(f)
+        off = ((np.abs(np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.int16) - r[..., :3]).max(2) > 70) & solid).astype(np.uint8)
+        n = int(cv2.erode(off, np.ones((5, 5), np.uint8)).sum()); (worst, most) = (f, n) if n > most else (worst, most)      # the edges of letters always differ a little: only real holes count
+        if n > 25: bad.append(f)
         f += 1
-    broken += bool(bad); print(os.path.basename(name), f - first, "pictures |", "stones missing in " + str(bad[:12]) if bad else "all stones there", f"| largest difference {most} points, picture {worst}", flush=True)
+    broken += bool(bad); print(os.path.basename(name), f - first, "pictures |", "stones missing in " + str(bad[:20]) if bad else "all stones there", f"| largest hole {most} points, picture {worst}", flush=True)
 sys.exit(1 if broken else 0)
