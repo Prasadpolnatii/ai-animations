@@ -10,7 +10,7 @@ one in `../armageddon`); the titles and captions are React + Remotion (`src/`). 
 made in Flow Music for this film and cut to the picture on its own beats (`audio/cue.py`); the sound effects are made by our own
 scripts (`audio/`). No video clips, no AI pictures.
 
-**Status:** the 1080×1920 preview comes first; the 4K version (2160×3840) is made from the same code after approval.
+**Status:** the 1080×1920 preview is approved, and the 4K version (2160×3840) is made from the same code.
 
 ## Storyboard: a hook at least every five seconds
 
@@ -115,6 +115,10 @@ bash scripts/finish.sh 1080                                    # words + sound -
 
 For 4K use `2160` in the last two lines. One moment on its own: `build/lens still look.jpg 540 960 16.8,45.4`
 (`LENS_DETAIL=0.5 LENS_CACHE=cache-quick` is much faster while trying things out).
+
+**Without your own computer:** `.github/workflows/render.yml` draws the film on twenty GitHub computers at the same time (the 1080p film took
+19 minutes instead of four hours). Change `width` or `run` in `.github/render.json` and push; the film is then under "Artifacts" on the run's
+page for one day. The sets are built once and kept.
 
 **Checks:** `node checks/hooks.mjs` (a new hook at least every five seconds, never two at once), `python checks/hear_mix.py public/audio/mix.wav`
 (every spoken word understood through the music), `python checks/frames.py`, `python checks/sync.py` and `bash checks/film.sh` on the finished film.

@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 width=$1 a=$2 b=$3 out="out/$1" w="out/$1/words-$2"
-if [ "$width" -gt 1500 ]; then rate="-crf 18 -maxrate 40M -bufsize 60M" crisp=7:7:0.30; else rate="-crf 16 -maxrate 24M -bufsize 36M" crisp=5:5:0.30; fi
+if [ "$width" -gt 1500 ]; then rate="-crf 18 -maxrate 38M -bufsize 57M" crisp=7:7:0.30; else rate="-crf 16 -maxrate 24M -bufsize 36M" crisp=5:5:0.30; fi
 mkdir -p "$out/film" "$out/log"
 bash scripts/pictures.sh "$width" "$a" "$b" > "$out/log/pictures-$a.log"
 [ -d "$out/bundle" ] || npx remotion bundle --out-dir="$out/bundle" --log=error
