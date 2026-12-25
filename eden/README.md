@@ -74,6 +74,9 @@ bash scripts/pictures.sh 1080 && bash scripts/finish.sh 1080      # -> out/eden-
 
 Or let GitHub's computers draw it: set `"film": "eden"` in `.github/render.json` and push (`.github/workflows/render.yml`).
 
+All films in this repository share GitHub's 20 computers and its storage. Before starting, look whether another film is being drawn. Afterwards, clear only your own
+run with `bash scripts/clean_github.sh RUN_ID`, never all stored files.
+
 ## Credits for the video description
 
 Satellite pictures: Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted (contains
