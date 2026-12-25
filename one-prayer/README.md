@@ -10,7 +10,7 @@ one in `../armageddon`); the titles and captions are React + Remotion (`src/`). 
 made in Flow Music for this film and cut to the picture on its own beats (`audio/cue.py`); the sound effects are made by our own
 scripts (`audio/`). No video clips, no AI pictures.
 
-**Status:** the 1080×1920 preview is approved, and the 4K version (2160×3840) is made from the same code.
+**Status:** finished. The 4K film (2160×3840) was made from this code on 25 December 2026.
 
 ## Storyboard: a hook at least every five seconds
 
