@@ -70,8 +70,8 @@ struct Haze { V3 col{.010f, .014f, .022f}; float thick = .0045f, fall = .05f;   
 struct Slices { static constexpr int K = 12; static constexpr float REACH = 170; static float at(float x) { return REACH * powf(x, 1.9f); } static int of(float z) { return min(K - 1, (int)(powf(sat(z / REACH), 1 / 1.9f) * K)); } uint8_t n[K]; };
 
 struct Tracer {
-  World& w; Haze haze; int W, H, spp = 8, bounces = 4; vector<V3> hdr, alb, nor, before; vector<float> z; vector<Slices> deep; float clampAt = 10;        // before: where the things we see were one picture earlier
-  Tracer(World& world, int width, int height) : w(world), W(width), H(height), hdr((size_t)W * H), alb(hdr.size()), nor(hdr.size()), before(hdr.size()), z(hdr.size()), deep(hdr.size()) {}
+  World& w; Haze haze; int W, H, spp = 8, bounces = 4; vector<V3> hdr, alb, nor, before, here; vector<float> z, front; vector<Slices> deep; float clampAt = 10;        // of the nearest thing in each picture point: where it is, where it was one picture earlier, how far away
+  Tracer(World& world, int width, int height) : w(world), W(width), H(height), hdr((size_t)W * H), alb(hdr.size()), nor(hdr.size()), before(hdr.size()), here(hdr.size()), z(hdr.size()), front(hdr.size()), deep(hdr.size()) {}
   struct Dice { float r[48]; int i; float operator()(int k) const { static const float A[8] = {.7548776662f, .5698402910f, .8191725134f, .6710436067f, .5497004779f, .8566748838f, .7338918566f, .6287067210f}; return fract(r[k % 48] + i * A[k & 7]); } };
 
   /** Straight light from one panel, chosen by how much it matters here. */
@@ -80,21 +80,21 @@ struct Tracer {
     if (sum <= 0) return {}; float x = R(k) * sum; int i = 0; while (i < N - 1 && x >= imp[i]) x -= imp[i++]; const float pick = imp[i] / sum; if (pick <= 0) return {}; const Panel& q = w.panels[i]; const float ea = R(k + 1) * 2 - 1, eb = R(k + 2) * 2 - 1; V3 to = q.c + q.u * ea + q.v * eb - h.p, n = cross(q.u, q.v); float r2 = dot(to, to), r = sqrtf(r2), area = 4 * len(n); V3 wi = to / r; float cl = -dot(wi, n) / len(n); if (cl <= 1e-4f) return {}; float pl = pick * r2 / (cl * area), pb; V3 f = l.carry(wi, pb); if (maxc(f) <= 0) return {}; if (dot(wi, h.ng) <= 0) return {}; if (w.blocked(h.p + h.ng * lift(h), wi, r - lift(h) * 2, time)) return {}; float mis = pl * pl / (pl * pl + pb * pb); return f * q.col * (World::aimed(q, cl) * World::edge(ea, eb) * mis / pl); }
   static float lift(const Hit& h) { return 1.5e-3f + h.t * 2e-5f; }
 
-  V3 path(V3 o, V3 d, float time, const Dice& R, V3& a0, V3& n0, float& z0, V3& w0, float px) const {
-    V3 L{}, T{1, 1, 1}; float pb = 0; bool first = true; float size = 0; a0 = {}; n0 = {}; z0 = 1e6f; w0 = o + d * 4000;
+  V3 path(V3 o, V3 d, float time, const Dice& R, V3& a0, V3& n0, float& z0, V3& w0, V3& v0, float px) const {
+    V3 L{}, T{1, 1, 1}; float pb = 0; bool first = true; float size = 0; a0 = {}; n0 = {}; z0 = 1e6f; w0 = v0 = o + d * 4000;
     for (int b = 0; b <= bounces; b++) { Hit h; float near = b ? 0 : .05f; bool got = w.cast(o, d, time, h, b == 0, near); float tl; int q = w.panelAt(o, d, got ? h.t : 1e6f, b == 0, tl);
       if (q >= 0) { const Panel& P = w.panels[q]; float cl = -dot(d, norm(cross(P.u, P.v))), m = 1; V3 on = o + d * tl - P.c; V3 e = P.col * (World::aimed(P, cl) * World::edge(dot(on, P.u) / dot(P.u, P.u), dot(on, P.v) / dot(P.v, P.v))); if (b) { float pl = tl * tl / (cl * 4 * len(cross(P.u, P.v))) * .4f; m = pb * pb / (pb * pb + pl * pl); } V3 c = T * e * m; if (b) c = cap(c); else if (maxc(c) > 5.5f) c *= 5.5f / maxc(c);        // white is white: a brighter lamp would only make hard edges
-        L += c; if (first) { a0 = v3(1); z0 = tl; w0 = o + d * tl; } break; }
+        L += c; if (first) { a0 = v3(1); z0 = tl; w0 = v0 = o + d * tl; } break; }
       if (!got) { V3 c = T * w.sky(d); if (b > 1) c = cap(c); L += c; if (first) { a0 = vmin(w.sky(d), v3(1)); } break; }
       size += h.t; Skin s; s.n = h.n; w.paint(w, h, size * px / max(.15f, -dot(d, h.ng)), s); if (dot(s.n, d) > -.02f) { s.n = norm(s.n - d * (dot(s.n, d) + .03f)); } V3 g = T * s.glow; if (b) g = cap(g); L += g;
-      if (first) { a0 = vmin(mix(s.col, v3(1), .0f) + v3(s.coat * .05f) + s.glow, v3(1)); n0 = s.n; z0 = h.t; w0 = h.p; if (h.th->moves) { V3 a = h.th->a.pt(h.po), b = h.th->b.pt(h.po); w0 = (a + b) * .5f - (b - a) * 2; } first = false; } if (b == bounces) break;
+      if (first) { a0 = vmin(mix(s.col, v3(1), .0f) + v3(s.coat * .05f) + s.glow, v3(1)); n0 = s.n; z0 = h.t; w0 = v0 = h.p; if (h.th->moves) { V3 a = h.th->a.pt(h.po), b = h.th->b.pt(h.po); v0 = (a + b) * .5f; w0 = v0 - (b - a) * 2; } first = false; } if (b == bounces) break;
       Lobe l(s, -d); const int k = 6 + b * 8; V3 c = T * direct(h, l, R, k, time); if (b) c = cap(c); L += c; V3 wi; if (!l.pick(R(k + 3), R(k + 4), R(k + 5), wi) || dot(wi, h.ng) <= 0) break; V3 f = l.carry(wi, pb); if (pb <= 1e-6f) break; T *= f / pb; float m = maxc(T); if (m <= 1e-4f) break; if (b >= 1) { float live = min(.95f, m); if (R(k + 6) > live) break; T *= 1 / live; }
       o = h.p + h.ng * lift(h); d = wi; }
     return L; }
   V3 cap(V3 c) const { float m = maxc(c); return m > clampAt ? c * (clampAt / m) : c; }
 
   void trace(const Cam& was, const Cam& is, uint32_t frame) {
-    const int T = 16, tx = (W + T - 1) / T, ty = (H + T - 1) / T; const float px = 2 * is.th / H; parfor(tx * ty, [&](int t) { int x0 = (t % tx) * T, y0 = (t / tx) * T; for (int y = y0; y < min(H, y0 + T); y++) for (int x = x0; x < min(W, x0 + T); x++) { size_t k = (size_t)y * W + x; Dice R; uint32_t s = hu(x + y * W, frame); for (int i = 0; i < 48; i++) R.r[i] = hf(s + i * 101); V3 c{}, a{}, n{}, w{}; float zs = 0; Slices& cut = deep[k]; memset(cut.n, 0, sizeof cut.n);
-        for (int i = 0; i < spp; i++) { R.i = i; float jx = R(0), jy = fract((i + R.r[1]) / spp), time = fract((i * .618034f) + R.r[2]); Cam v = Cam::between(was, is, time); V3 d = v.dir((x + jx) / W * 2 - 1, 1 - (y + jy) / H * 2), o = v.p; if (v.lens > 0) { float q = sqrtf(R(3)) * v.lens, f = R(4) * TAU; V3 at = o + d * (v.focus / max(.2f, dot(d, v.f))); o += v.r * (q * cosf(f)) + v.u * (q * sinf(f)); d = norm(at - o); } V3 a1, n1, w1; float z1; V3 e = path(o, d, time, R, a1, n1, z1, w1, px); w += w1; { float T = expf(-haze.depth(o, d, z1)); e = e * T + haze.col * (1 - T); } if (!(e.x >= 0 && e.y >= 0 && e.z >= 0) || !(maxc(e) < 1e9f)) e = {}; c += e; a += a1; n += n1; zs += min(z1, 5e3f); cut.n[Slices::of(z1)]++; }
-        hdr[k] = c / spp; alb[k] = a / spp; nor[k] = n / spp; z[k] = zs / spp; before[k] = w / spp; } }); }
+    const int T = 16, tx = (W + T - 1) / T, ty = (H + T - 1) / T; const float px = 2 * is.th / H; parfor(tx * ty, [&](int t) { int x0 = (t % tx) * T, y0 = (t / tx) * T; for (int y = y0; y < min(H, y0 + T); y++) for (int x = x0; x < min(W, x0 + T); x++) { size_t k = (size_t)y * W + x; Dice R; uint32_t s = hu(x + y * W, frame); for (int i = 0; i < 48; i++) R.r[i] = hf(s + i * 101); V3 c{}, a{}, n{}; float zs = 0, zn = 1e9f; Slices& cut = deep[k]; memset(cut.n, 0, sizeof cut.n);
+        for (int i = 0; i < spp; i++) { R.i = i; float jx = R(0), jy = fract((i + R.r[1]) / spp), time = fract((i * .618034f) + R.r[2]); Cam v = Cam::between(was, is, time); V3 d = v.dir((x + jx) / W * 2 - 1, 1 - (y + jy) / H * 2), o = v.p; if (v.lens > 0) { float q = sqrtf(R(3)) * v.lens, f = R(4) * TAU; V3 at = o + d * (v.focus / max(.2f, dot(d, v.f))); o += v.r * (q * cosf(f)) + v.u * (q * sinf(f)); d = norm(at - o); } V3 a1, n1, w1, v1; float z1; V3 e = path(o, d, time, R, a1, n1, z1, w1, v1, px); if (z1 < zn) { zn = z1; before[k] = w1; here[k] = v1; front[k] = min(z1, 4e3f); } { float T = expf(-haze.depth(o, d, z1)); e = e * T + haze.col * (1 - T); } if (!(e.x >= 0 && e.y >= 0 && e.z >= 0) || !(maxc(e) < 1e9f)) e = {}; c += e; a += a1; n += n1; zs += min(z1, 5e3f); cut.n[Slices::of(z1)]++; }
+        hdr[k] = c / spp; alb[k] = a / spp; nor[k] = n / spp; z[k] = zs / spp; } }); }
 };
