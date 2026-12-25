@@ -15,14 +15,14 @@ type HookSpec = { from: number; to: number; top?: number; lines: Line[]; sub?: s
 /** A new reason to keep watching, at least every five seconds. Never two at once. */
 const HOOKS: HookSpec[] = [
   { from: -1, to: M.light - 0.1, lines: [{ text: "185,000", gold: true, size: 236 }, { text: "SOLDIERS", size: 158 }] },
-  { from: M.light, to: M.map - 0.12, lines: [{ text: "VS", size: 128 }, { text: "ONE PRAYER", gold: true, size: 154, at: 2.72 }] },
+  { from: M.light, to: M.map - 0.12, lines: [{ text: "VS", size: 128 }, { text: "ONE PRAYER", gold: true, size: 138, at: 2.72 }] },
   { from: M.ram + 0.12, to: M.breach - 0.12, lines: [{ text: "LACHISH", size: 186 }], sub: "the siege ramp still stands" },
   { from: 11.66, to: M.king - 0.1, lines: [{ text: "NEXT:", size: 142 }, { text: "JERUSALEM", gold: true, size: 158, at: 12.1 }] },
   { from: 14.32, to: M.spring - 0.12, lines: [{ text: "KING", size: 142 }, { text: "HEZEKIAH", gold: true, size: 174, at: 14.82 }], sub: "his seal was found in 2009" },
   { from: 17.55, to: M.glass - 0.12, lines: [{ text: "THE WATER", size: 148 }, { text: "IS OUTSIDE", gold: true, size: 154, at: 18.12 }] },
   { from: 20.26, to: 22.62, lines: [{ text: "533 METRES", gold: true, size: 148 }, { text: "OF ROCK", size: 168, at: 20.7 }] },
   { from: 22.8, to: M.voice - 0.4, lines: [{ text: "FROM", size: 142, at: 22.8 }, { text: "BOTH ENDS", gold: true, size: 160, at: 23.55 }] },
-  { from: M.listen + 0.02, to: 28.02, lines: [{ text: "SILENCE", size: 188 }] },
+  { from: M.listen + 0.02, to: 28.02, lines: [{ text: "LISTEN", size: 206 }] },
   { from: 28.16, to: M.break - 0.06, lines: [{ text: "THEY HEARD", size: 138 }, { text: "A VOICE", gold: true, size: 200, at: 28.5 }] },
   { from: 31.02, to: M.fill + 0.05, lines: [{ text: "THE WATER", size: 146 }, { text: "CAME IN", gold: true, size: 196, at: 31.36 }] },
   { from: 34.42, to: 36.56, lines: [{ text: "SURROUNDED", gold: true, size: 124 }] },
@@ -135,10 +135,10 @@ const Lids: React.FC = () => {
   const half = 1500 * Math.max(0, open);
   const lid = (up: boolean) => {
     const y = (k: number) => 960 + (up ? -1 : 1) * half * k;
-    return `M-80,${up ? -80 : 2000} H1160 V${y(0.3)} Q540,${y(1.15)} -80,${y(0.3)} Z`;
+    return `M-400,${up ? -600 : 2520} H1480 V${y(0.3)} Q540,${y(1.15)} -400,${y(0.3)} Z`;
   };
   return (
-    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, filter: `blur(${lerp(10, 46, clamp(open))}px)` }}>
+    <svg width={1880} height={2720} viewBox="-400 -400 1880 2720" style={{ position: "absolute", left: -400, top: -400, filter: `blur(${lerp(10, 46, clamp(open))}px)` }}>
       <path d={lid(true)} fill="#050303" />
       <path d={lid(false)} fill="#050303" />
     </svg>
