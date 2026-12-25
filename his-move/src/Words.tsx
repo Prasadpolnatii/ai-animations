@@ -44,18 +44,22 @@ export const HOOKS: HookSpec[] = [
 
 /** How wide a stone has to be for its letter, in letter heights. */
 const wide = (c: string) => (c === " " ? 0.34 : "I1:.,".includes(c) ? 0.56 : "MW".includes(c) ? 1.06 : 0.86);
-const GAP = 0.055;
+const GAP = 0.055, AWAY = 1100;
 
-/** A stone of the board: its black back turns away and the letter comes up, ivory or gold. */
-const Stone: React.FC<{ c: string; size: number; tone?: Tone; since: number; gone: number }> = ({ c, size, tone = "ivory", since, gone }) => {
+/** A stone of the board: it turns over, and the letter comes up. */
+const Stone: React.FC<{ c: string; size: number; tone?: Tone; since: number; gone: number; x: number }> = ({ c, size, tone = "ivory", since, gone, x }) => {
   const gold = tone === "gold", black = tone === "black";
   if (c === " ") return <div style={{ width: size * wide(c) }} />;
   const k = clamp(since / 0.3), turn = 1 - (1 - k) ** 3, bounce = k < 1 ? 0 : Math.exp(-(since - 0.3) * 13) * Math.sin((since - 0.3) * 38) * 9;
   const angle = -180 * (1 - turn) + bounce + 176 * gone;
-  const lit = Math.max(0, Math.cos((angle * Math.PI) / 180)), shine = lerp(-70, 190, clamp((since - 0.1) / 0.7));
-  const face: React.CSSProperties = { position: "absolute", inset: 0, borderRadius: size * 0.09, display: "flex", alignItems: "center", justifyContent: "center", backfaceVisibility: "hidden" };
+  // The turn as we see it from AWAY pixels in front of the middle of the row, written as a flat matrix. Real 3D boxes would each get
+  // a layer of their own, and at 4K Chrome sometimes takes the picture before all of those layers are there.
+  const sin = Math.sin((angle * Math.PI) / 180), cos = Math.cos((angle * Math.PI) / 180), lift = -size * 0.32 * Math.sin(Math.PI * clamp(since / 0.34));
+  const lean = (x * sin) / AWAY, tall = cos + (lift * sin) / AWAY;
+  const lit = Math.max(0, cos), shine = lerp(-70, 190, clamp((since - 0.1) / 0.7));
+  const face: React.CSSProperties = { position: "absolute", inset: 0, borderRadius: size * 0.09, display: "flex", alignItems: "center", justifyContent: "center" };
   return (
-    <div style={{ position: "relative", width: size * wide(c), height: size * 1.12, transformStyle: "preserve-3d", transform: `translateY(${-size * 0.32 * Math.sin(Math.PI * clamp(since / 0.34))}px) rotateX(${angle}deg)`, opacity: since < 0 ? 0 : clamp(since / 0.05) * (1 - clamp((gone - 0.55) / 0.35)) }}>
+    <div style={{ position: "relative", width: size * wide(c), height: size * 1.12, transform: `matrix(1, 0, ${lean.toFixed(5)}, ${tall.toFixed(5)}, 0, ${lift.toFixed(3)})`, opacity: since < 0 ? 0 : clamp(since / 0.05) * (1 - clamp((gone - 0.55) / 0.35)) }}>
       <div
         style={{
           ...face,
@@ -67,7 +71,6 @@ const Stone: React.FC<{ c: string; size: number; tone?: Tone; since: number; gon
       >
         <span style={{ transform: `translateY(${size * 0.01}px)` }}>{c}</span>
       </div>
-      <div style={{ ...face, transform: "rotateX(180deg)", background: black ? "linear-gradient(174deg, #fffdf6 0%, #dccfb3 100%)" : "linear-gradient(174deg, #1b2136 0%, #0a0d18 100%)", boxShadow: `inset 0 0 0 ${size * 0.022}px #a77b2c, 0 ${size * 0.1}px ${size * 0.18}px rgba(0,0,0,.6)`, filter: `brightness(${0.5 + 0.7 * Math.max(0, -Math.cos((angle * Math.PI) / 180))})` }} />
     </div>
   );
 };
@@ -77,11 +80,12 @@ const Stones: React.FC<{ row: Row; t: number; hook: HookSpec }> = ({ row, t, hoo
   const text = row.count ? String(Math.round(lerp(0, Number(row.text), easeOut(t, at + 0.1, at + 1.25, 2)))).padStart(row.text.length, "0") : row.text;
   const letters = [...text], sum = letters.reduce((a, c) => a + wide(c), 0) + GAP * (letters.length - 1), size = Math.min(row.size ?? 150, room / sum);
   return (
-    <div style={{ display: "flex", gap: size * GAP, perspective: 1100, perspectiveOrigin: "50% 50%" }}>
+    <div style={{ display: "flex", gap: size * GAP }}>
       {letters.map((c, i) => {
         const since = still ? 9 : t - (row.each?.[i] ?? at + i * 0.028);
         const gone = hook.stay && row.tone !== "gold" && at === hook.from ? 0 : ramp(t, hook.to - 0.2 + i * 0.008, hook.to - 0.02);
-        return <Stone key={i} c={c} size={size} tone={row.tone} since={since} gone={gone} />;
+        const x = size * (letters.slice(0, i).reduce((a, l) => a + wide(l) + GAP, 0) + wide(c) / 2 - sum / 2);   // its middle, seen from the middle of the row
+        return <Stone key={i} c={c} size={size} tone={row.tone} since={since} gone={gone} x={x} />;
       })}
     </div>
   );
