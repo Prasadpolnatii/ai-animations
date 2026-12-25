@@ -1,0 +1,432 @@
+[
+ {
+  "from": 10.585,
+  "to": 11.825,
+  "words": [
+   {
+    "text": "in",
+    "gold": false,
+    "at": 10.585
+   },
+   {
+    "text": "Iran.",
+    "gold": true,
+    "at": 10.795
+   }
+  ]
+ },
+ {
+  "from": 13.47,
+  "to": 13.9,
+  "words": [
+   {
+    "text": "No",
+    "gold": false,
+    "at": 13.47
+   },
+   {
+    "text": "one",
+    "gold": false,
+    "at": 13.65
+   },
+   {
+    "text": "could",
+    "gold": false,
+    "at": 13.79
+   }
+  ]
+ },
+ {
+  "from": 13.95,
+  "to": 14.82,
+  "words": [
+   {
+    "text": "find",
+    "gold": true,
+    "at": 13.95
+   },
+   {
+    "text": "it.",
+    "gold": true,
+    "at": 14.19
+   }
+  ]
+ },
+ {
+  "from": 14.87,
+  "to": 15.565,
+  "words": [
+   {
+    "text": "Then",
+    "gold": false,
+    "at": 14.87
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 15.235
+   },
+   {
+    "text": "scientist",
+    "gold": true,
+    "at": 15.275
+   }
+  ]
+ },
+ {
+  "from": 15.615,
+  "to": 17.42,
+  "words": [
+   {
+    "text": "studied",
+    "gold": false,
+    "at": 15.615
+   },
+   {
+    "text": "Arabia",
+    "gold": true,
+    "at": 15.975
+   }
+  ]
+ },
+ {
+  "from": 17.47,
+  "to": 18.395,
+  "words": [
+   {
+    "text": "And",
+    "gold": false,
+    "at": 17.47
+   },
+   {
+    "text": "under",
+    "gold": true,
+    "at": 17.575
+   },
+   {
+    "text": "the",
+    "gold": true,
+    "at": 17.795
+   },
+   {
+    "text": "sand,",
+    "gold": true,
+    "at": 17.935
+   }
+  ]
+ },
+ {
+  "from": 18.445,
+  "to": 19.694,
+  "words": [
+   {
+    "text": "there",
+    "gold": false,
+    "at": 18.445
+   },
+   {
+    "text": "it",
+    "gold": false,
+    "at": 18.595
+   },
+   {
+    "text": "was.",
+    "gold": false,
+    "at": 18.715
+   }
+  ]
+ },
+ {
+  "from": 19.87,
+  "to": 22.495,
+  "words": [
+   {
+    "text": "A",
+    "gold": false,
+    "at": 19.87
+   },
+   {
+    "text": "dead",
+    "gold": true,
+    "at": 19.98
+   },
+   {
+    "text": "river,",
+    "gold": true,
+    "at": 20.16
+   }
+  ]
+ },
+ {
+  "from": 23.2,
+  "to": 23.71,
+  "words": [
+   {
+    "text": "Genesis",
+    "gold": true,
+    "at": 23.2
+   },
+   {
+    "text": "says",
+    "gold": false,
+    "at": 23.48
+   }
+  ]
+ },
+ {
+  "from": 23.76,
+  "to": 26.025,
+  "words": [
+   {
+    "text": "the",
+    "gold": false,
+    "at": 23.76
+   },
+   {
+    "text": "lost",
+    "gold": true,
+    "at": 23.92
+   },
+   {
+    "text": "river",
+    "gold": true,
+    "at": 24.14
+   },
+   {
+    "text": "ran",
+    "gold": false,
+    "at": 24.38
+   }
+  ]
+ },
+ {
+  "from": 26.32,
+  "to": 26.94,
+  "words": [
+   {
+    "text": "And",
+    "gold": false,
+    "at": 26.32
+   },
+   {
+    "text": "near",
+    "gold": false,
+    "at": 26.47
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 26.65
+   },
+   {
+    "text": "source",
+    "gold": true,
+    "at": 26.81
+   }
+  ]
+ },
+ {
+  "from": 26.99,
+  "to": 27.914,
+  "words": [
+   {
+    "text": "of",
+    "gold": false,
+    "at": 26.99
+   },
+   {
+    "text": "this",
+    "gold": false,
+    "at": 27.17
+   },
+   {
+    "text": "one?",
+    "gold": false,
+    "at": 27.31
+   }
+  ]
+ },
+ {
+  "from": 27.964,
+  "to": 30.834,
+  "words": [
+   {
+    "text": "An",
+    "gold": false,
+    "at": 27.964
+   },
+   {
+    "text": "ancient",
+    "gold": false,
+    "at": 28.094
+   },
+   {
+    "text": "gold",
+    "gold": true,
+    "at": 28.454
+   },
+   {
+    "text": "mine,",
+    "gold": true,
+    "at": 28.794
+   }
+  ]
+ },
+ {
+  "from": 36.2,
+  "to": 39.18,
+  "words": [
+   {
+    "text": "Over",
+    "gold": false,
+    "at": 36.2
+   },
+   {
+    "text": "8,000",
+    "gold": true,
+    "at": 36.44
+   },
+   {
+    "text": "years",
+    "gold": true,
+    "at": 37.02
+   },
+   {
+    "text": "ago,",
+    "gold": true,
+    "at": 37.2
+   }
+  ]
+ },
+ {
+  "from": 40.125,
+  "to": 41.825,
+  "words": [
+   {
+    "text": "fed",
+    "gold": false,
+    "at": 40.125
+   },
+   {
+    "text": "by",
+    "gold": false,
+    "at": 40.445
+   },
+   {
+    "text": "four",
+    "gold": true,
+    "at": 40.645
+   },
+   {
+    "text": "rivers.",
+    "gold": true,
+    "at": 40.905
+   }
+  ]
+ },
+ {
+  "from": 44.12,
+  "to": 45.514,
+  "words": [
+   {
+    "text": "No",
+    "gold": false,
+    "at": 44.12
+   },
+   {
+    "text": "one",
+    "gold": false,
+    "at": 44.27
+   },
+   {
+    "text": "can",
+    "gold": false,
+    "at": 44.45
+   },
+   {
+    "text": "prove",
+    "gold": true,
+    "at": 44.65
+   },
+   {
+    "text": "it.",
+    "gold": false,
+    "at": 44.85
+   }
+  ]
+ },
+ {
+  "from": 46.386,
+  "to": 48.961,
+  "words": [
+   {
+    "text": "But",
+    "gold": false,
+    "at": 46.386
+   },
+   {
+    "text": "Genesis",
+    "gold": true,
+    "at": 46.546
+   },
+   {
+    "text": "says",
+    "gold": false,
+    "at": 46.976
+   }
+  ]
+ },
+ {
+  "from": 51.975,
+  "to": 52.59,
+  "words": [
+   {
+    "text": "Now",
+    "gold": false,
+    "at": 51.975
+   },
+   {
+    "text": "turn",
+    "gold": false,
+    "at": 52.2
+   },
+   {
+    "text": "to",
+    "gold": false,
+    "at": 52.44
+   }
+  ]
+ },
+ {
+  "from": 52.64,
+  "to": 54.337,
+  "words": [
+   {
+    "text": "the",
+    "gold": false,
+    "at": 52.64
+   },
+   {
+    "text": "Bible's",
+    "gold": true,
+    "at": 52.74
+   }
+  ]
+ },
+ {
+  "from": 62.42,
+  "to": 64.42,
+  "words": [
+   {
+    "text": "Jesus",
+    "gold": true,
+    "at": 62.42
+   },
+   {
+    "text": "said:",
+    "gold": false,
+    "at": 62.6
+   }
+  ]
+ }
+]

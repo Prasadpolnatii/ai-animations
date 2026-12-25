@@ -1,0 +1,174 @@
+{
+  "fps": 30,
+  "duration": 68.6,
+  "marks": {
+    "phone": 0,
+    "rivers": 3.3,
+    "karun": 9.1,
+    "gone": 11.7,
+    "space": 14.5,
+    "dune": 19.5,
+    "gold": 23.0,
+    "mine": 26.3,
+    "meet": 31.4,
+    "sea": 35.1,
+    "garden": 41.9,
+    "gate": 46.0,
+    "page": 51.6,
+    "open": 56.9,
+    "way": 60.0,
+    "end": 65.9,
+    "tap": 2.28,
+    "tigris": 6.35,
+    "euphrates": 7.45,
+    "pin": 33.75,
+    "drain": 36.3,
+    "green": 38.9,
+    "sword": 49.1,
+    "tree": 54.05,
+    "iam": 63.05,
+    "arrive": 66.55
+  },
+  "voice": [
+    [
+      "A",
+      0.3,
+      "~The Bible gives directions | ~to the Garden of Eden."
+    ],
+    [
+      "B",
+      3.5,
+      "~It names four rivers."
+    ],
+    [
+      "B",
+      5.0,
+      "~Two are still on every map."
+    ],
+    [
+      "B",
+      6.45,
+      "~The Tigris."
+    ],
+    [
+      "B",
+      7.45,
+      "~And the Euphrates."
+    ],
+    [
+      "C",
+      9.25,
+      "~The third may be | ~the Karun, | in *Iran."
+    ],
+    [
+      "D",
+      11.85,
+      "~But the fourth had vanished."
+    ],
+    [
+      "D",
+      13.35,
+      "No one could | *find *it."
+    ],
+    [
+      "E",
+      14.75,
+      "Then a *scientist | studied *Arabia | ~from space."
+    ],
+    [
+      "E",
+      17.35,
+      "And *under *the *sand, | there it was."
+    ],
+    [
+      "E",
+      19.75,
+      "A *dead *river, | ~up to five kilometres wide."
+    ],
+    [
+      "F",
+      23.2,
+      "*Genesis says | the *lost *river ran | ~through a land of gold."
+    ],
+    [
+      "F",
+      26.2,
+      "And near the *source | of this one?"
+    ],
+    [
+      "F",
+      27.9,
+      "An ancient *gold *mine, | ~called the Cradle of Gold."
+    ],
+    [
+      "G",
+      31.6,
+      "~Now put all four on one map."
+    ],
+    [
+      "G",
+      33.55,
+      "~They meet here."
+    ],
+    [
+      "G",
+      34.95,
+      "~Under the sea."
+    ],
+    [
+      "H",
+      36.2,
+      "Over *8,000 *years *ago, | ~this sea was land."
+    ],
+    [
+      "H",
+      39.3,
+      "~A green valley, | fed by *four *rivers."
+    ],
+    [
+      "I",
+      42.5,
+      "~Was it Eden?"
+    ],
+    [
+      "I",
+      44.0,
+      "No one can *prove it."
+    ],
+    [
+      "I",
+      46.3,
+      "But *Genesis says | ~the way in was shut."
+    ],
+    [
+      "I",
+      49.1,
+      "~With a sword of fire."
+    ],
+    [
+      "J",
+      51.9,
+      "Now turn to | the *Bible's | ~last page."
+    ],
+    [
+      "J",
+      54.4,
+      "~The tree of life is back."
+    ],
+    [
+      "J",
+      57.3,
+      "~And the gates never close."
+    ],
+    [
+      "K",
+      60.3,
+      "~So who knows the way in?"
+    ],
+    [
+      "K",
+      62.3,
+      "*Jesus said: | ~I am the way."
+    ]
+  ]
+}
