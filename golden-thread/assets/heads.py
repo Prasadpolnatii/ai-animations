@@ -32,7 +32,8 @@ for line in open(SRC / "base.obj"):
         if group == "body": F.append([int(x[0]) - 1 for x in q]); FT.append([int(x[1]) - 1 for x in q])
         elif group in ("helper-l-eye", "helper-r-eye"): EYES[group[7]].update(int(x[0]) - 1 for x in q)
 V, VT = np.array(V), np.array(VT); weights = json.load(open(SRC / "default_weights.mhw"))["weights"]
-keep = [i for i, f in enumerate(F) if min(VT[j][0] for j in FT[i]) > 0.63 and 0.13 < min(VT[j][1] for j in FT[i]) and max(VT[j][1] for j in FT[i]) < 0.87]
+keep = [i for i, f in enumerate(F) if min(VT[j][0] for j in FT[i]) > 0.63 and 0.13 < min(VT[j][1] for j in FT[i]) and max(VT[j][1] for j in FT[i]) < 0.87
+        and min(V[j][1] for j in F[i]) > 5.6 and max(abs(V[j][0]) for j in F[i]) < 1.05]          # a hand lies on the same corner of the skin picture
 used = sorted({j for i in keep for j in F[i]}); new = {j: k for k, j in enumerate(used)}
 
 for who, (targets, skin, lid) in WHO.items():
