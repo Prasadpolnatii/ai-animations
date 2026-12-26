@@ -21,7 +21,7 @@ export const HOOKS: HookSpec[] = [
   { from: 13.24, to: 15.36, top: 170, rows: [{ text: "STOLEN FROM", size: 134 }, { text: "GOD\u2019S TEMPLE", gold: true, size: 136, at: 13.9 }], sub: "Daniel 5:3", subAt: 14.2 },
   { from: 19.46, to: 20.92, top: 1230, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "CAN READ THEM", size: 118, at: 19.72 }], sub: "Daniel 5:8", subAt: 20.0 },
   { from: 26.92, to: 27.92, top: 190, rows: [{ text: "THIRD?", gold: true, size: 268 }] },
-  { from: 27.98, to: 29.5, top: 190, rows: [{ text: "WHY NOT", size: 176 }, { text: "SECOND?", gold: true, size: 214, at: 28.3 }] },
+  { from: 27.98, to: 29.5, top: 1240, rows: [{ text: "WHY NOT", size: 176 }, { text: "SECOND?", gold: true, size: 214, at: 28.3 }] },
   { from: 30.3, to: 31.92, top: 190, rows: [{ text: "2,000", gold: true, size: 270 }, { text: "YEARS", size: 210, at: 30.75 }] },
   { from: 37.36, to: 39.12, top: 190, rows: [{ text: "BELSHAZZAR", gold: true, size: 146 }], sub: "his name in clay \u00b7 found at Ur, 1854", subAt: 37.7 },
   { from: 55.14, to: 56.2, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: 55.3 },
@@ -31,7 +31,7 @@ export const HOOKS: HookSpec[] = [
   { from: 60.42, to: 62.2, top: 1352, rows: [{ text: "TOO LIGHT", gold: true, size: 180, at: 60.8 }], sub: "Daniel 5:27", subAt: 61.2 },
   { from: 62.3, to: 63.14, top: 1290, rows: [{ text: "THAT SAME", size: 150 }, { text: "NIGHT", gold: true, size: 230, at: 62.6 }] },
   { from: 66.04, to: 67.62, top: 190, rows: [{ text: "THEY FOUND", size: 146 }, { text: "THAT ROOM", gold: true, size: 156, at: 66.4 }], sub: "17 \u00d7 52 metres, in Babylon", subAt: 66.7 },
-  { from: 72.56, to: 75.1, top: 1240, rows: [{ text: "THE WORDS", size: 150 }, { text: "DID NOT", gold: true, size: 206, at: 72.95 }] },
+  { from: 72.56, to: 75.1, top: 84, rows: [{ text: "THE WORDS", size: 128 }, { text: "DID NOT", gold: true, size: 176, at: 72.95 }] },
 ];
 
 const wide = (c: string) => ((widths as Record<string, number>)[c] ?? 0.7) - 0.012;
@@ -104,12 +104,15 @@ const CARDS = captions
     return { from, to: Math.min(c.to, ...HOOKS.filter((h) => h.from > c.from).map((h) => h.from - 0.04)), words: c.words.map((w) => ({ ...w, at: Math.max(w.at, from) })) };
   });
 
+/** Where the captions stand. On the map they move up into the desert between the two lions, in the ruin into the sky: they never cover what they speak of. */
+const captionTop = (t: number) => (t > M.father - 0.2 && t < M.third - 0.1 ? 760 : t > M.fall - 0.8 && t < M.like ? 110 : 1318);
+
 /** The narration, a card at a time and a word at a time. Times come from audio/voice.py. */
 const Captions: React.FC = () => {
   const t = useTime(), card = CARDS.find((c) => t >= c.from - 0.03 && t < c.to);
   if (!card) return null;
   return (
-    <AbsoluteFill style={{ top: 1318, height: 260, alignItems: "center", justifyContent: "center", opacity: 1 - ramp(t, card.to - 0.1, card.to) }}>
+    <AbsoluteFill style={{ top: captionTop(card.from), height: 260, alignItems: "center", justifyContent: "center", opacity: 1 - ramp(t, card.to - 0.1, card.to) }}>
       <div style={{ width: 920, textAlign: "center", textWrap: "balance", fontFamily: montserrat, fontWeight: 850, fontSize: 92, lineHeight: 1.08, letterSpacing: -2, color: "white", textShadow: SHADOW }}>
         {card.words.map((w, i) => {
           const k = easeOut(t, w.at - 0.03, w.at + 0.17);

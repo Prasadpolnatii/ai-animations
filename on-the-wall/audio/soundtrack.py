@@ -23,7 +23,7 @@ SCORE = json.loads((ROOT / "src" / "score.json").read_text())
 M, DUR, BEAT = SCORE["marks"], SCORE["duration"], SCORE["beat"]
 BAR, TAIL = 4 * BEAT, 6
 N = round(DUR * SR)
-SCORE_LEVEL, FX_LEVEL, MIX_LEVEL = 0.50, 0.55, 0.95
+MIX_LEVEL = 0.95
 ease = lambda x: x * x * (3 - 2 * x)
 
 
@@ -73,14 +73,14 @@ def music():
     p = {k: Part(k) for k in names}; p.update(cello2=Part("cello"), harp2=Part("harp"), slow2=Part("slow_strings"))
     T = lambda bar, beat=0.0: bar * BAR + beat * BEAT
     # 1 the pulse: eighth notes without end. Cello under everything, harp or plucked strings above it
-    loud = curve((0, 62), (4.4, 66), (7.6, 74), (11.6, 66), (16, 58), (21.2, 70), (27.2, 62), (29.6, 46), (36, 52), (39.6, 78), (48, 84), (51.2, 52), (54.8, 60), (61.1, 66), (62.4, 86), (65.6, 50), (71.6, 82), (75.4, 60), (80, 62))
+    loud = curve((0, 68), (4.4, 72), (7.6, 76), (11.6, 72), (16, 68), (21.2, 74), (27.2, 68), (30.5, 56), (36, 58), (39.6, 78), (48, 84), (52.2, 60), (54.8, 64), (60, 72), (62.4, 84), (64.8, 80), (67.2, 60), (70.8, 72), (72, 82), (76, 70), (80, 68))
     for i in range(int(DUR / (BEAT / 2))):
         t = i * BEAT / 2; bar = int(t / BAR); r, th, f = tones(bar, 38); k = (r, r, f, r, r + 12, r, f, r)[i % 8]; v = loud[int(t * SR)] * (1.12 if i % 8 == 0 else 1.0 if i % 2 == 0 else 0.84) * rng.uniform(0.95, 1.05); p["cello"].note(k, t + rng.uniform(0, 0.006), BEAT * 0.40, v)
         R, TH, F = tones(bar, 57); q = (R, F, R + 12, F, TH + 12, F, R + 12, F)[i % 8]; g = v * 0.80
         if t < 7.6 or 51.2 <= t < 61.1: p["pizz"].note(q, t, BEAT * 0.5, g * (0.75 if t < 4.4 else 0.95))
         else: p["harp"].note(q, t, BEAT * 1.2, g); (p["harp2"].note(q + 12, t, BEAT, g * 0.62) if i % 2 == 0 and (29.6 <= t < 48 or 65.6 <= t < 75.4) else None)
     # 2 long strings: one harmony grows out of the other
-    sw = [(0, 40), (4.4, 52), (7.6, 74), (11.6, 56), (15.4, 50), (17, 66), (21, 78), (23.2, 58), (27, 64), (29.6, 50), (36, 54), (39.6, 72), (46.4, 88), (50, 84), (51.6, 52), (54.8, 58), (61, 74), (64.8, 86), (66, 62), (70.4, 66), (71.8, 92), (75, 70), (77, 44), (80, 40)]
+    sw = [(0, 56), (4.0, 64), (7.6, 78), (11.6, 68), (15.4, 70), (17, 76), (21, 82), (23.2, 70), (27, 72), (29.6, 64), (36, 64), (39.6, 76), (46.4, 88), (49.5, 84), (52.5, 62), (54.8, 64), (60, 74), (62.4, 82), (64.8, 86), (67.2, 70), (70.4, 72), (72.2, 92), (75, 78), (78, 60), (80, 56)]
     for name in ("slow_strings", "slow2", "strings", "bass"):
         for (a, x), (b, y) in zip(sw, sw[1:]): p[name].swell(a, b, x, y)
     for b in range(25):
@@ -88,7 +88,7 @@ def music():
         if b in (2, 3, 13, 14, 15, 22, 23): [p["strings"].note(k, T(b), d, 70) for k in (r + 12, th + 12, f + 12, r + 24)]
     # 3 the four notes
     seed = lambda part, a, up=0, v=78, step=BEAT, last=1.6: [part.note(k + up, a + i * step, step * (last if i == 3 else 1.1), v) for i, k in enumerate((74, 74, 81, 75))] + [part.note(82 + up, a + 3 * step, step * last, v * 0.8)]
-    seed(p["celesta"], T(0, 2), 0, 58); seed(p["harp"], T(1, 1.5), -12, 60)
+    seed(p["celesta"], T(0, 1), 0, 66); seed(p["harp"], T(0, 1), -12, 78); seed(p["harp"], T(1, 1.5), -12, 66)
     for k, m in ((74, "one"), (74, "two"), (81, "weigh"), (75, "divide")): [p[n].note(k + u, M[m], 2.6, v) for n, u, v in (("bells", 0, 78), ("celesta", 12, 72), ("harp", -12, 88), ("santur", 0, 66))]
     [p[n].note(82, M["divide"], 2.6, 66) for n in ("bells", "celesta")]
     write = M["hand"] + 0.7; [p[n].note(k + u, write + 0.62 * i, 1.8, v) for i, k in enumerate((74, 74, 81, 75)) for n, u, v in (("bells", 0, 62), ("glock", 12, 48), ("choir", -12, 58))]
@@ -114,7 +114,7 @@ def music():
     tune(p["ney"], "D5:1 Eb5:.5 D5:.5 C5:1 | A4:2", T(16, 0.5), 62)
     p["tremolo"].swell(59.4, 62.4, 40, 84); [p["tremolo"].note(k, 59.4, 3.0, 66) for k in (73, 76, 81)]
     # 10 the army
-    for j in range(8): p["trombones"].note((38, 38, 39, 38, 38, 41, 39, 38)[j], 62.4 + j * BEAT / 2, 0.30, 70 + 4 * j); p["tuba"].note(26, 62.4 + j * BEAT / 2, 0.30, 74 + 3 * j)
+    for j in range(11): p["trombones"].note((38, 38, 39, 38, 38, 41, 39, 38)[j % 8], 61.2 + j * BEAT / 2, 0.30, 44 + 4 * j); p["tuba"].note(26, 61.2 + j * BEAT / 2, 0.30, 46 + 4 * j)
     # 11 daylight, and what stays
     tune(p["ney"], "A4:1 D5:1.5 C5:.5 | Bb4:1.5 A4:.5 F4:2", T(20, 2), 66)
     end = "A4:1 C5:1 F5:2 | E5:1.5 D5:.5 C5:1 G4:1 | A4:3"
@@ -124,10 +124,10 @@ def music():
     drum = lambda t, v, k="D2": (p["taiko"].note(k, t, 0.6, v), p["taiko"].note("A1", t, 0.6, v * 0.8))
     for b in range(25):
         for beat, g in ((0, 1.0), (0.36, 0.62), (2, 0.86), (2.36, 0.52)): v = (50 if b < 2 else 64 if b < 6 else 74 if b < 9 else 34 if b < 12 else 66 if b < 16 else 46 if b < 19 else 60 if b < 20 else 40 if b < 22 else 60) * g; p["timpani"].note("D2" if ROOTS[b] not in ("A", "C") else "A1", T(b, beat), 0.7, v)
-    for t, v in ((M["turn"], 88), (M["city"], 104), (M["hall"], 72), (M["hand"], 100), (M["nobody"], 84), (M["king"], 78), (M["drop"], 96), (M["dig"], 84), (M["clay"], 70), (M["son"], 108), (T(13), 96), (M["father"], 112), (M["first"], 108), (M["second"], 110), (M["third"], 116), (M["one"], 86), (M["two"], 86), (M["weigh"], 92), (M["divide"], 104), (M["light"], 82), (M["river"], 112), (M["fall"], 118), (T(23), 96)): drum(t, v)
+    for t, v in ((M["turn"], 74), (M["city"], 104), (M["hall"], 72), (M["hand"], 100), (M["nobody"], 84), (M["king"], 78), (M["drop"], 96), (M["dig"], 84), (M["clay"], 70), (M["son"], 108), (T(13), 96), (M["father"], 112), (M["first"], 108), (M["second"], 110), (M["third"], 116), (M["one"], 86), (M["two"], 86), (M["weigh"], 92), (M["divide"], 104), (M["light"], 82), (M["river"], 96), (M["fall"], 118), (T(23), 96)): drum(t, v)
     for j in range(16): drum(39.6 + 1.6 + j * BEAT / 2, (74, 48, 60, 50)[j % 4]) if j < 24 else None
     for j in range(int((51.0 - 44.8) / (BEAT / 2))): drum(44.8 + j * BEAT / 2, (84, 54, 66, 56)[j % 4])
-    for j in range(8): drum(62.4 + j * BEAT / 2, 72 + 5 * j)
+    for j in range(11): drum(61.2 + j * BEAT / 2, 36 + 6 * j)
     for j in range(9): drum(71.6 + BEAT + j * BEAT / 2, (76, 50, 62, 52)[j % 4])
     lengths = N / SR + TAIL; keys = list(p)
     with ThreadPoolExecutor(4) as pool: played = dict(zip(keys, pool.map(lambda k: p[k].play(lengths), keys)))
@@ -147,12 +147,12 @@ def _line(text, a, up, beat):
 def feast_drums():
     """Frame drums at the king's table; they walk on under the map."""
     out = buf()
-    for a, b, g in ((11.6, 15.6, 0.30), (41.6, 51.0, 0.34), (63.0, 65.4, 0.30)):
+    for a, b, g in ((11.6, 16.0, 0.22), (41.6, 51.2, 0.30), (60.8, 65.6, 0.22)):
         for i in range(int((b - a) / (BEAT / 4))):
-            c = "D.t.t.D.D.t.tkt."[i % 16]; t = a + i * BEAT / 4
-            if c == "D": place(out, djembe("bass"), t, g, 0.1)
-            elif c == "t": place(out, djembe("tone"), t, g * 0.55, -0.2)
-            elif c == "k": place(out, djembe("slap"), t, g * 0.5, 0.25)
+            c = "D.t.t.D.D.t.tkt."[i % 16]; t = a + i * BEAT / 4; u = min(1, (t - a) / 1.2 + 0.35) * min(1, (b - t) / 1.6 + 0.25)          # it comes and goes, it is never switched
+            if c == "D": place(out, djembe("bass"), t, g * u, 0.1)
+            elif c == "t": place(out, djembe("tone"), t, g * u * 0.55, -0.2)
+            elif c == "k": place(out, djembe("slap"), t, g * u * 0.5, 0.25)
     return out
 
 
@@ -329,7 +329,8 @@ def make_room(voice, bed, clear=11.0):
 
 def main():
     voice, _ = sf.read(ROOT / "public" / "audio" / "voice.wav"); pool = ProcessPoolExecutor(2); a, b = pool.submit(effects), pool.submit(music); fx, score = a.result(), b.result(); pool.shutdown(); score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 1.42
-    score *= SCORE_LEVEL / max(1e-6, np.sqrt(np.mean(score**2))) * 0.105; fx *= FX_LEVEL
+    # quiet scenes come nearer, loud ones step back a little: a slow hand on the fader, never a jump
+    around = lambda x, d: np.sqrt(sosfiltfilt(butter(1, 1 / d, "low", fs=SR, output="sos"), np.concatenate([x[-8 * SR :], x, x[: 8 * SR]]).mean(1) ** 2)[8 * SR : -8 * SR].clip(1e-10)); level = around(score, 2.4); score = score * ((0.080 / level) ** 0.60).clip(0.4, 4.5)[:, None] * 1.15; level = around(fx, 3.0); fx = fx * ((0.055 / level) ** 0.30).clip(0.6, 2.2)[:, None] * 0.85
     both = make_room(voice, score + fx); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
     mix = np.tanh(sum(parts.values()) * 0.92) * MIX_LEVEL; assert np.abs(mix).max() < 0.96, np.abs(mix).max(); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:

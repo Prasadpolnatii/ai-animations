@@ -1,56 +1,71 @@
-# The Golden Thread
+# The Writing on the Wall
 
-A 59-second vertical film for YouTube Shorts and Instagram Reels (1080x1920 and 2160x3840, 30 fps): a flower that grows beside Mount
-Everest is in the Bible. A golden needle sews its way across a map of silk, from the Himalaya to a small house near Jerusalem.
+A vertical film of 80 seconds for @CalledtoServe (1080 × 1920 and 2160 × 3840, 30 pictures a second). Daniel 5: the last night of Babylon,
+the hand that wrote four words, a king whose name nobody could find outside the Bible until it came out of the ground, written in clay,
+and why he could only offer the *third* place in his kingdom.
 
-Everything in it is drawn by our own program: no stock footage, no AI pictures. The map is a real embroidery: some hundred thousand
-stitches, each one a curve that light falls on, laid along real mountains, rivers and coasts. Pictures on the cloth are alive: their
-threads take their colours, thirty times a second, from the scene that is being filmed behind them.
+Everything is made by the code in this folder: the pictures (C++20, Embree, Open Image Denoise), the words (Remotion), the voice
+(Chatterbox), the music and the sounds (Python, FluidSynth).
 
-| Part | What it does |
-| --- | --- |
-| `src/score.json` | the one clock: every moment of the film (`marks`) and every spoken phrase (`voice`) |
-| `map/build_map.py` | heights, coasts, rivers and colours from the Himalaya to Jerusalem; Everest, 30 m a point; the whole Earth |
-| `assets/` | the letters as satin stitches, the Bible page, the papyrus, the places of the coins, real arms and heads (`assets/hands`) |
-| `lens/` | the picture engine: a C++20 path tracer on Embree 4 with sun, lamps, thread, stone, oil, water, real focus and motion |
-| `lens/shots.h` | the director: every camera, and which scene is sewn into which (`plan`) |
-| `lens/{peak,page,cloth,ship,sands,house,count,globe}.h` | the eight sets |
-| `lens/hand.h` | hands with real bones: they close by touch, their skin folds, their tendons rise |
-| `src/Words.tsx` | titles in silk, sewn by a small needle; names on the map; captions |
-| `audio/` | the narrator's takes, our own score (every stitch of the needle is a note), all effects, the mix |
-| `checks/` | hooks every five seconds, captions in time with the voice, joints that move like joints, no doubled pictures, loudness |
-
-## Make it
+## How to make it
 
 ```bash
-bash scripts/assets.sh                         # the maps (once)
-export OIDN=$(bash scripts/tools.sh)           # the denoiser (once)
-bash lens/build.sh                             # the engine: needs g++, libembree-dev, libstb-dev, libjpeg-dev
-npm ci
-build/lens sound src/labels.json 0 0 0         # where the names stand and when the needle goes through the silk
-python audio/voice.py && python audio/soundtrack.py
-bash scripts/pictures.sh 1080 && bash scripts/finish.sh 1080      # or 2160
+bash scripts/assets.sh                    # the real heights, coasts and rivers -> assets/map
+python audio/narrate.py draw && python audio/narrate.py tell     # the voice, only if audio/takes is empty
+python audio/score.py                     # the voice leads: every scene starts on the beat nearest to its word -> src/score.json
+python audio/voice.py && python audio/soundtrack.py --parts && python checks/flow.py
+OIDN=$(bash scripts/tools.sh) bash lens/build.sh
+build/lens sound src/labels.json 0 0 0    # where the names of the map stand in every picture
+bash scripts/pictures.sh 1080 && bash scripts/finish.sh 1080     # or .github/render.json: twenty computers
 ```
 
-On GitHub: `.github/render.json` names the film, the width and the pieces; a push starts up to 20 computers.
+`SET=hall LENS_LOOK=x,y,z,x,y,z,fov build/lens still look.jpg 360 640 22.4` looks at one set from anywhere; `SET=portrait … 0.3` shows
+person 0 of the cast (calm below .3, afraid below .6, in wonder above).
 
-## What is true, and what is our picture
+## The files
 
-- Nard (*Nardostachys jatamansi*) grows in the Himalaya at 3,200 to 5,000 metres, also inside Sagarmatha National Park, the park of Mount Everest. The scent is in the root; the flower is only its face.
-- The word travelled with the oil: Sanskrit *nalada*, Hebrew *nerd*, Greek *nardos*. It is in John 12:3, Mark 14:3 and the Song of Songs.
-- "Three hundred denarii" (John 12:5, Mark 14:5): one denarius was a day's pay (Matthew 20:2), so about a year of work.
-- Nobody knows which road this very jar took. The film shows the great trade route of that century: the *Periplus* (§ 56) says that nard from the Ganges was sold in the harbours of Kerala.
-- Pliny (*Natural History* 6.104) gives forty days for the crossing between the Red Sea and Muziris; he describes it in the other direction.
-- The cargo list is real: the Muziris papyrus in Vienna, about AD 150, roughly 120 years after that evening. The ship was called *Hermapollon*. Sixty boxes are what was left when the customs had taken a quarter.
-- Mark says she broke the jar and poured it on his head; John says she anointed his feet, and names her: Mary of Bethany.
-- The thirty silver coins (Matthew 26:15) were probably larger ones than the three hundred.
-- The house, the jar, the hands and the faces are our picture. No face is ever sharp.
+| | |
+|---|---|
+| `lens/trace.h` `develop.h` `sculpt.h` `kit.h` | the path tracer, the film developer, shapes, tools. New here: skin that lets light in (`beneath`), hair as ribbons |
+| `lens/face.h` `people.h` `hand.h` `folk.h` | real faces with ten movements, hair and beards strand by strand, wet eyes, real hands, robes |
+| `lens/glaze.h` | glazed bricks of Babylon; lions in relief that can walk |
+| `lens/street.h` | the painted wall of today; its bricks turn round |
+| `lens/city.h` | Babylon at night: gate, processional way, palace, tower, river |
+| `lens/writing.h` `hall.h` | the four words as strokes of a finger; the throne hall, the feast, the king, Daniel, the scales |
+| `lens/dig.h` `clay.h` `atlas.h` | the desert of Ur, the clay cylinder, the map of glazed bricks it leaves behind |
+| `lens/river.h` | the army in the Euphrates; the ruin of the hall today |
+| `lens/shots.h` | every camera and every light, and `plan()`: which set is on when |
+| `audio/narrate.py` `score.py` `voice.py` `soundtrack.py` | the voice in long breaths, the clock, the captions, one piece of music without a seam |
+| `src/Words.tsx` | titles, captions, names on the map |
 
-## Sources
+## What is known, and what is only our picture
 
-Heights: Terrain Tiles (AWS Open Data). Coasts and rivers: Natural Earth. Colours: NASA Blue Marble. Bible text on the page: World English
-Bible (public domain). Arms, heads and skin: MakeHuman (CC0). Orchestra sounds: FluidR3 GM (MIT). Voice: Chatterbox (MIT). Denoiser: Intel
-Open Image Denoise (Apache 2.0). Fonts: Montserrat, Inter, Oswald, EB Garamond (OFL).
+* **The story** is Daniel 5: the thousand lords (5:1), the vessels from the temple in Jerusalem (5:2–3), the hand and the plaster opposite the
+  lampstand (5:5), the king's fear (5:6), "the third ruler in the kingdom" (5:7, 16, 29), the words MENE, MENE, TEKEL, UPHARSIN (5:25) and
+  their meaning (5:26–28), the king's death that night (5:30).
+* **The name.** No ancient writer whose work we had named King Belshazzar unless he followed the Bible. In 1854 J. G. Taylor found clay
+  cylinders of King Nabonidus in the foundation of the ziggurat of Ur; the king prays there for Belshazzar (Bel-shar-usur), his
+  "first-born son", his "own offspring".
+* **Father and son.** Nabonidus lived for about ten years at Tayma in Arabia, some 800 km away, and gave his son the army and the
+  government. That is why many think the son could offer only the third place. The Bible does not say so itself, and the
+  inscriptions never call the son "king". (Others think of a council of three.)
+* **The room.** Robert Koldewey dug out the throne room of the palace, 17 by 52 metres, its walls covered with white gypsum. He wrote that
+  whoever wants to place Belshazzar's feast can do so "in this immense room". No writing was ever found on its walls: the wall that
+  falls, and the words that stay, are our picture. That the hall had a vaulted roof is Koldewey's guess.
+* **The words.** The four words are written in Imperial Aramaic, the script of that empire, one word a line. How they were arranged nobody
+  knows. They are also names of weights: a mina, a mina, a shekel and halves; hence the scales and the duck-shaped weights.
+* **The night.** The Nabonidus Chronicle dates the fall of Babylon to the 16th of Tashritu, 12 October 539 BC (the moon was just past full), and says
+  that the army entered without a battle. That it came in through the river, whose water had been led away, while the city was
+  feasting, is told by Herodotus (1.191). The Chronicle does not mention it.
+* Many scholars see Daniel 5 as a story that was written down centuries later; others hold it to be an account of the time.
+* Faces, robes, the order of the tables, the size of the hand and of the letters are our picture. Nobody shown here is a real person.
 
-Nard near Everest: [Scientific World](https://nepjol.info/index.php/SW/article/view/3833/3280), [Kew](https://powo.science.kew.org/taxon/859418-1). Papyrus: [Attalus](https://www.attalus.org/docs/select1/p187A.html),
-[Google Arts & Culture](https://artsandculture.google.com/asset/muzuris-papyrus/pgEfEaSKzCNECw). Trade route: [Periplus](https://depts.washington.edu/silkroad/texts/periplus/periplus.html), [Pliny](https://sourcebooks.web.fordham.edu/ancient/pliny-india.asp).
+## Sources and thanks
+
+* R. Koldewey, *The Excavations at Babylon* (1914), https://www.gutenberg.org/ebooks/71398
+* The cylinders of Nabonidus from Ur, https://oracc.museum.upenn.edu/ribo/babylon7/Q005430 and https://www.livius.org/sources/content/nabonidus-cylinder-from-ur/
+* Herodotus 1.191, https://www.livius.org/sources/content/herodotus/cyrus-takes-babylon/
+* Mene, mene, tekel, upharsin, https://www.jewishencyclopedia.com/articles/10678-mene-mene-tekel-upharsin.html
+* Heights: Terrain Tiles (SRTM, ETOPO1 and others), https://registry.opendata.aws/terrain-tiles/ · coasts and rivers: Natural Earth
+* Heads, hands, skin and teeth: the free human of the MakeHuman project (CC0), shaped after studying photographs · Noto Sans Cuneiform (OFL)
+* Voice: Chatterbox (MIT) · orchestra: FluidR3 GM (MIT) · pictures: Embree and Open Image Denoise (Apache 2.0)

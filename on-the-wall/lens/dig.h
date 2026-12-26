@@ -1,4 +1,4 @@
-// Ur in the desert: the cup is buried by two thousand years of sand; what comes out is a cylinder of clay with a name on it (found in the corners of the ziggurat in 1854). y is up, the thing lies at the origin; metres.
+// Ur in the desert: the cup is buried by two thousand years of sand; what comes out is a cylinder of clay with a name on it (four of them were found in the foundation of the ziggurat in 1854). y is up, the thing lies at the origin; metres.
 #pragma once
 #include "clay.h"
 #include "hall.h"
