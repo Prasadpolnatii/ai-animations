@@ -19,7 +19,8 @@ enum Mat : uint8_t { M_DUST, M_EARTH, M_MOON, M_WATER, M_WALL, M_FOAM, M_SAND, M
 /** One picture's worth of everything that is not in the world itself. */
 struct Shot { int bounces = 0; Cam cam, was; Haze haze; Grade g; vector<Spark> sparks; bool jump = false; std::function<void(Film&, const Cam&)> after; };
 struct Set {
-  World w; std::unordered_map<string, std::unique_ptr<Model>> kept; string cache; float detail = 1; static inline string maps = "assets/map";
+  World w; std::unordered_map<string, std::unique_ptr<Model>> kept; string cache; float detail = 1; static inline string maps = "assets/map"; static inline float fine = 1;       // fine: under 1 in 4K, where people close to the lens get smaller triangles
+  static string close(const string& name) { return fine < 1 ? name + "-close" : name; }
   virtual ~Set() { for (auto& k : kept) if (k.second->sc) rtcReleaseScene(k.second->sc); }
   virtual void build() = 0; virtual void show(float t, float shutter, Shot& s) = 0;
   Model& model(const string& name, std::function<Mesh()> make) { auto& m = kept[name]; if (m) return *m; m = std::make_unique<Model>(); string f = cache + "/" + name + ".mesh"; if (cache.empty() || !m->m.load(f)) { m->m = make(); if (!cache.empty()) m->m.save(f); } w.ready(*m); return *m; }

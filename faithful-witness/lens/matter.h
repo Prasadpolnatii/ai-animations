@@ -14,7 +14,7 @@ inline V3 dyed(uint32_t seed, bool over) { static const uint32_t A[9] = {0xCDBE9
 inline void common(const Hit& h, float size, Skin& s) {
   const V3 p = h.p, o = h.po; const uint32_t seed = h.th ? h.th->seed : 0; s.rough = .95f; const float near = 1 - smooth(.002f, .02f, size);
   switch (h.mat) {
-    case M_CLOTH: case M_CLOTH2: case M_LINEN: { s.col = h.mat == M_LINEN ? hex(0xD9CFB8) : h.th->skin == 7 ? (h.mat == M_CLOTH ? hex(0xE9E2D2) : hex(0xD2C5AC)) : dyed(seed, h.mat == M_CLOTH2); s.col = s.col * (.86f + .22f * gnoise(o * 5.f) + .10f * near * sinf(o.y * 900) * sinf((o.x + o.z) * 700)); if (near > 0) s.n = stuff::rough(o * 26, h.n, .1f, .16f * near, [](V3 q) { return fbm(q, 2); }); break; }
+    case M_CLOTH: case M_CLOTH2: case M_LINEN: { s.col = h.mat == M_LINEN ? hex(0xD9CFB8) : h.th->skin == 7 ? (h.mat == M_CLOTH ? hex(0xE9E2D2) : hex(0xD2C5AC)) : dyed(seed, h.mat == M_CLOTH2); s.col = s.col * (.86f + .22f * gnoise(o * 5.f) + .12f * (1 - smooth(.0003f, .0010f, size)) * sinf(o.y * 3300) * sinf((o.x + o.z) * 2900)); if (near > 0) s.n = stuff::rough(o * 26, h.n, .1f, .16f * near, [](V3 q) { return fbm(q, 2); }); break; }
     case M_SKIN: s.col = mix(hex(0xA9764F), hex(0x7C5236), hf(seed, 3)); s.rough = .62f; break;
     case M_HAIR: s.col = mix(hex(0x2B1D13), hex(0x4A3626), .5f + .5f * gnoise(o * 40.f)); s.rough = .6f; break;
     case M_WOOL: s.col = mix(hex(0xE6DFCE), hex(0xBFB49C), .5f + .5f * gnoise(o * 9.f)); break;
