@@ -25,6 +25,8 @@ struct Set {
   virtual ~Set() { for (auto& k : kept) if (k.second->sc) rtcReleaseScene(k.second->sc); }
   virtual void build() = 0; virtual void show(float t, float shutter, Shot& s) = 0;
   Model& model(const string& name, std::function<Mesh()> make) { auto& m = kept[name]; if (m) return *m; m = std::make_unique<Model>(); string f = cache + "/" + name + ".mesh"; if (cache.empty() || !m->m.load(f)) { m->m = make(); if (!cache.empty()) m->m.save(f); } w.ready(*m); return *m; }
+  /** Several shapes made at the same time, those that are not there yet. */
+  void together(vector<std::pair<string, std::function<Mesh()>>> jobs) { vector<std::pair<string, std::function<Mesh()>>> todo; for (auto& j : jobs) { if (kept.count(j.first)) continue; if (FILE* f = cache.empty() ? nullptr : fopen((cache + "/" + j.first + ".mesh").c_str(), "rb")) { fclose(f); model(j.first, j.second); } else todo.push_back(j); } if (todo.empty()) return; vector<Mesh> out(todo.size()); parfor(todo.size(), [&](int i) { out[i] = todo[i].second(); }); for (size_t i = 0; i < todo.size(); i++) model(todo[i].first, [&] { return std::move(out[i]); }); }
   /** Threads: kept, or new in every picture. */
   Model& threads(const string& name, std::function<void(Threads&)> make) { auto& m = kept[name]; if (m) return *m; m = std::make_unique<Model>(); make(m->h); w.ready(*m); return *m; }
   Model& freshThreads(const string& name, std::function<void(Threads&)> make) { auto& m = kept[name]; if (!m) m = std::make_unique<Model>(); if (m->sc) { rtcReleaseScene(m->sc); m->sc = nullptr; } make(m->h); if (m->h.size()) w.ready(*m, RTC_BUILD_QUALITY_LOW); return *m; }
