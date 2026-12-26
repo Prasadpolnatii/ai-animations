@@ -17,7 +17,7 @@ struct Track { struct K { float t; V3 p; }; vector<K> k; V3 operator()(float t) 
 enum Mat : uint8_t { M_DUST, M_EARTH, M_MOON, M_WATER, M_WALL, M_FOAM, M_SAND, M_ROCK, M_SOIL, M_CLOTH, M_CLOTH2, M_SKIN, M_HAIR, M_WOOD, M_BARK, M_LEAF, M_STONE, M_PLASTER, M_METAL, M_GOLD, M_ICE, M_FLAME, M_WOOL, M_DOOR, M_GRASS, M_CLOUD, M_BLACK, M_FOIL, M_ROPE, M_LINEN };
 
 /** One picture's worth of everything that is not in the world itself. */
-struct Shot { int bounces = 0; Cam cam, was; Haze haze; Grade g; vector<Spark> sparks; bool jump = false; std::function<void(Film&, const Cam&)> after; };
+struct Shot { int bounces = 0; float more = 1; Cam cam, was; Haze haze; Grade g; vector<Spark> sparks; bool jump = false; std::function<void(Film&, const Cam&)> after; };
 struct Set {
   World w; std::unordered_map<string, std::unique_ptr<Model>> kept; string cache; float detail = 1; static inline string maps = "assets/map"; static inline float fine = 1;       // fine: under 1 in 4K, where people close to the lens get smaller triangles
   static string close(const string& name) { return fine < 1 ? name + "-close" : name; }
