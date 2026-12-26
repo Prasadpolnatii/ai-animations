@@ -286,7 +286,7 @@ def page(d=0.5):
 
 def crack():
     """Alabaster gives way: one hard snap, splinters after it."""
-    out = np.zeros((int(1.6 * SR), 2)); t = secs(0.5); snap = highpass(rng.standard_normal(len(t)), 900) * np.exp(-t * 95) * 1.6 + np.sin(2 * np.pi * np.cumsum(980 * np.exp(-t * 14) + 240) / SR) * np.exp(-t * 26) * 0.9 + sum(g * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, g, k in ((1870, 0.5, 19), (2930, 0.4, 24), (4410, 0.25, 30))); place(out, snap, 0.0, 1.0); place(out, snap[: int(0.25 * SR)], 0.022, 0.55, 0.4)
+    out = np.zeros((int(1.6 * SR), 2)); t = secs(0.5); snap = highpass(rng.standard_normal(len(t)), 900) * np.exp(-t * 95) * 1.6 + np.sin(2 * np.pi * np.cumsum(980 * np.exp(-t * 14) + 240) / SR) * np.exp(-t * 26) * 0.9 + sum(g * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, g, k in ((1870, 0.5, 19), (2930, 0.4, 24), (4410, 0.25, 30))); snap = lowpass(snap, 15000) * np.minimum(1, t / 0.0006); place(out, snap, 0.0, 0.92); place(out, snap[: int(0.25 * SR)], 0.022, 0.55, 0.4)
     for _ in range(34): x = secs(0.12); f = rng.uniform(1600, 5200); place(out, (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 1.7 * x)) * np.exp(-x * rng.uniform(30, 70)), 0.05 + 1.1 * rng.random() ** 1.7, rng.uniform(0.05, 0.28), rng.uniform(-0.8, 0.8))
     return out
 
