@@ -7,8 +7,8 @@ import json, pathlib, sys
 
 S = json.loads((pathlib.Path(__file__).resolve().parent.parent / "src" / "score.json").read_text()); M, FPS, N = S["marks"], S["fps"], round(S["duration"] * S["fps"])
 # measured seconds for one picture of each scene on four cores: only the proportions matter
-EFFORT = dict(dust=0.9, fall=0.4, lake=1.1, disc=0.35, turn=0.35, lights=0.35, sand=1.2, moon=1.2, sea=1.6, canyon=2.0, hail=1.5, stop=2.0, night=1.2, glory=1.4, garden=1.5, sleep=1.5, torches=1.4, noon=0.8, dark=0.7, align=0.4, ring=0.5, tomb=1.3, roll=1.6, steps=2.0, dawn=0.3, world=0.4, look=0.8)
-EFFORT["print"] = 0.9
+EFFORT = dict(dust=0.9, fall=0.8, lake=1.0, disc=0.8, turn=0.8, lights=1.1, glint=1.9, sand=1.5, moon=1.2, sea=1.6, canyon=2.3, hail=1.5, stop=1.7, night=1.2, glory=1.4, garden=1.6, sleep=1.6, torches=1.2, noon=0.8, dark=0.7, align=0.4, ring=0.5, tomb=2.0, roll=1.9, steps=1.8, dawn=0.5, world=0.8, look=0.8)
+EFFORT["print"] = 1.0
 
 def effort(frame):
     return max((M[k], v) for k, v in EFFORT.items() if M[k] <= frame / FPS + 1e-4)[1]
