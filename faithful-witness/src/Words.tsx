@@ -19,7 +19,7 @@ type HookSpec = { from: number; to: number; top?: number; moon?: Phase; rows: Ro
 /** A new reason to keep watching, at least every five seconds. Never two at once. */
 export const HOOKS: HookSpec[] = [
   { from: -1, to: 1.62, top: 150, rows: [{ text: "12 MEN", gold: true, size: 236 }, { text: "WALKED ON ME", size: 150 }] },
-  { from: 2.42, to: 4.02, top: 1240, rows: [{ text: "1 MAN", gold: true, size: 230 }, { text: "WALKED ON WATER", size: 130, at: 2.96 }], sub: "Matthew 14:25", subAt: 3.2 },
+  { from: 2.42, to: 3.88, top: 236, rows: [{ text: "1 MAN", gold: true, size: 230 }, { text: "WALKED ON WATER", size: 130, at: 2.96 }], sub: "Matthew 14:25", subAt: 3.2 },
   { from: 5.42, to: 6.86, top: 150, rows: [{ text: "THE FAITHFUL", size: 150 }, { text: "WITNESS", gold: true, size: 214, at: 5.62 }], sub: "the Moon \u00b7 Psalm 89:37", subAt: 5.9 },
   { from: 7.36, to: 8.5, top: 150, moon: "dark", rows: [{ text: "LIGHTS", size: 210 }, { text: "OFF", gold: true, size: 300, at: 7.6 }], sub: "over 3,000 years back", subAt: 7.8 },
   { from: 11.3, to: 13.05, top: 140, rows: [{ text: "OUT OF EGYPT", gold: true, size: 160 }, { text: "IN ONE NIGHT", size: 160, at: 12.0 }], sub: "Exodus 12:42", subAt: 12.2 },

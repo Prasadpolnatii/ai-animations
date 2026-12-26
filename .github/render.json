@@ -1,1 +1,1 @@
-{ "film": "faithful-witness", "width": 1080, "pieces": 60, "run": 14 }
+{ "film": "faithful-witness", "width": 1080, "pieces": 60, "run": 15, "only": ["01", "02", "03", "05", "06", "07", "08"] }
