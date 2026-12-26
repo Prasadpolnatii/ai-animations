@@ -17,12 +17,13 @@ type HookSpec = { from: number; to: number; top?: number; rows: Row[]; sub?: str
 /** A new reason to keep watching, at least every five seconds. Never two at once. The first and the last ones are painted on the wall itself (lens/street.h). */
 export const HOOKS: HookSpec[] = [
   { from: 8.32, to: 10.72, top: 1170, rows: [{ text: "THE LAST NIGHT OF", size: 98 }, { text: "BABYLON", gold: true, size: 214, at: 9.1 }], sub: "12 October 539 BC", subAt: 9.4 },
-  { from: 10.9, to: 12.06, top: 170, rows: [{ text: "1,000", gold: true, size: 260 }, { text: "GUESTS", size: 170, at: 11.2 }], sub: "Daniel 5:1", subAt: 11.4 },
+  { from: 10.9, to: 11.86, top: 170, rows: [{ text: "1,000", gold: true, size: 260 }, { text: "GUESTS", size: 170, at: 11.2 }], sub: "Daniel 5:1", subAt: 11.4 },
   { from: 13.24, to: 15.36, top: 170, rows: [{ text: "STOLEN FROM", size: 134 }, { text: "GOD\u2019S TEMPLE", gold: true, size: 136, at: 13.9 }], sub: "Daniel 5:3", subAt: 14.2 },
   { from: 19.46, to: 20.92, top: 1230, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "CAN READ THEM", size: 118, at: 19.72 }], sub: "Daniel 5:8", subAt: 20.0 },
   { from: 26.92, to: 27.92, top: 190, rows: [{ text: "THIRD?", gold: true, size: 268 }] },
   { from: 27.98, to: 29.5, top: 1240, rows: [{ text: "WHY NOT", size: 176 }, { text: "SECOND?", gold: true, size: 214, at: 28.3 }] },
   { from: 30.3, to: 31.92, top: 190, rows: [{ text: "2,000", gold: true, size: 270 }, { text: "YEARS", size: 210, at: 30.75 }] },
+  { from: 31.98, to: 33.2, top: 190, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "FOUND THIS KING", size: 112, at: 32.3 }] },
   { from: 37.36, to: 39.12, top: 190, rows: [{ text: "BELSHAZZAR", gold: true, size: 146 }], sub: "his name in clay \u00b7 found at Ur, 1854", subAt: 37.7 },
   { from: 55.14, to: 56.2, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: 55.3 },
   { from: 56.24, to: 57.14, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: 56.4 },
@@ -31,6 +32,7 @@ export const HOOKS: HookSpec[] = [
   { from: 60.42, to: 62.2, top: 1352, rows: [{ text: "TOO LIGHT", gold: true, size: 180, at: 60.8 }], sub: "Daniel 5:27", subAt: 61.2 },
   { from: 62.3, to: 63.14, top: 1290, rows: [{ text: "THAT SAME", size: 150 }, { text: "NIGHT", gold: true, size: 230, at: 62.6 }] },
   { from: 66.04, to: 67.62, top: 190, rows: [{ text: "THEY FOUND", size: 146 }, { text: "THAT ROOM", gold: true, size: 156, at: 66.4 }], sub: "17 \u00d7 52 metres, in Babylon", subAt: 66.7 },
+  { from: 68.86, to: 70.7, top: 1230, rows: [{ text: "JUST AS THE", size: 134 }, { text: "BIBLE SAYS", gold: true, size: 158, at: 69.2 }], sub: "Daniel 5:5", subAt: 69.6 },
   { from: 72.56, to: 75.1, top: 84, rows: [{ text: "THE WORDS", size: 128 }, { text: "DID NOT", gold: true, size: 176, at: 72.95 }] },
 ];
 

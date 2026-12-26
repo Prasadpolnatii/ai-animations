@@ -255,32 +255,6 @@
   ]
  },
  {
-  "from": 32.038,
-  "to": 33.219,
-  "words": [
-   {
-    "text": "nobody",
-    "gold": false,
-    "at": 32.038
-   },
-   {
-    "text": "found",
-    "gold": false,
-    "at": 32.257
-   },
-   {
-    "text": "this",
-    "gold": false,
-    "at": 32.767
-   },
-   {
-    "text": "king",
-    "gold": false,
-    "at": 33.009
-   }
-  ]
- },
- {
   "from": 33.259,
   "to": 34.535,
   "words": [
@@ -291,12 +265,12 @@
    },
    {
     "text": "the",
-    "gold": false,
+    "gold": true,
     "at": 33.635
    },
    {
     "text": "Bible.",
-    "gold": false,
+    "gold": true,
     "at": 33.97
    }
   ]
@@ -677,7 +651,7 @@
  },
  {
   "from": 67.744,
-  "to": 68.874,
+  "to": 68.966,
   "words": [
    {
     "text": "White",
@@ -693,37 +667,6 @@
     "text": "walls,",
     "gold": true,
     "at": 68.26
-   }
-  ]
- },
- {
-  "from": 68.914,
-  "to": 70.301,
-  "words": [
-   {
-    "text": "just",
-    "gold": false,
-    "at": 68.914
-   },
-   {
-    "text": "as",
-    "gold": false,
-    "at": 69.011
-   },
-   {
-    "text": "the",
-    "gold": false,
-    "at": 69.234
-   },
-   {
-    "text": "Bible",
-    "gold": false,
-    "at": 69.346
-   },
-   {
-    "text": "says.",
-    "gold": false,
-    "at": 69.558
    }
   ]
  },
