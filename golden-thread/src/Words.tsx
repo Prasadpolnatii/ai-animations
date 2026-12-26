@@ -72,8 +72,8 @@ const Line: React.FC<{ row: Row; t: number; hook: HookSpec }> = ({ row, t, hook 
   const edge = (x: number) => `${(x * 100 - 13).toFixed(1)}%`, soft = (x: number) => `${(x * 100).toFixed(1)}%`;
   const mask = out > 0 ? `linear-gradient(100deg, transparent ${edge(out)}, #000 ${soft(out)})` : `linear-gradient(100deg, #000 ${edge(lit)}, transparent ${soft(lit)})`;
   return (
-    <div style={{ scale: String(pop), filter: "drop-shadow(0 2px 0 rgba(70,40,0,.55)) drop-shadow(0 6px 9px rgba(0,0,0,.62)) drop-shadow(0 0 30px rgba(0,0,0,.5))" }}>
-      <div style={{ whiteSpace: "pre", fontFamily: montserrat, fontWeight: 900, fontSize: size, lineHeight: 1.06, height: size * 0.98, letterSpacing: size * -0.012, background: `${THREADS}, ${face}`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitTextStroke: row.gold ? "1.5px rgba(150,96,8,.55)" : "1.5px rgba(120,104,78,.45)", maskImage: mask, WebkitMaskImage: mask }}>{row.text}</div>
+    <div style={{ scale: String(pop), filter: "drop-shadow(0 0 1px rgba(90,56,6,.75)) drop-shadow(0 2px 0 rgba(70,40,0,.55)) drop-shadow(0 6px 9px rgba(0,0,0,.62)) drop-shadow(0 0 30px rgba(0,0,0,.5))" }}>
+      <div style={{ whiteSpace: "pre", fontFamily: montserrat, fontWeight: 900, fontSize: size, lineHeight: 1.06, height: size * 0.98, letterSpacing: size * -0.012, background: `${THREADS}, ${face}`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", maskImage: mask, WebkitMaskImage: mask }}>{row.text}</div>
     </div>
   );
 };
