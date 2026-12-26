@@ -29,7 +29,8 @@ struct Face {
     { const V3 c{.047f, -.001f, 0}; const float dx = ax - c.x, dy = r.y - c.y, l = sqrtf(dx * dx + dy * dy), a = atan2f(dy, dx); if (dx > 0 && l < .024f) d += .00032f * (old + m.w[SQUINT] * .6f + m.w[SMILE] * .5f) * smooth(.003f, .008f, l) * smooth(.024f, .014f, l) * smooth(.55f, .95f, cosf(a * 7.5f + 4 * gnoise(r * 60.f))) * smooth(1.3f, .8f, fabsf(a)); } return d; }
   Mesh mesh(const Mood& m, int l, float old) const { const Fine& f = fine[l]; Mesh g; g.p = points(m, l); vector<V3> N = normals(g.p, f.idx); parfor(g.p.size() / 4096 + 1, [&](int c) { for (size_t i = c * 4096; i < min(g.p.size(), (size_t)(c + 1) * 4096); i++) g.p[i] -= N[i] * lines(f.raw[i], m, old); }); g.n = normals(g.p, f.idx); g.idx = f.idx; g.mat.assign(g.p.size(), M_FACE); g.tone = f.in; g.dye = f.dye; g.raw = f.raw; return g; }
   static Mesh eyeball(float r) { return ball_(r); }
-  static Mesh ball_(float r) { return ::ball(96, 72, [r](V3 d) { const float a = acosf(clampf(d.z, -1, 1)); return r * (1 + .075f * smooth(.52f, .10f, a)); }, M_EYE); }
+  /** The eyeball with its cornea, a smaller sphere in front (radius .69 of the ball). The seam of the triangles is behind, where nobody sees it. */
+  static Mesh ball_(float r) { Mesh m = ::ball(192, 144, [r](V3 d) { const float c = clampf(-d.z, -1, 1), s2 = 1 - c * c, q = .4761f - .1484f * s2, front = c > 0 && q > 0 ? .3852f * c + sqrtf(q) : 0.f; return r * -smin(-1.f, -front, .012f); }, M_EYE); for (V3& p : m.p) p = {-p.x, p.y, -p.z}; for (V3& n : m.n) n = {-n.x, n.y, -n.z}; return m; }
 
   // ---- hair ----
   struct Root { uint32_t tri; float a, b; V3 p, n; };
