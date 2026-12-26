@@ -48,8 +48,8 @@ person 0 of the cast (calm below .3, afraid below .6, in wonder above); `SET=tai
 * **The name.** No ancient writer whose work we had named King Belshazzar unless he followed the Bible. In 1854 J. G. Taylor found clay
   cylinders of King Nabonidus in the foundation of the ziggurat of Ur; the king prays there for Belshazzar (Bel-shar-usur), his
   "first-born son", his "own offspring".
-* **Father and son.** Nabonidus lived for about ten years at Tayma in Arabia, some 800 km away, and gave his son the army and the
-  government. That is why many think the son could offer only the third place. The Bible does not say so itself, and the
+* **Father and son.** Nabonidus spent about ten years (553 to 543 or 542 BC) at Tayma in Arabia, some 800 km away, and gave his son the army
+  and the government. When Babylon fell he had been back for about four years, and was still the king. That is why many think the son could offer only the third place. The Bible does not say so itself, and the
   inscriptions never call the son "king". (Others think of a council of three.)
 * **The room.** Robert Koldewey dug out the throne room of the palace, 17 by 52 metres, its walls covered with white gypsum. He wrote that
   whoever wants to place Belshazzar's feast can do so "in this immense room". No writing was ever found on its walls: the wall that

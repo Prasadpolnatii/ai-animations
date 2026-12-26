@@ -359,64 +359,64 @@
   ]
  },
  {
-  "from": 41.489,
-  "to": 43.23,
+  "from": 41.572,
+  "to": 43.119,
   "words": [
    {
     "text": "The",
     "gold": false,
-    "at": 41.489
+    "at": 41.572
    },
    {
     "text": "real",
     "gold": false,
-    "at": 41.707
+    "at": 41.686
    },
    {
     "text": "king,",
     "gold": false,
-    "at": 41.983
+    "at": 41.917
    },
    {
     "text": "his",
     "gold": false,
-    "at": 42.644
+    "at": 42.503
    },
    {
     "text": "father,",
     "gold": false,
-    "at": 42.772
+    "at": 42.661
    }
   ]
  },
  {
-  "from": 43.27,
+  "from": 43.159,
   "to": 44.812,
   "words": [
    {
-    "text": "was",
+    "text": "spent",
     "gold": false,
-    "at": 43.27
+    "at": 43.159
    },
    {
-    "text": "far",
-    "gold": false,
-    "at": 43.417
+    "text": "ten",
+    "gold": true,
+    "at": 43.395
    },
    {
-    "text": "away",
-    "gold": false,
-    "at": 43.679
+    "text": "years",
+    "gold": true,
+    "at": 43.69
    },
    {
     "text": "in",
     "gold": false,
-    "at": 43.908
+    "at": 43.907
    },
    {
     "text": "the",
     "gold": false,
-    "at": 44.098
+    "at": 44.109
    },
    {
     "text": "desert.",

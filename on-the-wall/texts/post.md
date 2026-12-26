@@ -19,7 +19,7 @@ For about two thousand years, nobody found this king outside the Bible. Then his
 
 🔎 What is known
 • In 1854 J. G. Taylor found clay cylinders of King Nabonidus at Ur. The king prays for "Belshazzar", his first-born son.
-• Nabonidus lived for about ten years in Tayma, in Arabia, and left the government to his son. That is why many think the son could offer only the third place. The Bible does not explain it, and the inscriptions never call the son "king".
+• Nabonidus spent about ten years in Tayma, in Arabia, and left the government to his son. When Babylon fell he was back, and still the king. That is why many think the son could offer only the third place. The Bible does not explain it, and the inscriptions never call the son "king".
 • Robert Koldewey dug out the throne room: 17 × 52 metres, walls covered with white gypsum plaster.
 • The four words are also names of weights: a mina, a mina, a shekel, and halves.
 • The army in the river is told by Herodotus. The Babylonian chronicle says only that the army entered without a battle, on 12 October 539 BC.

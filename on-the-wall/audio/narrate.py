@@ -3,6 +3,7 @@
     pip install chatterbox-tts==0.1.7 torch==2.6.0 torchaudio==2.6.0 faster-whisper soundfile     # Python 3.11
     python audio/narrate.py draw [ID[:SEED] ...]     # the model speaks -> audio/takes/ID.npy (its picture of the speech) and ID-words.json
     python audio/narrate.py tell [ID ...]            # calmer, with real pauses -> audio/takes/ID.wav
+    python audio/narrate.py mend C                   # one sentence of a told passage, spoken anew in another take of the same passage
 
 The model speaks faster than a story should be told (3.5 words a second). So its picture of the speech (the mel spectrogram, 50 columns
 a second) is drawn out before the vocoder turns it into sound, the way a person slows down: vowels and pauses grow, consonants
@@ -24,10 +25,13 @@ LINES = {
     # the end of the film and its beginning are one take: the film runs in a circle
     "A": (87, "Please like, share, and subscribe. And the next time somebody tells you, the writing is on the wall. Everybody says it. But what did it say?", {"subscribe.": .40, "you,": .43, "wall.": .54, "it.": .40}),
     "B": (88, "The last night of Babylon. A thousand guests drink from golden cups, stolen from God's temple. Then a hand appears, and writes four words on the wall. Nobody can read them. The king is shaking. Read this, he says, and you will be third in my kingdom. Third? Why not second?", {"Babylon.": .54, "cups,": .30, "temple.": .61, "appears,": .32, "wall.": .54, "them.": .43, "shaking.": .54, "kingdom.": .61, "Third?": .50}),
-    "C": (87, "For two thousand years, nobody found this king outside the Bible. Then his name came out of the ground, written in clay. He was only the son. The real king, his father, was far away in the desert. So the father was first. The son was second. Third was all he could give.", {"years,": .30, "Bible.": .54, "ground,": .30, "clay.": .58, "son.": .54, "desert.": .61, "first.": .43, "second.": .47}),
+    "C": (87, "For two thousand years, nobody found this king outside the Bible. Then his name came out of the ground, written in clay. He was only the son. The real king, his father, spent ten years in the desert. So the father was first. The son was second. Third was all he could give.", {"years,": .30, "Bible.": .54, "ground,": .30, "clay.": .58, "son.": .54, "desert.": .61, "first.": .43, "second.": .47}),
     "D": (87, "And the writing? Only Daniel could read it. Counted. Counted. Weighed. Divided. God had weighed him, and he was too light. That same night, an army walked in, under the wall.", {"writing?": .43, "it.": .61, "Counted.": .43, "Weighed.": .43, "Divided.": .65, "him,": .30, "light.": .65, "night,": .30, "in,": .30}),
     "E": (87, "They found that room. White plaster walls, just as the Bible says. The wall fell. The words did not.", {"room.": .50, "walls,": .30, "says.": .61, "fell.": .54}),
 }
+# passage: (the other take, the first and the last word of the sentence that comes from it). C was first recorded with "...was far away in
+# the desert", which is not true for that night: Nabonidus had come back some four years earlier.
+MEND = {"C": ("C-87", 27, 37)}
 plain = lambda s: re.sub(r"[^a-z0-9' ]", " ", s.lower().replace("-", " ")).split()
 
 
@@ -122,11 +126,36 @@ def shape(mel, words, waits, slower=SLOWER):
     return mel[:, i] * (1 - f) + mel[:, i + 1] * f, moved
 
 
+def mend(key):
+    """Puts the new sentence between the two pauses round the old one. Both end at the same moment, so everything after it stays where it was."""
+    import soundfile as sf
+    other, first, last = MEND[key]
+    (x, rate), (y, _) = sf.read(TAKES / f"{key}.wav"), sf.read(TAKES / f"{other}.wav")
+    old, new = (json.loads((TAKES / f"{k}-told.json").read_text()) for k in (key, other))
+    level = lambda v: np.sqrt(np.convolve(v**2, np.ones(rate // 50) / (rate // 50), "same"))
+    speech = lambda v: np.sqrt(np.mean(v[level(v) > .02] ** 2))
+    def quiet(v, a, b):                                                                    # where the pause between two words really is quiet
+        q = np.flatnonzero(level(v[int(a * rate): int(b * rate)]) < .0035) + int(a * rate)
+        return q[0], q[-1]
+    a, _ = quiet(x, old[first - 1][2], old[first][1]); _, b = quiet(x, old[last][2], old[last + 1][1])
+    _, c = quiet(y, new[first - 1][2], new[first][1]); d, _ = quiet(y, new[last][2], new[last + 1][1])
+    clip = y[c:d] * speech(x) / speech(y); fade = np.linspace(0, 1, rate // 100); clip[: len(fade)] *= fade; clip[-len(fade):] *= fade[::-1]
+    shift = old[last][2] - new[last][2]; at = c + round(shift * rate)
+    assert at > a and at + len(clip) < b, f"{key}: the new sentence does not fit between the pauses ({at - a}, {b - at - len(clip)})"
+    x[a - len(fade): a] *= fade[::-1]; x[b: b + len(fade)] *= fade; x[a:b] = 0; x[at: at + len(clip)] = clip
+    words = old[:first] + [[w, round(s + shift, 3), round(e + shift, 3)] for w, s, e in new[first: last + 1]] + old[last + 1:]
+    sf.write(TAKES / f"{key}.wav", x, rate); (TAKES / f"{key}-told.json").write_text(json.dumps(words))
+    print(key, " ".join(w for w, _, _ in words[first: last + 1]), f"| {old[last][2] - old[first][1]:.2f} s -> {new[last][2] - new[first][1]:.2f} s | pauses before {words[first][1] - words[first - 1][2]:.2f}, after {words[last + 1][1] - words[last][2]:.2f}")
+
+
 def main():
     import soundfile as sf
 
     mode, ids = sys.argv[1], sys.argv[2:] or list(LINES)
     TAKES.mkdir(parents=True, exist_ok=True)
+    if mode == "mend":
+        for key in ids: mend(key)
+        return
     model = voice()
     for key in ids:
         key, _, seed = key.partition(":")
