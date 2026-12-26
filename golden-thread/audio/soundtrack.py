@@ -291,6 +291,16 @@ def crack():
     return out
 
 
+def touch(size=1.0):
+    """A fingertip on polished stone."""
+    t = secs(0.09); return size * (np.sin(2 * np.pi * np.cumsum(190 + 210 * np.exp(-t * 120)) / SR) * np.exp(-t * 62) + 0.45 * bandpass(rng.standard_normal(len(t)), 700, 3200) * np.exp(-t * 130))
+
+
+def stone_falls(size=0.5):
+    """A piece of alabaster on a floor of beaten earth and stone."""
+    t = secs(0.34); return sum(g * np.sin(2 * np.pi * f * t + f) * np.exp(-t * k) for f, g, k in ((1240, 0.7, 34), (2070, 0.5, 42), (3310, 0.3, 55))) + bandpass(rng.standard_normal(len(t)), 260, 2600) * np.exp(-t * 60) * 1.1 + np.sin(2 * np.pi * np.cumsum(90 + 90 * np.exp(-t * 60)) / SR) * np.exp(-t * 26) * size
+
+
 def oil(d):
     """Thick oil from a wide neck: low, round, unhurried."""
     n = int(d * SR); out = np.zeros((n, 2)); base = noise(d, 160, 720) * (slowly(n, 5, 0.45))[:, None] * 0.35; out += base
@@ -342,12 +352,17 @@ def effects():
     # 9 the house in the evening
     a, k = b, q["takes"]; out += crickets(a + 0.2, k + 0.25, 0.040); put(a + 0.65, swish(1.15, 150, 3200, 0.80), 0.52); out += fire(k, q["coins"] - 0.6, 0.075); put(k, hum(CRACK - k, 61.7) * env(int((CRACK - k) * SR), 0.5, 0.04)[:, None], 0.050)
     for t in (k + 0.55, k + 1.65): x = secs(0.85); put(t, bandpass(rng.standard_normal(len(x)), 300, 1200) * np.sin(np.pi * x / 0.85) ** 2, 0.050, -0.2)                        # she breathes in
+    put(k + 0.48, noise(0.55, 500, 3600) * (np.sin(np.pi * np.arange(int(0.55 * SR)) / (0.55 * SR)) ** 2 * slowly(int(0.55 * SR), 30, 0.3))[:, None], 0.10, 0.2)                   # her sleeve, as the hand goes up
+    for j in range(4): put(k + 1.46 + 0.055 * j, touch(1.0 - 0.1 * j), 0.30, 0.15)                                    # four fingers close round the neck, the little one first
+    for t, g in ((CRACK - 0.50, 0.05), (CRACK - 0.30, 0.09), (CRACK - 0.17, 0.13)): put(t, creak(0.20, 240), g, 0.05)     # the stone begins to give
     put(CRACK - 0.60, swish(0.60, 120, 3000, 0.97), 0.42)
     # 10 the crack, slowed down
     put(CRACK, crack(), 0.95); put(CRACK, sound("boom-1", 0, 2.4, 0.6), 0.85); put(CRACK, sound("finale-hit", 0, 1.3, 0.6), 0.45); out += shimmer(CRACK + 0.08, q["pour"], 80, 0.050, 2400, 7600); put(CRACK + 0.30, hum(1.3, 41.2) * env(int(1.3 * SR), 0.25, 0.4)[:, None], 0.12)
     for dt, pan in ((0.35, -0.6), (0.72, 0.5), (1.12, -0.3)): put(CRACK + dt, swish(0.42, 300, 2200, 0.5, (pan, -pan)), 0.24)
+    for t, g in ((36.36, 0.52), (36.53, 0.26), (36.64, 0.15), (36.71, 0.09)): put(t, stone_falls(g * 1.4), g, 0.45)              # the broken neck lands on the floor
+    for j in range(3): put(q["pour"] - 0.06 + 0.05 * j, touch(0.8), 0.20, 0.3)
     # 11 oil, and the smell of it in every corner
-    a, s, c = q["pour"], q["smell"], q["coins"]; put(a + 0.10, oil(s - a + 0.5) * env(int((s - a + 0.5) * SR), 0.15, 0.6)[:, None], 0.40); put(s - 0.45, swish(1.6, 140, 1700, 0.6, (-0.6, 0.6)), 0.42); out += shimmer(s - 0.3, c - 0.5, 210, 0.050, 2600, 8000); put(s + 1.2, swish(1.3, 120, 1500, 0.55, (0.5, -0.5)), 0.40); out += crickets(s + 1.5, c, 0.046)
+    a, s, c = q["pour"], q["smell"], q["coins"]; put(a + 0.10, oil(s - a + 0.5) * env(int((s - a + 0.5) * SR), 0.15, 0.6)[:, None], 0.40); put(s - 0.34, swish(0.55, 300, 6400, 0.72), 0.55); put(s, burst(1.1, 200, 6000, 3.6, 0.02), 0.26); put(s, sound("boom-2", 0, 1.6, 0.6), 0.40); put(s + 0.05, swish(1.4, 140, 1700, 0.4, (-0.6, 0.6)), 0.42); out += shimmer(s - 0.3, c - 0.5, 210, 0.050, 2600, 8000); put(s + 1.2, swish(1.3, 120, 1500, 0.55, (0.5, -0.5)), 0.40); out += crickets(s + 1.5, c, 0.046)
     # 12 silver on wood, and nothing else
     a, t0, g = c, q["thirty"], q["globe"]; put(a - 0.10, swish(0.30, 300, 4200, 0.6), 0.42); put(a, hum(t0 - a, 36.7) * env(int((t0 - a) * SR), 0.6, 0.3)[:, None], 0.10)
     for t in sorted(a - 0.10 + 1.45 * rng.random(150) ** 0.8 + 0.45): put(t, silver(rng.uniform(0.3, 1.1)), 0.105 * rng.uniform(0.4, 1.3), rng.uniform(-0.9, 0.9))
@@ -387,7 +402,7 @@ def main():
     voice, _ = sf.read(ROOT / "public" / "audio" / "voice.wav"); pool = ProcessPoolExecutor(2); a, b = pool.submit(effects), pool.submit(music); fx, score = a.result()[:N], b.result()[:N]; pool.shutdown(); score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 1.42
     score *= SCORE_LEVEL; fx *= FX_LEVEL; q = M
     # the quiet scenes come closer
-    lift = 1 + 0.35 * window(q["page"] + 0.1, q["jar"] - 0.1, 0.2, 0.2) + 0.65 * window(q["hold"] + 0.1, q["sands"] - 0.1, 0.4, 0.3) + 0.75 * window(q["sands"] + 0.2, q["bethany"], 0.3, 0.3) + 0.90 * window(q["bethany"] + 0.1, q["breaks"] - 0.2, 0.4, 0.1) + 0.55 * window(q["pour"], q["smell"], 0.3, 0.4) + 0.45 * window(q["loop"] + 0.3, DUR - 0.4, 0.4, 0.4); score *= lift[:N, None]
+    lift = 1 + 0.35 * window(q["page"] + 0.1, q["jar"] - 0.1, 0.2, 0.2) + 0.65 * window(q["hold"] + 0.1, q["sands"] - 0.1, 0.4, 0.3) - 0.12 * window(q["sands"] + 0.1, q["bethany"], 0.3, 0.3) + 0.30 * window(q["jar"], q["map"] - 0.1, 0.1, 0.2) + 0.45 * window(q["needle"], q["ship"], 0.2, 0.2) + 0.90 * window(q["bethany"] + 0.1, q["breaks"] - 0.2, 0.4, 0.1) + 0.55 * window(q["pour"], q["smell"], 0.3, 0.4) + 0.45 * window(q["loop"] + 0.3, DUR - 0.4, 0.4, 0.4); score *= lift[:N, None]
     # held breaths: before the map opens, before the jar breaks, before the world
     hush = 1 - np.maximum.reduce([0.75 * window(q["map"] - 0.06, q["map"] - 0.012, 0.03, 0.01), 0.97 * window(CRACK - 0.20, CRACK - 0.02, 0.10, 0.01), 0.88 * window(CRACK + 0.10, CRACK + 0.40, 0.10, 0.5), 0.80 * window(q["globe"] - 0.05, q["globe"] + 0.04, 0.04, 0.01), 0.75 * window(FLY - 0.05, FLY - 0.005, 0.03, 0.01)])[:N, None]; score *= hush
     fx *= 1 - 0.85 * window(CRACK - 0.12, CRACK - 0.012, 0.08, 0.006)[:N, None]
