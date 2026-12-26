@@ -9,8 +9,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 width=$1; shift; out="out/$width"; total=$(python3 -c "import json; s=json.load(open('src/score.json')); print(round(s['duration']*s['fps']))")
 if [ "$(ls out/words 2>/dev/null | grep -c png || true)" != "$total" ]; then rm -rf out/bundle out/words; npx remotion bundle --out-dir=out/bundle --log=error > /dev/null; npx remotion render out/bundle Words out/words --sequence --image-format=png --scale=$((width / 1080)) --concurrency=4 --log=error --muted; fi
-if [ "$width" -gt 1500 ]; then rate="-crf 18 -maxrate 38M -bufsize 57M"; else rate="-crf 16 -maxrate 24M -bufsize 36M"; fi
-first=$(ls out/words | head -1); pad=${first##*-}; pad=${pad%.png}; export rate pad=${#pad} out; rm -rf "$out/film"; mkdir -p "$out/film"
+if [ "$width" -gt 1500 ]; then rate="-crf 18 -maxrate 38M -bufsize 57M"; else rate="-crf 19 -maxrate 13M -bufsize 26M"; fi
+first=$(ls out/words | sed -n 1p); pad=${first##*-}; pad=${pad%.png}; export rate pad=${#pad} out; rm -rf "$out/film"; mkdir -p "$out/film"
 python3 - "$total" "$@" > "$out/segments.txt" <<'P'
 import glob, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
