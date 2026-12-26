@@ -17,17 +17,19 @@ python audio/voice.py && python audio/soundtrack.py --parts && python checks/flo
 OIDN=$(bash scripts/tools.sh) bash lens/build.sh
 build/lens sound src/labels.json 0 0 0    # where the names of the map stand in every picture
 bash scripts/pictures.sh 1080 && bash scripts/finish.sh 1080     # or .github/render.json: twenty computers
+bash scripts/lay.sh 1080 PIECES [NEWER_PIECES ...]               # joins pieces that were drawn without words
 ```
 
 `SET=hall LENS_LOOK=x,y,z,x,y,z,fov build/lens still look.jpg 360 640 22.4` looks at one set from anywhere; `SET=portrait … 0.3` shows
-person 0 of the cast (calm below .3, afraid below .6, in wonder above).
+person 0 of the cast (calm below .3, afraid below .6, in wonder above); `SET=tailor … 1.2` shows clothes, turning round.
 
 ## The files
 
 | | |
 |---|---|
 | `lens/trace.h` `develop.h` `sculpt.h` `kit.h` | the path tracer, the film developer, shapes, tools. New here: skin that lets light in (`beneath`), hair as ribbons |
-| `lens/face.h` `people.h` `hand.h` `folk.h` | real faces with ten movements, hair and beards strand by strand, wet eyes, real hands, robes |
+| `lens/face.h` `people.h` `hand.h` `folk.h` | real faces with ten movements, hair and beards strand by strand, wet eyes, real hands |
+| `lens/cloth.h` | real clothes: tunics cut and sewn from two pieces of cloth, shawls, head cloths, belts, fringes; they fall over the body as cloth falls |
 | `lens/glaze.h` | glazed bricks of Babylon; lions in relief that can walk |
 | `lens/street.h` | the painted wall of today; its bricks turn round |
 | `lens/city.h` | Babylon at night: gate, processional way, palace, tower, river |
