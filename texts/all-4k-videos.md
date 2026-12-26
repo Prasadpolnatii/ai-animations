@@ -2,7 +2,7 @@
 
 @CalledtoServe · YouTube and Instagram · one section for each film in the Drive folder "4K Videos"
 
-- **1 to 6, 10 and 11** are vertical: upload them as YouTube Shorts and as Instagram Reels.
+- **1 to 6 and 10 to 12** are vertical: upload them as YouTube Shorts and as Instagram Reels.
 - **7 to 9** are horizontal: normal YouTube videos. For 8 and 9, use their short vertical trailers on Instagram.
 - When you upload, YouTube asks about **"AI use"** (under Attributes). The right answer is written with each film. YouTube wants a Yes for AI-made realistic scenes and for AI-made music. A Yes does not limit who sees the video.
 
@@ -835,3 +835,84 @@ Look up tonight. Comment I'M A WITNESS 🙏
 ### Cover picture
 
 0:03 (the man on the water under the Moon), or 0:14 (the crowd before the full Moon).
+
+---
+
+## 12. The Golden Thread
+
+File: `The Golden Thread - 4K (2160x3840).mp4` · 0:59 · vertical
+
+### YouTube title
+
+This Flower Grows Beside Mount Everest. And It Is in Your Bible #shorts
+
+### Other titles
+
+- A Bible Perfume From Beside Mount Everest: Follow the Golden Thread #shorts
+- She Broke a Jar Worth a Year of Work. You Just Heard About It #shorts
+- From the Ganges to Kerala to Jesus: The Longest Gift in the Bible #shorts
+
+### YouTube description
+
+This flower grows right beside Mount Everest. And it is in your Bible.
+
+Its name is nard. One jar of its oil cost about a year of wages (300 denarii). Follow the golden thread: down the Ganges, around India to Kerala, over the monsoon ocean, by camel through the desert, to one small house near Jerusalem. There a woman did not open her jar. She broke it.
+
+"Most certainly I tell you, wherever this Good News may be preached throughout the whole world, that which this woman has done will also be spoken of for a memorial of her." (Mark 14:9)
+
+And you just heard it.
+
+💬 What would you hold back? Comment: MY WHOLE JAR
+👍 Please like, share and subscribe: @CalledtoServe
+
+📖 John 12:1–8 · Mark 14:3–11 · Matthew 26:6–16
+
+What is true, and what is our picture:
+• Nard (Nardostachys jatamansi) grows in the Himalaya at 3,200 to 5,000 m, also in Sagarmatha National Park, the park of Mount Everest. The scent comes from the root
+• The word travelled with it: Sanskrit nalada, Hebrew nerd, Greek nardos
+• 300 denarii: one denarius was a day's pay (Matthew 20:2)
+• Nobody knows the road of this very jar. The film follows the great trade route of that time: the Periplus tells of Ganges nard sold in the harbours of Kerala
+• 40 days: Pliny's figure for the crossing between the Red Sea and Muziris in Kerala
+• The cargo list is real: the Muziris papyrus in Vienna, about AD 150, lists 60 boxes of Ganges nard on the ship Hermapollon
+• Mark says she broke the jar and poured it on his head. John says she anointed his feet, and names her: Mary of Bethany
+• The house, the jar, the hands and the faces are our picture
+
+🧵 Everything is drawn by our own program, stitch by stitch: no stock footage. Map: Terrain Tiles (AWS Open Data), Natural Earth, NASA Blue Marble. Bible text: World English Bible. Human anatomy: MakeHuman (CC0).
+
+#bible #jesus #maryofbethany #india #shorts
+
+### YouTube tags
+
+nard, spikenard, mary of bethany, alabaster jar, john 12, mark 14, bible facts, bible story, bible in india, mount everest, muziris, kerala history, jesus anointed, bible map, 3d map animation, bible animation, christian shorts, jesus, judas, 300 denarii, monsoon trade route, bible shorts, called to serve
+
+### AI use
+
+No. It is 3D animation, with our own music.
+
+### Pinned comment
+
+One jar, one year of work. What is the one thing you would find hardest to give? 👇
+
+### Instagram caption
+
+This flower grows right beside Mount Everest. And it is in your Bible. 🌸
+
+Its name is nard. One jar of its oil: a whole year of work.
+🧵 Follow the golden thread: Himalaya → Ganges → Kerala → the ocean → the desert → one small house near Jerusalem.
+
+A woman took her jar. She did not open it.
+She broke it. All of it, on Jesus. And the whole house was filled with the smell.
+
+One man only saw the price. Jesus said: in the whole world, people will tell what she did.
+And you just heard it.
+
+💬 Comment: MY WHOLE JAR
+❤️ Like, share with one friend, and follow @CalledtoServe
+
+📖 John 12:1–8 · Mark 14:3–9
+
+#bible #jesus #maryofbethany #christianreels #biblefacts
+
+### Cover picture
+
+0:35 (the jar breaks in her hands), or 0:01 (the flower before Mount Everest).

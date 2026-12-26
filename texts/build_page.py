@@ -1,6 +1,6 @@
 """Turn all-4k-videos.md into one page with a Copy button for every text, and check every text against the limits.
 
-    python texts/build_page.py STILLS_DIR      # STILLS_DIR/1.jpg ... 11.jpg, one picture per film -> texts/page/index.html
+    python texts/build_page.py STILLS_DIR      # STILLS_DIR/1.jpg ... 12.jpg, one picture per film -> texts/page/index.html
 
 The Markdown file is the source. Change a text there, then run this again.
 """
@@ -8,7 +8,7 @@ import base64, html, pathlib, re, struct, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 STILLS = pathlib.Path(sys.argv[1])
-IDS = ["eden", "one-prayer", "armageddon", "petra", "ends-of-the-earth", "big-ben", "evergreen", "christianity-map", "written-by-the-enemy", "hidden-player", "what-the-moon-saw"]
+IDS = ["eden", "one-prayer", "armageddon", "petra", "ends-of-the-earth", "big-ben", "evergreen", "christianity-map", "written-by-the-enemy", "hidden-player", "what-the-moon-saw", "golden-thread"]
 e = html.escape
 
 
