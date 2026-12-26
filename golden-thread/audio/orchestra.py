@@ -13,7 +13,7 @@ import soundfile as sf
 
 SR = 48000
 FONT = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
-GM = dict(trumpet=56, vibes=11, santur=15, ney=77, sorna=111, marimba=12, taiko=116, timpani=47, strings=48, slow_strings=49, tremolo=44, cello=42, bass=43, pizz=45, horns=60, trombones=57, tuba=58, choir=52, oohs=53, flute=77, reed=69, harp=46, oud=104, bells=14, glock=9, celesta=8, melodic_tom=117, violins=40)
+GM = dict(sitar=104, bansuri=73, shanai=111, kalimba=108, koto=107, trumpet=56, vibes=11, santur=15, ney=77, sorna=111, marimba=12, taiko=116, timpani=47, strings=48, slow_strings=49, tremolo=44, cello=42, bass=43, pizz=45, horns=60, trombones=57, tuba=58, choir=52, oohs=53, flute=77, reed=69, harp=46, oud=104, bells=14, glock=9, celesta=8, melodic_tom=117, violins=40)
 STEP = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 
 

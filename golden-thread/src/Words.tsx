@@ -27,7 +27,7 @@ export const HOOKS: HookSpec[] = [
   { from: 25.76, to: 27.26, top: 150, rows: [{ text: "60 BOXES", gold: true, size: 196 }, { text: "OF NARD", size: 180, at: 26.24 }], sub: "a real cargo list, about AD 150", subAt: 26.5 },
   { from: 31.2, to: 32.2, top: 170, rows: [{ text: "BETHANY", gold: true, size: 206 }], sub: "3 km from Jerusalem", subAt: 31.36 },
   { from: 34.92, to: 36.42, top: 150, rows: [{ text: "SHE", size: 176 }, { text: "BROKE IT", gold: true, size: 216, at: 35.1 }], sub: "Mark 14:3", subAt: 35.4 },
-  { from: 37.0, to: 38.2, top: 1390, rows: [{ text: "ALL OF IT", gold: true, size: 214 }] },
+  { from: 37.0, to: 38.26, top: 190, rows: [{ text: "ALL OF IT", gold: true, size: 214 }] },
   { from: 38.92, to: 40.96, top: 150, rows: [{ text: "THE WHOLE", size: 166 }, { text: "HOUSE", gold: true, size: 250, at: 39.16 }], sub: "was filled with the smell \u00b7 John 12:3", subAt: 39.6 },
   { from: 43.78, to: 45.02, top: 1190, rows: [{ text: "SILVER COINS", size: 150 }], sub: "the price of the jar", subAt: 43.98 },
   { from: 46.64, to: 47.6, top: 1190, rows: [{ text: "FOR JESUS", gold: true, size: 190 }], sub: "Matthew 26:15", subAt: 46.8 },

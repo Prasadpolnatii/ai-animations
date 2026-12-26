@@ -29,6 +29,7 @@ struct Op { bool cut; float k; Box box; Field f; };
 struct Mesh {
   vector<V3> p, n; vector<uint32_t> idx; vector<uint8_t> mat; vector<uint8_t> tone;  // tone: free per-material value
   vector<V3> light;                                                                   // baked sky and bounced light
+  vector<V3> dye, raw;                                                                // the colour of every point, and where it is on the shape at rest (hands)
   size_t tris() const { return idx.size() / 3; }
   uint32_t add(V3 a, V3 nn, uint8_t m, uint8_t t = 128) { p.push_back(a); n.push_back(nn); mat.push_back(m); tone.push_back(t); return p.size() - 1; }
   void tri(uint32_t a, uint32_t b, uint32_t c) { idx.insert(idx.end(), {a, b, c}); }
@@ -37,10 +38,10 @@ struct Mesh {
   /** Drops every triangle that lies wholly inside the box, and the points nobody uses any more. */
   void drop(const Box& b) { auto in = [&](uint32_t i) { V3 q = p[i]; return q.x > b.lo.x && q.y > b.lo.y && q.z > b.lo.z && q.x < b.hi.x && q.y < b.hi.y && q.z < b.hi.z; }; vector<uint32_t> keep; keep.reserve(idx.size()); for (size_t t = 0; t < idx.size(); t += 3) if (!(in(idx[t]) && in(idx[t + 1]) && in(idx[t + 2]))) keep.insert(keep.end(), {idx[t], idx[t + 1], idx[t + 2]}); idx = std::move(keep);
     vector<uint32_t> to(p.size(), ~0u); uint32_t c = 0; for (auto& i : idx) { if (to[i] == ~0u) { to[i] = c++; } } vector<V3> P(c), N(c); vector<uint8_t> M(c), T(c); for (size_t i = 0; i < to.size(); i++) if (to[i] != ~0u) { P[to[i]] = p[i]; N[to[i]] = n[i]; M[to[i]] = mat[i]; T[to[i]] = tone[i]; } for (auto& i : idx) i = to[i]; p = P; n = N; mat = M; tone = T; light.clear(); }
-  void save(const string& f) const { FILE* o = fopen(f.c_str(), "wb"); if (!o) die("cannot write " + f); uint64_t h[4] = {p.size(), idx.size(), light.size(), 7}; fwrite(h, 8, 4, o);
-    fwrite(p.data(), 12, p.size(), o); fwrite(n.data(), 12, n.size(), o); fwrite(mat.data(), 1, mat.size(), o); fwrite(tone.data(), 1, tone.size(), o); fwrite(idx.data(), 4, idx.size(), o); fwrite(light.data(), 12, light.size(), o); fclose(o); }
-  bool load(const string& f) { FILE* i = fopen(f.c_str(), "rb"); if (!i) return false; uint64_t h[4]; if (fread(h, 8, 4, i) != 4 || h[3] != 7) { fclose(i); return false; } p.resize(h[0]); n.resize(h[0]); mat.resize(h[0]); tone.resize(h[0]); idx.resize(h[1]); light.resize(h[2]);
-    size_t ok = fread(p.data(), 12, h[0], i) + fread(n.data(), 12, h[0], i) + fread(mat.data(), 1, h[0], i) + fread(tone.data(), 1, h[0], i) + fread(idx.data(), 4, h[1], i) + fread(light.data(), 12, h[2], i); fclose(i); return ok == h[0] * 4 + h[1] + h[2]; }
+  void save(const string& f) const { FILE* o = fopen(f.c_str(), "wb"); if (!o) die("cannot write " + f); uint64_t h[4] = {p.size(), idx.size(), light.size(), dye.empty() ? 7u : 8u}; fwrite(h, 8, 4, o);
+    fwrite(p.data(), 12, p.size(), o); fwrite(n.data(), 12, n.size(), o); fwrite(mat.data(), 1, mat.size(), o); fwrite(tone.data(), 1, tone.size(), o); fwrite(idx.data(), 4, idx.size(), o); fwrite(light.data(), 12, light.size(), o); if (!dye.empty()) { fwrite(dye.data(), 12, p.size(), o); fwrite(raw.data(), 12, p.size(), o); } fclose(o); }
+  bool load(const string& f) { FILE* i = fopen(f.c_str(), "rb"); if (!i) return false; uint64_t h[4]; if (fread(h, 8, 4, i) != 4 || (h[3] != 7 && h[3] != 8)) { fclose(i); return false; } p.resize(h[0]); n.resize(h[0]); mat.resize(h[0]); tone.resize(h[0]); idx.resize(h[1]); light.resize(h[2]);
+    size_t ok = fread(p.data(), 12, h[0], i) + fread(n.data(), 12, h[0], i) + fread(mat.data(), 1, h[0], i) + fread(tone.data(), 1, h[0], i) + fread(idx.data(), 4, h[1], i) + fread(light.data(), 12, h[2], i); if (h[3] == 8) { dye.resize(h[0]); raw.resize(h[0]); ok += fread(dye.data(), 12, h[0], i) + fread(raw.data(), 12, h[0], i); } fclose(i); return ok == h[0] * (h[3] == 8 ? 6 : 4) + h[1] + h[2]; }
 };
 
 struct Sculpt {

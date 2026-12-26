@@ -15,7 +15,7 @@ struct Track { struct K { float t; V3 p; }; vector<K> k; V3 operator()(float t) 
 
 // ---- what a surface can be made of ----
 enum Mat : uint8_t { M_DUST, M_EARTH, M_MOON, M_WATER, M_WALL, M_FOAM, M_SAND, M_ROCK, M_SOIL, M_CLOTH, M_CLOTH2, M_SKIN, M_HAIR, M_WOOD, M_BARK, M_LEAF, M_STONE, M_PLASTER, M_METAL, M_GOLD, M_ICE, M_FLAME, M_WOOL, M_DOOR, M_GRASS, M_CLOUD, M_BLACK, M_FOIL, M_ROPE, M_LINEN,
-  M_SILK, M_CORD, M_GOLDCORD, M_WEAVE, M_PICTURE, M_STEEL, M_PETAL, M_STEM, M_PAPER, M_ALAB, M_OIL, M_SILVER, M_SAIL, M_PLANK, M_SNOW, M_DUNE, M_GLASS, M_CAMEL, M_VELVET };
+  M_SILK, M_CORD, M_GOLDCORD, M_WEAVE, M_PICTURE, M_STEEL, M_PETAL, M_STEM, M_PAPER, M_ALAB, M_OIL, M_SILVER, M_SAIL, M_PLANK, M_SNOW, M_DUNE, M_GLASS, M_CAMEL, M_VELVET, M_HAND };
 
 /** One picture's worth of everything that is not in the world itself. */
 struct Shot { int bounces = 0; float more = 1; Cam cam, was; Haze haze; Grade g; vector<Spark> sparks; bool jump = false; std::function<void(Film&, const Cam&)> after; };
