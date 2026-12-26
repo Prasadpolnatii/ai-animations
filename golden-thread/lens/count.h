@@ -1,0 +1,24 @@
+// What Judas saw: three hundred silver coins on a dark table, then thirty. Every coin is really there. One unit: the height of the figures; x right, z toward the viewer.
+#pragma once
+#include "folk.h"
+#include "matter.h"
+#include "coin.h"
+
+struct Count : Set {
+  static constexpr float R = .0345f; vector<std::array<float, 4>> spot_; V3 key{-.3f, 7.4f, -8.6f};
+  void build() override { auto b = bytes("assets/letters/digits.bin"); spot_.resize(300); if (b.size() != 4800) die("digits.bin has not 300 coins"); memcpy(spot_.data(), b.data(), 4800); float best = 9; for (int i = 0; i < 300; i++) if (spot_[i][2] < 5) { const float d = hypotf(spot_[i][2] - .05f, spot_[i][3]); if (d < best) { best = d; last_ = i; } } w.sky = [](V3 d, bool eye) { return eye ? V3{.006f, .006f, .007f} : mix(V3{.05f, .045f, .040f}, V3{.10f, .12f, .15f}, sat(d.y)); };
+    w.paint = [this](const World&, const Hit& h, float size, Skin& s) { if (h.mat == M_SILVER) { silverSkin(h, size, s); return; } if (h.mat == M_VELVET) { const V3 p = h.p; const float plank = floorf(p.x / .62f + .5f), g = fbm({p.x * 7 + plank * 9, 2, p.z * 1.1f}, 5), ring = sinf((p.x * 26 + 4 * gnoise({p.x * 2 + plank * 5, 1, p.z * .5f})) * 1.0f), seam = fabsf(fract(p.x / .62f + .5f) - .5f) < .492f ? 0.f : 1.f; s.col = mix(hex(0x3A2718), hex(0x6B4A2C), .5f + .6f * g + .10f * ring) * (1 - .8f * seam); s.rough = .5f; s.coat = .35f; s.shine = .22f; s.n = stuff::rough({p.x * 40, 0, p.z * 6}, h.n, .1f, .06f, [](V3 q) { return fbm(q, 3); }); return; } common(h, size, s); if (h.mat == M_CLOTH || h.mat == M_CLOTH2) s.col = hex(0x2C2722) * (.8f + .3f * gnoise(h.po * 5.f)); }; }
+  /** Coin i at time t. */
+  Xf coin(int i, float t) const { const float C = at("coins"), T = at("thirty"), G = at("globe"); if (i == last_ && t > G - .75f) { const float k = go(t, G - .75f, G + .02f); const Xf a = lying(i, G - .75f, C, T); const V3 p = mix(a.T, V3{0, 1.92f, .0f}, k); return Tr(p) * Rx(rad(8) * k) * Ry(.55f - 7.6f * (1 - k)) * Turn({0, 0, 1}, TAU * k) * Sc(R * mix(1.f, 1.6f, k)); } return lying(i, t, C, T); }
+  int last_ = 0;        // the coin that turns into the Earth
+  Xf lying(int i, float t, float C, float T) const { const V3 r = hv(i, 61), u = hv(i, 62); const V3 a{spot_[i][0], 0, spot_[i][1]}; const bool stays = spot_[i][2] < 5; const float in = C - .10f + 1.45f * powf(r.x, .8f), face = u.x * TAU; float y = .0032f, spin = 0; V3 p = a; const V3 ax{cosf(face), 0, sinf(face)};
+    if (t < in + .45f) { const float q = max(0.f, in + .45f - t), from = atan2f(a.z, a.x) + 1.2f * (r.z - .5f); p = a + V3{cosf(from) * 1.6f, 0, sinf(from) * 1.6f + .25f} * (q * q * 1.6f); y += fabsf(sinf(q * 6.5f)) * q * 1.5f; spin = q * (9 + 8 * u.y); }
+    if (stays) { const float k = go(t, T + .35f + .25f * r.y, T + 1.0f + .25f * r.y); const V3 b{spot_[i][2], 0, spot_[i][3]}; p = mix(p, b, k); y += .16f * sinf(PI * k); spin += k * TAU; }
+    else { const float q = max(0.f, t - (T + .10f + .42f * sat(.5f + a.x * .32f) + .10f * r.y)); p += V3{(1.1f + 1.2f * r.x) * q * q * 2.6f, 0, (.5f - r.z) * q * 1.2f + .5f * q * q}; y += fabsf(sinf(q * 9)) * q * .22f; spin += q * 13; }
+    return Tr(p.x, y + R * fabsf(sinf(spin)) , p.z) * Turn(ax, spin) * Ry(face * .25f + .15f) * Sc(R); }
+  void place(float t, float shutter) { put(model("board", [] { return sheet(8, 8, [](float u, float v) { return V3{(u - .5f) * 14, 0, (v - .5f) * 14}; }, [](V3, V3) { return M_VELVET; }); }), Xf{}); Model& c = model("denarius-2", [] { return CoinArt("assets/letters").mesh(200); }); for (int i = 0; i < 300; i++) { const Xf b = coin(i, t); if (fabsf(b.T.x) > 5.5f) continue; move(c, coin(i, t - shutter / 30), b, 0, i); }
+    // the man himself: only his shadow and a dark sleeve at the edge of the lamplight
+    { Pose P; P.look = K_HOOD; P.seed = 4; P.hip = {0, .92f, .0f}; P.chest = {0, 1.33f, .08f}; P.head = {.02f, 1.56f, .20f}; P.ls = {.20f, 1.36f, .07f}; P.rs = {-.20f, 1.36f, .07f}; P.lh = {.30f, .98f, .20f}; P.rh = {-.16f, 1.28f, .30f}; P.settle(); const float lean = .35f * sinf((t - at("coins")) * .9f); put(person(*this, "counting", P, .012f, true), Tr(.10f + lean, -2.6f, -4.25f) * Sc(3.6f), 99, 2); }        // 99: only his shadow is seen
+    const float f = 1 + .05f * sinf(t * 13) + .04f * sinf(t * 21 + 1); w.lamps.push_back({key, V3{1, .82f, .55f} * (185.f * f), .14f}); { const V3 c2{1.7f, 1.9f, .9f}, d = norm(V3{0, 0, 0} - c2), u = norm(cross(d, V3{0, 1, 0})), v = cross(u, d); w.panels.push_back({c2, v * .8f, u * .8f, V3{.50f, .62f, .85f} * .85f, 0, false}); } { const V3 c3{.4f, 9.6f, .9f}, d = norm(V3{0, 0, 0} - c3), u = norm(cross(d, V3{0, 0, -1})), v = cross(u, d); w.panels.push_back({c3, v * 3.f, u * 3.f, V3{1, .95f, .88f} * 1.7f, 0, false}); } }        // c3: what the silver mirrors when it is seen from above
+  void show(float t, float shutter, Shot& s) override;
+};

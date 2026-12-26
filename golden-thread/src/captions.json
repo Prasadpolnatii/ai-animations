@@ -1,0 +1,527 @@
+[
+ {
+  "from": 8.95,
+  "to": 10.2,
+  "words": [
+   {
+    "text": "So",
+    "gold": false,
+    "at": 8.95
+   },
+   {
+    "text": "how",
+    "gold": false,
+    "at": 9.8
+   },
+   {
+    "text": "did",
+    "gold": false,
+    "at": 9.91
+   },
+   {
+    "text": "it",
+    "gold": false,
+    "at": 10.03
+   },
+   {
+    "text": "get",
+    "gold": false,
+    "at": 10.11
+   }
+  ]
+ },
+ {
+  "from": 10.25,
+  "to": 11.21,
+  "words": [
+   {
+    "text": "from",
+    "gold": false,
+    "at": 10.25
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 10.43
+   },
+   {
+    "text": "roof",
+    "gold": true,
+    "at": 10.53
+   },
+   {
+    "text": "of",
+    "gold": true,
+    "at": 10.65
+   },
+   {
+    "text": "the",
+    "gold": true,
+    "at": 10.81
+   },
+   {
+    "text": "world,",
+    "gold": true,
+    "at": 10.91
+   }
+  ]
+ },
+ {
+  "from": 14.657,
+  "to": 15.932,
+  "words": [
+   {
+    "text": "It",
+    "gold": false,
+    "at": 14.657
+   },
+   {
+    "text": "went",
+    "gold": false,
+    "at": 14.737
+   },
+   {
+    "text": "down",
+    "gold": false,
+    "at": 14.897
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 15.117
+   },
+   {
+    "text": "Ganges,",
+    "gold": true,
+    "at": 15.257
+   }
+  ]
+ },
+ {
+  "from": 15.982,
+  "to": 17.172,
+  "words": [
+   {
+    "text": "around",
+    "gold": false,
+    "at": 15.982
+   },
+   {
+    "text": "India,",
+    "gold": true,
+    "at": 16.177
+   }
+  ]
+ },
+ {
+  "from": 18.97,
+  "to": 19.97,
+  "words": [
+   {
+    "text": "There,",
+    "gold": false,
+    "at": 18.97
+   },
+   {
+    "text": "ships",
+    "gold": true,
+    "at": 19.505
+   },
+   {
+    "text": "waited",
+    "gold": false,
+    "at": 19.72
+   }
+  ]
+ },
+ {
+  "from": 20.02,
+  "to": 21.34,
+  "words": [
+   {
+    "text": "until",
+    "gold": false,
+    "at": 20.02
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 20.34
+   },
+   {
+    "text": "monsoon",
+    "gold": true,
+    "at": 20.5
+   },
+   {
+    "text": "turned,",
+    "gold": false,
+    "at": 20.9
+   }
+  ]
+ },
+ {
+  "from": 23.57,
+  "to": 24.395,
+  "words": [
+   {
+    "text": "We",
+    "gold": false,
+    "at": 23.57
+   },
+   {
+    "text": "still",
+    "gold": false,
+    "at": 23.705
+   },
+   {
+    "text": "have",
+    "gold": false,
+    "at": 23.905
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 24.085
+   },
+   {
+    "text": "papers",
+    "gold": true,
+    "at": 24.185
+   }
+  ]
+ },
+ {
+  "from": 24.445,
+  "to": 25.655,
+  "words": [
+   {
+    "text": "of",
+    "gold": false,
+    "at": 24.445
+   },
+   {
+    "text": "one",
+    "gold": false,
+    "at": 24.645
+   },
+   {
+    "text": "of",
+    "gold": false,
+    "at": 24.745
+   },
+   {
+    "text": "those",
+    "gold": false,
+    "at": 24.865
+   },
+   {
+    "text": "ships.",
+    "gold": false,
+    "at": 25.005
+   }
+  ]
+ },
+ {
+  "from": 27.975,
+  "to": 29.03,
+  "words": [
+   {
+    "text": "Then,",
+    "gold": false,
+    "at": 27.975
+   },
+   {
+    "text": "camels",
+    "gold": true,
+    "at": 28.24
+   },
+   {
+    "text": "took",
+    "gold": false,
+    "at": 28.78
+   },
+   {
+    "text": "it",
+    "gold": false,
+    "at": 28.94
+   }
+  ]
+ },
+ {
+  "from": 29.08,
+  "to": 30.2,
+  "words": [
+   {
+    "text": "through",
+    "gold": false,
+    "at": 29.08
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 29.22
+   },
+   {
+    "text": "desert.",
+    "gold": true,
+    "at": 29.34
+   }
+  ]
+ },
+ {
+  "from": 30.45,
+  "to": 31.11,
+  "words": [
+   {
+    "text": "And",
+    "gold": false,
+    "at": 30.45
+   },
+   {
+    "text": "one",
+    "gold": false,
+    "at": 30.57
+   },
+   {
+    "text": "evening,",
+    "gold": false,
+    "at": 30.75
+   }
+  ]
+ },
+ {
+  "from": 32.25,
+  "to": 33.405,
+  "words": [
+   {
+    "text": "a",
+    "gold": false,
+    "at": 32.25
+   },
+   {
+    "text": "woman",
+    "gold": false,
+    "at": 32.29
+   },
+   {
+    "text": "took",
+    "gold": false,
+    "at": 32.43
+   },
+   {
+    "text": "her",
+    "gold": false,
+    "at": 32.69
+   },
+   {
+    "text": "jar.",
+    "gold": true,
+    "at": 32.85
+   }
+  ]
+ },
+ {
+  "from": 33.455,
+  "to": 34.874,
+  "words": [
+   {
+    "text": "She",
+    "gold": false,
+    "at": 33.455
+   },
+   {
+    "text": "did",
+    "gold": false,
+    "at": 33.61
+   },
+   {
+    "text": "not",
+    "gold": false,
+    "at": 33.75
+   },
+   {
+    "text": "open",
+    "gold": true,
+    "at": 33.97
+   },
+   {
+    "text": "it.",
+    "gold": false,
+    "at": 34.23
+   }
+  ]
+ },
+ {
+  "from": 42.07,
+  "to": 42.785,
+  "words": [
+   {
+    "text": "One",
+    "gold": false,
+    "at": 42.07
+   },
+   {
+    "text": "man",
+    "gold": false,
+    "at": 42.255
+   },
+   {
+    "text": "only",
+    "gold": false,
+    "at": 42.415
+   },
+   {
+    "text": "saw",
+    "gold": false,
+    "at": 42.635
+   }
+  ]
+ },
+ {
+  "from": 42.835,
+  "to": 43.72,
+  "words": [
+   {
+    "text": "the",
+    "gold": false,
+    "at": 42.835
+   },
+   {
+    "text": "price:",
+    "gold": true,
+    "at": 42.955
+   }
+  ]
+ },
+ {
+  "from": 45.22,
+  "to": 46.59,
+  "words": [
+   {
+    "text": "Soon",
+    "gold": false,
+    "at": 45.22
+   },
+   {
+    "text": "after,",
+    "gold": false,
+    "at": 45.39
+   },
+   {
+    "text": "he",
+    "gold": false,
+    "at": 45.89
+   },
+   {
+    "text": "sold",
+    "gold": true,
+    "at": 45.99
+   },
+   {
+    "text": "Jesus",
+    "gold": false,
+    "at": 46.21
+   }
+  ]
+ },
+ {
+  "from": 48.035,
+  "to": 48.88,
+  "words": [
+   {
+    "text": "But",
+    "gold": false,
+    "at": 48.035
+   },
+   {
+    "text": "Jesus",
+    "gold": true,
+    "at": 48.15
+   },
+   {
+    "text": "said:",
+    "gold": false,
+    "at": 48.33
+   }
+  ]
+ },
+ {
+  "from": 48.93,
+  "to": 50.25,
+  "words": [
+   {
+    "text": "Wherever",
+    "gold": false,
+    "at": 48.93
+   },
+   {
+    "text": "this",
+    "gold": false,
+    "at": 49.15
+   },
+   {
+    "text": "good",
+    "gold": true,
+    "at": 49.41
+   },
+   {
+    "text": "news",
+    "gold": true,
+    "at": 49.57
+   },
+   {
+    "text": "is",
+    "gold": false,
+    "at": 49.75
+   },
+   {
+    "text": "told,",
+    "gold": false,
+    "at": 49.89
+   }
+  ]
+ },
+ {
+  "from": 51.175,
+  "to": 51.58,
+  "words": [
+   {
+    "text": "people",
+    "gold": false,
+    "at": 51.175
+   },
+   {
+    "text": "will",
+    "gold": false,
+    "at": 51.31
+   },
+   {
+    "text": "tell",
+    "gold": false,
+    "at": 51.49
+   }
+  ]
+ },
+ {
+  "from": 51.63,
+  "to": 52.77,
+  "words": [
+   {
+    "text": "what",
+    "gold": false,
+    "at": 51.63
+   },
+   {
+    "text": "she",
+    "gold": true,
+    "at": 51.77
+   },
+   {
+    "text": "did.",
+    "gold": false,
+    "at": 51.91
+   }
+  ]
+ }
+]

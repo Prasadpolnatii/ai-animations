@@ -1,0 +1,25 @@
+{
+  "fps": 30,
+  "duration": 59.4,
+  "marks": {"peak": 0, "page": 2.75, "jar": 4.75, "map": 8.75, "needle": 12.95, "ganges": 14.3, "ship": 18.5, "hold": 23.1, "sands": 27.3, "bethany": 30.45, "takes": 32.35, "breaks": 34.9, "pour": 36.5, "smell": 38.4, "coins": 41.6, "thirty": 45.0, "globe": 47.7, "heard": 52.7, "loop": 54.4, "end": 59.4},
+  "voice": [
+    ["A", 0.12, "~This flower grows right beside Mount Everest."],
+    ["B", 2.95, "~And it is in your Bible."],
+    ["C", 4.82, "~Its name is nard. | ~One jar of its oil, cost a whole year of work."],
+    ["D", 8.95, "So how did it get | from the *roof *of *the *world, | ~to a small house near Jerusalem?"],
+    ["E", 13.02, "~Follow the golden thread."],
+    ["F", 14.62, "It went down the *Ganges, | around *India, | ~to a harbour in Kerala."],
+    ["G", 18.9, "There, *ships waited | until the *monsoon turned, | ~and carried them across the ocean."],
+    ["H", 23.45, "We still have the *papers | of one of those ships. | ~It carried sixty boxes of nard."],
+    ["I", 27.9, "Then, *camels took it | through the *desert."],
+    ["J", 30.35, "And one evening, | ~in that small house, | a woman took her *jar. | She did not *open it."],
+    ["J", 34.86, "~She broke it."],
+    ["K", 36.62, "~She poured all of it on Jesus."],
+    ["K", 38.6, "~And the whole house was filled with the smell."],
+    ["L", 41.95, "One man only saw | the *price: | ~three hundred silver coins."],
+    ["L", 45.1, "Soon after, he *sold Jesus | ~for thirty."],
+    ["M", 47.95, "But *Jesus said: | Wherever this *good *news is told, | ~in the whole world, | people will tell | what *she did."],
+    ["N", 52.95, "~And you just heard it."],
+    ["O", 56.95, "~Please like, share, and subscribe."]
+  ]
+}
