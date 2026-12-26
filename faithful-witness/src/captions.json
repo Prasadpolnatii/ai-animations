@@ -1,0 +1,455 @@
+[
+ {
+  "from": 4.54,
+  "to": 5.565,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 4.54
+   },
+   {
+    "text": "Bible",
+    "gold": true,
+    "at": 4.615
+   },
+   {
+    "text": "calls",
+    "gold": false,
+    "at": 4.815
+   },
+   {
+    "text": "me,",
+    "gold": false,
+    "at": 5.055
+   }
+  ]
+ },
+ {
+  "from": 8.61,
+  "to": 10.175,
+  "words": [
+   {
+    "text": "And",
+    "gold": false,
+    "at": 8.61
+   },
+   {
+    "text": "see",
+    "gold": false,
+    "at": 8.88
+   },
+   {
+    "text": "what",
+    "gold": false,
+    "at": 9.16
+   },
+   {
+    "text": "I",
+    "gold": true,
+    "at": 9.3
+   },
+   {
+    "text": "saw.",
+    "gold": false,
+    "at": 9.42
+   }
+  ]
+ },
+ {
+  "from": 10.225,
+  "to": 11.3,
+  "words": [
+   {
+    "text": "I",
+    "gold": false,
+    "at": 10.225
+   },
+   {
+    "text": "saw",
+    "gold": false,
+    "at": 10.4
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 10.58
+   },
+   {
+    "text": "whole",
+    "gold": true,
+    "at": 10.74
+   },
+   {
+    "text": "nation",
+    "gold": true,
+    "at": 10.88
+   }
+  ]
+ },
+ {
+  "from": 13.22,
+  "to": 14.46,
+  "words": [
+   {
+    "text": "Passover",
+    "gold": false,
+    "at": 13.22
+   },
+   {
+    "text": "is",
+    "gold": false,
+    "at": 13.68
+   },
+   {
+    "text": "always",
+    "gold": true,
+    "at": 14.055
+   }
+  ]
+ },
+ {
+  "from": 18.745,
+  "to": 19.27,
+  "words": [
+   {
+    "text": "One",
+    "gold": false,
+    "at": 18.745
+   },
+   {
+    "text": "day,",
+    "gold": false,
+    "at": 18.86
+   }
+  ]
+ },
+ {
+  "from": 19.32,
+  "to": 20.09,
+  "words": [
+   {
+    "text": "a",
+    "gold": false,
+    "at": 19.32
+   },
+   {
+    "text": "man",
+    "gold": true,
+    "at": 19.42
+   },
+   {
+    "text": "looked",
+    "gold": true,
+    "at": 19.56
+   },
+   {
+    "text": "up",
+    "gold": true,
+    "at": 19.74
+   },
+   {
+    "text": "at",
+    "gold": true,
+    "at": 19.88
+   },
+   {
+    "text": "me,",
+    "gold": true,
+    "at": 19.98
+   }
+  ]
+ },
+ {
+  "from": 20.14,
+  "to": 20.935,
+  "words": [
+   {
+    "text": "and",
+    "gold": false,
+    "at": 20.14
+   },
+   {
+    "text": "shouted:",
+    "gold": false,
+    "at": 20.32
+   }
+  ]
+ },
+ {
+  "from": 24.08,
+  "to": 25.41,
+  "words": [
+   {
+    "text": "One",
+    "gold": false,
+    "at": 24.08
+   },
+   {
+    "text": "night,",
+    "gold": false,
+    "at": 24.26
+   },
+   {
+    "text": "over",
+    "gold": false,
+    "at": 24.5
+   },
+   {
+    "text": "Bethlehem,",
+    "gold": true,
+    "at": 24.76
+   }
+  ]
+ },
+ {
+  "from": 25.46,
+  "to": 26.2,
+  "words": [
+   {
+    "text": "I",
+    "gold": false,
+    "at": 25.46
+   },
+   {
+    "text": "was",
+    "gold": false,
+    "at": 25.6
+   },
+   {
+    "text": "not",
+    "gold": true,
+    "at": 25.78
+   }
+  ]
+ },
+ {
+  "from": 28.53,
+  "to": 30.315,
+  "words": [
+   {
+    "text": "Then,",
+    "gold": false,
+    "at": 28.53
+   },
+   {
+    "text": "Passover",
+    "gold": true,
+    "at": 29.06
+   },
+   {
+    "text": "again.",
+    "gold": false,
+    "at": 29.51
+   }
+  ]
+ },
+ {
+  "from": 31.95,
+  "to": 33.61,
+  "words": [
+   {
+    "text": "He",
+    "gold": false,
+    "at": 31.95
+   },
+   {
+    "text": "knelt",
+    "gold": true,
+    "at": 32.02
+   },
+   {
+    "text": "between",
+    "gold": false,
+    "at": 32.24
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 32.52
+   },
+   {
+    "text": "olive",
+    "gold": true,
+    "at": 32.68
+   },
+   {
+    "text": "trees.",
+    "gold": true,
+    "at": 32.92
+   }
+  ]
+ },
+ {
+  "from": 37.03,
+  "to": 37.965,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 37.03
+   },
+   {
+    "text": "next",
+    "gold": false,
+    "at": 37.13
+   },
+   {
+    "text": "day,",
+    "gold": false,
+    "at": 37.405
+   }
+  ]
+ },
+ {
+  "from": 40.25,
+  "to": 40.89,
+  "words": [
+   {
+    "text": "Some",
+    "gold": false,
+    "at": 40.25
+   },
+   {
+    "text": "call",
+    "gold": false,
+    "at": 40.43
+   },
+   {
+    "text": "it",
+    "gold": false,
+    "at": 40.65
+   }
+  ]
+ },
+ {
+  "from": 42.475,
+  "to": 43.37,
+  "words": [
+   {
+    "text": "At",
+    "gold": false,
+    "at": 42.475
+   },
+   {
+    "text": "full",
+    "gold": true,
+    "at": 42.57
+   },
+   {
+    "text": "moon,",
+    "gold": true,
+    "at": 42.77
+   }
+  ]
+ },
+ {
+  "from": 45.575,
+  "to": 46.39,
+  "words": [
+   {
+    "text": "And",
+    "gold": false,
+    "at": 45.575
+   },
+   {
+    "text": "on",
+    "gold": false,
+    "at": 45.68
+   },
+   {
+    "text": "Sunday,",
+    "gold": true,
+    "at": 45.82
+   }
+  ]
+ },
+ {
+  "from": 46.44,
+  "to": 47.345,
+  "words": [
+   {
+    "text": "still",
+    "gold": false,
+    "at": 46.44
+   },
+   {
+    "text": "in",
+    "gold": false,
+    "at": 46.56
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 46.7
+   },
+   {
+    "text": "dark,",
+    "gold": true,
+    "at": 46.78
+   }
+  ]
+ },
+ {
+  "from": 55.085,
+  "to": 56.96,
+  "words": [
+   {
+    "text": "That",
+    "gold": false,
+    "at": 55.085
+   },
+   {
+    "text": "is",
+    "gold": false,
+    "at": 55.2
+   },
+   {
+    "text": "all",
+    "gold": false,
+    "at": 55.3
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 55.56
+   },
+   {
+    "text": "witness",
+    "gold": true,
+    "at": 55.72
+   },
+   {
+    "text": "does.",
+    "gold": false,
+    "at": 55.9
+   }
+  ]
+ },
+ {
+  "from": 58.145,
+  "to": 59.17,
+  "words": [
+   {
+    "text": "I'm",
+    "gold": false,
+    "at": 58.145
+   },
+   {
+    "text": "still",
+    "gold": true,
+    "at": 58.315
+   },
+   {
+    "text": "telling",
+    "gold": false,
+    "at": 58.455
+   },
+   {
+    "text": "it.",
+    "gold": false,
+    "at": 58.755
+   }
+  ]
+ }
+]

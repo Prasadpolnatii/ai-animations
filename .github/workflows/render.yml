@@ -45,6 +45,7 @@ jobs:
             one-prayer
             eden
             his-move
+            faithful-witness
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)

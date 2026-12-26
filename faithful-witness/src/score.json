@@ -1,0 +1,24 @@
+{
+  "fps": 30,
+  "duration": 61.0,
+  "marks": {"dust": 0, "fall": 1.72, "lake": 2.25, "disc": 4.45, "turn": 6.6, "lights": 7.1, "glint": 9.25, "sand": 11.0, "moon": 13.35, "sea": 15.45, "canyon": 16.7, "hail": 18.5, "stop": 20.81, "night": 23.6, "glory": 25.9, "garden": 28.5, "sleep": 33.6, "torches": 35.7, "noon": 37.1, "dark": 38.12, "align": 40.2, "ring": 44.7, "tomb": 45.4, "roll": 46.6, "steps": 48.6, "dawn": 51.8, "world": 54.6, "look": 57.2, "print": 59.2, "end": 61.0},
+  "voice": [
+    ["A", 0.1, "~Twelve men have walked on me."],
+    ["B", 1.88, "~But I saw | ~a man | ~walk on water."],
+    ["C", 4.42, "The *Bible calls me, | ~the faithful witness in the sky."],
+    ["D", 7.0, "~So turn off your lights. | And see what *I saw."],
+    ["E", 10.12, "I saw a *whole *nation | ~walk out of Egypt | ~in one night."],
+    ["F", 13.22, "Passover is *always | ~a full moon."],
+    ["G", 18.64, "One day, | a *man *looked *up *at *me, | and shouted: | ~Stop!"],
+    ["H", 21.75, "~So I stopped."],
+    ["I", 24.0, "One night, over *Bethlehem, | I was *not | ~the brightest light."],
+    ["J", 28.45, "Then, *Passover again. | ~Full moon, again."],
+    ["K", 31.9, "He *knelt between the *olive *trees. | ~His friends fell asleep. | ~I stayed awake."],
+    ["L", 36.95, "The next day, | ~the sun went dark."],
+    ["M", 40.25, "Some call it | ~an eclipse. | ~But it wasn't me. | At *full *moon, | ~I am on the other side of the Earth."],
+    ["N", 45.5, "And on *Sunday, | still in the *dark, | ~he walked out of his grave."],
+    ["O", 49.45, "~Nobody saw it. | ~I did."],
+    ["P", 51.9, "~I have no light of my own. | ~I only reflect | ~what I saw. | That is all a *witness does."],
+    ["Q", 57.25, "~Look up tonight. | I'm *still telling it."]
+  ]
+}
