@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import captions from "./captions.json";
 import { inter, montserrat, oswald } from "./fonts";
 import labels from "./labels.json";
-import { clamp, during, easeOut, lerp, ramp, useTime } from "./time";
+import { clamp, during, easeOut, lerp, M, ramp, useTime } from "./time";
 import widths from "./widths.json";
 
 const GOLD = "#F5C736";
@@ -151,9 +151,12 @@ const Captions: React.FC = () => {
   );
 };
 
+/** Scenes by daylight, and the Moon close by: a dark band behind the caption would be seen there. */
+const BRIGHT = [[M.disc, M.turn], [M.hail, M.night], [M.noon, M.dark + 0.4]];
+
 /** Darkens the picture just enough behind the words. */
 const Veil: React.FC = () => {
-  const t = useTime(), low = Math.max(0, ...CARDS.map((c) => during(t, c.from - 0.05, c.to, 0.2, 0.2))), h = HOOKS.find((x) => t >= x.from - 0.1 && t < x.to), k = h ? (h.from < 0 ? 1 : ramp(t, h.from - 0.1, h.from + 0.25)) * (1 - ramp(t, h.to - 0.2, h.to)) : 0, mid = h ? (((h.top ?? 150) + 210) / 1920) * 100 : 0;
+  const t = useTime(), bright = Math.max(...BRIGHT.map(([a, b]) => during(t, a, b, 0.1, 0.1))), low = Math.max(0, ...CARDS.map((c) => during(t, c.from - 0.05, c.to, 0.2, 0.2))) * (1 - 0.72 * bright), h = HOOKS.find((x) => t >= x.from - 0.1 && t < x.to), k = h ? (h.from < 0 ? 1 : ramp(t, h.from - 0.1, h.from + 0.25)) * (1 - ramp(t, h.to - 0.2, h.to)) : 0, mid = h ? (((h.top ?? 150) + 210) / 1920) * 100 : 0;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(6,8,14,0) 58%, rgba(6,8,14,${0.4 * low}) 70%, rgba(6,8,14,${0.46 * low}) 80%, rgba(6,8,14,${0.1 * low}) 94%, rgba(6,8,14,0) 100%)` }} />
