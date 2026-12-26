@@ -2,7 +2,7 @@
 
 @CalledtoServe · YouTube and Instagram · one section for each film in the Drive folder "4K Videos"
 
-- **1 to 6 and 10** are vertical: upload them as YouTube Shorts and as Instagram Reels.
+- **1 to 6, 10 and 11** are vertical: upload them as YouTube Shorts and as Instagram Reels.
 - **7 to 9** are horizontal: normal YouTube videos. For 8 and 9, use their short vertical trailers on Instagram.
 - When you upload, YouTube asks about **"AI use"** (under Attributes). The right answer is written with each film. YouTube wants a Yes for AI-made realistic scenes and for AI-made music. A Yes does not limit who sees the video.
 
@@ -766,3 +766,72 @@ Comment YOUR MOVE, LORD if you are waiting for Him. 🙏
 ### Cover picture
 
 0:57 (the four golden letters), or the first frame (the dice).
+
+---
+
+## 11. What the Moon Saw
+
+File: `What the Moon Saw - 4K (2160x3840).mp4` · 1:01 · vertical
+
+### YouTube title
+
+12 Men Walked on Me. But I Saw a Man Walk on Water 🌕 #shorts
+
+### Other titles
+
+- The Bible Calls the Moon a Witness. This Is What It Saw #shorts
+- The Sun Went Dark at Full Moon. That Can't Be an Eclipse #shorts
+- What the Moon Saw the Night Jesus Prayed #shorts
+
+### YouTube description
+
+The Bible calls the Moon "the faithful witness in the sky" (Psalm 89:37). So we let the Moon tell the story: a man on the water, a nation walking out of Egypt in one night, the day a man told it to stop, a light over Bethlehem, a garden, a dark noon, and an empty grave.
+
+📖 Matthew 14:25 · Psalm 89:37 · Exodus 12:42 · Exodus 14:21 · Joshua 10:12–13 · Luke 2:9 · Matthew 26:40 · Luke 23:44–45 · John 20:1–7
+
+Did you know?
+• Passover is kept at full moon. That is why the Moon was full when Israel left Egypt, and full again in Gethsemane
+• An eclipse of the Sun is only possible at new moon, when the Moon stands between us and the Sun. At full moon it is on the other side of the Earth
+• A total eclipse lasts seven and a half minutes at most. The Gospels speak of three hours of darkness. Julius Africanus already argued this around AD 220
+• Joshua spoke to the Sun over Gibeon and the Moon over Aijalon: a morning, with a half Moon in the west. That is how it stands in the film
+• Twelve men have walked on the Moon. Their footprints are still there
+
+What is our picture: the Bible gives no date for the birth of Jesus, so the Moon of that night is our choice. Nobody describes the moment He left the grave. That the Moon saw it is our picture, and we show no one.
+
+"I have no light of my own. I only reflect what I saw." That is all a witness does. Comment: I'M A WITNESS 🙏
+
+🌕 Moon: NASA's Scientific Visualization Studio (LRO). Earth: NASA Blue Marble and Black Marble. Egypt to Canaan: Sentinel-2 cloudless 2016 (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0, colours adapted (contains modified Copernicus Sentinel data 2016). Heights: Terrain Tiles. Rivers: Natural Earth.
+
+#bible #jesus #moon #passover #shorts
+
+### YouTube tags
+
+what the moon saw, faithful witness in the sky, psalm 89, jesus walks on water, matthew 14, exodus, passover full moon, red sea, crossing the red sea, joshua sun stand still, joshua 10, bethlehem shepherds, luke 2, gethsemane, crucifixion darkness, solar eclipse crucifixion, empty tomb, resurrection of jesus, john 20, moon in the bible, bible animation, bible stories, bible facts, christian shorts, bible shorts
+
+### AI use
+
+No. It is 3D animation, with our own music.
+
+### Pinned comment
+
+Which of these nights would you have wanted to see? 👇
+
+### Instagram caption
+
+12 men walked on the Moon. But the Moon saw a man walk on water. 🌕
+
+The Bible calls it "the faithful witness in the sky" (Psalm 89:37). It was full the night Israel left Egypt. It was full again when Jesus knelt in Gethsemane.
+
+And the next day, when the sun went dark? It could not have been the Moon. At full moon, it is on the other side of the Earth.
+
+It has no light of its own. It only reflects what it saw. That is all a witness does.
+
+Look up tonight. Comment I'M A WITNESS 🙏
+
+📖 Matthew 14:25 · Exodus 12:42 · Joshua 10:12 · Luke 2:9 · Matthew 26:40 · Luke 23:45 · John 20
+
+#bible #jesus #moon #christianreels #passover
+
+### Cover picture
+
+0:03 (the man on the water under the Moon), or 0:14 (the crowd before the full Moon).
