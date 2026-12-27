@@ -76,6 +76,8 @@ static inline float h2(int x, int y) { unsigned n = x * 374761393u + y * 6682652
 static inline float vn(D x, D y) { int i = floor(x), j = floor(y); float a = x - i, b = y - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b);
   return (h2(i, j) * (1 - a) + h2(i + 1, j) * a) * (1 - b) + (h2(i, j + 1) * (1 - a) + h2(i + 1, j + 1) * a) * b; }
 static float fbm(D x, D y, int o) { float s = 0, a = .5; for (int i = 0; i < o; i++) { s += a * vn(x, y); D t = x * 1.6 + y * 1.2; y = -x * 1.2 + y * 1.6; x = t; a *= .5; } return s; }
+// streaks: octaves keep their direction, so a stretched pattern stays vertical
+static float fbs(D x, D y, int o) { float s = 0, a = .5; for (int i = 0; i < o; i++) { s += a * vn(x, y); x = x * 2.03 + 17.3; y = y * 2.03 + 9.1; a *= .5; } return s; }
 // ---- tree crowns: a 1 km tile that repeats
 const int CN = 2048; const D CT = 820; static vector<float> CH, CI;
 static void crowns() {
@@ -93,6 +95,19 @@ static inline float crown(D x, D y, float* id) {
   if (id) *id = CI[j * CN + i];
   return (CH[j * CN + i] * (1 - a) + CH[j * CN + i1] * a) * (1 - b) + (CH[j1 * CN + i] * (1 - a) + CH[j1 * CN + i1] * a) * b;
 }
+// open country: a second tile with single, rounded trees and bushes, clear of each other
+static vector<float> SH, SI;
+static void bushes() {
+  SH.assign(CN * CN, 0); SI.assign(CN * CN, 0); srand(21); const int G = 40; const float cs = CN / (float)G; auto rn = [] { return rand() / (float)RAND_MAX; };
+  for (int gy = 0; gy < G; gy++) for (int gx = 0; gx < G; gx++) { if (rn() > .62f) continue; float q = rn(), id = rn(), r = (2.0f + 4.6f * q * q) * CN / CT, cx = (gx + .25f + .5f * rn()) * cs, cy = (gy + .25f + .5f * rn()) * cs, top = .10f + .42f * q; int ri = r + 2;
+    for (int y = -ri; y <= ri; y++) for (int x = -ri; x <= ri; x++) { int px = ((int)cx + x + CN) % CN, py = ((int)cy + y + CN) % CN; float nz = vn(px * .5, py * .5) - .5f, d2 = (x * x + y * y) / (r * r) * (1 + .5f * nz); if (d2 >= 1) continue; float h = top * powf(1 - d2, .42f) + .05f * nz * (1 - d2); float& o = SH[py * CN + px]; if (h > o) { o = h; SI[py * CN + px] = id; } } }
+}
+static inline float tree(D x, D y, float f, float* id) {
+  float h = f > .24f ? crown(x, y, id) * ss(.24f, .72f, f) : 0; if (f > .70f) return h;
+  D u = (x + y * .31) / CT, v = (y - x * .31) / CT; u = (u - floor(u)) * CN; v = (v - floor(v)) * CN; int i = u, j = v; float a = u - i, b = v - j; i &= CN - 1; j &= CN - 1; int i1 = (i + 1) & (CN - 1), j1 = (j + 1) & (CN - 1);
+  float q = (SH[j * CN + i] * (1 - a) + SH[j * CN + i1] * a) * (1 - b) + (SH[j1 * CN + i] * (1 - a) + SH[j1 * CN + i1] * a) * b; q *= ss(.05f, .10f, f);
+  if (q > h) { h = q; if (id) *id = SI[j * CN + i]; } return h;
+}
 // ---- land height
 const float FLAT = 500;
 static inline float ground(D x, D y) {
@@ -104,7 +119,7 @@ static inline float ground(D x, D y) {
 static Grid FOR; static inline float forest(D x, D y) { return fabs(x) < 10200 && fabs(y) < 10200 ? FOR.at(x, y) : 0; }
 static inline float land(D x, D y, float fp, float g) {   // g = ground height; fp = pixel footprint in metres
   if (fp > 14) return g; float f = forest(x, y); if (f < .05f) return g;
-  return g + crown(x, y, 0) * 21.f * f * (1 - ss(6, 14, fp));
+  return g + tree(x, y, f, 0) * 21.f * (1 - ss(6, 14, fp));
 }
 struct Hit { D t; int kind; };   // 1 terrain, 2 sphere, 0 sky
 static D sphere(V o, V d, D r) { V c = o + V{0, 0, R}; D b = dot(c, d), q = dot(c, c) - r * r, s = b * b - q; if (s < 0) return -1; s = sqrt(s); D t = -b - s; return t > 0 ? t : (-b + s > 0 ? -b + s : -1); }
@@ -163,15 +178,15 @@ static C shade(const Fr& F, V o, V d, D pix) {
       N = norm(V{H(p.x - e, p.y) - H(p.x + e, p.y), H(p.x, p.y - e) - H(p.x, p.y + e), 2. * e}); D e2 = max(9.f, fp); V N2 = norm(V{Gd(p.x - e2, p.y) - Gd(p.x + e2, p.y), Gd(p.x, p.y - e2) - Gd(p.x, p.y + e2), 2 * e2});
       float steep = 1 - ss(.56f, .74f, N2.z), dt = 1 - ss(3, 16, fp);
       // bare rock: granite with dark water streaks, instead of the photo's stretched, shadowed pixels
-      float rl = hypot(p.x - 60, p.y - 60), al = rl < 1400 ? 520 * atan2(p.y - 60, p.x - 60) : (p.x * .8 + p.y * .6); al += 5 * fbm(p.z / 40, al / 50, 3); float st = fbm(al / 9, p.z / 95, 5), st2 = fbm(al / 2.6 + 40, p.z / 30, 4), gr = fbm(p.x / 3.1 + p.z / 2.3, p.y / 3.1 - p.z / 1.7, 4), big = fbm(al / 60, p.z / 45, 3);
+      float rl = hypot(p.x - 60, p.y - 60), al = rl < 1400 ? 520 * atan2(p.y - 60, p.x - 60) : (p.x * .8 + p.y * .6); al += 5 * fbm(p.z / 40, al / 50, 3); float st = fbs(al / 9, p.z / 95, 5), st2 = fbs(al / 2.6 + 40, p.z / 30, 4), gr = fbs(al / 3.3, p.z / 2.9, 4), big = fbm(al / 60, p.z / 45, 3);
       C rock = mix(C{.070f, .060f, .054f}, C{.255f, .200f, .165f}, cl(ss(.28f, .68f, st) * .75f + (big - .5f) * .8f + .12f)); rock = rock * (.72f + .5f * st2) * (.8f + .4f * gr); rock = mix(rock, C{.05f, .075f, .03f}, ss(.60f, .76f, fbm(al / 14 + 9, p.z / 9, 4)) * .7f);
       N = norm(mix3(N, N2, steep * (1 - f))); float rk = steep * (1 - f * .6f);
       if (fabs(p.x) < 1100 && fabs(p.y) < 1100) { float dd = RIM.at(p.x, p.y), e1 = fbm(p.x / 34, p.y / 34, 5); float ringk = ss(-215, -170, dd + (e1 - .5f) * 90) * ss(4, -14, dd + (e1 - .5f) * 26); float veg = ss(.52f, .62f, fbm(p.x / 11 + 3, p.y / 11, 5)) * (1 - steep) * .8f; rk = max(rk, ringk * (1 - veg) * (1 - f)); }
       else rk *= ss(.25f, .55f, fbm(p.x / 40, p.y / 40, 4) + steep * .35f); a = mix(a, rock, rk * near);
       if (rk > .05f && dt > 0) { float q = (st2 - .5f) * .9f + (gr - .5f) * .8f; N = norm(N + V{-N2.y * q * .9, N2.x * q * .9, (gr - .5) * .5} * (rk * dt)); }
       // open country: break up the 10 m pixels with bushes, grass and bare soil
-      if (rk < .95f) { float dn = 1 - ss(2, 18, fp); float k = fbm(p.x / 7, p.y / 7, 5), k2 = fbm(p.x / 31 + 7, p.y / 31, 4); float v = 1 + ((k - .48f) * 1.3f + (k2 - .48f) * .9f) * dn * (1 - f); a = mix(a * cl(v, .35f, 1.7f), a, rk); float bush = ss(.60f, .66f, fbm(p.x / 5 + 31, p.y / 5, 3)) * dn * (1 - f) * (1 - rk) * .75f; a = mix(a, C{.022f, .036f, .012f}, bush); }
-      if (f > .05f && dt > 0) { float id, hh = crown(p.x, p.y, &id); C leaf = mix(mix(C{.020f, .046f, .012f}, C{.055f, .085f, .020f}, id), C{.075f, .070f, .022f}, ss(.93f, .97f, id)); leaf = leaf * (.52f + .55f * fbm(p.x / 1.3, p.y / 1.3, 3)); a = mix(a, leaf, f * dt * .85f); amb = mixf(1, .25f + .85f * hh, f * dt); }
+      if (rk < .95f) { float dn = 1 - ss(2, 18, fp); { float lu = .3f * a.r + .6f * a.g + .1f * a.b; C soil = {lu * 1.22f, lu * 1.0f, lu * .55f}; a = mix(a, soil, .55f * dn); float gs = fbm(p.x / 1.7, p.y / 1.7, 3), tf = ss(.42f, .62f, fbm(p.x / 9 + 5, p.y / 9, 4)); a = a * (1 + (gs - .45f) * 1.1f * dn); a = mix(a, C{.050f, .062f, .018f} * (.6f + 1.1f * gs), tf * .55f * dn * (1 - f)); } float k = fbm(p.x / 7, p.y / 7, 5), k2 = fbm(p.x / 31 + 7, p.y / 31, 4); float v = 1 + ((k - .48f) * 1.3f + (k2 - .48f) * .9f) * dn * (1 - f); a = mix(a * cl(v, .35f, 1.7f), a, rk); float bush = ss(.60f, .66f, fbm(p.x / 5 + 31, p.y / 5, 3)) * dn * (1 - f) * (1 - rk) * .75f; a = mix(a, C{.022f, .036f, .012f}, bush); }
+      if (f > .05f && dt > 0) { float id = 0, hh = tree(p.x, p.y, f, &id), on = ss(.012f, .05f, hh); C leaf = mix(mix(C{.020f, .046f, .012f}, C{.055f, .085f, .020f}, id), C{.075f, .070f, .022f}, ss(.93f, .97f, id)); leaf = leaf * (.52f + .55f * fbm(p.x / 1.3, p.y / 1.3, 3)); a = mix(a, leaf, on * dt * .88f); amb = mixf(1, .25f + .85f * min(1.f, hh / max(.3f, ss(.24f, .72f, f))), on * dt); }
       if (fp < 60) { V q = p + N2 * (.8 + fp * .7); sun = shadow(q, SUN, fp); }
     }
     float nl = max(0., dot(N, SUN)); C light;
@@ -201,7 +216,7 @@ int main(int n, char** v) {
   #pragma omp parallel sections
   {
   #pragma omp section
-  { TG.init("g.rgb", 8192, 3); TCL.init("cloud.a", 4096, 1); crowns(); }
+  { TG.init("g.rgb", 8192, 3); TCL.init("cloud.a", 4096, 1); crowns(); bushes(); }
   #pragma omp section
   { T8.init("r8.rgb", 5120, 3); TTXT.init("text.a", 2048, 1); }
   #pragma omp section

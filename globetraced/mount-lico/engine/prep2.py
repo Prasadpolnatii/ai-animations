@@ -22,7 +22,7 @@ for i in range(9):
 q=cv2.GaussianBlur(q,(0,0),.9); z5[c0:c1,c0:c1]=q; z5.astype('f4').tofile('raw/d_near.f'); np.save('data/lico5.npy',q)
 # trees do not stand on the walls
 f5=cv2.resize(veg[640:1408,640:1408].astype('f4'),(1536,1536),interpolation=cv2.INTER_LINEAR); zz=cv2.GaussianBlur(z5[768:2304,768:2304],(0,0),1.5); sl=np.hypot(*np.gradient(zz,5.)); sl=cv2.dilate(sl.astype('f4'),np.ones((3,3)))
-f5*=1-np.clip((sl-.85)/.45,0,1); veg[640:1408,640:1408]=cv2.resize(f5,(768,768),interpolation=cv2.INTER_AREA); veg.astype('f4').tofile('raw/forest.f')
+rr=cv2.resize(sd.astype('f4'),(480,480),interpolation=cv2.INTER_AREA); far=np.ones((1536,1536),'f4'); far[528:1008,528:1008]=np.clip((-rr-215)/40,0,1); f5=np.maximum(f5,.11*far); f5*=1-np.clip((sl-.85)/.45,0,1); veg=np.maximum(veg,.11); veg[640:1408,640:1408]=cv2.resize(f5,(768,768),interpolation=cv2.INTER_AREA); veg.astype('f4').tofile('raw/forest.f')
 c=512; p=[z[512-int(r*np.sin(t)/15), 512+int(r*np.cos(t)/15)] for t in (0,np.pi/2,np.pi,3*np.pi/2,5*np.pi/4) for r in (0,200,400,500,600,700,900,1200)]; print(np.round(np.array(p).reshape(5,8)))
 im=Image.new('L',(2048,2048),0); dr=ImageDraw.Draw(im); ft=ImageFont.truetype(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'fonts/InterDisplay-Black.otf'),300)
 t='MOUNT LICO'; w=dr.textlength(t,font=ft); dr.text(((2048-w)/2,860),t,font=ft,fill=255); im.save('raw/text.png'); np.array(im).tofile('raw/text.a')
