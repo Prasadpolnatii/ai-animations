@@ -51,7 +51,8 @@ def draw(out, jobs):
         name, line, t0 = f"{key}-{seed}", ORDER["passages"][key], time.time()
         if (out / f"{name}.json").exists():
             continue
-        mel = narrate.draw(model, line, int(seed))
+        manner = ORDER["soft"][int(seed) // 1000 - 1] if int(seed) >= 1000 else (0.55, 0.35)       # 85: the narrator as always; 1085, 2085 ...: softly
+        mel = narrate.draw(model, line, int(seed), *manner)
         wave, rate = narrate.sound(model, mel)
         np.save(out / f"{name}.npy", mel.astype(np.float16))
         sf.write(out / f"{name}.wav", wave, rate)
@@ -64,7 +65,7 @@ def draw(out, jobs):
 def main():
     mode = sys.argv[1]
     if mode == "plan":
-        jobs = [f"{k}:{s}" for s in ORDER["seeds"] for k in ORDER["passages"]]
+        jobs = [f"{k}:{s}" for k, seeds in ORDER["cast"].items() for s in seeds] if ORDER.get("cast") else [f"{k}:{s}" for s in ORDER["seeds"] for k in ORDER["passages"]]       # "cast": only these
         n = min(int(sys.argv[2]), len(jobs))
         print(json.dumps([{"n": f"{i:02d}", "takes": " ".join(jobs[i::n])} for i in range(n)]))
     elif mode == "draw":

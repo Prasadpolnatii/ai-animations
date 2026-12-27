@@ -17,8 +17,8 @@ WORDS = {k: json.loads((HERE / "takes" / f"{k}-told.json").read_text()) for k in
 (HERE / "takes" / "words.json").write_text(json.dumps(WORDS) + "\n")
 BEATS = 136                                                    # the music has so many beats (34 bars), the film is exactly as long
 # when each of these moments happens on the stage: every camera, light and movement in lens/ is written for this clock
-STAGE = dict(lift=0, finger=5.4, name=8.2, eureka=10.4, map=13.0, fleet=19.0, ready=23.0, stones=26.0, hand=28.6, nose=31.0, tail=33.2, drop=36.2, rope=39.0, wait=45.0, count=48.0,
-             feast=54.0, order=59.5, circles=63.0, foot=69.5, dark=71.0, thorns=73.0, shapes=79.0, like=83.0, sand=86.0, end=91.0)
+STAGE = dict(lift=0, finger=5.4, name=8.2, eureka=10.4, map=13.0, fleet=19.0, ready=23.0, stones=26.0, hand=28.6, nose=31.0, tail=33.2, drop=36.2, rope=39.0, wait=46.0, count=49.0,
+             feast=54.8, order=61.3, circles=65.7, foot=72.4, dark=73.3, thorns=75.0, shapes=82.0, like=86.8, sand=89.6, end=94.0)
 
 
 def main():
