@@ -129,7 +129,7 @@ Times are targets; the real ones come from the voice. Marks are the names in `sr
 | # | About | Mark | Picture | Size | Camera | Transition out |
 | --- | --- | --- | --- | --- | --- | --- |
 | S1 | 0.0 | `open` | your own two hands open under the dome, the hill framed by arches | close, first person | almost still, 5 cm forward | the clap |
-| S2 | 0.6 | `clap` | **the camera is the sound**: arches, hill, walls, rocks, up to the pavilion | flight, very fast | 896 m in 2.61 s: 343 m a second, the true speed of sound | arrives at an ear |
+| S2 | 0.6 | `clap` | **the camera is the sound**: arches, hill, walls, rocks, up to the pavilion | flight, very fast | 894 m in 2.61 s: 342.5 m a second, the true speed of sound | arrives at an ear |
 | S3 | 3.2 | `guard` | a guard turns his head; a small diamond in his turban flashes | close | stops dead, then slowly in | into the diamond |
 | S4 | 6.2 | `jewel` | inside a diamond, out of it: the Deccan as a royal jewel | macro to total | rises 11 metres | the dots of the gold |
 | S5 | 11.0 | `camp` | the dots of the gold become an army at dawn, 100 guns | total from above, then low | falls out of the sky, lands behind a gun | into the barrel |
@@ -156,7 +156,7 @@ Times are targets; the real ones come from the voice. Marks are the names in `sr
 
 ### S2 The ride on the sound (0.60 to 3.21)
 
-- `rideCam`, tested and measured: 896 metres from the palms to the terrace in 2.61 seconds, 343 metres a second, exactly as sound does. If you change the way, change the time with it and measure again. It is a promise of the film.
+- `rideCam`, tested and measured: 894 metres from the palms to the terrace in 2.61 seconds, 342.5 metres a second, as sound does. The last 38 metres are a brake; the camera never passes the guard. If you change the way, change the time with it and measure again. It is a promise of the film.
 - What the wave passes must answer: curtains and pennants flap, dust jumps from the ground, birds (12 to 20) burst off the second wall at 1.75 s, a torch flame bends, a grazing goat lifts its head. At least five such answers. Without them it is only a drone flight.
 - Pass the open gate leaves with the iron spikes close to the lens (half a second is enough, it is needed later).
 - To improve in the given set: more houses and trees between gate and hill, steps cut into the granite, soldiers on the walls (instances of `human` far away, 40 of them), a grass colour that is not one flat brown.
@@ -459,7 +459,7 @@ Others: `One Dog Saved This Fort. One Traitor Sold It. One Man Stayed.` · `70 W
 ```
 Clap your hands under the gate of this fort, and somebody on top of the hill, almost a kilometre away, can hear it.
 
-Golconda, India, 1687. The world's most famous diamonds came from this kingdom. An emperor comes to take it with a hundred guns and about a hundred thousand men. A stray dog barks and saves the fort. Gunpowder blows up the wrong way. After eight months one officer opens one small door at night. And one man, without armour, on a horse without a saddle, rides against an army.
+Golconda, India, 1687. Some of the world's most famous diamonds came from its mines. An emperor comes to take it with a hundred guns and about a hundred thousand men. A stray dog barks and saves the fort. Gunpowder blows up the wrong way. After eight months one officer opens one small door at night. And one man, without armour, on a horse without a saddle, rides against an army.
 
 His name was Abdur Razzaq Lari.
 
@@ -520,7 +520,8 @@ They counted nearly 70 wounds. And he was alive.
 10. Remove temporary renders; the disk of the cloud computer is small.
 11. Do not stop a render for a small mistake. Let it finish and draw only the wrong pictures again (`"list"`).
 12. Do not tell the user that something is good because checks passed. Show it.
-13. A set drawn quickly (`LENS_DETAIL=0.5`) can look right and be wrong in full detail. While this file was written, a wall five centimetres thick closed the last arch; only a test with an empty cache and full detail showed it. Do that test for every set.
+13. **A still cannot show a spin.** Draw every set as a small film as well (`lens frames DIR 360 640 0 125` with `SET=...`) and look at it picture by picture. The first version of the flight in this file swung round the guard at the end, and no still showed it.
+14. A set drawn quickly (`LENS_DETAIL=0.5`) can look right and be wrong in full detail. While this file was written, a wall five centimetres thick closed the last arch; only a test with an empty cache and full detail showed it. Do that test for every set.
 
 ## 17. The first hour, step by step
 
@@ -597,18 +598,23 @@ struct Fort : Set {
 /** The camera is the sound. It starts at the palms and is at the top after 2.61 seconds, exactly as sound would be. */
 constexpr float CLAPS = .60f;
 inline Cam rideCam(float t) { const V3 c = Fort::clap(), eye = c + V3{0, .27f, .50f}, far{0, 13.5f, -120}; Cam k; if (t < CLAPS) { const float x = go(t, 0, CLAPS); const V3 a = eye + V3{0, .01f, .05f - .05f * x}; k.look(a, a + norm(far - a), 66); k.focus = mix(.62f, .50f, x); k.lens = .0035f; return k; }
-  t = CLAPS + (t - CLAPS) * 1.118f;          // 896 metres to the terrace in 2.61 seconds: 343 metres a second, the speed of sound
-  static const Track from{{{CLAPS, eye}, {CLAPS + .14f, {0, 2.3f, -16.8f}}, {CLAPS + .26f, {0, 3.2f, -34}}, {CLAPS + .60f, {9, 12, -150}}, {CLAPS + 1.05f, {25, 25, -300}}, {CLAPS + 1.60f, {-2, 60, -480}}, {CLAPS + 2.15f, {-26, 106, -676}}, {CLAPS + 2.60f, {-9, 133, -826}}, {CLAPS + 2.92f, {1.5f, 122.8f, -884.2f}}, {CLAPS + 3.6f, {1.25f, 119.85f, -887.7f}}}}, to{{{CLAPS, eye + norm(far - eye) * 60.f}, {CLAPS + .5f, {10, 40, -420}}, {CLAPS + 1.4f, {-8, 100, -800}}, {CLAPS + 2.2f, {0, 122, -896}}, {CLAPS + 2.9f, {0, 119.9f, -890.4f}}, {CLAPS + 3.6f, {0, 119.72f, -890.4f}}}}; const float x = go(t, CLAPS, CLAPS + .30f), y = go(t, CLAPS + 2.45f, CLAPS + 3.1f); k.look(from(t), to(t), mix(mix(66, 84, x), 34, y), 11 * sinf((t - CLAPS) * 2.4f) * x * (1 - y)); k.focus = len(to(t) - from(t)); k.lens = .012f * y; return k; }
-/** The viewer's own two hands, seen from his own eyes. gap: how far the palms are apart, in metres. */
-inline void clapping(Set& S, float t, V3 c) { Arm& A = arm("m"); A.prepare("m", 3); const float back_ = t > CLAPS ? .05f * go(t, CLAPS, CLAPS + .3f) : 0, gap = .175f * powf(1 - sat(t / CLAPS), 1.35f) + back_; Bends b; for (int f = 1; f < 5; f++) { b.j[f][0] = .06f + .02f * f; b.j[f][1] = .12f; b.j[f][2] = .06f; b.s[f] = (f - 2.2f) * -.045f; } b.j[0][0] = .02f; b.j[0][1] = .08f; b.s[0] = .22f;
-  const float tilt = 2.6f * gap; const V3 F = norm(V3{1.1f * gap, .84f, -.54f}), N0 = norm(V3{-cosf(tilt * .4f), 0, -sinf(tilt * .4f)}), N = norm(N0 - F * dot(N0, F)); Xf to, from; to.X = F; to.Y = cross(F, N); to.Z = -N; to.T = V3{.0255f + gap, .115f, -.02f}; from.X = A.F0; from.Y = A.A0; from.Z = -A.N0; from.T = mix(A.wr, A.mid, .85f); const Xf w = to * undo(from) * A.rest[Arm::WRIST]; const V3 E{.30f + .5f * gap, -.30f, .20f}, Sh{.24f, -.02f, .46f};
-  for (int k = 0; k < 2; k++) { const Xf W = k ? mirrored(w) : w; S.put(S.fresh(k ? "clap-left" : "clap-right", A.mesh(b, W, k ? mirrored(E) : E, k ? mirrored(Sh) : Sh, k, 3, .35f, M_HAND)), Tr(c) * W, 0, 200); } }
+  // 896 metres to the terrace in 2.61 seconds: 343 metres a second, the speed of sound. The last metres are a brake (what is left halves again and again): a spline would shoot past him and swing round.
+  static const V3 end{1.25f, 119.85f, -887.7f}, in = norm(V3{.10f, -.27f, -1}), P = end - in * 38.5f; static const float V = 372, T = 2.405f; const float u = t - CLAPS;
+  static const Track from{{{0, eye}, {.125f, {0, 2.3f, -16.8f}}, {.233f, {0, 3.2f, -34}}, {.537f, {9, 12, -150}}, {.939f, {25, 25, -300}}, {1.431f, {-2, 60, -480}}, {1.923f, {-26, 106, -676}}, {T, P}, {T + .3f, P + in * (V * .3f)}}}, to{{{0, eye + norm(far - eye) * 60.f}, {.45f, {10, 40, -420}}, {1.25f, {-8, 100, -800}}, {1.97f, {0, 121.5f, -893}}, {2.4f, {0, 119.9f, -890.4f}}, {3.2f, {0, 119.72f, -890.4f}}}};
+  const V3 at = u < T ? from(u) : end + (P - end) * expf(-(u - T) * V / 38.5f), look = to(min(u, 3.2f)); const float x = go(u, 0, .27f), y = go(u, 2.2f, 2.85f); k.look(at, look, mix(mix(66, 84, x), 34, y), 11 * sinf(u * 2.68f) * x * (1 - go(u, 1.9f, 2.6f))); k.focus = len(look - at); k.lens = .012f * y; return k; }
+/** The viewer's own two hands. They meet flat, palm on palm, the hands turned against each other and the elbows out, as in real applause (folded hands would look like a prayer). The skin touches one
+ *  picture before CLAPS and rests until the camera leaves. The distance is measured on the skin itself, so no finger ever goes through the other hand. */
+inline void clapping(Set& S, float t, V3 c) { Arm& A = arm("m"); A.prepare("m", 3); const float gap = .175f * powf(1 - sat(t / (CLAPS - .04f)), 1.35f), open = sat(gap / .09f); Bends b;
+  for (int f = 1; f < 5; f++) { b.j[f][0] = mix(-.10f, .07f + .02f * f, open); b.j[f][1] = mix(-.02f, .13f, open); b.j[f][2] = mix(-.03f, .07f, open); b.s[f] = (f - 2.2f) * mix(-.020f, -.050f, open); } b.j[0][0] = mix(-.10f, .02f, open); b.j[0][1] = mix(-.05f, .08f, open); b.j[0][2] = mix(0.f, .15f, open); b.s[0] = mix(-.42f, .20f, open);
+  for (int k = 0; k < 2; k++) { const float lean = k ? .18f : 1.08f; const V3 F = norm(V3{1.1f * gap, cosf(lean), -sinf(lean)}), N0 = norm(V3{-cosf(gap), 0, -sinf(gap)}), N = norm(N0 - F * dot(N0, F)); Xf to, from; to.X = F; to.Y = cross(F, N); to.Z = -N; to.T = V3{.031f + gap, .115f, -.02f}; from.X = A.F0; from.Y = A.A0; from.Z = -A.N0; from.T = mix(A.wr, A.mid, .85f);
+    const Xf w = to * undo(from) * A.rest[Arm::WRIST], W = k ? mirrored(w) : w; const V3 E{.40f + .4f * gap, k ? -.27f : -.22f, k ? .10f : .24f}, Sh{.24f, -.02f, .46f}; Mesh m = A.mesh(b, W, k ? mirrored(E) : E, k ? mirrored(Sh) : Sh, k, 3, .35f, M_HAND); float in = 1; for (const V3& v : m.p) in = min(in, (k ? -1.f : 1.f) * W.pt(v).x);
+    S.put(S.fresh(k ? "clap-left" : "clap-right", std::move(m)), Tr((k ? -1.f : 1.f) * (gap - in - .0008f), 0, 0) * Tr(c) * W, 0, 200); } }
 inline void Fort::show(float t, float shutter, Shot& s) { s.cam = rideCam(t); s.was = rideCam(max(0.f, t - shutter / 30)); const V3 e = s.cam.p; put(fresh("ground", ground(e)), Xf{}); put(model("gatehall", [this] { return hall(detail > .8f ? .055f : .09f); }), Xf{}); for (int k = 0; k < 2; k++) put(model("leaf" + std::to_string(k), [k] { return leaf(k ? 1 : -1); }), Tr(k ? -2.66f : 2.66f, 0, .4f) * Ry((k ? 1 : -1) * 1.25f) * Tr(k ? 1.34f : -1.34f, 0, 0)); put(model("pavilion", [this] { return pavilion(detail > .8f ? .05f : .08f); }), Tr(0, TOP, -900));
   put(model("wall-out", [] { vector<V3> p; for (int i = -14; i <= 14; i++) if (i) p.push_back({i * 30.f + (i > 0 ? -18.f : 18.f), hill(i * 30.f, -9 - .010f * i * i * 30) , -9 - fabsf((float)i) * i * (i > 0 ? 1.f : -1.f) * .9f}); vector<V3> l(p.begin(), p.begin() + 14), r(p.begin() + 14, p.end()); Mesh m = wall(l, 11, 2.2f, 58); m.join(wall(r, 11, 2.2f, 58)); return m; }), Xf{});
   put(model("wall-mid", [] { return wall(contour(38, -1.35f, 1.35f, 90), 8, 1.7f, 52); }), Xf{}); put(model("wall-top", [] { return wall(contour(84, -1.7f, 1.7f, 80), 7, 1.5f, 44); }), Xf{});
   for (int i = 0; i < 2600; i++) { const V3 q = hv(i, 5), r = hv(i, 9); const float a = q.x * TAU, d = 60 + 560 * sqrtf(q.y), x = d * sinf(a), z = HZ + d * cosf(a) * 1.15f; if (fabsf(x - road(z)) < 7 || z > -60 || hypotf(x, z + 900) < 34) continue; const float size = .7f + 7.5f * powf(q.z, 5); put(model("rock" + std::to_string(i % 5), [k = i % 5] { return rock(k); }), Tr(x, hill(x, z) + size * .25f, z) * Ry(r.x * 6) * Sc(size), 0, i); }
   for (int i = 0; i < 2200; i++) { const V3 q = hv(i, 25), r = hv(i, 29); const float a = q.x * TAU, d = 50 + 700 * sqrtf(q.y), x = d * sinf(a), z = HZ + d * cosf(a) * 1.2f; if (z > -36 || hypotf(x, z + 900) < 40 || fabsf(x - road(z)) < 5) continue; const float size = .5f + 2.1f * q.z * q.z; put(model("bush" + std::to_string(i % 4), [k = i % 4] { return ball(40, 26, [=](V3 d) { return (1 + .42f * fbm(d * 2.6f + v3(k * 5.f), 4)) * (d.y < 0 ? .8f : 1.f); }, M_LEAF); }), Tr(x, hill(x, z) + size * .45f, z) * Ry(r.x * 6) * Sc(size), 0, i); }
-  if (t < CLAPS + .12f) clapping(*this, t, clap()); if (t > CLAPS && t < CLAPS + .5f) for (int i = 0; i < 160; i++) { const V3 q = hv(i, 61), d = norm(q - v3(.5f)); const float u = (t - CLAPS); const V3 p = clap() + d * (.05f + 1.4f * u * q.x) + V3{0, .10f * u, -3.f * u * q.y}; s.sparks.push_back({p, p, V3{1, .92f, .78f} * .10f, .0016f}); }
+  if (t < CLAPS + .10f) clapping(*this, t, clap()); if (t > CLAPS && t < CLAPS + .5f) for (int i = 0; i < 160; i++) { const V3 q = hv(i, 61), d = norm(q - v3(.5f)); const float u = (t - CLAPS); const V3 p = clap() + d * (.05f + 1.4f * u * q.x) + V3{0, .10f * u, -3.f * u * q.y}; s.sparks.push_back({p, p, V3{1, .92f, .78f} * .10f, .0016f}); }
   { Folk f; f.id = 3; f.P = pose::command(0, {0, 1, 0}); f.P.rh = {-.30f, 1.15f, .28f}; f.P.settle(); f.m = mood::stern(); f.rh = 2; const Xf x = Tr(0, TOP + .02f, -890.4f) * Ry(.2f); human(*this, "sentry", f, x, x, 950, true, false); }
   w.suns.push_back({sun, V3{1, .86f, .64f} * 5.2f, .010f, 0}); w.panels.push_back({{0, 5.5f, 5}, {2.4f, 0, 0}, {0, 3.4f, 0}, V3{1, .90f, .74f} * 3.0f, 0, false}); s.haze.col = {.62f, .55f, .44f}; s.haze.thick = .00030f; s.haze.fall = .010f; s.g.exposure = 1.0f; s.g.contrast = 1.34f; s.g.vignette = .28f; s.g.bloom = .08f; }
 `````
