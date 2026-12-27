@@ -51,6 +51,7 @@ jobs:
             golden-thread
             on-the-wall
             circles
+            straight-line
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)
