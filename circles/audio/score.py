@@ -34,7 +34,7 @@ def main():
     m = dict(lift=0.0, finger=said("A1", 15) - .30, name=said("B1", 0) - .20, eureka=said("B1", 7) - .05, map=said("C1", 0) - .40, fleet=said("C2", 0) - .45, ready=said("C2", 5) - .30,
              stones=said("D1", 0) - .45, hand=said("D1", 4) - .15, nose=said("D2", 0) - .10, tail=said("D2", 7) - .15, drop=said("D2", 16) - .05, rope=said("E1", 0) - .30, wait=said("F1", 0) - .30,
              count=said("F2", 0) - .30, feast=said("G1", 0) - .35, order=said("H1", 0) - .30, circles=said("I1", 0) - .30, foot=gone("I1", -1) + .30, dark=gone("I1", -1) + 1.15,
-             thorns=said("J1", 0) - .35, shapes=said("J2", 0) - .25, like=said("K1", 0) - .30, sand=said("K1", 5) - .30, end=end)
+             thorns=said("J1", 0) - .35, shapes=said("J2", 0) - .25, like=said("K1", 0) - .45, sand=said("K1", 6) - .40, end=end)
     m = {k: round(m[k], 3) for k in STAGE}
     assert all(a < b for a, b in zip(list(m.values()), list(m.values())[1:])), m
     spoken = {k: [round(start[k] + w[1], 3) for w in WORDS[k]] for k in KEYS}

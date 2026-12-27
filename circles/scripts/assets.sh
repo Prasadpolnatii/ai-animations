@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Fetch and build the real geography the picture engine reads (outside Git) into assets/map: heights, coasts and rivers from the Nile to Persia.
-# The painted words, the cuneiform and the digits are kept in Git (assets/letters); to make them again: python3 assets/lettering.py public/fonts assets/letters
+# Fetch and build the real geography the picture engine reads (outside Git) into assets/map: heights, coasts and rivers from Rome to Carthage.
+# The letters that stand in the sand are kept in Git (assets/letters); to make them again: python3 assets/lettering.py public/fonts assets/letters
 # Needs python3 with numpy, scipy, pillow, opencv-python-headless and pyshp.
 set -euo pipefail
 cd "$(dirname "$0")/.."

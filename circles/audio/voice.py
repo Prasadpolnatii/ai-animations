@@ -22,12 +22,23 @@ HEARD = json.loads((TAKES / "words.json").read_text())
 TONE = "highpass=f=50,lowshelf=g=6:f=170:w=0.7,equalizer=f=3200:t=q:w=1:g=1.5"
 # "|" = new caption card, "*" = gold, "~" = written on the picture or in a title already: no caption
 CARDS = {
-    "A": "~Please ~like, ~share, ~and ~subscribe. | And the next time | somebody tells you... | ~the ~writing ~is ~on ~the ~wall. | Everybody says it. | But *what *did *it *say?",
-    "B": "~The ~last ~night ~of ~Babylon. | ~A ~thousand ~guests | drink from *golden *cups, | ~stolen ~from ~God's ~temple. | Then *a *hand appears, | and writes *four *words on the wall. | ~Nobody ~can ~read ~them. | The king is *shaking. | Read this, he says, | and you will be *third in my kingdom. | ~Third? | ~Why ~not ~second?",
-    "C": "~For ~two ~thousand ~years, | ~nobody ~found ~this ~king | ~outside ~the ~Bible. | Then his name came | ~out ~of ~the ~ground, | ~written ~in ~clay. | He was *only *the *son. | The real king, his father, | spent *ten *years in the desert. | So the father was *first. | The son was *second. | *Third was all he could give.",
-    "D": "And the writing? | Only *Daniel could read it. | ~Counted. | ~Counted. | ~Weighed. | ~Divided. | God had weighed him, | ~and ~he ~was ~too ~light. | ~That ~same ~night, | an *army walked in, *under *the *wall.",
-    "E": "~They ~found ~that ~room. | *White *plaster *walls, | ~just ~as ~the ~Bible ~says. | The wall *fell. | ~The ~words ~did ~not.",
+    "A1": "~This ~warship ~weighs ~a ~hundred ~tons. | ~An ~old ~man ~lifted ~it | out of the sea. | ~With ~a ~drawing ~in ~the ~sand.",
+    "B1": "~His ~name ~was ~Archimedes. | The man who shouted | ~Eureka.",
+    "C1": "~In ~two ~hundred ~and ~thirteen ~BC, | *Rome came for his city. | ~With ~sixty ~warships.",
+    "C2": "~They ~gave ~themselves ~five ~days. | ~He ~had ~been ~ready ~for ~years.",
+    "D1": "First came the *stones. | Then, over the wall, | ~came ~a ~hand ~of ~iron.",
+    "D2": "It took a ship by the *nose. | It stood it up on its *tail. | ~And ~it ~let ~go.",
+    "E1": "After that, the Romans were | ~afraid ~of ~everything. | ~One ~little ~rope | hung over the wall, | and an army *ran *away.",
+    "F1": "So Rome waited. | ~Eight ~months.",
+    "F2": "Then one Roman | stood at the wall, | ~and ~counted ~the ~stones. | Now he knew | *how *high it was.",
+    "G1": "They came on a *feast *night. | The city was *full *of *wine. | ~And ~the ~ladders ~fitted ~exactly.",
+    "H1": "The general gave *one *order. | ~Nobody ~hurts ~the ~old ~man.",
+    "I1": "A soldier found him | on the floor, *drawing. | He did not even look up. | He only said: | ~don't ~touch ~my ~circles.",
+    "J1": "~A ~hundred ~and ~thirty-seven ~years ~later, | a Roman found his *grave, | under *thorns. | ~His ~own ~city ~had ~forgotten ~him.",
+    "J2": "But his two shapes | were *still *there. | ~A ~ball, ~in ~a ~cylinder.",
+    "K1": "If this was *informative, | ~then ~subscribe. | Rome had *sixty *warships. | ~He ~had ~one ~finger, ~and ~some ~sand.",
 }
+SOFT = {"K1": 5}                                               # these first words are spoken softly: they stay quieter than the rest
 
 
 def load(name):
@@ -45,6 +56,8 @@ def main():
     for take, a, b, at in SCORE["voice"]:
         if take not in ready:                                                        # one level for the whole passage, a slow and shallow hand on it
             x = load(take); env = np.sqrt(sosfilt(butter(1, 4, "low", fs=SR, output="sos"), x**2).clip(1e-9)); x = x * np.minimum(1, (np.maximum(env, 0.02) / 0.07) ** (1 / 2.2 - 1)); ready[take] = x * 0.16 / np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))
+            if take in SOFT:
+                edge = int((HEARD[take][SOFT[take]][2] + 0.15) * SR); low = ready[take][:edge]; dark = sosfiltfilt(butter(1, 2600, "low", fs=SR, output="sos"), low); ready[take][:edge] = (0.45 * low + 0.55 * dark) * 0.80
         x = ready[take]; seg = x[int(a * SR) : int(b * SR) if b else None].copy(); r, f = int((0.012 if a else 0.004) * SR), int((0.05 if b else 0.02) * SR); seg[:r] *= np.linspace(0, 1, r); seg[-f:] *= np.linspace(1, 0, f); k = int(at * SR); m = min(len(seg), n - k); out[k : k + m] += seg[:m]
         words = [w for w in HEARD[take] if w[1] >= a - 0.12 and (not b or w[1] < b)]; first = HEARD[take].index(words[0]); i = 0
         for part in CARDS[take].split("|"):

@@ -1,0 +1,780 @@
+[
+ {
+  "from": 3.78,
+  "to": 4.835,
+  "words": [
+   {
+    "text": "out",
+    "gold": false,
+    "at": 3.78
+   },
+   {
+    "text": "of",
+    "gold": false,
+    "at": 3.94
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 4.06
+   },
+   {
+    "text": "sea.",
+    "gold": false,
+    "at": 4.14
+   }
+  ]
+ },
+ {
+  "from": 8.77,
+  "to": 9.87,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 8.77
+   },
+   {
+    "text": "man",
+    "gold": false,
+    "at": 8.89
+   },
+   {
+    "text": "who",
+    "gold": false,
+    "at": 9.09
+   },
+   {
+    "text": "shouted",
+    "gold": false,
+    "at": 9.29
+   }
+  ]
+ },
+ {
+  "from": 13.7,
+  "to": 15.15,
+  "words": [
+   {
+    "text": "Rome",
+    "gold": true,
+    "at": 13.7
+   },
+   {
+    "text": "came",
+    "gold": false,
+    "at": 13.92
+   },
+   {
+    "text": "for",
+    "gold": false,
+    "at": 14.16
+   },
+   {
+    "text": "his",
+    "gold": false,
+    "at": 14.34
+   },
+   {
+    "text": "city.",
+    "gold": false,
+    "at": 14.48
+   }
+  ]
+ },
+ {
+  "from": 22.14,
+  "to": 23.55,
+  "words": [
+   {
+    "text": "First",
+    "gold": false,
+    "at": 22.14
+   },
+   {
+    "text": "came",
+    "gold": false,
+    "at": 22.365
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 22.585
+   },
+   {
+    "text": "stones.",
+    "gold": true,
+    "at": 22.745
+   }
+  ]
+ },
+ {
+  "from": 23.865,
+  "to": 25.35,
+  "words": [
+   {
+    "text": "Then,",
+    "gold": false,
+    "at": 23.865
+   },
+   {
+    "text": "over",
+    "gold": false,
+    "at": 24.41
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 24.565
+   },
+   {
+    "text": "wall,",
+    "gold": false,
+    "at": 24.665
+   }
+  ]
+ },
+ {
+  "from": 27.205,
+  "to": 28.805,
+  "words": [
+   {
+    "text": "It",
+    "gold": false,
+    "at": 27.205
+   },
+   {
+    "text": "took",
+    "gold": false,
+    "at": 27.315
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 27.435
+   },
+   {
+    "text": "ship",
+    "gold": false,
+    "at": 27.595
+   },
+   {
+    "text": "by",
+    "gold": false,
+    "at": 27.86
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 27.955
+   },
+   {
+    "text": "nose.",
+    "gold": true,
+    "at": 28.095
+   }
+  ]
+ },
+ {
+  "from": 29.005,
+  "to": 30.85,
+  "words": [
+   {
+    "text": "It",
+    "gold": false,
+    "at": 29.005
+   },
+   {
+    "text": "stood",
+    "gold": false,
+    "at": 29.19
+   },
+   {
+    "text": "it",
+    "gold": false,
+    "at": 29.475
+   },
+   {
+    "text": "up",
+    "gold": false,
+    "at": 29.615
+   },
+   {
+    "text": "on",
+    "gold": false,
+    "at": 29.735
+   },
+   {
+    "text": "its",
+    "gold": false,
+    "at": 29.895
+   },
+   {
+    "text": "tail.",
+    "gold": true,
+    "at": 30.055
+   }
+  ]
+ },
+ {
+  "from": 33.94,
+  "to": 35.62,
+  "words": [
+   {
+    "text": "After",
+    "gold": false,
+    "at": 33.94
+   },
+   {
+    "text": "that,",
+    "gold": false,
+    "at": 34.22
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 34.72
+   },
+   {
+    "text": "Romans",
+    "gold": false,
+    "at": 34.8
+   },
+   {
+    "text": "were",
+    "gold": false,
+    "at": 35.04
+   }
+  ]
+ },
+ {
+  "from": 37.74,
+  "to": 38.46,
+  "words": [
+   {
+    "text": "hung",
+    "gold": false,
+    "at": 37.74
+   },
+   {
+    "text": "over",
+    "gold": false,
+    "at": 37.94
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 38.12
+   },
+   {
+    "text": "wall,",
+    "gold": false,
+    "at": 38.26
+   }
+  ]
+ },
+ {
+  "from": 38.5,
+  "to": 40.08,
+  "words": [
+   {
+    "text": "and",
+    "gold": false,
+    "at": 38.5
+   },
+   {
+    "text": "an",
+    "gold": false,
+    "at": 38.705
+   },
+   {
+    "text": "army",
+    "gold": false,
+    "at": 38.88
+   },
+   {
+    "text": "ran",
+    "gold": true,
+    "at": 39.14
+   },
+   {
+    "text": "away.",
+    "gold": true,
+    "at": 39.34
+   }
+  ]
+ },
+ {
+  "from": 40.945,
+  "to": 42.19,
+  "words": [
+   {
+    "text": "So",
+    "gold": false,
+    "at": 40.945
+   },
+   {
+    "text": "Rome",
+    "gold": false,
+    "at": 41.18
+   },
+   {
+    "text": "waited.",
+    "gold": false,
+    "at": 41.48
+   }
+  ]
+ },
+ {
+  "from": 43.905,
+  "to": 44.91,
+  "words": [
+   {
+    "text": "Then",
+    "gold": false,
+    "at": 43.905
+   },
+   {
+    "text": "one",
+    "gold": false,
+    "at": 44.515
+   },
+   {
+    "text": "Roman",
+    "gold": false,
+    "at": 44.67
+   }
+  ]
+ },
+ {
+  "from": 44.95,
+  "to": 45.91,
+  "words": [
+   {
+    "text": "stood",
+    "gold": false,
+    "at": 44.95
+   },
+   {
+    "text": "at",
+    "gold": false,
+    "at": 45.17
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 45.29
+   },
+   {
+    "text": "wall,",
+    "gold": false,
+    "at": 45.39
+   }
+  ]
+ },
+ {
+  "from": 47.365,
+  "to": 47.81,
+  "words": [
+   {
+    "text": "Now",
+    "gold": false,
+    "at": 47.365
+   },
+   {
+    "text": "he",
+    "gold": false,
+    "at": 47.55
+   },
+   {
+    "text": "knew",
+    "gold": false,
+    "at": 47.71
+   }
+  ]
+ },
+ {
+  "from": 47.85,
+  "to": 49.115,
+  "words": [
+   {
+    "text": "how",
+    "gold": true,
+    "at": 47.85
+   },
+   {
+    "text": "high",
+    "gold": true,
+    "at": 48.05
+   },
+   {
+    "text": "it",
+    "gold": false,
+    "at": 48.25
+   },
+   {
+    "text": "was.",
+    "gold": false,
+    "at": 48.37
+   }
+  ]
+ },
+ {
+  "from": 49.8,
+  "to": 51.5,
+  "words": [
+   {
+    "text": "They",
+    "gold": false,
+    "at": 49.8
+   },
+   {
+    "text": "came",
+    "gold": false,
+    "at": 49.955
+   },
+   {
+    "text": "on",
+    "gold": false,
+    "at": 50.175
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 50.435
+   },
+   {
+    "text": "feast",
+    "gold": true,
+    "at": 50.555
+   },
+   {
+    "text": "night.",
+    "gold": true,
+    "at": 50.755
+   }
+  ]
+ },
+ {
+  "from": 51.715,
+  "to": 53.36,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 51.715
+   },
+   {
+    "text": "city",
+    "gold": false,
+    "at": 51.815
+   },
+   {
+    "text": "was",
+    "gold": false,
+    "at": 52.035
+   },
+   {
+    "text": "full",
+    "gold": true,
+    "at": 52.235
+   },
+   {
+    "text": "of",
+    "gold": true,
+    "at": 52.455
+   },
+   {
+    "text": "wine.",
+    "gold": true,
+    "at": 52.615
+   }
+  ]
+ },
+ {
+  "from": 56.29,
+  "to": 58.0,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 56.29
+   },
+   {
+    "text": "general",
+    "gold": false,
+    "at": 56.39
+   },
+   {
+    "text": "gave",
+    "gold": false,
+    "at": 56.71
+   },
+   {
+    "text": "one",
+    "gold": true,
+    "at": 56.97
+   },
+   {
+    "text": "order.",
+    "gold": true,
+    "at": 57.25
+   }
+  ]
+ },
+ {
+  "from": 60.67,
+  "to": 61.385,
+  "words": [
+   {
+    "text": "A",
+    "gold": false,
+    "at": 60.67
+   },
+   {
+    "text": "soldier",
+    "gold": false,
+    "at": 60.785
+   },
+   {
+    "text": "found",
+    "gold": false,
+    "at": 61.005
+   },
+   {
+    "text": "him",
+    "gold": false,
+    "at": 61.265
+   }
+  ]
+ },
+ {
+  "from": 61.425,
+  "to": 62.89,
+  "words": [
+   {
+    "text": "on",
+    "gold": false,
+    "at": 61.425
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 61.525
+   },
+   {
+    "text": "floor,",
+    "gold": false,
+    "at": 61.645
+   },
+   {
+    "text": "drawing.",
+    "gold": true,
+    "at": 61.865
+   }
+  ]
+ },
+ {
+  "from": 63.195,
+  "to": 64.445,
+  "words": [
+   {
+    "text": "He",
+    "gold": false,
+    "at": 63.195
+   },
+   {
+    "text": "did",
+    "gold": false,
+    "at": 63.265
+   },
+   {
+    "text": "not",
+    "gold": false,
+    "at": 63.365
+   },
+   {
+    "text": "even",
+    "gold": false,
+    "at": 63.505
+   },
+   {
+    "text": "look",
+    "gold": false,
+    "at": 63.665
+   },
+   {
+    "text": "up.",
+    "gold": false,
+    "at": 63.825
+   }
+  ]
+ },
+ {
+  "from": 64.745,
+  "to": 65.685,
+  "words": [
+   {
+    "text": "He",
+    "gold": false,
+    "at": 64.745
+   },
+   {
+    "text": "only",
+    "gold": false,
+    "at": 64.825
+   },
+   {
+    "text": "said:",
+    "gold": false,
+    "at": 64.985
+   }
+  ]
+ },
+ {
+  "from": 71.705,
+  "to": 73.045,
+  "words": [
+   {
+    "text": "a",
+    "gold": false,
+    "at": 71.705
+   },
+   {
+    "text": "Roman",
+    "gold": false,
+    "at": 71.8
+   },
+   {
+    "text": "found",
+    "gold": false,
+    "at": 72.0
+   },
+   {
+    "text": "his",
+    "gold": false,
+    "at": 72.32
+   },
+   {
+    "text": "grave,",
+    "gold": true,
+    "at": 72.52
+   }
+  ]
+ },
+ {
+  "from": 73.085,
+  "to": 74.11,
+  "words": [
+   {
+    "text": "under",
+    "gold": false,
+    "at": 73.085
+   },
+   {
+    "text": "thorns.",
+    "gold": true,
+    "at": 73.26
+   }
+  ]
+ },
+ {
+  "from": 76.82,
+  "to": 77.515,
+  "words": [
+   {
+    "text": "But",
+    "gold": false,
+    "at": 76.82
+   },
+   {
+    "text": "his",
+    "gold": false,
+    "at": 76.955
+   },
+   {
+    "text": "two",
+    "gold": false,
+    "at": 77.095
+   },
+   {
+    "text": "shapes",
+    "gold": false,
+    "at": 77.315
+   }
+  ]
+ },
+ {
+  "from": 77.555,
+  "to": 78.65,
+  "words": [
+   {
+    "text": "were",
+    "gold": false,
+    "at": 77.555
+   },
+   {
+    "text": "still",
+    "gold": true,
+    "at": 77.775
+   },
+   {
+    "text": "there.",
+    "gold": true,
+    "at": 77.975
+   }
+  ]
+ },
+ {
+  "from": 81.6,
+  "to": 83.18,
+  "words": [
+   {
+    "text": "If",
+    "gold": false,
+    "at": 81.6
+   },
+   {
+    "text": "this",
+    "gold": false,
+    "at": 81.725
+   },
+   {
+    "text": "was",
+    "gold": false,
+    "at": 81.945
+   },
+   {
+    "text": "informative,",
+    "gold": true,
+    "at": 82.145
+   }
+  ]
+ },
+ {
+  "from": 84.48,
+  "to": 86.205,
+  "words": [
+   {
+    "text": "Rome",
+    "gold": false,
+    "at": 84.48
+   },
+   {
+    "text": "had",
+    "gold": false,
+    "at": 84.665
+   },
+   {
+    "text": "sixty",
+    "gold": true,
+    "at": 84.865
+   },
+   {
+    "text": "warships.",
+    "gold": true,
+    "at": 85.205
+   }
+  ]
+ }
+]

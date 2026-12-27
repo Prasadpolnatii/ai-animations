@@ -28,6 +28,9 @@ namespace ship {
   /** One oar, nine metres; its handle is at the origin, its blade at -y. */
   inline Mesh oar() { Mesh m = sheet(40, 10, [](float u, float v) { const float a = v * TAU, y = .9f - 9.4f * u, r = mix(.050f, .036f, u) * (u < .02f || u > .985f ? .3f : 1.f); return V3{r * cosf(a), y, r * sinf(a)}; }, [](V3, V3) { return M_WOOD; }); boxInto(m, Tr(0, -8.55f, 0), {.105f, .62f, .014f}, M_WOOD); return m; }
   inline Mesh shield() { Mesh m = sheet(30, 44, [](float u, float v) { const float a = u * TAU, r = v; const V3 q{.33f * r * cosf(a), .56f * r * sinf(a), 0}; return V3{q.x, q.y, .10f * (1 - q.x * q.x / .11f) * (1 - .4f * r) + (r < .16f ? .05f * sqrtf(1 - powf(r / .16f, 2)) : 0.f)}; }, [](V3 p, V3) { const float r = hypotf(p.x / .33f, p.y / .56f); return r < .16f ? M_BRONZE : r > .955f ? M_BRONZE : fabsf(p.x) < .022f ? M_WOOD : M_CLOTH2; }); for (V3& n : m.n) if (n.z < 0) n = -n; return m; }
+  /** What the shield is made of at this point, so that rim, boss and bar have clean edges. */
+  inline uint8_t shieldPart(V3 p) { const float r = hypotf(p.x / .33f, p.y / .56f); return r < .165f || r > .952f ? M_BRONZE : fabsf(p.x) < .030f * (1 - .35f * r) ? M_WOOD : M_CLOTH2; }
+  inline Model& shieldOf(Set& S) { Model& m = S.model("shield", shield); if (!m.part) m.part = shieldPart; return m; }
 
   /** A square sail full of wind, for the voyage only; it hangs from a yard on a mast. */
   inline Mesh rig() { Mesh m; m.join(sheet(24, 12, [](float u, float v) { const float a = v * TAU, r = mix(.24f, .13f, u); return V3{r * cosf(a), 2.3f + 15.5f * u, r * sinf(a)}; }, [](V3, V3) { return M_WOOD; }), Xf{}); m.join(sheet(24, 10, [](float u, float v) { const float a = v * TAU, r = .15f; return V3{-8.2f + 16.4f * u, 16.4f + r * cosf(a), -.35f + r * sinf(a)}; }, [](V3, V3) { return M_WOOD; }), Xf{}); m.join(sheet(50, 40, [](float u, float v) { const float x = 2 * u - 1; return V3{x * mix(7.9f, 7.2f, v), 16.3f - 10.8f * v, -.45f - 3.1f * sinf(PI * powf(v, .8f)) * (1 - x * x * .75f) - .18f * fabsf(sinf(u * PI * 6))}; }, [](V3, V3) { return M_SAIL; }), Xf{}); return m; }
@@ -54,7 +57,7 @@ namespace ship {
 
   /** Puts a whole ship into the set. beat: the stroke of the oars; limp: 1 the oars hang down; men: how many stand on deck. */
   inline void put(Set& S, const Xf& x, const Xf& was, float beat, float wasBeat, float limp, float seed, bool near) { const V3 down = norm(V3{dot(V3{0, -1, 0}, x.X), dot(V3{0, -1, 0}, x.Y), dot(V3{0, -1, 0}, x.Z)}); S.move(near ? S.model("hull", [] { return hull(); }) : S.model("hull-far", [] { return hull(120, 24); }), was, x); S.move(S.model("upper", upper), was, x); S.move(S.model("ram", ram), was, x); Model& o = S.model("oar", oar); for (auto& q : ports()) { if (!near && ((q.i + q.row) & 1)) continue; S.move(o, was * oarAt(q, wasBeat, limp, down, seed), x * oarAt(q, beat, limp, down, seed)); }
-    for (int side = -1; side <= 1; side += 2) for (int i = 0; i < 30; i++) { const float s = .14f + .74f * i / 29.f; const V3 p{side * (half(s) + .02f), edge(s) + .30f, BOW + L * s}; S.move(S.model("shield", shield), was * Tr(p) * Ry(side * PI / 2), x * Tr(p) * Ry(side * PI / 2), 31, i + (side > 0 ? 40 : 0) + (int)(seed * 7)); } }
+    for (int side = -1; side <= 1; side += 2) for (int i = 0; i < 30; i++) { const float s = .14f + .74f * i / 29.f; const V3 p{side * (half(s) + .02f), edge(s) + .30f, BOW + L * s}; S.move(shieldOf(S), was * Tr(p) * Ry(side * PI / 2), x * Tr(p) * Ry(side * PI / 2), 31, i + (side > 0 ? 40 : 0) + (int)(seed * 7)); } }
 }
 
 /** Only for looking: the ship on dry land, turning. */

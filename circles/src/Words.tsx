@@ -1,8 +1,7 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill } from "remotion";
 import captions from "./captions.json";
-import { inter, montserrat, oswald } from "./fonts";
-import labels from "./labels.json";
+import { inter, montserrat } from "./fonts";
 import score from "./score.json";
 import { clamp, during, easeOut, lerp, M, ramp, useTime } from "./time";
 import widths from "./widths.json";
@@ -13,30 +12,34 @@ const SHADOW = "0 4px 20px rgba(0,0,0,.85), 0 2px 5px rgba(0,0,0,.75), 0 0 54px 
 
 /** One row of a title. `at`: when it is written (default: with the hook). */
 type Row = { text: string; gold?: boolean; size?: number; at?: number };
-const { B, C, D, E } = score.said;
+const { A1, B1, C1, C2, D1, D2, E1, F1, F2, G1, H1, I1, J1, J2, K1 } = score.said;
 type HookSpec = { from: number; to: number; top?: number; rows: Row[]; sub?: string; subAt?: number };
 
-/** A new reason to keep watching, at least every five seconds. Never two at once. The first and the last ones are painted on the wall itself (lens/street.h).
- *  B[4] is the moment at which the narrator says word 4 of passage B: every title belongs to a word, so it moves with him. */
+/** A new reason to keep watching, at least every five seconds. Never two at once.
+ *  A1[4] is the moment at which the narrator says word 4 of passage A1: every title belongs to a word, so it moves with him. */
 export const HOOKS: HookSpec[] = [
-  { from: B[0] - 0.04, to: B[5] - 0.2, top: 1170, rows: [{ text: "THE LAST NIGHT OF", size: 98 }, { text: "BABYLON", gold: true, size: 214, at: B[4] - 0.08 }], sub: "12 October 539 BC", subAt: B[4] + 0.2 },
-  { from: B[5] - 0.16, to: B[8] - 0.02, top: 170, rows: [{ text: "1,000", gold: true, size: 260 }, { text: "GUESTS", size: 170, at: B[7] - 0.12 }], sub: "Daniel 5:1", subAt: B[7] - 0.04 },
-  { from: B[12] - 0.04, to: B[16] - 0.07, top: 170, rows: [{ text: "STOLEN FROM", size: 134 }, { text: "GOD\u2019S TEMPLE", gold: true, size: 136, at: B[14] - 0.06 }], sub: "Daniel 5:3", subAt: B[14] + 0.24 },
-  { from: B[27] - 0.08, to: B[31] - 0.04, top: 1230, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "CAN READ THEM", size: 118, at: B[28] - 0.02 }], sub: "Daniel 5:8", subAt: B[29] - 0.06 },
-  { from: B[47] - 0.06, to: B[48] - 0.08, top: 190, rows: [{ text: "THIRD?", gold: true, size: 268 }] },
-  { from: B[48] - 0.04, to: M.dig + 0.18, top: 1240, rows: [{ text: "WHY NOT", size: 176 }, { text: "SECOND?", gold: true, size: 214, at: B[50] - 0.06 }] },
-  { from: C[0] + 0.03, to: C[4] - 0.09, top: 190, rows: [{ text: "2,000", gold: true, size: 270 }, { text: "YEARS", size: 210, at: C[3] - 0.08 }] },
-  { from: C[4] - 0.05, to: C[10] + 0.9, top: 190, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "FOUND THIS KING", size: 112, at: C[5] - 0.01 }], sub: "outside the Bible", subAt: C[8] - 0.01 },
-  { from: C[16] - 0.03, to: C[22] - 0.07, top: 190, rows: [{ text: "BELSHAZZAR", gold: true, size: 146 }], sub: "his name in clay \u00b7 found at Ur, 1854", subAt: C[19] - 0.02 },
-  { from: D[8] - 0.06, to: D[9] - 0.08, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: D[8] + 0.08 },
-  { from: D[9] - 0.06, to: D[10] - 0.08, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: D[9] + 0.08 },
-  { from: D[10] - 0.06, to: D[11] - 0.08, top: 1352, rows: [{ text: "WEIGHED", gold: true, size: 196 }], sub: "tekel", subAt: D[10] + 0.08 },
-  { from: D[11] - 0.06, to: D[12] - 0.06, top: 1352, rows: [{ text: "DIVIDED", gold: true, size: 206 }], sub: "upharsin \u00b7 Daniel 5:25", subAt: D[11] + 0.1 },
-  { from: D[16] - 0.02, to: D[21] - 0.08, top: 1352, rows: [{ text: "TOO LIGHT", gold: true, size: 180, at: D[19] - 0.04 }], sub: "Daniel 5:27", subAt: D[20] + 0.11 },
-  { from: D[21] - 0.04, to: D[25] + 0.04, top: 1290, rows: [{ text: "THAT SAME", size: 150 }, { text: "NIGHT", gold: true, size: 230, at: D[23] - 0.06 }] },
-  { from: E[0] - 0.04, to: E[4] - 0.04, top: 190, rows: [{ text: "THEY FOUND", size: 146 }, { text: "THAT ROOM", gold: true, size: 156, at: E[2] - 0.06 }], sub: "17 \u00d7 52 metres, in Babylon", subAt: E[3] - 0.08 },
-  { from: E[7] - 0.05, to: E[12] - 0.04, top: 1230, rows: [{ text: "JUST AS THE", size: 134 }, { text: "BIBLE SAYS", gold: true, size: 158, at: E[10] - 0.05 }], sub: "Daniel 5:5", subAt: E[11] + 0.09 },
-  { from: E[15] - 0.04, to: M.like - 0.33, top: 84, rows: [{ text: "THE WORDS", size: 128 }, { text: "DID NOT", gold: true, size: 176, at: E[17] - 0.02 }] },
+  { from: 0.1, to: A1[6] - 0.06, top: 1240, rows: [{ text: "THIS SHIP WEIGHS", size: 100 }, { text: "100 TONS", gold: true, size: 204, at: A1[4] - 0.1 }] },
+  { from: A1[6] - 0.02, to: A1[11] - 0.05, top: 1240, rows: [{ text: "ONE OLD MAN", gold: true, size: 146 }, { text: "LIFTED IT", size: 176, at: A1[9] - 0.05 }] },
+  { from: A1[15] - 0.04, to: B1[0] - 0.12, top: 1320, rows: [{ text: "WITH A DRAWING", size: 116 }, { text: "IN THE SAND", gold: true, size: 156, at: A1[18] - 0.05 }] },
+  { from: B1[3] - 0.06, to: B1[4] - 0.08, top: 1390, rows: [{ text: "ARCHIMEDES", gold: true, size: 142 }], sub: "Syracuse, Sicily \u00b7 287 to 212 BC", subAt: B1[3] + 0.22 },
+  { from: B1[8] - 0.05, to: M.map - 0.12, top: 190, rows: [{ text: "EUREKA!", gold: true, size: 224 }], sub: "a gold crown \u00b7 a bowl of water", subAt: B1[8] + 0.42 },
+  { from: C1[0] - 0.05, to: C1[6] - 0.12, top: 170, rows: [{ text: "213 BC", gold: true, size: 250 }] },
+  { from: C1[12] - 0.05, to: C2[0] - 0.22, top: 170, rows: [{ text: "60", gold: true, size: 300 }, { text: "WARSHIPS", size: 168, at: C1[13] - 0.06 }], sub: "Polybius, Histories 8", subAt: C1[13] + 0.3 },
+  { from: C2[3] - 0.05, to: C2[5] - 0.12, top: 170, rows: [{ text: "5 DAYS", gold: true, size: 250 }], sub: "that was the Roman plan", subAt: C2[4] + 0.25 },
+  { from: C2[8] - 0.05, to: D1[0] - 0.14, top: 170, rows: [{ text: "READY", size: 220 }, { text: "FOR YEARS", gold: true, size: 172, at: C2[9] - 0.03 }] },
+  { from: D1[9] - 0.05, to: D2[0] - 0.08, top: 1410, rows: [{ text: "A HAND", size: 178 }, { text: "OF IRON", gold: true, size: 200, at: D1[11] - 0.04 }] },
+  { from: D2[14] - 0.05, to: M.rope - 0.5, top: 170, rows: [{ text: "IT LET GO", gold: true, size: 178 }] },
+  { from: E1[5] - 0.05, to: E1[8] - 0.1, top: 170, rows: [{ text: "AFRAID OF", size: 156 }, { text: "EVERYTHING", gold: true, size: 146, at: E1[7] - 0.05 }] },
+  { from: E1[8] - 0.05, to: E1[11] - 0.05, top: 1420, rows: [{ text: "ONE LITTLE ROPE", gold: true, size: 112 }], sub: "Plutarch, Marcellus 17", subAt: E1[10] - 0.05 },
+  { from: F1[3] - 0.05, to: M.count - 0.06, top: 170, rows: [{ text: "8 MONTHS", gold: true, size: 196 }] },
+  { from: F2[8] - 0.05, to: F2[11] - 0.1, top: 170, rows: [{ text: "HE COUNTED", size: 140 }, { text: "THE STONES", gold: true, size: 146, at: F2[10] - 0.08 }], sub: "Livy 25.23", subAt: F2[10] + 0.25 },
+  { from: G1[14] - 0.05, to: M.order - 0.1, top: 170, rows: [{ text: "THE LADDERS", size: 130 }, { text: "FITTED EXACTLY", gold: true, size: 116, at: G1[15] - 0.04 }] },
+  { from: H1[5] - 0.05, to: M.circles - 0.16, top: 1330, rows: [{ text: "NOBODY HURTS", size: 124 }, { text: "THE OLD MAN", gold: true, size: 138, at: H1[7] - 0.04 }] },
+  { from: I1[17] - 0.05, to: M.foot + 0.1, top: 1330, rows: [{ text: "DON\u2019T TOUCH", size: 146 }, { text: "MY CIRCLES", gold: true, size: 156, at: I1[19] - 0.05 }] },
+  { from: J1[0] - 0.06, to: J1[6] - 0.1, top: 170, rows: [{ text: "137 YEARS", gold: true, size: 180 }, { text: "LATER", size: 190, at: J1[5] - 0.08 }] },
+  { from: J1[13] - 0.05, to: J2[0] - 0.14, top: 170, rows: [{ text: "HIS CITY", size: 170 }, { text: "FORGOT HIM", gold: true, size: 142, at: J1[17] - 0.05 }], sub: "found by Cicero, 75 BC", subAt: J1[18] + 0.2 },
+  { from: J2[7] - 0.05, to: K1[0] - 0.24, top: 150, rows: [{ text: "A BALL", size: 170 }, { text: "IN A CYLINDER", gold: true, size: 122, at: J2[9] - 0.04 }], sub: "it fills exactly two thirds of it", subAt: J2[11] + 0.3 },
+  { from: K1[10] - 0.05, to: M.end - 0.42, top: 1400, rows: [{ text: "ONE FINGER", gold: true, size: 156 }, { text: "AND SOME SAND", size: 116, at: K1[14] - 0.05 }] },
 ];
 
 const wide = (c: string) => ((widths as Record<string, number>)[c] ?? 0.7) - 0.012;
@@ -55,13 +58,17 @@ const Line: React.FC<{ row: Row; t: number; hook: HookSpec }> = ({ row, t, hook 
   );
 };
 
-/** The line a finger draws under a title. */
-const Stroke: React.FC<{ width: number; drawn: number; gone: number }> = ({ width, drawn, gone }) => (
-  <svg width={width} height={26} viewBox={`0 0 ${width} 26`} style={{ marginTop: 2, overflow: "visible", opacity: 1 - gone, filter: "drop-shadow(0 3px 5px rgba(0,0,0,.6))" }}>
-    <path d={`M 4 14 C ${width * 0.25} 5, ${width * 0.42} 19, ${width * 0.62} 11 S ${width * 0.9} 9, ${width - 4} 15`} fill="none" stroke="#7c4f06" strokeWidth={11} strokeLinecap="round" pathLength={1} strokeDasharray={`${drawn} 2`} opacity={0.7} />
-    <path d={`M 4 12 C ${width * 0.25} 3, ${width * 0.42} 17, ${width * 0.62} 9 S ${width * 0.9} 7, ${width - 4} 13`} fill="none" stroke="#f7c948" strokeWidth={8} strokeLinecap="round" pathLength={1} strokeDasharray={`${drawn} 2`} />
-  </svg>
-);
+/** The line under a title: a furrow, drawn by a finger in the sand. */
+const Stroke: React.FC<{ width: number; drawn: number; gone: number }> = ({ width, drawn, gone }) => {
+  const way = (y: number) => `M 6 ${15 + y} C ${width * 0.25} ${6 + y}, ${width * 0.42} ${20 + y}, ${width * 0.62} ${12 + y} S ${width * 0.9} ${10 + y}, ${width - 6} ${16 + y}`, line = { fill: "none", strokeLinecap: "round" as const, pathLength: 1, strokeDasharray: `${drawn} 2` };
+  return (
+    <svg width={width} height={30} viewBox={`0 0 ${width} 30`} style={{ marginTop: 4, overflow: "visible", opacity: 1 - gone, filter: "drop-shadow(0 3px 6px rgba(0,0,0,.55))" }}>
+      <path d={way(0)} {...line} stroke="#f3dcab" strokeWidth={17} />
+      <path d={way(0.6)} {...line} stroke="#b98c4c" strokeWidth={9.5} />
+      <path d={way(-1.8)} {...line} stroke="#6d4a20" strokeWidth={4.5} opacity={0.85} />
+    </svg>
+  );
+};
 
 const Hook: React.FC = () => {
   const t = useTime(), h = HOOKS.find((x) => t >= x.from && t < x.to);
@@ -76,32 +83,6 @@ const Hook: React.FC = () => {
   );
 };
 
-/** Names on the map: they hang on their places while the camera moves (labels.json is written by `lens sound`). */
-type Spots = Record<string, { from: number; at: number[][] }>;
-const NAMES: { key: string; text: string; size: number; dy: number }[] = [
-  { key: "babylon", text: "BABYLON", size: 60, dy: 96 },
-  { key: "tayma", text: "TAYMA", size: 60, dy: 100 },
-  { key: "babylon2", text: "BABYLON", size: 54, dy: 84 },
-];
-const MapNames: React.FC = () => {
-  const frame = useCurrentFrame(), t = useTime();
-  return (
-    <AbsoluteFill>
-      {NAMES.map((n) => {
-        const s = (labels as Spots)[n.key], p = s?.at[Math.round(frame) - s.from], from = s.from / 30 + 0.07, o = during(t, from, (s.from + s.at.length) / 30 - 0.08, 0.22, 0.14);
-        if (!p || o <= 0) return null;
-        const x = p[0] * 1080, y = p[1] * 1920, up = -n.dy * easeOut(t, from, from + 0.35), left = clamp(x, 210, 870);
-        return (
-          <React.Fragment key={n.key}>
-            <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, opacity: o }}><line x1={x} y1={y} x2={x} y2={y - up - 30 * Math.sign(n.dy)} stroke="#fff6de" strokeWidth={4} /></svg>
-            <div style={{ position: "absolute", left, top: y - up, translate: "-50% -50%", opacity: o, fontFamily: montserrat, fontWeight: 850, fontSize: n.size, letterSpacing: n.size * lerp(0.4, 0.1, easeOut(t, from, from + 0.6)), color: "#fffaf0", textShadow: "0 2px 8px rgba(20,12,0,.95), 0 0 22px rgba(20,12,0,.9), 0 0 40px rgba(20,12,0,.7)", whiteSpace: "nowrap" }}>{n.text}</div>
-          </React.Fragment>
-        );
-      })}
-    </AbsoluteFill>
-  );
-};
-
 /** A caption leaves before a title arrives, and waits until one has gone: never two texts at once. */
 const CARDS = captions
   .map((c) => {
@@ -109,8 +90,8 @@ const CARDS = captions
     return { from, to: Math.min(c.to, ...HOOKS.filter((h) => h.from > c.from).map((h) => h.from - 0.04)), words: c.words.map((w) => ({ ...w, at: Math.max(w.at, from) })) };
   });
 
-/** Where the captions stand. On the map they move up into the desert between the two lions, in the ruin into the sky, at the end below the painted words: they never cover what they speak of. */
-const captionTop = (t: number) => (t > M.father - 0.2 && t < M.third - 0.1 ? 760 : t > M.fall - 0.8 && t < M.like ? 110 : t > M.like ? 1376 : 1318);
+/** Where the captions stand: low, but never on what they speak of. */
+const captionTop = (t: number) => (t > M.eureka - 0.6 && t < M.map ? 1340 : t > M.like && t < M.sand ? 1300 : t > M.map && t < M.fleet ? 120 : 1330);
 
 /** The narration, a card at a time and a word at a time. Times come from audio/voice.py. */
 const Captions: React.FC = () => {
@@ -134,7 +115,7 @@ const Captions: React.FC = () => {
 };
 
 /** Bright scenes: a dark band behind the caption would be seen there. */
-const BRIGHT = [[M.dig, M.son], [M.son, M.daniel], [M.ruin, M.like]];
+const BRIGHT = [[M.finger, M.name], [M.map, M.fleet], [M.wait, M.count], [M.like, M.end]];
 
 /** Darkens the picture just enough behind the words. */
 const Veil: React.FC = () => {
@@ -147,15 +128,10 @@ const Veil: React.FC = () => {
   );
 };
 
-/** Channel mark, bottom right. */
-const Watermark: React.FC = () => <div style={{ position: "absolute", right: 56, bottom: 62, fontFamily: oswald, fontWeight: 500, fontSize: 34, color: "#fff6e4", opacity: 0.6, textShadow: "0 2px 10px rgba(0,0,0,.6)" }}>@CalledtoServe</div>;
-
 export const Words: React.FC = () => (
   <AbsoluteFill>
     <Veil />
-    <MapNames />
     <Hook />
     <Captions />
-    <Watermark />
   </AbsoluteFill>
 );

@@ -50,6 +50,7 @@ jobs:
             faithful-witness
             golden-thread
             on-the-wall
+            circles
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)

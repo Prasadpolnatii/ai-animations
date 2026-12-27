@@ -2,9 +2,9 @@
 
     python audio/voice.py && python audio/soundtrack.py    # -> public/audio/mix.wav
 
-One pulse, 25 bars. The same soft pulse of eighth notes runs from the first second to the last; what plays it changes
-with the scene, but it never stops, and the last bar leads into the first. Four notes are the seed of everything: two that are the same
-(counted, counted), one high (weighed), one that splits (divided). The narrator is never covered: the music bows slowly, it does not jump.
+One pulse, 34 bars of four beats. The melody goes up, turns round and comes back to its first note: a circle. It is a march for the
+fleet, a dance for the feast, a reed flute at the grave. The pulse stops twice only: when the ship falls, and after "my circles".
+The last bar leads into the first. The narrator is never covered: the music bows slowly, it does not jump.
 """
 import json
 import pathlib
@@ -24,22 +24,9 @@ M, DUR, BEAT = SCORE["marks"], SCORE["duration"], SCORE["beat"]
 TAIL = 6
 
 
-def bars():
-    """The first beat of every bar. The piece has 25 bars of four beats, written on the clock of the stage (3.2 s a bar). Where the narrator is a beat
-    ahead of it or behind, one bar is a beat shorter or longer: the pulse never changes, and the harmonies still change with the scenes."""
-    total, at = round(DUR / BEAT), [0]
-    want = film(np.arange(26) * 3.2) / BEAT
-    for b in range(1, 25):
-        plain = at[-1] + 4
-        off = want[b] - plain
-        at.append(plain + (1 if off > 0.8 else -1 if off < -0.8 else 0))
-    at.append(total)
-    assert 2 <= at[-1] - at[-2] <= 6, at
-    return np.array(at)
-
-
-AT = bars()
-long = lambda b: int(AT[b + 1] - AT[b])                                        # how many beats this bar has
+AT = np.arange(35) * 4                                                          # the first beat of every bar
+assert abs(DUR / BEAT - AT[-1]) < 1e-3
+long = lambda b: 4
 N = round(DUR * SR)
 MIX_LEVEL = 0.95
 ease = lambda x: x * x * (3 - 2 * x)
@@ -76,102 +63,129 @@ def secs(d):
 
 
 # ---------------------------------------------------------------- the music
-# The numbers of seconds in this part are moments of the stage; film() says when they are seen (audio/clock.py)
-ROOTS = "D D Bb G D Eb D G A D Bb G A D Bb C D Eb G A D Bb F C D".split()                 # one harmony a bar
-KIND = "m m M m m M m m M m M m M m M M m M m M m M M M m".split()
+ROOTS = "D Bb F C D G D Bb C D Eb G A D D A D G A D C Bb F D Bb G D D Bb F C Bb G A".split()                 # one harmony a bar
+KIND = "m M M M M m m M M m M m M m m M m m M m M M M m M m m m M M M M m M".split()
 STEP = {"C": 0, "D": 2, "Eb": 3, "E": 4, "F": 5, "G": 7, "A": 9, "Bb": 10}
+Q = SCORE["stage"]
+FALLS, HITS, STOPS, WAKES = M["drop"] - 0.06, film(Q["drop"] + 2.42), SCORE["said"]["I1"][20] + 0.62, M["thorns"] - 0.15
 
 
 def tones(bar, low=48):
     """Root, third, fifth of a bar, as piano keys from `low` upward."""
-    r = STEP[ROOTS[bar % 25]]; k = low + (r - low) % 12; return k, k + (3 if KIND[bar % 25] == "m" else 4), k + 7
+    r = STEP[ROOTS[bar % 34]]; k = low + (r - low) % 12; return k, k + (3 if KIND[bar % 34] == "m" else 4), k + 7
+
+
+def courses():
+    """When the light reaches each course of stones that he counts (the same as in lens/siege.h)."""
+    K, F = Q["count"], Q["feast"]; u = np.linspace(0, 1, 4001); x = np.clip((u - 0.36) / 0.57, 0, 1); c = np.where(u < 0.10, 0, np.where(u < 0.36, 2.0 + np.floor(3 * (u - 0.10) / 0.26 + 1e-9), 5.5 + 16.5 * x * x * (3 - 2 * x)))
+    return [film(K + (F - K) * u[np.argmax(c >= n)]) for n in range(2, 22)]
+
+
+def furrows():
+    """When each of the eight lines of the sundial is drawn (lens/circles.h)."""
+    return [film(Q["wait"] + (Q["count"] - Q["wait"]) * ((i + 0.3) / 8 + 0.02) / 1.10) for i in range(8)]
+
+
+def ladders():
+    return [film(Q["feast"] + 4.55 + 0.16 * i) for i in range(9)]
 
 
 def music():
     names = "cello pizz slow_strings strings tremolo bass horns trombones tuba choir oohs harp santur oud ney reed violins timpani taiko bells celesta glock".split()
-    p = {k: Part(k) for k in names}; p.update(cello2=Part("cello"), harp2=Part("harp"), slow2=Part("slow_strings"))
+    p = {k: Part(k) for k in names}; p.update(cello2=Part("cello"), harp2=Part("harp"), slow2=Part("slow_strings"), pizz2=Part("pizz"))
     T = lambda bar, beat=0.0: (AT[bar] + beat) * BEAT
-    F_ = lambda *p: [(film(a), v) for a, v in p]
+    quiet = lambda t: FALLS <= t < HITS - 0.02 or STOPS <= t < WAKES
 
-    def tune(part, text, bar, beat=0.0, v=84, up=0):
-        """A melody, "|" between its bars: every bar of it starts with the bar of the piece, whatever its length."""
-        out, rows = [], text.split("|")
-        for i, row in enumerate(rows):
-            t, stop = T(bar + i, beat), T(bar + i + 1, beat) if i + 1 < len(rows) else 1e9
-            for w in row.split():
-                n, b = w.split(":")
-                if t < stop - 0.01: out.append((None if n == "-" else n[:-1] + str(int(n[-1]) + up), t))
-                t += float(b) * BEAT
-        part.line(out + [(None, t)], v, 0.98)
+    def tune(part, text, bar, beat=0.0, v=84, up=0, legato=0.98):
+        """A melody, "|" between its bars."""
+        out, t = [], T(bar, beat)
+        for w in text.replace("|", " ").split():
+            n, b = w.split(":"); out.append((None if n == "-" else n[:-1] + str(int(n[-1]) + up), t)); t += float(b) * BEAT
+        part.line(out + [(None, t)], v, legato)
 
-    # 1 the pulse: eighth notes without end. Cello under everything, harp or plucked strings above it
-    loud = curve(*F_((0, 68), (4.4, 72), (7.6, 76), (11.6, 72), (16, 68), (21.2, 74), (27.2, 68), (30.5, 56), (36, 58), (39.6, 78), (48, 84), (52.2, 60), (54.8, 64), (60, 72), (62.4, 84), (64.8, 80), (67.2, 60), (70.8, 72), (72, 82), (76, 70), (80, 68)))
+    # 1 the pulse: eighth notes; who plays them changes with the scene
+    loud = curve((0, 84), (2.6, 86), (4.6, 66), (6.5, 62), (9.2, 58), (11.4, 64), (13, 70), (15.6, 80), (18.2, 82), (20.9, 74), (23.5, 78), (26, 82), (28.7, 88), (31.3, 94), (33.9, 60), (38.3, 62), (38.7, 92), (40.4, 72), (41.2, 50), (43.5, 54), (45, 62), (47.5, 86), (49.4, 68), (53, 74), (54.2, 88), (56.2, 58), (60.3, 52), (66.5, 46), (70, 40), (73, 50), (75.6, 60), (78.2, 78), (80.6, 72), (81.3, 44), (83.6, 48), (84.6, 66), (DUR, 88))
     for h in range(round(DUR / (BEAT / 2))):
-        t = h * BEAT / 2; bar = int(np.searchsorted(AT, h / 2, "right")) - 1; i = h - 2 * int(AT[bar]); r, th, f = tones(bar, 38); k = (r, r, f, r, r + 12, r, f, r)[i % 8]; v = loud[int(t * SR)] * (1.12 if i == 0 else 1.0 if i % 2 == 0 else 0.84) * rng.uniform(0.95, 1.05); p["cello"].note(k, t + rng.uniform(0, 0.006), BEAT * 0.40, v)
-        R, TH, F = tones(bar, 57); q = (R, F, R + 12, F, TH + 12, F, R + 12, F)[i % 8]; g = v * 0.80
-        if t < M["city"] or M["daniel"] <= t < M["light"]: p["pizz"].note(q, t, BEAT * 0.5, g * (0.75 if t < M["turn"] else 0.95))
-        else: p["harp"].note(q, t, BEAT * 1.2, g); (p["harp2"].note(q + 12, t, BEAT, g * 0.62) if i % 2 == 0 and (M["dig"] <= t < M["second"] or M["ruin"] <= t < M["like"]) else None)
+        t = h * BEAT / 2; bar, i = h // 8, h % 8
+        if quiet(t): continue
+        r, th, f = tones(bar, 38); k = (r, r, f, r, r + 12, r, f, r)[i]; v = loud[int(t * SR)] * (1.12 if i == 0 else 1.0 if i % 2 == 0 else 0.84) * rng.uniform(0.95, 1.05); R, TH, F = tones(bar, 57); q = (R, F, R + 12, TH + 12, F + 12, TH + 12, R + 12, F)[i]          # this one goes up and comes back: the circle
+        rope, feast = M["rope"] <= t < M["count"], M["feast"] - 0.1 <= t < M["order"]
+        if t < M["finger"] or M["map"] <= t < FALLS or M["count"] <= t < M["feast"] or t >= M["sand"] - 0.2: p["cello"].note(k, t + rng.uniform(0, 0.006), BEAT * 0.40, v)
+        if rope and not (HITS < t < T(13)):
+            if t < film(Q["rope"] + 4.95): (p["pizz"].note((r + 12, None, th + 12, None, f + 12, f + 11, f + 12, None)[i], t, BEAT * 0.4, v * 1.05) if i in (0, 2, 4, 5, 6) else None)
+            elif t < M["wait"]: [p[n].note(x + u, t + e, BEAT * 0.22, v * g) for n, u, g in (("pizz", 0, 1.0), ("pizz2", 12, 0.8), ("cello", -24, 0.9)) for e, x in ((0, q), (BEAT / 4, R + (12 if i % 2 else 7)))]          # they run
+            else: p["pizz"].note(k + 12, t, BEAT * 0.4, v * 0.8)
+        elif feast: p["pizz"].note(k + 12, t, BEAT * 0.4, v * 0.85)
+        elif not rope: p["harp"].note(q, t, BEAT * 1.2, v * (0.84 if t < M["fleet"] or t > M["order"] else 0.60)); (p["harp2"].note(q + 12, t, BEAT, v * 0.55) if i % 2 == 0 and (M["eureka"] <= t < M["map"] or t > M["thorns"]) else None)
     # 2 long strings: one harmony grows out of the other
-    sw = F_((0, 56), (4.0, 64), (7.6, 78), (11.6, 68), (15.4, 70), (17, 76), (21, 82), (23.2, 70), (27, 72), (29.6, 64), (36, 64), (39.6, 76), (46.4, 88), (49.5, 84), (52.5, 62), (54.8, 64), (60, 74), (62.4, 82), (64.8, 86), (67.2, 70), (70.4, 72), (72.2, 92), (75, 78), (78, 60), (80, 56))
+    sw = ((0, 82), (2.4, 88), (4.6, 62), (6.6, 66), (9.3, 72), (11.4, 66), (14, 76), (16.8, 86), (19.4, 76), (21.7, 70), (24, 78), (27, 84), (31.3, 96), (FALLS + 0.10, 26), (HITS, 40), (34, 50), (38.4, 56), (38.8, 80), (40.6, 60), (43.5, 58), (47.4, 88), (49.4, 58), (53.4, 66), (54.4, 84), (56, 62), (59, 72), (60.4, 56), (65.4, 62), (STOPS - 0.05, 40), (STOPS + 0.25, 5), (WAKES, 6), (71, 52), (75.6, 66), (78.6, 94), (80.7, 84), (81.4, 48), (83.8, 52), (86, 68), (DUR, 88))
     for name in ("slow_strings", "slow2", "strings", "bass"):
         for (a, x), (b, y) in zip(sw, sw[1:]): p[name].swell(a, b, x, y)
-    for b in range(25):
-        r, th, f = tones(b, 50); d = long(b) * BEAT * 1.06; [p["slow_strings"].note(k, T(b), d, 74) for k in (r, f, r + 12)]; [p["slow2"].note(k, T(b), d, 66) for k in (th + 12, f + 12)]; p["bass"].note(tones(b, 28)[0], T(b), d, 82)
-        if b in (2, 3, 13, 14, 15, 22, 23): [p["strings"].note(k, T(b), d, 70) for k in (r + 12, th + 12, f + 12, r + 24)]
-    # 3 the four notes
-    seed = lambda part, a, up=0, v=78, step=BEAT, last=1.6: [part.note(k + up, a + i * step, step * (last if i == 3 else 1.1), v) for i, k in enumerate((74, 74, 81, 75))] + [part.note(82 + up, a + 3 * step, step * last, v * 0.8)]
-    seed(p["celesta"], T(0, 1), 0, 66); seed(p["harp"], T(0, 1), -12, 78); seed(p["harp"], T(1, 1.5), -12, 66)
-    for k, m in ((74, "one"), (74, "two"), (81, "weigh"), (75, "divide")): [p[n].note(k + u, M[m], 2.6, v) for n, u, v in (("bells", 0, 78), ("celesta", 12, 72), ("harp", -12, 88), ("santur", 0, 66))]
-    [p[n].note(82, M["divide"], 2.6, 66) for n in ("bells", "celesta")]
-    write = film(16.7); [p[n].note(k + u, film(16.7 + 0.62 * i), 1.8, v) for i, k in enumerate((74, 74, 81, 75)) for n, u, v in (("bells", 0, 62), ("glock", 12, 48), ("choir", -12, 58))]
-    # 4 Babylon by night: voices, a reed flute
-    for b in (2, 3): r, th, f = tones(b, 55); [p["choir"].note(k, T(b), long(b) * BEAT * 1.05, 66) for k in (r, th, f)]
-    tune(p["ney"], "A4:.5 Bb4:.5 A4:1 F4:.5 G4:.5 A4:1 | D5:1.5 C5:.5 Bb4:1 A4:1", 2, 1.5, 74)
-    # 5 the feast: lute and dulcimer over the same pulse
-    for j, n in enumerate("D4 F4 G4 A4 Bb4 A4 G4 F4 A4 G4 F4 Eb4 D4 Eb4 F4 D4".split()): p["oud"].note(n, M["hall"] + j * BEAT / 4, 0.4, 76 if j % 4 == 0 else 60); p["santur"].note(n[:-1] + str(int(n[-1]) + 1), M["hall"] + 2 * BEAT + j * BEAT / 4 * 0.75 + 0.02, 0.45, 52 if j % 2 else 64)
-    # 6 fear: high trembling strings, voices without words
-    [p["tremolo"].swell(film(a), film(b), x, y) for a, b, x, y in ((16.6, 21.2, 34, 92), (21.2, 23.2, 92, 60), (23.2, 27.2, 60, 78), (27.2, 29.6, 78, 96))]; [p["tremolo"].note(k, film(a), film(a + d) - film(a), 70) for k, a, d in ((74, 16.6, 4.8), (75, 19.2, 4.0), (81, 21.2, 2.2), (74, 23.2, 4.0), (79, 23.2, 2.4), (76, 25.6, 1.8), (82, 27.2, 2.4), (86, 27.2, 2.4))]
-    for b, v in ((5, 62), (6, 70)): r, th, f = tones(b, 55); [p["oohs"].note(k, T(b), long(b) * BEAT * 1.05, v) for k in (r, th, f)]
-    tune(p["cello2"], "G3:1.5 A3:.5 Bb3:1 D4:1 | C#4:2 E4:2", 7, 1, 80)
-    # 7 two thousand years: a reed, far away
-    tune(p["reed"], "D5:2 C5:.5 Bb4:.5 A4:1 | Bb4:1 A4:.5 G4:.5 F4:2 | G4:1 A4:1 Bb4:1 G4:1", 9, 1, 66)
-    seed(p["harp"], T(11, 1.0), 0, 62, BEAT, 2.4)
-    # 8 the map: the same four notes become a march
-    march = "E4:2 F4:1 E4:1 | D4:1.5 E4:.5 F4:1 A4:1 | Bb4:2 A4:1 F4:1 | G4:1.5 A4:.5 G4:1 E4:1 | D4:3"
-    tune(p["horns"], march, 12, 0, 74); tune(p["violins"], march, 12, 0, 60, 1); [p["trombones"].note(k, T(b), long(b) * BEAT * 1.02, 58) for b in (13, 14, 15) for k in tones(b, 43)]; [p["tuba"].note(tones(b, 31)[0], T(b), long(b) * BEAT * 0.98, 70) for b in (13, 14, 15)]
-    for b in (14, 15): r, th, f = tones(b, 57); [p["choir"].note(k, T(b), long(b) * BEAT * 1.04, 64) for k in (r, th, f)]
-    # 9 Daniel, and the scales
-    for b in (16, 17): r, th, f = tones(b, 50); [p["choir"].note(k, T(b), long(b) * BEAT * 1.05, 50) for k in (r, f)]
-    tune(p["ney"], "D5:1 Eb5:.5 D5:.5 C5:1 | A4:2", 16, 0.5, 62)
-    p["tremolo"].swell(film(59.4), M["river"], 40, 84); [p["tremolo"].note(k, film(59.4), M["river"] - film(59.4), 66) for k in (73, 76, 81)]
-    # 10 the army
-    for j in range(11): p["trombones"].note((38, 38, 39, 38, 38, 41, 39, 38)[j % 8], T(19, 0.5 + j / 2), 0.26, 44 + 4 * j); p["tuba"].note(26, T(19, 0.5 + j / 2), 0.26, 46 + 4 * j)
-    # 11 daylight, and what stays
-    tune(p["ney"], "A4:1 D5:1.5 C5:.5 | Bb4:1.5 A4:.5 F4:2", 20, 2, 66)
-    end = "A4:1 C5:1 F5:2 | E5:1.5 D5:.5 C5:1 G4:1 | A4:3"
-    tune(p["horns"], end, 22, 0, 76); tune(p["violins"], end, 22, 0, 70, 1); tune(p["violins"], end, 22, 0, 60, 0); [p["choir"].note(k, T(b), long(b) * BEAT * 1.05, 74) for b in (22, 23) for k in tones(b, 57)]; [p["trombones"].note(k, T(b), long(b) * BEAT * 1.02, 60) for b in (22, 23) for k in tones(b, 45)]
-    seed(p["celesta"], T(24, 0), 0, 56)
-    # 12 drums: a heart, a drum, a march
+    for b in range(34):
+        r, th, f = tones(b, 50); d = 4 * BEAT * 1.06; a, e = T(b), T(b) + d
+        if b == 12: e = FALLS
+        if b == 25: e = STOPS
+        if b == 26: a = WAKES
+        if e - a < 0.3: continue
+        [p["slow_strings"].note(k, a, e - a, 74) for k in (r, f, r + 12)]; [p["slow2"].note(k, a, e - a, 66) for k in (th + 12, f + 12)]
+        if not 13 <= b <= 14: p["bass"].note(tones(b, 28)[0], a, e - a, 82)
+        if b in (0, 1, 7, 8, 11, 18, 29, 30, 33): [p["strings"].note(k, a, e - a, 72) for k in (r + 12, th + 12, f + 12, r + 24)]
+    # 3 the hook: the ship in the air
+    tune(p["horns"], "D4:1 A4:1 D5:1.5 C5:.5 | Bb4:1 F4:1 D5:1.5", 0, 0, 86); tune(p["violins"], "D5:1 A5:1 D6:1.5 C6:.5 | Bb5:1 F5:1 D6:1.5", 0, 0, 74); [p["trombones"].note(k, T(b), 4 * BEAT * 0.95, 72) for b in (0, 1) for k in tones(b, 43)]; [p["choir"].note(k, T(b), 4 * BEAT, 74) for b in (0, 1) for k in tones(b, 57)]
+    # 4 the old man: a reed flute, then gold and water
+    tune(p["ney"], "A4:1 F4:1 A4:1 C5:1 | E5:1 G4:1 C5:1 D5:1 | F#5:1.5 E5:.5 D5:2", 2, 0, 76)
+    fall = film(Q["eureka"] + 0.62); [p[n].note(k + u, fall + 0.055 * j, 2.2, v * (1 - 0.06 * j)) for j, k in enumerate((74, 78, 81, 86, 90, 93)) for n, u, v in (("celesta", 0, 84), ("bells", 0, 60), ("harp", -12, 82))]; [p["choir"].note(k, T(4), 4 * BEAT, 72) for k in tones(4, 57)]
+    # 5 the map, the fleet: the circle becomes a march
+    march = "D4:1 G4:1 A4:1 Bb4:1 | A4:1.5 G4:.5 F4:1 D4:1 | D4:1 F4:1 Bb4:1 D5:1 | C5:1.5 D5:.5 E5:2"; tune(p["cello2"], "D3:1 G3:1 A3:1 Bb3:1", 5, 0, 84); tune(p["horns"], march, 5, 0, 74); tune(p["violins"], "- - | ".replace("- -", "-:4") + march.split("|", 1)[1], 5, 0, 66, 1)
+    [p["trombones"].note(k, T(b, x), BEAT * 0.42, 74 if x % 1 == 0 else 58) for b in (6, 7, 8) for x in (0, 1, 1.5, 2, 3, 3.5) for k in tones(b, 43)]; [p["tuba"].note(tones(b, 31)[0], T(b, x), BEAT * 0.8, 78) for b in (6, 7, 8) for x in (0, 2)]
+    # 6 the hand of iron: steps upward in the dark
+    for b in (9, 10, 11): [p["trombones"].note(k, T(b), 4 * BEAT * 0.98, 66 + 6 * (b - 9)) for k in tones(b, 40)]; p["tuba"].note(tones(b, 28)[0], T(b), 4 * BEAT * 0.98, 82)
+    tune(p["horns"], "D4:3 E4:1 | Eb4:3 F4:1 | G4:2 Bb4:2", 9, 0, 82); tune(p["cello2"], "D3:.5 D3:.5 Eb3:.5 D3:.5 D3:.5 F3:.5 Eb3:.5 D3:.5 | Eb3:.5 Eb3:.5 F3:.5 Eb3:.5 Eb3:.5 G3:.5 F3:.5 Eb3:.5 | G3:.5 G3:.5 A3:.5 G3:.5 Bb3:.5 A3:.5 Bb3:.5 C4:.5", 9, 0, 88, legato=0.7)
+    [p["tremolo"].swell(a, b, x, y) for a, b, x, y in ((M["hand"], M["nose"], 40, 74), (M["nose"], FALLS, 74, 108), (FALLS, FALLS + 0.7, 108, 40), (FALLS + 0.7, HITS, 40, 84))]; [p["tremolo"].note(k, a, b - a, 74) for k, a, b in ((74, M["hand"], M["nose"]), (75, M["nose"], M["tail"]), (79, M["tail"], FALLS), (82, M["tail"], FALLS), (93, FALLS - 0.1, HITS))]
+    [p["choir"].note(k, T(11), FALLS - T(11), 84) for k in tones(11, 57)]
+    # 7 the rope: on tiptoe, and then they run
+    tune(p["reed"], "D4:.5 -:.5 F4:.5 -:.5 A4:.5 G#4:.5 A4:.5 -:.5 | D5:.5 -:1 C5:.5 A4:.5 -:.5 F4:.5 -:.5", 13, 0, 78, legato=0.6); run = film(Q["rope"] + 4.95); [p[n].note(k + u, run + j * BEAT / 4, BEAT * 0.2, v) for j, k in enumerate((86, 84, 82, 81, 79, 77, 76, 74, 86, 85, 82, 81, 79, 77, 76, 73)) if run + j * BEAT / 4 < M["wait"] for n, u, v in (("glock", 0, 50), ("violins", 0, 80), ("violins", -12, 72))]
+    # 8 eight months, eight notes
+    [p[n].note(k + u, t, 2.0, v) for t, k in zip(furrows(), (86, 84, 81, 79, 77, 76, 74, 69)) for n, u, v in (("celesta", 0, 84), ("harp", -12, 78), ("bells", -12, 44))]
+    # 9 he counts the stones: every course a step higher
+    scale = [55 + 12 * (j // 7) + (0, 2, 3, 5, 7, 8, 11)[j % 7] for j in range(20)]; [p[n].note(k + u, t, 0.5, v) for t, k in zip(courses(), scale) for n, u, v in (("pizz", 0, 92), ("harp", 12, 78), ("santur", 12, 54))]
+    tune(p["horns"], "G4:2 A4:1 Bb4:1 | C#5:3", 17, 0, 74); [p["choir"].note(k, T(18), 3.2 * BEAT, 72) for k in tones(18, 57)]
+    # 10 the feast: lute and dulcimer; then something climbs
+    dance = "D4:.5 F4:.25 G4:.25 A4:.5 Bb4:.5 A4:.5 G4:.5 F4:.5 E4:.5 | G4:.5 E4:.25 F4:.25 G4:.5 A4:.5 G4:.5 E4:.5 F4:.5 D4:.5"; tune(p["oud"], dance, 19, 0, 84, legato=0.9); tune(p["santur"], dance, 19, 0, 58, 1, 0.9); tune(p["reed"], "A4:1.5 G4:.5 F4:1 E4:1 | E4:2", 19, 0, 60)
+    for j in range(7): p["trombones"].note(38 + j // 2, T(20, 1.0 + j / 4 * 1.0), 0.24, 48 + 7 * j); p["tuba"].note(26 + j // 2, T(20, 1.0 + j / 4), 0.24, 50 + 7 * j)
+    for j, t in enumerate(ladders()[:5]): [p["trombones"].note(k, t, 0.35 if j else 1.2, 96 - 8 * j) for k in tones(21, 43)]
+    # 11 the general
+    tune(p["horns"], "C4:1 F4:1 G4:1 A4:1 | A4:1.5 G4:.5 F4:1 D4:1", 22, 0, 72); tune(p["cello2"], "F3:2 C4:2 | D4:3", 22, 0, 66)
+    # 12 the last night: one cello
+    tune(p["cello2"], "D4:2 F4:1 E4:1 | D4:3 C4:1 | Bb3:2.4", 23, 0, 74)
+    # 13 the grave: the flute remembers
+    p["ney"].swell(M["thorns"], M["shapes"], 78, 96); tune(p["ney"], "A4:1 D5:1 E5:1 F5:1 | E5:1 D5:1 C5:1 D5:1 | C5:2", 27, 0, 78); p["cello2"].note(38, WAKES, T(28) - WAKES, 56)
+    glory = "C5:1 F5:1 G5:1 A5:1 | G5:1.5 F5:.5 E5:1 C5:1 | D5:2"; tune(p["violins"], glory, 29, 0, 88); tune(p["violins"], glory, 29, 0, 78, 1); tune(p["horns"], glory, 29, 0, 82, -1); [p["choir"].note(k, T(b), 4 * BEAT, 80) for b in (29, 30) for k in tones(b, 57)]; [p["trombones"].note(k, T(b), 4 * BEAT * 0.97, 64) for b in (29, 30) for k in tones(b, 45)]
+    # 14 softly; then the pulse comes back and leads into the beginning
+    [p["celesta"].note(k, T(31, 0.5 + 0.5 * j), 1.6, 60) for j, k in enumerate((82, 86, 89, 86, 82, 77))]; tune(p["cello2"], "G3:1 D3:1 G3:1 A3:1 | C#4:1 A3:1 C#4:1 E4:1", 32, 0, 78); tune(p["horns"], "Bb4:2 A4:1 G4:1 | A4:4", 32, 0, 70); [p["strings"].swell(T(33), DUR, 62, 100)]
+    # 15 drums
     drum = lambda t, v, k="D2": (p["taiko"].note(k, t, 0.6, v), p["taiko"].note("A1", t, 0.6, v * 0.8))
-    for b in range(25):
-        for beat, g in ((0, 1.0), (0.36, 0.62), (2, 0.86), (2.36, 0.52)): v = (50 if b < 2 else 64 if b < 6 else 74 if b < 9 else 34 if b < 12 else 66 if b < 16 else 46 if b < 19 else 60 if b < 20 else 40 if b < 22 else 60) * g; p["timpani"].note("D2" if ROOTS[b] not in ("A", "C") else "A1", T(b, beat), 0.7, v)
-    for t, v in ((M["turn"], 74), (M["city"], 104), (M["hall"], 72), (M["hand"], 100), (M["nobody"], 84), (M["king"], 78), (M["drop"], 96), (M["dig"], 84), (M["clay"], 70), (M["son"], 108), (T(13), 96), (M["father"], 112), (M["first"], 108), (M["second"], 110), (M["third"], 116), (M["one"], 86), (M["two"], 86), (M["weigh"], 92), (M["divide"], 104), (M["light"], 82), (M["river"], 96), (M["fall"], 118), (T(23), 96)): drum(t, v)
-    for h in range(int(2 * M["son"] / BEAT) + 4, int((M["daniel"] - 0.15) / (BEAT / 2)) + 1): j = int(h - 2 * AT[np.searchsorted(AT, h / 2, "right") - 1]); drum(h * BEAT / 2, ((84, 54, 66, 56) if h * BEAT / 2 > M["father"] - 0.05 else (74, 48, 60, 50))[j % 4])          # the march
-    for j in range(11): drum(T(19, 0.5 + j / 2), 36 + 6 * j)
-    for j in range(9): drum(M["fall"] + BEAT + j * BEAT / 2, (76, 50, 62, 52)[j % 4])
+    for b in range(34):
+        for beat, g in ((0, 1.0), (0.36, 0.62), (2, 0.86), (2.36, 0.52)):
+            t = T(b, beat); v = (76 if b < 2 else 44 if b < 5 else 66 if b < 9 else 80 if b < 12 else 0 if b < 16 else 40 if b < 17 else 60 if b < 19 else 48 if b < 22 else 40 if b < 26 else 0 if b < 28 else 46 if b < 29 else 66 if b < 31 else 0 if b < 32 else 62) * g
+            if v and not quiet(t): p["timpani"].note("D2" if ROOTS[b] not in ("A", "C") else "A1", t, 0.7, v)
+    for t, v in ((0.0, 118), (T(1), 96), (M["finger"], 74), (fall, 70), (T(5), 84), (T(6), 96), (M["fleet"], 112), (T(8), 92), (M["stones"], 104), (M["hand"], 112), (film(Q["nose"] + 0.62), 120), (M["tail"], 112), (FALLS, 108), (HITS, 127), (M["count"], 66), (T(18), 96), (M["feast"], 70), (ladders()[0], 122), (M["order"], 70), (film(Q["foot"] + 0.42), 88), (T(29), 104), (T(30), 100), (T(32), 74), (T(33), 88)): drum(t, v)
+    for h in range(round(T(6) / (BEAT / 2)), round(T(9) / (BEAT / 2))): drum(h * BEAT / 2, (82, 50, 64, 54)[h % 4])                      # the oars and the march
+    for h in range(round(T(9) / (BEAT / 2)), int(FALLS / (BEAT / 2))): drum(h * BEAT / 2, (88, 0, 60, 66)[h % 4] or 1)
+    for j in range(8): drum(T(33, 2 + j / 4), 40 + 8 * j)
     lengths = N / SR + TAIL; keys = list(p)
     with ThreadPoolExecutor(4) as pool: played = dict(zip(keys, pool.map(lambda k: p[k].play(lengths), keys)))
-    mixd = dict(cello=.92, cello2=.95, pizz=.80, slow_strings=.62, slow2=.50, strings=.40, tremolo=.34, bass=.80, horns=.62, trombones=.50, tuba=.62, choir=.62, oohs=.50, harp=.85, harp2=.45, santur=.42, oud=.62, ney=.58, reed=.52, violins=.42, timpani=.80, taiko=.92, bells=.40, celesta=.62, glock=.26)
-    pan = dict(cello=.18, cello2=-.10, pizz=-.25, slow_strings=-.15, slow2=.2, strings=0, tremolo=-.3, bass=.1, horns=-.3, trombones=.3, tuba=.2, choir=0, oohs=0, harp=-.35, harp2=.4, santur=.35, oud=-.2, ney=.1, reed=-.12, violins=-.35, timpani=0, taiko=0, bells=.2, celesta=-.2, glock=.3)
+    mixd = dict(cello=.92, cello2=.95, pizz=.95, pizz2=.70, slow_strings=.62, slow2=.50, strings=.42, tremolo=.34, bass=.80, horns=.66, trombones=.52, tuba=.62, choir=.60, oohs=.50, harp=.85, harp2=.45, santur=.42, oud=.66, ney=.62, reed=.58, violins=.46, timpani=.80, taiko=.92, bells=.40, celesta=.62, glock=.26)
+    pan = dict(cello=.18, cello2=-.10, pizz=-.25, pizz2=.3, slow_strings=-.15, slow2=.2, strings=0, tremolo=-.3, bass=.1, horns=-.3, trombones=.3, tuba=.2, choir=0, oohs=0, harp=-.35, harp2=.4, santur=.35, oud=-.2, ney=.1, reed=-.12, violins=-.35, timpani=0, taiko=0, bells=.2, celesta=-.2, glock=.3)
     dry = buf()
     for k in keys: y = played[k]; w = np.array([np.sqrt(1 - max(0, pan[k])), np.sqrt(1 + min(0, pan[k]))]); m = min(len(y), len(dry)); dry[:m] += y[:m] * w * mixd[k]
-    dry += feast_drums(); wet = reverb(dry, 3.4, 1.0); m = min(len(wet), len(dry)); out = dry; out[:m] = dry[:m] * 0.80 + wet[:m] * 0.34; return circle(out)
+    dry += hand_drums(); wet = reverb(dry, 3.4, 1.0); m = min(len(wet), len(dry)); out = dry; out[:m] = dry[:m] * 0.80 + wet[:m] * 0.34; return circle(out)
 
 
-def feast_drums():
-    """Frame drums at the king's table; they walk on under the map."""
+def hand_drums():
+    """Frame drums: on the way with the fleet, and at the feast."""
     out = buf()
-    for a, b, g in ((M["hall"], M["hand"], 0.22), (AT[13] * BEAT, M["daniel"], 0.30), (AT[19] * BEAT, M["ruin"], 0.22)):
+    for a, b, g in ((AT[5] * BEAT, M["stones"], 0.26), (M["feast"], M["order"], 0.30)):
         for i in range(int((b - a) / (BEAT / 4))):
             c = "D.t.t.D.D.t.tkt."[i % 16]; t = a + i * BEAT / 4; u = min(1, (t - a) / 0.95 + 0.35) * min(1, (b - t) / 1.25 + 0.25)          # it comes and goes, it is never switched
             if c == "D": place(out, djembe("bass"), t, g * u, 0.1)
@@ -245,14 +259,9 @@ def gold(f=1250, d=2.2, size=1.0):
     t = secs(d); return size * sum(g * np.sin(2 * np.pi * f * m * t + m) * np.exp(-t * k) for m, g, k in ((1, 1, 2.0), (2.76, 0.55, 3.4), (5.4, 0.28, 6), (8.93, 0.12, 10))) * np.minimum(1, t / 0.002)
 
 
-def growl(d=1.5):
-    """A lion, far down in the chest."""
-    t = secs(d); f = 62 + 26 * np.sin(np.pi * np.minimum(1, t / d)) ** 0.8; ph = 2 * np.pi * np.cumsum(f * (1 + 0.05 * lowpass(rng.standard_normal(len(t)), 30) * 8)) / SR; src = np.maximum(0, np.sin(ph)) ** 5 * (0.75 + 0.5 * np.sin(2 * np.pi * 23 * t)); y = bandpass(src, 90, 420) * 2.4 + bandpass(src, 420, 1100) * 1.5 + bandpass(rng.standard_normal(len(t)) * src, 300, 2600) * 1.1; return y * np.sin(np.pi * np.minimum(1, t / d)) ** 0.7
-
-
 def murmur(d, fear=0.0):
     """A thousand people: hundreds of small pieces of speech, none of them a word."""
-    v = [sf.read(ROOT / "audio" / "takes" / f"{k}.wav")[0] for k in "BCD"]; out = np.zeros((int(d * SR) + SR, 2)); dice = np.random.default_rng(5)
+    v = [sf.read(ROOT / "audio" / "takes" / f"{k}.wav")[0] for k in ("C1", "D1", "E1")]; out = np.zeros((int(d * SR) + SR, 2)); dice = np.random.default_rng(5)
     for _ in range(int(d * 95)):
         x = v[dice.integers(3)]; n = int(dice.uniform(0.10, 0.34) * 24000); a = dice.integers(0, len(x) - n); rate = dice.uniform(0.62, 1.55 + 0.35 * fear) * 0.5; g = x[a : a + n] * np.hanning(n); g = np.interp(np.arange(int(n / rate)) * rate, np.arange(n), g); k = int(dice.uniform(0, d) * SR); m = min(len(g), len(out) - k); pan_ = dice.uniform(0.15, 0.85); out[k : k + m] += (g[::-1] if dice.random() < 0.5 else g)[:m, None] * np.array([1 - pan_, pan_]) * dice.uniform(0.3, 1)
     return np.stack([bandpass(out[:, c], 170, 2300 + 900 * fear) for c in range(2)], 1)[: int(d * SR)] * 0.55
@@ -263,11 +272,6 @@ def scratch(d):
     n = int(d * SR); return noise(d, 700, 5200) * (slowly(n, 17, 0.10) ** 1.6)[:, None] + noise(d, 160, 700) * (slowly(n, 9, 0.2))[:, None] * 0.8
 
 
-def spray(d):
-    """Paint from a can."""
-    n = int(d * SR); return noise(d, 2600, 11000) * (np.minimum(1, np.arange(n) / SR / 0.03) * np.minimum(1, np.arange(n)[::-1] / SR / 0.05) * (0.8 + 0.2 * slowly(n, 24, 0)))[:, None]
-
-
 def heart(size=1.0):
     t = secs(0.42); one = lambda s: np.where(t > s, np.sin(2 * np.pi * np.cumsum(46 + 40 * np.exp(-np.maximum(0, t - s) * 45)) / SR) * np.exp(-np.maximum(0, t - s) * 17), 0); return size * (one(0) + 0.7 * one(0.19))
 
@@ -276,66 +280,98 @@ def splash(size=1.0):
     t = secs(1.3); return size * (bandpass(rng.standard_normal(len(t)), 260, 6200) * np.exp(-t * 7) * np.minimum(1, t / 0.008) + np.sin(2 * np.pi * np.cumsum(300 * np.exp(-t * 9) + 70) / SR) * np.exp(-t * 11) * 0.8 + 0.5 * bandpass(rng.standard_normal(len(t)), 900, 4200) * np.exp(-((t - 0.32) / 0.16) ** 2))
 
 
+def creak(d, f=95, size=1.0):
+    """Old timber under a heavy load: it sticks and slips."""
+    t = secs(d); n = len(t); rate = f * (0.35 + 0.65 * np.interp(t, np.linspace(0, d, 9), rng.uniform(0.3, 1.0, 9))); ph = np.cumsum(rate) / SR; saw_ = 1 - 2 * (ph % 1); x = bandpass(saw_ ** 5, 180, 2600) + 0.6 * bandpass(saw_ ** 3, 420, 900); return size * x * np.sin(np.pi * np.minimum(1, t / d)) ** 0.6
+
+
+def iron(f=420, d=1.4, size=1.0):
+    """A blow on heavy iron."""
+    t = secs(d); return size * (sum(g * np.sin(2 * np.pi * f * m * t + m) * np.exp(-t * k) for m, g, k in ((1, 1, 5), (1.71, 0.8, 6), (2.43, 0.6, 8), (3.86, 0.5, 10), (5.2, 0.35, 14))) * 0.4 + bandpass(rng.standard_normal(len(t)), 900, 6000) * np.exp(-t * 60))
+
+
+def chain(d, count):
+    """Links that run over each other."""
+    x = np.zeros(int((d + 0.5) * SR))
+    for _ in range(count): y = iron(rng.uniform(900, 2100), 0.16, rng.uniform(0.15, 0.6)); k = int(rng.uniform(0, d) * SR); x[k : k + len(y)] += y[: len(x) - k]
+    return x
+
+
+def oars(size=1.0):
+    """Ninety oars go into the water together, and come out."""
+    d = 1.25; t = secs(d); return size * (bandpass(rng.standard_normal(len(t)), 220, 3400) * (np.exp(-((t - 0.16) / 0.10) ** 2) + 0.45 * np.exp(-((t - 0.74) / 0.16) ** 2)) + 0.5 * bandpass(rng.standard_normal(len(t)), 60, 260) * np.exp(-((t - 0.20) / 0.14) ** 2))
+
+
 def effects():
     """Every sound belongs to something seen, so all times here are moments of the stage; film() says when they are heard (audio/clock.py)."""
-    out = buf(); q = SCORE["stage"]; span = lambda a, d: max(0.02, film(a + d) - film(a)); put = lambda a, x, g, pan=0.0: place(out, x(a) if callable(x) else x, max(0.0, film(a)), g, pan)
+    out = buf(); q = Q; span = lambda a, d: max(0.02, film(a + d) - film(a)); put = lambda a, x, g, pan=0.0: place(out, x(a) if callable(x) else x, max(0.0, film(a)), g, pan)
     swish = lambda d, *c, **k: lambda a: rush(span(a, d), *c, **k)                 # a sound that lasts as long as its movement: it is made when it is known where it begins
-    during = lambda d, make, *c: lambda a: make(span(a, d), *c)
     bed = lambda a, b, x, g, rise=0.4, fall=0.4: (lambda s, e_: place(out, x(e_ - s) * env(int((e_ - s) * SR), max(0.02, film(a) - s), max(0.02, e_ - film(b)))[:, None], s, g))(max(0.0, film(a - rise)), film(b + fall))
-    # 1 a street at night, rain
-    rain = lambda d: noise(d, 1400, 9000) * 0.6 + noise(d, 200, 900) * 0.25
-    x = rain(DUR - M["like"] + 0.6 + M["turn"] + 1.25); n0 = int((DUR - M["like"] + 0.6) * SR); fade = env(len(x), 0.6, 1.25)[:, None]; x = x * fade; place(out, x[: n0], M["like"] - 0.6, 0.075); out[: len(x) - n0] += x[n0:] * 0.075          # it rains over the end of the film into its beginning
-    for t in np.arange(0.05, q["turn"] + 0.5, 0.17): put(t + rng.uniform(0, 0.1), knock(rng.uniform(2400, 5200), 0.05), 0.016, rng.uniform(-0.8, 0.8))
-    put(0.0, sound("boom-1", 0, 1.8, 0.4), 0.42)
-    # 2 the bricks turn round, the lion wakes
-    a = q["turn"]; put(a - 0.45, swish(0.6, 120, 1500, 0.9), 0.30)
-    for j in range(230): u = rng.random() ** 0.7; put(a + 0.05 + 1.9 * u, knock(rng.uniform(900, 2600), rng.uniform(0.05, 0.12)), 0.085 * (1.2 - 0.6 * u) * rng.uniform(0.4, 1.2), rng.uniform(-0.9, 0.9) * u)
-    put(a + 0.1, sound("deep-rumble", 0, 2.2, 0.5), 0.34); put(a + 1.45, growl(1.5), 0.50, 0.15)
-    for j in range(5): put(a + 1.7 + 0.31 * j, stone(0.5, 120), 0.20, 0.1 * j - 0.2)
-    # 3 over the gate, over the city, down to the door
-    a, b = q["city"], q["hall"]; put(a - 0.75, swish(1.3, 110, 2400, 0.62), 0.55); put(a - 0.1, sound("wind", 1, 5.4, 0.5), 0.26); put(a + 0.9, swish(1.6, 90, 1200, 0.45, (-0.5, 0.6)), 0.42); put(b - 1.15, swish(1.25, 160, 3400, 0.86, (0.4, 0)), 0.55); bed(b - 1.4, b, lambda d: murmur(d), 0.10, 0.8, 0.2)
-    # 4 the feast
-    h = q["hand"]; bed(b, h - 0.1, lambda d: murmur(d), 0.34, 0.25, 0.5); out += fire(film(b), film(q["dig"] - 0.3), 0.045)
-    for t in np.sort(b + 0.2 + (h - b - 0.8) * rng.random(22)): put(t, gold(rng.uniform(1500, 3300), 0.9), 0.020 * rng.uniform(0.5, 1.6), rng.uniform(-0.9, 0.9))
-    put(b + 0.15, swish(1.2, 130, 1700, 0.5, (-0.4, 0.3)), 0.34); put(b + 2.3, swish(1.6, 120, 1500, 0.5, (0.5, -0.5)), 0.30)
-    # 5 the hand
-    w, n = h + 0.7, q["nobody"]; put(h - 0.55, swish(0.9, 120, 3800, 0.85), 0.52); put(h, sound("boom-3", 0, 2.6, 0.6), 0.50); bed(h + 0.05, h + 1.5, lambda d: murmur(d, 1), 0.36, 0.08, 1.1); bed(w, n + 0.05, scratch, 0.26, 0.05, 0.12); put(h + 0.1, lambda a: hum(span(a, n - h), 73.4) * env(int(span(a, n - h) * SR), 0.4, 0.3)[:, None], 0.075); out += shimmer(film(w), film(n + 0.4), 90, 0.040, 2600, 7600)
-    for t in np.sort(w + 0.25 + (n - w) * rng.random(46)): put(t, knock(rng.uniform(1500, 4200), 0.05), 0.026, rng.uniform(-0.6, 0.6))
-    # 6 faces, the king's eye
-    k = q["king"]; put(n - 0.26, swish(0.52, 260, 5200, 0.5, (-0.9, 0.9)), 0.62); bed(n + 0.1, k + 0.4, lambda d: murmur(d, 1), 0.27, 0.15, 1.2); put(k - 0.75, swish(0.95, 140, 2600, 0.85), 0.52)
-    for j in range(9): t = k - 0.1 + 0.62 * j; put(t, heart(1.0), 0.62 * (1 - 0.05 * j)) if t < q["drop"] - 0.2 else None
-    out += shimmer(film(k - 0.1), film(k + 1.1), 40, 0.030, 3200, 8200)
-    r, d_ = q["read"], q["drop"]
-    for t in np.arange(r - 0.5, d_ - 0.05, 0.085): put(t + rng.uniform(0, 0.03), gold(rng.uniform(2300, 2700), 0.22), 0.020 * rng.uniform(0.4, 1.2), 0.2)          # the cup shakes against his ring
-    # 7 the cup falls slowly, into sand
-    g = q["dig"]; land = g + 0.52; put(d_ - 0.02, gold(880, 2.6), 0.10, 0.2); put(d_ + 0.05, sound("rise", 0, 2.2, 0.2, 1.02), 0.18); put(d_, swish(land - d_, 70, 900, 0.93), 0.46); put(land, stone(0.9, 95), 0.50); put(land, gold(640, 1.6), 0.09); put(land, burst(0.8, 900, 7000, 7), 0.16)
-    # 8 two thousand years of wind
-    c = q["clay"]; put(g + 0.3, sound("wind", 2, 2 + span(g + 0.3, c - g + 1.6), 0.7), 0.42); bed(g + 0.8, c + 0.6, lambda d: noise(d, 2600, 8800) * (slowly(int(d * SR), 2.2, 0.05) ** 2)[:, None], 0.085, 0.6, 0.8)
-    for j in range(5): put(g + 1.1 + 0.98 * j, swish(0.95, 120, 1500, 0.5, ((-1) ** j * 0.7, -(-1) ** j * 0.7)), 0.24)
-    out += shimmer(film(c + 1.2), film(c + 3.0), 70, 0.042, 2400, 7000); put(c + 1.3, gold(587, 2.4), 0.07)
-    # 9 the cylinder rolls over the wall and leaves the land behind
-    s, f = q["son"], q["father"]; d = film(f + 0.3) - film(s); put(s - 0.35, swish(0.7, 120, 2600, 0.7), 0.45); roll = noise(d, 45, 260) * (0.6 + 0.4 * slowly(int(d * SR), 5, 0))[:, None] * 1.5 + noise(d, 300, 1900) * (slowly(int(d * SR), 22, 0.05) ** 2)[:, None] * 0.55; put(s, roll * env(int(d * SR), 0.5, 0.7)[:, None], 0.40)
-    for t in np.sort(s + 0.6 + (f - s - 0.6) * rng.random(120)): put(t, knock(rng.uniform(1100, 3000), 0.08), 0.045 * rng.uniform(0.4, 1.3), rng.uniform(-0.8, 0.8))
-    put(f - 1.2, growl(1.7), 0.46, -0.3); put(f - 0.4, swish(1.2, 110, 1900, 0.5), 0.42)
-    for m, p_ in (("first", -0.35), ("second", 0.05), ("third", 0.2)): put(q[m] - 0.04, stone(1.1, 150), 0.52, p_); put(q[m], knock(1400, 0.16), 0.22, p_); put(q[m] + 0.02, gold(980, 1.2), 0.045, p_)
-    p = q["daniel"]; bed(p - 0.85, p + 0.1, lambda d: noise(d, 500, 4200) * 0.8, 0.13, 0.1, 0.3)
-    # 10 a quiet room, the scales
-    e = q["river"]; put(p, lambda a: hum(span(a, e - p), 73.4) * env(int(span(a, e - p) * SR), 0.5, 0.5)[:, None], 0.050); out += fire(film(p), film(e - 0.2), 0.036); W = q["scales"]
-    for j in range(10): put(W - 1.1 + 0.115 * j, gold(rng.uniform(2600, 4400), 0.30), 0.022, rng.uniform(-0.5, 0.5))                      # chains
-    for m, z in (("one", 1.0), ("two", 1.0), ("weigh", 0.6), ("divide", 0.85)): put(q[m], stone(1.0 * z, 130), 0.55, -0.25); put(q[m] + 0.01, gold(1180 / z ** 0.3, 1.8), 0.075, -0.2); [put(q[m] + 0.12 + 0.13 * j, gold(rng.uniform(2500, 4300), 0.25), 0.014 * (1 - 0.15 * j), rng.uniform(-0.5, 0.5)) for j in range(5)]
-    put(q["divide"] + 0.03, knock(700, 0.2), 0.40, -0.25); put(q["light"] - 0.1, swish(1.1, 160, 1900, 0.5, (0, 0.5)), 0.32); put(e - 0.50, gold(1760, 0.7), 0.06, 0.3); put(e - 0.55, swish(0.66, 160, 3600, 0.9), 0.44)
-    # 11 the river, the army
-    u = q["ruin"]; put(e + 0.02, splash(1.0), 0.60, 0.05); put(e, sound("boom-2", 0, 1.8, 0.5), 0.50); bed(e + 0.1, u - 0.1, lambda d: sea(d, 0.35), 0.22, 0.2, 0.2)
-    for j in range(100): put(e + 0.5 + (u - e - 0.6) * rng.random(), bandpass(rng.standard_normal(int(0.22 * SR)), 260, 2600) * np.hanning(int(0.22 * SR)), 0.075 * rng.uniform(0.3, 1.2), rng.uniform(-0.9, 0.9))
-    for j in range(16): put(e + 0.7 + 0.155 * j, gold(rng.uniform(1800, 3000), 0.12), 0.010, rng.uniform(-0.9, 0.9))
-    put(u - 0.75, swish(0.9, 90, 1500, 0.86), 0.55)
-    # 12 daylight; the wall falls
-    F, L = q["fall"], q["like"]; put(u - 0.05, sound("wind", 4, 4 + span(u - 0.05, F - u + 0.6), 0.6), 0.34); put(u + 0.4, swish(1.6, 90, 1100, 0.45, (-0.5, 0.5)), 0.28); put(F - 0.55, sound("deep-rumble", 0, 3.0, 0.7), 0.60)
-    for j in range(150): v = rng.random() ** 0.8; put(F - 0.15 + 1.75 * v, stone(rng.uniform(0.3, 1.0), rng.uniform(80, 210)), 0.24 * (1.15 - 0.7 * v), rng.uniform(-0.9, 0.9))
-    put(F + 0.05, burst(2.2, 120, 3800, 2.2, 0.05), 0.30); out += shimmer(film(F + 0.9), film(L - 0.3), 130, 0.042, 2400, 7600); put(F + 1.2, gold(440, 3.0), 0.080); put(F + 1.25, swish(1.6, 120, 1500, 0.5, (0.5, -0.5)), 0.26)
-    # 13 the wall in the street: three words, then the sentence again
-    for dt, dd in ((0.30, 0.42), (1.05, 0.42), (1.70, 0.42), (2.95, 0.30), (3.20, 0.30), (3.45, 0.30), (3.72, 0.30), (3.95, 0.30)): put(L + dt, during(dd, spray), 0.105 if dt < 2 else 0.080, 0.0); put(L + dt - 0.07, knock(3100, 0.05), 0.05)
-    put(L + 2.55, noise(0.8, 400, 3000) * env(int(0.8 * SR), 0.1, 0.5)[:, None], 0.06)
+    pour = lambda d: noise(d, 700, 6500) * (slowly(int(d * SR), 9, 0.35))[:, None] + noise(d, 160, 700) * 0.4
+    # 1 a warship in the air: it begins at the end of the film already
+    G = q["finger"]; e0 = DUR - 0.75; x = sea(0.75 + film(G) + 0.3, 0.5) * 0.30 + pour(0.75 + film(G) + 0.3) * 0.16; x *= env(len(x), 0.7, 0.5)[:, None]; k = int(0.75 * SR); place(out, x[:k], e0, 1.0); m = len(x) - k; out[:m] += x[k:]
+    put(0.0, sound("boom-1", 0, 2.6, 0.6), 0.50); put(0.02, iron(230, 2.2), 0.30, 0.1); put(0.05, chain(1.1, 26), 0.10, 0.15); put(0.2, creak(1.5, 80), 0.20, -0.1); put(1.6, creak(1.3, 110), 0.16, 0.2); put(3.0, creak(1.1, 70), 0.15, -0.2)
+    put(1.0, swish(1.7, 90, 1700, 0.6, (-0.3, 0.3)), 0.40); put(3.5, swish(1.9, 110, 3200, 0.86, (0.2, 0)), 0.60); put(G - 0.10, splash(0.8), 0.24)
+    # 2 the finger in the sand
+    N_, E, P_ = q["name"], q["eureka"], q["map"]; bed(G + 0.05, G + 1.9, scratch, 0.20, 0.10, 0.25); put(G + 0.9, swish(1.7, 80, 1100, 0.6), 0.26); put(N_ - 0.3, swish(0.7, 140, 1900, 0.6), 0.26); bed(G, E - 0.1, lambda d: noise(d, 3600, 7200) * (slowly(int(d * SR), 14, 0.2) ** 2)[:, None], 0.020, 0.3, 0.3)
+    # 3 the golden crown
+    h = E + 0.62; put(E - 0.20, swish(0.9, 200, 4200, 0.9), 0.34); put(h, splash(1.0), 0.62); put(h + 0.02, gold(620, 2.4), 0.10); put(h + 0.05, gold(988, 2.0), 0.06, 0.2)
+    for j in range(22): put(h + 0.25 + 1.5 * rng.random() ** 1.5, (lambda f: np.sin(2 * np.pi * np.cumsum(f * (1 + 0.9 * np.exp(-secs(0.10) * 50))) / SR) * np.exp(-secs(0.10) * 46))(rng.uniform(700, 1900)), 0.07 * rng.uniform(0.3, 1.2), rng.uniform(-0.7, 0.7))
+    bed(h + 0.35, P_ - 0.1, pour, 0.045, 0.3, 0.3)
+    # 4 the map: a line, water runs in, mountains rise, letters stand up
+    F = q["fleet"]; bed(P_ + 0.1, P_ + 2.0, scratch, 0.20, 0.10, 0.2); bed(P_ + 0.5, P_ + 3.6, pour, 0.17, 0.5, 0.9); put(P_ + 0.7, sound("deep-rumble", 0, 3.0, 0.8), 0.34); put(P_ + 1.5, swish(1.9, 90, 1300, 0.55, (-0.4, 0.4)), 0.34)
+    for a, b in ((2.15, -0.3), (3.15, 0.35)): [put(P_ + a + 0.62 * j / 6, stone(0.35, 150), 0.24, b + 0.05 * j) for j in range(6)]
+    bed(P_ + 2.4, F, lambda d: sea(d, 0.5), 0.16, 0.5, 0.3); put(P_ + 3.4, swish(1.3, 260, 2200, 0.4, (0.5, -0.5)), 0.16); put(F - 1.5, swish(1.6, 110, 3400, 0.9), 0.58)
+    # 5 the fleet
+    R, O = q["ready"], q["stones"]; bed(F, q["rope"] - 0.35, lambda d: sea(d, 0.8), 0.27, 0.1, 0.2)
+    for j in range(int(F / 1.9), int(q["nose"] / 1.9) + 1): a = 1.9 * j + 0.30; (put(a, oars(1.0 if a < R else 0.6), 0.34, -0.1), put(a - 0.05, knock(230, 0.16), 0.24), put(a + 0.1, creak(0.8, 120), 0.06, 0.3)) if a > F - 0.2 else None
+    put(F + 0.1, swish(1.5, 100, 1900, 0.5, (-0.6, 0.6)), 0.34); put(F + 2.0, swish(1.4, 120, 2100, 0.5, (0.5, -0.4)), 0.32)
+    for r in range(2):
+        for i in range(-4, 5): put(R + 1.55 + 0.055 * abs(i - 0.5 * r + 1.5) + 0.16 * r, knock(rng.uniform(380, 620), 0.14, 1.0), 0.30 * rng.uniform(0.6, 1.1), 0.18 * i)
+    # 6 stones, bolts
+    H = q["hand"]
+    for i in range(9): a = O + 0.10 + 0.32 * i; put(a, stone(0.9, 120), 0.40 if i == 0 else 0.22, rng.uniform(-0.6, 0.6)); put(a, creak(0.25, 200), 0.10); put(a + 0.05, swish(1.3, 160, 1500, 0.35, (rng.uniform(-0.5, 0.5), 0)), 0.26 if i < 3 else 0.12); put(a + 2.05, splash(0.9), 0.24, rng.uniform(-0.7, 0.7))
+    for i in range(26): put(O + 0.7 + 0.075 * i, swish(0.30, 900, 5200, 0.3, (rng.uniform(-0.8, 0.8), 0)), 0.055)
+    # 7 the hand of iron
+    N1, T1, D = q["nose"], q["tail"], q["drop"]; put(H - 0.05, creak(1.7, 62), 0.46, 0.1); put(H + 0.1, sound("deep-rumble", 0, 2.2, 0.6), 0.44); put(H + 0.3, chain(1.5, 60), 0.16, 0.1); put(H + 0.15, swish(1.5, 70, 900, 0.75), 0.42); put(H + 1.5, iron(180, 1.8), 0.28)
+    put(N1 - 0.5, chain(0.9, 34), 0.16); put(N1 + 0.60, iron(150, 2.6), 0.62); put(N1 + 0.62, stone(1.2, 70), 0.60); put(N1 + 0.63, knock(320, 0.3), 0.40); put(N1 + 0.64, sound("boom-2", 0, 1.8, 0.5), 0.44)
+    bed(N1 + 0.8, D + 0.2, pour, 0.20, 0.3, 0.5); [put(N1 + 0.9 + 0.62 * j, creak(rng.uniform(0.7, 1.2), rng.uniform(55, 105)), 0.30, rng.uniform(-0.4, 0.4)) for j in range(7)]; bed(T1 - 0.3, D + 0.1, lambda d: murmur(d, 1), 0.34, 0.4, 0.3); put(T1 + 1.45, swish(1.5, 100, 1700, 0.5, (0.5, -0.5)), 0.34)
+    for j in range(26): put(T1 + 0.2 + 2.4 * rng.random(), knock(rng.uniform(260, 900), 0.10), 0.10 * rng.uniform(0.3, 1.2), rng.uniform(-0.8, 0.8))
+    # 8 it lets go
+    put(D + 0.08, iron(300, 2.4), 0.46); put(D + 0.10, chain(0.7, 30), 0.16); put(D + 0.35, sound("rise", 0, 2.0, 0.1), 0.16); put(D + 0.4, swish(2.05, 60, 1500, 0.95), 0.74); w = D + 2.42; put(w, sound("boom-3", 0, 3.4, 0.8), 0.80); put(w, stone(1.4, 60), 0.70); put(w, splash(1.6), 0.80); put(w + 0.02, burst(2.4, 160, 7600, 2.0, 0.02), 0.52)
+    # 9 one little rope
+    A, W, S_ = q["rope"], q["wait"], q["rope"] + 4.95; bed(A + 0.2, W + 0.1, lambda d: noise(d, 160, 1100) * slowly(int(d * SR), 1.3, 0.3)[:, None], 0.060, 0.2, 0.3); bed(A + 0.3, A + 2.4, lambda d: murmur(d), 0.13, 0.3, 0.8); put(A + 1.5, swish(1.7, 90, 1100, 0.55), 0.30); [put(A + a, creak(0.9, 150), 0.12, -0.05) for a in (3.0, 4.1)]; put(S_ - 0.06, swish(0.34, 260, 2600, 0.4), 0.26); put(S_, creak(0.4, 230), 0.16)
+    bed(S_ + 0.15, W - 0.1, lambda d: murmur(d, 1), 0.50, 0.08, 0.5)
+    for j in range(130): u = rng.random() ** 1.3; put(S_ + 0.12 + 1.7 * u, (gold(rng.uniform(500, 1500), 0.35, 0.8) if j % 3 == 0 else knock(rng.uniform(240, 760), 0.13)), 0.075 * (1.15 - 0.6 * u) * rng.uniform(0.4, 1.3), rng.uniform(-0.9, 0.9))
+    for j in range(150): put(S_ + 0.35 + 1.75 * rng.random(), footfall(1.0), 0.13 * rng.uniform(0.3, 1.1), rng.uniform(-0.9, 0.9))
+    # 10 eight months of shadows
+    K = q["count"]; put(W - 0.1, swish(1.7, 70, 900, 0.5, (-0.7, 0)), 0.30); put(W + 1.4, swish(1.7, 70, 900, 0.5, (0, 0.7)), 0.28)
+    for t in furrows(): place(out, scratch(0.26) * env(int(0.26 * SR), 0.02, 0.12)[:, None], t, 0.24); place(out, knock(1500, 0.05), t, 0.05)
+    # 11 stone after stone
+    for j, t in enumerate(courses()): place(out, stone(0.6, 130 + 9 * j), t, 0.40 if j < 3 else 0.22, 0.0); place(out, knock(900 + 70 * j, 0.07), t, 0.10)
+    X = q["feast"]; put(K + 2.0, swish(3.3, 70, 1500, 0.75), 0.38); bed(K, X - 0.1, lambda d: noise(d, 200, 900) * slowly(int(d * SR), 1.4, 0.3)[:, None], 0.050)
+    # 12 the night of wine; ladders
+    Y = q["order"]; bed(X, q["circles"] - 0.2, lambda d: noise(d, 4200, 5200) * (0.35 + 0.65 * (np.sin(2 * np.pi * 14 * np.arange(int(d * SR)) / SR) > 0.2) * slowly(int(d * SR), 3, 0.2))[:, None], 0.022, 0.2, 0.3); bed(X, X + 3.4, lambda d: murmur(d), 0.12, 0.2, 0.9); out += fire(film(X), film(q["circles"] - 0.1), 0.040)
+    for t in np.sort(X + 0.2 + 2.6 * rng.random(9)): put(t, gold(rng.uniform(1500, 3000), 0.8), 0.020 * rng.uniform(0.5, 1.5), rng.uniform(-0.9, 0.9))
+    snore = lambda: bandpass(rng.standard_normal(int(1.0 * SR)), 90, 520) * np.sin(np.pi * np.linspace(0, 1, int(1.0 * SR))) ** 1.5 * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 31 * secs(1.0)))); put(X + 0.45, snore(), 0.17, -0.3); put(X + 1.95, snore(), 0.17, -0.3)
+    put(X + 2.3, swish(1.8, 90, 1500, 0.65), 0.36); L_ = X + 4.55
+    for i in range(9): put(L_ + 0.16 * i - 1.0, swish(1.0, 90, 1000, 0.92), 0.26 if i == 0 else 0.10, 0.25 * ((i & 1) * 2 - 1) * (i > 0)); put(L_ + 0.16 * i, stone(1.0, 150), 0.62 if i == 0 else 0.26, 0.2 * ((i & 1) * 2 - 1) * (i > 0)); put(L_ + 0.16 * i, knock(420, 0.2), 0.34 if i == 0 else 0.16)
+    for j in range(16): put(L_ + 0.5 + 0.12 * j, knock(rng.uniform(300, 520), 0.09), 0.11 * rng.uniform(0.6, 1.2), rng.uniform(-0.4, 0.4))
+    put(Y - 0.15, swish(0.8, 120, 1700, 0.6), 0.24)
+    # 13 the last night
+    C, Z, B = q["circles"], q["foot"], q["dark"]; put(C - 0.25, swish(1.0, 100, 1500, 0.5), 0.26); out += fire(film(C), film(Z + 0.6), 0.022); talk = SCORE["said"]["I1"][20] + 0.55; place(out, scratch(talk - M["circles"]) * env(int((talk - M["circles"]) * SR), 0.2, 0.15)[:, None], M["circles"], 0.13)
+    for j in range(5): put(C + 0.05 + 0.42 * j, footfall(1.0), 0.30 + 0.05 * j, 0.3 - 0.05 * j); put(C + 0.09 + 0.42 * j, chain(0.12, 7), 0.045, 0.3)
+    put(Z + 0.42, stone(1.0, 72), 0.62); put(Z + 0.42, bandpass(rng.standard_normal(int(0.5 * SR)), 900, 6200) * np.exp(-secs(0.5) * 11), 0.34); put(Z + 0.42, footfall(1.3), 0.60); put(Z + 0.75, bandpass(rng.standard_normal(int(0.4 * SR)), 300, 1600) * np.exp(-secs(0.4) * 9), 0.16)
+    V = q["thorns"]; bed(B + 0.4, V + 0.6, lambda d: noise(d, 2600, 8000) * (slowly(int(d * SR), 2.4, 0.1) ** 1.6)[:, None] + noise(d, 120, 500) * 0.5, 0.085, 0.5, 0.8)
+    # 14 the thorns
+    U = q["shapes"]; bed(V + 0.2, U - 0.3, lambda d: noise(d, 200, 1500) * slowly(int(d * SR), 1.1, 0.3)[:, None], 0.060, 0.5, 0.8)
+    for j in range(60): u = rng.random(); put(V + 0.5 + 3.4 * u, bandpass(rng.standard_normal(int(0.09 * SR)), 900, 6800) * np.exp(-secs(0.09) * 50), 0.13 * rng.uniform(0.3, 1.3), rng.uniform(-0.8, 0.8))
+    [put(V + a, creak(0.7, 190), 0.10, b) for a, b in ((0.8, -0.4), (1.6, 0.4), (2.6, 0.0))]
+    chirp = lambda f: np.concatenate([np.sin(2 * np.pi * np.cumsum(f * (1 + 0.16 * np.sin(np.pi * secs(0.07) / 0.07))) / SR) * np.hanning(int(0.07 * SR)) for _ in range(3)]); [put(V + a, chirp(f), 0.030, b) for a, f, b in ((2.2, 3400, -0.6), (3.9, 3900, 0.7), (5.4, 3300, -0.4), (6.3, 4100, 0.5))]
+    # 15 the ball becomes gold, light runs round it
+    I = q["like"]; put(U + 0.85, gold(587, 3.2), 0.10); put(U + 0.9, gold(880, 2.8), 0.07, 0.2); out += shimmer(film(U + 0.8), film(U + 3.2), 130, 0.050, 2400, 7600); put(U + 0.95, swish(0.9, 300, 3600, 0.5, (-0.5, 0.5)), 0.18); put(U + 1.95, swish(0.9, 300, 3600, 0.5, (0.5, -0.5)), 0.18); put(U + 2.0, gold(1175, 2.2), 0.05, -0.2)
+    # 16 written with a finger; and the drawing turns into the ship again
+    J = q["sand"]; put(I - 0.25, swish(0.9, 120, 1700, 0.5), 0.22); bed(I, I + 1.9, scratch, 0.15, 0.1, 0.15); bed(J + 0.1, J + 2.3, scratch, 0.15, 0.15, 0.2); put(J + 0.6, swish(2.6, 70, 1100, 0.6), 0.28); put(q["end"] - 1.35, swish(1.4, 90, 2600, 0.97), 0.55); put(q["end"] - 1.3, sound("rise", 0.6, 2.0, 0.1), 0.14)
     return circle(out)
 
 
@@ -358,6 +394,7 @@ def main():
     voice, _ = sf.read(ROOT / "public" / "audio" / "voice.wav"); pool = ProcessPoolExecutor(2); a, b = pool.submit(effects), pool.submit(music); fx, score = a.result(), b.result(); pool.shutdown(); score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 1.42
     # quiet scenes come nearer, loud ones step back a little: a slow hand on the fader, never a jump
     around = lambda x, d: np.sqrt(sosfiltfilt(butter(1, 1 / d, "low", fs=SR, output="sos"), np.concatenate([x[-8 * SR :], x, x[: 8 * SR]]).mean(1) ** 2)[8 * SR : -8 * SR].clip(1e-10)); level = around(score, 2.4); score = score * ((0.080 / level) ** 0.60).clip(0.4, 4.5)[:, None] * 1.15; level = around(fx, 3.0); fx = fx * ((0.055 / level) ** 0.30).clip(0.6, 2.2)[:, None] * 0.85
+    hush = window(0, STOPS, 0.01, 0.45)[:N] + window(WAKES, DUR + 1, 0.6, 0.01)[:N]; score = score * np.clip(hush, 0.03, 1)[:, None]          # after "my circles" nobody plays
     both = make_room(voice, score + fx); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
     mix = np.tanh(sum(parts.values()) * 0.92) * MIX_LEVEL; assert np.abs(mix).max() < 0.96, np.abs(mix).max(); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:
