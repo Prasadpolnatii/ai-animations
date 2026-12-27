@@ -8,6 +8,7 @@ The voice model hurries when a passage is long: above thirty words it speaks 20 
 films of the channel it was 13 to 16. So a passage is two or three sentences that belong together, and there are many takes of each.
 """
 import json
+import os
 import pathlib
 import re
 import sys
@@ -17,7 +18,8 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-ORDER = json.loads((HERE / "casting.json").read_text()) if (HERE / "casting.json").exists() else {"passages": {}, "seeds": []}
+CASTING = pathlib.Path(os.environ.get("CASTING", HERE / "casting.json"))
+ORDER = json.loads(CASTING.read_text()) if CASTING.exists() else {"passages": {}, "seeds": []}
 letters = lambda w: len(re.sub(r"[^a-z0-9']", "", w.lower()))
 
 
