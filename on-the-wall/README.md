@@ -18,6 +18,7 @@ OIDN=$(bash scripts/tools.sh) bash lens/build.sh
 build/lens sound src/labels.json 0 0 0    # where the names of the map stand in every picture
 bash scripts/pictures.sh 1080 && bash scripts/finish.sh 1080     # or .github/render.json: twenty computers
 bash scripts/lay.sh 1080 PIECES [NEWER_PIECES ...]               # joins pieces that were drawn without words
+bash scripts/deliver.sh out/on-the-wall-2160x3840.mp4 out/deliver  # a master for uploading and a lighter copy for sending
 ```
 
 `SET=hall LENS_LOOK=x,y,z,x,y,z,fov build/lens still look.jpg 360 640 22.4` looks at one set from anywhere; `SET=portrait … 0.3` shows
