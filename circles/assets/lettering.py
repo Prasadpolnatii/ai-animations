@@ -1,4 +1,4 @@
-"""The painted words of the first picture: a mask for the brick wall.    python3 assets/lettering.py public/fonts assets/letters
+"""Words written into the sand.    python3 assets/lettering.py public/fonts assets/letters
 
 paint.png, paint-end.png  red: how much paint lies there, green: how thick it is (drops run down), blue: fine spray round the letters. 3.0 m wide, 1 pixel = 1.5 mm
 """
@@ -37,23 +37,21 @@ def paint(words, out, seed):
     Image.fromarray((np.stack([body, np.clip(thick, 0, 1), np.clip(spray, 0, 1)], -1) * 255).astype(np.uint8)).save(f"{OUT}/{out}.png", optimize=True)
 
 
-paint((("THE", .50), ("WRITING", .985), ("IS ON", .74), ("THE", .50), ("WALL", .985)), "paint", 7)
-paint((("LIKE", .74), ("SHARE", .90), ("SUBSCRIBE", .985)), "paint-end", 8)
-
-# ---- the clay cylinder: what is pressed into it, after the text of Nabonidus' cylinders from Ur ----
+# ---- words that a finger writes into the sand: how far every point is from the edge of its letter (0.5 = on it) ----
 from scipy.ndimage import distance_transform_edt
-C = "/".join(__file__.split("/")[:-1]) + "/fonts/NotoSansCuneiform.ttf"
-NAME = "𒁹𒀭𒂗𒈗𒋀"          # Bel-shar-usur: Belshazzar
-ROWS = ["𒁹𒀭𒀝𒉎𒌇 𒈗 𒁷𒌁𒆠 𒍝𒉏 𒂍𒊕𒅍 𒅇 𒂍𒍣𒁕", "𒉌𒁹 𒀭𒎌 𒃲𒎌 𒀀𒈾𒆪 𒂍𒈗𒅆𒃲𒂵𒋛𒊓", "𒅆𒂍𒉪 𒊮 𒂍𒄑𒉡𒃲 𒊮 𒆠𒂊𒋾 𒋾𒅎𒋼𒂗 𒆷𒁉𒊑", "𒀭𒂗𒍪 𒂗 𒀭𒎌 𒊮 𒀭𒂊 𒅇 𒆠𒋾 𒈗 𒀭𒎌", "𒅇 𒊭 " + NAME + " 𒌉 𒊕𒌅𒌑 𒍣𒀉 𒊮𒁉𒅀", "𒁍𒈛𒋾 𒄿𒇻𒋾𒅗 𒃲𒋾 𒊮𒁍𒍑 𒋗𒍑𒆥𒈠", "𒀀𒀀 𒅕𒃻𒀀 𒄭𒋾𒋾 𒆷𒇷𒂊 𒁷 𒇺𒁉", "𒁀𒆷𒌅 𒌓𒈨𒌍 𒊒𒆪𒌅 𒀀𒈾 𒅆𒊑𒅅𒋾 𒋗𒊑𒅗"]
-w, rowh = 3072, 190; h = rowh * len(ROWS); im = Image.new("L", (w, h), 0); name = Image.new("L", (w, h), 0); dn = ImageDraw.Draw(name); dc = ImageDraw.Draw(im)
-for i, r in enumerate(ROWS):
-    q = ImageFont.truetype(C, 150); L = dc.textlength(r, font=q); q = ImageFont.truetype(C, int(150 * min(1.0, (w - 90) / L))); L = dc.textlength(r, font=q); parts = r.split(" "); x = 45; gap = (w - 90 - sum(dc.textlength(p, font=q) for p in parts)) / max(1, len(parts) - 1)
-    for p in parts: dc.text((x, i * rowh + rowh * .5), p, font=q, fill=255, anchor="lm"); (dn.text((x, i * rowh + rowh * .5), p, font=q, fill=255, anchor="lm") if p == NAME else None); x += dc.textlength(p, font=q) + gap
-m = np.asarray(im).astype("f") / 255 > .5; e = distance_transform_edt(m); deep = np.clip(e / 7, 0, 1) ** .75 * (.75 + .25 * np.clip(e / 16, 0, 1)); deep = gaussian_filter(deep, .8); up = gaussian_filter(m.astype("f"), 5) * (1 - m); lines = np.zeros((h, w), "f")
-for i in range(len(ROWS)): lines[i * rowh - (i > 0) * 2 : i * rowh + 3] = 1
-Image.fromarray((np.stack([np.clip(np.maximum(deep, .45 * gaussian_filter(lines, 1.2)), 0, 1), np.clip(up * 1.4, 0, 1), gaussian_filter((np.asarray(name) > 128).astype("f"), 1.0)], -1) * 255).astype(np.uint8)).save(OUT + "/clay.png", optimize=True); print("clay.png", w, h, "the name at", np.argwhere(np.asarray(name) > 128).min(0)[::-1] / [w, h], np.argwhere(np.asarray(name) > 128).max(0)[::-1] / [w, h])
-# ---- 1, 2, 3: how far every point is from the edge of the figure (0.5 = on it; 1 = 0.12 of the height inside) ----
-D = []
-for k in "123":
-    im = Image.new("L", (512, 640), 0); q = font(620); b = q.getbbox(k); ImageDraw.Draw(im).text(((512 - (b[2] - b[0])) / 2 - b[0], (640 - (b[3] - b[1])) / 2 - b[1]), k, font=q, fill=255); a = np.asarray(im) > 128; D.append(np.clip(.5 + (distance_transform_edt(a) - distance_transform_edt(~a)) / 153, 0, 1))
-Image.fromarray((np.stack(D, -1) * 255).astype(np.uint8)).save(OUT + "/digits.png", optimize=True); print("digits.png")
+def words(names, out, w=1600, h=400):
+    D = []
+    for k in names:
+        im = Image.new("L", (w, h), 0); size = 330
+        while True:
+            q = font(size); b = q.getbbox(k)
+            if b[2] - b[0] < w - 90 and b[3] - b[1] < h - 90: break
+            size -= 6
+        ImageDraw.Draw(im).text(((w - (b[2] - b[0])) / 2 - b[0], (h - (b[3] - b[1])) / 2 - b[1]), k, font=q, fill=255); a = np.asarray(im) > 128
+        n = gaussian_filter(np.random.default_rng(3).standard_normal((h, w)), 14) * 60; Y, X = np.mgrid[0:h, 0:w].astype("f"); a = map_coordinates(a.astype("f"), [Y + n, X + n], order=1) > .5
+        D.append(np.clip(.5 + (distance_transform_edt(a) - distance_transform_edt(~a)) / 90, 0, 1))
+    Image.fromarray((np.stack(D, -1) * 255).astype(np.uint8)).save(f"{OUT}/{out}.png", optimize=True); print(out, "written")
+
+
+words(("ROME", "SYRACUSE", "CARTHAGE"), "sand-names")
+words(("LIKE", "SHARE", "SUBSCRIBE"), "sand-end")

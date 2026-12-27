@@ -1,4 +1,4 @@
-"""The real geography on the wall of glazed bricks: from the Nile to Persia.
+"""The real geography that is drawn in the sand: Rome, Sicily, Carthage and the sea between them.
 
     python map/build_map.py CACHE_DIR OUT_DIR
 
@@ -15,7 +15,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 
 CACHE, OUT = sys.argv[1], sys.argv[2]
 DEM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"; NE = "https://naturalearth.s3.amazonaws.com/10m_physical/{}.zip"
-LON0, LAT0, KM = 43.5, 30.0, 150.0                # the middle of the map; one metre on the wall is 150 km
+LON0, LAT0, KM = 13.6, 39.2, 150.0                # the middle of the map; one metre is 150 km
 KX, KY = 111.32 * math.cos(math.radians(LAT0)) / KM, 110.9 / KM
 mx = lambda lon: (np.asarray(lon, float) + 180) / 360
 def my(lat):
@@ -58,7 +58,7 @@ def wall():
         q = px(p)
         if near(q) and a.get("scalerank", 9) <= 6: cv2.fillPoly(lakes, [fix(q)], 1, shift=4)
     dry = (land > 0) & (lakes == 0); d = (distance_transform_edt(dry) - distance_transform_edt(~dry)) * STEP / F; d = cv2.resize(gaussian_filter(d.astype("f"), 1.6), (w, h), interpolation=cv2.INTER_AREA)
-    line = np.ones((h * F, w * F), np.uint8); names = {"Nile", "Tigris", "Euphrates", "Jordan", "Shatt al Arab", "Karun", "Khabur", "Al Khabur", "Firat", "Dicle", "Furat", "Damietta Branch", "Rosetta Branch", "Damietta", "Rosetta", "Karkheh", "Diyala", "Great Zab", "Dez"}; n = 0
+    line = np.ones((h * F, w * F), np.uint8); names = {"Po", "Tiber", "Tevere", "Arno", "Rhone", "Rhône", "Ebro", "Danube"}; n = 0
     for p, a in shapes("ne_10m_rivers_lake_centerlines"):
         q = px(p)
         if near(q) and any(k in names for k in (a.get("name"), a.get("name_en"), a.get("name_alt"))): cv2.polylines(line, [fix(q)], False, 0, 1, cv2.LINE_8, shift=4); n += 1
