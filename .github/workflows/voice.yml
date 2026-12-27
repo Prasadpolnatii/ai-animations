@@ -1,0 +1,64 @@
+name: Cast the voice
+
+# The narrator speaks every passage of a film many times, on twenty computers at once; the best take of each is chosen by ear and measure.
+# To start: change FILM/audio/casting.json (passages, seeds) and .github/voice.json, and push. The takes are under "Artifacts" for one day.
+on:
+  push:
+    branches: ["claude/awesome-brahmagupta-vdnzt3"]
+    paths: [".github/voice.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-${{ github.sha }}
+
+jobs:
+  plan:
+    name: Share out the takes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      film: ${{ steps.order.outputs.film }}
+      jobs: ${{ steps.order.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            on-the-wall/audio
+      - id: order
+        run: |
+          film=$(jq -r .film .github/voice.json); pip install -q numpy
+          { echo "film=$film"; echo "jobs=$(python3 "$film/audio/cast.py" plan "$(jq -r .computers .github/voice.json)")"; } | tee -a "$GITHUB_OUTPUT"
+
+  speak:
+    name: Speak (${{ matrix.job.n }})
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ${{ needs.plan.outputs.film }}/audio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 faster-whisper==1.2.1 soundfile "setuptools<81"
+      - working-directory: ${{ needs.plan.outputs.film }}
+        env:
+          TQDM_DISABLE: "1"
+        run: python audio/cast.py draw takes ${{ matrix.job.takes }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: takes-${{ matrix.job.n }}
+          path: ${{ needs.plan.outputs.film }}/takes
+          retention-days: 1
