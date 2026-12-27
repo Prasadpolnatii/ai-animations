@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 width=$1; shift; out="out/$width"; total=$(python3 -c "import json; s=json.load(open('src/score.json')); print(round(s['duration']*s['fps']))")
 w="$out/words"
 if [ "$(ls "$w" 2>/dev/null | grep -c png || true)" != "$total" ]; then rm -rf out/bundle "$w"; npx remotion bundle --out-dir=out/bundle --log=error > /dev/null; npx remotion render out/bundle Words "$w" --sequence --image-format=png --scale=$((width / 1080)) --concurrency=4 --log=error --muted; fi
-if [ "$width" -gt 1500 ]; then rate="-crf 18 -maxrate 38M -bufsize 57M"; else rate="-crf 19 -maxrate 13M -bufsize 26M"; fi
+if [ "$width" -gt 1500 ]; then rate="-crf 16 -maxrate 66M -bufsize 99M"; else rate="-crf 19 -maxrate 13M -bufsize 26M"; fi
 first=$(ls "$w" | sed -n 1p); pad=${first##*-}; pad=${pad%.png}; export rate pad=${#pad} out w; mkdir -p "$out/film"
 PART="${PART:-0}" python3 - "$total" "$@" > "$out/segments.txt" <<'P'
 import glob, os, subprocess, sys
