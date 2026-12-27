@@ -59,9 +59,9 @@ export const NAMES: { from: number; to: number; text: string[]; size: number; x?
   { from: 14.34, to: 16.12, text: ["PAKISTAN"], size: 84, pin: "pakistan" },
   { from: 15.3, to: 16.12, text: ["RUSSIA"], size: 84, pin: "russia" },
   { from: 22.76, to: 24.4, text: ["AFRICA"], size: 104, x: 762, y: 560 },
-  { from: 23.42, to: 24.4, text: ["MADAGASCAR"], size: 84, x: 336, y: 700 },
+  { from: 23.42, to: 24.4, text: ["MADAGASCAR"], size: 84, x: 374, y: 700 },
   { from: 25.78, to: 27.72, text: ["SOUTH", "AMERICA"], size: 92, x: 286, y: 470 },
-  { from: 26.84, to: 27.72, text: ["ANTARCTICA"], size: 84, x: 770, y: 740 },
+  { from: 26.84, to: 27.72, text: ["ANTARCTICA"], size: 84, x: 736, y: 740 },
 ];
 /** Numbers that run. */
 const go = (t: number, a: number, b: number) => { const x = clamp((t - a) / (b - a)); return x * x * x * (x * (x * 6 - 15) + 10); };
