@@ -1,13 +1,13 @@
-"""Speak the script in the channel's own narrator voice (Chatterbox's built-in one), in long passages, so that one sentence flows into the next.
+"""The narrator: the channel's own voice (Chatterbox's built-in one, exaggeration 0.55, cfg 0.35), at his own speed.
 
     pip install chatterbox-tts==0.1.7 torch==2.6.0 torchaudio==2.6.0 faster-whisper soundfile     # Python 3.11
-    python audio/narrate.py draw [ID[:SEED] ...]     # the model speaks -> audio/takes/ID.npy (its picture of the speech) and ID-words.json
-    python audio/narrate.py tell [ID ...]            # the same speech at its own speed, with real rests between sentences -> audio/takes/ID.wav
+    python audio/cast.py draw audio/takes/parts B1:85 ...     # the model speaks a passage; many takes, the best is chosen (cast.py)
+    python audio/narrate.py [ID ...]                          # the chosen takes become the story -> audio/takes/ID.wav
 
-Every word keeps the speed at which it was spoken (about 3.8 words a second inside the sentences): drawing the speech out makes it sound
-like a film in slow motion. Only the rests between two sentences, where the model hardly breathes, become a little longer, in its
-picture of the speech (the mel spectrogram, 50 columns a second), before the vocoder turns it into sound. Nothing is cut: a passage is
-one breath from its first word to its last.
+He is never drawn out or hurried: every word keeps the speed at which it was spoken. (An earlier version of this film made him 1.3 times
+slower. It sounded like a film in slow motion, and a listener noticed at once.) The passages of a scene are laid together in the picture
+of the speech, the mel spectrogram, 50 columns a second, with real rests between them, and go through the vocoder in one piece: the
+sound of the room never stops, and nothing is cut.
 """
 import json
 import pathlib
@@ -17,17 +17,16 @@ import sys
 import numpy as np
 
 TAKES = pathlib.Path(__file__).resolve().parent / "takes"
-SLOWER = 1.0                                  # the words keep their own speed
 FPS = 50                                      # columns of the mel spectrogram in a second
 
-# id: (seed, passage, how long he rests after a sentence, in seconds; everything else as he does himself)
-LINES = {
-    # the end of the film and its beginning are one take: the film runs in a circle
-    "A": (87, "Please like, share, and subscribe. And the next time somebody tells you, the writing is on the wall. Everybody says it. But what did it say?", {"subscribe.": .36, "you,": .34, "wall.": .40, "it.": .34}),
-    "B": (88, "The last night of Babylon. A thousand guests drink from golden cups, stolen from God's temple. Then a hand appears, and writes four words on the wall. Nobody can read them. The king is shaking. Read this, he says, and you will be third in my kingdom. Third? Why not second?", {"Babylon.": .72, "temple.": .48, "wall.": .42, "them.": .36, "shaking.": .44, "kingdom.": .48, "Third?": .40}),
-    "C": (87, "For two thousand years, nobody found this king outside the Bible. Then his name came out of the ground, written in clay. He was only the son. The real king, his father, spent ten years in the desert. So the father was first. The son was second. Third was all he could give.", {"Bible.": .86, "clay.": .48, "son.": .42, "desert.": .48, "first.": .36, "second.": .38}),
-    "D": (87, "And the writing? Only Daniel could read it. Counted. Counted. Weighed. Divided. God had weighed him, and he was too light. That same night, an army walked in, under the wall.", {"writing?": .38, "it.": .50, "Counted.": .42, "Weighed.": .42, "Divided.": .56, "light.": .54}),
-    "E": (87, "They found that room. White plaster walls, just as the Bible says. The wall fell. The words did not.", {"room.": .42, "says.": .50, "fell.": .46}),
+# scene: the takes he is told with, and how long he rests after a sentence, in seconds (his own rest, if that is longer)
+STORY = {
+    # the end of the film and its beginning are one breath: the film runs in a circle
+    "A": (["A1-85", "A2-85"], {"subscribe.": .60, "wall.": .45, "it.": .40}),
+    "B": (["B1-85", "B2-85", "B3-85"], {"Babylon.": .80, "temple.": .60, "wall.": .50, "them.": .45, "shaking.": .60, "kingdom.": .60, "Third?": .50}),
+    "C": (["C1-85", "C2-85", "C3-85"], {"Bible.": .80, "clay.": .60, "son.": .50, "desert.": .60, "first.": .45, "second.": .45}),
+    "D": (["D1-85", "D2-85"], {"writing?": .45, "it.": .60, "Counted.": .45, "Weighed.": .45, "Divided.": .70, "light.": .60}),
+    "E": (["E1-85"], {"room.": .50, "says.": .60, "fell.": .55}),
 }
 plain = lambda s: re.sub(r"[^a-z0-9' ]", " ", s.lower().replace("-", " ")).split()
 
@@ -65,12 +64,33 @@ def draw(model, text, seed, exaggeration=0.55, cfg=0.35):
     return mel[0].cpu().numpy()
 
 
+def settle(words, x, rate, quiet=-44.0, least=0.05):
+    """Speech-to-text puts the end of a word too early now and then: every real silence is measured, and the words beside it are moved to where the
+    sound truly stops and starts."""
+    hop = int(0.005 * rate); level = 20 * np.log10(np.sqrt(np.convolve(x**2, np.ones(4 * hop) / (4 * hop), "same")[::hop]) + 1e-9); still = level < quiet; words = [list(w) for w in words]; runs, i = [], 0
+    while i < len(still):
+        j = i
+        while j < len(still) and still[j]: j += 1
+        if j > i and (j - i) * 0.005 >= least: runs.append((i * 0.005, j * 0.005))
+        i = max(j, i + 1)
+    for a, b in runs:
+        if a < 0.02: words[0][1] = round(b, 3); continue
+        if b > len(x) / rate - 0.03: words[-1][2] = round(a, 3); continue
+        if a > words[-1][1] + 0.08: continue                       # the little stop before the last "k" or "t" belongs to the word
+        k = min(range(len(words) - 1), key=lambda n: abs((words[n][2] + words[n + 1][1]) / 2 - (a + b) / 2)); edge = (words[k][2] + words[k + 1][1]) / 2
+        if a - 0.35 < edge < b + 0.35 and b - a > 0.05: words[k][2], words[k + 1][1] = round(a, 3), round(b, 3)
+    for w in words: w[2] = max(w[2], w[1] + 0.05)
+    return words
+
+
 def heard(path):
     """Each word with its start and end in seconds."""
+    import soundfile as sf
     from faster_whisper import WhisperModel
     heard.model = getattr(heard, "model", None) or WhisperModel("small.en", device="cpu", compute_type="int8")
     parts, _ = heard.model.transcribe(str(path), language="en", word_timestamps=True, beam_size=5)
-    return [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for p in parts for w in p.words]
+    wave, rate = sf.read(path)
+    return settle([[w.word.strip(), round(w.start, 3), round(w.end, 3)] for p in parts for w in p.words], wave, rate)
 
 
 def words_of(line, found):
@@ -81,28 +101,54 @@ def words_of(line, found):
     return [[a, b[1], b[2]] for a, b in zip(said, found)]
 
 
-def shape(mel, words, waits, slower=SLOWER):
-    """Draws the speech out in time. Returns the new spectrogram, and when each word is spoken now."""
+def edges(mel, words):
+    """A take without the silence around it; its words count from its first sound."""
+    loud = np.log(np.exp(mel).mean(0) + 1e-9)
+    on = np.flatnonzero(loud > np.percentile(loud, 90) - 5.5)
+    a, b = max(0, min(on[0], int(words[0][1] * FPS) + 5) - 3), min(mel.shape[1], max(on[on < words[-1][2] * FPS + 15][-1], int(words[-1][2] * FPS) - 5) + 6)
+    return mel[:, a:b], [[w, round(x - a / FPS, 3), round(min(y, b / FPS) - a / FPS, 3)] for w, x, y in words]
+
+
+def join(parts, waits):
+    """The passages of one scene, equally loud, with a rest of true quiet between them."""
+    level = lambda m: np.median(np.sort(np.log(np.exp(m).mean(0) + 1e-9))[-m.shape[1] // 2 :])
+    parts = [edges(m, w) for m, w in parts]
+    middle = np.mean([level(m) for m, _ in parts])
+    out, words = [], []
+    for m, w in parts:
+        if out:
+            n = round(waits[words[-1][0]] * FPS)
+            quiet = np.stack([x[:, np.argsort(x.mean(0))[:4]].mean(1) for x, _ in parts], 1).min(1)
+            gap = np.repeat(quiet[:, None], n, 1)
+            ramp = np.linspace(0, 1, 5)[1:-1]
+            gap[:, :3] = out[-1][:, -1:] * (1 - ramp) + gap[:, :3] * ramp
+            gap[:, -3:] = m[:, :1] * ramp + gap[:, -3:] * (1 - ramp)
+            out.append(gap)
+        at = sum(x.shape[1] for x in out) / FPS
+        out.append(m + (middle - level(m)))
+        words += [[t, round(a + at, 3), round(b + at, 3)] for t, a, b in w]
+    return np.concatenate(out, 1), words
+
+
+def rest(mel, words, waits):
+    """Lengthens the rests inside a passage where he hardly breathes. Returns the spectrogram, and when each word is spoken now."""
     n = mel.shape[1]
     loud = np.log(np.exp(mel).mean(0) + 1e-9)
     loud = np.convolve(np.pad(loud, 1, mode="edge"), np.ones(3) / 3, "valid")
     top = np.percentile(loud, 90)
-    change = np.r_[0, np.abs(np.diff(mel, axis=1)).mean(0)]
-    change = np.convolve(np.pad(np.maximum(change, np.r_[change[1:], 0]), 1, mode="edge"), [.25, .5, .25], "valid")
-    steady = np.clip(1.6 - change / np.median(change[loud > top - 3.5]), .25, 1.25)
     hush = mel[:, np.argsort(loud)[: max(3, n // 60)]].mean(1)
     mel = mel.copy()
-    pace = 1 + (slower - 1) * steady / steady[loud > top - 3.5].mean()                 # how many new columns each old one becomes
+    pace = np.ones(n)                                                              # how many columns each one becomes: one, except in the quiet
     for i, (w, _, end) in enumerate(words[:-1]):
         want = waits.get(w, 0)
         if not want:
             continue
-        a, b = int((end - .16) * FPS), int((words[i + 1][1] + .16) * FPS)                # the pause is somewhere between these two words
+        a, b = int((end - .16) * FPS), int((words[i + 1][1] + .16) * FPS)            # the pause is somewhere between these two words
         a, b = max(0, a), min(n, b)
         low = loud[a:b].min()
         still = np.flatnonzero(loud[a:b] < max(low + 1.1, top - 6.5)) + a
         k = a + int(loud[a:b].argmin())
-        if low > top - 4.4:                                                      # he did not stop here: a pause would sound like a cut
+        if low > top - 4.4:                                                          # he did not stop here: a pause would sound like a cut
             print(f"      {w:12s} flows on   (quietest {low - top:.1f})")
             continue
         lo = hi = k
@@ -110,10 +156,11 @@ def shape(mel, words, waits, slower=SLOWER):
         while hi + 1 in still: hi += 1
         span = hi - lo + 1
         core = slice(lo + (1 if span > 4 else 0), hi + 1 - (1 if span > 4 else 0))
-        ramp = np.minimum(1, np.minimum(np.arange(core.stop - core.start) + 1, np.arange(core.stop - core.start, 0, -1)) / 2.5)
-        mel[:, core] = mel[:, core] * (1 - ramp) + hush[:, None] * ramp                  # the quiet between two sentences is truly quiet
-        pace[core] = max(1.0, (want * FPS - (span - (core.stop - core.start))) / (core.stop - core.start))
-        print(f"      {w:12s} pause {span / FPS:.2f} -> {want:.2f} s   (quietest {low - top:.1f})")
+        if span / FPS < want:
+            ramp = np.minimum(1, np.minimum(np.arange(core.stop - core.start) + 1, np.arange(core.stop - core.start, 0, -1)) / 2.5)
+            mel[:, core] = mel[:, core] * (1 - ramp) + hush[:, None] * ramp          # the quiet between two sentences is truly quiet
+            pace[core] = max(1.0, (want * FPS - (span - (core.stop - core.start))) / (core.stop - core.start))
+        print(f"      {w:12s} rest {span / FPS:.2f} -> {max(want, span / FPS):.2f} s   (quietest {low - top:.1f})")
     at = np.r_[0, np.cumsum(pace)]
     new = np.arange(int(at[-1])) + .5
     old = np.interp(new, at, np.arange(n + 1)) - .5
@@ -126,29 +173,16 @@ def shape(mel, words, waits, slower=SLOWER):
 def main():
     import soundfile as sf
 
-    mode, ids = sys.argv[1], sys.argv[2:] or list(LINES)
-    TAKES.mkdir(parents=True, exist_ok=True)
     model = voice()
-    for key in ids:
-        key, _, seed = key.partition(":")
-        first, line, waits = LINES[key]
-        name = f"{key}-{seed}" if seed else key
-        if mode == "draw":
-            mel = draw(model, line, int(seed or first))
-            np.save(TAKES / f"{name}.npy", mel.astype(np.float16))
-            wave, rate = sound(model, mel)
-            sf.write(TAKES / f"{name}-fast.wav", wave, rate)
-            found = heard(TAKES / f"{name}-fast.wav")
-            words = words_of(line, found)
-            print(name, f"{len(wave) / rate:.2f} s", "ok" if words else "CHECK " + " ".join(w[0] for w in found), flush=True)
-            (TAKES / f"{name}-words.json").write_text(json.dumps(words or found))
-        else:
-            slow, words = shape(np.load(TAKES / f"{name}.npy").astype("f"), json.loads((TAKES / f"{name}-words.json").read_text()), waits)
-            wave, rate = sound(model, slow)
-            (TAKES / f"{name}-told.json").write_text(json.dumps(words))
-            wave = model.watermarker.apply_watermark(wave, sample_rate=rate)
-            sf.write(TAKES / f"{name}.wav", wave, rate)
-            print(name, f"{len(wave) / rate:.2f} s, {len(line.split()) / (len(wave) / rate):.2f} words a second", flush=True)
+    for key in sys.argv[1:] or list(STORY):
+        names, waits = STORY[key]
+        parts = [(np.load(TAKES / "parts" / f"{n}.npy").astype("f"), json.loads((TAKES / "parts" / f"{n}.json").read_text())["words"]) for n in names]
+        mel, words = rest(*join(parts, waits), waits)
+        wave, rate = sound(model, mel)
+        (TAKES / f"{key}-told.json").write_text(json.dumps(words))
+        wave = model.watermarker.apply_watermark(wave, sample_rate=rate)
+        sf.write(TAKES / f"{key}.wav", wave, rate)
+        print(key, f"{len(wave) / rate:.2f} s", flush=True)
 
 
 if __name__ == "__main__":

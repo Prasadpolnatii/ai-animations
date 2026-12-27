@@ -2,17 +2,20 @@
 
     python audio/score.py     # audio/takes/*-told.json -> src/score.json (marks, and where each passage of the voice lies)
 
-96 beats a minute, four beats to a bar (2.5 s); the film is 25 bars long and runs in a circle. The scenes keep the clock on which they were
-directed ("stage"); audio/clock.py and lens/kit.h lead from one clock to the other.
+The film runs in a circle and is a whole number of beats long. The scenes keep the clock on which they were directed ("stage"): audio/clock.py
+and lens/kit.h lead from one clock to the other.
 """
 import json
 import pathlib
+import re
+
+import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 WORDS = {k: json.loads((HERE / "takes" / f"{k}-told.json").read_text()) for k in "ABCDE"}
 (HERE / "takes" / "words.json").write_text(json.dumps(WORDS) + "\n")
-BEAT, BARS = 0.625, 25
-END = BEAT * 4 * BARS
+BEAT = 0.7                                                                    # the pulse of the music, in seconds
+QUIET = 2.0                                                                   # at least so long nobody speaks before the end passage
 # passage: where its take begins in the film. A is one breath that runs over the end of the film into its beginning.
 LOOP = WORDS["A"][12][1] - 0.13                                              # "... tells you, | the writing is on the wall"
 START = {"B": 0, "C": 0, "D": 0, "E": 0}
@@ -57,14 +60,18 @@ def main():
     m["ruin"] = beat(said("D", 30)[1] + 0.4, 0.5)
     START["E"] = m["ruin"] + 0.35 - WORDS["E"][0][1]
     m["fall"] = beat(said("E", 14)[0], 0.5)                                    # "fell"
+    END = round(np.ceil((START["E"] + WORDS["E"][-1][2] + QUIET + LOOP + 0.02) / BEAT) * BEAT, 3)          # a whole number of beats: the end is the beginning
     m["like"] = round(END - LOOP - 0.02, 3)
     m["end"] = END
     m = {k: round(v, 3) for k, v in m.items()}
     voice = [["A", round(WORDS["A"][12][1] - 0.10, 3), None, round(0.13 - 0.10, 3)]] + [[k, 0, None, round(START[k], 3)] for k in "BCDE"] + [["A", 0, round(WORDS["A"][11][2] + 0.03, 3), m["like"]]]
     old = m["like"] - (START["E"] + WORDS["E"][-1][2])
-    (HERE.parent / "src" / "score.json").write_text(json.dumps({"fps": 30, "duration": END, "beat": BEAT, "marks": m, "stage": STAGE, "voice": voice}, indent=1) + "\n")
+    where = {**START, "A": m["like"]}
+    spoken = {k: [round((0.13 - WORDS["A"][12][1] if k == "A" and i >= 12 else where[k]) + w[1], 3) for i, w in enumerate(WORDS[k])] for k in "ABCDE"}          # when he says each word: the titles belong to them
+    text = json.dumps({"fps": 30, "duration": END, "beat": BEAT, "marks": m, "stage": STAGE, "voice": voice, "said": spoken}, indent=1)
+    (HERE.parent / "src" / "score.json").write_text(re.sub(r"\[\s+([^\[\]]*?)\s+\]", lambda x: "[" + re.sub(r"\s+", " ", x.group(1)) + "]", text) + "\n")
     names = list(m); print("  ".join(f"{k} {m[k]:.2f}" + (f" ({(STAGE[n] - STAGE[k]) / (m[n] - m[k]):.2f}x)" if n else "") for k, n in zip(names, names[1:] + [None])))
-    print("quiet between the last word of E and the end passage:", round(old, 2), "s |", ", ".join(f"{k} {START[k]:.2f}..{START[k] + WORDS[k][-1][2]:.2f}" for k in "BCDE"))
+    print(f"{END} s, {END / BEAT:.0f} beats, {60 / BEAT:.0f} a minute | quiet before the end passage:", round(old, 2), "s |", ", ".join(f"{k} {START[k]:.2f}..{START[k] + WORDS[k][-1][2]:.2f}" for k in "BCDE"))
 
 
 if __name__ == "__main__":

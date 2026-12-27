@@ -2,7 +2,7 @@
 
     python audio/voice.py && python audio/soundtrack.py    # -> public/audio/mix.wav
 
-96 beats a minute, 25 bars of 2.5 seconds. The same soft pulse of eighth notes runs from the first second to the last; what plays it changes
+One pulse, 25 bars. The same soft pulse of eighth notes runs from the first second to the last; what plays it changes
 with the scene, but it never stops, and the last bar leads into the first. Four notes are the seed of everything: two that are the same
 (counted, counted), one high (weighed), one that splits (divided). The narrator is never covered: the music bows slowly, it does not jump.
 """
@@ -21,10 +21,25 @@ from scipy.signal import butter, fftconvolve, sosfiltfilt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 M, DUR, BEAT = SCORE["marks"], SCORE["duration"], SCORE["beat"]
-BAR, TAIL = 4 * BEAT, 6
-LONG = {11: 3, 23: 5}                                                          # two bars that are not four beats long, so that the harmonies change with the scenes
-AT = np.r_[0, np.cumsum([LONG.get(b, 4) for b in range(25)])]                   # the first beat of every bar
-assert AT[-1] * BEAT == DUR, "25 bars must be the whole film"
+TAIL = 6
+
+
+def bars():
+    """The first beat of every bar. The piece has 25 bars of four beats, written on the clock of the stage (3.2 s a bar). Where the narrator is a beat
+    ahead of it or behind, one bar is a beat shorter or longer: the pulse never changes, and the harmonies still change with the scenes."""
+    total, at = round(DUR / BEAT), [0]
+    want = film(np.arange(26) * 3.2) / BEAT
+    for b in range(1, 25):
+        plain = at[-1] + 4
+        off = want[b] - plain
+        at.append(plain + (1 if off > 0.8 else -1 if off < -0.8 else 0))
+    at.append(total)
+    assert 2 <= at[-1] - at[-2] <= 6, at
+    return np.array(at)
+
+
+AT = bars()
+long = lambda b: int(AT[b + 1] - AT[b])                                        # how many beats this bar has
 N = round(DUR * SR)
 MIX_LEVEL = 0.95
 ease = lambda x: x * x * (3 - 2 * x)
@@ -77,6 +92,18 @@ def music():
     p = {k: Part(k) for k in names}; p.update(cello2=Part("cello"), harp2=Part("harp"), slow2=Part("slow_strings"))
     T = lambda bar, beat=0.0: (AT[bar] + beat) * BEAT
     F_ = lambda *p: [(film(a), v) for a, v in p]
+
+    def tune(part, text, bar, beat=0.0, v=84, up=0):
+        """A melody, "|" between its bars: every bar of it starts with the bar of the piece, whatever its length."""
+        out, rows = [], text.split("|")
+        for i, row in enumerate(rows):
+            t, stop = T(bar + i, beat), T(bar + i + 1, beat) if i + 1 < len(rows) else 1e9
+            for w in row.split():
+                n, b = w.split(":")
+                if t < stop - 0.01: out.append((None if n == "-" else n[:-1] + str(int(n[-1]) + up), t))
+                t += float(b) * BEAT
+        part.line(out + [(None, t)], v, 0.98)
+
     # 1 the pulse: eighth notes without end. Cello under everything, harp or plucked strings above it
     loud = curve(*F_((0, 68), (4.4, 72), (7.6, 76), (11.6, 72), (16, 68), (21.2, 74), (27.2, 68), (30.5, 56), (36, 58), (39.6, 78), (48, 84), (52.2, 60), (54.8, 64), (60, 72), (62.4, 84), (64.8, 80), (67.2, 60), (70.8, 72), (72, 82), (76, 70), (80, 68)))
     for h in range(round(DUR / (BEAT / 2))):
@@ -89,7 +116,7 @@ def music():
     for name in ("slow_strings", "slow2", "strings", "bass"):
         for (a, x), (b, y) in zip(sw, sw[1:]): p[name].swell(a, b, x, y)
     for b in range(25):
-        r, th, f = tones(b, 50); d = LONG.get(b, 4) * BEAT * 1.06; [p["slow_strings"].note(k, T(b), d, 74) for k in (r, f, r + 12)]; [p["slow2"].note(k, T(b), d, 66) for k in (th + 12, f + 12)]; p["bass"].note(tones(b, 28)[0], T(b), d, 82)
+        r, th, f = tones(b, 50); d = long(b) * BEAT * 1.06; [p["slow_strings"].note(k, T(b), d, 74) for k in (r, f, r + 12)]; [p["slow2"].note(k, T(b), d, 66) for k in (th + 12, f + 12)]; p["bass"].note(tones(b, 28)[0], T(b), d, 82)
         if b in (2, 3, 13, 14, 15, 22, 23): [p["strings"].note(k, T(b), d, 70) for k in (r + 12, th + 12, f + 12, r + 24)]
     # 3 the four notes
     seed = lambda part, a, up=0, v=78, step=BEAT, last=1.6: [part.note(k + up, a + i * step, step * (last if i == 3 else 1.1), v) for i, k in enumerate((74, 74, 81, 75))] + [part.note(82 + up, a + 3 * step, step * last, v * 0.8)]
@@ -98,32 +125,31 @@ def music():
     [p[n].note(82, M["divide"], 2.6, 66) for n in ("bells", "celesta")]
     write = film(16.7); [p[n].note(k + u, film(16.7 + 0.62 * i), 1.8, v) for i, k in enumerate((74, 74, 81, 75)) for n, u, v in (("bells", 0, 62), ("glock", 12, 48), ("choir", -12, 58))]
     # 4 Babylon by night: voices, a reed flute
-    tune = lambda part, text, a, v=84, up=0, beat=BEAT: part.line([x for x in _line(text, a, up, beat)], v, 0.98)
-    for b in (2, 3): r, th, f = tones(b, 55); [p["choir"].note(k, T(b), BAR * 1.05, 66) for k in (r, th, f)]
-    tune(p["ney"], "A4:.5 Bb4:.5 A4:1 F4:.5 G4:.5 A4:1 | D5:1.5 C5:.5 Bb4:1 A4:1", T(2, 1.5), 74)
+    for b in (2, 3): r, th, f = tones(b, 55); [p["choir"].note(k, T(b), long(b) * BEAT * 1.05, 66) for k in (r, th, f)]
+    tune(p["ney"], "A4:.5 Bb4:.5 A4:1 F4:.5 G4:.5 A4:1 | D5:1.5 C5:.5 Bb4:1 A4:1", 2, 1.5, 74)
     # 5 the feast: lute and dulcimer over the same pulse
     for j, n in enumerate("D4 F4 G4 A4 Bb4 A4 G4 F4 A4 G4 F4 Eb4 D4 Eb4 F4 D4".split()): p["oud"].note(n, M["hall"] + j * BEAT / 4, 0.4, 76 if j % 4 == 0 else 60); p["santur"].note(n[:-1] + str(int(n[-1]) + 1), M["hall"] + 2 * BEAT + j * BEAT / 4 * 0.75 + 0.02, 0.45, 52 if j % 2 else 64)
     # 6 fear: high trembling strings, voices without words
     [p["tremolo"].swell(film(a), film(b), x, y) for a, b, x, y in ((16.6, 21.2, 34, 92), (21.2, 23.2, 92, 60), (23.2, 27.2, 60, 78), (27.2, 29.6, 78, 96))]; [p["tremolo"].note(k, film(a), film(a + d) - film(a), 70) for k, a, d in ((74, 16.6, 4.8), (75, 19.2, 4.0), (81, 21.2, 2.2), (74, 23.2, 4.0), (79, 23.2, 2.4), (76, 25.6, 1.8), (82, 27.2, 2.4), (86, 27.2, 2.4))]
-    for b, v in ((5, 62), (6, 70)): r, th, f = tones(b, 55); [p["oohs"].note(k, T(b), BAR * 1.05, v) for k in (r, th, f)]
-    tune(p["cello2"], "G3:1.5 A3:.5 Bb3:1 D4:1 | C#4:2 E4:2", T(7, 1), 80)
+    for b, v in ((5, 62), (6, 70)): r, th, f = tones(b, 55); [p["oohs"].note(k, T(b), long(b) * BEAT * 1.05, v) for k in (r, th, f)]
+    tune(p["cello2"], "G3:1.5 A3:.5 Bb3:1 D4:1 | C#4:2 E4:2", 7, 1, 80)
     # 7 two thousand years: a reed, far away
-    tune(p["reed"], "D5:2 C5:.5 Bb4:.5 A4:1 | Bb4:1 A4:.5 G4:.5 F4:2 | G4:1 A4:1 G4:1", T(9, 1), 66)
+    tune(p["reed"], "D5:2 C5:.5 Bb4:.5 A4:1 | Bb4:1 A4:.5 G4:.5 F4:2 | G4:1 A4:1 Bb4:1 G4:1", 9, 1, 66)
     seed(p["harp"], T(11, 1.0), 0, 62, BEAT, 2.4)
     # 8 the map: the same four notes become a march
     march = "E4:2 F4:1 E4:1 | D4:1.5 E4:.5 F4:1 A4:1 | Bb4:2 A4:1 F4:1 | G4:1.5 A4:.5 G4:1 E4:1 | D4:3"
-    tune(p["horns"], march, T(12), 74); tune(p["violins"], march, T(12), 60, 1); [p["trombones"].note(k, T(b), BAR * 1.02, 58) for b in (13, 14, 15) for k in tones(b, 43)]; [p["tuba"].note(tones(b, 31)[0], T(b), BAR * 0.98, 70) for b in (13, 14, 15)]
-    for b in (14, 15): r, th, f = tones(b, 57); [p["choir"].note(k, T(b), BAR * 1.04, 64) for k in (r, th, f)]
+    tune(p["horns"], march, 12, 0, 74); tune(p["violins"], march, 12, 0, 60, 1); [p["trombones"].note(k, T(b), long(b) * BEAT * 1.02, 58) for b in (13, 14, 15) for k in tones(b, 43)]; [p["tuba"].note(tones(b, 31)[0], T(b), long(b) * BEAT * 0.98, 70) for b in (13, 14, 15)]
+    for b in (14, 15): r, th, f = tones(b, 57); [p["choir"].note(k, T(b), long(b) * BEAT * 1.04, 64) for k in (r, th, f)]
     # 9 Daniel, and the scales
-    for b in (16, 17): r, th, f = tones(b, 50); [p["choir"].note(k, T(b), BAR * 1.05, 50) for k in (r, f)]
-    tune(p["ney"], "D5:1 Eb5:.5 D5:.5 C5:1 | A4:2", T(16, 0.5), 62)
+    for b in (16, 17): r, th, f = tones(b, 50); [p["choir"].note(k, T(b), long(b) * BEAT * 1.05, 50) for k in (r, f)]
+    tune(p["ney"], "D5:1 Eb5:.5 D5:.5 C5:1 | A4:2", 16, 0.5, 62)
     p["tremolo"].swell(film(59.4), M["river"], 40, 84); [p["tremolo"].note(k, film(59.4), M["river"] - film(59.4), 66) for k in (73, 76, 81)]
     # 10 the army
     for j in range(11): p["trombones"].note((38, 38, 39, 38, 38, 41, 39, 38)[j % 8], T(19, 0.5 + j / 2), 0.26, 44 + 4 * j); p["tuba"].note(26, T(19, 0.5 + j / 2), 0.26, 46 + 4 * j)
     # 11 daylight, and what stays
-    tune(p["ney"], "A4:1 D5:1.5 C5:.5 | Bb4:1.5 A4:.5 F4:2", T(20, 2), 66)
-    end = "A4:1 C5:1 F5:2 | E5:1.5 D5:.5 C5:1 G4:2 | A4:3"
-    tune(p["horns"], end, T(22), 76); tune(p["violins"], end, T(22), 70, 1); tune(p["violins"], end, T(22), 60, 0); [p["choir"].note(k, T(b), BAR * 1.05, 74) for b in (22, 23) for k in tones(b, 57)]; [p["trombones"].note(k, T(b), BAR * 1.02, 60) for b in (22, 23) for k in tones(b, 45)]
+    tune(p["ney"], "A4:1 D5:1.5 C5:.5 | Bb4:1.5 A4:.5 F4:2", 20, 2, 66)
+    end = "A4:1 C5:1 F5:2 | E5:1.5 D5:.5 C5:1 G4:1 | A4:3"
+    tune(p["horns"], end, 22, 0, 76); tune(p["violins"], end, 22, 0, 70, 1); tune(p["violins"], end, 22, 0, 60, 0); [p["choir"].note(k, T(b), long(b) * BEAT * 1.05, 74) for b in (22, 23) for k in tones(b, 57)]; [p["trombones"].note(k, T(b), long(b) * BEAT * 1.02, 60) for b in (22, 23) for k in tones(b, 45)]
     seed(p["celesta"], T(24, 0), 0, 56)
     # 12 drums: a heart, a drum, a march
     drum = lambda t, v, k="D2": (p["taiko"].note(k, t, 0.6, v), p["taiko"].note("A1", t, 0.6, v * 0.8))
@@ -140,12 +166,6 @@ def music():
     dry = buf()
     for k in keys: y = played[k]; w = np.array([np.sqrt(1 - max(0, pan[k])), np.sqrt(1 + min(0, pan[k]))]); m = min(len(y), len(dry)); dry[:m] += y[:m] * w * mixd[k]
     dry += feast_drums(); wet = reverb(dry, 3.4, 1.0); m = min(len(wet), len(dry)); out = dry; out[:m] = dry[:m] * 0.80 + wet[:m] * 0.34; return circle(out)
-
-
-def _line(text, a, up, beat):
-    out, t = [], a
-    for w in text.replace("|", " ").split(): n, b = w.split(":"); out.append((None if n == "-" else n[:-1] + str(int(n[-1]) + up), t)); t += float(b) * beat
-    return out + [(None, t)]
 
 
 def feast_drums():

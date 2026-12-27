@@ -3,6 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import captions from "./captions.json";
 import { inter, montserrat, oswald } from "./fonts";
 import labels from "./labels.json";
+import score from "./score.json";
 import { clamp, during, easeOut, lerp, M, ramp, useTime } from "./time";
 import widths from "./widths.json";
 
@@ -12,28 +13,30 @@ const SHADOW = "0 4px 20px rgba(0,0,0,.85), 0 2px 5px rgba(0,0,0,.75), 0 0 54px 
 
 /** One row of a title. `at`: when it is written (default: with the hook). */
 type Row = { text: string; gold?: boolean; size?: number; at?: number };
+const { B, C, D, E } = score.said;
 type HookSpec = { from: number; to: number; top?: number; rows: Row[]; sub?: string; subAt?: number };
 
-/** A new reason to keep watching, at least every five seconds. Never two at once. The first and the last ones are painted on the wall itself (lens/street.h). */
+/** A new reason to keep watching, at least every five seconds. Never two at once. The first and the last ones are painted on the wall itself (lens/street.h).
+ *  B[4] is the moment at which the narrator says word 4 of passage B: every title belongs to a word, so it moves with him. */
 export const HOOKS: HookSpec[] = [
-  { from: 6.5, to: 8.52, top: 1170, rows: [{ text: "THE LAST NIGHT OF", size: 98 }, { text: "BABYLON", gold: true, size: 214, at: 7.18 }], sub: "12 October 539 BC", subAt: 7.45 },
-  { from: 8.56, to: 9.48, top: 170, rows: [{ text: "1,000", gold: true, size: 260 }, { text: "GUESTS", size: 170, at: 8.98 }], sub: "Daniel 5:1", subAt: 9.05 },
-  { from: 10.5, to: 12.24, top: 170, rows: [{ text: "STOLEN FROM", size: 134 }, { text: "GOD\u2019S TEMPLE", gold: true, size: 136, at: 11.06 }], sub: "Daniel 5:3", subAt: 11.35 },
-  { from: 15.28, to: 16.5, top: 1230, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "CAN READ THEM", size: 118, at: 15.48 }], sub: "Daniel 5:8", subAt: 15.7 },
-  { from: 21.06, to: 21.86, top: 190, rows: [{ text: "THIRD?", gold: true, size: 268 }] },
-  { from: 21.9, to: 23.3, top: 1240, rows: [{ text: "WHY NOT", size: 176 }, { text: "SECOND?", gold: true, size: 214, at: 22.16 }] },
-  { from: 23.6, to: 24.68, top: 190, rows: [{ text: "2,000", gold: true, size: 270 }, { text: "YEARS", size: 210, at: 24.05 }] },
-  { from: 24.72, to: 26.9, top: 190, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "FOUND THIS KING", size: 112, at: 24.92 }], sub: "outside the Bible", subAt: 25.56 },
-  { from: 28.26, to: 30.04, top: 190, rows: [{ text: "BELSHAZZAR", gold: true, size: 146 }], sub: "his name in clay \u00b7 found at Ur, 1854", subAt: 28.86 },
-  { from: 42.16, to: 43.1, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: 42.3 },
-  { from: 43.12, to: 43.94, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: 43.26 },
-  { from: 43.96, to: 44.72, top: 1352, rows: [{ text: "WEIGHED", gold: true, size: 196 }], sub: "tekel", subAt: 44.1 },
-  { from: 44.74, to: 45.94, top: 1352, rows: [{ text: "DIVIDED", gold: true, size: 206 }], sub: "upharsin \u00b7 Daniel 5:25", subAt: 44.9 },
-  { from: 46.56, to: 48.04, top: 1352, rows: [{ text: "TOO LIGHT", gold: true, size: 180, at: 46.92 }], sub: "Daniel 5:27", subAt: 47.25 },
-  { from: 48.08, to: 49.0, top: 1290, rows: [{ text: "THAT SAME", size: 150 }, { text: "NIGHT", gold: true, size: 230, at: 48.4 }] },
-  { from: 50.94, to: 52.28, top: 190, rows: [{ text: "THEY FOUND", size: 146 }, { text: "THAT ROOM", gold: true, size: 156, at: 51.26 }], sub: "17 \u00d7 52 metres, in Babylon", subAt: 51.42 },
-  { from: 53.18, to: 54.84, top: 1230, rows: [{ text: "JUST AS THE", size: 134 }, { text: "BIBLE SAYS", gold: true, size: 158, at: 53.54 }], sub: "Daniel 5:5", subAt: 53.85 },
-  { from: 56.1, to: 58.6, top: 84, rows: [{ text: "THE WORDS", size: 128 }, { text: "DID NOT", gold: true, size: 176, at: 56.32 }] },
+  { from: B[0] - 0.04, to: B[5] - 0.2, top: 1170, rows: [{ text: "THE LAST NIGHT OF", size: 98 }, { text: "BABYLON", gold: true, size: 214, at: B[4] - 0.08 }], sub: "12 October 539 BC", subAt: B[4] + 0.2 },
+  { from: B[5] - 0.16, to: B[8] - 0.02, top: 170, rows: [{ text: "1,000", gold: true, size: 260 }, { text: "GUESTS", size: 170, at: B[7] - 0.12 }], sub: "Daniel 5:1", subAt: B[7] - 0.04 },
+  { from: B[12] - 0.04, to: B[16] - 0.07, top: 170, rows: [{ text: "STOLEN FROM", size: 134 }, { text: "GOD\u2019S TEMPLE", gold: true, size: 136, at: B[14] - 0.06 }], sub: "Daniel 5:3", subAt: B[14] + 0.24 },
+  { from: B[27] - 0.08, to: B[31] - 0.04, top: 1230, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "CAN READ THEM", size: 118, at: B[28] - 0.02 }], sub: "Daniel 5:8", subAt: B[29] - 0.06 },
+  { from: B[47] - 0.06, to: B[48] - 0.08, top: 190, rows: [{ text: "THIRD?", gold: true, size: 268 }] },
+  { from: B[48] - 0.04, to: M.dig + 0.18, top: 1240, rows: [{ text: "WHY NOT", size: 176 }, { text: "SECOND?", gold: true, size: 214, at: B[50] - 0.06 }] },
+  { from: C[0] + 0.03, to: C[4] - 0.09, top: 190, rows: [{ text: "2,000", gold: true, size: 270 }, { text: "YEARS", size: 210, at: C[3] - 0.08 }] },
+  { from: C[4] - 0.05, to: C[10] + 0.9, top: 190, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "FOUND THIS KING", size: 112, at: C[5] - 0.01 }], sub: "outside the Bible", subAt: C[8] - 0.01 },
+  { from: C[16] - 0.03, to: C[22] - 0.07, top: 190, rows: [{ text: "BELSHAZZAR", gold: true, size: 146 }], sub: "his name in clay \u00b7 found at Ur, 1854", subAt: C[19] - 0.02 },
+  { from: D[8] - 0.06, to: D[9] - 0.08, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: D[8] + 0.08 },
+  { from: D[9] - 0.06, to: D[10] - 0.08, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: D[9] + 0.08 },
+  { from: D[10] - 0.06, to: D[11] - 0.08, top: 1352, rows: [{ text: "WEIGHED", gold: true, size: 196 }], sub: "tekel", subAt: D[10] + 0.08 },
+  { from: D[11] - 0.06, to: D[12] - 0.06, top: 1352, rows: [{ text: "DIVIDED", gold: true, size: 206 }], sub: "upharsin \u00b7 Daniel 5:25", subAt: D[11] + 0.1 },
+  { from: D[16] - 0.02, to: D[21] - 0.08, top: 1352, rows: [{ text: "TOO LIGHT", gold: true, size: 180, at: D[19] - 0.04 }], sub: "Daniel 5:27", subAt: D[20] + 0.11 },
+  { from: D[21] - 0.04, to: D[25] + 0.04, top: 1290, rows: [{ text: "THAT SAME", size: 150 }, { text: "NIGHT", gold: true, size: 230, at: D[23] - 0.06 }] },
+  { from: E[0] - 0.04, to: E[4] - 0.04, top: 190, rows: [{ text: "THEY FOUND", size: 146 }, { text: "THAT ROOM", gold: true, size: 156, at: E[2] - 0.06 }], sub: "17 \u00d7 52 metres, in Babylon", subAt: E[3] - 0.08 },
+  { from: E[7] - 0.05, to: E[12] - 0.04, top: 1230, rows: [{ text: "JUST AS THE", size: 134 }, { text: "BIBLE SAYS", gold: true, size: 158, at: E[10] - 0.05 }], sub: "Daniel 5:5", subAt: E[11] + 0.09 },
+  { from: E[15] - 0.04, to: M.like - 0.33, top: 84, rows: [{ text: "THE WORDS", size: 128 }, { text: "DID NOT", gold: true, size: 176, at: E[17] - 0.02 }] },
 ];
 
 const wide = (c: string) => ((widths as Record<string, number>)[c] ?? 0.7) - 0.012;
@@ -75,23 +78,23 @@ const Hook: React.FC = () => {
 
 /** Names on the map: they hang on their places while the camera moves (labels.json is written by `lens sound`). */
 type Spots = Record<string, { from: number; at: number[][] }>;
-const NAMES: { key: string; text: string; from: number; to: number; size: number; dy: number }[] = [
-  { key: "babylon", text: "BABYLON", from: 31.68, to: 32.77, size: 60, dy: 96 },
-  { key: "tayma", text: "TAYMA", from: 33.42, to: 37.04, size: 60, dy: 100 },
-  { key: "babylon2", text: "BABYLON", from: 34.48, to: 37.04, size: 54, dy: 84 },
+const NAMES: { key: string; text: string; size: number; dy: number }[] = [
+  { key: "babylon", text: "BABYLON", size: 60, dy: 96 },
+  { key: "tayma", text: "TAYMA", size: 60, dy: 100 },
+  { key: "babylon2", text: "BABYLON", size: 54, dy: 84 },
 ];
 const MapNames: React.FC = () => {
   const frame = useCurrentFrame(), t = useTime();
   return (
     <AbsoluteFill>
       {NAMES.map((n) => {
-        const s = (labels as Spots)[n.key], p = s?.at[Math.round(frame) - s.from], o = during(t, n.from, n.to, 0.22, 0.14);
+        const s = (labels as Spots)[n.key], p = s?.at[Math.round(frame) - s.from], from = s.from / 30 + 0.07, o = during(t, from, (s.from + s.at.length) / 30 - 0.08, 0.22, 0.14);
         if (!p || o <= 0) return null;
-        const x = p[0] * 1080, y = p[1] * 1920, up = -n.dy * easeOut(t, n.from, n.from + 0.35), left = clamp(x, 210, 870);
+        const x = p[0] * 1080, y = p[1] * 1920, up = -n.dy * easeOut(t, from, from + 0.35), left = clamp(x, 210, 870);
         return (
           <React.Fragment key={n.key}>
             <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, opacity: o }}><line x1={x} y1={y} x2={x} y2={y - up - 30 * Math.sign(n.dy)} stroke="#fff6de" strokeWidth={4} /></svg>
-            <div style={{ position: "absolute", left, top: y - up, translate: "-50% -50%", opacity: o, fontFamily: montserrat, fontWeight: 850, fontSize: n.size, letterSpacing: n.size * lerp(0.4, 0.1, easeOut(t, n.from, n.from + 0.6)), color: "#fffaf0", textShadow: "0 2px 8px rgba(20,12,0,.95), 0 0 22px rgba(20,12,0,.9), 0 0 40px rgba(20,12,0,.7)", whiteSpace: "nowrap" }}>{n.text}</div>
+            <div style={{ position: "absolute", left, top: y - up, translate: "-50% -50%", opacity: o, fontFamily: montserrat, fontWeight: 850, fontSize: n.size, letterSpacing: n.size * lerp(0.4, 0.1, easeOut(t, from, from + 0.6)), color: "#fffaf0", textShadow: "0 2px 8px rgba(20,12,0,.95), 0 0 22px rgba(20,12,0,.9), 0 0 40px rgba(20,12,0,.7)", whiteSpace: "nowrap" }}>{n.text}</div>
           </React.Fragment>
         );
       })}
