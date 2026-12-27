@@ -1,0 +1,19 @@
+node_modules
+dist
+.DS_Store
+.env
+.venv/
+__pycache__/
+
+# Everything heavy is made by the scripts: the maps, sculpted shapes, frames, finished films
+assets/map
+assets/textures
+cache
+build
+out
+public/pictures.mp4
+
+# Made by audio/voice.py; only the final mix is kept
+public/audio/voice.wav
+audio/heard.json
+audio/music/fitted.wav

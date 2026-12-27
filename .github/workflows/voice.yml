@@ -27,6 +27,7 @@ jobs:
           sparse-checkout: |
             .github
             on-the-wall/audio
+            circles/audio
       - id: order
         run: |
           film=$(jq -r .film .github/voice.json); pip install -q numpy
