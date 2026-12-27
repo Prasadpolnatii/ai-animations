@@ -6,8 +6,8 @@ of the 20 that may work at once, the fast ones simply take more of them.
 import json, pathlib, sys
 
 S = json.loads((pathlib.Path(__file__).resolve().parent.parent / "src" / "score.json").read_text()); M, FPS, N = S["marks"], S["fps"], round(S["duration"] * S["fps"])
-# measured seconds for one picture of each scene on four cores: only the proportions matter
-EFFORT = dict(street=2.2, turn=3.2, city=2.0, hall=3.4, hand=2.8, nobody=5.6, king=6.4, read=5.2, drop=3.0, dig=1.4, clay=1.8, son=2.2, daniel=5.0, scales=2.8, river=3.0, ruin=1.6, fall=1.7, like=2.0)
+# measured seconds for one picture of each scene in 1080p on GitHub's four cores: only the proportions matter
+EFFORT = dict(street=8.8, turn=13.0, city=12.0, hall=21.6, hand=21.5, nobody=40.0, king=59.0, read=42.0, drop=33.0, dig=12.5, clay=12.5, son=13.3, daniel=27.0, scales=21.8, river=19.5, ruin=10.5, fall=9.4, like=8.1)
 
 def effort(frame):
     return max((M[k], v) for k, v in EFFORT.items() if M[k] <= frame / FPS + 1e-4)[1]
