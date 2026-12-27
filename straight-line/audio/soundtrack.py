@@ -183,7 +183,7 @@ def music():
     # ---- drums
     drums = buf(); hit = taiko(); low = np.concatenate([hit, np.zeros(SR)]); doum, slap, tone = frame_drum("doum"), djembe("slap"), djembe("tone"); tick = shaker()
     big = lambda t, g=1.0: (place(drums, hit, t, 0.95 * g, 0), place(drums, lowpass(taiko(1.0), 90), t + 0.012, 0.8 * g, 0))
-    for t, g in ((0, 0.75), (T(1), 0.7), (T(2), 0.55), (T(3), 0.8), (T(3, 2), 0.7), (T(3, 3), 0.8), (T(3, 3.5), 0.9), (T(4), 1.5), (T(5), 0.6), (T(7), 1.2), (T(8), 1.1), (T(8, 1.5), 1.0), (T(10), 1.1), (SLAM, 1.7), (T(16), 0.7), (T(17), 1.0), (T(17, 2), 0.9), (LOST[-1], 0.8), (T(23), 0.9), (T(23, 2), 0.8), (T(23, 3), 0.9), (T(23, 3.5), 1.0)): big(t, g)
+    for t, g in ((0, 0.75), (T(1), 0.7), (T(2), 0.55), (T(3), 0.8), (T(3, 2), 0.7), (T(3, 3), 0.8), (T(3, 3.5), 0.9), (T(4), 1.5), (T(5), 0.6), (T(7), 1.2), (T(8), 1.1), (T(8, 1.5), 1.0), (T(10), 1.1), (SLAM, 1.05), (T(16), 0.7), (T(17), 1.0), (T(17, 2), 0.9), (LOST[-1], 0.8), (T(23), 0.9), (T(23, 2), 0.8), (T(23, 3), 0.9), (T(23, 3.5), 1.0)): big(t, g)
     def groove(a, b, g, busy=1.0):
         for s in range(int(round(a / (BEAT / 4))), int(round(b / (BEAT / 4)))):
             t, q = s * BEAT / 4, s % 16
@@ -250,6 +250,7 @@ def gull(size=1.0):
 
 
 def effects():
+    free = buf()                                                    # blows in the gaps of the voice: the mix does not bow under them
     out = buf(); put = lambda x, t, g=1.0, p=0.0: place(out, x, max(0, t), g, p); L = DUR
     def bed(x, a, gain, shape): n = min(len(x), len(out) - int(a * SR)); i = int(a * SR); out[i : i + n] += x[:n] * gain * shape[i : i + n, None]
     # 1 the flat world: far falling water, wind; it begins at the end of the film already
@@ -271,7 +272,7 @@ def effects():
     # 6 the storm; rock and ice close; then nothing
     d = SILENT - STORM + 0.1; w = window(STORM, SILENT, 0.06, 0.004); bed(sea(d, 1.7), STORM - 0.05, 0.36, w); x = np.zeros((int(d * SR), 2)); u = np.arange(len(x)) / SR
     for f, s in ((320, 0.7), (470, 0.9), (690, 0.55)): x += (bandpass(rng.standard_normal(len(x)), f * 0.94, f * 1.06, 2) * (0.5 + 0.5 * np.sin(2 * np.pi * s * u + f)) * 2.2)[:, None]
-    bed(x, STORM - 0.05, 0.15, w); put(impact(1.3, 0.35), STORM + 0.02, 0.40); put(rush(1.15, 250, 2800, 0.45, (-0.5, 0.5)), SLAM - 0.95, 0.42); put(creak(1.0, 40, 1.2), SLAM - 1.0, 0.22); put(impact(1.8, 1.0)[: int((SILENT - SLAM) * SR)], SLAM, 0.92); put(splash(1.0), SLAM + 0.36, 0.42)
+    bed(x, STORM - 0.05, 0.15, w); put(impact(1.3, 0.35), STORM + 0.02, 0.40); put(rush(1.15, 250, 2800, 0.45, (-0.5, 0.5)), SLAM - 0.95, 0.42); put(creak(1.0, 40, 1.2), SLAM - 1.0, 0.22); put(impact(1.8, 1.0)[: int((SILENT - SLAM) * SR)], SLAM, 0.34); put(splash(1.0), SLAM + 0.40, 0.40)
     # 7 nothing: one drop
     put(plip(880, 0.6), M["nothing"] + 0.92, 0.10, 0.1); put(rush(2.9, 120, 900, 0.75), M["ocean"] - 0.1, 0.30)
     # 8 the telephone
@@ -282,12 +283,12 @@ def effects():
     # 10 the laptop: keys, the clock, its bell
     [put(snap(0.5, rng.uniform(700, 1100)), KEYS + 0.35 + 1.15 * i / 13 + rng.uniform(0, 0.03), 0.14, rng.uniform(-0.3, 0.3)) for i in range(14)]; t0, step = KEYS + 0.95, 0.15
     while t0 < RING - 0.02: put(snap(0.55, 3400 if int(t0 / 0.15) % 2 else 2700), t0, 0.16, 0.2); t0 += step
-    t = secs(0.62); bell = sum(g * np.sin(2 * np.pi * f * t) for f, g in ((2093, 1), (3150, 0.6), (4720, 0.35), (6200, 0.2))) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 21 * t))) * np.minimum(1, t / 0.004) * np.exp(-t * 3.2); put(bell, RING, 0.17, 0.2)
+    t = secs(0.62); bell = sum(g * np.sin(2 * np.pi * f * t) for f, g in ((2093, 1), (3150, 0.6), (4720, 0.35), (6200, 0.2))) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 21 * t))) * np.minimum(1, t / 0.004) * np.exp(-t * 3.2); put(bell, RING, 0.30, 0.2)
     # 11 the wave: it comes, he says please, it breaks
     d = CRASH - WAVE + 0.1; n = int(d * SR); q = np.linspace(0, 1, n); x = noise(d, 30, 160) * (0.35 + 2.4 * q**1.6)[:, None] + noise(d, 160, 900) * (0.12 + 1.3 * q**2.4)[:, None] + noise(d, 1500, 7000) * (0.06 + 0.55 * q**3.2)[:, None]; bed(x, WAVE, 0.30, window(WAVE, CRASH, 0.1, 0.03))
-    t = secs(2.2); x = np.stack([lowpass(rng.standard_normal(len(t)), 240) * 3.0 * np.exp(-t * 3.0) + bandpass(rng.standard_normal(len(t)), 240, 6500) * 1.5 * np.exp(-t * 5.0) for _ in range(2)], 1) * np.minimum(1, t / 0.02)[:, None]; put(x, CRASH - 0.10, 0.52)
-    d = RISE - CRASH + 0.2; bed(noise(d, 40, 340) * (0.8 + 0.2 * slowly(int(d * SR), 1.5))[:, None], CRASH, 0.17, window(CRASH + 0.3, RISE, 0.4, 0.1)); out[:] += bubbles(CRASH + 0.25, RISE - 0.1, 90, 0.17); put(rush(0.9, 200, 1500, 0.9), RISE - 0.85, 0.32); put(splash(1.1), RISE - 0.02, 0.50)
-    return circle(out)
+    t = secs(2.2); x = np.stack([lowpass(rng.standard_normal(len(t)), 240) * 3.0 * np.exp(-t * 3.0) + bandpass(rng.standard_normal(len(t)), 240, 6500) * 1.5 * np.exp(-t * 5.0) for _ in range(2)], 1) * np.minimum(1, t / 0.02)[:, None]; place(free, x, CRASH - 0.10, 1.05)
+    d = RISE - CRASH + 0.2; bed(noise(d, 40, 340) * (0.8 + 0.2 * slowly(int(d * SR), 1.5))[:, None], CRASH, 0.17, window(CRASH + 0.3, RISE, 0.4, 0.1)); out[:] += bubbles(CRASH + 0.25, RISE - 0.1, 90, 0.17); put(rush(0.9, 200, 1500, 0.9), RISE - 0.85, 0.32); place(free, splash(1.1), RISE - 0.02, 0.55)
+    return circle(out), circle(free)
 
 
 def follow(x, seconds):
@@ -306,11 +307,11 @@ def make_room(voice, bed, clear=11.0):
 
 
 def main():
-    voice, _ = sf.read(ROOT / "audio" / "out" / "voice.wav"); pool = ProcessPoolExecutor(2); a, b = pool.submit(effects), pool.submit(music); fx, score = a.result(), b.result(); pool.shutdown(); score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 2.75
+    voice, _ = sf.read(ROOT / "audio" / "out" / "voice.wav"); pool = ProcessPoolExecutor(2); a, b = pool.submit(effects), pool.submit(music); (fx, free), score = a.result(), b.result(); pool.shutdown(); score = highpass(score, 30); fx = highpass(fx, 28); free = highpass(free, 34); voice = voice * 2.75
     # quiet scenes come nearer, loud ones step back a little: a slow hand on the fader, never a jump
     around = lambda x, d: np.sqrt(sosfiltfilt(butter(1, 1 / d, "low", fs=SR, output="sos"), np.concatenate([x[-8 * SR :], x, x[: 8 * SR]]).mean(1) ** 2)[8 * SR : -8 * SR].clip(1e-10)); level = around(score, 2.4); score = score * ((0.085 / level) ** 0.45).clip(0.4, 2.6)[:, None] * 1.12; fx = fx * 1.12
     deep = lambda x: x - 0.66 * sosfiltfilt(butter(2, 64, "low", fs=SR, output="sos"), x, axis=0); score, fx = deep(score), deep(fx)          # what only shakes the loudspeaker makes the rest smaller
-    both = make_room(voice, score + fx, 13.0); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
+    both = make_room(voice, score + fx, 13.0) + free; parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
     mix = np.tanh(sum(parts.values()) * 0.92) * MIX_LEVEL; assert np.abs(mix).max() < 0.96, np.abs(mix).max(); (ROOT / "public" / "audio").mkdir(parents=True, exist_ok=True); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:
         (ROOT / "out").mkdir(exist_ok=True); sf.write(ROOT / "out" / "music.wav", score, SR, subtype="FLOAT"); sf.write(ROOT / "out" / "fx.wav", fx, SR, subtype="FLOAT")

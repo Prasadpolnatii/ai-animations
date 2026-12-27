@@ -7,7 +7,7 @@ import { clamp, easeOut, M, ramp, useTime } from "./time";
 
 const GOLD = "#F5C736";
 const WHITE = "#FFFFFF";
-const INK = "rgba(7,11,22,.88)";
+const INK = "#0A0F1B";
 
 /** A caption: words come up when he says them. A star marks the word that is yellow. */
 type Card = { to: number; words: [string, number][]; soft?: boolean };
@@ -44,10 +44,10 @@ type Row = { text: string; gold?: boolean; size: number; at?: number };
 type Title = { from: number; to: number; top: number; rows: Row[]; x?: number };
 /** Large words. While one stands, there is no caption. */
 export const TITLES: Title[] = [
-  { from: 0, to: 2.38, top: 205, rows: [{ text: "THIS LINE", size: 168 }, { text: "IS STRAIGHT", gold: true, size: 158, at: 0.42 }] },
+  { from: 0, to: 2.38, top: 205, rows: [{ text: "THIS LINE", size: 164 }, { text: "IS STRAIGHT", gold: true, size: 150, at: 0.42 }] },
   { from: M.posted + 0.02, to: 34.82, top: 215, rows: [{ text: "2012", gold: true, size: 300 }] },
-  { from: 45.78, to: 47.22, top: 200, rows: [{ text: "ABOUT", size: 116 }, { text: "10 MINUTES", gold: true, size: 172, at: 46.14 }] },
-  { from: M.dont + 0.02, to: 49.94, top: 200, rows: [{ text: "PLEASE", size: 138 }, { text: "DON\u2019T TRY IT", gold: true, size: 152, at: 48.88 }] },
+  { from: 45.78, to: 47.22, top: 200, rows: [{ text: "ABOUT", size: 116 }, { text: "10 MINUTES", gold: true, size: 160, at: 46.14 }] },
+  { from: M.dont + 0.02, to: 49.94, top: 200, rows: [{ text: "PLEASE", size: 138 }, { text: "DON\u2019T TRY IT", gold: true, size: 146, at: 48.88 }] },
 ];
 /** Names on the map: they stand where the place is. */
 export const NAMES: { from: number; to: number; text: string[]; size: number; x?: number; y?: number; pin?: keyof typeof labels }[] = [
@@ -62,10 +62,12 @@ export const NAMES: { from: number; to: number; text: string[]; size: number; x?
 const go = (t: number, a: number, b: number) => { const x = clamp((t - a) / (b - a)); return x * x * x * (x * (x * 6 - 15) + 10); };
 export const COUNTS = [
   { from: M.far + 0.1, to: M.karachi - 0.34, top: 235, size: 178, unit: "KM", value: (t: number) => 32090 * go(t, M.far + 0.35, M.karachi - 0.55), under: "without touching land", at: 18.0 },
-  { from: 40.24, to: 42.3, top: 225, size: 112, unit: "", value: (t: number) => 5038848000000 * easeOut(t, 40.24, 41.75, 2.4), under: "points to check", at: 41.3 },
+  { from: 40.24, to: 42.3, top: 225, size: 105, unit: "", value: (t: number) => 5038848000000 * easeOut(t, 40.24, 41.75, 2.4), under: "points to check", at: 41.3 },
 ];
 
-const thick = (size: number): React.CSSProperties => ({ fontFamily: inter, fontWeight: 900, fontSize: size, lineHeight: 1, letterSpacing: size * -0.012, whiteSpace: "pre", WebkitTextStroke: `${(size * 0.16).toFixed(1)}px ${INK}`, paintOrder: "stroke fill", filter: `drop-shadow(0 ${(size * 0.05).toFixed(1)}px ${(size * 0.09).toFixed(1)}px rgba(0,0,0,.55))` });
+/** A round, even outline: the letter in ink, moved a little into every direction. */
+const ring = (r: number) => [[1, 32], [0.62, 16], [0.3, 8]].flatMap(([k, n]) => Array.from({ length: n }, (_, i) => `${(r * k * Math.cos((i * 2 * Math.PI) / n)).toFixed(2)}px ${(r * k * Math.sin((i * 2 * Math.PI) / n)).toFixed(2)}px 0 ${INK}`)).join(", ");
+const thick = (size: number): React.CSSProperties => ({ fontFamily: inter, fontWeight: 900, fontSize: size, lineHeight: 1, letterSpacing: size * -0.004, wordSpacing: size * 0.05, whiteSpace: "pre", textShadow: ring(size * 0.075), filter: `drop-shadow(0 ${(size * 0.05).toFixed(1)}px ${(size * 0.09).toFixed(1)}px rgba(0,0,0,.55))` });
 /** Comes up a little too large and settles. */
 const pop = (t: number, at: number) => { const k = clamp((t - at + 0.03) / 0.2); return { opacity: clamp(k * 2.6), scale: 1 + 0.22 * (1 - k) * (1 - k) - 0.05 * Math.sin(k * Math.PI) }; };
 
