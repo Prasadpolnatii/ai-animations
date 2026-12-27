@@ -53,6 +53,6 @@ struct Air { Roll r; float thick = .10f, high = .16f; V3 sun{0, 1, 0}, blue{.30f
 };
 
 /** Colours of the land: the satellite's, brighter; fresh snow on what stands high. */
-inline V3 groundCol(V3 c, float m, float la) { const float dark = smooth(.020f, .007f, lum(c)); c = c * 2.15f; const float l = lum(c); c = mix(v3(l), c, 1.18f); c = vmax(c, v3(.004f)); c = mix(c, mix(V3{.42f, .37f, .26f}, V3{.035f, .20f, .30f}, smooth(8, 40, m)), dark); const float snow = smooth(3600, 5200, m + 2200 * smooth(.6f, 1.05f, fabsf(la))); return mix(c, v3(.86f), .8f * snow); }
+inline V3 groundCol(V3 c, float m, float la) { const float dark = max(smooth(.022f, .010f, lum(c)) * smooth(1.02f, 1.35f, c.z / max(c.y, 1e-4f)), smooth(.0060f, .0025f, lum(c))); c = c * 2.15f; const float l = lum(c); c = mix(v3(l), c, 1.18f); c = vmax(c, v3(.004f)); c = mix(c, V3{.030f, .21f, .30f}, dark); const float snow = smooth(3600, 5200, m + 2200 * smooth(.6f, 1.05f, fabsf(la))); return mix(c, v3(.86f), .8f * snow); }
 /** The floor of the sea: bright sand near the coast, grey-brown mud and rock below. */
-inline V3 floorCol(float m, V3 e) { const float d = -m; V3 c = mix(hex(0xF1E6BE), hex(0xCDBf98), smooth(8, 160, d)); c = mix(c, hex(0xA79E8C), smooth(200, 3000, d)); return c * (.86f + .20f * fbm(e * 40.f, 4)); }
+inline V3 floorCol(float m, V3 e) { const float d = -m; V3 c = mix(hex(0xF3E7BC), hex(0x8FD6CC), smooth(6, 45, d)); c = mix(c, hex(0x74BDB8), smooth(60, 260, d)); c = mix(c, hex(0xA79E8C), smooth(300, 3000, d)); return c * (.86f + .20f * fbm(e * 40.f, 4)); }

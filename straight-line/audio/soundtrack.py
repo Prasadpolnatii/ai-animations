@@ -125,7 +125,7 @@ def music():
         part.line(out + [(None, t)], v, legato)
 
     # 1 the line: one note, straight through the film
-    loud = curve((0, 92), (2.4, 78), (4.8, 66), (7.2, 78), (9.5, 98), (9.7, 62), (11.8, 70), (14.4, 76), (16.6, 92), (19.6, 94), (20.1, 56), (21.6, 62), (22, 88), (24.4, 90), (SLAM, 104), (SILENT, 100), (31, 40), (33.4, 60), (34, 66), (38.4, 72), (42.3, 104), (42.5, 70), (44.4, 62), (47.2, 60), (48.6, 50), (50.6, 30), (52.9, 46), (55, 74), (57.6, 98))
+    loud = curve((0, 80), (2.4, 76), (4.8, 66), (7.2, 78), (9.5, 98), (9.7, 62), (11.8, 70), (14.4, 76), (16.6, 92), (19.6, 94), (20.1, 56), (21.6, 62), (22, 88), (24.4, 90), (SLAM, 104), (SILENT, 100), (31, 40), (33.4, 60), (34, 66), (38.4, 72), (42.3, 104), (42.5, 70), (44.4, 62), (47.2, 60), (48.6, 50), (50.6, 30), (52.9, 46), (55, 74), (57.6, 98))
     fast = lambda t: M["far"] - 0.1 <= t < 19.7 or STORM <= t < SILENT or M["sure"] <= t < 42.35 or t >= 55.2
     for s in range(round(DUR / (BEAT / 4))):
         t = s * BEAT / 4; q = s % 4
@@ -135,7 +135,7 @@ def music():
         p["marimba"].note(74, j, BEAT * 0.45, v); p["pizz"].note(62, j, BEAT * 0.4, v * 0.9)
         if t < 2.3 or 9 < t < 19.7 or fast(t): p["pizz2"].note(74 if q else 86, j, BEAT * 0.3, v * 0.62)
     # 2 what bends round it
-    sw = ((0, 92), (2.2, 84), (4.8, 62), (7.2, 78), (9.5, 112), (11.4, 88), (14.2, 72), (16.6, 92), (19.4, 104), (20.2, 52), (21.8, 66), (24.4, 90), (SLAM, 112), (SILENT, 118), (30.6, 30), (33.5, 84), (34.4, 54), (38.4, 66), (42.2, 112), (42.6, 62), (44.2, 84), (47.2, 66), (48.5, 60), (50.4, 50), (52.8, 70), (55.2, 88), (57.55, 108), (60, 92))
+    sw = ((0, 78), (2.2, 76), (4.8, 62), (7.2, 78), (9.5, 112), (11.4, 88), (14.2, 72), (16.6, 92), (19.4, 104), (20.2, 52), (21.8, 66), (24.4, 90), (SLAM, 112), (SILENT, 118), (30.6, 30), (33.5, 84), (34.4, 54), (38.4, 66), (42.2, 112), (42.6, 62), (44.2, 84), (47.2, 66), (48.5, 60), (50.4, 50), (52.8, 70), (55.2, 88), (57.55, 108), (60, 92))
     for name in ("slow_strings", "slow2", "strings", "bass", "choir", "tremolo"):
         for (a, x), (b, y) in zip(sw, sw[1:]): p[name].swell(a, b, x, y)
     for b in range(24):
@@ -201,12 +201,12 @@ def music():
         f = 440 * 2 ** ((tones(b, 26)[0] - 69) / 12); a, e = T(b), min(T(b + 1), SILENT if b == 11 else 1e9, M["dont"] - 0.05 if b == 20 else 1e9); x = secs(e - a); y = (np.sin(2 * np.pi * f * x) + 0.25 * np.sin(4 * np.pi * f * x)) * np.minimum(1, x / 0.03) * np.minimum(1, (e - a - x) / 0.10); place(sub, y, a, 0.20 if b in (2, 9, 14, 15, 19) else 0.30)
 
     with ThreadPoolExecutor(4) as pool: played = dict(zip(p, pool.map(lambda k: p[k].play(DUR + TAIL), p)))
-    level = dict(marimba=1.0, pizz=0.85, pizz2=0.72, slow_strings=0.95, slow2=0.85, strings=0.62, tremolo=0.8, cello=1, cello2=1.0, bass=0.95, horns=0.92, trombones=0.62, tuba=0.8, choir=0.95, oohs=0.8, harp=0.9, flute=0.8, violins=0.78, timpani=1.0, bells=0.6, celesta=0.75, glock=0.55)
+    level = dict(marimba=1.25, pizz=1.05, pizz2=0.90, slow_strings=0.95, slow2=0.85, strings=0.62, tremolo=0.8, cello=1, cello2=1.0, bass=0.68, horns=1.0, trombones=0.62, tuba=0.6, choir=0.95, oohs=0.8, harp=1.1, flute=0.8, violins=0.95, timpani=1.0, bells=0.6, celesta=0.95, glock=0.55)
     pan = dict(marimba=0, pizz=-0.25, pizz2=0.3, slow2=0.25, slow_strings=-0.15, cello2=0.3, horns=-0.35, trombones=0.35, harp=-0.45, violins=-0.3, celesta=0.4, glock=0.3, flute=0.15)
     dry, wet = buf(), buf()
     for k, x in played.items():
         n = min(len(x), len(dry)); a = pan.get(k, 0.0); y = x[:n] * level.get(k, 0.8) * np.array([min(1, 1 - a), min(1, 1 + a)]); far = 0.16 if k in ("marimba", "pizz", "pizz2", "bass", "cello2") else 0.34; dry[:n] += y * (1 - far); wet[:n] += y * far
-    out = dry + reverb(wet, 2.6, 1.0) * 1.1 + drums * 0.62 + reverb(drums, 1.5, 1.0) * 0.12 + sub * 0.60
+    out = dry + reverb(wet, 2.6, 1.0) * 1.1 + drums * 0.62 + reverb(drums, 1.5, 1.0) * 0.12 + sub * 0.34
     gone = 1 - window(SILENT, M["ocean"] - 0.45, 0.004, 0.3) - window(M["dont"] - 0.02, CRASH + 0.2, 0.02, 0.3); under = window(CRASH + 0.2, RISE - 0.05, 0.05, 0.35)[:, None]; out = out * gone.clip(0, 1)[:, None]
     return circle(out * (1 - under) + lowpass(out, 520) * 1.5 * under)
 
@@ -308,7 +308,8 @@ def make_room(voice, bed, clear=11.0):
 def main():
     voice, _ = sf.read(ROOT / "audio" / "out" / "voice.wav"); pool = ProcessPoolExecutor(2); a, b = pool.submit(effects), pool.submit(music); fx, score = a.result(), b.result(); pool.shutdown(); score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 2.75
     # quiet scenes come nearer, loud ones step back a little: a slow hand on the fader, never a jump
-    around = lambda x, d: np.sqrt(sosfiltfilt(butter(1, 1 / d, "low", fs=SR, output="sos"), np.concatenate([x[-8 * SR :], x, x[: 8 * SR]]).mean(1) ** 2)[8 * SR : -8 * SR].clip(1e-10)); level = around(score, 2.4); score = score * ((0.085 / level) ** 0.45).clip(0.4, 2.6)[:, None] * 0.95; fx = fx * 1.05
+    around = lambda x, d: np.sqrt(sosfiltfilt(butter(1, 1 / d, "low", fs=SR, output="sos"), np.concatenate([x[-8 * SR :], x, x[: 8 * SR]]).mean(1) ** 2)[8 * SR : -8 * SR].clip(1e-10)); level = around(score, 2.4); score = score * ((0.085 / level) ** 0.45).clip(0.4, 2.6)[:, None] * 1.12; fx = fx * 1.12
+    deep = lambda x: x - 0.66 * sosfiltfilt(butter(2, 64, "low", fs=SR, output="sos"), x, axis=0); score, fx = deep(score), deep(fx)          # what only shakes the loudspeaker makes the rest smaller
     both = make_room(voice, score + fx, 13.0); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
     mix = np.tanh(sum(parts.values()) * 0.92) * MIX_LEVEL; assert np.abs(mix).max() < 0.96, np.abs(mix).max(); (ROOT / "public" / "audio").mkdir(parents=True, exist_ok=True); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:
