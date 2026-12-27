@@ -1,0 +1,71 @@
+name: GlobeTraced AI stills
+
+# Draws the AI scenes of a GlobeTraced Short on GitHub's own computers, one scene per machine, with the free local engine
+# that Open-Generative-AI uses (stable-diffusion.cpp + Z-Image Turbo). No API key and no credits.
+# To start: change .github/globetraced-ai-stills.json ("jobs": [["scene", seed], ...]) and push.
+on:
+  push:
+    branches: ["claude/ecstatic-wozniak-ebtqf5"]
+    paths: [".github/globetraced-ai-stills.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+      size: ${{ steps.p.outputs.size }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github }
+      - id: p
+        run: |
+          echo "jobs=$(jq -c .jobs .github/globetraced-ai-stills.json)" >> "$GITHUB_OUTPUT"
+          echo "size=$(jq -r .size .github/globetraced-ai-stills.json)" >> "$GITHUB_OUTPUT"
+      - id: c
+        uses: actions/cache@v4
+        with: { key: gt-sdcpp-c86b7ed-v3, path: sd-cli }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          git init -q src && cd src && git remote add origin https://github.com/leejet/stable-diffusion.cpp
+          git fetch -q --depth 1 origin c86b7ed9377ab4365bdaac7fb068dd49a3addc70 && git checkout -q FETCH_HEAD && git submodule update -q --init --recursive --depth 1
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON > /dev/null
+          cmake --build build -j4 --target sd-cli | tail -2; cp build/bin/sd-cli ../sd-cli
+      - uses: actions/upload-artifact@v4
+        with: { name: gt-sd-cli, path: sd-cli, retention-days: 1 }
+
+  draw:
+    name: ${{ matrix.job[0] }} ${{ matrix.job[1] }}
+    needs: engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        job: ${{ fromJSON(needs.engine.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: globetraced }
+      - uses: actions/download-artifact@v4
+        with: { name: gt-sd-cli }
+      - name: Models
+        run: |
+          mkdir m; cd m; H=https://huggingface.co
+          curl -fsSL --retry 5 -O $H/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q4_K.gguf &
+          curl -fsSL --retry 5 -O $H/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-UD-Q4_K_XL.gguf &
+          curl -fsSL --retry 5 -O $H/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/vae/ae.safetensors & wait
+          sha256sum -c <<'S'
+          4bbe1f2f8ebe69fad3be8e15d69f220b06448a9dd26f82d7d81cce88ebfc39fd  Qwen3-4B-Instruct-2507-UD-Q4_K_XL.gguf
+          afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38  ae.safetensors
+          14b375ab4f226bc5378f68f37e899ef3c2242b8541e61e2bc1aff40976086fbd  z_image_turbo-Q4_K.gguf
+          S
+      - name: Draw
+        run: |
+          chmod +x sd-cli; lscpu | grep "Model name"; SEED=${{ matrix.job[1] }} globetraced/mount-lico/engine/ai_stills.sh "$PWD/sd-cli" "$PWD/m" "$PWD/out" ${{ needs.engine.outputs.size }} ${{ matrix.job[0] }}
+          tail -c 1500 out/*.log | tr '\r' '\n' | tail -12; test -s out/${{ matrix.job[0] }}.png; mv out/${{ matrix.job[0] }}.png out/${{ matrix.job[0] }}_${{ matrix.job[1] }}.png
+      - uses: actions/upload-artifact@v4
+        with: { name: "still-${{ matrix.job[0] }}-${{ matrix.job[1] }}", path: out/*.png, retention-days: 3 }
