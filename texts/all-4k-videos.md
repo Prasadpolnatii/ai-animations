@@ -921,7 +921,7 @@ And you just heard it.
 
 ## 13. The Writing on the Wall
 
-File: `The Writing on the Wall - 4K (2160x3840).mp4` · 1:20 · vertical
+File: `The Writing on the Wall - 4K (2160x3840).mp4` · 1:02 · vertical
 
 ### YouTube title
 
@@ -995,4 +995,4 @@ Counted. Counted. Weighed. Divided.
 
 ### Cover picture
 
-0:21 (the four words in the king's eye), or 0:23 (the king's face).
+0:16 (the four words in the king's eye), or 0:18 (the king's face).

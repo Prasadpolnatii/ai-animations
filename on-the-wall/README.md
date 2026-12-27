@@ -1,6 +1,6 @@
 # The Writing on the Wall
 
-A vertical film of 80 seconds for @CalledtoServe (1080 × 1920 and 2160 × 3840, 30 pictures a second). Daniel 5: the last night of Babylon,
+A vertical film of 62.5 seconds for @CalledtoServe (1080 × 1920 and 2160 × 3840, 30 pictures a second). Daniel 5: the last night of Babylon,
 the hand that wrote four words, a king whose name nobody could find outside the Bible until it came out of the ground, written in clay,
 and why he could only offer the *third* place in his kingdom.
 
@@ -22,7 +22,8 @@ bash scripts/deliver.sh out/on-the-wall-2160x3840.mp4 out/deliver  # a master fo
 ```
 
 `SET=hall LENS_LOOK=x,y,z,x,y,z,fov build/lens still look.jpg 360 640 22.4` looks at one set from anywhere; `SET=portrait … 0.3` shows
-person 0 of the cast (calm below .3, afraid below .6, in wonder above); `SET=tailor … 1.2` shows clothes, turning round.
+person 0 of the cast (calm below .3, afraid below .6, in wonder above); `SET=tailor … 1.2` shows clothes, turning round. With `SET` the time is a moment of the stage
+(`stage` in `src/score.json`), without it a second of the film.
 
 ## The files
 
@@ -38,7 +39,8 @@ person 0 of the cast (calm below .3, afraid below .6, in wonder above); `SET=tai
 | `lens/dig.h` `clay.h` `atlas.h` | the desert of Ur, the clay cylinder, the map of glazed bricks it leaves behind |
 | `lens/river.h` | the army in the Euphrates; the ruin of the hall today |
 | `lens/shots.h` | every camera and every light, and `plan()`: which set is on when |
-| `audio/narrate.py` `score.py` `voice.py` `soundtrack.py` | the voice in long breaths, the clock, the captions, one piece of music without a seam |
+| `audio/narrate.py` `score.py` `voice.py` `soundtrack.py` | the voice in long breaths and at its own speed, the clock, the captions, one piece of music without a seam |
+| `audio/clock.py` | two clocks: the film runs at the speed of the narrator, the scenes keep the clock on which they were directed; the same in `lens/kit.h` |
 | `src/Words.tsx` | titles, captions, names on the map |
 
 ## What is known, and what is only our picture
