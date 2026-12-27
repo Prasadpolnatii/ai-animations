@@ -35,7 +35,7 @@ struct Coast : Set {
   // ---- what things look like ----
   void paint(const Hit& h, float size, Skin& s) const { switch (h.mat) {
       case M_PAPER: boat::paint(h, size / max(.05f, len(h.th->b.X)), s); return;
-      case M_HAND: handSkin(h, size / len(h.th->b.X), V3{.92f, .80f, .70f}, s); s.coat *= .5f; s.shine = max(s.shine, .42f); s.soft *= len(h.th->b.X); return;
+      case M_HAND: handSkin(h, size / len(h.th->b.X), V3{.92f, .80f, .70f}, s); s.n = norm(mix(h.n, s.n, .50f)); s.coat *= .5f; s.shine = max(s.shine, .42f); s.soft *= len(h.th->b.X); return;
       case M_BARK: { const V3 o = h.po; s.col = mix(hex(0xA88A6C), hex(0x6C5440), .5f + .6f * gnoise({o.x * 20, o.y * 5, o.z * 20})); s.rough = .95f; return; }
       case M_LEAF: { const V3 o = h.po; s.col = mix(hex(0x6E9434), hex(0xB0C95A), .5f + .7f * gnoise(o * 14.f)) * .95f; s.rough = .9f; s.spec = .4f; return; }
       case M_FOAM: s.col = v3(.90f); s.rough = 1; s.spec = 0; s.glow = v3(.05f); return;
