@@ -20,4 +20,6 @@ A vertical film of 57.6 seconds for the channel GlobeTraced, drawn entirely by c
     bash scripts/pictures.sh 1080          # or: .github/render.json, 20 computers
     bash scripts/finish.sh 1080
 
+In 4K: the same with 2160. On twenty GitHub computers all 1,728 pictures took 71 minutes in 4K (100 pieces, `"words": false`) and 28 minutes in 1080p; then `scripts/lay.sh 2160 PIECES_DIR` lays the titles over them, and `scripts/deliver.sh` makes the master and a lighter copy.
+
 Sources: R. Chabukswar, K. Mukherjee, "Longest Straight Line Paths on Water or Land on the Earth", arXiv:1804.07389 (5,038,848,000,000 points; about ten minutes on a laptop; "the authors do not recommend sailing or driving along the found paths"); Guinness World Records (32,090 km). First posted by Patrick Anderson on Reddit in December 2012. Voice: ElevenLabs "Magellan". Hand: MakeHuman (CC0). Fonts: Inter (OFL).
