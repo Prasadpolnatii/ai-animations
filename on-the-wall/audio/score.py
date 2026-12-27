@@ -14,7 +14,7 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 WORDS = {k: json.loads((HERE / "takes" / f"{k}-told.json").read_text()) for k in "ABCDE"}
 (HERE / "takes" / "words.json").write_text(json.dumps(WORDS) + "\n")
-BEAT = 0.7                                                                    # the pulse of the music, in seconds
+BEAT = 2292 / 30 / 102                                                         # the pulse of the music, in seconds (80 a minute): 102 beats are exactly 2292 pictures
 QUIET = 2.0                                                                   # at least so long nobody speaks before the end passage
 # passage: where its take begins in the film. A is one breath that runs over the end of the film into its beginning.
 LOOP = WORDS["A"][12][1] - 0.13                                              # "... tells you, | the writing is on the wall"
@@ -63,7 +63,7 @@ def main():
     END = round(np.ceil((START["E"] + WORDS["E"][-1][2] + QUIET + LOOP + 0.02) / BEAT) * BEAT, 3)          # a whole number of beats: the end is the beginning
     m["like"] = round(END - LOOP - 0.02, 3)
     m["end"] = END
-    m = {k: round(v, 3) for k, v in m.items()}
+    m = {k: round(m[k], 3) for k in STAGE}
     voice = [["A", round(WORDS["A"][12][1] - 0.10, 3), None, round(0.13 - 0.10, 3)]] + [[k, 0, None, round(START[k], 3)] for k in "BCDE"] + [["A", 0, round(WORDS["A"][11][2] + 0.03, 3), m["like"]]]
     old = m["like"] - (START["E"] + WORDS["E"][-1][2])
     where = {**START, "A": m["like"]}

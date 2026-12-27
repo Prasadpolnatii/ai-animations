@@ -49,6 +49,8 @@ def draw(out, jobs):
     for job in jobs:
         key, seed = job.split(":")
         name, line, t0 = f"{key}-{seed}", ORDER["passages"][key], time.time()
+        if (out / f"{name}.json").exists():
+            continue
         mel = narrate.draw(model, line, int(seed))
         wave, rate = narrate.sound(model, mel)
         np.save(out / f"{name}.npy", mel.astype(np.float16))

@@ -55,7 +55,8 @@ jobs:
       - working-directory: ${{ needs.plan.outputs.film }}
         env:
           TQDM_DISABLE: "1"
-        run: python audio/cast.py draw takes ${{ matrix.job.takes }}
+        run: |          # the model is fetched from a public server that refuses too many visitors at once: wait a little and ask again
+          for try in 1 2 3 4; do python audio/cast.py draw takes ${{ matrix.job.takes }} && exit 0; sleep $((RANDOM % 60 + 30)); done; exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

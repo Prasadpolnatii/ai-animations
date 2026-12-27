@@ -22,7 +22,7 @@ HEARD = json.loads((TAKES / "words.json").read_text())
 TONE = "highpass=f=50,lowshelf=g=6:f=170:w=0.7,equalizer=f=3200:t=q:w=1:g=1.5"
 # "|" = new caption card, "*" = gold, "~" = written on the picture or in a title already: no caption
 CARDS = {
-    "A": "~Please ~like, ~share, ~and ~subscribe. | And the next time somebody | tells you... | ~the ~writing ~is ~on ~the ~wall. | Everybody says it. | But *what *did *it *say?",
+    "A": "~Please ~like, ~share, ~and ~subscribe. | And the next time | somebody tells you... | ~the ~writing ~is ~on ~the ~wall. | Everybody says it. | But *what *did *it *say?",
     "B": "~The ~last ~night ~of ~Babylon. | ~A ~thousand ~guests | drink from *golden *cups, | ~stolen ~from ~God's ~temple. | Then *a *hand appears, | and writes *four *words on the wall. | ~Nobody ~can ~read ~them. | The king is *shaking. | Read this, he says, | and you will be *third in my kingdom. | ~Third? | ~Why ~not ~second?",
     "C": "~For ~two ~thousand ~years, | ~nobody ~found ~this ~king | ~outside ~the ~Bible. | Then his name came | ~out ~of ~the ~ground, | ~written ~in ~clay. | He was *only *the *son. | The real king, his father, | spent *ten *years in the desert. | So the father was *first. | The son was *second. | *Third was all he could give.",
     "D": "And the writing? | Only *Daniel could read it. | ~Counted. | ~Counted. | ~Weighed. | ~Divided. | God had weighed him, | ~and ~he ~was ~too ~light. | ~That ~same ~night, | an *army walked in, *under *the *wall.",

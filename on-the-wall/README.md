@@ -1,6 +1,6 @@
 # The Writing on the Wall
 
-A vertical film of 73.5 seconds for @CalledtoServe (1080 × 1920 and 2160 × 3840, 30 pictures a second). Daniel 5: the last night of Babylon,
+A vertical film of 76.4 seconds for @CalledtoServe (1080 × 1920 and 2160 × 3840, 30 pictures a second). Daniel 5: the last night of Babylon,
 the hand that wrote four words, a king whose name nobody could find outside the Bible until it came out of the ground, written in clay,
 and why he could only offer the *third* place in his kingdom.
 

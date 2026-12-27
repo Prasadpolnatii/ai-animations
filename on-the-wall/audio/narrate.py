@@ -19,14 +19,14 @@ import numpy as np
 TAKES = pathlib.Path(__file__).resolve().parent / "takes"
 FPS = 50                                      # columns of the mel spectrogram in a second
 
-# scene: the takes he is told with, and how long he rests after a sentence, in seconds (his own rest, if that is longer)
+# scene: the takes he is told with (":8" = only the first eight words, ":12-" = all from the twelfth on), and how long he rests after a sentence, in seconds (his own rest, if that is longer)
 STORY = {
     # the end of the film and its beginning are one breath: the film runs in a circle
-    "A": (["A1-97", "A2-96"], {"subscribe.": .60, "wall.": .45, "it.": .40}),
-    "B": (["B1-90", "B2-95", "B3-89"], {"Babylon.": 1.05, "temple.": .60, "wall.": .50, "them.": .45, "shaking.": .90, "kingdom.": .60, "Third?": .55}),
-    "C": (["C1-96", "C2-87", "C3-98"], {"Bible.": 1.05, "clay.": .60, "son.": .50, "desert.": .60, "first.": .45, "second.": .45}),
-    "D": (["D1-86", "D2-87"], {"writing?": .45, "it.": .60, "Counted.": .45, "Weighed.": .45, "Divided.": .70, "light.": .60}),
-    "E": (["E1-92"], {"room.": .50, "says.": .60, "fell.": .55}),
+    "A": (["A1-112", "A4-160"], {"subscribe.": .60, "wall.": .45, "it.": .40}),
+    "B": (["B1-104", "B4-105", "B5-101", "B3-89"], {"Babylon.": 1.05, "temple.": .60, "wall.": .55, "them.": .45, "shaking.": .90, "kingdom.": .60, "Third?": .55}),
+    "C": (["C4-125", "C5-147", "C2-114", "C3-101"], {"Bible.": 1.05, "clay.": .60, "son.": .50, "desert.": .60, "first.": .45, "second.": .45}),
+    "D": (["D1-86:8", "D4-211", "D2-116"], {"writing?": .45, "it.": .65, "Counted.": .45, "Weighed.": .45, "Divided.": .75, "light.": .60}),
+    "E": (["E2-215", "E3-204"], {"room.": .50, "says.": .60, "fell.": .55}),
 }
 plain = lambda s: re.sub(r"[^a-z0-9' ]", " ", s.lower().replace("-", " ")).split()
 
@@ -116,18 +116,27 @@ def words_of(line, found):
     return [[a, b[1], b[2]] for a, b in zip(said, flat)]
 
 
-def edges(mel, words):
-    """A take without the silence around it; its words count from its first sound."""
+def edges(mel, words, before=0.0, after=1e9):
+    """A take without the silence around it; its words count from its first sound. `before` and `after`: where the words end and begin that are not wanted."""
     loud = np.log(np.exp(mel).mean(0) + 1e-9)
     on = np.flatnonzero(loud > np.percentile(loud, 90) - 5.5)
-    a, b = max(0, min(on[0], int(words[0][1] * FPS) + 5) - 3), min(mel.shape[1], max(on[on < words[-1][2] * FPS + 15][-1], int(words[-1][2] * FPS) - 5) + 6)
-    return mel[:, a:b], [[w, round(x - a / FPS, 3), round(min(y, b / FPS) - a / FPS, 3)] for w, x, y in words]
+    first, last = max(words[0][1] - .22, (before + words[0][1]) / 2), min(words[-1][2] + .28, (words[-1][2] + after) / 2)
+    on = on[(on >= first * FPS) & (on <= last * FPS)]
+    a, b = max(0, on[0] - 3), min(mel.shape[1], on[-1] + 6)
+    return mel[:, a:b], [[w, round(max(x, a / FPS) - a / FPS, 3), round(min(y, b / FPS) - a / FPS, 3)] for w, x, y in words]
+
+
+def part(name, span=""):
+    """A chosen take: its spectrogram and its words, or some of them: "D1-86:8" the first eight, "E1-96:12-" all from the twelfth on."""
+    words = json.loads((TAKES / "parts" / f"{name}.json").read_text())["words"]
+    a, _, b = span.rpartition("-") if "-" in span else ("", "", span)
+    a, b = int(a or 0), int(b) if b else len(words)
+    return edges(np.load(TAKES / "parts" / f"{name}.npy").astype("f"), words[a:b], words[a - 1][2] if a else 0.0, words[b][1] if b < len(words) else 1e9)
 
 
 def join(parts, waits):
     """The passages of one scene, equally loud, with a rest of true quiet between them."""
     level = lambda m: np.median(np.sort(np.log(np.exp(m).mean(0) + 1e-9))[-m.shape[1] // 2 :])
-    parts = [edges(m, w) for m, w in parts]
     middle = np.mean([level(m) for m, _ in parts])
     out, words = [], []
     for m, w in parts:
@@ -191,7 +200,7 @@ def main():
     model = voice()
     for key in sys.argv[1:] or list(STORY):
         names, waits = STORY[key]
-        parts = [(np.load(TAKES / "parts" / f"{n}.npy").astype("f"), json.loads((TAKES / "parts" / f"{n}.json").read_text())["words"]) for n in names]
+        parts = [part(*n.split(":")) for n in names]
         mel, words = rest(*join(parts, waits), waits)
         wave, rate = sound(model, mel)
         (TAKES / f"{key}-told.json").write_text(json.dumps(words))
