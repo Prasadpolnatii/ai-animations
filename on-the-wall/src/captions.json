@@ -1,669 +1,669 @@
 [
  {
-  "from": 1.55,
-  "to": 2.57,
+  "from": 1.575,
+  "to": 3.065,
   "words": [
    {
     "text": "Everybody",
     "gold": false,
-    "at": 1.55
+    "at": 1.575
    },
    {
     "text": "says",
     "gold": false,
-    "at": 1.75
+    "at": 1.805
    },
    {
     "text": "it.",
     "gold": false,
-    "at": 2.03
+    "at": 2.145
    }
   ]
  },
  {
-  "from": 2.69,
-  "to": 3.77,
+  "from": 3.105,
+  "to": 4.56,
   "words": [
    {
     "text": "But",
     "gold": false,
-    "at": 2.69
+    "at": 3.105
    },
    {
     "text": "what",
     "gold": true,
-    "at": 2.79
+    "at": 3.51
    },
    {
     "text": "did",
     "gold": true,
-    "at": 3.05
+    "at": 3.645
    },
    {
     "text": "it",
     "gold": true,
-    "at": 3.17
+    "at": 3.785
    },
    {
     "text": "say?",
     "gold": true,
-    "at": 3.27
+    "at": 3.885
    }
   ]
  },
  {
-  "from": 9.478,
-  "to": 10.838,
+  "from": 10.505,
+  "to": 12.14,
   "words": [
    {
     "text": "drink",
     "gold": false,
-    "at": 9.478
+    "at": 10.505
    },
    {
     "text": "from",
     "gold": false,
-    "at": 9.738
+    "at": 10.785
    },
    {
     "text": "golden",
     "gold": true,
-    "at": 9.958
+    "at": 11.025
    },
    {
     "text": "cups,",
     "gold": true,
-    "at": 10.198
+    "at": 11.325
    }
   ]
  },
  {
-  "from": 12.311,
-  "to": 13.198,
+  "from": 14.06,
+  "to": 14.865,
   "words": [
    {
     "text": "Then",
     "gold": false,
-    "at": 12.311
+    "at": 14.06
    },
    {
     "text": "a",
     "gold": true,
-    "at": 12.598
+    "at": 14.245
    },
    {
     "text": "hand",
     "gold": true,
-    "at": 12.718
+    "at": 14.385
    },
    {
     "text": "appears,",
     "gold": false,
-    "at": 12.918
+    "at": 14.585
    }
   ]
  },
  {
-  "from": 13.238,
-  "to": 14.938,
+  "from": 14.905,
+  "to": 17.015,
   "words": [
    {
     "text": "and",
     "gold": false,
-    "at": 13.238
+    "at": 14.905
    },
    {
     "text": "writes",
     "gold": false,
-    "at": 13.518
+    "at": 15.17
    },
    {
     "text": "four",
     "gold": true,
-    "at": 13.698
+    "at": 15.645
    },
    {
     "text": "words",
     "gold": true,
-    "at": 13.918
+    "at": 15.805
    },
    {
     "text": "on",
     "gold": false,
-    "at": 14.158
+    "at": 16.045
    },
    {
     "text": "the",
     "gold": false,
-    "at": 14.318
+    "at": 16.265
    },
    {
     "text": "wall.",
     "gold": false,
-    "at": 14.418
+    "at": 16.365
    }
   ]
  },
  {
-  "from": 16.538,
-  "to": 17.598,
+  "from": 19.045,
+  "to": 20.265,
   "words": [
    {
     "text": "The",
     "gold": false,
-    "at": 16.538
+    "at": 19.045
    },
    {
     "text": "king",
     "gold": false,
-    "at": 16.778
+    "at": 19.135
    },
    {
     "text": "is",
     "gold": false,
-    "at": 16.898
+    "at": 19.275
    },
    {
     "text": "shaking.",
     "gold": true,
-    "at": 17.058
+    "at": 19.435
    }
   ]
  },
  {
-  "from": 18.158,
-  "to": 19.058,
+  "from": 20.76,
+  "to": 21.96,
   "words": [
    {
     "text": "Read",
     "gold": false,
-    "at": 18.158
+    "at": 20.76
    },
    {
     "text": "this,",
     "gold": false,
-    "at": 18.338
+    "at": 20.955
    },
    {
     "text": "he",
     "gold": false,
-    "at": 18.638
+    "at": 21.395
    },
    {
     "text": "says,",
     "gold": false,
-    "at": 18.698
+    "at": 21.495
    }
   ]
  },
  {
-  "from": 19.098,
-  "to": 20.578,
+  "from": 22.0,
+  "to": 23.92,
   "words": [
    {
     "text": "and",
     "gold": false,
-    "at": 19.098
+    "at": 22.0
    },
    {
     "text": "you",
     "gold": false,
-    "at": 19.218
+    "at": 22.115
    },
    {
     "text": "will",
     "gold": false,
-    "at": 19.298
+    "at": 22.255
    },
    {
     "text": "be",
     "gold": false,
-    "at": 19.398
+    "at": 22.355
    },
    {
     "text": "third",
     "gold": true,
-    "at": 19.518
+    "at": 22.475
    },
    {
     "text": "in",
     "gold": false,
-    "at": 19.698
+    "at": 22.755
    },
    {
     "text": "my",
     "gold": false,
-    "at": 19.838
+    "at": 22.935
    },
    {
     "text": "kingdom.",
     "gold": false,
-    "at": 19.978
+    "at": 23.095
    }
   ]
  },
  {
-  "from": 27.535,
-  "to": 28.435,
+  "from": 30.855,
+  "to": 32.08,
   "words": [
    {
     "text": "Then",
     "gold": false,
-    "at": 27.535
+    "at": 30.855
    },
    {
     "text": "his",
     "gold": false,
-    "at": 27.595
+    "at": 31.22
    },
    {
     "text": "name",
     "gold": false,
-    "at": 27.755
+    "at": 31.38
    },
    {
     "text": "came",
     "gold": false,
-    "at": 27.935
+    "at": 31.56
    }
   ]
  },
  {
-  "from": 30.115,
-  "to": 31.355,
+  "from": 34.395,
+  "to": 35.75,
   "words": [
    {
     "text": "He",
     "gold": false,
-    "at": 30.115
+    "at": 34.395
    },
    {
     "text": "was",
     "gold": false,
-    "at": 30.235
+    "at": 34.52
    },
    {
     "text": "only",
     "gold": true,
-    "at": 30.355
+    "at": 34.62
    },
    {
     "text": "the",
     "gold": true,
-    "at": 30.655
+    "at": 34.86
    },
    {
     "text": "son.",
     "gold": true,
-    "at": 30.815
+    "at": 35.02
    }
   ]
  },
  {
-  "from": 31.695,
-  "to": 32.855,
+  "from": 36.02,
+  "to": 37.575,
   "words": [
    {
     "text": "The",
     "gold": false,
-    "at": 31.695
+    "at": 36.02
    },
    {
     "text": "real",
     "gold": false,
-    "at": 31.795
+    "at": 36.12
    },
    {
     "text": "king,",
     "gold": false,
-    "at": 31.975
+    "at": 36.3
    },
    {
     "text": "his",
     "gold": false,
-    "at": 32.395
+    "at": 36.87
    },
    {
     "text": "father,",
     "gold": false,
-    "at": 32.515
+    "at": 36.96
    }
   ]
  },
  {
-  "from": 32.895,
-  "to": 34.275,
+  "from": 37.615,
+  "to": 39.36,
   "words": [
    {
     "text": "spent",
     "gold": false,
-    "at": 32.895
+    "at": 37.615
    },
    {
     "text": "ten",
     "gold": true,
-    "at": 33.095
+    "at": 37.955
    },
    {
     "text": "years",
     "gold": true,
-    "at": 33.335
+    "at": 38.14
    },
    {
     "text": "in",
     "gold": false,
-    "at": 33.495
+    "at": 38.36
    },
    {
     "text": "the",
     "gold": false,
-    "at": 33.655
+    "at": 38.54
    },
    {
     "text": "desert.",
     "gold": false,
-    "at": 33.735
+    "at": 38.64
    }
   ]
  },
  {
-  "from": 34.455,
-  "to": 35.735,
+  "from": 39.8,
+  "to": 41.295,
   "words": [
    {
     "text": "So",
     "gold": false,
-    "at": 34.455
+    "at": 39.8
    },
    {
     "text": "the",
     "gold": false,
-    "at": 34.695
+    "at": 40.02
    },
    {
     "text": "father",
     "gold": false,
-    "at": 34.815
+    "at": 40.16
    },
    {
     "text": "was",
     "gold": false,
-    "at": 35.015
+    "at": 40.34
    },
    {
     "text": "first.",
     "gold": true,
-    "at": 35.195
+    "at": 40.54
    }
   ]
  },
  {
-  "from": 35.995,
-  "to": 37.015,
+  "from": 41.555,
+  "to": 42.74,
   "words": [
    {
     "text": "The",
     "gold": false,
-    "at": 35.995
+    "at": 41.555
    },
    {
     "text": "son",
     "gold": false,
-    "at": 36.115
+    "at": 41.65
    },
    {
     "text": "was",
     "gold": false,
-    "at": 36.275
+    "at": 41.81
    },
    {
     "text": "second.",
     "gold": true,
-    "at": 36.435
+    "at": 41.99
    }
   ]
  },
  {
-  "from": 37.355,
-  "to": 38.735,
+  "from": 43.04,
+  "to": 44.785,
   "words": [
    {
     "text": "Third",
     "gold": true,
-    "at": 37.355
+    "at": 43.04
    },
    {
     "text": "was",
     "gold": false,
-    "at": 37.515
+    "at": 43.2
    },
    {
     "text": "all",
     "gold": false,
-    "at": 37.715
+    "at": 43.44
    },
    {
     "text": "he",
     "gold": false,
-    "at": 37.915
+    "at": 43.74
    },
    {
     "text": "could",
     "gold": false,
-    "at": 38.055
+    "at": 43.96
    },
    {
     "text": "give.",
     "gold": false,
-    "at": 38.195
+    "at": 44.12
    }
   ]
  },
  {
-  "from": 39.362,
-  "to": 40.282,
+  "from": 45.45,
+  "to": 46.525,
   "words": [
    {
     "text": "And",
     "gold": false,
-    "at": 39.362
+    "at": 45.45
    },
    {
     "text": "the",
     "gold": false,
-    "at": 39.622
+    "at": 45.62
    },
    {
     "text": "writing?",
     "gold": false,
-    "at": 39.702
+    "at": 45.76
    }
   ]
  },
  {
-  "from": 40.542,
-  "to": 41.882,
+  "from": 46.745,
+  "to": 48.325,
   "words": [
    {
     "text": "Only",
     "gold": false,
-    "at": 40.542
+    "at": 46.745
    },
    {
     "text": "Daniel",
     "gold": true,
-    "at": 40.682
+    "at": 46.99
    },
    {
     "text": "could",
     "gold": false,
-    "at": 41.002
+    "at": 47.37
    },
    {
     "text": "read",
     "gold": false,
-    "at": 41.182
+    "at": 47.57
    },
    {
     "text": "it.",
     "gold": false,
-    "at": 41.362
+    "at": 47.945
    }
   ]
  },
  {
-  "from": 46.002,
-  "to": 46.882,
+  "from": 53.03,
+  "to": 54.25,
   "words": [
    {
     "text": "God",
     "gold": false,
-    "at": 46.002
+    "at": 53.03
    },
    {
     "text": "had",
     "gold": false,
-    "at": 46.062
+    "at": 53.18
    },
    {
     "text": "weighed",
     "gold": false,
-    "at": 46.202
+    "at": 53.32
    },
    {
     "text": "him,",
     "gold": false,
-    "at": 46.362
+    "at": 53.54
    }
   ]
  },
  {
-  "from": 48.742,
-  "to": 50.622,
+  "from": 56.615,
+  "to": 58.68,
   "words": [
    {
     "text": "an",
     "gold": false,
-    "at": 48.742
+    "at": 56.615
    },
    {
     "text": "army",
     "gold": true,
-    "at": 48.942
+    "at": 56.74
    },
    {
     "text": "walked",
     "gold": false,
-    "at": 49.142
+    "at": 57.0
    },
    {
     "text": "in,",
     "gold": false,
-    "at": 49.402
+    "at": 57.28
    },
    {
     "text": "under",
     "gold": true,
-    "at": 49.822
+    "at": 57.715
    },
    {
     "text": "the",
     "gold": true,
-    "at": 49.962
+    "at": 57.86
    },
    {
     "text": "wall.",
     "gold": true,
-    "at": 50.122
+    "at": 58.0
    }
   ]
  },
  {
-  "from": 52.315,
-  "to": 53.335,
+  "from": 61.05,
+  "to": 62.295,
   "words": [
    {
     "text": "White",
     "gold": true,
-    "at": 52.315
+    "at": 61.05
    },
    {
     "text": "plaster",
     "gold": true,
-    "at": 52.415
+    "at": 61.225
    },
    {
     "text": "walls,",
     "gold": true,
-    "at": 52.735
+    "at": 61.505
    }
   ]
  },
  {
-  "from": 54.875,
-  "to": 55.695,
+  "from": 63.97,
+  "to": 65.045,
   "words": [
    {
     "text": "The",
     "gold": false,
-    "at": 54.875
+    "at": 63.97
    },
    {
     "text": "wall",
     "gold": false,
-    "at": 54.995
+    "at": 64.065
    },
    {
     "text": "fell.",
     "gold": true,
-    "at": 55.155
+    "at": 64.285
    }
   ]
  },
  {
-  "from": 61.19,
-  "to": 61.93,
+  "from": 71.74,
+  "to": 72.655,
   "words": [
    {
     "text": "And",
     "gold": false,
-    "at": 61.19
+    "at": 71.74
    },
    {
     "text": "the",
     "gold": false,
-    "at": 61.29
+    "at": 71.875
    },
    {
     "text": "next",
     "gold": false,
-    "at": 61.37
+    "at": 71.975
    },
    {
     "text": "time",
     "gold": false,
-    "at": 61.53
+    "at": 72.135
    },
    {
     "text": "somebody",
     "gold": false,
-    "at": 61.71
+    "at": 72.375
    }
   ]
  },
  {
-  "from": 61.97,
-  "to": 62.48,
+  "from": 72.695,
+  "to": 73.48,
   "words": [
    {
     "text": "tells",
     "gold": false,
-    "at": 61.97
+    "at": 72.695
    },
    {
     "text": "you...",
     "gold": false,
-    "at": 62.19
+    "at": 72.975
    }
   ]
  }

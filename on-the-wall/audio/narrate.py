@@ -22,11 +22,11 @@ FPS = 50                                      # columns of the mel spectrogram i
 # scene: the takes he is told with, and how long he rests after a sentence, in seconds (his own rest, if that is longer)
 STORY = {
     # the end of the film and its beginning are one breath: the film runs in a circle
-    "A": (["A1-85", "A2-85"], {"subscribe.": .60, "wall.": .45, "it.": .40}),
-    "B": (["B1-85", "B2-85", "B3-85"], {"Babylon.": .80, "temple.": .60, "wall.": .50, "them.": .45, "shaking.": .60, "kingdom.": .60, "Third?": .50}),
-    "C": (["C1-85", "C2-85", "C3-85"], {"Bible.": .80, "clay.": .60, "son.": .50, "desert.": .60, "first.": .45, "second.": .45}),
-    "D": (["D1-85", "D2-85"], {"writing?": .45, "it.": .60, "Counted.": .45, "Weighed.": .45, "Divided.": .70, "light.": .60}),
-    "E": (["E1-85"], {"room.": .50, "says.": .60, "fell.": .55}),
+    "A": (["A1-97", "A2-96"], {"subscribe.": .60, "wall.": .45, "it.": .40}),
+    "B": (["B1-90", "B2-95", "B3-89"], {"Babylon.": 1.05, "temple.": .60, "wall.": .50, "them.": .45, "shaking.": .90, "kingdom.": .60, "Third?": .55}),
+    "C": (["C1-96", "C2-87", "C3-98"], {"Bible.": 1.05, "clay.": .60, "son.": .50, "desert.": .60, "first.": .45, "second.": .45}),
+    "D": (["D1-86", "D2-87"], {"writing?": .45, "it.": .60, "Counted.": .45, "Weighed.": .45, "Divided.": .70, "light.": .60}),
+    "E": (["E1-92"], {"room.": .50, "says.": .60, "fell.": .55}),
 }
 plain = lambda s: re.sub(r"[^a-z0-9' ]", " ", s.lower().replace("-", " ")).split()
 
@@ -93,12 +93,27 @@ def heard(path):
     return settle([[w.word.strip(), round(w.start, 3), round(w.end, 3)] for p in parts for w in p.words], wave, rate)
 
 
+SAME = {"2,000": "two thousand", "1,000": "a thousand", "10": "ten", "4": "four", "wade": "weighed", "weighed": "weighed"}          # he says it so, speech-to-text writes it so
+
+
 def words_of(line, found):
-    """The words as they are written, with the times at which they were heard."""
-    said = line.split()
-    if [p for w in found for p in plain(w[0])] != plain(line) or len(found) != len(said):
+    """The words as they are written, with the times at which they were heard. None if he said something else."""
+    heard_, flat = [], []
+    for w in found:                                                                  # "2" and ",000" are one word
+        if heard_ and w[0].startswith(","):
+            heard_[-1] = [heard_[-1][0] + w[0], heard_[-1][1], w[2]]
+        else:
+            heard_.append(list(w))
+    for w, a, b in heard_:
+        said = SAME.get(w.lower().strip(".,?! "), "").split() or [w]
+        n, at = sum(map(len, said)), a
+        for q in said:
+            flat.append([q, round(at, 3), round(at + (b - a) * len(q) / n, 3)])
+            at += (b - a) * len(q) / n
+    said = line.replace("...", ".").split()
+    if [p for w in flat for p in plain(w[0])] != plain(line) or len(flat) != len(said):
         return None
-    return [[a, b[1], b[2]] for a, b in zip(said, found)]
+    return [[a, b[1], b[2]] for a, b in zip(said, flat)]
 
 
 def edges(mel, words):

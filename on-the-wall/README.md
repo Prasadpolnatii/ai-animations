@@ -1,6 +1,6 @@
 # The Writing on the Wall
 
-A vertical film of 62.5 seconds for @CalledtoServe (1080 × 1920 and 2160 × 3840, 30 pictures a second). Daniel 5: the last night of Babylon,
+A vertical film of 73.5 seconds for @CalledtoServe (1080 × 1920 and 2160 × 3840, 30 pictures a second). Daniel 5: the last night of Babylon,
 the hand that wrote four words, a king whose name nobody could find outside the Bible until it came out of the ground, written in clay,
 and why he could only offer the *third* place in his kingdom.
 
@@ -11,9 +11,10 @@ Everything is made by the code in this folder: the pictures (C++20, Embree, Open
 
 ```bash
 bash scripts/assets.sh                    # the real heights, coasts and rivers -> assets/map
-python audio/narrate.py draw && python audio/narrate.py tell     # the voice, only if audio/takes is empty
+python audio/cast.py draw takes B1:90 B1:91 ...   # the voice: many takes of every passage (or .github/voice.json: twenty computers) ...
+python audio/narrate.py                   # ... and the chosen ones become the story, at his own speed -> audio/takes
 python audio/score.py                     # the voice leads: every scene starts on the beat nearest to its word -> src/score.json
-python audio/voice.py && python audio/soundtrack.py --parts && python checks/flow.py
+python audio/voice.py && python audio/soundtrack.py --parts && python checks/flow.py && python checks/natural.py
 OIDN=$(bash scripts/tools.sh) bash lens/build.sh
 build/lens sound src/labels.json 0 0 0    # where the names of the map stand in every picture
 bash scripts/pictures.sh 1080 && bash scripts/finish.sh 1080     # or .github/render.json: twenty computers
@@ -39,7 +40,8 @@ person 0 of the cast (calm below .3, afraid below .6, in wonder above); `SET=tai
 | `lens/dig.h` `clay.h` `atlas.h` | the desert of Ur, the clay cylinder, the map of glazed bricks it leaves behind |
 | `lens/river.h` | the army in the Euphrates; the ruin of the hall today |
 | `lens/shots.h` | every camera and every light, and `plan()`: which set is on when |
-| `audio/narrate.py` `score.py` `voice.py` `soundtrack.py` | the voice in long breaths and at its own speed, the clock, the captions, one piece of music without a seam |
+| `audio/cast.py` `casting.json` `narrate.py` | the narrator: many takes of every passage, the calmest clear one is chosen; he is never slowed down or hurried |
+| `audio/score.py` `voice.py` `soundtrack.py` | the clock that follows the voice, the captions, one piece of music without a seam |
 | `audio/clock.py` | two clocks: the film runs at the speed of the narrator, the scenes keep the clock on which they were directed; the same in `lens/kit.h` |
 | `src/Words.tsx` | titles, captions, names on the map |
 
