@@ -28,7 +28,7 @@ Voice: ElevenLabs · Music: original score · Some sound effects: Pixabay
 | Two professional climbers fixed the ropes | Alliance Earth |
 | Butterfly new to science | Alliance Earth; Mongabay |
 | Pots near a stream, first taken for rocks | Alliance Earth; The Conversation |
-| "Possibly four hundred years old" | **Weak.** Only secondary sites give a number. The stronger sources say "may be hundreds of years old". |
+| "Possibly hundreds of years old" | Discover Wildlife ("may be hundreds of years old"); some secondary sites say 400 to 500 |
 | How they got up is unknown | Discover Wildlife; Alliance Earth |
 
 Left out on purpose: "volcano" or "crater" (disputed), 700 m height (one source), why the pots were placed (a guess).

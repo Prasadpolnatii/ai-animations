@@ -16,17 +16,17 @@ def ease(x): x=min(max(x,0),1); return x*x*(3-2*x)
 def pop(t,a,b,i=.18,o=.18): return 0 if t<a or t>b else min(ease((t-a)/i),ease((b-t)/o))
 # AI stills: a,b, file, camera drift (zoom from,to, pan x, pan y), parallax strength
 AI=[(32.75,35.95,'climbers',1.04,1.13,0,-.03,.022),(35.95,39.2,'climb_up',1.12,1.03,.0,.03,.022),(39.2,43.75,'forest',1.02,1.16,0,0,.030),(43.75,46.65,'butterfly',1.10,1.03,.02,0,.020),
-    (46.65,50.9,'stream',1.03,1.12,-.02,.02,.028),(50.9,53.95,'pot',1.02,1.16,0,.02,.026),(53.95,57.0,'pots',1.13,1.03,.03,0,.026)]
+    (46.65,50.9,'stream',1.03,1.12,-.02,.02,.028),(50.9,52.64,'stream',1.62,1.85,.02,0,.028,.09,.01),(52.64,53.95,'pot',1.02,1.10,0,.02,.026),(53.95,57.0,'pots',1.13,1.03,.03,0,.026)]
 _c={}
 def ai(t,W,H,d):
-    for a,b,n,z0,z1,px,py,par in AI:
+    for a,b,n,z0,z1,px,py,par,*of in AI:
         if a<=t<b: break
     else: return None
     if n not in _c:
         _c.clear(); im=cv2.imread(f'{d}/{n}.png')[...,::-1]; dp=cv2.imread(f'{d}/{n}_depth.png',0).astype('f4')/255; s=1.0*H/im.shape[0]
         im=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_LANCZOS4 if s>1 else cv2.INTER_AREA); dp=cv2.GaussianBlur(cv2.resize(dp,(im.shape[1],im.shape[0])),(0,0),H*.004); _c[n]=(im,dp)
     im,dp=_c[n]; h,w=im.shape[:2]; k=(t-a)/(b-a); k=k*.85+.15*ease(k); z=z0+(z1-z0)*k; s=max(W/w,H/h)*z; sw=(k-.5)*2
-    yy,xx=np.mgrid[0:H,0:W].astype('f4'); X=(xx-W/2)/s+w/2+px*w*sw*.5; Y=(yy-H/2)/s+h/2+py*h*sw*.5
+    yy,xx=np.mgrid[0:H,0:W].astype('f4'); ox,oy=of or (0,0); X=(xx-W/2)/s+w*(.5+ox)+px*w*sw*.5; Y=(yy-H/2)/s+h*(.5+oy)+py*h*sw*.5
     D=cv2.remap(dp,X,Y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)-.5
     X+=D*par*w*sw+0*Y; q=1-D*par*1.6*k; X=w/2+(X-w/2)*q; Y=h/2+(Y-h/2)*q
     return cv2.remap(im,X,Y,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
@@ -108,7 +108,7 @@ def overlay(t,W,H):
     return np.asarray(im)
 BASE=(-560,-380,640); ALONG=(.63,-.77,0)
 if os.path.exists(os.path.join(HERE,'anchor.json')): BASE,ALONG=json.load(open(os.path.join(HERE,'anchor.json')))
-CUT=[19.05,25.0,29.4,32.75,35.95,39.2,43.75,46.65,50.9,53.95,57.0]
+CUT=[19.05,25.0,29.4,32.75,35.95,39.2,43.75,46.65,50.9,52.64,53.95,57.0]
 def finish(im,t,W,H):
     x=im.astype('f4')
     if not hasattr(finish,'v') or finish.v.shape[:2]!=(H,W):
