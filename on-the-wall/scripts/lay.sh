@@ -3,14 +3,15 @@
 #
 #   bash scripts/lay.sh 1080 RUN1_DIR RUN2_DIR ...     # DIR/NNNNN.mp4 (NNNNN: its first picture) -> out/on-the-wall-1080x1920.mp4
 #
-# Where two runs have drawn the same picture, the later folder wins. The words are drawn once (out/words, transparent
-# pictures) and kept: delete the folder when a title has changed.
+# Where two runs have drawn the same picture, the later folder wins. The words are drawn once (out/WIDTH/words,
+# transparent pictures) and kept: delete the folder when a title has changed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 width=$1; shift; out="out/$width"; total=$(python3 -c "import json; s=json.load(open('src/score.json')); print(round(s['duration']*s['fps']))")
-if [ "$(ls out/words 2>/dev/null | grep -c png || true)" != "$total" ]; then rm -rf out/bundle out/words; npx remotion bundle --out-dir=out/bundle --log=error > /dev/null; npx remotion render out/bundle Words out/words --sequence --image-format=png --scale=$((width / 1080)) --concurrency=4 --log=error --muted; fi
+w="$out/words"
+if [ "$(ls "$w" 2>/dev/null | grep -c png || true)" != "$total" ]; then rm -rf out/bundle "$w"; npx remotion bundle --out-dir=out/bundle --log=error > /dev/null; npx remotion render out/bundle Words "$w" --sequence --image-format=png --scale=$((width / 1080)) --concurrency=4 --log=error --muted; fi
 if [ "$width" -gt 1500 ]; then rate="-crf 18 -maxrate 38M -bufsize 57M"; else rate="-crf 19 -maxrate 13M -bufsize 26M"; fi
-first=$(ls out/words | sed -n 1p); pad=${first##*-}; pad=${pad%.png}; export rate pad=${#pad} out; rm -rf "$out/film"; mkdir -p "$out/film"
+first=$(ls "$w" | sed -n 1p); pad=${first##*-}; pad=${pad%.png}; export rate pad=${#pad} out w; rm -rf "$out/film"; mkdir -p "$out/film"
 python3 - "$total" "$@" > "$out/segments.txt" <<'P'
 import glob, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -27,5 +28,5 @@ while a < total:
     while b + 1 < total and owner[b + 1] == owner[a] and b - a < 79: b += 1
     print(a, b - a + 1, a - int(os.path.basename(owner[a])[:5]), os.path.realpath(owner[a])); a = b + 1
 P
-xargs -P 4 -L 1 bash -euc 'at=$0 n=$1 skip=$2 file=$3; name=$(printf %05d "$at"); ffmpeg -v error -y -i "$file" -framerate 30 -start_number "$at" -i "out/words/element-%0${pad}d.png" -filter_complex "[0:v]trim=start_frame=$skip:end_frame=$((skip + n)),setpts=PTS-STARTPTS,scale=in_color_matrix=bt709:in_range=tv,format=gbrp[p];[1:v]format=gbrap[w];[p][w]overlay=format=gbrp:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map "[v]" -frames:v "$n" -c:v libx264 -preset medium $rate -g 60 -threads 2 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv "$out/film/$name.mp4"' < "$out/segments.txt"
+xargs -P 4 -L 1 bash -euc 'at=$0 n=$1 skip=$2 file=$3; name=$(printf %05d "$at"); ffmpeg -v error -y -i "$file" -framerate 30 -start_number "$at" -i "$w/element-%0${pad}d.png" -filter_complex "[0:v]trim=start_frame=$skip:end_frame=$((skip + n)),setpts=PTS-STARTPTS,scale=in_color_matrix=bt709:in_range=tv,format=gbrp[p];[1:v]format=gbrap[w];[p][w]overlay=format=gbrp:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map "[v]" -frames:v "$n" -c:v libx264 -preset medium $rate -g 60 -threads 2 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv "$out/film/$name.mp4"' < "$out/segments.txt"
 bash scripts/join.sh "$width"
