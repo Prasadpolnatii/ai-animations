@@ -82,8 +82,6 @@ def overlay(t,W,H):
     if 29.6<t<32.7:
         a=pop(t,29.6,32.7); y=2012+min(6,int(max(0,(t-30.0))/1.9*6.999)); text(dr,(w/2,h*.17),str(y),font('Black',w*.21),GOLD if y==2018 else WHITE,u*1.6,a=a); 
         x0,x1=w*.24,w*.76; yy=h*.255; k=min(1,max(0,(t-30.0)/1.9)); dr.line((x0,yy,x1,yy),fill=(255,255,255,int(110*a)),width=max(2,int(w*.007))); dr.line((x0,yy,x0+(x1-x0)*k,yy),fill=(*GOLD,int(255*a)),width=max(2,int(w*.011)))
-    a=pop(t,55.3,56.95)
-    if a: text(dr,(w/2,h*.17),'~400',font('Black',w*.20),GOLD,u*1.6,a=a); text(dr,(w/2,h*.17+w*.13),'YEARS OLD?',font('Black',w*.062),WHITE,u*.8,a=a)
     # honesty label on every AI picture
     if any(q[0]<=t<q[1] for q in AI):
         s2='AI illustration, not the real species' if 43.75<=t<46.65 else 'AI recreation'; f=font('SemiBold',w*.026); ww=dr.textlength(s2,font=f); dr.rounded_rectangle((w*.045,h*.052,w*.045+ww+w*.036,h*.052+w*.048),w*.024,fill=(*NAVY,150)); dr.text((w*.063,h*.052+w*.024),s2,font=f,fill=(255,255,255,225),anchor='lm')

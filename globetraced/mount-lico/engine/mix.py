@@ -15,7 +15,7 @@ e=uniform_filter1d(maximum_filter1d(np.abs(v).max(1),int(.25*SR)),int(.18*SR)); 
 FX=[# time of the sound's loudest moment, file, peak dB, start trim, max length
  (.05,'j_boom',-13,3),(2.05,'m_sparkle',-22,1.8),(4.5,'m_whoosh-cinematic',-15,4),(6.95,'j_boom',-15,3),(8.0,'m_sparkle',-24,1.8),(9.75,'m_whoosh-cinematic',-14,4),(10.55,'j_thud',-13,.6),(12.4,'j_whoosh_long',-20,1.1),(17.95,'m_impact-bass-1',-16,2.1),
  (19.08,'j_whoosh_short',-19,.5),(21.05,'j_thud',-17,.6),(23.2,'j_thud',-17,.6),(25.0,'j_whoosh_long',-22,1.1),(29.4,'j_whoosh_short',-20,.5),(31.92,'j_thud',-14,.6),(32.77,'m_whoosh',-19,.6),(35.95,'m_whoosh',-21,.6),(39.25,'m_whoosh-cinematic',-20,3),(43.75,'j_whoosh_short',-23,.5),(46.65,'j_whoosh_long',-23,1.1),
- (50.9,'m_whoosh',-24,.6),(52.7,'m_impact-bass-2',-12,2.6),(53.95,'j_thud',-19,.6),(55.35,'j_thud',-16,.6),(57.02,'j_whoosh_long',-20,1.1),(61.1,'j_boom',-18,3),(63.2,'m_whoosh-cinematic',-20,3),(63.3,'j_boom',-15,1.7)]
+ (50.9,'m_whoosh',-24,.6),(52.7,'m_impact-bass-2',-12,2.6),(53.95,'j_thud',-19,.6),(57.02,'j_whoosh_long',-20,1.1),(61.1,'j_boom',-18,3),(63.2,'m_whoosh-cinematic',-20,3),(63.3,'j_boom',-15,1.7)]
 FX+=[(30.0+1.9*k/6.9999,'j_tick',-24,.05) for k in range(1,7)]
 f=np.zeros((N,2)); import os
 for t,n,g,d in FX:

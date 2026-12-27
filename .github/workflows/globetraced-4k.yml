@@ -1,0 +1,71 @@
+name: GlobeTraced 4K
+
+# Final 2160x3840 render on GitHub's own computers: one prepares the real map data and the engine, up to 20 draw a piece
+# each, the last joins them with the sound. To start: change .github/globetraced-4k.json and push.
+on:
+  push:
+    branches: ["claude/ecstatic-wozniak-ebtqf5"]
+    paths: [".github/globetraced-4k.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs: { pieces: "${{ steps.p.outputs.pieces }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "globetraced\n.github" }
+      - run: pip install -q numpy pillow rasterio scipy opencv-python-headless pyshp
+      - run: mkdir w && cd w && ../globetraced/mount-lico/engine/data.sh
+      - id: p
+        run: |
+          g++ -O3 -march=x86-64-v3 -ffast-math -fopenmp -o w/globe globetraced/mount-lico/engine/globe.cpp
+          python3 globetraced/mount-lico/engine/pieces.py $(jq -r .pieces .github/globetraced-4k.json) | tee -a "$GITHUB_OUTPUT"
+      - run: tar -C w -cf - raw globe | zstd -3 -T0 -o w.tar.zst && ls -la w.tar.zst
+      - uses: actions/upload-artifact@v4
+        with: { name: gt-data, path: w.tar.zst, retention-days: 1, compression-level: 0 }
+
+  draw:
+    name: Piece ${{ matrix.p[0] }}
+    needs: data
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: { p: "${{ fromJSON(needs.data.outputs.pieces) }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "globetraced\n.github" }
+      - uses: actions/download-artifact@v4
+        with: { name: gt-data }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null; pip install -q numpy pillow scipy opencv-python-headless
+          zstd -dc w.tar.zst | tar xf -; rm w.tar.zst; mkdir out
+      - name: Draw
+        run: |
+          E=globetraced/mount-lico/engine; A=${{ matrix.p[1] }}; B=${{ matrix.p[2] }}; mkdir f; python3 $E/pieces.py frames $A $B fr.txt f.ids
+          if [ -s fr.txt ]; then ./globe raw fr.txt 2160 3840 $(jq -r .spp .github/globetraced-4k.json) f/k%05d.ppm; i=0; for n in $(cat f.ids); do mv "$(printf 'f/k%05d.ppm' $i)" "$(printf 'f/%05d.ppm' $n)"; i=$((i+1)); done; fi
+          CRF=15 PRESET=slow python3 $E/compose.py f globetraced/mount-lico/ai 2160 3840 $A $B out/$(printf %03d ${{ matrix.p[0] }}).mp4
+          [ "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 out/*.mp4 | tr -d ,)" = $((B-A)) ]
+      - uses: actions/upload-artifact@v4
+        with: { name: "gt-piece-${{ matrix.p[0] }}", path: out/*.mp4, retention-days: 2, compression-level: 0 }
+
+  join:
+    needs: [data, draw]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: globetraced }
+      - uses: actions/download-artifact@v4
+        with: { pattern: gt-piece-*, merge-multiple: true, path: out }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          ls "$PWD"/out/*.mp4 | sort | sed "s/.*/file '&'/" > l.txt
+          ffmpeg -v error -f concat -safe 0 -i l.txt -i globetraced/mount-lico/audio/mix.m4a -map 0:v -map 1:a -c copy -movflags +faststart MOUNT_LICO_4K.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration,bit_rate -of csv=p=0 MOUNT_LICO_4K.mp4; ffmpeg -v error -i MOUNT_LICO_4K.mp4 -f null - && ls -la MOUNT_LICO_4K.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: MOUNT_LICO_4K, path: MOUNT_LICO_4K.mp4, retention-days: 5, compression-level: 0 }
