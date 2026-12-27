@@ -28,7 +28,7 @@ AT = np.arange(35) * 4                                                          
 assert abs(DUR / BEAT - AT[-1]) < 1e-3
 long = lambda b: 4
 N = round(DUR * SR)
-MIX_LEVEL = 0.95
+MIX_LEVEL = 0.815
 ease = lambda x: x * x * (3 - 2 * x)
 
 
@@ -129,7 +129,7 @@ def music():
         if e - a < 0.3: continue
         [p["slow_strings"].note(k, a, e - a, 74) for k in (r, f, r + 12)]; [p["slow2"].note(k, a, e - a, 66) for k in (th + 12, f + 12)]
         if not 13 <= b <= 14: p["bass"].note(tones(b, 28)[0], a, e - a, 82)
-        if b in (0, 1, 7, 8, 11, 18, 29, 30, 33): [p["strings"].note(k, a, e - a, 72) for k in (r + 12, th + 12, f + 12, r + 24)]
+        if b in (0, 1, 7, 8, 11, 18, 30, 33): [p["strings"].note(k, a, e - a, 72) for k in (r + 12, th + 12, f + 12, r + 24)]
     # 3 the hook: the ship in the air
     tune(p["horns"], "D4:1 A4:1 D5:1.5 C5:.5 | Bb4:1 F4:1 D5:1.5", 0, 0, 86); tune(p["violins"], "D5:1 A5:1 D6:1.5 C6:.5 | Bb5:1 F5:1 D6:1.5", 0, 0, 74); [p["trombones"].note(k, T(b), 4 * BEAT * 0.95, 72) for b in (0, 1) for k in tones(b, 43)]; [p["choir"].note(k, T(b), 4 * BEAT, 74) for b in (0, 1) for k in tones(b, 57)]
     # 4 the old man: a reed flute, then gold and water
@@ -160,16 +160,16 @@ def music():
     tune(p["cello2"], "D4:2 F4:1 E4:1 | D4:3 C4:1 | Bb3:2.4", 23, 0, 74)
     # 13 the grave: the flute remembers
     p["ney"].swell(M["thorns"], M["shapes"], 78, 96); tune(p["ney"], "A4:1 D5:1 E5:1 F5:1 | E5:1 D5:1 C5:1 D5:1 | C5:2", 27, 0, 78); p["cello2"].note(38, WAKES, T(28) - WAKES, 56)
-    glory = "C5:1 F5:1 G5:1 A5:1 | G5:1.5 F5:.5 E5:1 C5:1 | D5:2"; tune(p["violins"], glory, 29, 0, 88); tune(p["violins"], glory, 29, 0, 78, 1); tune(p["horns"], glory, 29, 0, 82, -1); [p["choir"].note(k, T(b), 4 * BEAT, 80) for b in (29, 30) for k in tones(b, 57)]; [p["trombones"].note(k, T(b), 4 * BEAT * 0.97, 64) for b in (29, 30) for k in tones(b, 45)]
+    glory = "C5:1 F5:1 G5:1 A5:1 | G5:1.5 F5:.5 E5:1 C5:1 | D5:2"; tune(p["violins"], glory, 29, 0, 88); tune(p["violins"], glory, 29, 0, 78, 1); tune(p["horns"], glory, 29, 0, 82, -1); [p["choir"].note(k, T(b), 4 * BEAT, v) for b, v in ((29, 52), (30, 82)) for k in tones(b, 57)]; [p["trombones"].note(k, T(30), 4 * BEAT * 0.97, 66) for k in tones(30, 45)]; [p[n].swell(T(29), T(30), 40, 96) for n in ("violins", "horns")]; [p[n].swell(T(30), T(31), 96, 74) for n in ("violins", "horns")]          # it grows out of the flute
     # 14 softly; then the pulse comes back and leads into the beginning
-    [p["celesta"].note(k, T(31, 0.5 + 0.5 * j), 1.6, 60) for j, k in enumerate((82, 86, 89, 86, 82, 77))]; tune(p["cello2"], "G3:1 D3:1 G3:1 A3:1 | C#4:1 A3:1 C#4:1 E4:1", 32, 0, 78); tune(p["horns"], "Bb4:2 A4:1 G4:1 | A4:4", 32, 0, 70); [p["strings"].swell(T(33), DUR, 62, 100)]
+    [p["celesta"].note(k, T(31, 0.5 + 0.5 * j), 1.6, 60) for j, k in enumerate((82, 86, 89, 86, 82, 77))]; tune(p["cello2"], "G3:1 D3:1 G3:1 A3:1 | C#4:1 A3:1 C#4:1 E4:1", 32, 0, 78); tune(p["horns"], "Bb4:2 A4:1 G4:1 | A4:4", 32, 0, 70); [p[n].swell(T(32), T(33), a, b) for n, a, b in (("horns", 30, 78), ("cello2", 44, 88))]; [p["strings"].swell(T(33), DUR, 62, 100)]
     # 15 drums
     drum = lambda t, v, k="D2": (p["taiko"].note(k, t, 0.6, v), p["taiko"].note("A1", t, 0.6, v * 0.8))
     for b in range(34):
         for beat, g in ((0, 1.0), (0.36, 0.62), (2, 0.86), (2.36, 0.52)):
-            t = T(b, beat); v = (76 if b < 2 else 44 if b < 5 else 66 if b < 9 else 80 if b < 12 else 0 if b < 16 else 40 if b < 17 else 60 if b < 19 else 48 if b < 22 else 40 if b < 26 else 0 if b < 28 else 46 if b < 29 else 66 if b < 31 else 0 if b < 32 else 62) * g
+            t = T(b, beat); v = (76 if b < 2 else 44 if b < 5 else 66 if b < 9 else 80 if b < 12 else 0 if b < 16 else 40 if b < 17 else 60 if b < 19 else 48 if b < 22 else 40 if b < 26 else 0 if b < 28 else 46 if b < 30 else 66 if b < 31 else 0 if b < 32 else 62) * g
             if v and not quiet(t): p["timpani"].note("D2" if ROOTS[b] not in ("A", "C") else "A1", t, 0.7, v)
-    for t, v in ((0.0, 118), (T(1), 96), (M["finger"], 74), (fall, 70), (T(5), 84), (T(6), 96), (M["fleet"], 112), (T(8), 92), (M["stones"], 104), (M["hand"], 112), (film(Q["nose"] + 0.62), 120), (M["tail"], 112), (FALLS, 108), (HITS, 127), (M["count"], 66), (T(18), 96), (M["feast"], 70), (ladders()[0], 122), (M["order"], 70), (film(Q["foot"] + 0.42), 88), (T(29), 104), (T(30), 100), (T(32), 74), (T(33), 88)): drum(t, v)
+    for t, v in ((0.0, 118), (T(1), 96), (M["finger"], 74), (fall, 70), (T(5), 84), (T(6), 96), (M["fleet"], 112), (T(8), 92), (M["stones"], 104), (M["hand"], 112), (film(Q["nose"] + 0.62), 120), (M["tail"], 112), (FALLS, 108), (HITS, 127), (M["count"], 66), (T(18), 96), (M["feast"], 70), (ladders()[0], 122), (M["order"], 70), (film(Q["foot"] + 0.42), 88), (T(30), 104), (T(33), 88)): drum(t, v)
     for h in range(round(T(6) / (BEAT / 2)), round(T(9) / (BEAT / 2))): drum(h * BEAT / 2, (82, 50, 64, 54)[h % 4])                      # the oars and the march
     for h in range(round(T(9) / (BEAT / 2)), int(FALLS / (BEAT / 2))): drum(h * BEAT / 2, (88, 0, 60, 66)[h % 4] or 1)
     for j in range(8): drum(T(33, 2 + j / 4), 40 + 8 * j)
@@ -394,7 +394,7 @@ def main():
     voice, _ = sf.read(ROOT / "public" / "audio" / "voice.wav"); pool = ProcessPoolExecutor(2); a, b = pool.submit(effects), pool.submit(music); fx, score = a.result(), b.result(); pool.shutdown(); score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 1.42
     # quiet scenes come nearer, loud ones step back a little: a slow hand on the fader, never a jump
     around = lambda x, d: np.sqrt(sosfiltfilt(butter(1, 1 / d, "low", fs=SR, output="sos"), np.concatenate([x[-8 * SR :], x, x[: 8 * SR]]).mean(1) ** 2)[8 * SR : -8 * SR].clip(1e-10)); level = around(score, 2.4); score = score * ((0.080 / level) ** 0.60).clip(0.4, 4.5)[:, None] * 1.15; level = around(fx, 3.0); fx = fx * ((0.055 / level) ** 0.30).clip(0.6, 2.2)[:, None] * 0.85
-    hush = window(0, STOPS, 0.01, 0.45)[:N] + window(WAKES, DUR + 1, 0.6, 0.01)[:N]; score = score * np.clip(hush, 0.03, 1)[:, None]          # after "my circles" nobody plays
+    hush = window(0, STOPS, 0.01, 0.45)[:N] + window(WAKES + 1.5, DUR + 1, 1.5, 0.01)[:N]; score = score * np.clip(hush, 0.03, 1)[:, None]          # after "my circles" nobody plays
     both = make_room(voice, score + fx); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
     mix = np.tanh(sum(parts.values()) * 0.92) * MIX_LEVEL; assert np.abs(mix).max() < 0.96, np.abs(mix).max(); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:

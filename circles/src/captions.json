@@ -374,7 +374,7 @@
  },
  {
   "from": 47.365,
-  "to": 47.81,
+  "to": 48.01,
   "words": [
    {
     "text": "Now",
@@ -390,18 +390,18 @@
     "text": "knew",
     "gold": false,
     "at": 47.71
-   }
-  ]
- },
- {
-  "from": 47.85,
-  "to": 49.115,
-  "words": [
+   },
    {
     "text": "how",
     "gold": true,
     "at": 47.85
-   },
+   }
+  ]
+ },
+ {
+  "from": 48.05,
+  "to": 49.115,
+  "words": [
    {
     "text": "high",
     "gold": true,
@@ -524,7 +524,7 @@
  },
  {
   "from": 60.67,
-  "to": 61.385,
+  "to": 61.225,
   "words": [
    {
     "text": "A",
@@ -540,18 +540,18 @@
     "text": "found",
     "gold": false,
     "at": 61.005
-   },
-   {
-    "text": "him",
-    "gold": false,
-    "at": 61.265
    }
   ]
  },
  {
-  "from": 61.425,
+  "from": 61.265,
   "to": 62.89,
   "words": [
+   {
+    "text": "him",
+    "gold": false,
+    "at": 61.265
+   },
    {
     "text": "on",
     "gold": false,
