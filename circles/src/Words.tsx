@@ -51,15 +51,19 @@ const Line: React.FC<{ row: Row; t: number; hook: HookSpec }> = ({ row, t, hook 
   const face = row.gold ? "linear-gradient(176deg, #fff1b8 6%, #f7cd49 46%, #d3930f 94%)" : "linear-gradient(176deg, #ffffff 10%, #f7f2e8 52%, #d3c6ad 94%)", mask = `linear-gradient(97deg, #000 ${(k * 100 - 12).toFixed(1)}%, transparent ${(k * 100).toFixed(1)}%)`;
   const text: React.CSSProperties = { whiteSpace: "pre", fontFamily: montserrat, fontWeight: 900, fontSize: size, lineHeight: 1.06, height: size * 0.98, letterSpacing: size * -0.012 };
   return (
-    <div style={{ position: "relative", opacity: 1 - out, translate: `0 ${-14 * out}px`, filter: "drop-shadow(0 0 1px rgba(60,36,4,.8)) drop-shadow(0 3px 0 rgba(50,30,4,.55)) drop-shadow(0 7px 10px rgba(0,0,0,.62)) drop-shadow(0 0 30px rgba(0,0,0,.5))", maskImage: mask, WebkitMaskImage: mask }}>
-      <div style={{ ...text, background: face, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{row.text}</div>
-      <div style={{ ...text, position: "absolute", left: 0, top: 0, color: "#fff8e0", opacity: hot, textShadow: "0 0 18px #ffd765, 0 0 44px #ffae2b, 0 0 90px rgba(255,150,20,.8)" }}>{row.text}</div>
+    <div style={{ opacity: 1 - out, translate: `0 ${-14 * out}px`, filter: "drop-shadow(0 0 1px rgba(60,36,4,.8)) drop-shadow(0 3px 0 rgba(50,30,4,.55)) drop-shadow(0 7px 10px rgba(0,0,0,.62)) drop-shadow(0 0 30px rgba(0,0,0,.5))" }}>
+      {/* the mask lies inside, the shadow outside: so the shadow belongs to the letters and is not cut off in a box */}
+      <div style={{ position: "relative", maskImage: mask, WebkitMaskImage: mask }}>
+        <div style={{ ...text, background: face, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{row.text}</div>
+        <div style={{ ...text, position: "absolute", left: 0, top: 0, color: "#fff8e0", opacity: hot }}>{row.text}</div>
+      </div>
     </div>
   );
 };
 
 /** The line under a title: a furrow, drawn by a finger in the sand. */
 const Stroke: React.FC<{ width: number; drawn: number; gone: number }> = ({ width, drawn, gone }) => {
+  if (drawn < 0.004) return <div style={{ height: 34 }} />;          // a line of no length would already show a dot
   const way = (y: number) => `M 6 ${15 + y} C ${width * 0.25} ${6 + y}, ${width * 0.42} ${20 + y}, ${width * 0.62} ${12 + y} S ${width * 0.9} ${10 + y}, ${width - 6} ${16 + y}`, line = { fill: "none", strokeLinecap: "round" as const, pathLength: 1, strokeDasharray: `${drawn} 2` };
   return (
     <svg width={width} height={30} viewBox={`0 0 ${width} 30`} style={{ marginTop: 4, overflow: "visible", opacity: 1 - gone, filter: "drop-shadow(0 3px 6px rgba(0,0,0,.55))" }}>
