@@ -16,24 +16,24 @@ type HookSpec = { from: number; to: number; top?: number; rows: Row[]; sub?: str
 
 /** A new reason to keep watching, at least every five seconds. Never two at once. The first and the last ones are painted on the wall itself (lens/street.h). */
 export const HOOKS: HookSpec[] = [
-  { from: 8.32, to: 10.72, top: 1170, rows: [{ text: "THE LAST NIGHT OF", size: 98 }, { text: "BABYLON", gold: true, size: 214, at: 9.1 }], sub: "12 October 539 BC", subAt: 9.4 },
-  { from: 10.9, to: 11.86, top: 170, rows: [{ text: "1,000", gold: true, size: 260 }, { text: "GUESTS", size: 170, at: 11.2 }], sub: "Daniel 5:1", subAt: 11.4 },
-  { from: 13.24, to: 15.36, top: 170, rows: [{ text: "STOLEN FROM", size: 134 }, { text: "GOD\u2019S TEMPLE", gold: true, size: 136, at: 13.9 }], sub: "Daniel 5:3", subAt: 14.2 },
-  { from: 19.46, to: 20.92, top: 1230, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "CAN READ THEM", size: 118, at: 19.72 }], sub: "Daniel 5:8", subAt: 20.0 },
-  { from: 26.92, to: 27.92, top: 190, rows: [{ text: "THIRD?", gold: true, size: 268 }] },
-  { from: 27.98, to: 29.5, top: 1240, rows: [{ text: "WHY NOT", size: 176 }, { text: "SECOND?", gold: true, size: 214, at: 28.3 }] },
-  { from: 30.3, to: 31.92, top: 190, rows: [{ text: "2,000", gold: true, size: 270 }, { text: "YEARS", size: 210, at: 30.75 }] },
-  { from: 31.98, to: 33.2, top: 190, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "FOUND THIS KING", size: 112, at: 32.3 }] },
-  { from: 37.36, to: 39.12, top: 190, rows: [{ text: "BELSHAZZAR", gold: true, size: 146 }], sub: "his name in clay \u00b7 found at Ur, 1854", subAt: 37.7 },
-  { from: 55.14, to: 56.2, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: 55.3 },
-  { from: 56.24, to: 57.14, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: 56.4 },
-  { from: 57.18, to: 58.04, top: 1352, rows: [{ text: "WEIGHED", gold: true, size: 196 }], sub: "tekel", subAt: 57.34 },
-  { from: 58.08, to: 59.36, top: 1352, rows: [{ text: "DIVIDED", gold: true, size: 206 }], sub: "upharsin \u00b7 Daniel 5:25", subAt: 58.24 },
-  { from: 60.42, to: 62.2, top: 1352, rows: [{ text: "TOO LIGHT", gold: true, size: 180, at: 60.8 }], sub: "Daniel 5:27", subAt: 61.2 },
-  { from: 62.3, to: 63.14, top: 1290, rows: [{ text: "THAT SAME", size: 150 }, { text: "NIGHT", gold: true, size: 230, at: 62.6 }] },
-  { from: 66.04, to: 67.62, top: 190, rows: [{ text: "THEY FOUND", size: 146 }, { text: "THAT ROOM", gold: true, size: 156, at: 66.4 }], sub: "17 \u00d7 52 metres, in Babylon", subAt: 66.7 },
-  { from: 68.86, to: 70.7, top: 1230, rows: [{ text: "JUST AS THE", size: 134 }, { text: "BIBLE SAYS", gold: true, size: 158, at: 69.2 }], sub: "Daniel 5:5", subAt: 69.6 },
-  { from: 72.56, to: 75.1, top: 84, rows: [{ text: "THE WORDS", size: 128 }, { text: "DID NOT", gold: true, size: 176, at: 72.95 }] },
+  { from: 6.5, to: 8.52, top: 1170, rows: [{ text: "THE LAST NIGHT OF", size: 98 }, { text: "BABYLON", gold: true, size: 214, at: 7.18 }], sub: "12 October 539 BC", subAt: 7.45 },
+  { from: 8.56, to: 9.48, top: 170, rows: [{ text: "1,000", gold: true, size: 260 }, { text: "GUESTS", size: 170, at: 8.98 }], sub: "Daniel 5:1", subAt: 9.05 },
+  { from: 10.5, to: 12.24, top: 170, rows: [{ text: "STOLEN FROM", size: 134 }, { text: "GOD\u2019S TEMPLE", gold: true, size: 136, at: 11.06 }], sub: "Daniel 5:3", subAt: 11.35 },
+  { from: 15.28, to: 16.5, top: 1230, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "CAN READ THEM", size: 118, at: 15.48 }], sub: "Daniel 5:8", subAt: 15.7 },
+  { from: 21.06, to: 21.86, top: 190, rows: [{ text: "THIRD?", gold: true, size: 268 }] },
+  { from: 21.9, to: 23.3, top: 1240, rows: [{ text: "WHY NOT", size: 176 }, { text: "SECOND?", gold: true, size: 214, at: 22.16 }] },
+  { from: 23.6, to: 24.68, top: 190, rows: [{ text: "2,000", gold: true, size: 270 }, { text: "YEARS", size: 210, at: 24.05 }] },
+  { from: 24.72, to: 26.9, top: 190, rows: [{ text: "NOBODY", gold: true, size: 214 }, { text: "FOUND THIS KING", size: 112, at: 24.92 }], sub: "outside the Bible", subAt: 25.56 },
+  { from: 28.26, to: 30.04, top: 190, rows: [{ text: "BELSHAZZAR", gold: true, size: 146 }], sub: "his name in clay \u00b7 found at Ur, 1854", subAt: 28.86 },
+  { from: 42.16, to: 43.1, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: 42.3 },
+  { from: 43.12, to: 43.94, top: 1352, rows: [{ text: "COUNTED", gold: true, size: 196 }], sub: "mene", subAt: 43.26 },
+  { from: 43.96, to: 44.72, top: 1352, rows: [{ text: "WEIGHED", gold: true, size: 196 }], sub: "tekel", subAt: 44.1 },
+  { from: 44.74, to: 45.94, top: 1352, rows: [{ text: "DIVIDED", gold: true, size: 206 }], sub: "upharsin \u00b7 Daniel 5:25", subAt: 44.9 },
+  { from: 46.56, to: 48.04, top: 1352, rows: [{ text: "TOO LIGHT", gold: true, size: 180, at: 46.92 }], sub: "Daniel 5:27", subAt: 47.25 },
+  { from: 48.08, to: 49.0, top: 1290, rows: [{ text: "THAT SAME", size: 150 }, { text: "NIGHT", gold: true, size: 230, at: 48.4 }] },
+  { from: 50.94, to: 52.28, top: 190, rows: [{ text: "THEY FOUND", size: 146 }, { text: "THAT ROOM", gold: true, size: 156, at: 51.26 }], sub: "17 \u00d7 52 metres, in Babylon", subAt: 51.42 },
+  { from: 53.18, to: 54.84, top: 1230, rows: [{ text: "JUST AS THE", size: 134 }, { text: "BIBLE SAYS", gold: true, size: 158, at: 53.54 }], sub: "Daniel 5:5", subAt: 53.85 },
+  { from: 56.1, to: 58.6, top: 84, rows: [{ text: "THE WORDS", size: 128 }, { text: "DID NOT", gold: true, size: 176, at: 56.32 }] },
 ];
 
 const wide = (c: string) => ((widths as Record<string, number>)[c] ?? 0.7) - 0.012;
@@ -76,9 +76,9 @@ const Hook: React.FC = () => {
 /** Names on the map: they hang on their places while the camera moves (labels.json is written by `lens sound`). */
 type Spots = Record<string, { from: number; at: number[][] }>;
 const NAMES: { key: string; text: string; from: number; to: number; size: number; dy: number }[] = [
-  { key: "babylon", text: "BABYLON", from: 41.5, to: 43.0, size: 60, dy: 96 },
-  { key: "tayma", text: "TAYMA", from: 43.9, to: 48.9, size: 60, dy: 100 },
-  { key: "babylon2", text: "BABYLON", from: 45.4, to: 48.9, size: 54, dy: 84 },
+  { key: "babylon", text: "BABYLON", from: 31.68, to: 32.77, size: 60, dy: 96 },
+  { key: "tayma", text: "TAYMA", from: 33.42, to: 37.04, size: 60, dy: 100 },
+  { key: "babylon2", text: "BABYLON", from: 34.48, to: 37.04, size: 54, dy: 84 },
 ];
 const MapNames: React.FC = () => {
   const frame = useCurrentFrame(), t = useTime();
@@ -106,8 +106,8 @@ const CARDS = captions
     return { from, to: Math.min(c.to, ...HOOKS.filter((h) => h.from > c.from).map((h) => h.from - 0.04)), words: c.words.map((w) => ({ ...w, at: Math.max(w.at, from) })) };
   });
 
-/** Where the captions stand. On the map they move up into the desert between the two lions, in the ruin into the sky: they never cover what they speak of. */
-const captionTop = (t: number) => (t > M.father - 0.2 && t < M.third - 0.1 ? 760 : t > M.fall - 0.8 && t < M.like ? 110 : 1318);
+/** Where the captions stand. On the map they move up into the desert between the two lions, in the ruin into the sky, at the end below the painted words: they never cover what they speak of. */
+const captionTop = (t: number) => (t > M.father - 0.2 && t < M.third - 0.1 ? 760 : t > M.fall - 0.8 && t < M.like ? 110 : t > M.like ? 1376 : 1318);
 
 /** The narration, a card at a time and a word at a time. Times come from audio/voice.py. */
 const Captions: React.FC = () => {
