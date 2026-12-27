@@ -65,7 +65,7 @@ Every chapter begins with the word ONE. The viewer starts to count and stays for
 
 ## 3. The facts, how sure they are, and how we say them
 
-Main source: T. W. Haig, *Historic Landmarks of the Deccan* (1907), chapter 11, https://en.wikisource.org/wiki/Historic_Landmarks_of_the_Deccan/Chapter_11 (public domain; it follows the chronicler Khafi Khan). Also https://en.wikipedia.org/wiki/Siege_of_Golconda , https://en.wikipedia.org/wiki/Golconda , https://en.wikipedia.org/wiki/Golconda_diamonds . Open them and check every line again before you record.
+Main source: T. W. Haig, *Historic Landmarks of the Deccan* (1907), chapter 11, https://en.wikisource.org/wiki/Historic_Landmarks_of_the_Deccan/Chapter_11 (public domain; it follows the chronicler Khafi Khan). Also https://en.wikipedia.org/wiki/Siege_of_Golconda , https://en.wikipedia.org/wiki/Golconda , https://en.wikipedia.org/wiki/Golconda_diamonds . All quotations below were compared with these pages on 27 December 2026.
 
 | What we tell | What the source says | How sure |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ Main source: T. W. Haig, *Historic Landmarks of the Deccan* (1907), chapter 11, 
 | 1687: the Mughal emperor Aurangzeb besieges the fort, about 100 siege guns, about 100,000 men | "50,000 infantry, a likely equal number of cavalry, and around 100 siege guns"; 28 January to 22 September 1687 | good; the number of men is an estimate |
 | One night they climb the wall; a stray dog barks; the king rewards it | "a dog, which was wandering round the rampart ... began to bark"; it "received a collar of gold, a jewelled chain, and a coat of cloth-of-gold, and was kept always in the royal presence" | told by the chronicle |
 | They dig tunnels and fill them with gunpowder; the defenders steal powder and pour in water; it blows up the wrong way | "abstracted from one mine both match and powder, and damaged the charges of the other two mines with water"; the mine "exploded in the wrong direction, killing over a thousand of the imperial troops" | told by the chronicle |
-| After eight months an officer lets them in through a small door at night | Abdullah Khan Pani "had already been won over"; the wicket gate was left almost unguarded. Another account names Sarandaz Khan | the treason is certain, the name is not: **we name nobody** and say "one officer" |
+| After eight months an officer lets them in through a small door at night | Abdullah Khan Pani "had already been won over"; the wicket gate was left almost unguarded. Another account names Sarandaz Khan A second book, S. Lane-Poole, *Aurangzib* (1893), chapter 11, says "money and promises at last won the day"; the officer "had charge of a postern gate, and admitted the enemy" (https://www.ibiblio.org/britishraj/LanePooleAurangzib/chapter11.html) | the treason and the bribe are certain, the name is not: **we name nobody** and say "one officer" |
 | One man: no time for armour, a sword in one hand, a shield in the other, a horse without a saddle, twelve men with him | "a naked sword in one hand and a shield in the other", "mounted a bare-backed horse", followers "no more than twelve" | told by the chronicle. His name: Abdur Razzaq Lari |
 | Found in the morning under a palm, nearly seventy wounds, alive | "under a cocoanut palm"; two surgeons, "a European and a Hindu", "counted in his body nearly seventy wounds" | told by the chronicle |
 | The emperor honours him | "if Abul Hasan had had one more servant like Abdur Razzaq, the capture of Golconda would have been a more difficult undertaking" | told by the chronicle; we say it in our own words, not as a quotation |
@@ -89,16 +89,16 @@ About 195 words. Rests are in brackets, in seconds; they are the minimum, his ow
 
 ```
 A1  One clap at this gate, and a guard hears it on top of that hill. [.35] Almost a kilometre away. [.90]
-B1  This is Golconda, in India. [.45] The world's most famous diamonds came from its mines. [1.60: three stones roll away]
+B1  This is Golconda, in India. [.45] Some of the world's most famous diamonds came from its mines. [1.60: three stones roll away]
 C1  In sixteen eighty-seven, an emperor came to take it. [.45] A hundred guns. [.35] A hundred thousand men. [.95: the gun fires]
 D1  One night, they climbed the wall. [.60] One stray dog barked. [.75: torches light up round the fort] The king gave it a collar of gold. [.70]
 E1  They packed gunpowder under the wall. [.45] The defenders crept in, with water. [.60] It blew up the wrong way. [.90]
 F1  After eight months, the wall still stood. [.60] So the emperor stopped using iron. [.50] He used gold. [.80]
 G1  One officer opened one small door. [.60] And that night, nobody clapped. [1.60: complete silence]
-H1  Only one man woke up. [.60] No armour. [.40] A sword, a shield, a horse without a saddle. [.70]
+H1  One man woke up. [.60] No armour. [.40] A sword, a shield, a horse without a saddle. [.70]
 H2  Twelve men followed him. [.50] An army stood in front of him. [3.60: time stands still]
 I1  In the morning, they found him under a palm tree. [.55] Nearly seventy wounds. [.70] And he was alive. [.80]
-J1  The emperor sent him his own surgeons. [.50] He said, one more man like this, and Golconda would have been much harder to take. [.80]
+J1  The emperor sent him two surgeons. [.50] He said, one more man like this, and Golconda would have been much harder to take. [.80]
 K1  His name was Abdur Razzaq. [.70]
 K2  Please like, share, and subscribe. [.45] And if you ever stand at that gate...            (the film begins again: One clap at this gate ...)
 ```
@@ -118,7 +118,7 @@ Do not add a sentence, do not explain, do not read the titles aloud. If the voic
 
 - The *stage* is the clock on which you direct. It is the column "About" of the table below. Write it once into `STAGE` in `audio/score.py` and do not touch it again: `STAGE = dict(open=0, clap=.60, guard=3.21, jewel=6.2, camp=11.0, shot=15.5, night=18.0, tunnel=25.0, months=31.5, door=38.0, wake=43.5, ride=48.5, still=53.0, dawn=57.0, emperor=64.0, today=72.0, end=80.0)`. Every camera, light and effect in `lens/` uses it: `at("night")`, `t - at("night")`.
 - The *film* runs at the speed of the narrator. `score.py` finds the word each scene belongs to and puts the scene on the nearest half beat ("marks"). `lens/kit.h` and `audio/clock.py` lead from one clock to the other by themselves, without a jump in speed.
-- Rewrite the body of `main()` in `score.py` for the passages A to K. The words that call the scenes: `jewel` "This is", `camp` "In sixteen", `night` "One night", `tunnel` "They packed", `months` "After eight", `door` "One officer", `wake` "Only one", `ride` "Twelve", `still` 0.4 s after "front of him", `dawn` "In the morning", `emperor` "The emperor sent", `today` "His name". `shot` comes 0.35 s after "thousand men". Between `clap` and `guard` there must be exactly 2.61 seconds of film: the speed of sound cannot be hurried.
+- Rewrite the body of `main()` in `score.py` for the passages A to K. The words that call the scenes: `jewel` "This is", `camp` "In sixteen", `night` "One night", `tunnel` "They packed", `months` "After eight", `door` "One officer", `wake` "One man", `ride` "Twelve", `still` 0.4 s after "front of him", `dawn` "In the morning", `emperor` "The emperor sent", `today` "His name". `shot` comes 0.35 s after "thousand men". Between `clap` and `guard` there must be exactly 2.61 seconds of film: the speed of sound cannot be hurried.
 - `score.py` prints how much faster or slower the stage runs in each scene. Keep it between 0.8 and 1.25. If a scene is outside, change a rest in the voice or the time on the stage, not the speed of the voice.
 - Titles and captions belong to words (`score.said`), never to fixed seconds. The film is a whole number of beats long, and its end is its beginning.
 
@@ -252,7 +252,7 @@ Times are targets; the real ones come from the voice. Marks are the names in `sr
 
 ### S15 The emperor (64.00 to 72.00)
 
-- "The emperor sent him his own surgeons": a lamp is set down, two pairs of hands of two different skin colours unroll white linen.
+- "The emperor sent him two surgeons": a lamp is set down, two pairs of hands of two different skin colours unroll white linen.
 - Then the emperor from behind, a small man of 1.68 m in plain white, alone, 60 m before the gate he has won; behind him nobody dares to come near. The camera starts at his shoulder, 50 cm above the ground, and rises to 22 m. The fort lies in the morning sun, its gate open. He bows his head a little. He does not move otherwise.
 - Quiet. This is the respect of an enemy; it needs no title.
 
