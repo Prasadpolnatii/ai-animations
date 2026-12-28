@@ -28,6 +28,7 @@ jobs:
             .github
             on-the-wall/audio
             circles/audio
+            the-helmet/audio
       - id: order
         run: |
           film=$(jq -r .film .github/voice.json); pip install -q numpy

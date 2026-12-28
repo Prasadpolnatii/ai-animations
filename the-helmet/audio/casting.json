@@ -1,0 +1,203 @@
+{
+ "passages": {
+  "A1": "This helmet destroyed a city. And it will change how you read one verse in the Bible.",
+  "A2": "The city was Sardis. The home of Croesus, the richest king of his time.",
+  "B1": "Gold ran in its river. And Croesus gave the world its first pure gold coins.",
+  "C1": "But he wanted more. He asked an oracle: should I attack Persia?",
+  "C2": "The answer: attack, and a great empire will fall.",
+  "D1": "He attacked. A great empire fell. His own.",
+  "E1": "Now the Persians stood at his gates. But one side of Sardis was a cliff. Nobody could climb it, so nobody guarded it.",
+  "F1": "Then a soldier dropped his helmet. He climbed down, picked it up, and climbed back. Someone was watching.",
+  "G1": "The next day, the Persians took the same path. And Sardis fell, at the one place nobody was watching.",
+  "H1": "Three hundred years later, it happened again. Same city. Same mistake.",
+  "I1": "Then Jesus sent a letter to Sardis. It is in the last book of the Bible.",
+  "I2": "Wake up. If you do not wake up, I will come like a thief.",
+  "I3": "Now imagine reading that, in Sardis.",
+  "J1": "In nineteen eighty-seven, archaeologists dug through the burned ruins. They found a helmet. Nobody knows whose it was.",
+  "K1": "If this was informative, then subscribe.",
+  "K2": "And keep your eyes open. Remember: this helmet destroyed a city."
+ },
+ "seeds": [
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116
+ ],
+ "rests": {
+  "A1": [
+   0.45,
+   0.55
+  ],
+  "A2": [
+   0.45,
+   0.5
+  ],
+  "B1": [
+   0.4,
+   0.6
+  ],
+  "C1": [
+   0.5,
+   0.7
+  ],
+  "C2": [
+   0.8
+  ],
+  "D1": [
+   0.6,
+   0.7,
+   1.0
+  ],
+  "E1": [
+   0.45,
+   0.4,
+   0.7
+  ],
+  "F1": [
+   0.6,
+   0.8,
+   1.0
+  ],
+  "G1": [
+   0.45,
+   1.0
+  ],
+  "H1": [
+   0.45,
+   0.35,
+   1.0
+  ],
+  "I1": [
+   0.45,
+   0.8
+  ],
+  "I2": [
+   0.6,
+   1.0
+  ],
+  "I3": [
+   1.2
+  ],
+  "J1": [
+   0.45,
+   0.6,
+   0.9
+  ],
+  "K1": [
+   0.7
+  ],
+  "K2": [
+   0.45,
+   0.6
+  ]
+ },
+ "soft": [
+  [
+   0.32,
+   0.35
+  ],
+  [
+   0.22,
+   0.35
+  ],
+  [
+   0.4,
+   0.28
+  ]
+ ],
+ "say": {
+  "Croesus": "Creesus"
+ },
+ "extra": {
+  "K1": [
+   1085,
+   2085,
+   3085,
+   1086,
+   2086,
+   3086,
+   1087,
+   2087,
+   3087,
+   1088,
+   2088,
+   3088,
+   1089,
+   2089,
+   3089,
+   1090,
+   2090,
+   3090,
+   1091,
+   2091,
+   3091,
+   1092,
+   2092,
+   3092,
+   1093,
+   2093,
+   3093,
+   1094,
+   2094,
+   3094,
+   1095,
+   2095,
+   3095,
+   1096,
+   2096,
+   3096,
+   1097,
+   2097,
+   3097,
+   1098,
+   2098,
+   3098,
+   1099,
+   2099,
+   3099,
+   1100,
+   2100,
+   3100,
+   1101,
+   2101,
+   3101,
+   1102,
+   2102,
+   3102,
+   1103,
+   2103,
+   3103,
+   1104,
+   2104,
+   3104
+  ]
+ }
+}
