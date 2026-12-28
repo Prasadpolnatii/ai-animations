@@ -10,7 +10,7 @@ struct Movie {
     SETS
 #undef SET
     die("no set called " + n); }
-  Set& set(const string& n) { auto& s = sets[n]; used[n] = turn; if (!s) { for (auto i = sets.begin(); i != sets.end();) if (i->second && turn - used[i->first] > 40) { films.erase(i->first); i = sets.erase(i); } else ++i; auto& q = sets[n]; q = make(n); q->cache = cache; q->detail = detail; q->build(); return *q; } return *s; }
+  Set& set(const string& n) { auto& s = sets[n]; used[n] = turn; if (!s) { for (auto i = sets.begin(); i != sets.end();) if (i->second && turn - used[i->first] > 40) { for (auto f = films.begin(); f != films.end();) f = f->first == i->first || f->first.rfind(i->first + "-", 0) == 0 ? films.erase(f) : std::next(f); i = sets.erase(i); } /* every film made in this set goes with it */ else ++i; auto& q = sets[n]; q = make(n); q->cache = cache; q->detail = detail; q->build(); return *q; } return *s; }
   /** One scene at one moment, not yet turned into a finished picture. */
   Film& take(const string& n, float t, float shutter, int W, int H, int spp, uint32_t frame, Grade& g, float reach = 1, const string& key = "") {
     Set& S = set(n); auto& f = films[n + key]; used[n + key] = turn; if (!f || f->W != W || f->H != H) f = std::make_unique<Film>(S.w, W, H); Film& F = *f; Shot q; q.cam.aspect = q.was.aspect = (float)W / H; S.clear(); S.show(t, shutter, q); q.cam.th *= reach; q.was.th *= reach; q.cam.aspect = q.was.aspect = (float)W / H; if (q.jump) q.was = q.cam; if (const char* e = getenv("LENS_LOOK")) { float v[7] = {0, 1, 5, 0, 1, 0, 45}; sscanf(e, "%f,%f,%f,%f,%f,%f,%f", v, v + 1, v + 2, v + 3, v + 4, v + 5, v + 6); q.cam.look({v[0], v[1], v[2]}, {v[3], v[4], v[5]}, v[6]); q.cam.lens = 0; q.was = q.cam; }       // a free camera, to look round in a set

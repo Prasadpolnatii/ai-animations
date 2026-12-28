@@ -52,6 +52,7 @@ jobs:
             on-the-wall
             circles
             straight-line
+            the-helmet
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)

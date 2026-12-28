@@ -1,0 +1,740 @@
+[
+ {
+  "from": 2.215,
+  "to": 3.06,
+  "words": [
+   {
+    "text": "And",
+    "gold": false,
+    "at": 2.215
+   },
+   {
+    "text": "it",
+    "gold": false,
+    "at": 2.46
+   },
+   {
+    "text": "will",
+    "gold": false,
+    "at": 2.68
+   },
+   {
+    "text": "change",
+    "gold": true,
+    "at": 2.82
+   }
+  ]
+ },
+ {
+  "from": 3.1,
+  "to": 3.96,
+  "words": [
+   {
+    "text": "how",
+    "gold": false,
+    "at": 3.1
+   },
+   {
+    "text": "you",
+    "gold": false,
+    "at": 3.36
+   },
+   {
+    "text": "read",
+    "gold": false,
+    "at": 3.5
+   }
+  ]
+ },
+ {
+  "from": 5.485,
+  "to": 6.41,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 5.485
+   },
+   {
+    "text": "city",
+    "gold": false,
+    "at": 5.63
+   },
+   {
+    "text": "was",
+    "gold": false,
+    "at": 5.87
+   }
+  ]
+ },
+ {
+  "from": 7.09,
+  "to": 8.36,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 7.09
+   },
+   {
+    "text": "home",
+    "gold": false,
+    "at": 7.19
+   },
+   {
+    "text": "of",
+    "gold": false,
+    "at": 7.37
+   },
+   {
+    "text": "Croesus,",
+    "gold": true,
+    "at": 7.59
+   }
+  ]
+ },
+ {
+  "from": 11.635,
+  "to": 13.445,
+  "words": [
+   {
+    "text": "And",
+    "gold": false,
+    "at": 11.635
+   },
+   {
+    "text": "Croesus",
+    "gold": false,
+    "at": 11.965
+   },
+   {
+    "text": "gave",
+    "gold": false,
+    "at": 12.365
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 12.505
+   },
+   {
+    "text": "world",
+    "gold": false,
+    "at": 12.665
+   },
+   {
+    "text": "its",
+    "gold": false,
+    "at": 12.885
+   }
+  ]
+ },
+ {
+  "from": 15.57,
+  "to": 17.115,
+  "words": [
+   {
+    "text": "But",
+    "gold": false,
+    "at": 15.57
+   },
+   {
+    "text": "he",
+    "gold": false,
+    "at": 15.78
+   },
+   {
+    "text": "wanted",
+    "gold": false,
+    "at": 16.04
+   },
+   {
+    "text": "more.",
+    "gold": true,
+    "at": 16.3
+   }
+  ]
+ },
+ {
+  "from": 17.265,
+  "to": 18.625,
+  "words": [
+   {
+    "text": "He",
+    "gold": false,
+    "at": 17.265
+   },
+   {
+    "text": "asked",
+    "gold": false,
+    "at": 17.36
+   },
+   {
+    "text": "an",
+    "gold": false,
+    "at": 17.58
+   },
+   {
+    "text": "oracle:",
+    "gold": true,
+    "at": 17.74
+   }
+  ]
+ },
+ {
+  "from": 20.56,
+  "to": 22.115,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 20.56
+   },
+   {
+    "text": "answer:",
+    "gold": false,
+    "at": 20.67
+   },
+   {
+    "text": "attack,",
+    "gold": true,
+    "at": 21.37
+   }
+  ]
+ },
+ {
+  "from": 24.27,
+  "to": 25.155,
+  "words": [
+   {
+    "text": "He",
+    "gold": false,
+    "at": 24.27
+   },
+   {
+    "text": "attacked.",
+    "gold": true,
+    "at": 24.385
+   }
+  ]
+ },
+ {
+  "from": 30.115,
+  "to": 31.21,
+  "words": [
+   {
+    "text": "stood",
+    "gold": false,
+    "at": 30.115
+   },
+   {
+    "text": "at",
+    "gold": false,
+    "at": 30.335
+   },
+   {
+    "text": "his",
+    "gold": false,
+    "at": 30.495
+   },
+   {
+    "text": "gates.",
+    "gold": true,
+    "at": 30.635
+   }
+  ]
+ },
+ {
+  "from": 33.94,
+  "to": 35.22,
+  "words": [
+   {
+    "text": "Nobody",
+    "gold": false,
+    "at": 33.94
+   },
+   {
+    "text": "could",
+    "gold": false,
+    "at": 34.175
+   },
+   {
+    "text": "climb",
+    "gold": true,
+    "at": 34.415
+   },
+   {
+    "text": "it,",
+    "gold": false,
+    "at": 34.675
+   }
+  ]
+ },
+ {
+  "from": 36.95,
+  "to": 37.895,
+  "words": [
+   {
+    "text": "Then",
+    "gold": false,
+    "at": 36.95
+   },
+   {
+    "text": "a",
+    "gold": false,
+    "at": 37.335
+   },
+   {
+    "text": "soldier",
+    "gold": false,
+    "at": 37.395
+   }
+  ]
+ },
+ {
+  "from": 39.075,
+  "to": 39.895,
+  "words": [
+   {
+    "text": "He",
+    "gold": false,
+    "at": 39.075
+   },
+   {
+    "text": "climbed",
+    "gold": false,
+    "at": 39.155
+   },
+   {
+    "text": "down,",
+    "gold": true,
+    "at": 39.375
+   }
+  ]
+ },
+ {
+  "from": 39.935,
+  "to": 40.485,
+  "words": [
+   {
+    "text": "picked",
+    "gold": false,
+    "at": 39.935
+   },
+   {
+    "text": "it",
+    "gold": false,
+    "at": 40.055
+   },
+   {
+    "text": "up,",
+    "gold": true,
+    "at": 40.195
+   }
+  ]
+ },
+ {
+  "from": 40.525,
+  "to": 41.625,
+  "words": [
+   {
+    "text": "and",
+    "gold": false,
+    "at": 40.525
+   },
+   {
+    "text": "climbed",
+    "gold": false,
+    "at": 40.655
+   },
+   {
+    "text": "back.",
+    "gold": true,
+    "at": 40.855
+   }
+  ]
+ },
+ {
+  "from": 44.54,
+  "to": 45.355,
+  "words": [
+   {
+    "text": "The",
+    "gold": false,
+    "at": 44.54
+   },
+   {
+    "text": "next",
+    "gold": false,
+    "at": 44.67
+   },
+   {
+    "text": "day,",
+    "gold": false,
+    "at": 44.85
+   }
+  ]
+ },
+ {
+  "from": 45.395,
+  "to": 47.13,
+  "words": [
+   {
+    "text": "the",
+    "gold": false,
+    "at": 45.395
+   },
+   {
+    "text": "Persians",
+    "gold": false,
+    "at": 45.47
+   },
+   {
+    "text": "took",
+    "gold": false,
+    "at": 45.85
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 46.03
+   },
+   {
+    "text": "same",
+    "gold": true,
+    "at": 46.19
+   },
+   {
+    "text": "path.",
+    "gold": true,
+    "at": 46.37
+   }
+  ]
+ },
+ {
+  "from": 48.05,
+  "to": 49.455,
+  "words": [
+   {
+    "text": "at",
+    "gold": false,
+    "at": 48.05
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 48.335
+   },
+   {
+    "text": "one",
+    "gold": false,
+    "at": 48.57
+   },
+   {
+    "text": "place",
+    "gold": false,
+    "at": 48.77
+   }
+  ]
+ },
+ {
+  "from": 52.51,
+  "to": 53.66,
+  "words": [
+   {
+    "text": "it",
+    "gold": false,
+    "at": 52.51
+   },
+   {
+    "text": "happened",
+    "gold": false,
+    "at": 52.62
+   },
+   {
+    "text": "again.",
+    "gold": true,
+    "at": 52.88
+   }
+  ]
+ },
+ {
+  "from": 56.58,
+  "to": 57.52,
+  "words": [
+   {
+    "text": "Then",
+    "gold": false,
+    "at": 56.58
+   },
+   {
+    "text": "Jesus",
+    "gold": true,
+    "at": 57.04
+   },
+   {
+    "text": "sent",
+    "gold": false,
+    "at": 57.28
+   }
+  ]
+ },
+ {
+  "from": 57.56,
+  "to": 58.865,
+  "words": [
+   {
+    "text": "a",
+    "gold": false,
+    "at": 57.56
+   },
+   {
+    "text": "letter",
+    "gold": true,
+    "at": 57.72
+   },
+   {
+    "text": "to",
+    "gold": false,
+    "at": 57.86
+   },
+   {
+    "text": "Sardis.",
+    "gold": false,
+    "at": 58.06
+   }
+  ]
+ },
+ {
+  "from": 58.995,
+  "to": 59.62,
+  "words": [
+   {
+    "text": "It",
+    "gold": false,
+    "at": 58.995
+   },
+   {
+    "text": "is",
+    "gold": false,
+    "at": 59.08
+   },
+   {
+    "text": "in",
+    "gold": false,
+    "at": 59.18
+   }
+  ]
+ },
+ {
+  "from": 62.63,
+  "to": 63.285,
+  "words": [
+   {
+    "text": "If",
+    "gold": false,
+    "at": 62.63
+   },
+   {
+    "text": "you",
+    "gold": false,
+    "at": 62.745
+   },
+   {
+    "text": "do",
+    "gold": false,
+    "at": 62.945
+   },
+   {
+    "text": "not",
+    "gold": false,
+    "at": 63.085
+   }
+  ]
+ },
+ {
+  "from": 63.325,
+  "to": 63.775,
+  "words": [
+   {
+    "text": "wake",
+    "gold": true,
+    "at": 63.325
+   },
+   {
+    "text": "up,",
+    "gold": true,
+    "at": 63.505
+   }
+  ]
+ },
+ {
+  "from": 63.815,
+  "to": 64.565,
+  "words": [
+   {
+    "text": "I",
+    "gold": false,
+    "at": 63.815
+   },
+   {
+    "text": "will",
+    "gold": false,
+    "at": 63.945
+   },
+   {
+    "text": "come",
+    "gold": false,
+    "at": 64.065
+   }
+  ]
+ },
+ {
+  "from": 66.105,
+  "to": 66.595,
+  "words": [
+   {
+    "text": "Now",
+    "gold": false,
+    "at": 66.105
+   },
+   {
+    "text": "imagine",
+    "gold": false,
+    "at": 66.255
+   }
+  ]
+ },
+ {
+  "from": 66.635,
+  "to": 67.69,
+  "words": [
+   {
+    "text": "reading",
+    "gold": true,
+    "at": 66.635
+   },
+   {
+    "text": "that,",
+    "gold": false,
+    "at": 66.935
+   }
+  ]
+ },
+ {
+  "from": 70.93,
+  "to": 72.315,
+  "words": [
+   {
+    "text": "archaeologists",
+    "gold": false,
+    "at": 70.93
+   },
+   {
+    "text": "dug",
+    "gold": false,
+    "at": 71.86
+   },
+   {
+    "text": "through",
+    "gold": false,
+    "at": 72.015
+   }
+  ]
+ },
+ {
+  "from": 72.355,
+  "to": 73.72,
+  "words": [
+   {
+    "text": "the",
+    "gold": false,
+    "at": 72.355
+   },
+   {
+    "text": "burned",
+    "gold": true,
+    "at": 72.575
+   },
+   {
+    "text": "ruins.",
+    "gold": true,
+    "at": 72.815
+   }
+  ]
+ },
+ {
+  "from": 75.39,
+  "to": 75.875,
+  "words": [
+   {
+    "text": "Nobody",
+    "gold": false,
+    "at": 75.39
+   },
+   {
+    "text": "knows",
+    "gold": false,
+    "at": 75.595
+   }
+  ]
+ },
+ {
+  "from": 75.915,
+  "to": 77.07,
+  "words": [
+   {
+    "text": "whose",
+    "gold": true,
+    "at": 75.915
+   },
+   {
+    "text": "it",
+    "gold": false,
+    "at": 76.135
+   },
+   {
+    "text": "was.",
+    "gold": false,
+    "at": 76.295
+   }
+  ]
+ },
+ {
+  "from": 77.795,
+  "to": 79.3,
+  "words": [
+   {
+    "text": "If",
+    "gold": false,
+    "at": 77.795
+   },
+   {
+    "text": "this",
+    "gold": false,
+    "at": 77.92
+   },
+   {
+    "text": "was",
+    "gold": false,
+    "at": 78.06
+   },
+   {
+    "text": "informative,",
+    "gold": true,
+    "at": 78.22
+   }
+  ]
+ },
+ {
+  "from": 82.57,
+  "to": 83.195,
+  "words": [
+   {
+    "text": "Remember:",
+    "gold": true,
+    "at": 82.57
+   }
+  ]
+ }
+]
