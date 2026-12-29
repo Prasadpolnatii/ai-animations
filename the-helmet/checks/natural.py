@@ -23,5 +23,5 @@ for k, words in W.items():
     with torch.inference_mode(): m = float(rate(torch.from_numpy(x.astype("f"))[None], sr))
     p = pace(words); ok = p <= 16.8 and m >= 4.2; good &= ok
     rests = [round(b[1] - a[2], 2) for a, b in zip(words, words[1:]) if a[0][-1] in ".?!"]
-    print(f"{k}  {p:.1f} letters a second, naturalness {m:.2f}, rests between sentences {min(rests)} to {max(rests)} s  {'ok' if ok else 'NOT GOOD ENOUGH'}")
+    print(f"{k}  {p:.1f} letters a second, naturalness {m:.2f}, {f'rests between sentences {min(rests)} to {max(rests)} s' if rests else 'one sentence'}  {'ok' if ok else 'NOT GOOD ENOUGH'}")
 sys.exit(0 if good else 1)
