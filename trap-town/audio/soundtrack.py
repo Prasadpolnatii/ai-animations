@@ -382,6 +382,7 @@ def main():
     both = make_room(voice, score + fx); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
     raw, gain = np.tanh(sum(parts.values()) * 0.92), 1.0
     for _ in range(4): mix = limit(raw * gain, 0.745); gain *= 10 ** ((-15.1 - loudness(mix)) / 20)          # as loud as the other films, the peaks held
+    mix = mix * (1 - 0.24 * window(M["snap"] - 0.004, M["snap"] + 0.05, 0.004, 0.08)[:N])[:, None]          # the bang: AAC adds up to 2 dB to so sharp a blow
     assert np.abs(mix).max() < 0.78, np.abs(mix).max(); (ROOT / "public" / "audio").mkdir(exist_ok=True); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:
         (ROOT / "out").mkdir(exist_ok=True); sf.write(ROOT / "out" / "music.wav", score, SR, subtype="FLOAT"); sf.write(ROOT / "out" / "fx.wav", fx, SR, subtype="FLOAT")
