@@ -13,7 +13,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import numpy as np
 import soundfile as sf
-from clock import SCORE
+from clock import SCORE, film
 from instruments import SR, bandpass, env, highpass, lowpass, place, reverb, rng
 from orchestra import GM, Kit, Part
 from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
@@ -306,7 +306,8 @@ def effects():
     for k in range(9): t = M["sheets"] - 0.10 + 0.185 * k; whoosh(t, 0.62, 500, 3600, 0.45, 0.17, (0.9 * (-1) ** k, 0)); put(t + 0.50, puff(0.35 + 0.03 * k, 150 - 6 * k), 0.17, 0.2 * (-1) ** k)
     t = M["names"] - 0.12; whoosh(t - 0.32, 0.34, 300, 5200, 0.92, 0.34); [put(t - 0.09 + 0.010 * i, puff(0.4, 160 - 6 * i), 0.10) for i in range(9)]; put(t, stone(0.9, 210), 0.40); put(t, burst(0.35, 500, 7000, 14), 0.26); put(t, ring(1650, 0.5), 0.05)
     # 4 names; five blocks jump up, whirl, lock; the row is the stamp
-    bed(t + 0.2, M["cross"] - 0.1, room, 0.010, 0.2, 0.05); [put(x, noise(0.2, 1500, 6500) * env(int(0.2 * SR), 0.03, 0.12)[:, None], 0.035, p) for x, p in ((t + 0.7, -0.3), (t + 1.2, 0.2))]; whoosh(t + 1.75, 1.0, 200, 1800, 0.5, 0.16)
+    bed(t + 0.2, M["cross"] - 0.1, room, 0.010, 0.2, 0.05); [put(x, noise(0.2, 1500, 6500) * env(int(0.2 * SR), 0.03, 0.12)[:, None], 0.035, p) for x, p in ((t + 0.7, -0.3), (t + 1.2, 0.2))]; whoosh(t + 1.55, 1.0, 200, 1800, 0.5, 0.16)
+    for i in range(5): x = film(SCORE["stage"]["names"] + 0.20 + 0.30 * i); put(x - 0.004, knock(1240 - 95 * i, 0.12, 1.35), 0.17 + 0.035 * i, -0.15); put(x, stone(0.45, 190 - 14 * i), 0.10 + 0.03 * i, -0.1); whoosh(x - 0.20, 0.21, 500, 2400, 0.92, 0.05 + 0.012 * i)          # the blocks fall into the sheet: office::lands in lens/shots.h
     for k, f in zip("ogle" + "a", (1180, 1040, 1100, 1260, 1000)): put(M[k] - 0.01, knock(f, 0.10, 1.2), 0.20, -0.2); put(M[k], stone(0.5, 180), 0.15, -0.2); put(M[k] + 0.16, knock(f * 0.8, 0.06), 0.09, -0.2)
     [put(M["o"] - 0.95 + 0.13 * i + 0.16, knock(760 + 60 * i, 0.05), 0.11, -0.2) for i in range(5)]
     whoosh(M["lock"] - 0.62, 0.62, 300, 3000, 0.6, 0.24, (-0.5, 0.3)); [put(M["lock"] - 0.05 + 0.022 * i, knock(900 + 120 * i, 0.10, 1.1), 0.30, -0.3 + 0.15 * i) for i in range(5)]; put(M["lock"] + 0.02, stone(0.8, 150), 0.30)

@@ -18,7 +18,7 @@ type Title = { from: number; to: number; top: number; rows: Row[] };
 export const TITLES: Title[] = [
   { from: 0, to: end("exist") + 0.2, top: 178, rows: [{ text: "THIS TOWN", size: 150 }, { text: "DOES NOT EXIST", gold: true, size: 112, at: S.exist[2] - 0.05 }] },
   { from: S.billions[0] - 0.04, to: end("billions") + 0.24, top: 205, rows: [{ text: "BILLIONS", gold: true, size: 196 }, { text: "OF ROAD MAPS", size: 118, at: S.billions[1] }] },
-  { from: S.names[1] - 0.05, to: S.names[3] - 0.08, top: 205, rows: [{ text: "AROUND", size: 118 }, { text: "1930", gold: true, size: 300, at: S.names[2] - 0.04 }] },
+  { from: S.names[1] - 0.05, to: S.names[2] + 0.86, top: 205, rows: [{ text: "AROUND", size: 118 }, { text: "1930", gold: true, size: 300, at: S.names[2] - 0.04 }] },
   { from: S.houses[0] - 0.05, to: S.people[0] - 0.08, top: 205, rows: [{ text: "0", gold: true, size: 310 }, { text: "HOUSES", size: 150, at: S.houses[1] - 0.05 }] },
   { from: S.people[0] - 0.05, to: end("people") + 0.26, top: 205, rows: [{ text: "0", gold: true, size: 310 }, { text: "PEOPLE", size: 150, at: S.people[1] - 0.05 }] },
   { from: M.snap, to: S.rival[0] - 0.1, top: 205, rows: [{ text: "CAUGHT!", gold: true, size: 196 }] },
