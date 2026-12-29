@@ -401,7 +401,7 @@ def effects():
     for x in (0.55, 0.78, 1.01, 1.36, 1.59, 1.82): put(b + x, knock(1750 + 90 * rng.random(), 0.08), 0.13, 0.2); put(b + x + 0.02, burst(0.25, 1800, 8000, 16), 0.030, 0.2)
     # 17 checked, four times; out into space
     for j, k in enumerate(("wind2", "time2", "depth2", "title2")): turn(M[k], 0.34, 0.12, 0.18, (-0.6, 0.6) if j % 2 else (0.6, -0.6)); put(M[k], stone(1.0, 95), 0.26); put(M[k] + 0.20, stroke(0.16, 0.8), 0.050)
-    put(M["depth2"] + 0.5, lowpass(stone(1.0, 80), 700), 0.30); boom(M["check"], 0.40, 2); whoosh(M["check"] - 0.1, 1.6, 120, 2600, 0.30, 0.42, (0, 0)); bed(M["check"] + 0.3, M["writer"], wind, 0.06, 0.4, 0.4)
+    put(M["depth2"] + 0.13, lowpass(stone(1.0, 80), 700), 0.30); boom(M["check"], 0.40, 2); whoosh(M["check"] - 0.1, 1.6, 120, 2600, 0.30, 0.42, (0, 0)); bed(M["check"] + 0.3, M["writer"], wind, 0.06, 0.4, 0.4)
     # 18 the man who wrote it down
     a, b = M["writer"], M["they"] - 0.10; bed(a + 0.1, M["informative"] + 0.8, lambda d: noise(d, 80, 420), 0.012, 0.4, 0.6); put(a + 0.2, fire(0, 5.2, 0.05)[: int(5.4 * SR)], 0.36); put(a + 0.7, rush(0.9, 260, 900, 0.45), 0.035); turn(b, 0.22, pan=(0, 0)); put(b + 0.35, lowpass(splash(0.25), 3000), 0.10, 0.4); put(b + 0.72, knock(1500, 0.05), 0.08, 0.3)
     pen = M["we"] - 0.12
