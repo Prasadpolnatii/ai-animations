@@ -83,7 +83,7 @@ const ring = (r: number) => [[1, 32], [0.62, 16], [0.3, 8]].flatMap(([k, n]) => 
 const thick = (size: number): React.CSSProperties => ({ fontFamily: inter, fontWeight: 900, fontSize: size, lineHeight: 1, letterSpacing: size * -0.004, wordSpacing: size * 0.05, whiteSpace: "pre", textShadow: ring(size * 0.075) });
 
 /** Every letter is a piece of card that lies flat, springs up on its lower edge, and falls flat again when it is no longer needed: like the town itself. */
-const Cards: React.FC<{ row: Row; at: number; to: number; t: number; first?: boolean }> = ({ row, at, to, t, first }) => {
+export const Cards: React.FC<{ row: Row; at: number; to: number; t: number; first?: boolean }> = ({ row, at, to, t, first }) => {
   const text = row.count ? String(Math.round(row.count * easeOut(t, at, at + 0.62, 2.2))).padStart(1) : row.text, letters = [...text], n = letters.length;
   return (
     <div style={{ display: "flex", justifyContent: "center", height: row.size * 1.02, perspective: 1500, perspectiveOrigin: "50% 80%", filter: `drop-shadow(0 ${(row.size * 0.04).toFixed(1)}px ${(row.size * 0.08).toFixed(1)}px rgba(0,0,0,.5))`, fontVariantNumeric: "tabular-nums" }}>

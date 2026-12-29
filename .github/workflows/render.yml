@@ -54,6 +54,7 @@ jobs:
             straight-line
             the-helmet
             fourteen-nights
+            trap-town
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)

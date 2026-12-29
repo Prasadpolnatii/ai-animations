@@ -25,6 +25,8 @@ def key(name):
 
 
 class Part:
+    ch = 0                                                   # the channel: 9 is the drum kit
+
     def __init__(self, instrument, cents=0):
         self.program, self.events = GM[instrument], []
         if cents:                                            # a little off the piano's keys: Persian scales have notes between them
@@ -32,7 +34,7 @@ class Part:
 
     def note(self, name, at, length, loud=90):
         k = key(name) if isinstance(name, str) else name
-        self.events += [(at, 1, bytes([0x90, k, int(max(1, min(127, loud)))])), (at + length, 0, bytes([0x80, k, 0]))]
+        self.events += [(at, 1, bytes([0x90 | self.ch, k, int(max(1, min(127, loud)))])), (at + length, 0, bytes([0x80 | self.ch, k, 0]))]
         return self
 
     def chord(self, names, at, length, loud=90):
@@ -49,7 +51,7 @@ class Part:
 
     def swell(self, a, b, lo, hi):
         for i in range(int((b - a) / 0.03) + 1):
-            x = i * 0.03 / (b - a); self.events.append((a + i * 0.03, 0.5, bytes([0xB0, 11, int(max(1, min(127, lo + (hi - lo) * x)))])))
+            x = i * 0.03 / (b - a); self.events.append((a + i * 0.03, 0.5, bytes([0xB0 | self.ch, 11, int(max(1, min(127, lo + (hi - lo) * x)))])))
         return self
 
     def play(self, seconds):
@@ -58,7 +60,7 @@ class Part:
             while n:
                 o.insert(0, (n & 127) | 128); n >>= 7
             return bytes(o)
-        track, last = b"\x00" + bytes([0xC0, self.program]), 0
+        track, last = b"\x00" + bytes([0xC0 | self.ch, self.program]), 0
         for t, _, m in sorted(self.events, key=lambda e: (e[0], e[1])):
             tick = round(max(0, t) * 960); track += var(tick - last) + m; last = tick
         track += b"\x83\x60\xff\x2f\x00"
@@ -68,3 +70,11 @@ class Part:
             subprocess.run(["fluidsynth", "-ni", "-g", "0.8", "-R", "0", "-C", "0", "-r", str(SR), "-F", str(wav), FONT, str(mid)], check=True, capture_output=True)
             x, _ = sf.read(wav, always_2d=True)
         out = np.zeros((int(seconds * SR), 2)); n = min(len(x), len(out)); out[:n] = x[:n]; return out
+
+
+class Kit(Part):
+    """A drum kit, played with brushes. Keys: 36 bass drum, 37 stick on the rim, 38 tap, 40 swirl, 42 closed hi-hat, 44 foot, 51 ride, 49 crash."""
+    ch = 9
+
+    def __init__(self, program=40):
+        self.program, self.events = program, []

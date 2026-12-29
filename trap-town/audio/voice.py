@@ -1,33 +1,90 @@
-"""The narrator: one take of ElevenLabs "Magellan" (eleven_v4), laid out phrase by phrase in his own silences. Nothing is stretched, only pauses grow or shrink.
-The last sentence of the take, "this line is perfectly straight", stands at the very beginning of the film: the end runs into the start in one breath.
+"""The narrator: takes of ElevenLabs "Magellan" (eleven_v4), cut in his own silences and laid on the clock of the film. Nothing is stretched, only rests grow or shrink.
 
-    python3 audio/voice.py          -> audio/out/voice.wav (48 kHz, mono), src/score.json (when every phrase begins)
+    python3 audio/voice.py audio/takes/magellan-1.mp3 [another take ...]      -> audio/takes/words.json, public/audio/voice.wav
+
+Every take holds the whole text of audio/narration.py and, at its end, once more "this town does not exist": that one stands at the start of the film, so that
+the end runs into the beginning in one breath. With several takes every line comes from the take in which it is understood best and flows best.
+Needs faster-whisper (small.en) for the times of the words.
 """
-import json, pathlib, subprocess
+import difflib, json, pathlib, re, subprocess, sys
 import numpy as np, soundfile as sf
+from narration import HERE, LINES
 
-HERE = pathlib.Path(__file__).resolve().parent; SR = 48000; END = 57.6                # 24 bars of 2.4 s: 100 beats a minute
-# name, take, from, to (seconds in the take), begin (seconds in the film)
-PHRASES = [("straight", 1, 52.02, 54.06, .04), ("believe", 1, 2.55, 3.19, 2.44), ("watch", 1, 3.56, 3.99, 3.52), ("flat", 1, 4.47, 5.82, 4.76), ("isnt", 1, 6.19, 7.22, 6.56), ("real", 1, 7.56, 10.52, 8.26),
-           ("longest", 1, 10.90, 13.04, 11.66), ("from", 1, 13.35, 15.20, 14.10), ("far", 1, 15.44, 19.14, 16.22), ("karachi", 1, 19.54, 20.90, 20.32), ("slip", 1, 21.21, 23.56, 22.00), ("squeeze", 1, 23.86, 26.82, 24.66),
-           ("then", 1, 27.33, 28.03, 28.10), ("nothing", 1, 28.28, 28.73, 29.06), ("ocean", 1, 29.17, 29.93, 30.70), ("halfway", 1, 30.15, 31.89, 31.68), ("posted", 1, 32.31, 34.87, 33.86), ("really", 1, 35.22, 36.98, 36.78),
-           ("sure", 1, 37.30, 40.49, 38.86), ("shortcut", 1, 40.84, 42.70, 42.42), ("laptop", 1, 42.96, 45.55, 44.56), ("advice", 1, 45.88, 46.73, 47.50), ("dont", 1, 46.96, 48.02, 48.60), ("subscribe", 2, .14, 2.79, 50.66),
-           ("next", 1, 48.39, 50.95, 53.86), ("remember", 1, 51.15, 51.72, 56.62)]
-TAKES = {1: "magellan-1.mp3", 2: "magellan-soft-1.mp3"}; GAIN = {1: 0, 2: 2.6}            # the soft line stays softer than the rest
+SR, BAR, PAD, FIRST = 48000, 2.5, .030, .20
+SAY = {"o": "oh", "g": "gee", "l": "el", "e": "ee", "a": "ay", "1930": "nineteenthirty", "2014": "twentyfourteen", "agloe": "aglow", "hundred": "hundred"}
+bare = lambda w: re.sub(r"[^a-z0-9']", "", w.lower().replace("’", "'"))
 
 
 def read(name):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(HERE / "takes" / name), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
-    return np.frombuffer(raw, np.float32).astype(np.float64)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(name), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; return np.frombuffer(raw, np.float32).astype(np.float64)
+
+
+def heard(name):
+    f = pathlib.Path(str(name) + ".heard.json")
+    if not f.exists():
+        from faster_whisper import WhisperModel
+        s, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(str(name), word_timestamps=True, beam_size=5, initial_prompt="Agloe. O, G, L. E, A. Agloe, New York.", condition_on_previous_text=False)
+        f.write_text(json.dumps([[w.word.strip(), round(w.start, 3), round(w.end, 3), round(w.probability, 3)] for q in s for w in q.words]))
+    return json.loads(f.read_text())
+
+
+def match(want, got):
+    """For every expected word the times of what was heard: the cheapest way through both lists; one word may have been heard as several."""
+    sound = lambda w: SAY.get(w, w); n, m = len(want), len(got); C = np.full((n + 1, m + 1), 1e9); C[0, :] = np.arange(m + 1) * .8; C[:, 0] = np.arange(n + 1) * 1.0; B = {}
+    dist = lambda a, b: 1 - difflib.SequenceMatcher(None, a, b).ratio()
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            o = [(C[i - 1, j] + 1, (1, 0)), (C[i, j - 1] + .8, (0, 1))]
+            for k in (1, 2, 3):
+                if j >= k: h = "".join(bare(g[0]) for g in got[j - k : j]); o.append((C[i - 1, j - k] + min(dist(bare(want[i - 1]), h), dist(sound(bare(want[i - 1])), h)) * 1.6 + .02 * (k - 1), (1, k)))
+            C[i, j], B[i, j] = min(o)
+    out, i, j = [None] * n, n, m
+    while i > 0:
+        a, k = B.get((i, j), (1, 0))
+        if a and k: out[i - 1] = [got[j - k][1], got[j - 1][2]]
+        i, j = i - a, j - k
+    known = [i for i, x in enumerate(out) if x]
+    for i, x in enumerate(out):                                        # a word that was not heard lies between its neighbours
+        if not x: p = max([k for k in known if k < i], default=None); q = min([k for k in known if k > i], default=None); a = out[p][1] if p is not None else 0; b = out[q][0] if q is not None else a + .3; g = (q or i + 1) - (p if p is not None else i - 1); out[i] = [a + (b - a) * (i - (p if p is not None else i - 1) - .9) / g, a + (b - a) * (i - (p if p is not None else i - 1)) / g]
+    return out, C[n, m] / n
+
+
+def quiet(x):
+    """Loudness every 5 ms, in dB below the loudest speech."""
+    h = SR // 200; e = np.sqrt(np.convolve(x**2, np.ones(4 * h) / (4 * h), "same")[::h] + 1e-14); return 20 * np.log10(e / np.percentile(e, 98))
+
+
+def edges(db, a, b, low=-34):
+    """Move the ends of a line outward to where his voice really begins and ends, but not into the neighbour."""
+    i, j = int(a * 200), int(b * 200); i0, j0 = i, j
+    while i > 0 and i0 - i < 40 and db[i - 1] > low: i -= 1
+    while i < j and db[i] < low - 4: i += 1
+    while j < len(db) - 1 and j - j0 < 90 and db[j + 1] > low: j += 1
+    return i / 200, j / 200
+
+
+def main():
+    text = [(k, t.split(), r) for k, t, r in LINES]; want = [w for _, W, _ in text for w in W] + "This town does not exist.".split(); takes = []
+    for f in sys.argv[1:]:
+        x = read(f); T, bad = match(want, heard(f)); db = quiet(x); L, i = {}, 0
+        for k, W, _ in text + [("again", "This town does not exist.".split(), 0)]:
+            t = [list(q) for q in T[i : i + len(W)]]; i += len(W); a, b = edges(db, t[0][0], t[-1][1]); t[0][0], t[-1][1] = a, b; L[k] = (t, float(np.mean(db[int(a * 200) : int(b * 200) + 1])))
+        takes.append((f, x, L)); print(f"{f}: {len(x) / SR:.1f} s, mean misfit {bad:.3f}")
+    pick = {}
+    for k, W, _ in text:                                               # the first take is the one that was chosen; a later one is only used for lines that are named: magellan-2.mp3:buyer,never
+        pick[k] = 0
+    for n, f in enumerate(sys.argv[1:]):
+        only = pathlib.Path(str(f) + ".lines"); [pick.__setitem__(k, n) for k in (only.read_text().split() if only.exists() else [])]
+    line = lambda k: takes[pick[k]][2]["again" if k == "exist" else k][0]; long = {k: line(k)[-1][1] - line(k)[0][0] for k, _, _ in text}
+    rests = {k: r for k, _, r in LINES}; speech, rest = FIRST + sum(long.values()), sum(rests.values()); bars = round((speech + rest * .92) / BAR); end = bars * BAR; ease = (end - speech) / rest
+    print(f"speech {speech:.2f} s, rests {rest:.2f} s x {ease:.2f} -> {end} s, {bars} bars"); assert .55 < ease < 1.6
+    out, words, t, n = np.zeros(round(end * SR)), {}, FIRST, int(PAD * SR); fade = .5 - .5 * np.cos(np.linspace(0, np.pi, n))
+    for k, W, _ in text:
+        q = line(k); a, b = q[0][0], q[-1][1]; x = takes[pick[k]][1]; y = x[max(0, int((a - PAD) * SR)) : int((b + PAD) * SR)].copy(); y[:n] *= fade; y[-n:] *= fade[::-1]; at = int((t - PAD) * SR); idx = (at + np.arange(len(y))) % len(out); out[idx] += y
+        words[k] = [[w, round(t + p - a, 3), round(t + r - a, 3)] for w, (p, r) in zip(W, q)]; t += b - a + rests[k] * ease
+    level = np.sqrt(np.mean(out[np.abs(out) > 1e-4] ** 2)); out *= 10 ** (-21.5 / 20) / level; f = HERE.parent / "public" / "audio"; f.mkdir(exist_ok=True); sf.write(f / "voice.wav", out.astype(np.float32), SR, subtype="FLOAT")
+    (HERE / "takes" / "words.json").write_text(json.dumps({"source": " ".join(pathlib.Path(x).name for x in sys.argv[1:]), "end": end, "lines": words}, ensure_ascii=False) + "\n"); print("peak", round(float(np.abs(out).max()), 3))
 
 
 if __name__ == "__main__":
-    takes = {k: read(v) for k, v in TAKES.items()}; out = np.zeros(int(END * SR)); pad = .030; n = int(pad * SR); fade = .5 - .5 * np.cos(np.linspace(0, np.pi, n))
-    for name, k, a, b, t in PHRASES:
-        x = takes[k][int((a - pad) * SR):int((b + pad) * SR)].copy() * 10 ** (GAIN[k] / 20); x[:n] *= fade; x[-n:] *= fade[::-1]
-        i = int((t - pad) * SR); idx = (i + np.arange(len(x))) % len(out); out[idx] += x                             # what does not fit at the edge goes round to the other end
-    (HERE / "out").mkdir(exist_ok=True); sf.write(HERE / "out" / "voice.wav", out.astype(np.float32), SR, subtype="FLOAT")
-    marks = {"start": 0.0, **{p[0]: p[4] for p in PHRASES}, "end": END}; f = HERE.parent / "src" / "score.json"; old = json.loads(f.read_text()) if f.exists() else {}
-    stage = {k: old.get("stage", {}).get(k, v) for k, v in marks.items()} if set(old.get("stage", {})) == set(marks) else dict(marks)
-    f.write_text(json.dumps({"duration": END, "fps": 30, "marks": marks, "stage": stage}, indent=1) + "\n")
-    gaps = [(PHRASES[i + 1][4] - (PHRASES[i][4] + PHRASES[i][3] - PHRASES[i][2])) for i in range(len(PHRASES) - 1)]; print("pauses", [round(g, 2) for g in gaps], "last", round(END + .04 - (56.62 + .57), 2))
+    main()
