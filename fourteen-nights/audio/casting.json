@@ -1,0 +1,109 @@
+{
+ "passages": {
+  "A1": "This storm is real. A satellite photographed it in twenty eighteen.",
+  "A2": "Two thousand years ago, a ship was lost right here. For fourteen nights.",
+  "A3": "The Bible tells the story. And a sailor checked the maths.",
+  "B1": "Two hundred and seventy-six people were on board. One was a prisoner: Paul.",
+  "C1": "The Bible gives the wind a name: Euraquilo. That word was found nowhere else. Some called it a mistake.",
+  "C2": "Then it turned up in Tunisia, carved in stone, on a Roman compass.",
+  "D1": "No sun, no stars. They threw the cargo overboard. Then they gave up hope.",
+  "E1": "In eighteen forty-eight, a sailor did the maths. How long does a ship drift from Crete to Malta?",
+  "E2": "His answer: thirteen days, one hour, and twenty-one minutes.",
+  "E3": "And the Bible says: on the fourteenth night, they felt land.",
+  "F1": "They measured the depth. Twenty fathoms. Then fifteen. Both are still there, off the coast of Malta.",
+  "G1": "They dropped four anchors, and prayed for daylight.",
+  "G2": "At dawn, the ship broke apart. And how many survived? All two hundred and seventy-six.",
+  "H1": "Their host was called the First Man of the island. A strange title. But on Malta, it was found in stone.",
+  "I1": "The wind, the time, the depth, the title. All of it can be checked.",
+  "I2": "And the man who wrote it down does not say they. He says we.",
+  "J1": "If this was informative, then subscribe."
+ },
+ "seeds": [
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112
+ ],
+ "rests": {},
+ "soft": [
+  [
+   0.32,
+   0.35
+  ],
+  [
+   0.22,
+   0.35
+  ],
+  [
+   0.4,
+   0.28
+  ]
+ ],
+ "say": {
+  "Euraquilo": "Yurackwillo"
+ },
+ "extra": {
+  "J1": [
+   1085,
+   2085,
+   3085,
+   1086,
+   2086,
+   3086,
+   1087,
+   2087,
+   3087,
+   1088,
+   2088,
+   3088,
+   1089,
+   2089,
+   3089,
+   1090,
+   2090,
+   3090,
+   1091,
+   2091,
+   3091,
+   1092,
+   2092,
+   3092,
+   1093,
+   2093,
+   3093,
+   1094,
+   2094,
+   3094,
+   1095,
+   2095,
+   3095,
+   1096,
+   2096,
+   3096
+  ]
+ }
+}

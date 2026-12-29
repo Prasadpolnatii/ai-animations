@@ -53,6 +53,7 @@ jobs:
             circles
             straight-line
             the-helmet
+            fourteen-nights
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)
