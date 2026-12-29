@@ -41,11 +41,13 @@ def match(want, got):
             o = [(C[i - 1, j] + 1, (1, 0)), (C[i, j - 1] + .8, (0, 1))]
             for k in (1, 2, 3):
                 if j >= k: h = "".join(bare(g[0]) for g in got[j - k : j]); o.append((C[i - 1, j - k] + min(dist(bare(want[i - 1]), h), dist(sound(bare(want[i - 1])), h)) * 1.6 + .02 * (k - 1), (1, k)))
+            if i >= 2: h = bare(got[j - 1][0]); o.append((C[i - 2, j - 1] + dist(bare(want[i - 2]) + bare(want[i - 1]), h) * 2.4 + .02, (2, 1)))      # "roadmaps" for "road maps"
             C[i, j], B[i, j] = min(o)
     out, i, j = [None] * n, n, m
     while i > 0:
         a, k = B.get((i, j), (1, 0))
-        if a and k: out[i - 1] = [got[j - k][1], got[j - 1][2]]
+        if a == 1 and k: out[i - 1] = [got[j - k][1], got[j - 1][2]]
+        if a == 2: p, q = got[j - 1][1:3]; half = p + (q - p) * len(bare(want[i - 2])) / len(bare(want[i - 2]) + bare(want[i - 1])); out[i - 2], out[i - 1] = [p, half], [half, q]
         i, j = i - a, j - k
     known = [i for i, x in enumerate(out) if x]
     for i, x in enumerate(out):                                        # a word that was not heard lies between its neighbours
@@ -56,6 +58,20 @@ def match(want, got):
 def quiet(x):
     """Loudness every 5 ms, in dB below the loudest speech."""
     h = SR // 200; e = np.sqrt(np.convolve(x**2, np.ones(4 * h) / (4 * h), "same")[::h] + 1e-14); return 20 * np.log10(e / np.percentile(e, 98))
+
+
+def snap(T, W, db, low=-30):
+    """The recogniser is right to a tenth of a second or two. Where he rests, the rest itself says when a word ends and the next one begins; between spelled letters even a very short one."""
+    T = [list(t) for t in T]; off = np.flatnonzero(np.diff(np.r_[0, db < low, 0])).reshape(-1, 2) / 200; B = np.array([(p[1] + q[0]) / 2 for p, q in zip(T, T[1:])]); best = {}
+    stop = np.array([w[-1] in ".,:;!?…" for w in W[:-1]]); letter = [len(bare(w)) == 1 and w[0].isupper() for w in W]; near = np.where([s or a or b for s, a, b in zip(stop, letter, letter[1:])], .5, 1)
+    for p, q in off:
+        far = np.abs(B - (p + q) / 2) * near; i = int(np.argmin(far)); least = .03 if letter[i] or letter[i + 1] else .08 if stop[i] else .15         # he rests after a comma or a full stop; anything shorter is only the lips closing for a p
+        if far[i] < .4 * near[i] + .1 * (near[i] < 1) and q - p >= least and q - p > best.get(i, (0, 0, 0))[2]: best[i] = (p, q, q - p)
+    for i, (p, q, _) in best.items(): T[i][1], T[i + 1][0] = p, q
+    for i, t in enumerate(T):                                          # nothing overlaps, no word is shorter than a blink
+        if i and i - 1 not in best and t[0] < T[i - 1][1]: t[0] = T[i - 1][1] = max(T[i - 1][0] + .06, min(t[0], t[1] - .06))
+        t[1] = max(t[1], t[0] + .06)
+    return T, {i: v[2] for i, v in best.items()}
 
 
 def edges(db, a, b, low=-34):
@@ -81,26 +97,30 @@ def part(key, name):
 
 def main():
     if sys.argv[1] == "--upto": return part(sys.argv[2], sys.argv[3])
-    text = [(k, t.split(), r) for k, t, r in LINES]; want = [w for _, W, _ in text for w in W] + "This town does not exist.".split(); takes = []
+    text = [(k, t.split(), r) for k, t, r in LINES]; again = ("again", "This town does not exist.".split(), 0); want = [w for _, W, _ in text + [again] for w in W]; takes = []
     for f in sys.argv[1:]:
-        x = read(f); T, bad = match(want, heard(f)); db = quiet(x); L, i = {}, 0
-        for k, W, _ in text + [("again", "This town does not exist.".split(), 0)]:
-            t = [list(q) for q in T[i : i + len(W)]]; i += len(W); a, b = edges(db, t[0][0], t[-1][1]); t[0][0], t[-1][1] = a, b; L[k] = (t, float(np.mean(db[int(a * 200) : int(b * 200) + 1])))
-        takes.append((f, x, L)); print(f"{f}: {len(x) / SR:.1f} s, mean misfit {bad:.3f}")
-    pick = {}
-    for k, W, _ in text:                                               # the first take is the one that was chosen; a later one is only used for lines that are named: magellan-2.mp3:buyer,never
-        pick[k] = 0
+        x = read(f); T, bad = match(want, heard(f)); db = quiet(x); T, _ = snap(T, want, db); L, i = {}, 0
+        for k, W, _ in text + [again]:
+            t = [list(q) for q in T[i : i + len(W)]]; i += len(W); a, b = edges(db, t[0][0], t[-1][1]); t[0][0], t[-1][1] = a, b; L[k] = t
+        takes.append((x, L)); print(f"{f}: {len(x) / SR:.1f} s, mean misfit {bad:.3f}")
+    pick = {k: 0 for k, _, _ in text}                                  # the first take is the one that was chosen; a later one is only used for lines that are named in magellan-2.mp3.lines
     for n, f in enumerate(sys.argv[1:]):
         only = pathlib.Path(str(f) + ".lines"); [pick.__setitem__(k, n) for k in (only.read_text().split() if only.exists() else [])]
-    line = lambda k: takes[pick[k]][2]["again" if k == "exist" else k][0]; long = {k: line(k)[-1][1] - line(k)[0][0] for k, _, _ in text}
-    rests = {k: r for k, _, r in LINES}; speech, rest = FIRST + sum(long.values()), sum(rests.values()); bars = round((speech + rest * .92) / BAR); end = bars * BAR; ease = (end - speech) / rest
+    line = lambda k: takes[pick[k]][1]["again" if k == "exist" else k]; long = {k: line(k)[-1][1] - line(k)[0][0] for k, _, _ in text}; names = [k for k, _, _ in text]
+    rests = {k: r for k, _, r in LINES}                                # his own rests, where both lines come from one take
+    for a, b in zip(names, names[1:] + ["again"]):
+        L = takes[pick[a]][1]; rests[a] = max(L[b][0][0] - L[a][-1][1] - (FIRST if b == "again" else 0), .08) if b == "again" or pick[a] == pick[b] else rests[a]
+    rests = {k: min(r, .60 if k == "thief" else .5 + .7 * max(r - .5, 0) if r > .5 else r) for k, r in rests.items()}      # the long ones a little shorter, and the hook does not wait
+    speech, rest = FIRST + sum(long.values()), sum(rests.values()); bars = round((speech + rest * .86) / BAR); end = bars * BAR; ease = (end - speech) / rest
     print(f"speech {speech:.2f} s, rests {rest:.2f} s x {ease:.2f} -> {end} s, {bars} bars"); assert .55 < ease < 1.6
+    clip = {k: takes[pick[k]][0][max(0, int((line(k)[0][0] - PAD) * SR)) : int((line(k)[-1][1] + PAD) * SR)].copy() for k in names}
+    loud = {k: 20 * np.log10(np.sqrt(np.mean(y[np.abs(y) > 2e-3] ** 2))) for k, y in clip.items()}; mid = float(np.median(list(loud.values()))); ride = {k: float(np.clip(.55 * (mid - v), -3, 5)) for k, v in loud.items()}      # the hand on the fader: quiet lines come up about half the way
     out, words, t, n = np.zeros(round(end * SR)), {}, FIRST, int(PAD * SR); fade = .5 - .5 * np.cos(np.linspace(0, np.pi, n))
     for k, W, _ in text:
-        q = line(k); a, b = q[0][0], q[-1][1]; x = takes[pick[k]][1]; y = x[max(0, int((a - PAD) * SR)) : int((b + PAD) * SR)].copy(); y[:n] *= fade; y[-n:] *= fade[::-1]; at = int((t - PAD) * SR); idx = (at + np.arange(len(y))) % len(out); out[idx] += y
-        words[k] = [[w, round(t + p - a, 3), round(t + r - a, 3)] for w, (p, r) in zip(W, q)]; t += b - a + rests[k] * ease
+        q = line(k); a = q[0][0]; y = clip[k] * 10 ** (ride[k] / 20); y[:n] *= fade; y[-n:] *= fade[::-1]; idx = (int((t - min(PAD, a)) * SR) + np.arange(len(y))) % len(out); out[idx] += y
+        words[k] = [[w, round(t + p - a, 3), round(t + r - a, 3)] for w, (p, r) in zip(W, q)]; t += long[k] + rests[k] * ease
     level = np.sqrt(np.mean(out[np.abs(out) > 1e-4] ** 2)); out *= 10 ** (-21.5 / 20) / level; f = HERE.parent / "public" / "audio"; f.mkdir(exist_ok=True); sf.write(f / "voice.wav", out.astype(np.float32), SR, subtype="FLOAT")
-    (HERE / "takes" / "words.json").write_text(json.dumps({"source": " ".join(pathlib.Path(x).name for x in sys.argv[1:]), "end": end, "lines": words}, ensure_ascii=False) + "\n"); print("peak", round(float(np.abs(out).max()), 3))
+    (HERE / "takes" / "words.json").write_text(json.dumps({"source": " ".join(pathlib.Path(x).name for x in sys.argv[1:]), "end": end, "lines": words}, ensure_ascii=False) + "\n"); print("fader:", "  ".join(f"{k} {v:+.1f}" for k, v in ride.items() if abs(v) > 1)); print("rests:", "  ".join(f"{k} {rests[k] * ease:.2f}" for k in names)); print("peak", round(float(np.abs(out).max()), 3))
 
 
 if __name__ == "__main__":
