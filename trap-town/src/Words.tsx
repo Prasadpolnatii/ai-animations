@@ -28,13 +28,13 @@ export const TITLES: Title[] = [
   { from: S.london[7] - 0.04, to: end("london") + 0.16, top: 205, rows: [{ text: "ABOUT", size: 118 }, { text: "100", gold: true, size: 290, at: S.london[9] - 0.2, count: 100 }, { text: "TRAPS", size: 150, at: S.london[11] - 0.05 }] },
 ];
 
-/** The narration in cards. "|" begins a new card, "/" a new row, a star makes a word yellow. `skip`: words of the line that a title or the picture itself says. */
-const LINES: { line: string; text: string; skip?: number; soft?: boolean; until?: number }[] = [
+/** The narration in cards. "|" begins a new card, "/" a new row, a star makes a word yellow. `skip`: words of the line that a title or the picture itself says; `stop`: the next scene has letters of its own. */
+const LINES: { line: string; text: string; skip?: number; soft?: boolean; until?: number; stop?: number }[] = [
   { line: "put", text: "Somebody put it / on the *map…" },
   { line: "thief", text: "to catch / a *thief." },
   { line: "gas", text: "American / gas stations | once gave / road maps | away for *free." },
   { line: "prove", text: "But how do / you *prove | that a rival / *copied yours?" },
-  { line: "honest", text: "Every / *honest map | shows the / *same world." },
+  { line: "honest", text: "Every / *honest map | shows the / *same world.", stop: M.names },
   { line: "names", skip: 3, text: "two *mapmakers | mixed up / their *initials." },
   { line: "set", text: "They set it on | an *empty / *crossroads." },
   { line: "showed", text: "If another map / ever showed it, | it was a *copy." },
@@ -64,7 +64,7 @@ const LINES: { line: string; text: string; skip?: number; soft?: boolean; until?
 type Card = { from: number; to: number; words: { text: string; at: number; gold: boolean }[]; breaks: number[]; soft?: boolean };
 export const CARDS: Card[] = (() => {
   const all: Card[] = [];
-  for (const { line, text, skip = 0, soft, until } of LINES) {
+  for (const { line, text, skip = 0, soft, until, stop = 1e9 } of LINES) {
     let i = skip;
     const said = S[line], cards = text.split(" | ").map((part) => {
       const words: Card["words"] = [], breaks: number[] = [];
@@ -72,7 +72,7 @@ export const CARDS: Card[] = (() => {
       return { from: words[0].at, to: 0, words, breaks, soft };
     });
     if (i !== (until ?? said.length - 1)) throw new Error(`the captions of "${line}" have ${i} words, he says ${said.length - 1}`);
-    const last = said[i]; cards.forEach((c, k) => { c.to = k + 1 < cards.length ? cards[k + 1].from - 0.05 : Math.min(last, end(line)) + (until ? -0.05 : 0.36); }); all.push(...cards);
+    const last = said[i]; cards.forEach((c, k) => { c.to = k + 1 < cards.length ? cards[k + 1].from - 0.05 : Math.min(last, end(line)) + (until ? -0.05 : 0.36); c.to = Math.min(c.to, stop); }); all.push(...cards);
   }
   // a caption waits until a title has gone, and leaves before the next text comes
   return all.map((c, k) => ({ ...c, to: Math.min(c.to, all[k + 1] ? all[k + 1].from - 0.05 : score.duration + 1, ...TITLES.filter((t) => t.from > c.from).map((t) => t.from - 0.03)) }));
