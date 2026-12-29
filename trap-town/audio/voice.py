@@ -74,6 +74,12 @@ def snap(T, W, db, low=-30):
     return T, {i: v[2] for i, v in best.items()}
 
 
+def even(x):
+    """Inside a line too the end of a sentence may not sink away: a slow hand on the fader, a third of the way to the middle, never more than 5 dB. Rests are left alone."""
+    h = SR // 200; e = np.sqrt(np.convolve(x**2, np.ones(36 * h) / (36 * h), "same")[::h] + 1e-14); on = e > .02 * np.percentile(e, 98); mid = np.median(e[e > .15 * np.percentile(e, 98)]); g = np.where(on, np.clip((e / mid) ** -.36, .62, 1.75), np.nan); i = np.arange(len(g)); g = np.interp(i, i[on], g[on]); w = np.hanning(61); g = np.convolve(np.pad(g, 30, "edge"), w / w.sum(), "valid")
+    return x * np.interp(np.arange(len(x)) / h, i, g)
+
+
 def edges(db, a, b, low=-34):
     """Move the ends of a line outward to where his voice really begins and ends, but not into the neighbour."""
     i, j = int(a * 200), int(b * 200); i0, j0 = i, j
@@ -114,12 +120,12 @@ def main():
     speech, rest = FIRST + sum(long.values()), sum(rests.values()); bars = round((speech + rest * .86) / BAR); end = bars * BAR; ease = (end - speech) / rest
     print(f"speech {speech:.2f} s, rests {rest:.2f} s x {ease:.2f} -> {end} s, {bars} bars"); assert .55 < ease < 1.6
     clip = {k: takes[pick[k]][0][max(0, int((line(k)[0][0] - PAD) * SR)) : int((line(k)[-1][1] + PAD) * SR)].copy() for k in names}
-    loud = {k: 20 * np.log10(np.sqrt(np.mean(y[np.abs(y) > 2e-3] ** 2))) for k, y in clip.items()}; mid = float(np.median(list(loud.values()))); ride = {k: float(np.clip(.55 * (mid - v), -3, 5)) for k, v in loud.items()}      # the hand on the fader: quiet lines come up about half the way
+    loud = {k: 20 * np.log10(np.sqrt(np.mean(y[np.abs(y) > 2e-3] ** 2))) for k, y in clip.items()}; mid = float(np.median(list(loud.values()))); ride = {k: float(np.clip(.55 * (mid - v), -3, 5)) + {"agloe": 1.6, "ea": .8, "agloe2": .8}.get(k, 0) for k, v in loud.items()}      # the hand on the fader: quiet lines come up about half the way; the name must be heard
     out, words, t, n = np.zeros(round(end * SR)), {}, FIRST, int(PAD * SR); fade = .5 - .5 * np.cos(np.linspace(0, np.pi, n))
     for k, W, _ in text:
         q = line(k); a = q[0][0]; y = clip[k] * 10 ** (ride[k] / 20); y[:n] *= fade; y[-n:] *= fade[::-1]; idx = (int((t - min(PAD, a)) * SR) + np.arange(len(y))) % len(out); out[idx] += y
         words[k] = [[w, round(t + p - a, 3), round(t + r - a, 3)] for w, (p, r) in zip(W, q)]; t += long[k] + rests[k] * ease
-    level = np.sqrt(np.mean(out[np.abs(out) > 1e-4] ** 2)); out *= 10 ** (-21.5 / 20) / level; f = HERE.parent / "public" / "audio"; f.mkdir(exist_ok=True); sf.write(f / "voice.wav", out.astype(np.float32), SR, subtype="FLOAT")
+    out = even(out); level = np.sqrt(np.mean(out[np.abs(out) > 1e-4] ** 2)); out *= 10 ** (-21.5 / 20) / level; f = HERE.parent / "public" / "audio"; f.mkdir(exist_ok=True); sf.write(f / "voice.wav", out.astype(np.float32), SR, subtype="FLOAT")
     (HERE / "takes" / "words.json").write_text(json.dumps({"source": " ".join(pathlib.Path(x).name for x in sys.argv[1:]), "end": end, "lines": words}, ensure_ascii=False) + "\n"); print("fader:", "  ".join(f"{k} {v:+.1f}" for k, v in ride.items() if abs(v) > 1)); print("rests:", "  ".join(f"{k} {rests[k] * ease:.2f}" for k in names)); print("peak", round(float(np.abs(out).max()), 3))
 
 

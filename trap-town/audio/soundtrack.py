@@ -310,7 +310,7 @@ def effects():
     for i in range(5): x = film(SCORE["stage"]["names"] + 0.20 + 0.30 * i); put(x - 0.004, knock(1240 - 95 * i, 0.12, 1.35), 0.17 + 0.035 * i, -0.15); put(x, stone(0.45, 190 - 14 * i), 0.10 + 0.03 * i, -0.1); whoosh(x - 0.20, 0.21, 500, 2400, 0.92, 0.05 + 0.012 * i)          # the blocks fall into the sheet: office::lands in lens/shots.h
     for k, f in zip("ogle" + "a", (1180, 1040, 1100, 1260, 1000)): put(M[k] - 0.01, knock(f, 0.10, 1.2), 0.20, -0.2); put(M[k], stone(0.5, 180), 0.15, -0.2); put(M[k] + 0.16, knock(f * 0.8, 0.06), 0.09, -0.2)
     [put(M["o"] - 0.95 + 0.13 * i + 0.16, knock(760 + 60 * i, 0.05), 0.11, -0.2) for i in range(5)]
-    whoosh(M["lock"] - 0.62, 0.62, 300, 3000, 0.6, 0.24, (-0.5, 0.3)); [put(M["lock"] - 0.05 + 0.022 * i, knock(900 + 120 * i, 0.10, 1.1), 0.30, -0.3 + 0.15 * i) for i in range(5)]; put(M["lock"] + 0.02, stone(0.8, 150), 0.30)
+    whoosh(M["lock"] - 0.66, 0.58, 300, 3000, 0.55, 0.20, (-0.5, 0.3)); [put(M["lock"] - 0.05 + 0.022 * i, knock(900 + 120 * i, 0.08, 1.1), 0.20, -0.3 + 0.15 * i) for i in range(5)]; put(M["lock"] + 0.02, stone(0.7, 130), 0.24)
     c = M["cross"]; whoosh(c - 0.46, 0.50, 180, 2600, 0.92, 0.40); put(c + 0.03, stone(1.8, 92), 0.36); put(c + 0.03, puff(1.6, 80), 0.26); put(c + 0.16, noise(0.35, 900, 4200) * env(int(0.35 * SR), 0.05, 0.25)[:, None], 0.05)
     # 5 up from the wet ink; the hills rise in layers; trees unfold; a ball of paper rolls through
     whoosh(c + 0.25, 1.9, 140, 2200, 0.62, 0.40); bed(c + 0.9, M["wait"] - 0.05, wind, 0.085, 0.8, 0.06); put(c + 0.42, paper(1.5, 14, 500, 5200), 0.17); [put(c + 0.45 + 0.10 * i, puff(0.3, 130), 0.09, rng.uniform(-0.6, 0.6)) for i in range(14)]
@@ -340,7 +340,7 @@ def effects():
     [(put(x, knock(1900 - 90 * i, 0.03), 0.26), put(x, stone(0.12, 220), 0.16)) for i, x in enumerate(WIPED)]; whoosh(M["wipe"] + 0.48, 0.26, 900, 4200, 0.7, 0.10); whoosh(M["fall"] - 0.40, 0.44, 90, 900, 0.9, 0.36)
     f = M["fall"]; bed(f, f + 0.28, crickets, 0.050, 0.02, 0.02); [(whoosh(x - 0.24, 0.26, 200, 1700, 0.9, 0.13 + 0.03 * i, (0.2, -0.2)), put(x, puff(g, h), 0.42, p)) for i, (x, g, h, p) in enumerate(zip(FALLS, (0.8, 0.6, 1.0, 1.7, 1.2, 0.4, 2.0), (120, 170, 110, 72, 92, 240, 58), (-0.5, 0.5, 0.3, 0, -0.2, -0.3, 0)))]; put(FALLS[-1] + 0.12, coil(0.9, 250, 0.4, 0.05), 0.05)
     # 14 London by night; the lamp comes on; a hundred streets curl up and go
-    a, z = M["atlas"], M["fold"]; whoosh(a - 0.1, 1.3, 110, 1500, 0.35, 0.24); bed(a + 0.1, z - 0.1, hum, 0.060, 0.3, 0.1); put(a + 1.02, knock(1450, 0.05), 0.18, -0.3); whoosh(a + 1.1, 2.0, 130, 1300, 0.55, 0.17, (0.4, -0.3)); [(put(float(t), curl(), rng.uniform(0.05, 0.13), rng.uniform(-0.85, 0.85)), put(float(t) - 0.35 - 0.4 * rng.random(), knock(rng.uniform(1700, 3000), 0.02), 0.035, rng.uniform(-0.8, 0.8))) for t in _strips()]
+    a, z = M["atlas"], M["fold"]; whoosh(a - 0.1, 1.3, 110, 1500, 0.35, 0.24); bed(a + 0.1, z - 0.1, hum, 0.060, 0.3, 0.1); put(a + 1.02, knock(1450, 0.05), 0.18, -0.3); whoosh(a + 1.1, 2.0, 130, 1300, 0.55, 0.17, (0.4, -0.3)); [(put(float(t), curl(), rng.uniform(0.035, 0.095), rng.uniform(-0.85, 0.85)), put(float(t) - 0.35 - 0.4 * rng.random(), knock(rng.uniform(1700, 3000), 0.02), 0.035, rng.uniform(-0.8, 0.8))) for t in _strips()]
     # 15 the map is folded
     whoosh(z - 0.12, 0.34, 300, 4200, 0.5, 0.26, (0.2, -0.2)); bed(z + 0.1, M["ring"], room, 0.009, 0.2, 0.1); put(z + 0.05, paper(1.05, 13, 700, 6800) * env(int(1.05 * SR), 0.1, 0.25)[:, None], 0.17, 0.4); put(z + 1.12, puff(0.9, 110), 0.22, -0.2); put(z + 1.0, paper(1.0, 13, 700, 6800) * env(int(1.0 * SR), 0.1, 0.2)[:, None], 0.16, 0.1); put(z + 2.03, puff(1.1, 100), 0.28); put(z + 2.10, noise(0.3, 900, 5000) * env(int(0.3 * SR), 0.06, 0.15)[:, None], 0.05)
     # 16 torn; the pieces whirl; they find their places; crickets again
@@ -357,9 +357,9 @@ def make_room(voice, bed, clear=11.0):
     comes back over more than a second, so that nobody hears it move. Only the part of the sound where words live is touched."""
     if not np.abs(voice).max(): return bed
     low = sosfiltfilt(butter(2, 220, "low", fs=SR, output="sos"), bed, axis=0); high = sosfiltfilt(butter(2, 5600, "high", fs=SR, output="sos"), bed, axis=0); mid = bed - low - high
-    speech = follow(sosfiltfilt(butter(2, [350, 4500], "band", fs=SR, output="sos"), voice), 0.5); speech = maximum_filter1d(speech, int(1.1 * SR)); talk = np.clip((speech - 0.010) / 0.035, 0, 1)
+    words = sosfiltfilt(butter(2, [350, 4500], "band", fs=SR, output="sos"), voice); word = maximum_filter1d(follow(words, 0.10), int(0.24 * SR)); speech = follow(words, 0.5); speech = maximum_filter1d(speech, int(1.1 * SR)); talk = np.clip((speech - 0.010) / 0.035, 0, 1)
     need = np.clip(speech / (follow(mid.mean(1), 0.45) * 10 ** (clear / 20)), 0.22, 1); gain = 1 - talk * (1 - need); gain = minimum_filter1d(gain, int(0.30 * SR)); gain = np.exp(sosfiltfilt(butter(1, 0.75, "low", fs=SR, output="sos"), np.log(np.r_[gain[::-1][: 4 * SR][::-1], gain, gain[: 4 * SR]])))[4 * SR : -4 * SR].clip(0.2, 1)
-    quick = np.clip(speech / (follow(mid.mean(1), 0.08) * 10 ** ((clear - 4) / 20)), 0.35, 1); quick = sosfiltfilt(butter(1, 6, "low", fs=SR, output="sos"), 1 - talk * (1 - np.minimum(1, quick / gain))).clip(0.35, 1)          # a single loud blow may not cover a word
+    quick = np.clip(word / (follow(mid.mean(1), 0.06) * 10 ** ((clear - 2) / 20)) / gain, 0.22, 1); quick = sosfiltfilt(butter(1, 7, "low", fs=SR, output="sos"), 1 - np.clip((word - 0.010) / 0.03, 0, 1) * (1 - quick)).clip(0.22, 1)          # no single blow may cover a word
     return low * (1 - 0.18 * talk)[:, None] + mid * (gain * quick)[:, None] + high * np.sqrt(gain)[:, None]
 
 
