@@ -22,24 +22,25 @@ HEARD = json.loads((TAKES / "words.json").read_text())
 TONE = "highpass=f=50,lowshelf=g=6:f=170:w=0.7,equalizer=f=3200:t=q:w=1:g=1.5"
 # "|" = new caption card, "*" = gold, "~" = written on the picture or in a title already: no caption
 CARDS = {
-    "A1": "~This ~helmet ~destroyed ~a ~city. | And it will *change | how you read | ~one ~verse ~in ~the ~Bible.",
-    "A2": "The city was | ~Sardis. | The home of *Croesus, | ~the ~richest ~king ~of ~his ~time.",
-    "B1": "~Gold ~ran ~in ~its ~river. | And Croesus gave the world its | ~first ~pure ~gold ~coins.",
-    "C1": "But he wanted *more. | He asked an *oracle: | ~should ~I ~attack ~Persia?",
-    "C2": "The answer: *attack, | ~and ~a ~great ~empire ~will ~fall.",
-    "D1": "He *attacked. | ~A ~great ~empire ~fell. | ~His ~own.",
-    "E1": "~Now ~the ~Persians | stood at his *gates. | ~But ~one ~side ~of ~Sardis ~was ~a ~cliff. | Nobody could *climb it, | ~so ~nobody ~guarded ~it.",
-    "F1": "Then a soldier | ~dropped ~his ~helmet. | He climbed *down, | picked it *up, | and climbed *back. | ~Someone ~was ~watching.",
-    "G1": "The next day, | the Persians took the *same *path. | ~And ~Sardis ~fell, | at the one place | ~nobody ~was ~watching.",
-    "H1": "~Three ~hundred ~years ~later, | it happened *again. | ~Same ~city. | ~Same ~mistake.",
-    "I1": "Then *Jesus sent | a *letter to Sardis. | It is in | ~the ~last ~book ~of ~the ~Bible.",
-    "I2": "~Wake ~up. | If you do not | *wake *up, | I will come | ~like ~a ~thief.",
-    "I3": "Now imagine | *reading that, | ~in ~Sardis.",
-    "J1": "~In ~nineteen ~eighty-seven, | archaeologists dug through | the *burned *ruins. | ~They ~found ~a ~helmet. | Nobody knows | *whose it was.",
-    "K1": "If this was *informative, | ~then ~subscribe.",
-    "K2": "~And ~keep ~your ~eyes ~open. | *Remember: | ~this ~helmet ~destroyed ~a ~city.",
+    "A1": "~This ~storm ~is ~real. | ~A ~satellite ~photographed ~it ~in ~twenty ~eighteen.",
+    "A2": "Two thousand | *years *ago, | a ship was | ~lost ~right ~here. | ~For ~fourteen ~nights.",
+    "A3": "The *Bible | tells the story. | And a *sailor | ~checked ~the ~maths.",
+    "B1": "~Two ~hundred ~and ~seventy-six ~people ~were ~on ~board. | One was | a *prisoner: | ~Paul.",
+    "C1": "The Bible gives | the *wind a name: | ~Euraquilo. | That word | was found | ~nowhere ~else. | Some called it | ~a ~mistake.",
+    "C2": "Then it turned up | in *Tunisia, | ~carved ~in ~stone, | on a *Roman | *compass.",
+    "D1": "~No ~sun, ~no ~stars. | They threw | the *cargo | *overboard. | Then they | ~gave ~up ~hope.",
+    "E1": "~In ~eighteen ~forty-eight, | a *sailor did | the maths. | ~How ~long | does a ship drift | from *Crete | to *Malta?",
+    "E2": "His *answer: | ~thirteen ~days, ~one ~hour, ~and ~twenty-one ~minutes.",
+    "E3": "And the Bible says: | on the | ~fourteenth ~night, | they felt *land.",
+    "F1": "They measured | the *depth. | ~Twenty ~fathoms. | Then | ~fifteen. | Both are | ~still ~there, | off the coast | of *Malta.",
+    "G1": "They dropped | ~four ~anchors, | and *prayed | for *daylight.",
+    "G2": "At dawn, | the ship | *broke *apart. | And | ~how ~many ~survived? | ~All ~two ~hundred ~and ~seventy-six.",
+    "H1": "Their *host | was called the | ~First ~Man ~of ~the ~island. | A strange *title. | But on *Malta, | it was | ~found ~in ~stone.",
+    "I1": "~The ~wind, ~the ~time, ~the ~depth, ~the ~title. | All of it | can be *checked.",
+    "I2": "And the man | who *wrote it down | does not say | ~they. | He *says | ~we.",
+    "J1": "If this was | *informative, | ~then ~subscribe.",
 }
-SOFT = {"K1": 5}                                               # these first words are spoken softly: they stay quieter than the rest
+SOFT = {"J1": 6}                                               # these first words are spoken softly: they stay quieter than the rest
 
 
 def load(name):
@@ -58,7 +59,7 @@ def main():
         if take not in ready:                                                        # one level for the whole passage, a slow and shallow hand on it
             x = load(take); env = np.sqrt(sosfilt(butter(1, 4, "low", fs=SR, output="sos"), x**2).clip(1e-9)); x = x * np.minimum(1, (np.maximum(env, 0.02) / 0.07) ** (1 / 2.2 - 1)); ready[take] = x * 0.16 / np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))
             if take in SOFT:
-                edge = int((HEARD[take][SOFT[take]][2] + 0.15) * SR); low = ready[take][:edge]; dark = sosfiltfilt(butter(1, 2600, "low", fs=SR, output="sos"), low); ready[take][:edge] = (0.45 * low + 0.55 * dark) * 0.80
+                edge = int((HEARD[take][SOFT[take] - 1][2] + 0.15) * SR); low = ready[take][:edge]; dark = sosfiltfilt(butter(1, 2600, "low", fs=SR, output="sos"), low); ready[take][:edge] = (0.45 * low + 0.55 * dark) * 0.80
         x = ready[take]; seg = x[int(a * SR) : int(b * SR) if b else None].copy(); r, f = int((0.012 if a else 0.004) * SR), int((0.05 if b else 0.02) * SR); seg[:r] *= np.linspace(0, 1, r); seg[-f:] *= np.linspace(1, 0, f); k = int(at * SR); m = min(len(seg), n - k); out[k : k + m] += seg[:m]
         words = [w for w in HEARD[take] if w[1] >= a - 0.12 and (not b or w[1] < b)]; first = HEARD[take].index(words[0]); i = 0
         for part in CARDS[take].split("|"):
