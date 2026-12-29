@@ -152,7 +152,7 @@ inline const vector<Part>& parts() { static const vector<Part> P = {
   {"table", at("wait")},                                                                                             /* the wind stops */
   {"town", at("race"), FADE, .07f, .13f},                                                                            /* along the printed road */
   {"deed", at("deed"), TEAR, .02f, .42f},                                                                            /* the usual story tears */
-  {"flip", at("flip"), IRIS, .06f, .40f, .5f, .492f, {1, 1, 1}, .155f},                                                                  /* the coin is the dot on the map */
+  {"flip", at("flip"), IRIS, .06f, .40f, .5f, .5517f, {1, 1, 1}, .171f},                                                                  /* the coin is the dot on the map */
   {"table", at("fall"), VEIL, .10f, .14f, 0, 0, {0, 0, 0}}, {"atlas", at("atlas"), VEIL, .14f, .20f, 0, 0, {0, 0, 0}},
   {"fold", at("fold"), WHIP, .12f, .18f, .2f, 1}, {"table", at("ring"), HOLE, .02f, .46f, .5f, .5f}, {"town", at("end") - .10f, FADE, .07f, .06f} }; return P; }
 inline Cut plan(float t) { const auto& P = parts(); size_t i = P.size() - 1; while (i && t < P[i].from) i--; Cut c; c.scene = P[i].set; auto late = [&](size_t k) { return k + 1 == P.size() ? -at("end") : 0.f; }; c.first = late(i);
