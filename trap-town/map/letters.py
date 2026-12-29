@@ -38,13 +38,13 @@ covers()
 im = Image.new("L", (1024, 1024), 0); d = ImageDraw.Draw(im); d.ellipse([20, 20, 1004, 1004], outline=255, width=26); spaced(d, 512, 470, "GAS", font("JosefinSans.ttf", 400, 700), 30); spaced(d, 512, 730, "FREE MAPS", font("JosefinSans.ttf", 118, 700), 12); im.save(O / "gas.png")
 
 # the two names, line under line: their first letters stand in one column
-im = Image.new("L", (3072, 3072), 0); d = ImageDraw.Draw(im); C = 512
+Z = 2; im = Image.new("L", (3072 * Z, 3072 * Z), 0); d = ImageDraw.Draw(im)          # fine enough for 4K from a hand's breadth away
 for r, s in enumerate(("OTTO", "G.", "LINDBERG", "ERNEST", "ALPERS")):
-    y = 256 + r * 560 + 60; f = font("JosefinSans.ttf", 330, 700); d.text((256 + 60, y + 16), s[0], font=f, fill=255, anchor="mm"); x = 256 + 60 + 215
-    for c in s[1:]: d.text((x, y + 16), c, font=f, fill=255, anchor="lm"); x += d.textlength(c, f) + 26
+    y = 256 + r * 560 + 60; f = font("JosefinSans.ttf", 330 * Z, 700); d.text(((256 + 60) * Z, (y + 16) * Z), s[0], font=f, fill=255, anchor="mm"); x = (256 + 60 + 215) * Z
+    for c in s[1:]: d.text((x, (y + 16) * Z), c, font=f, fill=255, anchor="lm"); x += d.textlength(c, f) + 26 * Z
 im.save(O / "names.png")
-im = Image.new("L", (512 * 5, 512), 0); d = ImageDraw.Draw(im)
-for i, c in enumerate("OGLEA"): d.text((i * 512 + 256, 256 + 20), c, font=font("JosefinSans.ttf", 400, 700), fill=255, anchor="mm")
+im = Image.new("L", (512 * 5 * Z, 512 * Z), 0); d = ImageDraw.Draw(im)
+for i, c in enumerate("OGLEA"): d.text(((i * 512 + 256) * Z, (256 + 20) * Z), c, font=font("JosefinSans.ttf", 400 * Z, 700), fill=255, anchor="mm")
 im.save(O / "blocks.png")
 
 # the paper of the sale: no names, only what is told
