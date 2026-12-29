@@ -27,7 +27,7 @@ enum Mat : uint8_t { M_DUST, M_EARTH, M_MOON, M_WATER, M_WALL, M_FOAM, M_SAND, M
   M_SILK, M_CORD, M_GOLDCORD, M_WEAVE, M_PICTURE, M_STEEL, M_PETAL, M_STEM, M_PAPER, M_ALAB, M_OIL, M_SILVER, M_SAIL, M_PLANK, M_SNOW, M_DUNE, M_GLASS, M_CAMEL, M_VELVET, M_HAND, M_GLAZE, M_BRICK, M_MORTAR, M_ASPHALT, M_CLAYB, M_CARVED, M_ROBE, M_BRONZE, M_TILE, M_MUD, M_PALM, M_WINE, M_DARKSTONE, M_FACE, M_EYE, M_STRAND, M_TOOTH };
 
 /** One picture's worth of everything that is not in the world itself. */
-struct Shot { int bounces = 0; float more = 1; Cam cam, was; Haze haze; Grade g; vector<Spark> sparks; bool jump = false; std::function<void(Film&, const Cam&)> after; };
+struct Shot { int bounces = 0; float more = 1; Cam cam, was; Haze haze; Grade g; vector<Spark> sparks; bool jump = false; std::function<void(Film&, const Cam&)> after; std::function<V3(V3, V3, float)> mist; };
 struct Set {
   World w; std::unordered_map<string, std::unique_ptr<Model>> kept; string cache; float detail = 1; static inline string maps = "assets/map"; static inline float fine = 1; static inline bool blind = false;         // blind: only the camera is asked for       // fine: under 1 in 4K, where people close to the lens get smaller triangles
   static string close(const string& name) { return fine < 1 ? name + "-close" : name; }

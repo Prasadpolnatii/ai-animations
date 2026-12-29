@@ -1,0 +1,14 @@
+// A stone from Malta: "first of the Maltese". Water runs over it, as it did when the stone was the basin of a fountain. x along the line, y up, metres.
+#pragma once
+#include "matter.h"
+
+struct Marble : Set {
+  static constexpr float W_ = 2.8f, H_ = W_ / 7; float now = 0, wetTo = 0; V3 sun = norm(V3{-.62f, .52f, .50f}); static const Tex& art() { static Tex t = Tex::load("assets/letters/marble.png", false, 1, false); return t; }
+  static float groove(float x, float y, float size) { if (fabsf(x) > W_ * .5f || fabsf(y) > H_ * .5f) return 0; float k[1]; const Tex& T = art(); T.read(x / W_ + .5f, .5f - y / H_, T.lod(size / W_ * T.m[0].w), .5f, k); return k[0]; }
+  static float face(float x, float y) { return .0012f * fbm({x * 6, y * 6, 1}, 4) - .010f * smooth(.45f, .62f, gnoise({x * 2.6f + 4, y * 3.6f, 7})) - .003f * smooth(.4f, .7f, gnoise({x * 14, y * 14, 3})) + .014f * expf(-powf((fabsf(y) - H_ * .62f) / .020f, 2)); }
+  Mesh slab(float cx, float reach, int nx, int ny) const { return sheet(nx, ny, [&](float u, float v) { const float x = cx + (u - .5f) * 2 * reach, y = (.5f - v) * H_ * 1.7f; return V3{x, y, face(x, y) - .0062f * groove(x, y, .0006f)}; }, [](V3, V3) { return M_STONE; }); }
+  /** Where the water runs at this moment: veils that wander, and drops at their front. */
+  float film(float x, float y) const { const float lane = gnoise({x * 5.f + .35f * gnoise({x * 9, y * 3 + now * .6f, 2}), 3, now * .05f}); const float down = H_ * .85f - (now - 71.55f) * (.55f + .30f * gnoise({x * 3.1f, 1, 1})) ; return smooth(-.35f, .05f, lane + .25f) * smooth(-.02f, .05f, y - down); }
+  void build() override { w.sky = [](V3 d, bool eye) { return dome(d, {.62f, .58f, .50f}, {.14f, .24f, .42f}, .5f) * (eye ? .5f : .40f); }; w.paint = [this](const World&, const Hit& h, float size, Skin& s) { const V3 p = h.p; const float g = groove(p.x, p.y, max(size, .0005f)), a = fbm(p * 3.1f, 5), v_ = expf(-fabsf(gnoise(stuff::warp(p * 2.3f, .8f)) + .35f * gnoise(p * 7.f)) * 11); s.col = mix(hex(0xC9BEA6), hex(0xF0E9D8), .55f + .5f * a); s.col = mix(s.col, hex(0x8C8272), .40f * v_); s.col = mix(s.col, hex(0x6A5A42), .55f * smooth(.15f, .9f, g)); s.col = mix(s.col, hex(0x7C6E4E), .35f * smooth(.15f, .6f, fbm(p * 1.7f + v3(5), 4))); s.rough = .55f; const float wet = film(p.x, p.y); s.col = s.col * mix(1.f, .70f, wet); s.coat = mix(.12f, 1.f, wet); s.shine = mix(.30f, .035f, wet); const float near = 1 - smooth(.0006f, .008f, size); s.n = stuff::rough(p * 90.f, h.n, .1f, .10f * near * (1 - wet), [](V3 q) { return fbm(q, 3); }); if (wet > 0) { auto r = [&](float x, float y) { return gnoise({x * 26, y * 9 + now * 7, 1}) + .5f * gnoise({x * 60, y * 22 + now * 15, 4}); }; const float e = .002f, c = r(p.x, p.y); s.n = norm(s.n - V3{(r(p.x + e, p.y) - c) / e, (r(p.x, p.y + e) - c) / e, 0} * (.0020f * wet)); } }; }
+  void show(float t, float shutter, Shot& s) override;
+};

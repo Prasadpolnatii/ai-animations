@@ -9,7 +9,7 @@ struct Grade { float exposure = 1, contrast = 1.32f, colour = 1.12f, vignette = 
 struct Film : Tracer {
   oidn::DeviceRef dev; oidn::FilterRef filter; vector<V3> out, tmp;
   Film(World& world, int width, int height) : Tracer(world, width, height), out(hdr.size()) { dev = oidn::newDevice(oidn::DeviceType::CPU); dev.set("numThreads", cores()); dev.set("setAffinity", false); dev.commit(); filter = dev.newFilter("RT"); filter.setImage("color", hdr.data(), oidn::Format::Float3, W, H); filter.setImage("albedo", alb.data(), oidn::Format::Float3, W, H); filter.setImage("normal", nor.data(), oidn::Format::Float3, W, H); filter.setImage("output", out.data(), oidn::Format::Float3, W, H); filter.set("hdr", true); filter.set("cleanAux", false); if (width > 1500) filter.set("maxMemoryMB", 1800); filter.commit(); const char* e; if (dev.getError(e) != oidn::Error::None) die(string("denoiser: ") + e); }
-  void denoise() { filter.execute(); const char* e; if (dev.getError(e) != oidn::Error::None) die(string("denoiser: ") + e); parfor(H, [&](int y) { for (int x = 0; x < W; x++) { size_t k = (size_t)y * W + x; hdr[k] = vmax(out[k], V3{}); } }, 16); }
+  void denoise() { if (getenv("LENS_RAW")) return; filter.execute(); const char* e; if (dev.getError(e) != oidn::Error::None) die(string("denoiser: ") + e); parfor(H, [&](int y) { for (int x = 0; x < W; x++) { size_t k = (size_t)y * W + x; hdr[k] = vmax(out[k], V3{}); } }, 16); }
 
   /** What is left of the noise is evened out over time: every point is followed back to where it was one picture earlier and mixed with
    *  what we saw there, as far as that still fits what lies around it now. */
