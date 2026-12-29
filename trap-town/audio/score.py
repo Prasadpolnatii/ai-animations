@@ -17,7 +17,7 @@ def word(line, text, nth=0):
 
 def marks():
     s = lambda line, n=0: L[line][n][1]; w = lambda *a: word(*a)[1]; close = lambda line: L[line][-1][2]
-    end = round(TAKE["end"] / BAR) * BAR if TAKE["source"] == "estimate" else TAKE["end"]
+    end = round(TAKE["end"] / BAR) * BAR if "estimate" in TAKE["source"] else TAKE["end"]
     return dict(town=0, reveal=w("thief", "thief") + .05, gas=s("gas") - .05, billions=s("billions") - .05, light=s("prove") - .05, sheets=s("honest") - .05, names=s("names") - .08, o=s("ogl"), g=s("ogl", 1), l=s("ogl", 2), e=s("ea", 1), a=s("ea", 2),
                 lock=s("agloe") + .10, cross=s("set") - .12, low=s("houses") + .10, wait=s("waited") - .16, glass=s("oneday") - .12, snap=s("caught") + .04, slide=s("nothing") - .05, race=s("look") - .10, real=s("stood") + .30, named=s("agloe2"),
                 porch=s("usual") - .12, sign=w("become", "become") - .1, deed=s("family") - .10, coin=s("dollar") - .06, shadow=w("buyer", "was") - .1, down=w("buyer", "building") + .35, dawn=s("never") - .10, flip=s("stayed") - .08,

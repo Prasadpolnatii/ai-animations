@@ -4,7 +4,9 @@
 
 Every take holds the whole text of audio/narration.py and, at its end, once more "this town does not exist": that one stands at the start of the film, so that
 the end runs into the beginning in one breath. With several takes every line comes from the take in which it is understood best and flows best.
-Needs faster-whisper (small.en) for the times of the words.
+Needs faster-whisper (small.en) for the times of the words, unless NAME.mp3.eleven.json holds the ones ElevenLabs gave: [[word, from, to, 1], ...].
+
+    python3 audio/voice.py --upto set audio/takes/magellan-part-1.mp3      a take that ends before the line "set": from there on the estimated times stay
 """
 import difflib, json, pathlib, re, subprocess, sys
 import numpy as np, soundfile as sf
@@ -20,6 +22,8 @@ def read(name):
 
 
 def heard(name):
+    f = pathlib.Path(str(name) + ".eleven.json")
+    if f.exists(): return json.loads(f.read_text())
     f = pathlib.Path(str(name) + ".heard.json")
     if not f.exists():
         from faster_whisper import WhisperModel
@@ -63,7 +67,20 @@ def edges(db, a, b, low=-34):
     return i / 200, j / 200
 
 
+def part(key, name):
+    """Only the lines before `key` have been recorded: they are laid so that this line begins where it did."""
+    f = HERE / "takes" / "words.json"; old = json.loads(f.read_text()); names = [k for k, _, _ in LINES]; text = [(k, t.split(), r) for k, t, r in LINES[: names.index(key)]]; x = read(name); T, bad = match([w for _, W, _ in text for w in W], heard(name)); db = quiet(x); L, i = {}, 0
+    for k, W, _ in text:
+        t = [list(q) for q in T[i : i + len(W)]]; i += len(W); a, b = edges(db, t[0][0], t[-1][1]); t[0][0], t[-1][1] = a, b; L[k] = t
+    lines = [L[k] for k, _, _ in text]; gaps = [q[0][0] - p[-1][1] for p, q in zip(lines, lines[1:])]; room = old["lines"][key][0][1] - .26 - FIRST - sum(q[-1][1] - q[0][0] for q in lines); ease = room / sum(gaps); print(f"misfit {bad:.3f}; his rests {[round(g, 2) for g in gaps]} x {ease:.2f}"); assert .6 < ease < 1.5
+    out, t, n = np.zeros(round(old["end"] * SR)), FIRST, int(PAD * SR); fade = .5 - .5 * np.cos(np.linspace(0, np.pi, n))
+    for j, (k, W, _) in enumerate(text):
+        q = L[k]; a, b = q[0][0], q[-1][1]; y = x[max(0, int((a - PAD) * SR)) : int((b + PAD) * SR)].copy(); y[:n] *= fade; y[-n:] *= fade[::-1]; at = int((t - PAD) * SR); out[at : at + len(y)] += y; old["lines"][k] = [[w, round(t + p - a, 3), round(t + r - a, 3)] for w, (p, r) in zip(W, q)]; t += b - a + (gaps[j] * ease if j < len(gaps) else 0)
+    level = np.sqrt(np.mean(out[np.abs(out) > 1e-4] ** 2)); out *= 10 ** (-21.5 / 20) / level; g = HERE.parent / "public" / "audio"; g.mkdir(exist_ok=True); sf.write(g / "voice.wav", out.astype(np.float32), SR, subtype="FLOAT"); old["source"] = f"{pathlib.Path(name).name} up to {key}, then an estimate"; f.write_text(json.dumps(old, ensure_ascii=False) + "\n"); print("  ".join(f"{k} {old['lines'][k][0][1]:.2f}" for k, _, _ in text), "ends", round(t, 2), "peak", round(float(np.abs(out).max()), 2))
+
+
 def main():
+    if sys.argv[1] == "--upto": return part(sys.argv[2], sys.argv[3])
     text = [(k, t.split(), r) for k, t, r in LINES]; want = [w for _, W, _ in text for w in W] + "This town does not exist.".split(); takes = []
     for f in sys.argv[1:]:
         x = read(f); T, bad = match(want, heard(f)); db = quiet(x); L, i = {}, 0
