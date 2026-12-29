@@ -1,7 +1,7 @@
 // Two screens that show the globe of the film itself: a telephone in a hand, at night, and a laptop on a desk, at sunrise. Metres.
 #pragma once
 #include "hand.h"
-#include "boat.h"
+#include "valley.h"
 
 struct Desk : Set {
   enum { PHONE, LAPTOP }; int mode = PHONE; float now = 0; static inline Tex screen; static inline float bright = 1; Hold grip; Bends tap; bool held = false; float pressed = 0, votes = 0; V3 sun{};
@@ -26,7 +26,7 @@ struct Desk : Set {
 
   void paint(const Hit& h, float size, Skin& s) const { const V3 o = h.po; switch (h.mat) {
       case M_HAND: { const float k = len(h.th->b.X); handSkin(h, size / k, V3{.92f, .80f, .70f}, s); s.n = norm(mix(h.n, s.n, .38f)); s.coat *= .4f; s.shine = max(s.shine, .46f); return; }
-      case M_PAPER: boat::paint(h, size / max(.02f, len(h.th->b.X)), s, -1); return;
+      case M_PAPER: s.col = v3(.8f); return;
       case M_PICTURE: { const float W_ = mode == PHONE ? PW - .0022f : LW, H_ = mode == PHONE ? PH - .0022f : LH; float u = o.x / W_ * .5f + .5f, v = .5f - o.y / H_ * .5f; s.col = v3(.01f); s.coat = 1; s.shine = .03f; s.rough = .3f; if (mode == LAPTOP) { const float a = (LW / LH) / ((float)screen.m[0].w / screen.m[0].h); v = .5f + (v - .5f); u = .5f + (u - .5f) * a; } if (!screen.m.empty() && u > 0 && u < 1 && v > 0 && v < 1) { float c[3]; screen.read(u, v, 0, .5f, c); s.glow = V3{c[0], c[1], c[2]} * (1.15f * bright); }
         if (mode == PHONE) { // the bar with the arrow, below the picture: 1 when it is pressed
           const float x = o.x / PW, y = o.y / PH; const float bar = smooth(-.735f, -.745f, y); s.glow = mix(s.glow, V3{.020f, .022f, .028f}, bar); const float ax = (x - .34f) / .27f, ay = (y + .872f) / .27f * (PH / PW); const float tri = max(fabsf(ax) * .80f + (ay - .10f) * .62f - .34f, -(ay - .10f) - .16f), stem = max(fabsf(ax) - .17f, fabsf(ay + .30f) - .26f); const float a_ = smooth(.03f, -.03f, min(tri, stem)); const V3 col = mix(V3{.45f, .47f, .52f}, V3{1.0f, .28f, .02f} * 1.6f, pressed); s.glow = mix(s.glow, col, bar * a_); const float hole = hypotf(o.x, o.y - PH * .925f); s.glow = s.glow * smooth(.0030f, .0033f, hole); } return; }

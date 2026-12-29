@@ -14,11 +14,12 @@
   "real": 44.6,
   "porch": 50.2,
   "deed": 57.3,
-  "flip": 70.9,
-  "phone": 73.6,
-  "atlas": 77.6,
-  "fold": 82.3,
-  "ring": 85.4,
+  "flip": 69.6,
+  "phone": 73.1,
+  "fall": 75.75,
+  "atlas": 77.0,
+  "fold": 81.4,
+  "ring": 84.4,
   "end": 90.0
  },
  "stage": {
@@ -34,11 +35,12 @@
   "real": 44.6,
   "porch": 50.2,
   "deed": 57.3,
-  "flip": 70.9,
-  "phone": 73.6,
-  "atlas": 77.6,
-  "fold": 82.3,
-  "ring": 85.4,
+  "flip": 69.6,
+  "phone": 73.1,
+  "fall": 75.75,
+  "atlas": 77.0,
+  "fold": 81.4,
+  "ring": 84.4,
   "end": 90.0
  }
 }
