@@ -93,6 +93,7 @@ def music():
         if s + x + 2 < e - 0.3: P["vibes"].note(n, swing(s + x + 2), B * 0.7, 64)
         if s + x + 4 < e - 0.2: P["pizz"].note(n, swing(s + x + 4), 0.2, 58)
     for k, x in enumerate(range(s, e, 4)): bass(x, C[k % 2], min(4, e - x), 80); brushes(x, min(4, e - x), 56)
+    for i, n in enumerate("A4 C5 D5 E5 G5 A5 C6 D6 E6".split()): P["vibes"].note(n, M["sheets"] + 0.40 + 0.185 * i, 0.9, 62 + 4 * i); P["harp"].note(n, M["sheets"] + 0.40 + 0.185 * i, 0.9, 54 + 4 * i)          # a tower of maps: a note for every floor
     # 4 two names: walking bass; then every letter is its note, and when they jump into place, so do the notes
     s, o = b("names"), b("o")
     for k, x in enumerate(range(s, o - 1, 4)): c = ("Am", "Dm")[k % 2]; n = min(4, o - 1 - x); bass(x, c, n, 88); brushes(x, n, 60); comp("jazz", x, c, (0.5, 2.5) if n > 2 else (0.5,), 50)
@@ -301,11 +302,12 @@ def effects():
     whoosh(z - 0.60, 0.70, 500, 5600, 0.86, 0.36, (-0.5, 0.0)); put(z - 0.50, paper(0.55, 34), 0.22, -0.2); put(z + 0.02, puff(0.8, 120), 0.30)
     # 3 sheets slide over the light table; at the end they clap together
     bed(z + 0.1, M["names"], room, 0.010, 0.2, 0.05); put(z + 0.22, paper(1.7, 12) * np.linspace(1, 0.1, int(1.7 * SR))[:, None], 0.11, 0.4); whoosh(z + 0.2, 1.7, 700, 2600, 0.35, 0.09, (0.8, 0))
-    for k in range(9): t = M["sheets"] - 0.10 + 0.215 * k; whoosh(t, 0.62, 500, 3600, 0.45, 0.17, (0.9 * (-1) ** k, 0)); put(t + 0.50, puff(0.35 + 0.03 * k, 150 - 6 * k), 0.17, 0.2 * (-1) ** k)
-    t = M["names"]; whoosh(t - 0.22, 0.24, 400, 5200, 0.9, 0.22); put(t, stone(0.9, 210), 0.36); put(t, burst(0.35, 500, 7000, 14), 0.26); put(t, ring(1650, 0.5), 0.05)
+    for k in range(9): t = M["sheets"] - 0.10 + 0.185 * k; whoosh(t, 0.62, 500, 3600, 0.45, 0.17, (0.9 * (-1) ** k, 0)); put(t + 0.50, puff(0.35 + 0.03 * k, 150 - 6 * k), 0.17, 0.2 * (-1) ** k)
+    t = M["names"] - 0.12; whoosh(t - 0.32, 0.34, 300, 5200, 0.92, 0.34); [put(t - 0.09 + 0.010 * i, puff(0.4, 160 - 6 * i), 0.10) for i in range(9)]; put(t, stone(0.9, 210), 0.40); put(t, burst(0.35, 500, 7000, 14), 0.26); put(t, ring(1650, 0.5), 0.05)
     # 4 names; five blocks jump up, whirl, lock; the row is the stamp
     bed(t + 0.2, M["cross"] - 0.1, room, 0.010, 0.2, 0.05); [put(x, noise(0.2, 1500, 6500) * env(int(0.2 * SR), 0.03, 0.12)[:, None], 0.035, p) for x, p in ((t + 0.7, -0.3), (t + 1.2, 0.2))]; whoosh(t + 1.75, 1.0, 200, 1800, 0.5, 0.16)
     for k, f in zip("ogle" + "a", (1180, 1040, 1100, 1260, 1000)): put(M[k] - 0.01, knock(f, 0.10, 1.2), 0.30, -0.2); put(M[k], stone(0.5, 180), 0.22, -0.2); put(M[k] + 0.16, knock(f * 0.8, 0.06), 0.09, -0.2)
+    [put(M["o"] - 0.95 + 0.13 * i + 0.16, knock(760 + 60 * i, 0.05), 0.11, -0.2) for i in range(5)]
     whoosh(M["lock"] - 0.62, 0.62, 300, 3000, 0.6, 0.24, (-0.5, 0.3)); [put(M["lock"] - 0.05 + 0.022 * i, knock(900 + 120 * i, 0.10, 1.1), 0.30, -0.3 + 0.15 * i) for i in range(5)]; put(M["lock"] + 0.02, stone(0.8, 150), 0.30)
     c = M["cross"]; whoosh(c - 0.46, 0.50, 180, 2600, 0.92, 0.40); put(c + 0.03, stone(1.8, 92), 0.62); put(c + 0.03, puff(1.6, 80), 0.44); put(c + 0.16, noise(0.35, 900, 4200) * env(int(0.35 * SR), 0.05, 0.25)[:, None], 0.05)
     # 5 up from the wet ink; the hills rise in layers; trees unfold; a ball of paper rolls through
