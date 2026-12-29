@@ -81,4 +81,4 @@ The next day the city of the richest king on earth fell. Three hundred years lat
 
 ### Cover picture
 
-0:04 (the helmet in the grass under the cliff), or 1:22 (the eye with the helmet in it).
+The finished cover (the eye with the helmet in it, title above) is in the Drive folder; as a picture from the film: 1:22, or 0:04 (the helmet in the grass under the cliff).
