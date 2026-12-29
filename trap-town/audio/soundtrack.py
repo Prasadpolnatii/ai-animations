@@ -7,6 +7,7 @@ C G A, E A. One instrument copies what another has just played (that is what the
 when the town is real, it sounds whole and warm for the first time; when the name is deleted, the notes go one after the other. The end leads into the beginning.
 """
 import pathlib
+import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
@@ -21,7 +22,7 @@ from scipy.signal import butter, fftconvolve, sosfiltfilt
 GM.update(piano=0, rhodes=4, celesta=8, glock=9, vibes=11, marimba=12, nylon=24, jazz=26, clean=27, upright=32, cello=42, tremolo=44, pizz=45, harp=46, strings=48, slow=49, mute=59, horn=60, bassoon=70, clarinet=71, flute=73, square=80, warm=89)
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 M, S, DUR, BEAT, SAID = SCORE["marks"], SCORE["stage"], SCORE["duration"], SCORE["beat"], SCORE["said"]
-TAIL, N, MIX_LEVEL = 6, round(DUR * SR), 0.80
+TAIL, N = 6, round(DUR * SR)
 ease = lambda x: x * x * (3 - 2 * x)
 TUNE = ("A4", "G4", "A4", "C5", "E5")
 
@@ -361,6 +362,17 @@ def make_room(voice, bed, clear=11.0):
     return low * (1 - 0.18 * talk)[:, None] + mid * (gain * quick)[:, None] + high * np.sqrt(gain)[:, None]
 
 
+def limit(x, top):
+    """Holds back only the short peaks, a few thousandths of a second ahead."""
+    n = int(0.006 * SR); g = np.minimum(1, top / maximum_filter1d(np.abs(x).max(1), 2 * n + 1).clip(1e-9)); w = np.hanning(2 * n + 1); g = fftconvolve(minimum_filter1d(g, n), w / w.sum(), "same"); slow = np.exp(-1 / (0.09 * SR)); y = np.empty_like(g); v = 1.0
+    for i in range(0, len(g), 48): v = min(1 - (1 - v) * slow**48, g[i : i + 48].min()); y[i : i + 48] = v
+    return x * np.minimum(g, uniform_filter1d(y, 480))[:, None]
+
+
+def loudness(x):
+    p = ROOT / "out" / "measure.wav"; p.parent.mkdir(exist_ok=True); sf.write(p, x, SR, subtype="FLOAT"); t = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(p), "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr; p.unlink(); return float(t.split("I:")[-1].split("LUFS")[0])
+
+
 def main():
     f = ROOT / "public" / "audio" / "voice.wav"; voice = sf.read(f)[0][:N] if f.exists() else np.zeros(N); voice = np.pad(voice, (0, N - len(voice)))
     with ProcessPoolExecutor(2) as pool: a, b = pool.submit(effects), pool.submit(music); fx, score = a.result(), b.result()
@@ -368,7 +380,9 @@ def main():
     # quiet scenes come nearer, loud ones step back a little: a slow hand on the fader, never a jump
     around = lambda x, d: np.sqrt(sosfiltfilt(butter(1, 1 / d, "low", fs=SR, output="sos"), np.concatenate([x[-8 * SR :], x, x[: 8 * SR]]).mean(1) ** 2)[8 * SR : -8 * SR].clip(1e-10)); level = around(score, 2.4); score = score * ((0.080 / level) ** 0.50).clip(0.4, 3.0)[:, None] * 1.45; level = around(fx, 3.0); fx = fx * ((0.055 / level) ** 0.30).clip(0.6, 2.0)[:, None] * 1.10
     both = make_room(voice, score + fx); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
-    mix = np.tanh(sum(parts.values()) * 0.92) * MIX_LEVEL; assert np.abs(mix).max() < 0.96, np.abs(mix).max(); (ROOT / "public" / "audio").mkdir(exist_ok=True); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
+    raw, gain = np.tanh(sum(parts.values()) * 0.92), 1.0
+    for _ in range(4): mix = limit(raw * gain, 0.745); gain *= 10 ** ((-15.1 - loudness(mix)) / 20)          # as loud as the other films, the peaks held
+    assert np.abs(mix).max() < 0.78, np.abs(mix).max(); (ROOT / "public" / "audio").mkdir(exist_ok=True); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:
         (ROOT / "out").mkdir(exist_ok=True); sf.write(ROOT / "out" / "music.wav", score, SR, subtype="FLOAT"); sf.write(ROOT / "out" / "fx.wav", fx, SR, subtype="FLOAT")
         for k, v in parts.items(): sf.write(ROOT / "out" / f"{k}.wav", v, SR, subtype="FLOAT")
