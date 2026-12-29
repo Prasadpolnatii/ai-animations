@@ -40,6 +40,11 @@ The palace, the lion of gold, the faces (they belong to nobody) and the map on a
 
 If this was informative, then subscribe.
 
+Read it yourself
+• Herodotus 1.84: https://lexundria.com/hdt/1.84/mcly
+• Polybius 7.15-18: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/7*.html
+• The helmet from Sardis: https://sardisexpedition.org/en/artifacts/latw-211
+
 Heights: Terrain Tiles · Faces: MakeHuman (CC0) · Lion and bull: Poly Haven (CC0) · Greek text: Westcott and Hort. Voice and pictures are made with a computer.
 
 #Bible #Revelation #Shorts
