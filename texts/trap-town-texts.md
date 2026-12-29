@@ -1,5 +1,17 @@
 # The Town That Was a Trap: texts (GlobeTraced)
 
+## Before you publish: the voice
+
+The voice in this version was recorded with a **free** ElevenLabs account. ElevenLabs' rule for free accounts: the film may not earn money, and its title must contain "elevenlabs.io". Use this title for this version:
+
+```
+They Drew a Fake Town to Catch a Thief. Then It Became Real 🗺️ (voice: elevenlabs.io) #shorts
+```
+
+On Instagram and Facebook begin the caption with "Voice: elevenlabs.io". When the voice has been recorded again with a **paid** account, none of this is needed: then use the title and caption below.
+
+Rule: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
+
 ## YouTube
 
 **Title**
