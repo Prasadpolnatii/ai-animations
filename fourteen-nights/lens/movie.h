@@ -3,14 +3,14 @@
 #include "shots.h"
 
 struct Movie {
-  string cache; float detail; int bounces; std::unordered_map<string, std::unique_ptr<Set>> sets; std::unordered_map<string, int> used; std::unordered_map<string, std::unique_ptr<Film>> films; int turn = 0;
+  string cache; float detail; int bounces; std::unordered_map<string, std::unique_ptr<Set>> sets; std::unordered_map<string, int> used; std::unordered_map<string, std::unique_ptr<Film>> films; int turn = 0, keep = 40;        /* keep: after so many pictures a set that is not needed any more is put away */
   Movie(const string& c, float d, int b) : cache(c), detail(d), bounces(b) {}
   static std::unique_ptr<Set> make(const string& n) {
 #define SET(name, Kind) if (n == name) return std::make_unique<Kind>();
     SETS
 #undef SET
     die("no set called " + n); }
-  Set& set(const string& n) { auto& s = sets[n]; used[n] = turn; if (!s) { for (auto i = sets.begin(); i != sets.end();) if (i->second && turn - used[i->first] > 40) { for (auto f = films.begin(); f != films.end();) f = f->first == i->first || f->first.rfind(i->first + "-", 0) == 0 ? films.erase(f) : std::next(f); i = sets.erase(i); } /* every film made in this set goes with it */ else ++i; auto& q = sets[n]; q = make(n); q->cache = cache; q->detail = detail; q->build(); return *q; } return *s; }
+  Set& set(const string& n) { auto& s = sets[n]; used[n] = turn; if (!s) { for (auto i = sets.begin(); i != sets.end();) if (i->second && turn - used[i->first] > keep) { for (auto f = films.begin(); f != films.end();) f = f->first == i->first || f->first.rfind(i->first + "-", 0) == 0 ? films.erase(f) : std::next(f); i = sets.erase(i); } /* every film made in this set goes with it */ else ++i; auto& q = sets[n]; q = make(n); q->cache = cache; q->detail = detail; q->build(); return *q; } return *s; }
   /** One scene at one moment, not yet turned into a finished picture. */
   Film& take(const string& n, float t, float shutter, int W, int H, int spp, uint32_t frame, Grade& g, float reach = 1, const string& key = "") {
     Set& S = set(n); auto& f = films[n + key]; used[n + key] = turn; if (!f || f->W != W || f->H != H) f = std::make_unique<Film>(S.w, W, H); Film& F = *f; Shot q; q.cam.aspect = q.was.aspect = (float)W / H; S.clear(); S.show(t, shutter, q); q.cam.th *= reach; q.was.th *= reach; q.cam.aspect = q.was.aspect = (float)W / H; if (q.jump) q.was = q.cam; if (const char* e = getenv("LENS_LOOK")) { float v[7] = {0, 1, 5, 0, 1, 0, 45}; sscanf(e, "%f,%f,%f,%f,%f,%f,%f", v, v + 1, v + 2, v + 3, v + 4, v + 5, v + 6); q.cam.look({v[0], v[1], v[2]}, {v[3], v[4], v[5]}, v[6]); q.cam.lens = 0; q.was = q.cam; }       // a free camera, to look round in a set
@@ -19,7 +19,7 @@ struct Movie {
   /** The picture at second `seen` of the film. */
   void draw(float seen, int W, int H, int spp, uint32_t frame, vector<uint8_t>& rgb) {
     const bool look = getenv("SET"); const float t = look ? seen : stage(seen), open_ = look ? .4f : max(.05f, (t - stage(seen - .4f / 30)) * 30);        // the shutter stays open for .4 of a picture of the film, whatever the stage clock does
-    turn++; Set::fine = W > 1500 || getenv("LENS_CLOSE") ? .62f : 1; Cut c; if (look) c.scene = getenv("SET"); else c = plan(t); Grade g;
+    turn++; keep = W > 1500 ? 10 : 40; Set::fine = W > 1500 || getenv("LENS_CLOSE") ? .62f : 1; Cut c; if (look) c.scene = getenv("SET"); else c = plan(t); Grade g;
     if ((c.scene == "scroll" || c.next == "scroll") && t > at("informative") - .2f) { Grade gs; const int k = t > at("end") - 1.1f ? 1 : 2; const int Q = (int)(H * Scroll::WIDER) / k; Film& F = take("orbit", t - at("end"), open_, Q, Q, spp, frame, gs, Scroll::WIDER, "-seen"); const float b = smooth(at("end") - .75f, at("end") - .30f, t), e = gs.exposure / mix(1.6f, 1.12f, b); Scroll::seen.W = Scroll::seen.H = Q; Scroll::seen.p.resize(F.hdr.size()); for (size_t i = 0; i < F.hdr.size(); i++) Scroll::seen.p[i] = F.hdr[i] * e; }        // the last drop of ink already shows the first picture of the film
     Film& A = take(c.scene, t + c.first, open_, W, H, spp, frame, g); Film* L = &A; Grade gl = g;
     if (!c.next.empty()) { const vector<V3> keep = A.hdr; Grade gb; Film& B = take(c.next, t + c.shift, open_, W, H, spp, frame, gb, 1, c.next == c.scene ? "-b" : ""); const float over = g.exposure / gb.exposure, asp = (float)W / H; parfor(H, [&](int y) { for (int x = 0; x < W; x++) { const size_t i = (size_t)y * W + x; const float X = (x + .5f) / H, Y = (y + .5f) / H; float k = c.mix; V3 add{}; float shade = 1;

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Lay the words over pieces that were drawn without them ("words": false in .github/render.json), and add the sound.
 #
-#   bash scripts/lay.sh 1080 RUN1_DIR RUN2_DIR ...     # DIR/NNNNN.mp4 (NNNNN: its first picture) -> out/the-helmet-1080x1920.mp4
+#   bash scripts/lay.sh 1080 RUN1_DIR RUN2_DIR ...     # DIR/NNNNN.mp4 (NNNNN: its first picture) -> out/fourteen-nights-1080x1920.mp4
 #
 # Where two runs have drawn the same picture, the later folder wins. The words are drawn once (out/WIDTH/words,
 # transparent pictures) and kept: delete the folder when a title has changed. Pieces that are finished stay, so with
