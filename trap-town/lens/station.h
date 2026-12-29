@@ -1,0 +1,41 @@
+// A filling station at night, around 1930, and its free road maps, which take off like birds. Metres.
+#pragma once
+#include "town.h"
+
+struct Station : Set {
+  Tex covers, gas; V3 eye{}; float now = 0; static constexpr int PHASES = 16;
+  void build() override { land().load(); covers = Tex::load("assets/letters/covers.jpg", true, 3, false); gas = Tex::load("assets/letters/gas.png", false, 1, false); w.sky = [this](V3 d, bool e) { return sky(d, e); }; w.paint = [this](const World&, const Hit& h, float size, Skin& s) { paint(h, size, s); }; }
+  V3 sky(V3 d, bool) const { const float y = max(0.f, d.y); V3 c = mix(V3{.105f, .125f, .20f}, V3{.012f, .020f, .055f}, powf(y, .48f)); const float cl = fbm({d.x / (y + .25f) * .9f, 3, d.z / (y + .25f) * .9f}, 5); c = mix(c, c * .6f + V3{.035f, .037f, .05f}, smooth(.0f, .5f, cl) * smooth(.0f, .15f, y)); return c; }
+  // ---- the station ----
+  static Mesh house() { Mesh m; auto box = [&](float x0, float y0, float z0, float x1, float y1, float z1, uint8_t k, int tone = 128) { boxInto(m, Tr((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), {(x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2}, k, tone); };
+    box(-4.2f, 0, -10.2f, 4.2f, 3.5f, -6.2f, M_WALL); box(-4.35f, 3.5f, -10.35f, 4.35f, 3.95f, -6.05f, M_GLAZE); box(-4.3f, 3.15f, -6.3f, 4.3f, 3.34f, -.6f, M_WALL); box(-4.3f, 3.34f, -6.3f, 4.3f, 3.60f, -.5f, M_GLAZE); for (float x : {-3.7f, 3.7f}) { box(x - .13f, 0, -1.2f, x + .13f, 3.15f, -.94f, M_WALL); box(x - .24f, 0, -1.31f, x + .24f, .9f, -.83f, M_STONE); }
+    for (float x : {-2.75f, 2.75f}) { box(x - 1.12f, .72f, -6.2f, x + 1.12f, 2.66f, -6.13f, M_WALL); box(x - 1.02f, .82f, -6.18f, x + 1.02f, 2.56f, -6.12f, M_FLAME, 235); for (int k = 0; k <= 3; k++) box(x - 1.02f + k * .68f - .02f, .82f, -6.15f, x - 1.02f + k * .68f + .02f, 2.56f, -6.10f, M_WALL); box(x - 1.02f, 1.94f, -6.15f, x + 1.02f, 1.98f, -6.10f, M_WALL); }
+    box(-.62f, 0, -6.2f, .62f, 2.62f, -6.12f, M_WALL); box(-.50f, .06f, -6.18f, .50f, 2.50f, -6.08f, M_DOOR); box(-.36f, 1.05f, -6.15f, .36f, 2.32f, -6.06f, M_FLAME, 225); box(-4.2f, 0, -6.2f, 4.2f, .34f, -6.08f, M_STONE); return m; }
+  static Mesh island() { return shape([](V3 p) { const float q = hypotf(max(0.f, fabsf(p.z) - 1.5f), p.x); return max(q - .55f, p.y - .17f); }, Box{{-.7f, -.1f, -2.2f}, {.7f, .25f, 2.2f}}, .03f, [](V3) { return M_PLASTER; }); }
+  /** The rack beside the door: three rows of folded maps. */
+  static Mesh rack() { Mesh m; boxInto(m, Tr(0, .95f, 0) * Rx(-.16f), {.46f, .62f, .015f}, M_DOOR); for (int r = 0; r < 4; r++) boxInto(m, Tr(0, .42f + r * .30f, .06f - r * .048f), {.46f, .035f, .045f}, M_DOOR); for (float x : {-.4f, .4f}) boxInto(m, Tr(x, .42f, -.10f), {.02f, .44f, .02f}, M_DOOR); return m; }
+  static Mesh folded() { Mesh m; boxInto(m, Xf{}, {.052f, .115f, .006f}, M_PAPER, 200); return m; }
+
+  static Mesh pump() { Mesh m = Town::pump(); for (auto& k : m.mat) if (k == M_GLAZE) k = M_CLAYB; return m; }
+
+  // ---- maps that fly ----
+  /** An open road map, 0.66 by 0.46, its fields folded a little, wings at angle `a`. */
+  static Mesh bird(int phase) { const float p = (float)phase / PHASES * TAU, a = .22f + .62f * sinf(p), tip = .22f + .42f * sinf(p - .95f); return sheet(48, 24, [=](float u, float v) { const float x = (u - .5f) * .66f, side = x < 0 ? -1 : 1, ax = fabsf(x), z = (v - .5f) * .46f; const float in = min(ax, .165f), out = max(0.f, ax - .165f); auto soft = [](float q, float r) { return q < r ? q * q / (2 * r) : q - r / 2; }; const float X = in * cosf(a) + soft(out, .02f) * cosf(tip) + (out > 0 ? min(out, .02f) * 0 : 0), Y = in * sinf(a) + out * sinf(tip); const float ridge = .012f * (1 - fabsf(fract(z / .23f + .5f) - .5f) * 2) + .006f * sinf(z * 20 + p) * (ax / .33f); return V3{side * X, Y + ridge, z + .02f * sinf(p) * ax}; }, [](V3, V3) { return M_SAIL; }); }
+
+  void paint(const Hit& h, float size, Skin& s) const { const V3 o = h.po; const float sc = max(.02f, len(h.th->b.X)); size /= sc;
+    switch (h.mat) {
+      case M_SAIL: { const bool under = h.no.y * 1.f < 0; (void)under; const Mesh& m = h.th->g->m; (void)m; const float u = sat(h.u), v = sat(h.thick); (void)u; (void)v; const float x = o.x, z = o.z; const bool top = dot(h.ng, h.n) > -2 && h.raw.y > .5f; (void)top; const uint32_t id = h.th->seed; const float lx = x / .60f + .5f, lz = z / .46f + .5f; V3 c = hex(0xF1EAD8); const bool inside = h.th->skin == 0 ? ((id & 1) != 0) : true; const V3 view = norm(eye - h.p); const bool front = dot(h.th->b.Y, view) > 0; if (front == inside || h.th->skin == 1) { const Land& L = land(); const V3 r = hv(id, 9); c = c * Land::look(L.ink9, L.ink1, (r.x - .5f) * 9000 + (lx - .5f) * 7000, (r.y - .5f) * 9000 + (lz - .5f) * 5000, size * 11000); } else { const int k = hu(id, 4) & 7; const float cu = sat(fract(lx * 4)), cv = sat(lz); float q[3]; const bool face = lx > .25f && lx < .5f; if (face) { covers.read((k + mix(.01f, .99f, cu)) / 8, cv, covers.lod(size * 8192 / 1.32f), .5f, q); c = {q[0], q[1], q[2]}; } else c = mix(c, hex(0xD8CDB4), .4f); }
+        s.col = c * .95f; s.rough = .8f; s.spec = .4f; s.glow = c * V3{1.f, .80f, .52f} * (h.th->skin == 4 ? .42f : .02f); return; }
+      case M_PAPER: { const int k = hu(h.th->seed, 4) & 7; float q[3]; covers.read((k + mix(.01f, .99f, sat(o.x / .104f + .5f))) / 8, sat(.5f - o.y / .23f), covers.lod(size * 8192 / .83f), .5f, q); s.col = fabsf(h.no.z) > .5f ? V3{q[0], q[1], q[2]} : hex(0xEDE5D2); s.rough = .7f; s.coat = .15f; s.shine = .4f; return; }
+      case M_SOIL: { if (hypotf(o.x, o.z) > 17) { const float f = fbm({o.x * .006f, 1, o.z * .006f}, 5), tr = fbm({o.x * .05f, 2, o.z * .05f}, 4); s.col = mix(V3{.020f, .030f, .026f}, V3{.050f, .060f, .046f}, smooth(-.2f, .4f, f)) * (1 + .5f * tr); const float road_ = min(fabsf(o.x + 6 + 9 * sinf(o.z * .012f)), min(fabsf(o.z - 90 - .22f * o.x), fabsf(o.z + 160 + .15f * o.x))); s.col = mix(V3{.055f, .055f, .058f}, s.col, smooth(3.5f, 4.5f, road_)); s.rough = .95f; s.spec = .2f; return; } const float g = fbm({o.x * 3.f, 1, o.z * 3.f}, 5), st = gnoise({o.x * 46, 2, o.z * 46}); s.col = v3(.045f) * (1 + .5f * g + .8f * st * smooth(.03f, .004f, size)); const float crack = expf(-fabsf(gnoise({o.x * .55f, 5, o.z * .55f}) + .3f * gnoise({o.x * 1.7f, 6, o.z * 1.7f})) * 60); s.col = s.col * (1 - .7f * crack); const float wet = smooth(-.12f, .30f, fbm({o.x * .32f + 5, 4, o.z * .42f}, 4)); s.coat = mix(.35f, 1.f, wet); s.shine = mix(.30f, .035f, wet); s.rough = .9f; s.n = stuff::rough(o * 20, h.n, .3f, .10f * (1 - wet) * smooth(.04f, .006f, size), [](V3 p) { return gnoise(p); }); return; }
+      case M_WALL: s.col = hex(0xECE8DC) * (.94f + .08f * gnoise(o * 5)); s.rough = .5f; s.coat = .35f; s.shine = .25f; return;
+      case M_GLAZE: s.col = hex(0x2C5F86); s.coat = 1; s.shine = .10f; s.rough = .5f; return;
+      case M_STONE: s.col = hex(0x34506A) * (.9f + .15f * gnoise(o * 7)); s.rough = .5f; s.coat = .4f; s.shine = .25f; return;
+      case M_DOOR: s.col = hex(0x2E5148); s.rough = .4f; s.coat = .6f; s.shine = .2f; return;
+      case M_PLASTER: s.col = hex(0xB9B4A8) * (.85f + .2f * fbm(o * 3, 4)); s.rough = .9f; return;
+      case M_METAL: if (o.y > 1.36f && hypotf(o.x, o.z) < .15f) { const float fill = smooth(1.80f, 1.79f, o.y); s.col = V3{.10f, .05f, .01f}; s.coat = 1; s.shine = .03f; s.glow = V3{1.f, .48f, .06f} * (.75f * fill * (.6f + .4f * smooth(-.14f, .14f, o.x))) + V3{.25f, .24f, .20f} * (1 - fill); if (fabsf(fract(o.y * 20) - .5f) > .46f) s.glow = s.glow * .35f; return; } s.col = v3(.10f); s.metal = 1; s.rough = .35f; s.coat = .5f; s.shine = .15f; return;
+      case M_CLAYB: s.col = hex(0xE4B33A); s.coat = 1; s.shine = .07f; s.rough = .5f; if (h.no.z > .8f && o.y > .42f && o.y < .80f && fabsf(o.x) < .1f) { s.col = hex(0xF4EDDC); } return;
+      case M_FLAME: { const float k = h.tone; s.col = v3(.03f); s.coat = 1; s.shine = .04f; if (h.th->skin == 3) { s.glow = V3{1.f, .86f, .60f} * 5.2f; if (h.no.z > .25f) { float q; gas.read(o.x / .46f + .5f, .5f - (o.y - 2.19f) / .46f, 1, .5f, &q); s.glow = mix(s.glow, V3{.04f, .10f, .20f}, q); } return; } const float room = .55f + .45f * smooth(.0f, 1.2f, fbm({o.x * 1.7f, o.y * 1.3f, 4}, 3) + .55f); s.glow = V3{1.f, .66f, .28f} * (3.4f * k * k * room); return; }
+      default: s.col = v3(.4f); } }
+  void show(float t, float shutter, Shot& s) override;
+};
