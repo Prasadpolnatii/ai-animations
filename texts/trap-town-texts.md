@@ -8,7 +8,7 @@ The voice in this version was recorded with a **free** ElevenLabs account. Eleve
 They Drew a Fake Town to Catch a Thief. Then It Became Real 🗺️ (voice: elevenlabs.io) #shorts
 ```
 
-On Instagram and Facebook begin the caption with "Voice: elevenlabs.io". When the voice has been recorded again with a **paid** account, none of this is needed: then use the title and caption below.
+On Instagram and Facebook put "Voice: elevenlabs.io" into the caption. When the voice has been recorded again with a **paid** account, none of this is needed: then use the title and caption below.
 
 Rule: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
 
