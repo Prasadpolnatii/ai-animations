@@ -115,7 +115,7 @@ Agloe, Sandy Island, the Mountains of Kong and Samoa were looked up for this tab
 **Why Agloe wins**
 
 - It is about maps themselves. No other story fits the name GlobeTraced better.
-- The usual version stops at "and then it became real". **Almost nobody tells the second twist:** the family who sold the land suspects that the accused rival built the town himself, for one dollar, to get out of the trap. That is our film.
+- The usual version stops at "and then it became real". **Almost nobody tells the second twist:** the family who sold the land suspects that the accused rival bought the land for one dollar and built the town itself, to get out of the trap. That is our film.
 - **It suits your tools.** Water, crowds, animals and faces looked weak in earlier films. This world is made of printed paper, card, steel, wood, light and one house. All of these can be made to look completely real.
 - The end is the beginning: the town that did not exist does not exist again.
 
@@ -267,11 +267,11 @@ Read the third column as a dare. "Must do" is the order; "One idea to beat" is o
 
 | Shot | Must do | One idea to beat |
 | --- | --- | --- |
-| **1** 0:00 *This town does not exist.* | In half a second a stranger sees a living little town. Before the sentence ends he sees that it cannot be true. | Blue hour. A wooden house with lit windows, a sign AGLOE at the road, spruces, hills, mist. The camera slides around it, and everything is flat card, propped up from behind, standing on a road map. |
+| **1** 0:00 *This town does not exist.* | In half a second a stranger sees a living little town. Before the sentence ends they see that it cannot be true. | Blue hour. A wooden house with lit windows, a sign AGLOE at the road, spruces, hills, mist. The camera slides around it, and everything is flat card, propped up from behind, standing on a road map. |
 | **2** 0:02 *…to catch a thief.* | Say "trap" with one picture that everybody on Earth knows. | We pass behind the cards (pencil marks, little wooden struts), pull up, and the town stands on the bait plate of an enormous mousetrap. The steel bow trembles under its spring. |
 | **3** 0:05 *Gas stations… Billions.* | Make "billions" a feeling. Place us around 1930. | A filling station at night under its glowing globe. One folded map lifts off the rack like a bird. Then all of them. We fly inside the flock. |
 | **4** 0:11 *How do you prove…* | Show that two true maps are the same, so nobody can say who copied. | Two sheets slide over each other on a light table and match, line for line. A third. A tenth. The camera glides between the sheets as if through a canyon. |
-| **5** 0:17 *O, G, L. And E, A. Agloe.* | The viewer must see with his own eyes how five letters become a name. | Five printing letters land on steel, each exactly when he names it, jump over one another like a shell game, lock into AGLOE. A roller, ink, and the stamp comes down on us. |
+| **5** 0:17 *O, G, L. And E, A. Agloe.* | The viewers must see with their own eyes how five letters become a name. | Five printing letters land on steel, each exactly when he names it, jump over one another like a shell game, lock into AGLOE. A roller, ink, and the stamp comes down on us. |
 | **6** 0:24 *An empty crossroads.* | The map becomes the star. We learn where this is, and we feel how lonely it is. | From the wet ink straight up until the whole valley lies below; the flat print swells into paper hills with cut edges; then down to the road: two lanes of paper, nobody, wind. |
 | **7** 0:31 *Then they waited.* | Time passes in one and a half seconds. | The only shot in the film where the camera stands still. The shadow of the trap's bow wanders over the map like the hand of a clock. Dust settles. |
 | **8** 0:33 *Caught!* | Shock, exactly on the word. | A magnifying glass travels over a strange map with other colours and other lettering. In the glass: AGLOE. The steel bow comes down through the whole picture. |
@@ -568,10 +568,10 @@ Copy `straight-line/` into this repository as `trap-town/`, change the name in i
 
 0, 1 or 2 points for each question, 20 in all.
 
-1. Does a stranger know within one second what he sees?
+1. Do strangers know within one second what they see?
 2. Front, middle, back?
 3. Can you point at the light, and do all shadows agree?
-4. Is the brightest or sharpest spot the thing he is talking about?
+4. Is the brightest or sharpest spot the thing the narrator is talking about?
 5. Do you feel the size?
 6. Can you tell every material at a glance?
 7. Are there traces of life: wear, dust, use?
@@ -655,7 +655,7 @@ Map data: US Census TIGER/Line, USGS National Map, Terrain Tiles. Voice: ElevenL
 
 **Tags** (500 characters at most): agloe, agloe new york, paper town, paper towns, fake town, trap street, copyright trap, phantom settlement, map mystery, map secrets, hidden history, true story, google maps mystery, catskills, new york history, road map, cartography, geography facts, map facts, history shorts, places that dont exist, 3d animation, globetraced, shorts
 
-**Pinned comment:** Who set the trap for whom? 🪤 Did the owners believe the map, or did the rival build the town himself? And if you know a street that exists only on a map: which city? 👇
+**Pinned comment:** Who set the trap for whom? 🪤 Did the owners believe the map, or did the rival build the town itself? And if you know a street that exists only on a map: which city? 👇
 
 **Instagram** (5 hashtags at most)
 
