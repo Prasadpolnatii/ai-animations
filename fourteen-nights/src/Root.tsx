@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Composition, OffthreadVideo, staticFile } from "remotion";
+import { Cover } from "./Cover";
 import { Words } from "./Words";
 import score from "./score.json";
 
@@ -18,5 +19,6 @@ export const Root: React.FC = () => (
   <>
     <Composition id="Film" component={Film} {...size} />
     <Composition id="Words" component={Words} {...size} />
+    <Composition id="Cover" component={Cover} {...size} durationInFrames={1} />
   </>
 );
