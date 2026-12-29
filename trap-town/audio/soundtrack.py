@@ -265,7 +265,7 @@ def dollar():
 
 
 def tear(d=0.44):
-    t = secs(d); n = len(t); teeth = (rng.random(n) < np.interp(t, [0, d * 0.7, d], [120, 900, 300]) / SR).astype(float); x = fftconvolve(teeth * rng.uniform(0.5, 1.5, n), np.exp(-secs(0.010) * 520) * rng.standard_normal(int(0.010 * SR)))[:n]; return np.stack([bandpass(x, 700, 9500), bandpass(np.roll(x, 60), 900, 8800)], 1) * 2.4 + burst(d, 1200, 8000, 3.0, 0.02) * 0.5
+    t = secs(d); n = len(t); teeth = (rng.random(n) < np.interp(t, [0, d * 0.7, d], [120, 900, 300]) / SR).astype(float); x = fftconvolve(teeth * rng.uniform(0.5, 1.5, n), np.exp(-secs(0.010) * 520) * rng.standard_normal(int(0.010 * SR)))[:n]; return np.stack([bandpass(x, 500, 6200), bandpass(np.roll(x, 60), 600, 5800)], 1) * 1.7 + burst(d, 900, 6000, 3.0, 0.02) * 0.6
 
 
 def flick(d=0.24, up=True):
@@ -306,10 +306,10 @@ def effects():
     t = M["names"] - 0.12; whoosh(t - 0.32, 0.34, 300, 5200, 0.92, 0.34); [put(t - 0.09 + 0.010 * i, puff(0.4, 160 - 6 * i), 0.10) for i in range(9)]; put(t, stone(0.9, 210), 0.40); put(t, burst(0.35, 500, 7000, 14), 0.26); put(t, ring(1650, 0.5), 0.05)
     # 4 names; five blocks jump up, whirl, lock; the row is the stamp
     bed(t + 0.2, M["cross"] - 0.1, room, 0.010, 0.2, 0.05); [put(x, noise(0.2, 1500, 6500) * env(int(0.2 * SR), 0.03, 0.12)[:, None], 0.035, p) for x, p in ((t + 0.7, -0.3), (t + 1.2, 0.2))]; whoosh(t + 1.75, 1.0, 200, 1800, 0.5, 0.16)
-    for k, f in zip("ogle" + "a", (1180, 1040, 1100, 1260, 1000)): put(M[k] - 0.01, knock(f, 0.10, 1.2), 0.30, -0.2); put(M[k], stone(0.5, 180), 0.22, -0.2); put(M[k] + 0.16, knock(f * 0.8, 0.06), 0.09, -0.2)
+    for k, f in zip("ogle" + "a", (1180, 1040, 1100, 1260, 1000)): put(M[k] - 0.01, knock(f, 0.10, 1.2), 0.20, -0.2); put(M[k], stone(0.5, 180), 0.15, -0.2); put(M[k] + 0.16, knock(f * 0.8, 0.06), 0.09, -0.2)
     [put(M["o"] - 0.95 + 0.13 * i + 0.16, knock(760 + 60 * i, 0.05), 0.11, -0.2) for i in range(5)]
     whoosh(M["lock"] - 0.62, 0.62, 300, 3000, 0.6, 0.24, (-0.5, 0.3)); [put(M["lock"] - 0.05 + 0.022 * i, knock(900 + 120 * i, 0.10, 1.1), 0.30, -0.3 + 0.15 * i) for i in range(5)]; put(M["lock"] + 0.02, stone(0.8, 150), 0.30)
-    c = M["cross"]; whoosh(c - 0.46, 0.50, 180, 2600, 0.92, 0.40); put(c + 0.03, stone(1.8, 92), 0.62); put(c + 0.03, puff(1.6, 80), 0.44); put(c + 0.16, noise(0.35, 900, 4200) * env(int(0.35 * SR), 0.05, 0.25)[:, None], 0.05)
+    c = M["cross"]; whoosh(c - 0.46, 0.50, 180, 2600, 0.92, 0.40); put(c + 0.03, stone(1.8, 92), 0.36); put(c + 0.03, puff(1.6, 80), 0.26); put(c + 0.16, noise(0.35, 900, 4200) * env(int(0.35 * SR), 0.05, 0.25)[:, None], 0.05)
     # 5 up from the wet ink; the hills rise in layers; trees unfold; a ball of paper rolls through
     whoosh(c + 0.25, 1.9, 140, 2200, 0.62, 0.40); bed(c + 0.9, M["wait"] - 0.05, wind, 0.085, 0.8, 0.06); put(c + 0.42, paper(1.5, 14, 500, 5200), 0.17); [put(c + 0.45 + 0.10 * i, puff(0.3, 130), 0.09, rng.uniform(-0.6, 0.6)) for i in range(14)]
     [put(c + 2.05 + rng.random() ** 0.7 * 1.2, puff(0.25, rng.uniform(170, 300)), 0.07, rng.uniform(-0.8, 0.8)) for _ in range(46)]; whoosh(c + 1.9, 1.1, 200, 2000, 0.5, 0.20); [put(c + 2.5 + 0.604 * i, paper(0.16, 40, 900, 6000) * env(int(0.16 * SR), 0.004, 0.12)[:, None], 0.20, -0.6 + 0.25 * i) for i in range(1, 6)]; whoosh(c + 4.4, 2.6, 130, 1300, 0.5, 0.17)
@@ -317,7 +317,7 @@ def effects():
     a, z = M["wait"], M["glass"]; T_ = [x for x in np.arange(a + 0.08, z + 0.2, 0.5)]; [put(x, knock(2500 if i % 2 else 2050, 0.05), 0.24, 0.15) for i, x in enumerate(T_)]; [put(x, knock(620, 0.05), 0.08, 0.15) for x in T_]; bed(a, z, room, 0.008, 0.05, 0.1)
     # 7 the lens glides over the rival's map; the spring creaks; the bang
     z = M["snap"]; put(M["glass"] + 0.0, paper(2.2, 9, 1800, 8200) * env(int(2.2 * SR), 0.1, 0.8)[:, None], 0.050); put(M["glass"] + 0.05, sum(np.sin(2 * np.pi * f * secs(2.5)) for f in (3170, 3185)) * env(int(2.5 * SR), 0.4, 1.4) * 0.5, 0.010); put(M["glass"] + 2.35, ring(3400, 0.9), 0.05); [put(z + x, knock(f, 0.07), g, 0.1) for x, f, g in ((-0.95, 700, 0.05), (-0.55, 760, 0.07), (-0.25, 820, 0.10))]; bed(M["glass"], z - 0.1, room, 0.010, 0.1, 0.05)
-    whoosh(z - 0.17, 0.17, 600, 6500, 0.95, 0.34); put(z - 0.15, coil(0.2, 420, 0.8, 0.1), 0.20); put(z, bang(), 0.92); put(z, coil(2.0, 268, 1.0, 0.06), 0.30, 0.2); put(z + 0.004, ring(1430, 1.2), 0.08); [put(z + 0.10 + x, paper(0.14, 50), g, p) for x, g, p in ((0.02, 0.10, -0.4), (0.12, 0.08, 0.5), (0.25, 0.05, 0.1))]; [put(z + x, stone(g, 160), 0.24) for x, g in ((0.092, 0.7), (0.185, 0.4), (0.277, 0.2))]
+    whoosh(z - 0.17, 0.17, 600, 6500, 0.95, 0.34); put(z - 0.15, coil(0.2, 420, 0.8, 0.1), 0.20); put(z, bang(), 1.30); put(z, coil(2.0, 268, 1.0, 0.06), 0.34, 0.2); put(z + 0.004, ring(1430, 1.2), 0.08); [put(z + 0.10 + x, paper(0.14, 50), g, p) for x, g, p in ((0.02, 0.10, -0.4), (0.12, 0.08, 0.5), (0.25, 0.05, 0.1))]; [put(z + x, stone(g, 160), 0.24) for x, g in ((0.092, 0.7), (0.185, 0.4), (0.277, 0.2))]
     # 8 the map is pulled out; the lamp goes off
     a = M["slide"]; put(a - 0.05, paper(1.45, 11, 700, 6500) * env(int(1.45 * SR), 0.15, 0.4)[:, None], 0.20, 0.0); whoosh(a - 0.05, 1.5, 300, 1900, 0.45, 0.16); whoosh(a + 1.2, 1.5, 200, 1600, 0.6, 0.18); put(M["race"] - 0.36, knock(1500, 0.05), 0.20, -0.3); put(M["race"] - 0.33, knock(980, 0.05), 0.14, -0.3)
     # 9 the drive
@@ -330,11 +330,11 @@ def effects():
     # 11 the porch
     z = M["deed"]; put(b, burst(0.2, 1200, 7000, 22), 0.08); put(b + 0.1, paper(0.8, 7), 0.05, 0.2); bed(b + 0.1, z - 0.05, lambda d: birds(d, 14), 0.030, 0.3, 0.05); bed(b + 0.1, z - 0.05, wind, 0.018, 0.4, 0.05); [put(x, noise(0.35, 90, 420) * env(int(0.35 * SR), 0.05, 0.2)[:, None], 0.10) for x in (b + 2.3, b + 3.1)]; put(b + 2.35, knock(420, 0.12), 0.10, 0.2); whoosh(b + 3.0, 1.5, 200, 1500, 0.5, 0.17)
     # 12 the story tears; the deed; the dollar; shadows; daylight
-    put(z - 0.02, tear(0.46), 0.50); whoosh(z, 0.6, 300, 2600, 0.4, 0.18); bed(z + 0.3, M["dawn"] - 0.02, room, 0.016, 0.3, 0.03); put(z + 0.9, paper(0.7, 9), 0.045); out[:] += dollar() * 0.30
+    put(z - 0.02, tear(0.46), 0.26); whoosh(z, 0.6, 300, 2600, 0.4, 0.18); bed(z + 0.3, M["dawn"] - 0.02, room, 0.016, 0.3, 0.03); put(z + 0.9, paper(0.7, 9), 0.045); out[:] += dollar() * 0.30
     a = M["shadow"]; whoosh(a - 0.65, 1.7, 90, 700, 0.55, 0.24, (-0.6, 0)); whoosh(a + 0.4, M["down"] - a - 0.35, 70, 420, 0.9, 0.24); put(M["down"], stone(1.0, 84), 0.40, 0.2); put(M["down"], knock(520, 0.10), 0.14, 0.2); whoosh(M["down"] + 0.2, 1.2, 80, 600, 0.4, 0.14, (0.2, 0.8))
     t = M["dawn"]; bed(t - 0.55, t - 0.02, lambda d: np.stack([np.sign(np.sin(2 * np.pi * 100 * secs(d))) * slowly(int(d * SR), 24, 0.0)] * 2, 1), 0.006, 0.05, 0.01); put(t, knock(1350, 0.07), 0.26, -0.3); bed(t + 0.15, M["flip"], lambda d: birds(d, 5), 0.030, 0.3, 0.1); bed(t + 0.1, M["flip"], wind, 0.020, 0.3, 0.1)
     # 13 seven maps are turned; the telephone; the name goes; the town falls flat, card by card
-    t = M["flip"]; whoosh(t - 0.04, 0.44, 300, 3200, 0.5, 0.20); [(put(x, flick(0.26 - 0.012 * i), 0.36, 0.25 * (-1) ** i), put(x + 0.19, puff(0.35, 150), 0.12)) for i, x in enumerate(PAGES)]; put(M["phone"] + 0.05, ring(1318, 0.7), 0.030); put(M["phone"] + 0.17, ring(1760, 0.8), 0.030)
+    t = M["flip"]; whoosh(t - 0.04, 0.44, 300, 3200, 0.5, 0.20); [(put(x, flick(0.26 - 0.012 * i), 0.24, 0.25 * (-1) ** i), put(x + 0.19, puff(0.35, 150), 0.10)) for i, x in enumerate(PAGES)]; put(M["phone"] + 0.05, ring(1318, 0.7), 0.030); put(M["phone"] + 0.17, ring(1760, 0.8), 0.030)
     [(put(x, knock(1900 - 90 * i, 0.03), 0.26), put(x, stone(0.12, 220), 0.16)) for i, x in enumerate(WIPED)]; whoosh(M["wipe"] + 0.48, 0.26, 900, 4200, 0.7, 0.10); whoosh(M["fall"] - 0.40, 0.44, 90, 900, 0.9, 0.36)
     f = M["fall"]; bed(f, f + 0.28, crickets, 0.050, 0.02, 0.02); [(whoosh(x - 0.24, 0.26, 200, 1700, 0.9, 0.13 + 0.03 * i, (0.2, -0.2)), put(x, puff(g, h), 0.42, p)) for i, (x, g, h, p) in enumerate(zip(FALLS, (0.8, 0.6, 1.0, 1.7, 1.2, 0.4, 2.0), (120, 170, 110, 72, 92, 240, 58), (-0.5, 0.5, 0.3, 0, -0.2, -0.3, 0)))]; put(FALLS[-1] + 0.12, coil(0.9, 250, 0.4, 0.05), 0.05)
     # 14 London by night; the lamp comes on; a hundred streets curl up and go
@@ -342,7 +342,7 @@ def effects():
     # 15 the map is folded
     whoosh(z - 0.12, 0.34, 300, 4200, 0.5, 0.26, (0.2, -0.2)); bed(z + 0.1, M["ring"], room, 0.009, 0.2, 0.1); put(z + 0.05, paper(1.05, 13, 700, 6800) * env(int(1.05 * SR), 0.1, 0.25)[:, None], 0.17, 0.4); put(z + 1.12, puff(0.9, 110), 0.22, -0.2); put(z + 1.0, paper(1.0, 13, 700, 6800) * env(int(1.0 * SR), 0.1, 0.2)[:, None], 0.16, 0.1); put(z + 2.03, puff(1.1, 100), 0.28); put(z + 2.10, noise(0.3, 900, 5000) * env(int(0.3 * SR), 0.06, 0.15)[:, None], 0.05)
     # 16 torn; the pieces whirl; they find their places; crickets again
-    a = M["ring"]; put(a - 0.02, tear(0.5), 0.42); d = DUR - a - 0.5; put(a + 0.05, wings(d, [(0, 70), (1.5, 90), (3.0, 46), (d, 8)]) * env(int(d * SR), 0.15, 0.6)[:, None], 0.17); whoosh(a, 2.4, 140, 1700, 0.4, 0.30, (-0.7, 0.7)); whoosh(a + 1.8, 2.4, 140, 1500, 0.5, 0.24, (0.7, -0.5)); [put(a + 2.6 + (DUR - a - 3.4) * (i / 26) ** 0.9, puff(0.35, rng.uniform(110, 260)), 0.13, rng.uniform(-0.5, 0.5)) for i in range(27)]; whoosh(DUR - 1.5, 1.25, 120, 2400, 0.92, 0.26); put(DUR - 0.28, puff(0.8, 100), 0.26); bed(DUR - 0.22, DUR, crickets, 0.05, 0.05, 0.0)
+    a = M["ring"]; put(a - 0.02, tear(0.5), 0.22); d = DUR - a - 0.5; put(a + 0.05, wings(d, [(0, 70), (1.5, 90), (3.0, 46), (d, 8)]) * env(int(d * SR), 0.15, 0.6)[:, None], 0.17); whoosh(a, 2.4, 140, 1700, 0.4, 0.30, (-0.7, 0.7)); whoosh(a + 1.8, 2.4, 140, 1500, 0.5, 0.24, (0.7, -0.5)); [put(a + 2.6 + (DUR - a - 3.4) * (i / 26) ** 0.9, puff(0.35, rng.uniform(110, 260)), 0.13, rng.uniform(-0.5, 0.5)) for i in range(27)]; whoosh(DUR - 1.5, 1.25, 120, 2400, 0.92, 0.26); put(DUR - 0.28, puff(0.8, 100), 0.26); bed(DUR - 0.22, DUR, crickets, 0.05, 0.05, 0.0)
     return circle(out)
 
 
@@ -366,7 +366,7 @@ def main():
     with ProcessPoolExecutor(2) as pool: a, b = pool.submit(effects), pool.submit(music); fx, score = a.result(), b.result()
     score = highpass(score, 30); fx = highpass(fx, 28); voice = voice * 1.9
     # quiet scenes come nearer, loud ones step back a little: a slow hand on the fader, never a jump
-    around = lambda x, d: np.sqrt(sosfiltfilt(butter(1, 1 / d, "low", fs=SR, output="sos"), np.concatenate([x[-8 * SR :], x, x[: 8 * SR]]).mean(1) ** 2)[8 * SR : -8 * SR].clip(1e-10)); level = around(score, 2.4); score = score * ((0.080 / level) ** 0.45).clip(0.4, 3.0)[:, None] * 1.10; level = around(fx, 3.0); fx = fx * ((0.055 / level) ** 0.25).clip(0.6, 1.9)[:, None] * 0.95
+    around = lambda x, d: np.sqrt(sosfiltfilt(butter(1, 1 / d, "low", fs=SR, output="sos"), np.concatenate([x[-8 * SR :], x, x[: 8 * SR]]).mean(1) ** 2)[8 * SR : -8 * SR].clip(1e-10)); level = around(score, 2.4); score = score * ((0.080 / level) ** 0.50).clip(0.4, 3.0)[:, None] * 1.45; level = around(fx, 3.0); fx = fx * ((0.055 / level) ** 0.30).clip(0.6, 2.0)[:, None] * 1.10
     both = make_room(voice, score + fx); parts = {"bed": both, "voice": np.stack([voice] * 2, 1)}
     mix = np.tanh(sum(parts.values()) * 0.92) * MIX_LEVEL; assert np.abs(mix).max() < 0.96, np.abs(mix).max(); (ROOT / "public" / "audio").mkdir(exist_ok=True); sf.write(ROOT / "public" / "audio" / "mix.wav", mix, SR, subtype="PCM_16")
     if "--parts" in sys.argv:
