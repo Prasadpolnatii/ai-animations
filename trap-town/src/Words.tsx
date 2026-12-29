@@ -1,7 +1,6 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill } from "remotion";
 import { inter } from "./fonts";
-import labels from "./labels.json";
 import score from "./score.json";
 import { clamp, easeOut, M, ramp, useTime } from "./time";
 
@@ -9,121 +8,119 @@ const GOLD = "#F5C736";
 const WHITE = "#FFFFFF";
 const INK = "#0A0F1B";
 
-/** A caption: words come up when he says them. A star marks a word that is yellow, "/" begins a new row. */
-type Card = { to: number; words: [string, number][]; breaks: number[]; soft?: boolean };
-const card = (to: number, line: string, soft = false): Card => {
-  const words: [string, number][] = [], breaks: number[] = [];
-  for (const w of line.split(" ")) { if (w === "/") breaks.push(words.length); else { const [a, b] = w.split("@"); words.push([a, Number(b)]); } }
-  return { to, words, breaks, soft };
-};
-/** Seconds of the film: what the recogniser heard in the finished voice. */
-export const CARDS: Card[] = [
-  card(3.44, "Don\u2019t@2.44 believe@2.62 me?@2.84"),
-  card(4.7, "*Watch.@3.52"),
-  card(6.46, "A@4.76 map@4.88 is@5.14 *flat.@5.48"),
-  card(8.18, "The@6.54 Earth@6.7 *isn\u2019t.@6.92"),
-  card(9.54, "And@8.26 on@8.38 the@8.5 *real@8.66 *Earth...@8.86"),
-  card(11.52, "this@9.58 line@9.84 *never@10.16 *bends.@10.64"),
-  card(12.33, "It\u2019s@11.66 the@11.82 *longest@11.98"),
-  card(14.02, "straight@12.38 line@12.78 / you@13.04 can@13.22 sail.@13.4"),
-  card(21.84, "You@20.32 start@20.48 / near@20.74 *Karachi.@20.98"),
-  card(22.7, "You@22 slip@22.12 between@22.4"),
-  card(25.72, "You@24.66 *squeeze@24.8 between@25.3"),
-  card(28.94, "And@28.08 then...@28.28"),
-  card(30.2, "nothing.@29.04"),
-  card(31.58, "Just@30.7 *ocean,@30.94"),
-  card(33.62, "almost@31.72 *halfway@31.98 / around@32.42 the@32.8 planet.@32.96"),
-  card(36.66, "someone@34.88 posted@35.16 it@35.52 / on@35.74 *Reddit.@35.96"),
-  card(38.74, "But@36.78 was@36.92 it@37.2 really@37.36 / the@37.72 *longest?@37.94"),
-  card(40.2, "To@38.86 be@38.98 sure,@39.12 you\u2019d@39.64 / have@39.78 to@39.92 check@40.06"),
-  card(44.46, "Two@42.42 scientists@42.6 / found@43.14 a@43.52 *shortcut.@43.7"),
-  card(45.72, "And@44.56 a@44.68 *laptop@44.8 / proved@45.12 it...@45.52"),
-  card(48.5, "Their@47.5 *advice?@47.74"),
-  card(53.36, "If@50.66 this@50.8 was@50.98 informative,@51.18 / then@52.4 *subscribe.@52.6", true),
-  card(55.15, "So,@53.86 next@54.46 time@54.62 you@54.86 see@55.02"),
-  card(56.56, "this@55.2 *curve@55.5 on@55.8 a@55.96 map,@56.1"),
-  card(57.62, "remember:@56.6"),
+/** When he says word i of a line; the last number of a line is its end. The times come from audio/score.py: with a new recording everything here moves along. */
+const S = score.said as Record<string, number[]>;
+const end = (line: string) => S[line][S[line].length - 1];
+
+/** Large words. While one stands, there is no caption. */
+type Row = { text: string; gold?: boolean; size: number; at?: number; count?: number };
+type Title = { from: number; to: number; top: number; rows: Row[] };
+export const TITLES: Title[] = [
+  { from: 0, to: end("exist") + 0.2, top: 178, rows: [{ text: "THIS TOWN", size: 150 }, { text: "DOES NOT EXIST", gold: true, size: 112, at: S.exist[2] - 0.05 }] },
+  { from: S.billions[0] - 0.04, to: end("billions") + 0.24, top: 205, rows: [{ text: "BILLIONS", gold: true, size: 196 }, { text: "OF ROAD MAPS", size: 118, at: S.billions[1] }] },
+  { from: S.names[1] - 0.05, to: S.names[3] - 0.08, top: 205, rows: [{ text: "AROUND", size: 118 }, { text: "1930", gold: true, size: 300, at: S.names[2] - 0.04 }] },
+  { from: S.houses[0] - 0.05, to: S.people[0] - 0.08, top: 205, rows: [{ text: "0", gold: true, size: 310 }, { text: "HOUSES", size: 150, at: S.houses[1] - 0.05 }] },
+  { from: S.people[0] - 0.05, to: end("people") + 0.26, top: 205, rows: [{ text: "0", gold: true, size: 310 }, { text: "PEOPLE", size: 150, at: S.people[1] - 0.05 }] },
+  { from: M.snap, to: S.rival[0] - 0.1, top: 205, rows: [{ text: "CAUGHT!", gold: true, size: 196 }] },
+  { from: S.dollar[0] - 0.04, to: end("dollar") + 0.3, top: 205, rows: [{ text: "$1", gold: true, size: 360 }] },
+  { from: S.never[2] - 0.05, to: end("never") + 0.42, top: 205, rows: [{ text: "NEVER", size: 176 }, { text: "PROVED", gold: true, size: 196, at: S.never[3] - 0.05 }] },
+  { from: S.deleted[3] - 0.03, to: M.atlas - 0.1, top: 205, rows: [{ text: "DELETED", gold: true, size: 206 }] },
+  { from: S.london[7] - 0.04, to: end("london") + 0.16, top: 205, rows: [{ text: "ABOUT", size: 118 }, { text: "100", gold: true, size: 290, at: S.london[9] - 0.2, count: 100 }, { text: "TRAPS", size: 150, at: S.london[11] - 0.05 }] },
 ];
 
-type Row = { text: string; gold?: boolean; size: number; at?: number };
-type Title = { from: number; to: number; top: number; rows: Row[]; x?: number };
-/** Large words. While one stands, there is no caption. */
-export const TITLES: Title[] = [
-  { from: 0, to: 2.38, top: 205, rows: [{ text: "THIS LINE", size: 164 }, { text: "IS STRAIGHT", gold: true, size: 150, at: 0.42 }] },
-  { from: M.posted + 0.02, to: 34.82, top: 215, rows: [{ text: "2012", gold: true, size: 300 }] },
-  { from: 45.78, to: 47.22, top: 200, rows: [{ text: "ABOUT", size: 116 }, { text: "10 MINUTES", gold: true, size: 160, at: 46.14 }] },
-  { from: M.dont + 0.02, to: 49.94, top: 200, rows: [{ text: "PLEASE", size: 138 }, { text: "DON\u2019T TRY IT", gold: true, size: 146, at: 48.88 }] },
+/** The narration in cards. "|" begins a new card, "/" a new row, a star makes a word yellow. `skip`: words of the line that a title or the picture itself says. */
+const LINES: { line: string; text: string; skip?: number; soft?: boolean; until?: number }[] = [
+  { line: "put", text: "Somebody put it / on the *map…" },
+  { line: "thief", text: "to catch / a *thief." },
+  { line: "gas", text: "American / gas stations | once gave / road maps | away for *free." },
+  { line: "prove", text: "But how do / you *prove | that a rival / *copied yours?" },
+  { line: "honest", text: "Every / *honest map | shows the / *same world." },
+  { line: "names", skip: 3, text: "two *mapmakers | mixed up / their *initials." },
+  { line: "set", text: "They set it on | an *empty / *crossroads." },
+  { line: "showed", text: "If another map / ever showed it, | it was a *copy." },
+  { line: "waited", text: "Then they / *waited." },
+  { line: "oneday", text: "And one day, / there it was, | on a famous / *rival’s map." },
+  { line: "rival", text: "But the / *rival said:" },
+  { line: "nothing", text: "we copied / *nothing." },
+  { line: "real", text: "That town / is *real." },
+  { line: "look", text: "Go and *look." },
+  { line: "andat", text: "And at the / empty crossroads…" },
+  { line: "stood", text: "stood a / *building." },
+  { line: "itsname", text: "Its *name:" },
+  { line: "usual", text: "The usual / *story:" },
+  { line: "owners", text: "its owners saw | the *name / on a map, | and *believed it." },
+  { line: "become", text: "The fake town | had become / *real." },
+  { line: "family", text: "But the *family / who sold the land | suspects / *something else." },
+  { line: "price", text: "The *price:" },
+  { line: "buyer", text: "The buyer, / they believe, | was the / *rival itself, | building a town | to escape / the *trap." },
+  { line: "stayed", text: "The name stayed / on maps | for *decades, | even on / *Google’s." },
+  { line: "deleted", text: "In *2014, | somebody", until: 3 },
+  { line: "london", text: "London’s / street atlas | was said / to hide", until: 7 },
+  { line: "subscribe", text: "If this was / informative, | then *subscribe.", soft: true },
+  { line: "because", text: "Because on / your map, too, | there may be / a *name…" },
+  { line: "only", text: "and only the / *mapmaker knows:" },
 ];
-/** Names on the map: they stand where the place is. */
-export const NAMES: { from: number; to: number; text: string[]; size: number; x?: number; y?: number; pin?: keyof typeof labels }[] = [
-  { from: 14.34, to: 16.12, text: ["PAKISTAN"], size: 84, pin: "pakistan" },
-  { from: 15.3, to: 16.12, text: ["RUSSIA"], size: 84, pin: "russia" },
-  { from: 22.76, to: 24.4, text: ["AFRICA"], size: 104, x: 762, y: 560 },
-  { from: 23.42, to: 24.4, text: ["MADAGASCAR"], size: 84, x: 374, y: 700 },
-  { from: 25.78, to: 27.72, text: ["SOUTH", "AMERICA"], size: 92, x: 286, y: 470 },
-  { from: 26.84, to: 27.72, text: ["ANTARCTICA"], size: 84, x: 736, y: 740 },
-];
-/** Numbers that run. */
-const go = (t: number, a: number, b: number) => { const x = clamp((t - a) / (b - a)); return x * x * x * (x * (x * 6 - 15) + 10); };
-export const COUNTS = [
-  { from: M.far + 0.1, to: M.karachi - 0.34, top: 235, size: 178, unit: "KM", value: (t: number) => 32090 * go(t, M.far + 0.35, M.karachi - 0.55), under: "without touching land", at: 18.0 },
-  { from: 40.24, to: 42.3, top: 225, size: 105, unit: "", value: (t: number) => 5038848000000 * easeOut(t, 40.24, 41.75, 2.4), under: "points to check", at: 41.3 },
-];
+
+type Card = { from: number; to: number; words: { text: string; at: number; gold: boolean }[]; breaks: number[]; soft?: boolean };
+export const CARDS: Card[] = (() => {
+  const all: Card[] = [];
+  for (const { line, text, skip = 0, soft, until } of LINES) {
+    let i = skip;
+    const said = S[line], cards = text.split(" | ").map((part) => {
+      const words: Card["words"] = [], breaks: number[] = [];
+      for (const w of part.split(" ")) { if (w === "/") breaks.push(words.length); else words.push({ text: w.replace("*", ""), gold: w.startsWith("*"), at: said[i++] }); }
+      return { from: words[0].at, to: 0, words, breaks, soft };
+    });
+    if (i !== (until ?? said.length - 1)) throw new Error(`the captions of "${line}" have ${i} words, he says ${said.length - 1}`);
+    const last = said[i]; cards.forEach((c, k) => { c.to = k + 1 < cards.length ? cards[k + 1].from - 0.05 : Math.min(last, end(line)) + (until ? -0.05 : 0.36); }); all.push(...cards);
+  }
+  // a caption waits until a title has gone, and leaves before the next text comes
+  return all.map((c, k) => ({ ...c, to: Math.min(c.to, all[k + 1] ? all[k + 1].from - 0.05 : score.duration + 1, ...TITLES.filter((t) => t.from > c.from).map((t) => t.from - 0.03)) }));
+})();
 
 /** A round, even outline: the letter in ink, moved a little into every direction. */
 const ring = (r: number) => [[1, 32], [0.62, 16], [0.3, 8]].flatMap(([k, n]) => Array.from({ length: n }, (_, i) => `${(r * k * Math.cos((i * 2 * Math.PI) / n)).toFixed(2)}px ${(r * k * Math.sin((i * 2 * Math.PI) / n)).toFixed(2)}px 0 ${INK}`)).join(", ");
-const thick = (size: number): React.CSSProperties => ({ fontFamily: inter, fontWeight: 900, fontSize: size, lineHeight: 1, letterSpacing: size * -0.004, wordSpacing: size * 0.05, whiteSpace: "pre", textShadow: ring(size * 0.075), filter: `drop-shadow(0 ${(size * 0.05).toFixed(1)}px ${(size * 0.09).toFixed(1)}px rgba(0,0,0,.55))` });
-/** Comes up a little too large and settles. */
-const pop = (t: number, at: number) => { const k = clamp((t - at + 0.03) / 0.2); return { opacity: clamp(k * 2.6), scale: 1 + 0.22 * (1 - k) * (1 - k) - 0.05 * Math.sin(k * Math.PI) }; };
+const thick = (size: number): React.CSSProperties => ({ fontFamily: inter, fontWeight: 900, fontSize: size, lineHeight: 1, letterSpacing: size * -0.004, wordSpacing: size * 0.05, whiteSpace: "pre", textShadow: ring(size * 0.075) });
 
-const Big: React.FC<{ title: Title; t: number }> = ({ title, t }) => {
-  const out = title.to >= score.duration ? 0 : ramp(t, title.to - 0.13, title.to - 0.01);
+/** Every letter is a piece of card that lies flat, springs up on its lower edge, and falls flat again when it is no longer needed: like the town itself. */
+const Cards: React.FC<{ row: Row; at: number; to: number; t: number; first?: boolean }> = ({ row, at, to, t, first }) => {
+  const text = row.count ? String(Math.round(row.count * easeOut(t, at, at + 0.62, 2.2))).padStart(1) : row.text, letters = [...text], n = letters.length;
   return (
-    <div style={{ position: "absolute", top: title.top, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, opacity: 1 - out }}>
-      {title.rows.map((r) => { const at = r.at ?? title.from, p = at <= 0 ? { opacity: 1, scale: 1 + 0.05 * (1 - easeOut(t, 0, 0.3)) } : pop(t, at); return <div key={r.text} style={{ ...thick(r.size), color: r.gold ? GOLD : WHITE, opacity: p.opacity, scale: String(p.scale) }}>{r.text}</div>; })}
+    <div style={{ display: "flex", justifyContent: "center", height: row.size * 1.02, perspective: 1500, perspectiveOrigin: "50% 80%", filter: `drop-shadow(0 ${(row.size * 0.04).toFixed(1)}px ${(row.size * 0.08).toFixed(1)}px rgba(0,0,0,.5))`, fontVariantNumeric: "tabular-nums" }}>
+      {letters.map((c, i) => {
+        const u = n > 1 ? i / (n - 1) : 0, a = t - at - u * Math.min(0.018 * n, 0.13), b = t - (to - 0.24) - u * 0.07;
+        const up = first ? 1 : a <= 0 ? 0 : 1 - Math.exp(-a * 15) * Math.cos(a * 21), down = to >= score.duration || b <= 0 ? 0 : clamp(b / 0.16) ** 2, angle = (1 - up) * 92 - down * 90;
+        return <span key={i} style={{ ...thick(row.size), color: row.gold ? GOLD : WHITE, display: "inline-block", minWidth: c === " " ? row.size * 0.29 : undefined, transformOrigin: "50% 88%", transform: `rotateX(${angle.toFixed(2)}deg)`, opacity: Math.abs(angle) > 88 ? 0 : 1 }}>{c}</span>;
+      })}
     </div>
   );
 };
-const Count: React.FC<{ c: (typeof COUNTS)[number]; t: number }> = ({ c, t }) => {
-  const p = pop(t, c.from), q = pop(t, c.at), out = ramp(t, c.to - 0.13, c.to - 0.01);
-  return (
-    <div style={{ position: "absolute", top: c.top, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 16, opacity: 1 - out }}>
-      <div style={{ ...thick(c.size), color: GOLD, fontVariantNumeric: "tabular-nums", opacity: p.opacity, scale: String(p.scale) }}>{Math.round(c.value(t)).toLocaleString("en-US") + (c.unit ? ` ${c.unit}` : "")}</div>
-      <div style={{ ...thick(74), color: WHITE, opacity: q.opacity, scale: String(q.scale) }}>{c.under}</div>
-    </div>
-  );
-};
-const NameTag: React.FC<{ n: (typeof NAMES)[number]; t: number; frame: number }> = ({ n, t, frame }) => {
-  const p = pop(t, n.from), out = ramp(t, n.to - 0.13, n.to - 0.01); let x = n.x ?? 540, y = n.y ?? 600;
-  if (n.pin) { const l = labels[n.pin], a = l.at[Math.min(l.at.length - 1, Math.max(0, frame - l.from))]; const half = n.text[0].length * n.size * 0.34; x = clamp(a[0] * 1080, 46 + half, 1034 - half); y = a[1] * 1920 - 96; }
-  return (
-    <div style={{ position: "absolute", left: x, top: y, translate: "-50% -50%", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, opacity: p.opacity * (1 - out), scale: String(p.scale) }}>
-      {n.text.map((w) => <div key={w} style={{ ...thick(n.size), color: GOLD }}>{w}</div>)}
-    </div>
-  );
-};
+
+const Big: React.FC<{ title: Title; t: number }> = ({ title, t }) => (
+  <div style={{ position: "absolute", top: title.top, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+    {title.rows.map((r) => <Cards key={r.text} row={r} at={r.at ?? title.from} to={title.to} t={t} first={title.from === 0 && !r.at} />)}
+  </div>
+);
+
 const Caption: React.FC<{ c: Card; t: number }> = ({ c, t }) => {
-  const size = c.soft ? 66 : 84, out = c.to >= score.duration ? 0 : ramp(t, c.to - 0.1, c.to - 0.01);
+  const size = c.soft ? 66 : 84, out = c.to >= score.duration ? 0 : ramp(t, c.to - 0.09, c.to - 0.01);
   return (
-    <div style={{ position: "absolute", left: 40, right: 40, top: 1385, translate: "0 -50%", display: "flex", flexDirection: "column", alignItems: "center", rowGap: size * 0.14, opacity: (1 - out) * (c.soft ? 0.96 : 1) }}>
+    <div style={{ position: "absolute", left: 40, right: 40, top: c.soft ? 1500 : 1385, translate: "0 -50%", display: "flex", flexDirection: "column", alignItems: "center", rowGap: size * 0.14, opacity: (1 - out) * (c.soft ? 0.96 : 1), filter: `drop-shadow(0 ${(size * 0.05).toFixed(1)}px ${(size * 0.1).toFixed(1)}px rgba(0,0,0,.55))` }}>
       {[0, ...c.breaks].map((from, row, all) => (
         <div key={row} style={{ display: "flex", columnGap: size * 0.26 }}>
-          {c.words.slice(from, all[row + 1] ?? c.words.length).map(([w, at], i) => { const k = ramp(t, at - 0.03, at + 0.09), gold = w.startsWith("*"); return <span key={i} style={{ ...thick(size), fontWeight: c.soft ? 700 : 900, color: gold ? GOLD : WHITE, opacity: k, translate: `0 ${(1 - k) * 20}px` }}>{gold ? w.slice(1) : w}</span>; })}
+          {c.words.slice(from, all[row + 1] ?? c.words.length).map((w, i) => { const k = ramp(t, w.at - 0.05, w.at + 0.07); return <span key={i} style={{ ...thick(size), fontWeight: c.soft ? 700 : 900, color: w.gold ? GOLD : WHITE, opacity: k, translate: `0 ${(1 - k) * 20}px` }}>{w.text}</span>; })}
         </div>
       ))}
     </div>
   );
 };
 
-/** Everything that is written on the film. One text at a time; only names of places stand together. */
+/** Everything that is written on the film. One text at a time. */
 export const Words: React.FC = () => {
-  const t = useTime(), frame = useCurrentFrame();
-  const c = CARDS.find((x) => t >= x.words[0][1] - 0.03 && t < x.to);
+  const t = useTime(), title = TITLES.find((x) => t >= x.from && t < x.to), c = title ? undefined : CARDS.find((x) => t >= x.from - 0.05 && t < x.to);
   return (
     <AbsoluteFill>
-      {TITLES.filter((x) => t >= x.from && t < x.to).map((x) => <Big key={x.from} title={x} t={t} />)}
-      {COUNTS.filter((x) => t >= x.from && t < x.to).map((x) => <Count key={x.from} c={x} t={t} />)}
-      {NAMES.filter((x) => t >= x.from - 0.03 && t < x.to).map((x) => <NameTag key={x.text[0]} n={x} t={t} frame={frame} />)}
+      {title ? <Big title={title} t={t} /> : null}
       {c ? <Caption c={c} t={t} /> : null}
     </AbsoluteFill>
   );

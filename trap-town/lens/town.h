@@ -27,7 +27,7 @@ namespace way_ { /** the middle of the road at z */ inline float mid(float z) { 
   /** Where the car is: fast through the paper, then the brakes. */
   inline float along(float T) { const float D = at("real") - at("race"); const float u = sat((T + .15f) / (D + .15f)); const float g = u < .72f ? u / .72f * .86f : .86f + .14f * (1 - powf(1 - (u - .72f) / .28f, 3.1f)); return mix(318.f, 15.5f, g); }
   /** The front behind which everything is real: it starts at the house and comes to meet us. */
-  inline float front(float T) { return mix(-70.f, 420.f, powf(sat((T - .75f) / 2.0f), 1.5f)); } }
+  inline float front(float T) { return mix(-70.f, 420.f, powf(sat((T / (at("real") - at("race")) - .28f) / .74f), 1.5f)); } }
 /** A lamp at p that shines on q: a square of light, `half` as wide. */
 inline void shineOn(World& w, V3 p, V3 q, float half, V3 col, float tight, float beam = 0) { const V3 f = norm(q - p), u = norm(cross(f, fabsf(f.y) > .98f ? V3{1, 0, 0} : V3{0, 1, 0})), v = cross(f, u); w.panels.push_back({p, u * half, v * half, col, tight, false, beam}); }
 

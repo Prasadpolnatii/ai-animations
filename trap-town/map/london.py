@@ -50,7 +50,7 @@ def streets(img, scale=1):
         for kinds in (("service",), ("pedestrian", "living_street", "residential", "unclassified"), ("tertiary",), ("secondary",), ("primary", "trunk")):
             for q, h, n in W:
                 if h not in kinds or q.tobytes() in gone: continue
-                w = size[h]; col = {"trunk": (240, 196, 80), "primary": (244, 206, 100), "secondary": (248, 226, 150)}.get(h, (255, 255, 253)) if pas else (150, 146, 134); cv2.polylines(img, [P(q)], False, col, max(1, round((w if pas else w + 3.6) * K)), cv2.LINE_AA, 4)
+                w = size[h]; col = {"trunk": (226, 214, 188), "primary": (232, 221, 197), "secondary": (243, 236, 218)}.get(h, (255, 255, 253)) if pas else (150, 146, 134); cv2.polylines(img, [P(q)], False, col, max(1, round((w if pas else w + 3.6) * K)), cv2.LINE_AA, 4)
 streets(im); pic = Image.fromarray(im); d = ImageDraw.Draw(pic); f = ImageFont.truetype(str(FONTS / "JosefinSans.ttf"), 92); f.set_variation_by_axes([700])
 for s, la, lo in (("SOHO", 51.5136, -.1365), ("COVENT GARDEN", 51.5117, -.1240), ("HOLBORN", 51.5180, -.1175), ("THE CITY", 51.5145, -.0920), ("WESTMINSTER", 51.4980, -.1330), ("SOUTHWARK", 51.5035, -.0950), ("BLOOMSBURY", 51.5215, -.1290), ("CLERKENWELL", 51.5235, -.1050), ("MAYFAIR", 51.5095, -.1475), ("WATERLOO", 51.5025, -.1140)):
     x, y = ((lo - LO) * KX + HALF) * K, ((LA - la) * KY + HALF) * K; w = sum(d.textlength(c, f) + 26 for c in s); x -= w / 2
