@@ -78,20 +78,28 @@ export const CARDS: Card[] = (() => {
   return all.map((c, k) => ({ ...c, to: Math.min(c.to, all[k + 1] ? all[k + 1].from - 0.05 : score.duration + 1, ...TITLES.filter((t) => t.from > c.from).map((t) => t.from - 0.03)) }));
 })();
 
-/** A round, even outline: the letter in ink, moved a little into every direction. */
-const ring = (r: number) => [[1, 32], [0.62, 16], [0.3, 8]].flatMap(([k, n]) => Array.from({ length: n }, (_, i) => `${(r * k * Math.cos((i * 2 * Math.PI) / n)).toFixed(2)}px ${(r * k * Math.sin((i * 2 * Math.PI) / n)).toFixed(2)}px 0 ${INK}`)).join(", ");
+/** A round, even outline: the letter in ink, moved a little into every direction. A large letter needs more of them, or its corners become stairs in 4K. */
+const ring = (r: number) => [[1, r < 7 ? 32 : Math.ceil(r * 5.2)], [0.62, 16], [0.3, 8]].flatMap(([k, n]) => Array.from({ length: n }, (_, i) => `${(r * k * Math.cos((i * 2 * Math.PI) / n)).toFixed(2)}px ${(r * k * Math.sin((i * 2 * Math.PI) / n)).toFixed(2)}px 0 ${INK}`)).join(", ");
 const thick = (size: number): React.CSSProperties => ({ fontFamily: inter, fontWeight: 900, fontSize: size, lineHeight: 1, letterSpacing: size * -0.004, wordSpacing: size * 0.05, whiteSpace: "pre", textShadow: ring(size * 0.075) });
 
 /** Every letter is a piece of card that lies flat, springs up on its lower edge, and falls flat again when it is no longer needed: like the town itself. */
 export const Cards: React.FC<{ row: Row; at: number; to: number; t: number; first?: boolean }> = ({ row, at, to, t, first }) => {
   const text = row.count ? String(Math.round(row.count * easeOut(t, at, at + 0.62, 2.2))).padStart(1) : row.text, letters = [...text], n = letters.length;
+  const pose = letters.map((_, i) => {
+    const u = n > 1 ? i / (n - 1) : 0, a = t - at - u * Math.min(0.018 * n, 0.13), b = t - (to - 0.24) - u * 0.07;
+    const up = first ? 1 : a <= 0 ? 0 : 1 - Math.exp(-a * 15) * Math.cos(a * 21), down = to >= score.duration || b <= 0 ? 0 : clamp(b / 0.16) ** 2;
+    return (1 - up) * 92 - down * 90;
+  });
+  // first all outlines, then all faces: no letter bites into its neighbour
   return (
-    <div style={{ display: "flex", justifyContent: "center", height: row.size * 1.02, perspective: 1500, perspectiveOrigin: "50% 80%", filter: `drop-shadow(0 ${(row.size * 0.04).toFixed(1)}px ${(row.size * 0.08).toFixed(1)}px rgba(0,0,0,.5))`, fontVariantNumeric: "tabular-nums" }}>
-      {letters.map((c, i) => {
-        const u = n > 1 ? i / (n - 1) : 0, a = t - at - u * Math.min(0.018 * n, 0.13), b = t - (to - 0.24) - u * 0.07;
-        const up = first ? 1 : a <= 0 ? 0 : 1 - Math.exp(-a * 15) * Math.cos(a * 21), down = to >= score.duration || b <= 0 ? 0 : clamp(b / 0.16) ** 2, angle = (1 - up) * 92 - down * 90;
-        return <span key={i} style={{ ...thick(row.size), color: row.gold ? GOLD : WHITE, display: "inline-block", minWidth: c === " " ? row.size * 0.29 : undefined, transformOrigin: "50% 88%", transform: `rotateX(${angle.toFixed(2)}deg)`, opacity: Math.abs(angle) > 88 ? 0 : 1 }}>{c}</span>;
-      })}
+    <div style={{ position: "relative", alignSelf: "stretch", height: row.size * 1.02, filter: `drop-shadow(0 ${(row.size * 0.04).toFixed(1)}px ${(row.size * 0.08).toFixed(1)}px rgba(0,0,0,.5))` }}>
+      {[INK, row.gold ? GOLD : WHITE].map((color, face) => (
+        <div key={face} style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", perspective: 1500, perspectiveOrigin: "50% 80%", fontVariantNumeric: "tabular-nums" }}>
+          {letters.map((c, i) => (
+            <span key={i} style={{ ...thick(row.size), ...(face ? { textShadow: "none" } : null), color, display: "inline-block", minWidth: c === " " ? row.size * 0.29 : undefined, transformOrigin: "50% 88%", transform: `rotateX(${pose[i].toFixed(2)}deg)`, opacity: Math.abs(pose[i]) > 88 ? 0 : 1 }}>{c}</span>
+          ))}
+        </div>
+      ))}
     </div>
   );
 };
