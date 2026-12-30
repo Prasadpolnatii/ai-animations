@@ -224,10 +224,13 @@ def hand_drums():
 
 # ---------------------------------------------------------------- the sounds of things
 def rush(d, lo, hi, peak=0.6, pan=(0, 0)):
-    """Air rushing past: noise whose colour rises and falls."""
-    n = int(d * SR); t = np.arange(n) / n; x = rng.standard_normal(n); out = np.zeros(n); steps = 28
+    """Air rushing past: noise whose colour rises and falls. Its 28 colours melt into each other."""
+    n = int(d * SR); t = np.arange(n) / n; x = rng.standard_normal(n); out = np.zeros(n); steps = 28; L = max(8, min(400, n // steps // 2 - 1))
     for k in range(steps):
-        a, b = k * n // steps, (k + 1) * n // steps; c = lo * (hi / lo) ** np.exp(-((k / steps - peak) / 0.33) ** 2); out[a:b] = bandpass(x[max(0, a - 800) : b], c * 0.6, c * 1.7)[-(b - a) :]
+        a, b = k * n // steps, (k + 1) * n // steps; c = lo * (hi / lo) ** np.exp(-((k / steps - peak) / 0.33) ** 2); i, j = max(0, a - L) if k else 0, min(n, b + L) if k < steps - 1 else n; h = max(0, i - 900); y = bandpass(x[h:j], c * 0.6, c * 1.7)[i - h :]; w = np.ones(j - i)
+        if k: w[: 2 * L] = np.linspace(0, 1, 2 * L)
+        if k < steps - 1: w[-2 * L :] *= np.linspace(1, 0, 2 * L)
+        out[i:j] += y * w
     out *= np.where(t < peak, (t / peak) ** 2.2, ((1 - t) / (1 - peak)) ** 1.6); p = np.linspace(pan[0], pan[1], n); return np.stack([out * np.cos((p + 1) * np.pi / 4), out * np.sin((p + 1) * np.pi / 4)], 1) * 1.6
 
 
@@ -264,7 +267,8 @@ def brass(f=1250, d=2.2, size=1.0):
 
 
 def heart(size=1.0):
-    t = secs(0.42); one = lambda s: np.where(t > s, np.sin(2 * np.pi * np.cumsum(46 + 40 * np.exp(-np.maximum(0, t - s) * 45)) / SR) * np.exp(-np.maximum(0, t - s) * 17), 0); return size * (one(0) + 0.7 * one(0.19))
+    def one(a): u = np.maximum(0, secs(0.46) - a); return np.sin(2 * np.pi * (46 * u + 40 / 45 * (1 - np.exp(-u * 45)))) * np.exp(-u * 17) * np.minimum(1, u / 0.006)
+    return size * (one(0) + 0.7 * one(0.19)) * np.minimum(1, (0.46 - secs(0.46)) / 0.05)
 
 
 def splash(size=1.0):
