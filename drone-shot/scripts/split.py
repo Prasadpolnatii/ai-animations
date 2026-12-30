@@ -7,7 +7,7 @@ import json, pathlib, sys
 
 S = json.loads((pathlib.Path(__file__).resolve().parent.parent / "src" / "score.json").read_text()); M, FPS, N = S["marks"], S["fps"], round(S["duration"] * S["fps"])
 # how long one picture of each scene takes, measured: only the proportions matter
-EFFORT = dict(town=13, gas=13, light=6.6, names=7, cross=8, low=11.5, wait=12.3, glass=14, snap=13.4, race=17, real=16, named=14, porch=10, deed=8, shadow=9.5, dawn=9, flip=8, phone=8.5, fall=11, atlas=7, fold=6, ring=12)
+EFFORT = dict(hook=10.1, drones=5.5, dive=4.5, wrong=3.4, moses=5.9, nebo=6.3, look=8.3, west=4.6, list=3.4, map=4.1, flight=4.5, gilead=4, manasseh=4.4, zoar=4, could=5.1, curve=4, yes=3.6, tenth=4.2, verse=4.7, saw=5, showed=5.2, whole=6, god=8.5, eyes=18.5, cross=6, dies=4.6, river=5.2, once=4.5, later=4, wake=8.4, beside=5.6, two=7.8, where=4.2, tabor=3.9, right=4.2, atlast=4.7, informative=4, next=3.5, closer=5)
 
 def effort(frame):
     return max((M[k], v) for k, v in EFFORT.items() if M[k] <= frame / FPS + 1e-4)[1]
