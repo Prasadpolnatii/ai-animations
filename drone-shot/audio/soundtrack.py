@@ -68,15 +68,22 @@ def secs(d):
 
 
 # ---------------------------------------------------------------- the music
-ROOTS = "D Bb D Eb D F G D Bb D D A D Bb F C G D Bb F G Eb A D Bb F C G A D G B A D G Bb A D G D B G A D G D G D A".split()                 # one harmony a bar
-KIND = "m M m M m M m m M m m M m M M M m m M M m M m m M M M m M M M m M m m M M M M M m M M M M M M m M".split()
 KEY = {"C": 0, "D": 2, "Eb": 3, "E": 4, "F": 5, "G": 7, "A": 9, "Bb": 10, "B": 11}
-assert len(ROOTS) == len(KIND) == BARS
+# the harmony changes when the picture changes: (second, chord); "m": minor
+HARMONY = [(0, "Dm"), (4 * BEAT, "Bb"), (8 * BEAT, "A"), (M["dive"], "Dm"), (M["wrong"], "Eb"), (M["moses"], "Dm"), (M["moses"] + 4 * BEAT, "F"), (M["look"], "Gm"), (M["west"], "Dm"), (M["north"], "F"), (M["south"], "Bb"), (M["east"], "A"), (M["list"], "Dm"), (M["map"], "A"),
+           (48 * BEAT, "Dm"), (52 * BEAT, "Bb"), (56 * BEAT, "F"), (60 * BEAT, "C"), (64 * BEAT, "Gm"), (M["calc"], "Dm"), (M["yes"], "F"), (M["nosea"], "Gm"), (M["nodan"], "Eb"), (M["tenth"], "Am"), (M["light"], "Dm"), (M["round"], "Bb"), (M["remember"], "Dm"), (M["verse"], "F"), (M["saw"], "Gm"),
+           (M["showed"], "A"), (M["whole"], "D"), (M["god"], "G"), (M["eyes"], "Bm"), (M["cross"], "A"), (HALT, "Dm"), (M["once"], "Bb"), (M["later"] - 0.35, "Gm"), (WATER, "A"), (LIGHT, "D"), (LIGHT + 4 * BEAT, "G"), (M["two"], "D"), (M["where"], "Bm"), (M["tradition"] - 0.6, "A"), (M["tabor"], "D"), (M["right"] + 4 * BEAT, "G"), (M["atlast"], "D"), (M["informative"], "G"), (M["next"], "Dm"), (M["closer"], "A")]
+assert all(a < b for (a, _), (b, _) in zip(HARMONY, HARMONY[1:])), HARMONY
 
 
-def tones(bar, low=48):
-    """Root, third, fifth of a bar, as piano keys from `low` upward."""
-    r = KEY[ROOTS[bar % BARS]]; k = low + (r - low) % 12; return k, k + (3 if KIND[bar % BARS] == "m" else 4), k + 7
+def harmony(t):
+    """Which harmony is on at second t: its root, minor or not, and when it ends."""
+    k = max(i for i, (a, _) in enumerate(HARMONY) if a <= t % DUR + 1e-3); name = HARMONY[k][1]; return KEY[name.rstrip("m")], name.endswith("m"), HARMONY[k + 1][0] if k + 1 < len(HARMONY) else DUR
+
+
+def tones(t, low=48):
+    """Root, third, fifth at second t, as piano keys from `low` upward."""
+    r, minor, _ = harmony(t); k = low + (r - low) % 12; return k, k + (3 if minor else 4), k + 7
 
 
 def music():
@@ -93,8 +100,8 @@ def music():
             n, b = w.split(":"); out.append((None if n == "-" else n[:-1] + str(int(n[-1]) + up), t)); t += float(b) * BEAT
         part.line(out + [(None, t)], v, legato)
 
-    def all_of(bar, at, length, v=100, who=(("trombones", 43, 1.0), ("horns", 50, .95), ("choir", 57, .85), ("strings", 62, .95))):
-        for n, low, g in who: [p[n].note(k, at, length, v * g) for k in tones(bar, low)]
+    def all_of(at, length, v=100, who=(("trombones", 43, 1.0), ("horns", 50, .95), ("choir", 57, .85), ("strings", 62, .95))):
+        for n, low, g in who: [p[n].note(k, at, length, v * g) for k in tones(at + 0.02, low)]
 
     def drum(t, v, k="D2"): p["taiko"].note(k, t, 0.6, min(127, v)); p["taiko"].note("A1", t, 0.6, min(127, v * 0.85))
     def run(a, b, lo, hi, who=("violins", "harp"), v0=56, v1=104, steps=(0, 2, 3, 5, 7, 8, 10)):
@@ -106,9 +113,9 @@ def music():
     loud = curve((0, 92), (2.2, 78), (4.2, 88), (M["dive"], 116), (M["wrong"], 104), (M["wrong"] + 0.3, 0), (M["moses"], 0), (M["look"], 0), (M["west"] - 0.4, 0), (M["west"], 96), (M["list"] - 0.3, 108), (M["list"], 0), (M["map"], 0), (M["flight"], 88), (M["gilead"], 104), (M["zoar"], 116), (M["could"] - 0.2, 70), (M["could"] + 0.5, 0), (M["calc"], 0), (M["curve"], 62), (M["yes"], 78), (HIDDEN[0] - 0.3, 86), (HIDDEN[0], 0), (HIDDEN[0] + 0.8, 60), (HIDDEN[1] - 0.2, 84), (HIDDEN[1], 0), (M["light"] - 0.3, 0), (M["light"] + 0.4, 74), (M["round"] + 1.2, 58), (M["remember"], 0), (M["verse"] - 0.1, 0), (M["verse"] + 0.4, 80), (M["verse"] + 1.4, 0),
                  (M["showed"] - 0.5, 0), (M["showed"] + 0.8, 72), (M["whole"], 112), (M["god"] - 0.3, 106), (M["god"] + 0.3, 0), (M["cross"] - 0.3, 0), (M["cross"], 90), (HALT - 0.02, 120), (HALT, 0), (M["once"] + 1.0, 0), (M["later"] - 0.4, 66), (WATER, 112), (M["wake"] - 0.15, 104), (M["wake"], 0), (M["two"], 0), (M["where"], 0), (M["tabor"] - 0.1, 0), (M["tabor"] + 0.2, 80), (M["right"], 74), (M["atlast"], 96), (M["informative"], 70), (M["informative"] + 1.0, 34), (M["next"] - 0.3, 44), (M["next"], 0), (M["closer"] - 0.1, 0), (M["closer"] + 0.3, 84), (DUR, 96), (DUR + 5, 0))
     for h in range(16 * BARS):
-        t = h * BEAT / 4; bar, i = h // 16, h % 16; v = loud[int(t * SR)]
+        t = h * BEAT / 4; i = h % 16; v = loud[int(t * SR)]
         if v < 14: continue
-        r, th, f = tones(bar, 38); R, TH, F_ = tones(bar, 57); v *= (1.12 if i % 8 == 0 else 1.0 if i % 4 == 0 else 0.76) * rng.uniform(0.95, 1.05); e = rng.uniform(0, 0.005)
+        r, th, f = tones(t + 0.03, 38); R, TH, F_ = tones(t + 0.03, 57); v *= (1.12 if i % 8 == 0 else 1.0 if i % 4 == 0 else 0.76) * rng.uniform(0.95, 1.05); e = rng.uniform(0, 0.005)
         low = (r, r + 12, f, r + 12, th + 12, r + 12, f, r + 12, r, r + 12, f, r + 12, th + 12, f, r + 12, f)[i]; high = (R, F_, R + 12, F_, TH + 12, F_, R + 12, F_, R, F_, R + 12, F_, TH + 12, R + 12, F_, TH)[i]
         p["cello"].note(low, t + e, BEAT * 0.22, v)
         if v > 60: p["viola"].note(high, t + e, BEAT * 0.21, v * 0.74)
@@ -117,24 +124,24 @@ def music():
     sw = ((0, 100), (2, 78), (4.2, 88), (4.5, 112), (6.4, 104), (6.7, 60), (8.4, 88), (8.6, 66), (11, 82), (12.4, 70), (14.3, 106), (17.7, 104), (18.1, 0), (21.4, 0), (22.2, 92), (24, 100), (31.8, 118), (32.9, 82), (34.6, 44), (35.4, 30), (38.6, 72), (40.8, 60), (HIDDEN[0], 20), (43.6, 40), (HIDDEN[1], 18), (46.6, 34), (48.3, 62), (51, 74), (52.1, 52), (53.6, 40), (56.2, 44), (58.4, 120), (60.2, 118), (60.7, 46), (62.5, 54), (64.1, 50), (HALT - 0.1, 116), (HALT, 0), (M["once"], 0), (M["once"] + 0.6, 40), (72.6, 76), (WATER, 112), (74.7, 100), (74.85, 14), (LIGHT - 0.05, 10), (LIGHT, 118), (77, 96), (80.4, 92), (81, 52), (84.3, 50), (84.7, 104), (87, 84), (89.8, 118), (91.2, 96), (92.2, 58), (93.9, 46), (94.2, 0), (96.7, 0), (97.9, 108), (DUR + 5, 40))
     for name in ("slow_strings", "slow2", "strings", "bass"):
         for (a, x), (b, y) in zip(sw, sw[1:]): p[name].swell(a, b, x, y)
-    for b in range(BARS):
-        a, d = T(b), 4 * BEAT * 1.05; e = a + d
-        for s0, s1 in ((M["list"] - 0.1, M["map"]), silent, (M["next"] + 0.1, M["closer"])):               # a page, the river, the page again: no carpet
+    full = [(0, M["wrong"]), (M["west"], M["list"]), (M["flight"], M["could"]), (M["showed"], M["god"]), (WATER, M["wake"]), (LIGHT, M["two"]), (M["tabor"], M["right"]), (M["atlast"], M["informative"]), (M["closer"], DUR + 1)]
+    for (a, _), (e, _) in zip(HARMONY, HARMONY[1:] + [(DUR, "")]):
+        for s0, s1 in ((M["list"] - 0.1, M["map"]), silent, (M["wake"] - 0.02, LIGHT), (M["next"] + 0.1, M["closer"])):               # a page, the river, the sleepers, the page again: no carpet
             if s0 <= a < s1: a = min(s1, e)
             elif a < s0 < e: e = s0
-        if e - a < 0.15: continue
-        r, th, f = tones(b, 50); [p["slow_strings"].note(k, a, e - a, 74) for k in (r, f, r + 12)]; [p["slow2"].note(k, a, e - a, 66) for k in (th + 12, f + 12)]; p["bass"].note(tones(b, 26)[0], a, e - a, 86)
-        if b in (0, 1, 2, 7, 8, 11, 12, 13, 14, 15, 28, 29, 32, 36, 37, 38, 42, 43, 44, 45, 48): [p["strings"].note(k, a, e - a, 72) for k in (r + 12, th + 12, f + 12, r + 24)]
+        if e - a < 0.12: continue
+        d = e - a + 0.05; r, th, f = tones(a + 0.03, 50); [p["slow_strings"].note(k, a, d, 74) for k in (r, f, r + 12)]; [p["slow2"].note(k, a, d, 66) for k in (th + 12, f + 12)]; p["bass"].note(tones(a + 0.03, 26)[0], a, d, 86)
+        if inside(a + 0.05, *full): [p["strings"].note(k, a, d, 72) for k in (r + 12, th + 12, f + 12, r + 24)]
     # 3 the hook, and over the edge
-    all_of(0, 0.0, 1.5, 112); p["tuba"].note(26, 0.0, 2.0, 112); drum(0.0, 124); flight = "D4:1 A4:1.5 G4:.5 F4:1 | E4:.5 F4:.5 D4:1 Bb3:1 C4:1"; tune(p["horns"], flight, 0.02, 98); tune(p["cello2"], flight, 0.02, 92, -1); run(M["dive"] - 0.62, M["dive"], 62, 93)
-    all_of(2, M["dive"], 1.8, 120); p["tuba"].note(26, M["dive"], 2.0, 120); drum(M["dive"], 127); tune(p["trombones"], "D4:.5 F4:.5 A4:1 G4:.5 F4:.5 E4:.8", M["dive"] + 0.02, 96); tune(p["violins"], "D5:.5 F5:.5 A5:1 G5:.5 F5:.5 E5:.8", M["dive"] + 0.02, 78); run(M["dive"] + 0.35, M["wrong"], 98, 45, ("harp", "violins"), 88, 60)
+    all_of(0.0, 1.5, 112); p["tuba"].note(26, 0.0, 2.0, 112); drum(0.0, 124); flight = "D4:1 A4:1.5 G4:.5 F4:1 | E4:.5 F4:.5 D4:1 A#3:1 C4:.8"; tune(p["horns"], flight, 0.02, 98); tune(p["cello2"], flight, 0.02, 92, -1); run(M["dive"] - 0.62, M["dive"], 62, 93)
+    all_of(M["dive"], 1.8, 120); p["tuba"].note(26, M["dive"], 2.0, 120); drum(M["dive"], 127); tune(p["trombones"], "D4:.5 F4:.5 A4:1 G4:.5 F4:.5 D4:.8", M["dive"] + 0.02, 96); tune(p["violins"], "D5:.5 F5:.5 A5:1 G5:.5 F5:.5 D5:.8", M["dive"] + 0.02, 78); run(M["dive"] + 0.35, M["wrong"], 98, 45, ("harp", "violins"), 88, 60)
     # 4 something does not add up: a harmony that does not belong here; stars
-    w = M["wrong"]; [p["tremolo"].note(k, w, M["moses"] - w - 0.1, 80) for k in (63, 67, 70, 74)]; p["tremolo"].swell(w, w + 1.1, 30, 104).swell(w + 1.1, M["moses"], 104, 20); p["bells"].note(39, w + 0.05, 2.6, 66); [p["celesta"].note(k, w + 0.18 + 0.13 * j, 0.9, 58 + 2 * j) for j, k in enumerate((87, 82, 79, 74, 79, 82, 86, 91, 86, 82))]; run(M["moses"] - 0.75, M["moses"] - 0.05, 55, 86, ("harp",), 40, 84)
+    w = M["wrong"]; [p["tremolo"].note(k, w, M["moses"] - w - 0.1, 80) for k in (63, 67, 70, 74)]; p["tremolo"].swell(w, w + 1.1, 30, 104).swell(w + 1.1, M["moses"], 104, 20); p["bells"].note(39, w + 0.05, 2.6, 66); [p["celesta"].note(k, w + 0.18 + 0.13 * j, 0.5, 58 + 2 * j) for j, k in enumerate((87, 82, 79, 75, 79, 82, 87, 91, 87, 82))]; run(M["moses"] - 0.75, M["moses"] - 0.05, 55, 86, ("harp",), 40, 84, (0, 1, 3, 5, 8, 10))
     # 5 the old man: a noble song of the cello
-    m = M["moses"]; tune(p["cello2"], "D3:1.5 A3:.5 G3:1 F3:1 | A3:2 C4:1 A3:1 | Bb3:1.5 A3:.5 G3:1 Bb3:1", m, 98); tune(p["horns"], "D4:4 | C4:2 F4:2 | D4:2", m, 58); [p["harp"].note(k, m + 0.5 * BEAT * j, 1.2, 60) for j, k in enumerate((50, 57, 62, 65, 69, 65, 62, 57, 53, 60, 65, 69, 72, 69, 65, 60))]
+    m = M["moses"]; tune(p["cello2"], "D3:1.5 A3:.5 G3:1 F3:1 | A3:2 C4:1.8 | A#3:1.5 A3:.5 G3:1 A#3:.8", m, 98); tune(p["horns"], "D4:4 | C4:2 F4:1.8 | D4:2", m, 58); [p["harp"].note(k, m + 0.5 * BEAT * j, 1.2, 60) for j, k in enumerate((50, 57, 62, 65, 69, 65, 62, 57, 53, 60, 65, 69, 72, 69, 65, 60))]
     [p["tremolo"].note(k, M["look"], M["west"] - M["look"], 80) for k in (62, 67, 70, 74, 79)]; p["tremolo"].swell(M["look"], M["west"], 14, 122); [p["timpani"].note("D2", M["west"] - 1.3 + 0.065 * j, 0.1, 22 + 3.6 * j) for j in range(20)]
     # 6 west, north, south, east: four blows, four harmonies
-    for t, chord, low in ((M["west"], (50, 57, 62, 65), 26), (M["north"], (53, 60, 65, 69), 29), (M["south"], (46, 58, 62, 65), 34), (M["east"], (45, 57, 61, 64, 69), 33)): [(p["trombones"].note(k, t, 0.62, 112), p["horns"].note(k + 12, t, 0.62, 104), p["strings"].note(k + 12, t, 0.7, 100)) for k in chord]; p["tuba"].note(low, t, 0.7, 118); p["choir"].note(chord[-1] + 12, t, 0.7, 88); drum(t, 122); p["bells"].note(chord[1] + 12, t, 1.6, 54)
+    for t, chord, low in ((M["west"], (50, 57, 62, 65), 26), (M["north"], (53, 60, 65, 69), 29), (M["south"], (46, 58, 62, 65), 34), (M["east"], (45, 57, 61, 64, 69), 33)): [(p["trombones"].note(k, t, 0.62, 100), p["horns"].note(k + 12, t, 0.62, 86), p["strings"].note(k + 12, t, 0.7, 90)) for k in chord]; p["tuba"].note(low, t, 0.7, 118); p["choir"].note(chord[-1] + 12, t, 0.7, 88); drum(t, 122); p["bells"].note(chord[1] + 12, t, 1.6, 54)
     run(M["list"] - 0.62, M["list"] - 0.02, 57, 100, ("violins", "harp", "flute"), 70, 118); drum(M["list"], 88)
     # 7 a boring list: one finger, one clock
     for a, b in ((M["list"] + 0.05, M["map"] - 0.05), (M["next"] + 0.12, M["closer"] - 0.05)):
@@ -142,16 +149,16 @@ def music():
         for i, x in enumerate(beats): p["pizz"].note((50, 57, 53, 57)[x % 4], x * BEAT, 0.25, 66 if x % 4 == 0 else 54); p["woodblock"].note(72 if x % 2 else 76, x * BEAT + 0.5 * BEAT, 0.08, 40)
         tune(p["piano"], "D5:1 D5:1 D5:1 D5:1 D5:1 D5:1", k0 * BEAT, 34)
     # 8 the mountains push through the page; the great flight: a name, a chord, a bell
-    a, f = M["map"], M["flight"]; [p["timpani"].note("A1", a + 0.045 * j, 0.08, 34 + 4.6 * j) for j in range(int((f + 0.1 - a) / 0.045))]; run(a + 0.02, f + 0.10, 45, 93, ("harp", "violins", "viola"), 46, 116); drum(f + 0.02, 122); all_of(11, f + 0.02, 1.6, 108)
+    a, f = M["map"], M["flight"]; [p["timpani"].note("A1", a + 0.045 * j, 0.08, 34 + 4.6 * j) for j in range(int((f + 0.1 - a) / 0.045))]; run(a + 0.02, f + 0.10, 45, 93, ("harp", "violins", "viola"), 46, 116); drum(f + 0.02, 122); all_of(f + 0.02, 1.6, 108)
     song = "A3:1 C#4:.5 E4:.5 A4:1.5 G4:.5 | F4:1 D4:.5 F4:.5 A4:1.5 G4:.5 | F4:1 D4:.5 F4:.5 Bb4:2 | A4:1 F4:.5 A4:.5 C5:1.5 Bb4:.5 | G4:1 E4:.5 G4:.5 C5:1 E5:1 | D5:3"
-    tune(p["horns"], song, T(11), 110); tune(p["trombones"], song, T(11), 88, -1); tune(p["violins"], song, T(11), 88, 1); tune(p["trumpet"], song, T(11), 56); [p["choir"].note(k, T(b), 3.9 * BEAT, 84) for b in (12, 13, 14, 15) for k in tones(b, 57)]
-    for i, t in enumerate(NAMES): b = min(BARS - 1, int(t / (4 * BEAT))); r, th, q = tones(b, 74); p["bells"].note(r, t, 1.8, 74); [p["glock"].note(k + 12, t + 0.03 * j, 0.7, 60) for j, k in enumerate((r, th, q))]; drum(t, 96 + 2 * i); p["tuba"].note(tones(b, 26)[0], t, 0.5, 100)
+    tune(p["horns"], song, T(11), 110); tune(p["trombones"], song, T(11), 88, -1); tune(p["violins"], song, T(11), 88, 1); tune(p["trumpet"], song, T(11), 56); [p["choir"].note(k, T(b), 3.9 * BEAT, 84) for b in (12, 13, 14, 15) for k in tones(T(b) + 0.02, 57)]
+    for i, t in enumerate(NAMES): r, th, q = tones(t + 0.02, 74); left = max(0.35, min(1.2, harmony(t + 0.02)[2] - t)); p["bells"].note(r, t, left, 74); [p["glock"].note(k + 12, t + 0.03 * j, min(0.7, left), 60) for j, k in enumerate((r, th, q))]; drum(t, 96 + 2 * i); p["tuba"].note(tones(t + 0.02, 26)[0], t, 0.5, 100)
     # 9 but could he really see it? The harmony waits; night
     c = M["could"]; [p["oohs"].note(k, c, M["calc"] - c, 74) for k in (55, 62, 67, 70)]; p["oohs"].swell(c, c + 0.8, 40, 100).swell(c + 0.8, M["calc"], 100, 10); tune(p["ney"], "D5:1.5 C5:.5 Bb4:1 A4:2", c + 0.75, 66)
     # 10 the light runs over the land: glass and harp, climbing with it; then three times: hidden
     a, b = M["calc"] + 0.10, M["yes"] - 0.45; k = [n for n in range(50, 102) if (n - 2) % 12 in (0, 3, 5, 7, 10)]
     for j in range(len(k) * 2 - 1): t = a + (b - a) * (j / (2 * len(k))) ** 0.92; n = k[j // 2] if j % 2 == 0 else k[min(len(k) - 1, j // 2 + 2)]; p["celesta"].note(min(100, n), t, 0.8, 50 + 0.8 * j); p["harp"].note(n, t, 1.0, 48 + 0.9 * j); (p["piano"].note(n - 12, t, 0.6, 40 + 0.6 * j) if j % 2 == 0 else None)
-    p["choir"].swell(a, b, 10, 96); [p["choir"].note(x, a, M["nosea"] - a, 78) for x in (62, 65, 69)]; p["choir"].swell(b, M["nosea"], 96, 70); all_of(19, SAID["D2"][1], 1.0, 92, (("horns", 53, 1), ("strings", 65, .9))); [p["bells"].note(x, SAID["D2"][1], 2.2, 66) for x in (65, 72, 77)]
+    p["choir"].swell(a, b, 10, 96); [p["choir"].note(x, a, M["yes"] - a, 78) for x in (62, 65, 69)]; [p["choir"].note(x, M["yes"], M["nosea"] - M["yes"], 78) for x in (60, 65, 69)]; p["choir"].swell(b, M["nosea"], 96, 60); all_of(SAID["D2"][1], 1.0, 92, (("horns", 53, 1), ("strings", 65, .9))); [p["bells"].note(x, SAID["D2"][1], 2.2, 66) for x in (65, 72, 77)]
     for t, chord, v in ((HIDDEN[0], (31, 38, 43), 118), (HIDDEN[1], (27, 34, 39), 122), (HIDDEN[2], (33, 40, 45), 127)): [p["piano2"].note(x, t, 2.6, v * 0.82) for x in chord]; p["tuba"].note(chord[0], t, 1.0, v); [p["trombones"].note(x + 12, t, 0.7, v * 0.8) for x in chord]; drum(t, v); drum(t + 0.05, v * 0.7)
     [p["tremolo"].note(x, M["tenth"], HIDDEN[2] - M["tenth"], 70) for x in (57, 60, 64)]; p["tremolo"].swell(M["tenth"], HIDDEN[2], 24, 112)
     # 11 north, along the last light: three notes that climb belong to the round mountain
@@ -164,9 +171,9 @@ def music():
     v = M["verse"]; run(v - 0.02, v + 1.35, 95, 50, ("harp", "violins"), 72, 46); [p["pizz"].note(x, M["saw"] + BEAT * j, 0.3, 62) for j, x in enumerate((43, 50, 55, 50, 46))]; p["cello2"].note(43, M["saw"], M["showed"] - M["saw"], 66).swell(M["saw"], M["showed"], 40, 86)
     # 13 the LORD showed him: out of one low note the whole orchestra, and minor turns to major
     s, w = M["showed"], M["whole"]; p["choir"].swell(s - 0.1, w, 20, 126).swell(w, M["god"], 126, 112); p["horns"].swell(s, w, 50, 124); [p["choir"].note(x, s, w - s, 104) for x in (57, 61, 64, 69)]; [p["timpani"].note("A1", s + 0.9 + 0.055 * j, 0.08, 20 + 3.4 * j) for j in range(int((w - s - 0.9) / 0.055))]; run(s + 0.7, w, 45, 98, ("violins", "harp", "viola"), 40, 122, (0, 2, 4, 5, 7, 9, 11)); [p["tremolo"].note(x, s, w - s, 90) for x in (69, 73, 76, 81)]; p["tremolo"].swell(s, w, 10, 124)
-    all_of(29, w, M["god"] - w, 122); p["tuba"].note(26, w, 2.0, 122); drum(w, 127); drum(w + 0.14, 100); [p["bells"].note(x, w + 0.02, 3.0, 90) for x in (62, 69, 74, 78)]; glory = "D5:1.5 A4:.5 F#5:1.5 E5:.5"; tune(p["trumpet"], glory, w, 92); tune(p["horns2"], glory, w, 118, -1); tune(p["violins"], glory, w, 100, 1); [drum(w + BEAT * x, g) for x, g in ((1, 84), (1.5, 72), (2, 112), (3, 92), (3.5, 84))]
+    all_of(w, M["god"] - w, 122); p["tuba"].note(26, w, 2.0, 122); drum(w, 127); drum(w + 0.14, 100); [p["bells"].note(x, w + 0.02, 3.0, 90) for x in (62, 69, 74, 78)]; glory = "D5:1.5 A4:.5 F#5:1.5 E5:.5"; tune(p["trumpet"], glory, w, 92); tune(p["horns2"], glory, w, 118, -1); tune(p["violins"], glory, w, 100, 1); [drum(w + BEAT * x, g) for x, g in ((1, 84), (1.5, 72), (2, 112), (3, 92), (3.5, 84))]
     # 14 He speaks: choir without words; one cello
-    g = M["god"]; [p["oohs"].note(x, g, M["cross"] - g - 0.1, 78) for x in (55, 62, 66, 71)]; p["oohs"].swell(g, g + 0.6, 60, 96).swell(g + 0.6, M["cross"], 96, 74); tune(p["cello2"], "D4:2 B3:1 A3:1 | F#4:2 E4:1 D4:1", M["eyes"] - 0.05, 78); [p["harp"].note(x, M["eyes"] + BEAT * 0.5 * j, 1.4, 52) for j, x in enumerate((59, 62, 66, 71, 74, 71, 66, 62))]
+    g = M["god"]; [p["oohs"].note(x, g, M["eyes"] - g, 78) for x in (55, 62, 67, 71)]; [p["oohs"].note(x, M["eyes"], M["cross"] - M["eyes"] - 0.1, 78) for x in (54, 62, 66, 71)]; p["oohs"].swell(g, g + 0.6, 60, 96).swell(g + 0.6, M["cross"], 96, 74); tune(p["cello2"], "D4:1.5 B3:.5 C#4:.5 F#4:1.6", M["eyes"] - 0.02, 78); [p["harp"].note(x, M["eyes"] + BEAT * 0.5 * j, 0.9, 52) for j, x in enumerate((59, 62, 66, 71, 74, 71, 66, 62))]
     # 15 but you will not cross over: down from the mountain, and stop
     c = M["cross"]; run(c - 0.05, HALT - 0.02, 90, 38, ("violins", "viola", "harp"), 92, 122); [drum(c + (HALT - c) * (j / 13) ** 0.86, 66 + 4.6 * j) for j in range(13)]; [p["tremolo"].note(x, c, HALT - c - 0.03, 92) for x in (57, 61, 64, 70)]; p["tremolo"].swell(c, HALT, 50, 127); [p["trombones"].note(x, c + 0.3, HALT - c - 0.33, 104) for x in (45, 52, 57)]; p["trombones"].swell(c + 0.3, HALT, 40, 124)
     # 16 the river: one reed; the last note of a piano
@@ -176,15 +183,17 @@ def music():
     while t < l - 0.35: q = (t - o - 0.55) / (l - 0.35 - o - 0.55); x = (62, 65, 70, 74, 77, 74, 70, 65)[j % 8]; p["harp"].note(x + (12 if q > 0.6 else 0), t, 0.5, 50 + 40 * q); p["celesta"].note(x + 12, t, 0.4, 44 + 34 * q); j += 1; t += BEAT * (0.5 - 0.30 * q)
     tune(p["horns"], "D4:1 F4:1 A4:1 Bb4:2", SAID["G1"][5] - 0.1, 70); run(l - 0.35, WATER, 45, 93, ("violins", "viola", "harp"), 46, 118); [p["timpani"].note("A1", WATER - 0.72 + 0.048 * i, 0.08, 30 + 5 * i) for i in range(15)]
     # 18 it crosses the river
-    all_of(36, WATER, 1.25, 116); p["tuba"].note(33, WATER, 1.2, 118); drum(WATER, 126); tune(p["horns2"], "A4:.5 C#5:.5 E5:1 A5:.6", WATER, 100, -1); tune(p["violins"], "A4:.5 C#5:.5 E5:1 A5:.6", WATER, 88, 1)
+    all_of(WATER, 1.15, 116); p["tuba"].note(33, WATER, 1.2, 118); drum(WATER, 126); tune(p["horns2"], "A4:.5 C#5:.5 E5:.8 A5:.5", WATER, 100, -1); tune(p["violins"], "A4:.5 C#5:.5 E5:.8 A5:.5", WATER, 88, 1)
     # 19 the light: it stands there at once, and stays
-    z = M["where"]; [p["choir"].note(x, LIGHT, z - LIGHT, 100) for x in (57, 62, 66, 69, 74)]; p["choir"].swell(LIGHT, LIGHT + 1.4, 126, 100).swell(LIGHT + 1.4, z, 100, 66); [p["oohs"].note(x, LIGHT, z - LIGHT + 1.2, 86) for x in (50, 57, 66)]; p["oohs"].swell(LIGHT, z + 1.2, 118, 30); [p["bells"].note(x, LIGHT + 0.01, 4.0, 88) for x in (50, 62, 69, 74, 78)]; [p["harp"].note(x, LIGHT + 0.02 * i, 2.4, 100 - i) for i, x in enumerate(n for n in range(38, 98) if (n - 2) % 12 in (0, 4, 7))]; [p["glock"].note(x, LIGHT + 0.12 + 0.11 * i, 1.6, 66 - 3 * i) for i, x in enumerate((86, 90, 93, 98, 93, 90, 86))]
-    tune(p["horns"], "D4:2 A4:2 | G4:1 B4:1 D5:2", T(37, 2.2), 80); tune(p["cello2"], "F#3:2 E3:1 D3:1 | A3:2.5", M["two"] - 0.05, 90); [p["harp2"].note(x, T(38) + BEAT * 0.5 * i, 1.6, 54) for i, x in enumerate((55, 62, 67, 71, 74, 71, 67, 62, 57, 62, 66, 69, 74, 69, 66, 62))]
+    z, g2, w2 = M["where"], LIGHT + 4 * BEAT, M["two"]
+    for a, b, ks, os_ in ((LIGHT, g2, (57, 62, 66, 69, 74), (50, 57, 66)), (g2, w2, (55, 62, 67, 71, 74), (50, 55, 67)), (w2, z, (57, 62, 66, 69, 74), (50, 57, 66))): [p["choir"].note(x, a, b - a + 0.03, 100) for x in ks]; [p["oohs"].note(x, a, b - a + 0.03, 86) for x in os_]
+    p["choir"].swell(LIGHT, LIGHT + 1.4, 126, 100).swell(LIGHT + 1.4, z, 100, 66); p["oohs"].swell(LIGHT, z, 118, 40); [p["bells"].note(x, LIGHT + 0.01, 4 * BEAT, 88) for x in (50, 62, 69, 74, 78)]; [p["harp"].note(x, LIGHT + 0.02 * i, 1.6, 100 - i) for i, x in enumerate(n for n in range(38, 98) if (n - 2) % 12 in (0, 4, 7))]; [p["glock"].note(x, LIGHT + 0.12 + 0.11 * i, 1.0, 66 - 3 * i) for i, x in enumerate((86, 90, 93, 98, 93, 90, 86))]
+    tune(p["horns"], "D4:2 A4:2 | G4:1 B4:1 D5:1.5", LIGHT, 80); tune(p["cello2"], "F#3:2 E3:1 D3:.5", M["two"], 90); [p["harp2"].note(x, g2 + BEAT * 0.5 * i, 0.9, 54) for i, x in enumerate((55, 62, 67, 71, 74, 71, 67))]; [p["harp2"].note(x, w2 + BEAT * 0.5 * i, 0.9, 54) for i, x in enumerate((57, 62, 66, 69, 74, 69, 66))]
     # 20 where was it? the question; then the three notes, and the mountain has its name
     p["celesta"].note(83, z + 0.1, 1.6, 60); p["celesta"].note(78, z + 0.1 + BEAT, 1.8, 52); tune(p["ney"], "B4:1 D5:1 C#5:2", SAID["H1"][1] + 0.1, 56); [p["tremolo"].note(x, M["tradition"] - 0.6, M["tabor"] - M["tradition"] + 0.6, 76) for x in (57, 61, 64, 69)]; p["tremolo"].swell(M["tradition"] - 0.6, M["tabor"], 10, 116); run(M["tabor"] - 0.5, M["tabor"], 57, 93, ("harp", "violins"), 44, 92, (0, 2, 4, 5, 7, 9, 11))
-    b = M["tabor"]; all_of(42, b, 1.3, 92, (("horns", 50, .9), ("strings", 57, 1), ("choir", 57, .8))); drum(b, 96); mountain(b + 0.02, 96, True); mountain(M["roundone"] + 0.05, 88, True, ("celesta", "flute", "horns"), 0.5)
+    b = M["tabor"]; all_of(b, 1.3, 92, (("horns", 50, .9), ("strings", 57, 1), ("choir", 57, .8))); drum(b, 96); mountain(b + 0.02, 96, True); mountain(M["roundone"] + 0.05, 88, True, ("celesta", "flute", "horns"), 0.5)
     # 21 if that is right: the song of the old man, in major; at last
-    r = M["right"]; tune(p["cello2"], "D3:1.5 A3:.5 G3:1 F#3:1 | B3:1.5 A3:.5 G3:1", r, 98); tune(p["violins"], "F#4:2 A4:2 | B4:1 D5:1 C#5:.7", r, 74); a = M["atlast"]; all_of(45, a, M["informative"] - a, 108); p["tuba"].note(38, a, 1.6, 96); drum(a, 104); [p["bells"].note(x, a, 3.2, 84) for x in (62, 74, 78, 81)]; tune(p["horns2"], "D5:1.5 A4:.5 F#5:1.2", a, 104, -1); tune(p["trumpet"], "D5:1.5 A4:.5 F#5:1.2", a, 66); [p["harp"].note(x, a + 0.028 * i, 2.0, 92 - i) for i, x in enumerate(n for n in range(50, 98) if (n - 2) % 12 in (0, 4, 7))]; run(a - 0.45, a, 57, 90, ("violins", "harp2"), 40, 88, (0, 2, 4, 5, 7, 9, 11))
+    r = M["right"]; tune(p["cello2"], "D3:1.5 A3:.5 G3:1 F#3:1 | B3:.8 G3:.8", r, 98); tune(p["violins"], "F#4:2 A4:2 | B4:.8 D5:.8", r, 74); a = M["atlast"]; all_of(a, M["informative"] - a, 108); p["tuba"].note(38, a, 1.6, 96); drum(a, 104); [p["bells"].note(x, a, 3.2, 84) for x in (62, 74, 78, 81)]; tune(p["horns2"], "D5:1.5 A4:.5 F#5:1.2", a, 104, -1); tune(p["trumpet"], "D5:1.5 A4:.5 F#5:1.2", a, 66); [p["harp"].note(x, a + 0.028 * i, 2.0, 92 - i) for i, x in enumerate(n for n in range(50, 98) if (n - 2) % 12 in (0, 4, 7))]; run(a - 0.45, a, 57, 90, ("violins", "harp2"), 40, 88, (0, 2, 4, 5, 7, 9, 11))
     # 22 softly over the water
     i0 = M["informative"]; [p["harp"].note(x, i0 + 0.35 + BEAT * 0.5 * j, 1.6, 58 - j) for j, x in enumerate((55, 62, 67, 71, 74, 71, 67, 62, 55, 62))]; tune(p["flute"], "B4:1 D5:1 F#5:1.5", i0 + 0.5, 54); [p["oohs"].note(x, i0, M["next"] - i0, 60) for x in (59, 62, 67)]
     # 23 look closer: into the page, and round again
@@ -193,7 +202,7 @@ def music():
     for a, b, pat, g in ((0.0, M["dive"] - 0.6, (96, 0, 0, 58, 0, 0, 78, 0), 0.8), (M["dive"], M["wrong"] - 0.1, (110, 0, 60, 84, 0, 62, 96, 54), 1.0), (M["west"], M["list"] - 0.4, (80, 0, 54, 70, 0, 54, 74, 50), 0.9), (M["flight"], M["could"] - 0.3, (108, 0, 60, 84, 0, 64, 96, 60), 1.0), (M["whole"], M["god"] - 0.2, (104, 0, 62, 80, 0, 66, 92, 60), 0.9), (WATER, M["wake"] - 0.2, (112, 0, 64, 88, 0, 66, 98, 62), 1.0), (M["tabor"] + BEAT, M["right"], (70, 0, 0, 52, 0, 0, 60, 0), 0.8), (M["atlast"], M["informative"] - 0.3, (84, 0, 50, 66, 0, 52, 72, 50), 0.8)):
         for h in range(int((b - a) / (BEAT / 2))): (drum(a + h * BEAT / 2, pat[h % 8] * g) if pat[h % 8] and h else None)
     for (a, b) in ((0, M["wrong"]), (M["flight"], M["could"] - 0.2), (M["whole"], M["god"]), (WATER, M["wake"] - 0.1), (M["atlast"], M["informative"])):
-        for x in range(int(np.ceil(a / BEAT)), int(b / BEAT) + 1): bar = min(BARS - 1, x // 4); p["timpani"].note(tones(bar, 36)[0 if x % 4 != 3 else 2], x * BEAT, 0.6, 92 if x % 4 == 0 else 62) if x * BEAT < b else None
+        for x in range(int(np.ceil(a / BEAT)), int(b / BEAT) + 1): p["timpani"].note(tones(x * BEAT + 0.03, 36)[0 if x % 4 != 3 else 2], x * BEAT, 0.6, 92 if x % 4 == 0 else 62) if x * BEAT < b else None
     lengths = N / SR + TAIL; keys = list(p)
     with ThreadPoolExecutor(4) as pool: played = dict(zip(keys, pool.map(lambda k: p[k].play(lengths), keys)))
     mixd = dict(cello=.86, cello2=.98, viola=.60, violins=.50, pizz=.90, slow_strings=.62, slow2=.50, strings=.44, tremolo=.36, bass=.80, horns=.70, horns2=.62, trombones=.54, tuba=.60, trumpet=.34, choir=.62, oohs=.60, harp=.72, harp2=.46, piano=.50, piano2=.80, ney=.60, reed=.66, timpani=.74, taiko=.92, bells=.44, celesta=.60, glock=.24, woodblock=.30, flute=.52)
@@ -378,7 +387,7 @@ def follow(x, seconds):
     n = int(seconds * SR); return np.sqrt(uniform_filter1d(x**2, n).clip(1e-12))
 
 
-def make_room(voice, bed, clear=11.0):
+def make_room(voice, bed, clear=12.5):
     """The music bows to the narrator, slowly: it begins to go down a little before he speaks, stays down through his short breaths and
     comes back over more than a second, so that nobody hears it move. Only the part of the sound where words live is touched."""
     if not np.abs(voice).max(): return bed

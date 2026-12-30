@@ -1,5 +1,6 @@
 // Maths, noise and threads shared by the sculptor and the camera.
 #pragma once
+#include <mutex>
 #include <algorithm>
 #include <atomic>
 #include <chrono>
