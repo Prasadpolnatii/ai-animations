@@ -30,6 +30,7 @@ jobs:
             circles/audio
             the-helmet/audio
             fourteen-nights/audio
+            drone-shot/audio
       - id: order
         run: |
           film=$(jq -r .film .github/voice.json); pip install -q numpy
