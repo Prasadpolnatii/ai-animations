@@ -1,0 +1,43 @@
+// The land itself: real heights and colours round Mount Nebo. Metres: x east, z south of the summit, y above the sea. The Earth is round here:
+// the ground sinks away with the square of the distance, as a line of sight sees it (the air bends light a little, which makes the Earth look 13 % larger).
+#pragma once
+#include "kit.h"
+
+namespace land {
+  constexpr float ROUND = 6371008.8f / (1 - .13f), PEAK = 692.f, DEAD = -400, GALILEE = -209, HULA = 70;
+  inline float drop(float x, float z) { return (x * x + z * z) / (2 * ROUND); }
+
+  /** One piece of the map: heights and colours on an even grid. */
+  struct Layer { float x0, z0, w, d; int nx = 0, nz = 0; vector<float> h; Tex col, wood;
+    void load(const string& name, float x, float z, float width, float depth) { x0 = x; z0 = z; w = width; d = depth; const string f = "assets/land/" + name; int c; uint16_t* q = stbi_load_16((f + "-h.png").c_str(), &nx, &nz, &c, 1); if (!q) die("cannot read " + f + "-h.png"); h.resize((size_t)nx * nz); parfor(nz, [&](int j) { for (int i = 0; i < nx; i++) h[(size_t)j * nx + i] = q[(size_t)j * nx + i] / 16.f - 600; }, 64); stbi_image_free(q); col = Tex::load(f + "-col.jpg", true, 3, false); wood = Tex::load(f + "-wood.jpg", false, 1, false); }
+    float px(int i, int j) const { return h[(size_t)min(nz - 1, max(0, j)) * nx + min(nx - 1, max(0, i))]; }
+    float at(float x, float z) const { const float u = (x - x0) / w * nx - .5f, v = (z - z0) / d * nz - .5f; const int i = floorf(u), j = floorf(v); const float a = u - i, b = v - j; auto c = [](float t, float* k) { k[0] = t * (-.5f + t * (1 - .5f * t)); k[1] = 1 + t * t * (-2.5f + 1.5f * t); k[2] = t * (.5f + t * (2 - 1.5f * t)); k[3] = t * t * (-.5f + .5f * t); }; float p[4], q[4], s = 0; c(a, p); c(b, q); for (int m = 0; m < 4; m++) for (int n = 0; n < 4; n++) s += px(i - 1 + n, j - 1 + m) * p[n] * q[m]; return s; }
+    /** 1 well inside, 0 at the border. */
+    float in(float x, float z, float soft) const { const float e = min(min(x - x0, x0 + w - x), min(z - z0, z0 + d - z)); return smooth(0, soft, e); } };
+  struct All { Layer wide, near_, valley, tabor, far_; All() { std::thread a([&] { wide.load("wide", -145000, -215000, 250000, 350000); far_.load("far", -560000, -640000, 1080000, 1080000); }), b([&] { near_.load("near", -50000, -26000, 66000, 52000); }), c([&] { valley.load("valley", -42000, -112000, 50000, 87000); tabor.load("tabor", -38000, -109000, 14000, 14000); }); a.join(); b.join(); c.join(); } };
+  inline const All& all() { static All A; return A; }
+
+  /** Height above the sea, from the best map there is for this spot. */
+  inline float real(float x, float z) { const All& A = all(); const float t = A.tabor.in(x, z, 900), n = A.near_.in(x, z, 1500), v = A.valley.in(x, z, 1500); if (t >= 1) return A.tabor.at(x, z); if (n >= 1) return A.near_.at(x, z); float h = 0; if (v < 1) { const float w = A.wide.in(x, z, 9000); h = w >= 1 ? A.wide.at(x, z) : w <= 0 ? A.far_.at(x, z) : mix(A.far_.at(x, z), A.wide.at(x, z), w); } if (v > 0) h = mix(h, A.valley.at(x, z), v); if (n > 0) h = mix(h, A.near_.at(x, z), n); if (t > 0) h = mix(h, A.tabor.at(x, z), t); return h; }
+  inline float level(float x, float z) { return x < -45000 || (z < -118000 && x < -24000) ? 0 : z < -135000 ? HULA : z < -98000 ? GALILEE : DEAD; }
+  /** What the radar is too coarse to see: gullies, ledges and lumps, more of them where it is steep. `step`: how fine it has to be, in metres. */
+  inline float small(float x, float z, float steep, float step) { float s = 0; const float k = .10f + .90f * smooth(.04f, .38f, steep); auto rid = [](float n) { return 1 - fabsf(n) * 2; }; if (step < 45) s += 5.2f * k * (rid(gnoise({x / 155.f, 3, z / 155.f})) - .5f); if (step < 20) s += 2.6f * k * (rid(gnoise({x / 62.f + .4f * gnoise({x / 90.f, 1, z / 90.f}), 7, z / 62.f})) - .5f); if (step < 9) s += 1.15f * k * (rid(gnoise({x / 24.f, 11, z / 24.f})) - .5f); if (step < 4) s += .50f * k * gnoise({x / 9.f, 13, z / 9.f}); if (step < 1.6f) s += .24f * k * fbm({x / 3.4f, 17, z / 3.4f}, 3); return s; }
+  inline float steepAt(float x, float z, float e = 30) { const float h = real(x, z); return hypotf(real(x + e, z) - h, real(x, z + e) - h) / e; }
+
+  /** The summit: a rounded top a few steps wide, falling away to the west; Moses stands at (0, PEAK, 0). */
+  inline float crown(float x, float z, float h) { const float r = hypotf(x + 2.f, z), top = PEAK + .04f - .010f * r - .00135f * r * r - .05f * max(0.f, -x - 3) - .010f * powf(max(0.f, -x - 6), 1.6f); const float c = min(h, PEAK - .02f * r + 1.2f * smooth(20.f, 90.f, r)); return mix(mix(h, c, smooth(420.f, 160.f, r)), top, smooth(52.f, 13.f, r)); }
+  /** The same ground close by: beds of limestone that break off in steps, lumps, stones half in the soil. `step`: how fine, in metres. */
+  inline float near_(float x, float z, float step) { const float st = steepAt(x, z, 40); float h = crown(x, z, real(x, z) + small(x, z, st, max(step, 9.f))); const float feet = smooth(.9f, 3.2f, hypotf(x, z)); if (step < 4) { h += .34f * fbm({x / 11.f, 3, z / 11.f}, 3) * smooth(1.f, 7.f, hypotf(x, z)); const float q = (h + .5f * gnoise({x / 7.f, 1, z / 7.f})) / .62f, f = q - floorf(q), on = smooth(.02f, .35f, gnoise({x / 13.f, 6, z / 13.f}) + .5f * smooth(5.f, 20.f, -x)); h += (.62f * (smooth(.30f, .52f, f) - f)) * on * feet; }
+    if (step < .6f) { h += .055f * fbm({x / 1.3f, 5, z / 1.3f}, 4) * (.25f + .75f * feet) + .016f * fbm({x / .21f, 7, z / .21f}, 3); } return h; }
+
+  /** A sheet of ground on an even grid; `skip` leaves out what a finer sheet covers. The rim hangs down, so that no gap shows. */
+  inline Mesh tile(float x0, float z0, float x1, float z1, float step, std::function<bool(float, float)> skip, std::function<float(float, float)> height, float sink = 0) {
+    const int nx = (x1 - x0) / step + .5f, nz = (z1 - z0) / step + .5f; vector<uint32_t> id((size_t)(nx + 1) * (nz + 1), 0xffffffffu); vector<uint32_t> per(nz + 2, 0); auto X = [&](int i) { return x0 + i * step; }; auto Z = [&](int j) { return z0 + j * step; };
+    parfor(nz + 1, [&](int j) { uint32_t c = 0; for (int i = 0; i <= nx; i++) if (!skip || !skip(X(i), Z(j))) { id[(size_t)j * (nx + 1) + i] = c++; } per[j + 1] = c; }, 16); for (int j = 0; j <= nz; j++) per[j + 1] += per[j]; Mesh m; m.p.resize(per[nz + 1]); m.n.resize(m.p.size()); m.mat.assign(m.p.size(), M_EARTH); m.tone.assign(m.p.size(), 128);
+    parfor(nz + 1, [&](int j) { for (int i = 0; i <= nx; i++) { uint32_t& k = id[(size_t)j * (nx + 1) + i]; if (k == 0xffffffffu) continue; k += per[j]; const float x = X(i), z = Z(j), h = height(x, z), e = step, a = height(x + e, z) - height(x - e, z), b = height(x, z + e) - height(x, z - e); const bool edge = i == 0 || j == 0 || i == nx || j == nz; m.p[k] = {x, h - drop(x, z) - (edge ? sink : 0), z}; m.n[k] = norm(V3{-(a / (2 * e) - x / ROUND), 1, -(b / (2 * e) - z / ROUND)}); } }, 8);
+    vector<uint32_t> tri(nz + 1, 0); auto cell = [&](int i, int j, uint32_t* q) { const uint32_t a = id[(size_t)j * (nx + 1) + i], b = id[(size_t)j * (nx + 1) + i + 1], c = id[(size_t)(j + 1) * (nx + 1) + i], d = id[(size_t)(j + 1) * (nx + 1) + i + 1]; if (a == 0xffffffffu || b == 0xffffffffu || c == 0xffffffffu || d == 0xffffffffu) return false; if (q) { q[0] = a; q[1] = c; q[2] = b; q[3] = b; q[4] = c; q[5] = d; } return true; };
+    parfor(nz, [&](int j) { uint32_t c = 0; for (int i = 0; i < nx; i++) c += cell(i, j, nullptr); tri[j + 1] = c; }, 16); for (int j = 0; j < nz; j++) tri[j + 1] += tri[j]; m.idx.resize((size_t)tri[nz] * 6); parfor(nz, [&](int j) { size_t o = (size_t)tri[j] * 6; for (int i = 0; i < nx; i++) if (cell(i, j, &m.idx[o])) o += 6; }, 16); return m; }
+
+  /** The real colour of a spot, linear. `size`: how much ground one point of the picture covers. */
+  inline V3 colour(float x, float z, float size, float dither, float* wood = nullptr) { const All& A = all(); auto get = [&](const Layer& L, float* out) { const float u = (x - L.x0) / L.w, v = (z - L.z0) / L.d; L.col.read(u, v, L.col.lod(size / (L.w / L.col.m[0].w)), dither, out); L.wood.read(u, v, L.wood.lod(size / (L.w / L.wood.m[0].w)), dither, out + 3); }; const float t = A.tabor.in(x, z, 900), n = A.near_.in(x, z, 1500), v = A.valley.in(x, z, 1500); float c[4] = {0, 0, 0, 0}, q[4]; auto over = [&](const Layer& L, float k) { if (k <= 0) return; get(L, q); for (int i = 0; i < 4; i++) c[i] = mix(c[i], q[i], k); }; if (max(max(t, n), v) < 1) { const float w = A.wide.in(x, z, 9000); if (w < 1) over(A.far_, 1); over(A.wide, w); } if (n < 1 && t < 1) over(A.valley, v); if (t < 1) over(A.near_, n); over(A.tabor, t); if (wood) *wood = c[3]; return {c[0], c[1], c[2]}; }
+}

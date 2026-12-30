@@ -6,7 +6,6 @@
   "B2": "God had told him where to look. West. North. South. And east.",
   "C1": "Then comes a list of names. It looks boring. But on a map, it is a flight path.",
   "C2": "Gilead. Dan. Naphtali. Ephraim. Manasseh. Judah, as far as the sea. The Negev. Jericho. Zoar.",
-  "C3": "Gilead, Dan, Naphtali, Ephraim, Manasseh, Judah as far as the sea, the Negev, Jericho, and Zoar.",
   "D1": "But could he really see all of that? We calculated it, with every mountain, and the curve of the Earth.",
   "D2": "Jericho? Yes. The sea? Hidden. Dan? Hidden. Nine tenths of the land? Hidden.",
   "D3": "And far in the north, one round mountain still catches the light. Remember it.",
@@ -50,7 +49,99 @@
   111,
   112
  ],
- "rests": {},
+ "rests": {
+  "A1": [
+   0.34,
+   0.38
+  ],
+  "A2": [
+   0.42,
+   0.55
+  ],
+  "B1": [
+   0.5
+  ],
+  "B2": [
+   0.38,
+   0.44,
+   0.44,
+   0.44,
+   0.62
+  ],
+  "C1": [
+   0.38,
+   0.52,
+   0.42
+  ],
+  "C2": [
+   0.32,
+   0.32,
+   0.32,
+   0.3,
+   0.32,
+   0.36,
+   0.32,
+   0.34,
+   0.8
+  ],
+  "D1": [
+   0.52,
+   0.6
+  ],
+  "D2": [
+   0.3,
+   0.46,
+   0.34,
+   0.46,
+   0.34,
+   0.46,
+   0.4,
+   0.7
+  ],
+  "D3": [
+   0.46,
+   0.72
+  ],
+  "E1": [
+   0.42,
+   0.42,
+   0.5,
+   1.3
+  ],
+  "F1": [
+   0.32,
+   0.62,
+   0.85
+  ],
+  "F2": [
+   0.5,
+   1.05
+  ],
+  "G1": [
+   0.58
+  ],
+  "G2": [
+   0.58,
+   0.48,
+   0.7
+  ],
+  "H1": [
+   0.42,
+   0.46,
+   0.44,
+   0.62
+  ],
+  "H2": [
+   0.5,
+   0.72
+  ],
+  "I1": [
+   0.58
+  ],
+  "I2": [
+   0.45
+  ]
+ },
  "soft": [
   [
    0.32,
