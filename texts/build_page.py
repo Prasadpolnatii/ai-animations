@@ -8,7 +8,7 @@ import base64, html, pathlib, re, struct, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 STILLS = pathlib.Path(sys.argv[1])
-IDS = ["eden", "one-prayer", "armageddon", "petra", "ends-of-the-earth", "big-ben", "evergreen", "christianity-map", "written-by-the-enemy", "hidden-player", "what-the-moon-saw", "golden-thread", "writing-on-the-wall", "straight-line", "the-helmet", "trap-town"]
+IDS = ["eden", "one-prayer", "armageddon", "petra", "ends-of-the-earth", "big-ben", "evergreen", "christianity-map", "written-by-the-enemy", "hidden-player", "what-the-moon-saw", "golden-thread", "writing-on-the-wall", "straight-line", "the-helmet", "trap-town", "drone-shot"]
 e = html.escape
 
 
