@@ -1,6 +1,6 @@
 """Names that stand in the land as solid letters, and the page of the Bible that lies over it.
 
-    python assets/names.py        # assets/names/*.bin (solid words), assets/names/page.png (Deuteronomy 34:1-4 as printed, for the land itself)
+    python assets/names.py        # assets/names/*.bin (solid words), assets/names/page.png (Deuteronomy 34:1-3 as printed, for the land itself)
 
 Solid words: Montserrat Black, one letter high = 1, standing on y = 0, the middle at x = 0, facing +z, with a bevel round every edge.
 """
@@ -60,9 +60,9 @@ def solid(paths):
 
 
 def page():
-    """King James Version, Deuteronomy 34:1-4, set like a printed Bible: the names a little darker."""
+    """King James Version, Deuteronomy 34:1-3, set like a printed Bible: the names a little darker."""
     W, H = 4200, 5880; im = Image.new("L", (W, H), 255); d = ImageDraw.Draw(im); body, bold = (ImageFont.truetype(str(HERE / f"fonts/eb-garamond-latin-{w}-normal.ttf"), 238) for w in (400, 600)); head = ImageFont.truetype(str(HERE / "fonts/eb-garamond-latin-600-normal.ttf"), 250); num = ImageFont.truetype(str(HERE / "fonts/eb-garamond-latin-600-normal.ttf"), 128)
-    text = "~1 And Moses went up from the plains of Moab unto the mountain of *Nebo, to the top of Pisgah, that is over against Jericho. And the LORD shewed him all the land of *Gilead, unto *Dan, ~2 And all *Naphtali, and the land of *Ephraim, and *Manasseh, and all the land of *Judah, unto the utmost sea, ~3 And the south, and the plain of the valley of *Jericho, the city of palm trees, unto *Zoar. ~4 And the LORD said unto him, This is the land which I sware unto Abraham, unto Isaac, and unto Jacob, saying, I will give it unto thy seed: I have caused thee to see it with thine eyes, but thou shalt not go over thither."
+    text = "~1 And Moses went up from the plains of Moab unto the mountain of *Nebo, to the top of Pisgah, that is over against Jericho. And the LORD shewed him all the land of *Gilead, unto *Dan, ~2 And all *Naphtali, and the land of *Ephraim, and *Manasseh, and all the land of *Judah, unto the utmost sea, ~3 And the south, and the plain of the valley of *Jericho, the city of palm trees, unto *Zoar."
     d.text((W / 2, 215), "DEUTERONOMY 34", font=head, fill=0, anchor="mm"); rows, row, x = [], [], 0; left, right, gap = 300, W - 300, 62
     for w in text.split():
         f = num if w[0] == "~" else bold if w[0] == "*" else body; s = w.lstrip("~*"); L = d.textlength(s, font=f)

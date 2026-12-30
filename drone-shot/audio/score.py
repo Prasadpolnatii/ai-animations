@@ -38,7 +38,7 @@ def main():
              informative=said("I1", 0) - .30, next=said("I2", 0) - .30, closer=s("I2", "look", 0, .10), end=end)
     m = {k: round(v, 3) for k, v in m.items()}
     assert all(a < b for a, b in zip(list(m.values()), list(m.values())[1:])), [k for (k, a), b in zip(m.items(), list(m.values())[1:]) if a >= b]
-    bars = round(end / BAR); spoken = {k: [round(start[k] + w[1], 3) for w in WORDS[k]] for k in KEYS}
+    bars = round(end / BAR); spoken = {k: [round(start[k] + w[1], 3) for w in WORDS[k]] + [round(last(k), 3)] for k in KEYS}        # the last number: where the passage ends
     voice = [[k, 0, None, round(start[k], 3)] for k in KEYS]
     text = json.dumps({"fps": 30, "duration": end, "beat": round(end / bars / 4, 6), "bars": bars, "marks": m, "voice": voice, "said": spoken}, indent=1)
     (HERE.parent / "src" / "score.json").write_text(re.sub(r"\[\s+([^\[\]]*?)\s+\]", lambda x: "[" + re.sub(r"\s+", " ", x.group(1)) + "]", text) + "\n")
