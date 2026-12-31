@@ -26,7 +26,7 @@ export const TITLES: Title[] = [
   { from: A2[8] - 0.06, to: B1[0] - 0.14, top: 150, rows: [{ text: "SIGNED", size: 196 }, { text: "HIS NAME", metal: "gold", size: 176, at: A2[9] - 0.05 }] },
   { from: B1[3] - 0.05, to: B1[7] - 0.10, top: 120, rows: [{ text: "500", metal: "gold", size: 300 }, { text: "GOLDEN SHIELDS", size: 112, at: B1[5] - 0.06 }], sub: "1 Kings 10:16–17", subAt: B1[6] + 0.1 },
   { from: B1[7] - 0.04, to: B2[0] - 0.14, top: 140, rows: [{ text: "ALMOST", size: 150 }, { text: "2 TONNES", metal: "gold", size: 184, at: B1[8] - 0.05 }] },
-  { from: C1[14] - 0.05, to: C2[0] - 0.12, top: 130, rows: [{ text: "1,200", metal: "gold", size: 290 }, { text: "CHARIOTS", size: 158, at: C1[16] - 0.06 }], sub: "2 Chronicles 12:3", subAt: C1[16] + 0.35 },
+  { from: C1[14] - 0.05, to: score.marks.shishak - 0.12, top: 130, rows: [{ text: "1,200", metal: "gold", size: 290 }, { text: "CHARIOTS", size: 158, at: C1[16] - 0.06 }], sub: "2 Chronicles 12:3", subAt: C1[16] + 0.12 },
   { from: C2[5] - 0.06, to: C2[6] - 0.10, top: 1250, rows: [{ text: "SHISHAK", metal: "gold", size: 190 }] },
   { from: C2[9] - 0.06, to: C2[10] - 0.08, top: 1250, rows: [{ text: "SHOSHENQ", metal: "gold", size: 172 }] },
   { from: D1[4] - 0.06, to: D1[5] - 0.10, top: 150, rows: [{ text: "KARNAK", metal: "gold", size: 212 }], sub: "Egypt", subAt: D1[4] + 0.12 },
