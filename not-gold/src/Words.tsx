@@ -129,7 +129,8 @@ export const Turning: React.FC<{ row: Row; at: number; to: number; t: number; st
     const dull = row.dulls === undefined ? 0 : ramp(t, row.dulls + i * 0.05, row.dulls + i * 0.05 + 0.34), base = paint(metal, DULL, dull), a = at + i * step;
     const flash = still ? 0 : Math.exp(-(((t - a - 0.17) / 0.085) ** 2)), pass = still ? t - 0.12 : t - at - 0.62, round = Math.floor(pass / 1.9), x = (pass - round * 1.9) / 0.62, where = lerp(-1.6, n + 0.6, x) - i, on = row.metal && pass > 0 && x < 1.05 ? 1 - dull : 0;          // the light runs along the word, again and again
     const sweep = on > 0 && Math.abs(where) < 2.6 ? `linear-gradient(102deg, rgba(255,255,255,0) ${(where * 100 - 5).toFixed(1)}%, rgba(255,255,255,${(0.95 * on).toFixed(3)}) ${(where * 100 + 50).toFixed(1)}%, rgba(255,255,255,0) ${(where * 100 + 105).toFixed(1)}%), ` : "";
-    return { background: `${flash > 0.02 ? `linear-gradient(rgba(255,255,255,${(0.92 * flash).toFixed(3)}), rgba(255,250,232,${(0.92 * flash).toFixed(3)})), ` : ""}${sweep}${base}`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" };
+    // backgroundImage, not background: the short form would undo the clipping to the letters whenever the shine moves on
+    return { backgroundImage: `${flash > 0.02 ? `linear-gradient(rgba(255,255,255,${(0.92 * flash).toFixed(3)}), rgba(255,250,232,${(0.92 * flash).toFixed(3)})), ` : ""}${sweep}${base}`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" };
   };
   return (
     <div style={{ position: "relative", alignSelf: "stretch", height: size * 1.06, filter: `drop-shadow(0 ${(size * 0.045).toFixed(1)}px ${(size * 0.075).toFixed(1)}px rgba(0,0,0,.55)) drop-shadow(0 0 ${(size * 0.2).toFixed(1)}px rgba(0,0,0,.35))` }}>
