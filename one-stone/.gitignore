@@ -3,4 +3,5 @@ build
 out
 assets/map
 node_modules
+__pycache__
 lens/try.cpp

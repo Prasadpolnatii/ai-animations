@@ -32,12 +32,13 @@ def stamp(ink, m, x, y):
     j, i = round(y * K), round(x * K); a, b = max(0, j), max(0, i); q = m[a - j:, b - i:][: ink.shape[0] - a, : ink.shape[1] - b]; ink[a:a + q.shape[0], b:b + q.shape[1]] |= q
 
 
-def write(ink, font, words, x, y, gap, space, way=None, order=None, start=0.0):
+def write(ink, font, words, x, y, gap, space, way=None, order=None, start=0.0, keep=None):
     """From right to left; x: where the first letter begins (its right edge), y: the foot of the letters. Returns where the line ends, and keeps the way of the pen."""
     n = 0
     for w in words:
         for c in w:
             m, up = glyph(font, c); wd = m.shape[1] / K; yy = y - up + .16 * np.sin(x / 9.0) + rng.normal(0, .05); stamp(ink, m, x - wd, yy)
+            if keep is not None: keep.append((m, x - wd, yy))
             if way is not None:
                 h, l = m.shape; xs = np.arange(l - 1, -1, -max(1, l // 14)); prev = None
                 for i in xs:
@@ -68,12 +69,12 @@ while len(lines) < 31 and q < len(after):
     L = []
     while q < len(after) and wide(L + [after[q]]) < WIDE * 1.0: L.append(after[q]); q += 1
     lines.append(L)
-ink = np.zeros((H * K, W * K), bool); way1 = []; spots = {}
+ink = np.zeros((H * K, W * K), bool); way1 = []; spots = {}; stood = []        # stood: the letters of "but the word of our God stands forever"
 for i, L in enumerate(lines):
     y = TOP + PITCH * (i + 1) - (.9 if i < 6 else 0); s = 2.35 if wide(L) > WIDE * .82 else 2.35; f = min(1.0, WIDE / wide(L)); way = way1 if i == 6 else None
     if i == 6:        # the line in question: where does the gap in the text lie?
         x = RIGHT
-        for j, w in enumerate(L): spots[j] = x; x, _ = write(ink, one, [w], x, y, .22 * f, s * f, way)
+        for j, w in enumerate(L): spots[j] = x; x, _ = write(ink, one, [w], x, y, .22 * f, s * f, way, keep=stood if j > 4 else None)
         spots[len(L)] = x
     else: write(ink, one, L, RIGHT + rng.normal(0, .35), y, .22 * f, s * f)
     print(i + 1, len(L), round(wide(L), 1), " ".join(L[:3]), "...")
@@ -94,3 +95,5 @@ with open(OUT / "pen.bin", "wb") as f:
     for w in (way1, way2): p = even(w); f.write(struct.pack("<I", len(p))); f.write(p.astype("<f4").tobytes())
 json.dump({"w": W, "h": H, "line7": y7, "pitch": PITCH, "top": TOP, "right": RIGHT, "spots": [round(float(spots[i]), 2) for i in range(10)], "dots": [[round(float(a), 2), round(float(b), 2)] for a, b in dots], "margin": [X0, Y0], "count": int(full)}, open(OUT / "column.json", "w")); print(json.load(open(OUT / "column.json")))
 Image.fromarray(np.where(ink[..., None], (26, 18, 12), np.where(second[..., None], (40, 24, 90), (214, 186, 140))).astype(np.uint8)).resize((W * 6, H * 6), Image.LANCZOS).save(sys.argv[3] if len(sys.argv) > 3 else "/tmp/column-look.png")
+import solids
+solids.save(OUT / "stand-scroll.bin", [(x + m.shape[1] / K / 2, TOP + PITCH * 7, *solids.body(m, K, -m.shape[1] / K / 2, TOP + PITCH * 7 - y, 1.15, .13)) for m, x, y in stood])
