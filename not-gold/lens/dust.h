@@ -1,0 +1,11 @@
+// A brush, and the hand that leads it.
+#pragma once
+#include "grip.h"
+
+namespace dust {
+  struct Hold { Bends b; Xf at; Xf brush; V3 E, S; bool ready = false; void make() { if (ready) return; ready = true; Arm& A = arm("m"); A.prepare("m", 3); b = Grip::rest(0); const Xf w0 = A.rest[Arm::WRIST]; Xf B[Arm::NB]; A.bones(b, w0, nullptr, nullptr, B); const int T = Arm::F1 + 5; const V3 palm = B[T].vec(V3{0, 0, 1}) * A.curl[T], tip = B[T].pt({0, A.size[T] * .58f, 0}), c = tip + palm * .0124f, along = norm(B[T].Y), n = palm, side = norm(cross(along, n)); const V3 ax = norm(along * -1.f + n * .32f + side * .10f); auto stick = [=](V3 p) { const V3 q = p - c; return len(q - ax * dot(q, ax)) - .0058f; }; A.thumb(stick, w0, b, c + n * .0058f, .0006f);
+      const V3 X = norm(V3{-.10f, -.90f, -.30f}), Y0{.80f, .10f, .55f}; const V3 Y = norm(Y0 - X * dot(Y0, X)); Xf from, to; from.X = along; from.Y = n; from.Z = cross(from.X, from.Y); from.T = c; to.X = X; to.Y = Y; to.Z = cross(X, Y); to.T = {}; const Xf g = to * undo(from); at = g * w0; const V3 a = norm(g.vec(ax)); brush.Y = a; brush.X = norm(cross(a, V3{.3f, .1f, 1})); brush.Z = cross(brush.X, brush.Y); brush.T = a * -.062f; E = at.T + V3{.205f, .080f, .120f}; S = E + V3{.10f, .24f, .10f}; } };
+  inline Hold& hold() { static Hold h; h.make(); return h; }
+  inline Mesh handle() { static const float R_[8] = {.0060f, .0085f, .0088f, .0060f, .0050f, .0062f, .0058f, .0010f}, Y_[8] = {.034f, .036f, .052f, .062f, .085f, .130f, .175f, .182f}; return sheet(26, 70, [](float u, float v) { const float a = u * TAU, q = v * 7; const int i = min(6, (int)q); const float k = ease(q - i), r = mix(R_[i], R_[i + 1], k), y = mix(Y_[i], Y_[i + 1], q - i), flat = y < .055f ? 2.2f : 1.f; return V3{r * flat * cosf(a), y, r * sinf(a)}; }, [](V3 p, V3) { return p.y < .055f ? M_SILVER : M_WOOD; }); }
+  inline void hairs(Threads& T) { for (int i = 0; i < 900; i++) { const V3 r = hv(i, 311) - v3(.5f), q = hv(i, 312) - v3(.5f); const V3 a{r.x * .034f, .037f, r.y * .015f}, b{r.x * .050f + q.x * .006f, .001f + .004f * q.z, r.y * .024f + q.y * .006f}; T.add(a, mix(a, b, .33f), mix(a, b, .66f) + q * .002f, b, .00022f, .00022f, .00020f, .00012f, mix(hex(0xB79A6A), hex(0xE9D7AE), hf(i, 313)), M_ROPE); } }
+}
