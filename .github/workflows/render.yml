@@ -7,6 +7,7 @@ name: Render a film
 # "Artifacts" at the bottom of the run's page for one day.
 # To redraw only some pieces after a change, name them: "only": ["03", "17"]. They are then joined by hand (scripts/join.sh).
 # "words": false draws only the pictures: titles, captions and sound are added later.
+# "computers": 20 (with "words": false and many small "pieces") lets every computer stay and take one piece after the other: .github/crew.mjs.
 # When the last pieces of a run sit on slow computers, let the free ones draw parts of them as well: "list": [{"n": "57a", "from": 1888, "to": 1902}, ...].
 on:
   push:
@@ -35,6 +36,7 @@ jobs:
       pieces: ${{ steps.order.outputs.pieces }}
       whole: ${{ steps.order.outputs.whole }}
       plain: ${{ steps.order.outputs.plain }}
+      crew: ${{ steps.order.outputs.crew }}
       things: ${{ steps.keys.outputs.things }}
       sets: ${{ steps.keys.outputs.sets }}
       groups: ${{ steps.keys.outputs.groups }}
@@ -62,7 +64,7 @@ jobs:
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)
           only=$(jq -c '.only // []' .github/render.json); pieces=$(python3 "$film/scripts/split.py" "$(jq -r .pieces .github/render.json)" | jq -c --argjson only "$only" 'if ($only | length) > 0 then map(select(.n as $n | $only | index($n) != null)) else . end')
           list=$(jq -c '.list // []' .github/render.json); if [ "$list" != "[]" ]; then pieces=$list only=list; fi
-          { echo "film=$film"; echo "width=$width"; echo "pieces=$pieces"; echo "whole=$([ "$only" = "[]" ] && echo yes || echo no)"; echo "plain=$(jq -r 'if .words == false then 1 else 0 end' .github/render.json)"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "film=$film"; echo "width=$width"; echo "pieces=$pieces"; echo "whole=$([ "$only" = "[]" ] && echo yes || echo no)"; echo "plain=$(jq -r 'if .words == false then 1 else 0 end' .github/render.json)"; echo "crew=$(jq -c '[range(1; (.computers // 0) + 1)]' .github/render.json)"; } | tee -a "$GITHUB_OUTPUT"
       - id: keys
         run: |
           cd "${{ steps.order.outputs.film }}"
@@ -155,7 +157,7 @@ jobs:
   draw:
     name: Piece ${{ matrix.piece.n }} (pictures ${{ matrix.piece.from }} to ${{ matrix.piece.to }})
     needs: [plan, things, sets]
-    if: ${{ !cancelled() && needs.things.result == 'success' && (needs.sets.result == 'success' || needs.sets.result == 'skipped') }}
+    if: ${{ !cancelled() && needs.plan.outputs.crew == '[]' && needs.things.result == 'success' && (needs.sets.result == 'success' || needs.sets.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     strategy:
@@ -207,6 +209,51 @@ jobs:
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
+
+  crew:
+    name: Computer ${{ matrix.computer }}
+    needs: [plan, things]
+    if: needs.plan.outputs.crew != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        computer: ${{ fromJSON(needs.plan.outputs.crew) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            ${{ needs.plan.outputs.film }}
+      - uses: actions/cache/restore@v4
+        with:
+          key: ${{ needs.plan.outputs.things }}
+          path: |
+            ${{ needs.plan.outputs.film }}/assets/map
+            ${{ needs.plan.outputs.film }}/assets/letters
+            ${{ needs.plan.outputs.film }}/assets/textures
+          fail-on-cache-miss: true
+      - name: Let the script store files itself
+        uses: actions/github-script@v7
+        with:
+          script: for (const k of ['ACTIONS_RUNTIME_TOKEN', 'ACTIONS_RESULTS_URL']) core.exportVariable(k, process.env[k]);
+      - name: Tools
+        working-directory: ${{ needs.plan.outputs.film }}
+        run: |
+          lscpu | grep "Model name"
+          mkdir -p ~/crew && cp "$GITHUB_WORKSPACE/.github/crew.mjs" ~/crew/; for try in 1 2 3; do timeout 120 npm i --prefix ~/crew --no-audit --no-fund --loglevel=error @actions/artifact@2.3.2 && break; done &
+          for try in 1 2 3 4; do timeout 60 sudo apt-get update -qq && timeout 100 sudo apt-get install -y -qq --download-only --no-install-recommends $TOOLS > /dev/null && break; done      # a slow mirror is asked again instead of waited for
+          sudo apt-get install -y -qq --no-install-recommends $TOOLS > /dev/null
+          if [ -f scripts/tools.sh ]; then export OIDN=$(bash scripts/tools.sh); fi
+          bash lens/build.sh; wait
+      - name: Take a piece, draw it, take the next
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: node ~/crew/crew.mjs ${{ matrix.computer }}
 
   join:
     name: Join the pieces and add the sound
