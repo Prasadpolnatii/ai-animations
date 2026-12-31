@@ -59,6 +59,7 @@ jobs:
             trap-town
             drone-shot
             not-gold
+            one-stone
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)

@@ -7,10 +7,10 @@ import json, pathlib, sys
 
 S = json.loads((pathlib.Path(__file__).resolve().parent.parent / "src" / "score.json").read_text()); M, FPS, N = S["marks"], S["fps"], round(S["duration"] * S["fps"])
 # how long one picture of each scene takes, measured: only the proportions matter
-EFFORT = dict(hook=1.23, shines=1.44, stolen=1.08, signed=1.09, king=1.74, tonnes=1.81, hall=2.12, forest=1.38, died=1.61, fifth=1.22, army=1.16, chariots=1.52, shishak=1.28, shoshenq=1.11, wall=1.10, karnak=1.05, ropes=1.43, men=1.49, place=1.40, read=1.55, map=1.49, gibeon=0.95, bethshean=1.13, taanach=0.9, megiddo=0.95, stone=1.1, name=1.25, missing=0.8, prize=0.8, jerusalem=0.88, why=0.85, paid=1.4, took=1.6, even=2.07, still=1.25, gone=1.23, where=0.5, nobody=0.5, bracelet=0.64, inside=1.22, newking=0.85, made=0.89, bronze=0.7, walk=1.7, guards=1.9, away=1.03, same1=1.7, same2=2.12, nogold=1.12, began=1.1, strong=1.25, left=1.55, lost=1.93, people=1.65, heart=1.86, informative=2.12, again=1.3, look=1.41)
+EFFORT = dict(hook=4.1, threw=4.1, lands=4.5, oldest=7.4, nobody=6.1, stop=5.4, first=6.3, jars=7.3, empty=8, this1=10, inside=4.2, copy=6.7, pen=3.4, missing=3, gap=2.5, squeeze=2.5, name=2.5, dots=2.9, awe=2, rome=2.4, closes=5.3, dark=5, turns=3.6, falls=4, caliphs=4, crusaders=4, sultans=3.5, rule=2.6, gone=3, stays=4.1, until=8.4, now=8.7, scared=6.6, runs=10.3, treasure=6.4, leather=5, worthless=4.2, shoemaker=4.3, seven=2.1, paper=2.1, misc=2.2, four=3, dollars=3.3, older=1.6, same=1.4, line=2.3, beside=2.1, grass=1.8, flower=1.8, word=1.9, forever=1.9, informative=2, empires=4.9, came=4.4, stone=5, again=3.1)
 
 def effort(frame):
-    return max((M[k], v) for k, v in EFFORT.items() if M[k] <= frame / FPS + 1e-4)[1] + .27        # .27: what every picture costs, however simple it is
+    return max((M[k], v) for k, v in EFFORT.items() if M[k] <= frame / FPS + 1e-4)[1] + .35        # .35: what every picture costs, however simple it is
 
 pieces = int(sys.argv[1]); cost = [effort(f) for f in range(N)]; share = sum(cost) / pieces; cuts, run = [0], 0.0
 for f, c in enumerate(cost):
