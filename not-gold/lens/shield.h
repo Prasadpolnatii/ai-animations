@@ -8,7 +8,7 @@ namespace shield {
   inline float bead(float r, float c, float w, float h) { const float q = (r - c) / w; return fabsf(q) < 1 ? h * sqrtf(1 - q * q) : 0; }
   /** The beaten relief of a round shield, r 0..1 from the middle, a the angle. */
   inline float relief(float r, float a) { float y = 0; if (r < .19f) y += .040f * sqrtf(1 - (r / .19f) * (r / .19f)) + .004f * smooth(.05f, .0f, r); y += bead(r, .215f, .018f, .0055f);
-    if (r > .24f && r < .50f) { const float u = (r - .24f) / .25f, s = fract(a / TAU * 14) - .5f, w = .50f * powf(max(0.f, sinf(PI * powf(sat(u), .62f))), .55f), q = s / max(.02f, w); if (fabsf(q) < 1) y += .0085f * powf(1 - q * q, .42f) * smooth(1.f, .90f, u) * (1 - .30f * expf(-powf(s / .035f, 2))); }
+    if (r > .24f && r < .50f) { const float u = (r - .24f) / .25f, s = fract(a / TAU * 14) - .5f, w = .50f * powf(max(0.f, sinf(PI * powf(sat(u), .62f))), .55f), q = s / max(.02f, w); if (fabsf(q) < 1) { const float e = sat((1 - fabsf(q)) / .34f); y += .0085f * (.74f * e * (2 - e) + .26f * (1 - q * q)) * smooth(1.f, .86f, u) * smooth(0.f, .05f, u) * (1 - .30f * expf(-powf(s / .035f, 2))); } }
     y += bead(r, .525f, .015f, .0050f); y += bead(r, .862f, .013f, .0048f); if (r > .88f && r < .945f) { const float q = (r - .9125f) / .0325f; y += .0045f * sqrtf(max(0.f, 1 - q * q)) * (.60f + .40f * sinf(a * 96 + q * 2.4f)); } y += bead(r, .972f, .028f, .0095f); return y; }
   inline float dome(float r) { return .052f * (1 - r * r); }
   inline Mesh round_(int nu, int nv) { Mesh m = sheet(nu, nv, [](float u, float v) { const float a = u * TAU, r = powf(v, .85f); return V3{r * R * sinf(a), r * R * cosf(a), dome(r) + relief(r, a)}; }, [](V3, V3) { return M_GOLD; }); for (auto& n : m.n) if (n.z < 0) n = -n;
