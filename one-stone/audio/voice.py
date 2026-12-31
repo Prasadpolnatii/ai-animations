@@ -18,7 +18,7 @@ ROOT = HERE.parent
 SCORE = json.loads((ROOT / "src" / "score.json").read_text())
 TAKES = HERE / "takes"
 TONE = "highpass=f=50,lowshelf=g=6:f=170:w=0.7,equalizer=f=3200:t=q:w=1:g=1.5"
-SOFT = {"K1"}                                                  # spoken softly: it stays quieter than the rest
+SOFT = {"L1"}                                                  # spoken softly: it stays quieter than the rest
 
 
 def load(name):

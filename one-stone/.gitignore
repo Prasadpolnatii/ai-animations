@@ -1,0 +1,6 @@
+cache
+build
+out
+assets/map
+node_modules
+lens/try.cpp
