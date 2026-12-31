@@ -28,7 +28,7 @@ struct Court : Set { DaySky day; float now = 0, dusk = 0, door = 1; static const
 
   void place() { put(*kept["court-ground"], Xf{}); put(*kept["court-walls"], Xf{}); for (int s : {-1, 1}) put(*kept["pillar"], Tr(s * 4.35f, 1.98f, TZ - 1.25f) * Ry(s * .4f)); }
   /** Morning light into their faces. */
-  void morning(Shot& s, float az = 40, float el = 25) { day.sun = aim(az, el); day.warm = .97f; day.cloud = .45f; day.dusk = 0; w.suns.push_back({day.sun, V3{10.5f, 7.6f, 4.6f}, .0060f, 0}); s.haze.col = V3{.70f, .52f, .32f}; s.haze.thick = .0022f; s.haze.fall = .05f; s.g.exposure = 1.0f; s.g.contrast = 1.32f; s.g.colour = 1.08f; s.g.bloom = .09f; s.g.vignette = .30f; }
+  void morning(Shot& s, float az = 40, float el = 25) { hairShine() = .12f; day.sun = aim(az, el); day.warm = .97f; day.cloud = .45f; day.dusk = 0; w.suns.push_back({day.sun, V3{10.5f, 7.6f, 4.6f}, .0060f, 0}); s.haze.col = V3{.70f, .52f, .32f}; s.haze.thick = .0022f; s.haze.fall = .05f; s.g.exposure = 1.0f; s.g.contrast = 1.32f; s.g.colour = 1.08f; s.g.bloom = .09f; s.g.vignette = .30f; }
   static constexpr V3 POST{1.55f, 0, 9.0f};                                                          // where the guard of the first picture stands
   static Xf post(int i) { return Tr(POST + V3{i & 1 ? 0.f : 0.f, 0, -1.65f * i}) * Ry(0); }
 
