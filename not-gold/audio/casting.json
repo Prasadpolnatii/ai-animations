@@ -15,7 +15,8 @@
   "F3": "The city still stood. The gold was gone.",
   "G1": "Where is it today? Nobody knows. But this bracelet is real. And inside it, his name.",
   "H1": "And the king in Jerusalem? He had new shields made. Of bronze.",
-  "H2": "When he walked to the Temple, the guards carried them beside him. Then they were put away again.",
+  "H2": "When he walked to the Temple, the guards carried them beside him.",
+  "H2b": "Then they were put away again.",
   "H3": "The same walk. The same shine. No gold.",
   "I1": "And the Bible says how it began. When he had become strong, he left God. Then he lost the gold.",
   "J1": "People see the shine. God sees the heart.",
@@ -123,8 +124,7 @@
    0.52
   ],
   "H2": [
-   0.46,
-   0.6
+   0.5
   ],
   "H3": [
    0.4,
@@ -145,6 +145,9 @@
   ],
   "K2": [
    0.4
+  ],
+  "H2b": [
+   0.62
   ]
  },
  "soft": [
@@ -207,6 +210,92 @@
    1096,
    2096,
    3096
+  ]
+ },
+ "cast": {
+  "H2": [
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124
+  ],
+  "H2b": [
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124
   ]
  }
 }
