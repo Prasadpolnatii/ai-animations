@@ -18,7 +18,7 @@ ROOT = HERE.parent
 SCORE = json.loads((ROOT / "src" / "score.json").read_text())
 TAKES = HERE / "takes"
 TONE = "highpass=f=50,lowshelf=g=6:f=170:w=0.7,equalizer=f=3200:t=q:w=1:g=1.5"
-SOFT = {"I1"}                                                  # spoken softly: it stays quieter than the rest
+SOFT = {"K1"}                                                  # spoken softly: it stays quieter than the rest
 
 
 def load(name):
@@ -36,12 +36,18 @@ def even(x):
     h = SR // 200; e = np.sqrt(np.convolve(x**2, np.ones(36 * h) / (36 * h), "same")[::h] + 1e-14); on = e > .02 * np.percentile(e, 98); mid = np.median(e[e > .15 * np.percentile(e, 98)]); g = np.where(on, np.clip((e / mid) ** -.36, .62, 1.75), np.nan); i = np.arange(len(g)); g = np.interp(i, i[on], g[on]); w = np.hanning(61); g = np.convolve(np.pad(g, 30, "edge"), w / w.sum(), "valid"); return x * np.interp(np.arange(len(x)) / h, i, g)
 
 
+def whole(take):
+    """One take at the level of all the others."""
+    x = load(take); env = np.sqrt(sosfilt(butter(1, 4, "low", fs=SR, output="sos"), x**2).clip(1e-9)); x = x * np.minimum(1, (np.maximum(env, 0.02) / 0.07) ** (1 / 2.2 - 1)); x = x * 0.16 / np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)); x = even(x); x = x * 0.16 / np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))
+    if take in SOFT: dark = sosfiltfilt(butter(1, 2600, "low", fs=SR, output="sos"), x); x = (0.45 * x + 0.55 * dark) * 0.80
+    return x
+
+
 def main():
-    n = round(SCORE["duration"] * SR); out = np.zeros(n); level = {}
-    for take, _, _, at in SCORE["voice"]:
-        x = load(take); env = np.sqrt(sosfilt(butter(1, 4, "low", fs=SR, output="sos"), x**2).clip(1e-9)); x = x * np.minimum(1, (np.maximum(env, 0.02) / 0.07) ** (1 / 2.2 - 1)); x = x * 0.16 / np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)); x = even(x); x = x * 0.16 / np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))
-        if take in SOFT: dark = sosfiltfilt(butter(1, 2600, "low", fs=SR, output="sos"), x); x = (0.45 * x + 0.55 * dark) * 0.80
-        f = int(0.02 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); k = int(at * SR); m = min(len(x), n - k); out[k : k + m] += x[:m]; level[take] = round(20 * np.log10(np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))), 1)
+    n = round(SCORE["duration"] * SR); out = np.zeros(n); level, takes = {}, {}
+    for take, a, b, at in SCORE["voice"]:                      # some passages are laid in two or three parts: only the silence between two sentences grows
+        if take not in takes: takes[take] = whole(take); level[take] = round(20 * np.log10(np.sqrt(np.mean(takes[take][np.abs(takes[take]) > 0.01] ** 2))), 1)
+        x = takes[take][int(a * SR) : None if b is None else int(b * SR)].copy(); f = int(0.012 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); k = int(at * SR); m = min(len(x), n - k); out[k : k + m] += x[:m]
     out = gentle_s(np.tanh(out * 1.05)); (ROOT / "public" / "audio").mkdir(parents=True, exist_ok=True); sf.write(ROOT / "public" / "audio" / "voice.wav", out, SR, subtype="FLOAT"); print("voice peak", round(float(np.abs(out).max()), 2), level)
 
 

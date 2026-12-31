@@ -56,6 +56,7 @@ jobs:
             fourteen-nights
             trap-town
             drone-shot
+            not-gold
       - id: order
         run: |
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)
