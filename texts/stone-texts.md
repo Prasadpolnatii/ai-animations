@@ -54,7 +54,7 @@ Read it yourself
 • The advertisement of 1 June 1954: https://www.history.com/articles/6-things-you-may-not-know-about-the-dead-sea-scrolls
 • Sold for $250,000 (TIME, 1955): https://time.com/archive/6888086/religion-home-for-the-scrolls
 
-Bible text: World English Bible (public domain). Colours of the land: Sentinel-2 cloudless 2016, https://s2maps.eu by EOX IT Services GmbH, CC BY 4.0 (contains modified Copernicus Sentinel data 2016), and NASA Blue Marble. Heights: Terrain Tiles (SRTM and others); sea floor: NOAA ETOPO 2022. Hebrew letters: Culmus project (Yoram Gnat). Faces and hands: MakeHuman (CC0). Voice and pictures are made with a computer.
+Bible text: World English Bible (public domain). Colours of the land: Sentinel-2 cloudless 2016, https://s2maps.eu by EOX IT Services GmbH, CC BY 4.0, colours adapted (contains modified Copernicus Sentinel data 2016), and NASA Blue Marble. Heights: Terrain Tiles (SRTM and others); sea floor: NOAA ETOPO 2022. Hebrew letters: Culmus project (Yoram Gnat). Faces and hands: MakeHuman (CC0). Voice and pictures are made with a computer.
 
 #Bible #DeadSeaScrolls #Shorts
 
