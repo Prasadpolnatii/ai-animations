@@ -10,7 +10,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 width=$1; shift; out="out/$width"; total=$(python3 -c "import json; s=json.load(open('src/score.json')); print(round(s['duration']*s['fps']))")
 w="$out/words"
-if [ "$(ls "$w" 2>/dev/null | grep -c png || true)" != "$total" ]; then rm -rf out/bundle "$w" "$w.ok"; npx remotion bundle --out-dir=out/bundle --log=error > /dev/null; npx remotion render out/bundle Words "$w" --sequence --image-format=png --scale=$((width / 1080)) --concurrency=4 --log=error --muted; fi
+if [ "$(ls "$w" 2>/dev/null | grep -c png || true)" != "$total" ]; then rm -rf out/bundle "$w" "$w.ok"; npx remotion bundle --out-dir=out/bundle --log=error > /dev/null
+  # one browser draws all its letters with a single thread, however many pages are open: four browsers side by side are nearly four times as fast
+  mkdir -p "$w"; export W="$w" SCALE=$((width / 1080)) LAST=$((total - 1)); seq 0 83 "$LAST" | xargs -P 4 -I{} bash -euc 'b=$(({} + 82)); [ $b -gt $LAST ] && b=$LAST; d="$W-part-{}"; rm -rf "$d"; npx remotion render out/bundle Words "$d" --sequence --image-format=png --frames="{}-$b" --scale="$SCALE" --concurrency=1 --log=error --muted; for f in "$d"/*.png; do n=${f##*-}; n=${n%.png}; mv "$f" "$W/element-$(printf %04d $((10#$n))).png"; done; rmdir "$d"'
+fi
 # now and then the browser fills the boxes of the letters instead of the letters: such pictures are found and drawn again (PY: a Python with numpy, pillow, scipy)
 [ -f "$w.ok" ] || for try in 1 2 3 4 5; do bad=$("${PY:-python3}" checks/words.py "$w" --list); [ -z "$bad" ] && { touch "$w.ok"; break; }; echo "words, broken pictures: $bad"; for n in $bad; do rm -rf "$out/again"; npx remotion render out/bundle Words "$out/again" --sequence --image-format=png --frames="$n-$n" --scale=$((width / 1080)) --concurrency=1 --log=error --muted; mv "$out"/again/*.png "$w/$(ls "$w" | sed -n "$((n + 1))p")"; done; done
 if [ "$width" -gt 1500 ]; then rate="-crf 16 -maxrate 66M -bufsize 99M"; else rate="-crf 19 -maxrate 13M -bufsize 26M"; fi
