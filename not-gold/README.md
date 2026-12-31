@@ -17,6 +17,10 @@ bash scripts/finish.sh 1080               # words and sound: out/not-gold-1080x1
 bash scripts/cover.sh 2160                # the cover: out/cover-2160.jpg
 ```
 
+On GitHub, twenty computers draw the film together: `{"film": "not-gold", "width": 2160, "pieces": 384, "words": false, "computers": 20, "run": 1}` in `.github/render.json`.
+Every computer stays and takes one small piece after the other (`.github/crew.mjs`), so the fast ones draw more. `bash scripts/lay.sh 2160 PIECES_DIR` then lays words and sound over them.
+The clothes are simulated on every computer; `lens/build.sh` uses the same instructions for all processors, so they fall the same way everywhere, and every piece brings their checksums.
+
 ## The film
 
 | Seconds | What one sees | Set |
