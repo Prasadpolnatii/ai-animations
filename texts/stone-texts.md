@@ -95,4 +95,4 @@ Then a shepherd threw a stone, heard a jar break, and ran away.
 
 ### Cover picture
 
-The finished cover (the stone in the air, "ONE STONE ONE BIBLE") is with the film; as a picture from the film: 0:01.
+The finished cover (the stone before the rock of glass, "HE THREW ONE STONE") is with the film; as a picture from the film: 0:06.
