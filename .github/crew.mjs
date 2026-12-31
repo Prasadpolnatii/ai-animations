@@ -7,15 +7,17 @@
 //   "pieces": 128,        the film is cut into so many pieces of equal work (scripts/split.py) ...
 //   "parts": 3,           ... and each of them into so many parts (optional)
 //   "backwards": true,    from the end of the film to its beginning (optional: while another run still draws from the beginning)
-//   "before": [RUN] }     runs whose finished pieces ("piece-NN", cut in the same way) are not drawn again (optional)
+//   "before": [RUN],      runs whose finished pieces ("piece-NN", cut in the same way) are not drawn again (optional) ...
+//   "again": [[0, 152]] } ... except where they show these pictures (optional)
 import { DefaultArtifactClient } from '@actions/artifact';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
 const root = process.env.GITHUB_WORKSPACE, me = process.argv[2], order = JSON.parse(readFileSync(path.join(root, '.github/render.json'), 'utf8'));
-const { film, width, pieces, parts = 1, backwards = false, before = [] } = order, home = path.join(root, film), out = path.join(home, 'out', String(width));
+const { film, width, pieces, parts = 1, backwards = false, before = [], again = [] } = order, home = path.join(root, film), out = path.join(home, 'out', String(width));
 const cpu = os.cpus()[0].model.replace(/\((R|TM)\)|CPU|Processor|\d+-Core|@.*/g, '').replace(/\s+/g, ' ').trim();
 const store = new DefaultArtifactClient(), keep = { retentionDays: 1, compressionLevel: 0 }, minutes = (t) => ((Date.now() - t) / 60000).toFixed(1);
 
@@ -24,6 +26,12 @@ const list = JSON.parse(execFileSync('python3', [path.join(home, 'scripts/split.
   return Array.from({ length: k }, (_, i) => ({ whole: n, n: k > 1 ? n + 'abcdefgh'[i] : n, from: cut(i), to: cut(i + 1) - 1 }));
 });
 if (backwards) list.reverse();
+
+/** Clothes are simulated on every computer. They have to fall in exactly the same way everywhere, or a cloak jumps where two pieces meet: these sums prove it. */
+function clothes() {
+  const folder = path.join(home, 'cache');
+  try { return readdirSync(folder).filter((f) => /tunic|over|whole|belt/.test(f)).sort().map((f) => `${f.replace('.mesh', '')} ${createHash('sha256').update(readFileSync(path.join(folder, f))).digest('hex').slice(0, 12)}`); } catch { return []; }
+}
 
 /** The pieces that an earlier run has finished. */
 async function finished(run) {
@@ -50,7 +58,7 @@ let mine = 0, pictures = 0, work = 0;
 console.log(`computer ${me}: ${cpu}; ${list.length} pieces in the list`);
 for (;;) {
   const taken = new Set((await store.listArtifacts()).artifacts.map((a) => a.name)), old = new Set((await Promise.all(before.map(finished))).flat());
-  const piece = list.find((p) => !tried.has(p.n) && !taken.has(`taken-${p.n}`) && !old.has(`piece-${p.whole}`));
+  const piece = list.find((p) => !tried.has(p.n) && !taken.has(`taken-${p.n}`) && (again.some(([a, b]) => p.from <= b && p.to >= a) || (!old.has(`piece-${p.whole}`) && !old.has(`piece-${p.n}`))));
   if (!piece) break;
   tried.add(piece.n);
   if (!(await take(piece))) continue;
@@ -58,7 +66,7 @@ for (;;) {
   if (!draw() && !draw()) throw new Error(`piece ${piece.n} (pictures ${piece.from} to ${piece.to}) could not be drawn`);
   const count = piece.to - piece.from + 1, video = path.join(out, 'film', `${String(piece.from).padStart(5, '0')}.mp4`), who = path.join(out, 'film', 'who.txt');
   mine++; pictures += count; work += Date.now() - t;
-  writeFileSync(who, [piece.n, me, cpu, count, ((Date.now() - t) / 1000).toFixed(0), new Date().toISOString()].join('\t') + '\n');
+  writeFileSync(who, [piece.n, me, cpu, count, ((Date.now() - t) / 1000).toFixed(0), new Date().toISOString()].join('\t') + '\n' + clothes().join('\n') + '\n');
   await store.uploadArtifact(`piece-${piece.n}`, [video, who], path.join(out, 'film'), keep);
   rmSync(path.join(out, 'pictures'), { recursive: true, force: true }); rmSync(video);
   console.log(`piece ${piece.n}, pictures ${piece.from} to ${piece.to}: ${minutes(t)} min. So far ${mine} pieces, ${pictures} pictures, ${(work / 1000 / pictures).toFixed(1)} s for each`);

@@ -1,1 +1,1 @@
-{"film": "not-gold", "width": 2160, "pieces": 128, "parts": 3, "backwards": true, "words": false, "computers": 20, "before": [52949884932], "run": 98}
+{"film": "not-gold", "width": 2160, "pieces": 128, "parts": 3, "backwards": true, "words": false, "computers": 20, "before": [52949884932, 52952741217], "again": [[0, 153], [2190, 2312], [2374, 2474], [2507, 2987]], "run": 99}
