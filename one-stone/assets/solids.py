@@ -22,6 +22,20 @@ def body(mask, K, left, up, thick, bevel):
     print("no bevel fits, area", front, want); return P, N, I
 
 
+def edges(b, reach, tile=512, m=24, s=4):
+    """How far every point is from the edge of the ink: 128 = on the edge, `reach` points = 127 steps. The edge is found between the points (the mask is softened and drawn four times larger, piece by piece), so that
+    it stays round when the camera comes so close that one point of the picture is as large as a finger."""
+    H, W = b.shape; out = np.zeros((H, W), np.uint8); p = np.pad(b, m).astype(np.float32)
+    for y in range(0, H, tile):
+        for x in range(0, W, tile):
+            h, w = min(tile, H - y), min(tile, W - x); q = p[y : y + h + 2 * m, x : x + w + 2 * m]
+            if not q.any(): continue
+            if q.all(): out[y : y + h, x : x + w] = 255; continue
+            g = cv2.resize(cv2.GaussianBlur(q, (0, 0), 1.15), None, fx=s, fy=s, interpolation=cv2.INTER_CUBIC) > .5; i, o = (cv2.distanceTransform(k.astype(np.uint8), cv2.DIST_L2, 0) for k in (g, ~g)); d = cv2.resize(np.where(g, i - .5, .5 - o) / s, (w + 2 * m, h + 2 * m), interpolation=cv2.INTER_AREA)[m : m + h, m : m + w]
+            out[y : y + h, x : x + w] = np.clip(np.round(128 + d * (127 / reach)), 0, 255)
+    return out
+
+
 def save(path, letters):
     """letters: (x of the middle, y of the writing line on the page in mm, points, normals, corners)"""
     with open(path, "wb") as f:

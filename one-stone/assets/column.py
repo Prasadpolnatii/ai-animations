@@ -12,6 +12,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter1d
 
+import solids
+
 FONTS = pathlib.Path(sys.argv[1]); V = json.load(open(sys.argv[2])); OUT = pathlib.Path(__file__).resolve().parent / "letters"; OUT.mkdir(exist_ok=True)
 K = 24                                                       # points in a millimetre
 W, H = 176, 262                                              # millimetres
@@ -87,7 +89,7 @@ x = dots[-1][0] - 2.0; x, n = write(second, two, ["נשבה", "בוא"], x, y7 -
 m2, o2 = np.zeros((14 * K, 120 * K), bool), np.zeros((14 * K, 120 * K), np.int32); way3 = []; xe, n = write(m2, two, ["יבש", "חציר", "נבל", "ציץ", "ודבר", "אלוהינו"], 118, 9, .16, 1.8, way3, o2, a); a += n
 r, ro = np.rot90(m2, 1), np.rot90(o2, 1); X0, Y0 = 8.2, y7 + 2.0; j, i = round(Y0 * K), round((X0 - 7.5) * K); h, w = min(r.shape[0], second.shape[0] - j), min(r.shape[1], second.shape[1] - i); h = min(h, r.shape[0] - 2 * K); second[j:j + h, i:i + w] |= r[2 * K:2 * K + h, :w]; order[j:j + h, i:i + w] = np.maximum(order[j:j + h, i:i + w], ro[2 * K:2 * K + h, :w]); way2 += [(X0 - 7.5 + y, Y0 + (118 - x), l) for x, y, l in way3]
 full = max(1, order.max()); ord_ = np.zeros(order.shape, np.uint8); d, (jj, ii) = edt(order == 0, return_indices=True); near = d < K * 1.2; ord_[near] = np.clip(order[jj[near], ii[near]] * 254.0 / full + 1, 1, 255).astype(np.uint8)
-sdf = lambda b: np.clip(128 + (edt(b) - edt(~b)) * (127 / (.55 * K)), 0, 255).astype(np.uint8)       # full scale: 0.55 mm
+sdf = lambda b: solids.edges(b, .55 * K)       # full scale: 0.55 mm
 Image.fromarray(np.stack([sdf(ink), sdf(second), ord_], 2)).save(OUT / "column.png", optimize=True)
 def even(w):        # the pen moves at an even pace; third value: how high it is lifted
     p = np.array(w, "f"); s = np.r_[0, np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T) + .02)]; t = np.linspace(0, s[-1], 1200); return np.stack([np.interp(t, s, p[:, 0]), np.interp(t, s, p[:, 1]), np.interp(t, s, (p[:, 2] > 0).astype("f"))], 1)
@@ -95,5 +97,4 @@ with open(OUT / "pen.bin", "wb") as f:
     for w in (way1, way2): p = even(w); f.write(struct.pack("<I", len(p))); f.write(p.astype("<f4").tobytes())
 json.dump({"w": W, "h": H, "line7": y7, "pitch": PITCH, "top": TOP, "right": RIGHT, "spots": [round(float(spots[i]), 2) for i in range(10)], "dots": [[round(float(a), 2), round(float(b), 2)] for a, b in dots], "margin": [X0, Y0], "count": int(full)}, open(OUT / "column.json", "w")); print(json.load(open(OUT / "column.json")))
 Image.fromarray(np.where(ink[..., None], (26, 18, 12), np.where(second[..., None], (40, 24, 90), (214, 186, 140))).astype(np.uint8)).resize((W * 6, H * 6), Image.LANCZOS).save(sys.argv[3] if len(sys.argv) > 3 else "/tmp/column-look.png")
-import solids
 solids.save(OUT / "stand-scroll.bin", [(x + m.shape[1] / K / 2, TOP + PITCH * 7, *solids.body(m, K, -m.shape[1] / K / 2, TOP + PITCH * 7 - y, 1.15, .13)) for m, x, y in stood])
