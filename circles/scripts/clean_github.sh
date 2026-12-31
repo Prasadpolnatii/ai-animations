@@ -9,4 +9,10 @@ repo=$(git config --get remote.origin.url | sed -E 's#.*[:/]([^/]+/[^/.]+)(\.git
 IFS='|' read -r name branch status <<< "$(gh api "repos/$repo/actions/runs/$run" --jq '"\(.name)|\(.head_branch)|\(.status)"')"
 { [ "$name" = "Render a film" ] || [ "$name" = "Cast the voice" ]; } && [ "$branch" = "$mine" ] || { echo "run $run is \"$name\" on $branch: not ours, nothing deleted"; exit 1; }
 [ "$status" = completed ] || { echo "run $run is still $status, nothing deleted"; exit 1; }
-n=0; for id in $(gh api "repos/$repo/actions/runs/$run/artifacts?per_page=100" --jq '.artifacts[].id'); do gh api -X DELETE "repos/$repo/actions/artifacts/$id" > /dev/null && n=$((n + 1)); done; echo "run $run: $n files deleted"
+left() { gh api "repos/$repo/actions/runs/$run/artifacts?per_page=100" --jq "$1"; }
+before=$(left .total_count)
+for page in 1 2 3 4 5; do        # GitHub lists 100 at a time
+  ids=$(left '.artifacts[].id'); [ -n "$ids" ] || break
+  echo "$ids" | xargs -P 4 -I{} gh api -X DELETE "repos/$repo/actions/artifacts/{}" > /dev/null || true
+done
+echo "run $run: $before files, $(left .total_count) left"
