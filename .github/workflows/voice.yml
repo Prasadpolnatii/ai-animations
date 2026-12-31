@@ -31,6 +31,7 @@ jobs:
             the-helmet/audio
             fourteen-nights/audio
             drone-shot/audio
+            not-gold/audio
       - id: order
         run: |
           film=$(jq -r .film .github/voice.json); pip install -q numpy

@@ -1,0 +1,212 @@
+{
+ "passages": {
+  "A1": "This is not gold. It only shines like gold.",
+  "A2": "The real gold was stolen. And the thief signed his name.",
+  "B1": "King Solomon had five hundred golden shields. Almost two tonnes of gold.",
+  "B2": "They stood in a hall of cedar trunks, like a forest.",
+  "C1": "Then Solomon died. In his son's fifth year, an army came up from Egypt. Twelve hundred chariots.",
+  "C2": "The Bible calls the robber Shishak. Egypt calls him Shoshenq. And this is his wall.",
+  "D1": "It still stands, in Karnak. A god holds ropes. And on the ropes, a hundred and fifty-six bound men.",
+  "D2": "Each one is a place. Read them, and the wall becomes a map.",
+  "E1": "Gibeon. Beth-Shean. Taanach. Megiddo.",
+  "E2": "There, they even dug up a stone with his name.",
+  "F1": "But one name is missing. The greatest prize of all. Jerusalem.",
+  "F2": "Why? Many historians think it paid him. The Bible says: he took everything. Even the golden shields.",
+  "F3": "The city still stood. The gold was gone.",
+  "G1": "Where is it today? Nobody knows. But this bracelet is real. And inside it, his name.",
+  "H1": "And the king in Jerusalem? He had new shields made. Of bronze.",
+  "H2": "When he walked to the Temple, the guards carried them beside him. Then they were put away again.",
+  "H3": "The same walk. The same shine. No gold.",
+  "I1": "And the Bible says how it began. When he had become strong, he left God. Then he lost the gold.",
+  "J1": "People see the shine. God sees the heart.",
+  "K1": "If this was informative, then subscribe.",
+  "K2": "And now look at that shield again."
+ },
+ "seeds": [
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112
+ ],
+ "rests": {
+  "A1": [
+   0.42,
+   0.5
+  ],
+  "A2": [
+   0.4,
+   0.62
+  ],
+  "B1": [
+   0.4,
+   0.42
+  ],
+  "B2": [
+   0.62
+  ],
+  "C1": [
+   0.5,
+   0.46,
+   0.6
+  ],
+  "C2": [
+   0.4,
+   0.42,
+   0.62
+  ],
+  "D1": [
+   0.4,
+   0.4,
+   0.52
+  ],
+  "D2": [
+   0.44,
+   0.62
+  ],
+  "E1": [
+   0.42,
+   0.42,
+   0.42,
+   0.62
+  ],
+  "E2": [
+   0.72
+  ],
+  "F1": [
+   0.44,
+   0.46,
+   0.95
+  ],
+  "F2": [
+   0.4,
+   0.42,
+   0.5,
+   0.5
+  ],
+  "F3": [
+   0.46,
+   0.72
+  ],
+  "G1": [
+   0.4,
+   0.52,
+   0.42,
+   0.8
+  ],
+  "H1": [
+   0.46,
+   0.42,
+   0.52
+  ],
+  "H2": [
+   0.46,
+   0.6
+  ],
+  "H3": [
+   0.4,
+   0.42,
+   0.9
+  ],
+  "I1": [
+   0.44,
+   0.52,
+   0.95
+  ],
+  "J1": [
+   0.5,
+   0.85
+  ],
+  "K1": [
+   0.55
+  ],
+  "K2": [
+   0.4
+  ]
+ },
+ "soft": [
+  [
+   0.32,
+   0.35
+  ],
+  [
+   0.22,
+   0.35
+  ],
+  [
+   0.4,
+   0.28
+  ]
+ ],
+ "say": {
+  "Shishak": "Shyshack",
+  "Shoshenq": "Show-shenk",
+  "Taanach": "Tay-a-nack",
+  "Beth-Shean": "Beth Shee-an",
+  "Gibeon": "Gibby-un",
+  "Karnak": "Karnack"
+ },
+ "extra": {
+  "K1": [
+   1085,
+   2085,
+   3085,
+   1086,
+   2086,
+   3086,
+   1087,
+   2087,
+   3087,
+   1088,
+   2088,
+   3088,
+   1089,
+   2089,
+   3089,
+   1090,
+   2090,
+   3090,
+   1091,
+   2091,
+   3091,
+   1092,
+   2092,
+   3092,
+   1093,
+   2093,
+   3093,
+   1094,
+   2094,
+   3094,
+   1095,
+   2095,
+   3095,
+   1096,
+   2096,
+   3096
+  ]
+ }
+}
