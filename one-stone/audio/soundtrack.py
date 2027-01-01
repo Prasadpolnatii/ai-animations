@@ -425,6 +425,9 @@ def effects():
     bed(R + 0.1, DA + 0.2, fire, 0.17, 0.15, 0.3, outside); t = R + 0.30
     while t < DA: put(t, feet(22), 0.30, 0.0, outside); t += BEAT
     whoosh(R + 0.35, 1.7, 90, 2200, 0.55, 0.34, (0.3, -0.3)); bed(R + 0.4, DA, wind, 0.050, 0.4, 0.3, outside); whoosh(CL - 0.25, 0.75, 80, 1200, 0.45, 0.40); put(CL + 0.55, scrape(DA - CL - 0.62, 220, 2600) * env(int((DA - CL - 0.62) * SR), 0.25, 0.06)[:, None], 0.20, 0.1); put(DA - 0.06, clay(150, 0.8), 0.52); put(DA - 0.05, stone(1.5, 48), 0.50); boom(DA - 0.03, 0.26, 2); bed(DA + 0.3, TU - 0.9, lambda d: noise(d, 34, 110), 0.055, 0.3, 0.4)
+    # the torch is carried away: steps behind the clay, each one farther off and farther to the right
+    for i in range(5): put(DA + 0.20 + 0.225 * i, feet(2), 0.42 * 0.74 ** i, -0.25 + 0.24 * i, outside)
+    bed(DA - 0.05, DA + 1.15, fire, 0.15, 0.05, 1.0, outside)
     # 5 the world turns; what is built on it falls
     PL, RU, GO, ST, UN = TU - 0.95, *(M[k] for k in ("rule", "gone", "stays", "until")); whoosh(PL - 0.1, 2.3, 45, 900, 0.62, 0.52); put(PL + 0.2, sound("deep-rumble", 0, None, 0.8), 0.55); whoosh(TU + 0.35, 1.8, 90, 3000, 0.6, 0.44, (-0.5, 0.4)); bed(TU + 0.6, ST, lambda d: wind(d) * (0.35 + 0.65 * np.abs(np.sin(2 * np.pi * np.arange(int(d * SR)) / SR / 1.7)))[:, None], 0.085, 0.8, 0.5)
     for i, t in enumerate((FA - 0.62, FA, M["caliphs"], M["crusaders"], M["sultans"])):
