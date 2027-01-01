@@ -1,5 +1,6 @@
 // Solid shapes described by distance: add, cut, blend, wear down, then turned into a fine mesh.
 #pragma once
+#include <unordered_map>
 #include "core.h"
 #include <array>
 
@@ -35,6 +36,10 @@ struct Mesh {
   void tri(uint32_t a, uint32_t b, uint32_t c) { idx.insert(idx.end(), {a, b, c}); }
   void join(const Mesh& m, const Xf& x = Xf{}) { uint32_t o = p.size(); bool moved = true; (void)moved;
     for (size_t i = 0; i < m.p.size(); i++) { p.push_back(x.pt(m.p[i])); n.push_back(x.nrm(m.n[i])); } mat.insert(mat.end(), m.mat.begin(), m.mat.end()); tone.insert(tone.end(), m.tone.begin(), m.tone.end()); for (auto i : m.idx) idx.push_back(i + o); }
+  /** Takes the corners out of a coarse cloth: every point goes half way to the middle of its neighbours and nearly as far back (so nothing shrinks). Points on a rim only follow the rim. */
+  void round_(int times) { if (times < 1) return; std::unordered_map<uint64_t, int> e; e.reserve(idx.size()); for (size_t i = 0; i < idx.size(); i += 3) for (int k = 0; k < 3; k++) { const uint32_t a = idx[i + k], b = idx[i + (k + 1) % 3]; e[((uint64_t)min(a, b) << 32) | max(a, b)]++; } vector<char> rim(p.size()); for (auto& q : e) if (q.second == 1) rim[q.first >> 32] = rim[(uint32_t)q.first] = 1;
+    vector<V3> s(p.size()); vector<int> c(p.size()); for (int t = 0; t < 2 * times; t++) { std::fill(s.begin(), s.end(), V3{}); std::fill(c.begin(), c.end(), 0); for (auto& q : e) { const uint32_t a = q.first >> 32, b = (uint32_t)q.first; if (!rim[a] || q.second == 1) { s[a] += p[b]; c[a]++; } if (!rim[b] || q.second == 1) { s[b] += p[a]; c[b]++; } } for (size_t i = 0; i < p.size(); i++) if (c[i]) p[i] += (s[i] / (float)c[i] - p[i]) * (t % 2 ? -.52f : .5f); }
+    vector<V3> N(p.size()); for (size_t i = 0; i < idx.size(); i += 3) { const V3 q = cross(p[idx[i + 1]] - p[idx[i]], p[idx[i + 2]] - p[idx[i]]); for (int k = 0; k < 3; k++) N[idx[i + k]] += q; } for (size_t i = 0; i < p.size(); i++) if (len(N[i]) > 1e-12f) { const V3 q = norm(N[i]); n[i] = dot(q, n[i]) < 0 ? q * -1.f : q; } }
   /** Drops every triangle that lies wholly inside the box, and the points nobody uses any more. */
   void drop(const Box& b) { auto in = [&](uint32_t i) { V3 q = p[i]; return q.x > b.lo.x && q.y > b.lo.y && q.z > b.lo.z && q.x < b.hi.x && q.y < b.hi.y && q.z < b.hi.z; }; vector<uint32_t> keep; keep.reserve(idx.size()); for (size_t t = 0; t < idx.size(); t += 3) if (!(in(idx[t]) && in(idx[t + 1]) && in(idx[t + 2]))) keep.insert(keep.end(), {idx[t], idx[t + 1], idx[t + 2]}); idx = std::move(keep);
     vector<uint32_t> to(p.size(), ~0u); uint32_t c = 0; for (auto& i : idx) { if (to[i] == ~0u) { to[i] = c++; } } vector<V3> P(c), N(c); vector<uint8_t> M(c), T(c); for (size_t i = 0; i < to.size(); i++) if (to[i] != ~0u) { P[to[i]] = p[i]; N[to[i]] = n[i]; M[to[i]] = mat[i]; T[to[i]] = tone[i]; } for (auto& i : idx) i = to[i]; p = P; n = N; mat = M; tone = T; light.clear(); }
