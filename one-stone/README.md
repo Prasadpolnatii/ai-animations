@@ -17,7 +17,7 @@ bash scripts/finish.sh 1080               # words and sound: out/one-stone-1080x
 bash scripts/cover.sh 2160                # the cover: out/cover-2160.jpg
 ```
 
-On GitHub, twenty computers draw the film together: `{"film": "one-stone", "width": 2160, "pieces": 384, "words": false, "computers": 20, "run": 1}` in `.github/render.json`.
+On GitHub, twenty computers draw the film together: `{"film": "one-stone", "width": 2160, "pieces": 320, "words": false, "computers": 20, "run": 1}` in `.github/render.json`.
 Every computer stays and takes one small piece after the other (`.github/crew.mjs`), so the fast ones draw more. `bash scripts/lay.sh 2160 PIECES_DIR` then lays words and sound over them.
 
 ## The film
@@ -29,8 +29,8 @@ Every computer stays and takes one small piece after the other (`.github/crew.mj
 | 17 | through the clay, the maze of the rolled leather, a gorge of letters | `lens/scroll.h` (Roll) |
 | 20 | the pen, the missing line, the second hand, four drops of ink | `lens/scroll.h` (Desk), `leather.h` |
 | 31 | the drops are torches: the legion at night | `lens/legion.h`, `blaze.h` |
-| 33 | the night seen from inside the jar; a lid comes over it | `lens/inner.h` |
-| 37 | the stone as the earth; days and nights; four words of rock that break | `lens/planet.h` |
+| 33 | the night seen from inside the jar; a lid comes over it, a ring of torchlight is left under its rim and runs round to the right | `lens/inner.h` |
+| 37 | the ring has become the edge of the earth: the stone as the earth; days and nights; four words of rock that break | `lens/planet.h` |
 | 50 | the crash; a face in the hole; he runs | `lens/site.h`, `direct.h` |
 | 57 | the lid is lifted; the roll in his hands; a long table | `lens/inner.h`, `table.h` |
 | 65 | through the roll, over the earth, into the press; four scrolls on a newspaper | `lens/planet.h`, `press.h` |
