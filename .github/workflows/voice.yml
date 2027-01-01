@@ -33,6 +33,7 @@ jobs:
             drone-shot/audio
             not-gold/audio
             one-stone/audio
+            smaller-giant/audio
       - id: order
         run: |
           film=$(jq -r .film .github/voice.json); pip install -q numpy
