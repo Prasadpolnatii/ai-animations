@@ -20,31 +20,32 @@ type Row = { text: string; metal?: Metal; size: number; at?: number };
 /** `stands`: the one title that rises instead of falling, and does not crumble. `loop`: it goes with a quick fade, because the first picture follows. */
 type Title = { from: number; to: number; top?: number; rows: Row[]; sub?: string; subAt?: number; stands?: boolean; loop?: boolean };
 
+/** The last row of a title may come a little before he says it: every row has to stand whole for a quarter of a second at least (checks/stand.mjs). */
 /** A new reason to keep watching, at least every five seconds. Never two texts at once: where the map itself carries the words (Rome, caliphs, crusaders, sultans), nothing is written over it. */
 export const TITLES: Title[] = [
   { from: 0, to: A1[3] - 0.1, top: 96, rows: [{ text: "WATCH", size: 176 }, { text: "THIS STONE", metal: "gold", size: 160 }] },
-  { from: A2[0] - 0.05, to: A2[3] - 0.08, top: 150, rows: [{ text: "IN", size: 120 }, { text: "2 SECONDS", metal: "gold", size: 178, at: A2[1] - 0.05 }] },
+  { from: A2[0] - 0.12, to: A2[3] - 0.08, top: 150, rows: [{ text: "IN", size: 120 }, { text: "2 SECONDS", metal: "gold", size: 178 }] },
   { from: A2[7] - 0.05, to: A2[16] - 0.14, top: 96, rows: [{ text: "THE OLDEST", size: 142 }, { text: "COMPLETE BOOK", size: 114, at: A2[9] - 0.05 }, { text: "OF THE BIBLE", metal: "gold", size: 130, at: A2[11] - 0.05 }] },
   { from: A2[16] - 0.05, to: B1[0] - 0.16, top: 110, rows: [{ text: "NOBODY", size: 190 }, { text: "KNOWS", metal: "gold", size: 212, at: A2[18] - 0.05 }] },
   { from: B1[0] - 0.05, to: B1[1] - 0.1, top: 150, rows: [{ text: "STOP.", metal: "gold", size: 270 }] },
-  { from: B2[2] - 0.05, to: B2[8] - 0.12, top: 150, rows: [{ text: "ALMOST ALL", size: 140 }, { text: "EMPTY", metal: "clay", size: 214, at: B2[7] - 0.05 }] },
+  { from: B2[2] - 0.05, to: B2[8] - 0.12, top: 150, rows: [{ text: "ALMOST ALL", size: 140 }, { text: "EMPTY", metal: "clay", size: 214, at: B2[6] - 0.02 }] },
   { from: B2[8] - 0.05, to: D1[0] - 0.5, top: 150, rows: [{ text: "NOT", size: 200 }, { text: "THIS ONE", metal: "gold", size: 182, at: B2[9] - 0.05 }] },
-  { from: D1[0] - 0.05, to: D1[5] - 0.08, top: 120, rows: [{ text: "OVER", size: 130 }, { text: "2,000", metal: "gold", size: 290, at: D1[1] - 0.05 }, { text: "YEARS AGO", size: 150, at: D1[3] - 0.05 }] },
+  { from: D1[0] - 0.05, to: D1[6], top: 120, rows: [{ text: "OVER", size: 130 }, { text: "2,000", metal: "gold", size: 290, at: D1[1] - 0.05 }, { text: "YEARS AGO", size: 150, at: D1[2] + 0.1 }] },
   { from: D2[0] - 0.05, to: D2[4] - 0.14, top: 140, rows: [{ text: "ONE LINE", size: 176 }, { text: "IS MISSING", metal: "gold", size: 152, at: D2[2] - 0.05 }] },
   { from: D3[8] - 0.05, to: D3[10] - 0.1, top: 130, rows: [{ text: "4 DOTS", metal: "gold", size: 220 }], sub: "in place of the Name", subAt: D3[9] + 0.05 },
   { from: E1[1] - 0.05, to: E1[3] - 0.16, top: 120, rows: [{ text: "ROME", metal: "gold", size: 270 }, { text: "COMES", size: 206, at: E1[2] - 0.05 }] },
   { from: F2[0] - 0.05, to: F2[3] - 0.24, top: 130, rows: [{ text: "THE JAR", size: 190 }, { text: "STAYS", metal: "gold", size: 220, at: F2[2] - 0.05 }] },
-  { from: F2[3] - 0.05, to: score.marks.now - 0.02, top: 130, rows: [{ text: "UNTIL", size: 190 }, { text: "NOW", metal: "gold", size: 300, at: F2[4] - 0.05 }], loop: true },
+  { from: F2[3] - 0.05, to: score.marks.now - 0.02, top: 130, rows: [{ text: "UNTIL", size: 190 }, { text: "NOW", metal: "gold", size: 300, at: F2[4] - 0.17 }], loop: true },
   { from: H2[3] - 0.05, to: H2[5] - 0.2, top: 150, rows: [{ text: "FOR", size: 130 }, { text: "TREASURE", metal: "gold", size: 172, at: H2[4] - 0.05 }] },
   { from: H2[8] - 0.05, to: I1[0] - 0.18, top: 150, rows: [{ text: "OLD", size: 200 }, { text: "LEATHER", metal: "clay", size: 196, at: H2[9] - 0.05 }] },
   { from: I1[4] - 0.05, to: I1[5] - 0.1, top: 130, rows: [{ text: "WORTHLESS", metal: "clay", size: 152 }] },
-  { from: I2[0] - 0.05, to: I2[3] - 0.08, top: 130, rows: [{ text: "7 YEARS", metal: "gold", size: 214 }, { text: "LATER", size: 190, at: I2[2] - 0.05 }] },
+  { from: I2[0] - 0.05, to: I2[5] + 0.03, top: 130, rows: [{ text: "7 YEARS", metal: "gold", size: 214 }, { text: "LATER", size: 190, at: I2[1] - 0.03 }] },
   { from: I3[3] - 0.05, to: I3[9] + 0.06, top: 120, rows: [{ text: "$250,000", metal: "gold", size: 206 }] },
-  { from: J1[2] - 0.05, to: J1[6] - 0.08, top: 110, rows: [{ text: "1,000 YEARS", metal: "gold", size: 142 }, { text: "OLDER", size: 214, at: J1[5] - 0.05 }] },
+  { from: J1[2] - 0.05, to: J1[6] + 0.06, top: 110, rows: [{ text: "1,000 YEARS", metal: "gold", size: 142 }, { text: "OLDER", size: 214, at: J1[3] - 0.05 }] },
   { from: J1[17] - 0.05, to: K1[0] - 0.2, top: 110, rows: [{ text: "THE SAME", size: 172 }, { text: "BOOK", metal: "gold", size: 260, at: J1[19] - 0.05 }] },
   { from: K2[7] - 0.05, to: L1[0] - 0.12, top: 120, stands: true, rows: [{ text: "THE WORD", size: 178 }, { text: "OF OUR GOD", size: 146, at: K2[9] - 0.05 }, { text: "STANDS", metal: "gold", size: 214, at: K2[12] - 0.05 }, { text: "FOREVER", metal: "gold", size: 188, at: K2[13] - 0.05 }], sub: "Isaiah 40:8", subAt: K2[13] + 0.35 },
   { from: L1[5] - 0.05, to: L1[6] + 0.3, top: 180, rows: [{ text: "SUBSCRIBE", metal: "gold", size: 150 }] },
-  { from: M1[2] - 0.05, to: M1[5] - 0.08, top: 110, rows: [{ text: "1,900", metal: "gold", size: 290 }, { text: "YEARS", size: 214, at: M1[4] - 0.05 }] },
+  { from: M1[2] - 0.05, to: M1[6] - 0.08, top: 110, rows: [{ text: "1,900", metal: "gold", size: 290 }, { text: "YEARS", size: 214, at: M1[2] + 0.12 }] },
   { from: M1[10] - 0.05, to: M1[15] - 0.1, top: 110, rows: [{ text: "A SHEPHERD.", size: 134 }, { text: "A STONE.", metal: "gold", size: 186, at: M1[13] - 0.05 }] },
   { from: M1[15] - 0.05, to: END - 0.06, top: 84, loop: true, rows: [{ text: "AGAIN.", metal: "gold", size: 236 }], sub: "David: 1 Samuel 17", subAt: M1[15] + 0.3 },
 ];
@@ -89,7 +90,7 @@ export const CARDS: Card[] = (() => {
     if (i !== said.length - 1) throw new Error(`the captions of "${key}" have ${i} words, he says ${said.length - 1}`);
   }
   // a caption waits until a title has gone, and leaves before the next text comes
-  return all.map((c, k) => ({ ...c, to: Math.min(c.to, all[k + 1] ? all[k + 1].from - 0.05 : END, ...TITLES.filter((t) => t.from > c.from).map((t) => t.from - 0.03)) }));
+  return all.map((c, k) => ({ ...c, from: Math.max(c.from, ...TITLES.filter((t) => t.from <= c.from && t.to > c.from).map((t) => t.to + 0.05)), to: Math.min(c.to, all[k + 1] ? all[k + 1].from - 0.05 : END, ...TITLES.filter((t) => t.from > c.from).map((t) => t.from - 0.03)) }));
 })();
 
 const wide = (c: string) => ((widths as Record<string, number>)[c] ?? 0.7) - 0.012;
@@ -130,7 +131,7 @@ export const Stones: React.FC<{ row: Row; at: number; to: number; t: number; sti
     const k = clamp((t - a) / DROP), b = clamp((t - a - DROP) / 0.17), hit = t > a + DROP ? Math.exp(-(t - a - DROP) / 0.055) : 0, y = -(1 - k * k) * size * 1.25 - 4 * b * (1 - b) * size * 0.075;
     return { transform: `translateY(${y.toFixed(2)}px) rotate(${((1 - k) * (dice(i, 5) - 0.5) * 34).toFixed(2)}deg) scale(${(1 + 0.07 * hit).toFixed(4)}, ${(1 - 0.13 * hit).toFixed(4)})`, opacity: clamp(k * 5), transformOrigin: "50% 86%" };
   });
-  const broken = !still && !stands && !loop && t > to - CRUMBLE;
+  const broken = !stands && !loop && t > to - CRUMBLE;
   const piece = (i: number, k: number): React.CSSProperties => { const u = Math.max(0, t - (to - CRUMBLE) - dice(i, 6) * 0.05), g = size * 9.5, x = (dice(i, 10 + k) - 0.5) * size * 2.6 * u; return { transform: `translate(${x.toFixed(2)}px, ${(g * u * u - size * 0.5 * u * dice(i, 20 + k)).toFixed(2)}px) rotate(${((dice(i, 30 + k) - 0.5) * 620 * u).toFixed(2)}deg)`, opacity: 1 - clamp((u - 0.1) / (CRUMBLE - 0.13)) ** 1.6 }; };
   const skin = (i: number): React.CSSProperties => {
     const pass = still ? t - 0.12 : t - at - 0.55, round = Math.floor(pass / 1.9), x = (pass - round * 1.9) / 0.62, where = lerp(-1.6, n + 0.6, x) - i, on = row.metal === "gold" && pass > 0 && x < 1.05 ? 1 : 0;          // light runs along the golden word, again and again
