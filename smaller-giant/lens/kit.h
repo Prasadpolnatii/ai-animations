@@ -31,7 +31,7 @@ struct Shot { int bounces = 0; float more = 1; Cam cam, was; Haze haze; Grade g;
 struct Set {
   World w; std::unordered_map<string, std::unique_ptr<Model>> kept; string cache; float detail = 1; static inline string maps = "assets/map"; static inline float fine = 1; static inline bool blind = false;         // blind: only the camera is asked for       // fine: under 1 in 4K, where people close to the lens get smaller triangles
   static string close(const string& name) { return fine < 1 ? name + "-close" : name; }
-  virtual ~Set() { for (auto& k : kept) if (k.second->sc) rtcReleaseScene(k.second->sc); }
+  virtual ~Set() { for (auto& k : kept) if (k.second && k.second->sc) rtcReleaseScene(k.second->sc); }
   virtual void build() = 0; virtual void show(float t, float shutter, Shot& s) = 0;
   Model& model(const string& name, std::function<Mesh()> make) { auto& m = kept[name]; if (m) return *m; m = std::make_unique<Model>(); string f = cache + "/" + name + ".mesh"; if (cache.empty() || !m->m.load(f)) { m->m = make(); if (!cache.empty()) m->m.save(f); } w.ready(*m); return *m; }
   /** Several shapes made at the same time, those that are not there yet. */

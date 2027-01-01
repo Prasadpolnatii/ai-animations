@@ -12,7 +12,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = pathlib.Path(__file__).resolve().parent; OUT = HERE / "names"; OUT.mkdir(exist_ok=True)
-WORDS = ["VALLEY OF ELAH", "BETHLEHEM", "JERUSALEM", "DEAD SEA"] + [str(i) for i in range(1, 12)]
+WORDS = ["VALLEY OF ELAH", "BETHLEHEM", "JERUSALEM", "DEAD SEA"] + [str(i) for i in range(10)]        # the digits: the years that pass
 THICK, BEVEL, SPACE = .26, .035, .035
 
 
