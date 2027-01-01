@@ -58,7 +58,7 @@ jobs:
           python-version: "3.11"
       - run: |
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts==0.1.7 faster-whisper==1.2.1 soundfile "setuptools<81"
+          pip install -q chatterbox-tts==0.1.7 faster-whisper==1.2.1 "av==18.1.1" soundfile "setuptools<81"
       - working-directory: ${{ needs.plan.outputs.film }}
         env:
           TQDM_DISABLE: "1"
