@@ -4,7 +4,7 @@
 #   bash scripts/lay.sh 1080 RUN1_DIR RUN2_DIR ...     # DIR/NNNNN.mp4 (NNNNN: its first picture) -> out/one-stone-1080x1920.mp4
 #
 # Where two runs have drawn the same picture, the later folder wins. The words are drawn once (out/WIDTH/words,
-# transparent pictures) and kept: delete the folder when a title has changed. Pieces that are finished stay, so with
+# transparent pictures) and kept: delete the folder when a title has changed, or only those pictures; pieces with newer words are laid again. Pieces that are finished stay, so with
 # PART=1 it can already work on those that are there while the others are still being drawn; the last call joins everything.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -35,7 +35,7 @@ while a < total:
     while b + 1 < total and owner.get(b + 1) == owner[a] and b - a < 79: b += 1
     print(a, b - a + 1, a - int(os.path.basename(owner[a])[:5]), os.path.realpath(owner[a])); a = b + 1
 P
-xargs -P 4 -L 1 bash -euc 'at=$0 n=$1 skip=$2 file=$3; name=$(printf %05d "$at"); mark="$n $skip $file $(stat -c %Y-%s "$file")"; if [ -f "$out/film/$name.mp4" ] && [ "$(cat "$out/film/$name.from" 2>/dev/null)" = "$mark" ]; then exit 0; fi; rm -f "$out/film/$name".*; ffmpeg -v error -y -i "$file" -framerate 30 -start_number "$at" -i "$w/element-%0${pad}d.png" -filter_complex "[0:v]trim=start_frame=$skip:end_frame=$((skip + n)),setpts=PTS-STARTPTS,scale=in_color_matrix=bt709:in_range=tv,format=gbrp[p];[1:v]format=gbrap[w];[p][w]overlay=format=gbrp:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map "[v]" -frames:v "$n" -c:v libx264 -preset medium $rate -g 60 -threads 2 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv "$out/film/$name.mp4"; echo "$mark" > "$out/film/$name.from"' < "$out/segments.txt"
+xargs -P 4 -L 1 bash -euc 'at=$0 n=$1 skip=$2 file=$3; name=$(printf %05d "$at"); mark="$n $skip $file $(stat -c %Y-%s "$file") words $(for i in $(seq "$at" $((at + n - 1))); do stat -c %Y "$w/element-$(printf "%0${pad}d" "$i").png"; done | sort -n | tail -1)"; if [ -f "$out/film/$name.mp4" ] && [ "$(cat "$out/film/$name.from" 2>/dev/null)" = "$mark" ]; then exit 0; fi; rm -f "$out/film/$name".*; ffmpeg -v error -y -i "$file" -framerate 30 -start_number "$at" -i "$w/element-%0${pad}d.png" -filter_complex "[0:v]trim=start_frame=$skip:end_frame=$((skip + n)),setpts=PTS-STARTPTS,scale=in_color_matrix=bt709:in_range=tv,format=gbrp[p];[1:v]format=gbrap[w];[p][w]overlay=format=gbrp:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map "[v]" -frames:v "$n" -c:v libx264 -preset medium $rate -g 60 -threads 2 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv "$out/film/$name.mp4"; echo "$mark" > "$out/film/$name.from"' < "$out/segments.txt"
 [ "${PART:-0}" = 1 ] && { echo "$(ls "$out"/film/*.mp4 | wc -l) pieces have their words"; exit 0; }
 for f in "$out"/film/[0-9]*.mp4; do n=$(basename "$f" .mp4); grep -q "^$((10#$n)) " "$out/segments.txt" || rm -f "$out/film/$n".*; done        # leftovers of an earlier cut
 bash scripts/join.sh "$width"
