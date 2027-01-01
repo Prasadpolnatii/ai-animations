@@ -7,7 +7,7 @@ import json, pathlib, sys
 
 S = json.loads((pathlib.Path(__file__).resolve().parent.parent / "src" / "score.json").read_text()); M, FPS, N = S["marks"], S["fps"], round(S["duration"] * S["fps"])
 # how long one picture of each scene takes, measured: only the proportions matter
-EFFORT = dict(hook=4.1, threw=4.1, lands=4.5, oldest=7.4, nobody=6.1, stop=5.4, first=6.3, jars=7.3, empty=8, this1=10, inside=4.2, copy=6.7, pen=3.4, missing=3, gap=2.5, squeeze=2.5, name=2.5, dots=2.9, awe=2, rome=2.4, closes=5.3, dark=5, turns=3.6, falls=4, caliphs=4, crusaders=4, sultans=3.5, rule=2.6, gone=3, stays=4.1, until=8.4, now=8.7, scared=6.6, runs=10.3, treasure=6.4, leather=5, worthless=4.2, shoemaker=4.3, seven=2.1, paper=2.1, misc=2.2, four=3, dollars=3.3, older=1.6, same=1.4, line=2.3, beside=2.1, grass=1.8, flower=1.8, word=1.9, forever=1.9, informative=2, empires=4.9, came=4.4, stone=5, again=3.1)
+EFFORT = dict(hook=4.7, threw=4, lands=5, oldest=8, nobody=7.1, stop=6.6, first=7.1, jars=8.3, empty=9.1, this1=10.1, inside=4.4, copy=7.2, pen=3.2, missing=3, gap=2.2, squeeze=2.9, name=3.3, dots=3.1, awe=2.6, rome=2.4, closes=5.6, dark=5.2, turns=3.6, falls=4, caliphs=3.5, crusaders=3.3, sultans=3.7, rule=4.2, gone=4.1, stays=4.2, until=9.5, now=9.2, scared=5.8, runs=6.6, treasure=6.1, leather=4.9, worthless=3.5, shoemaker=4.1, seven=3.8, paper=2.4, misc=2.9, four=3.3, dollars=3.7, older=1.4, same=1.6, line=2.3, beside=2.1, grass=2, flower=2.1, word=1.9, forever=1.6, informative=1.5, empires=5.1, came=4.6, stone=5, again=4.2)
 
 def effort(frame):
     return max((M[k], v) for k, v in EFFORT.items() if M[k] <= frame / FPS + 1e-4)[1] + .35        # .35: what every picture costs, however simple it is
