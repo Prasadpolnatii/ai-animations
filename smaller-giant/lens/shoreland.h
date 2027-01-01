@@ -2,7 +2,7 @@
 #pragma once
 #include "kit.h"
 
-namespace land {
+namespace shore {
   constexpr float DEAD = -400, CX = -25590, CZ = 1660;                        // the sea of that time; where the cave is
   struct Layer { float x0, z0, w, d; int nx = 0, nz = 0; vector<float> h; Tex col;
     void load(const string& name, float x, float z, float width, float depth) { x0 = x; z0 = z; w = width; d = depth; const string f = "assets/land/" + name; int c; uint16_t* q = stbi_load_16((f + "-h.png").c_str(), &nx, &nz, &c, 1); if (!q) die("cannot read " + f + "-h.png"); h.resize((size_t)nx * nz); parfor(nz, [&](int j) { for (int i = 0; i < nx; i++) h[(size_t)j * nx + i] = q[(size_t)j * nx + i] / 16.f - 600; }, 64); stbi_image_free(q); col = Tex::load(f + "-col.jpg", true, 3, false); }
