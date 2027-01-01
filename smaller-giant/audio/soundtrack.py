@@ -30,10 +30,10 @@ ease = lambda x: x * x * (3 - 2 * x)
 
 # ---- moments that the pictures set (lens/fight.h, journey.h, cave.h, shreds.h, fit.h)
 HIT = M["hit"]                                                 # the stone strikes the giant; the world is slow until BACK1
-BACK1 = HIT + 1.15
+BACK1 = HIT + 0.72
 SLAM = [M["most"] + 0.62 + (M["span"] + 0.10 - M["most"] - 0.62) * (i / 5) ** 0.94 for i in range(6)]        # the blocks come down
 UP = M["lost"] - 0.25                                          # straight up into the sky
-SUNS = [M["then"] + d for d in (0.02, 0.33, 0.73)] + [M["y47"] + 0.50]                                       # a new day; the last one is 1947
+SUNS = [M["then"] + d for d in (-0.17, 0.25, 0.74)] + [M["y47"] + 0.50]                                       # a new day; the last one is 1947
 GATE = M["less"] + 0.34                                        # through the middle of the year
 LEFT = M["throws"] + 0.55                                      # the stone leaves the shepherd's hand
 IN = M["into"]                                                 # through the hole
