@@ -42,8 +42,8 @@ Empires had nineteen hundred years to destroy it. Then came a shepherd, with a s
 | 0:18 | Over two thousand years ago, a man copies Isaiah by hand. | OVER 2,000 YEARS AGO | Through the maze of the rolled leather, between walls of letters, to the point of a pen |
 | 0:22 | One line is missing. Another hand squeezes it in. | ONE LINE IS MISSING | The place without a line; a second pen writes between the lines |
 | 0:26 | And for the name of God, he writes four dots. Out of awe. | 4 DOTS (in place of the Name) | Four drops of ink fall and lie in a row |
-| 0:31 | Then Rome comes. Somebody closes the jar. Nobody comes back. | ROME COMES | The four drops are four torches; a river of fire through the plain; seen from inside the jar, a lid comes over the night |
-| 0:38 | Above it, the world turns. Rome falls. Caliphs, crusaders, sultans. They all rule this land. And they all go. | (the words stand on the map: ROME, CALIPHS, CRUSADERS, SULTANS) | The earth as a stone in the dark; days and nights race over the map, giant letters of rock rise and break |
+| 0:31 | Then Rome comes. Somebody closes the jar. Nobody comes back. | ROME COMES | The four drops are four torches; a river of fire through the plain; seen from inside the jar, a lid comes over the night; the torchlight under its rim runs round to the right |
+| 0:38 | Above it, the world turns. Rome falls. Caliphs, crusaders, sultans. They all rule this land. And they all go. | (the words stand on the map: ROME, CALIPHS, CRUSADERS, SULTANS) | The ring of light has become the edge of the earth; days and nights race over the map, giant letters of rock rise and break |
 | 0:48 | The jar stays. Until now. | THE JAR STAYS · UNTIL NOW | Down to the Dead Sea and into a hole in the ground |
 | 0:51 | (nothing) | (nothing) | The stone hits the jar; the pieces hang in the light, then all come down |
 | 0:54 | He is frightened, and runs away. | (captions) | His face in the hole; from above: he runs, the goats jump aside |

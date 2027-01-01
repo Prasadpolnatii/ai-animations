@@ -426,8 +426,7 @@ def effects():
     while t < DA: put(t, feet(22), 0.30, 0.0, outside); t += BEAT
     whoosh(R + 0.35, 1.7, 90, 2200, 0.55, 0.34, (0.3, -0.3)); bed(R + 0.4, DA, wind, 0.050, 0.4, 0.3, outside); whoosh(CL - 0.25, 0.75, 80, 1200, 0.45, 0.40); put(CL + 0.55, scrape(DA - CL - 0.62, 220, 2600) * env(int((DA - CL - 0.62) * SR), 0.25, 0.06)[:, None], 0.20, 0.1); put(DA - 0.06, clay(150, 0.8), 0.52); put(DA - 0.05, stone(1.5, 48), 0.50); boom(DA - 0.03, 0.26, 2); bed(DA + 0.3, TU - 0.9, lambda d: noise(d, 34, 110), 0.055, 0.3, 0.4)
     # the torch is carried away: steps behind the clay, each one farther off and farther to the right
-    for i in range(5): put(DA + 0.20 + 0.225 * i, feet(2), 0.42 * 0.74 ** i, -0.25 + 0.24 * i, outside)
-    bed(DA - 0.05, DA + 1.15, fire, 0.15, 0.05, 1.0, outside)
+    dice = rng.bit_generator.state; [put(DA + 0.20 + 0.225 * i, feet(2), 0.42 * 0.74 ** i, -0.25 + 0.24 * i, outside) for i in range(5)]; bed(DA - 0.05, DA + 1.15, fire, 0.15, 0.05, 1.0, outside); rng.bit_generator.state = dice        # (the dice go back: everything after this stays as it was)
     # 5 the world turns; what is built on it falls
     PL, RU, GO, ST, UN = TU - 0.95, *(M[k] for k in ("rule", "gone", "stays", "until")); whoosh(PL - 0.1, 2.3, 45, 900, 0.62, 0.52); put(PL + 0.2, sound("deep-rumble", 0, None, 0.8), 0.55); whoosh(TU + 0.35, 1.8, 90, 3000, 0.6, 0.44, (-0.5, 0.4)); bed(TU + 0.6, ST, lambda d: wind(d) * (0.35 + 0.65 * np.abs(np.sin(2 * np.pi * np.arange(int(d * SR)) / SR / 1.7)))[:, None], 0.085, 0.8, 0.5)
     for i, t in enumerate((FA - 0.62, FA, M["caliphs"], M["crusaders"], M["sultans"])):
@@ -456,8 +455,8 @@ def effects():
     # 11 the press; a pencil; four scrolls
     FO, DL, OL = M["four"], M["dollars"], M["older"]; whoosh(MS - 0.24, 0.50, 180, 5400, 0.5, 0.56, (0.2, -0.2)); bed(MS - 0.05, MS + 0.95, lambda d: noise(d, 60, 300) + 0.4 * noise(d, 900, 2600), 0.15, 0.08, 0.15)
     for i, t in enumerate(CLACK): put(t, knock(rng.uniform(900, 1500), 0.10, 1.0) + 0.0, 0.10 + 0.0055 * i, -0.2 if i % 2 else 0.2); (put(t, stone(0.6, 84), 0.05 + 0.006 * i) if i % 2 == 0 or i > 24 else None)
-    put(MS + 0.10, paper(1.0, 1400, 9000), 0.085); put(MS + 1.05, stone(1.1, 64), 0.40); put(MS + 1.05, metal(240, 0.8, 1, 0.5, 0.8), 0.11); put(MS + 1.17, pencil(0.68), 0.21, 0.1); whoosh(ROLLS[0] - 0.25, 1.4, 90, 1700, 0.5, 0.22)
-    for i, t in enumerate(ROLLS): put(t, rolling(0.84, 6.0, 60 + 8 * i, 520 + 40 * i, 2.2), 0.40, (-0.2, 0.2, -0.1, 0.1)[i]); put(t + 0.42, stone(1.1, (55, 62, 68, 74)[i]), 0.26); put(t + 0.80, stone(0.7, 100), 0.18)
+    put(MS + 0.10, paper(1.0, 1400, 9000), 0.085); put(MS + 1.05, stone(1.1, 64), 0.40); put(MS + 1.05, metal(240, 0.8, 1, 0.5, 0.8), 0.11); put(MS + 1.17, pencil(0.68), 0.21, 0.1); whoosh(ROLLS[0] - 0.25, 1.0, 90, 1500, 0.35, 0.16)
+    for i, t in enumerate(ROLLS): put(t, rolling(0.84, 6.0, 60 + 8 * i, 520 + 40 * i, 2.2), 0.25, (-0.5, 0.5, -0.4, 0.4)[i]); put(t + 0.42, stone(1.1, (55, 62, 68, 74)[i]), 0.15); put(t + 0.80, stone(0.7, 100), 0.10)
     whoosh(DL - 0.20, 1.2, 100, 2400, 0.4, 0.28, (-0.3, 0.3)); put(DL + 0.02, metal(2093, 1.6, 1, 0, 0.4), 0.050, 0.2); put(DL + 0.09, metal(2637, 1.5, 1, 0, 0.3), 0.044, -0.2); whoosh(OL - 0.95, 0.75, 90, 1500, 0.7, 0.18)
     # 12 the page is turned; ten lamps; letters under way
     put(OL - 0.30, paper(0.78), 0.40); whoosh(OL - 0.28, 0.80, 160, 3000, 0.5, 0.34, (0.7, -0.7)); put(OL + 0.42, stone(0.7, 78), 0.16); SA, LI, BE, GR, FL, WD, FV, IN, EM = (M[k] for k in ("same", "line", "beside", "grass", "flower", "word", "forever", "informative", "empires")); bed(OL + 0.2, LI, lambda d: noise(d, 60, 260), 0.036, 0.4, 0.5); whoosh(OL + 0.42, 2.3, 80, 2200, 0.55, 0.40, (0.0, 0.0))
