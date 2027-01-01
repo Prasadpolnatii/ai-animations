@@ -30,7 +30,7 @@ struct Movie {
       sum += col; } return sum / (float)N; }
   /** The picture at second `seen` of the film. */
   void draw(float seen, int W, int H, int spp, uint32_t frame, vector<uint8_t>& rgb) {
-    const bool look = getenv("SET"); const float t = look ? seen : stage(seen), open_ = look ? .4f : max(.05f, (t - stage(seen - .4f / 30)) * 30);        // the shutter stays open for .4 of a picture of the film, whatever the stage clock does
+    const bool look = getenv("SET"); const float t = look ? seen : stage(seen), open_ = getenv("LENS_SHUTTER") ? (float)atof(getenv("LENS_SHUTTER")) : look ? .4f : max(.05f, (t - stage(seen - .4f / 30)) * 30);        // the shutter stays open for .4 of a picture of the film, whatever the stage clock does
     turn++; keep = W > 1500 ? 10 : 40; Set::fine = W > 1500 || getenv("LENS_CLOSE") ? .62f : 1; Cut c; if (look) c.scene = getenv("SET"); else c = plan(t); Grade g;
     Film& A = take(c.scene, t + c.first, open_, W, H, spp, frame, g); Film* L = &A; Grade gl = g;
     if (!c.next.empty()) { const vector<V3> keep = A.hdr; Grade gb; Film& B = take(c.next, t + c.shift, open_, W, H, spp, frame, gb, 1, c.next == c.scene ? "-b" : ""); const float over = g.exposure / gb.exposure, asp = (float)W / H; const vector<V3> seenB = c.leaf >= 0 || c.page >= 0 ? B.hdr : vector<V3>{}; parfor(H, [&](int y) { for (int x = 0; x < W; x++) { const size_t i = (size_t)y * W + x; const float X = (x + .5f) / H, Y = (y + .5f) / H; float k = c.mix; V3 add{}; float shade = 1;
