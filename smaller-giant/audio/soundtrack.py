@@ -507,6 +507,10 @@ def effects():
     # 16 in the corn: heavy steps, bronze on bronze
     whoosh(A2 - 0.30, 0.9, 80, 1200, 0.5, 0.26, (-0.3, 0.3)); bed(A2, EV, corn, 0.075, 0.3, 0.1)
     for i, t in enumerate(STEPS): put(t, stone(1.9, 48), 0.40 + 0.03 * i); put(t + 0.02, rustle(0.30, 900, 6500), 0.13); put(t + 0.03, scales(0.22, 14, 900, 3200), 0.085); boom(t, 0.07 + 0.008 * i, 1 + i % 3)
+    # the golden outline of what he was: the same glow as at "three meters, or two", twice before, shorter and softer
+    glow = lambda d: noise(d, 220, 260) + 0.7 * noise(d, 440, 470)
+    put(HIT + 0.76, shimmer(1.15, 700, 4200, 80), 0.060); bed(HIT + 0.80, M["notd"] - 0.06, glow, 0.028, 0.3, 0.12)
+    put(FOUR + 0.60, shimmer(1.25, 700, 4200, 90), 0.070); bed(FOUR + 0.64, CH - 0.05, glow, 0.034, 0.3, 0.2)
     put(TR - 0.10, shimmer(1.6, 700, 4200, 110), 0.085); whoosh(TR - 0.25, 1.3, 70, 1300, 0.45, 0.30); bed(TR, EV - 0.1, lambda d: noise(d, 220, 260) + 0.7 * noise(d, 440, 470), 0.040, 0.3, 0.2)
     # 17 the boy: water, stones, corn; the sling hums round his head
     whoosh(EV - 0.22, 0.46, 190, 5200, 0.5, 0.60, (0.9, -0.9)); bed(EV, LS - 0.45, corn, 0.085, 0.1, 0.05)
