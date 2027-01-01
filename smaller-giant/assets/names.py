@@ -12,7 +12,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = pathlib.Path(__file__).resolve().parent; OUT = HERE / "names"; OUT.mkdir(exist_ok=True)
-WORDS = ["EGYPT", "KARNAK", "GIBEON", "BETH-SHEAN", "TAANACH", "MEGIDDO", "JERUSALEM"]
+WORDS = ["VALLEY OF ELAH", "BETHLEHEM", "JERUSALEM", "DEAD SEA"]
 THICK, BEVEL, SPACE = .26, .035, .035
 
 
@@ -63,3 +63,4 @@ if __name__ == "__main__":
     font = instantiateVariableFont(TTFont(HERE.parent / "public/fonts/Montserrat-latin.woff2"), {"wght": 900})
     for w in WORDS:
         paths, wide = outlines(font, w); p, n, i = solid(paths); (OUT / f"{w.replace(' ', '-').lower()}.bin").write_bytes(struct.pack("IIf", len(p), len(i), wide) + p.astype("f").tobytes() + n.astype("f").tobytes() + i.astype(np.uint32).tobytes()); print(w, len(p), "points", len(i), "triangles", f"{wide:.2f} wide")
+
